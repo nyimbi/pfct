@@ -120,6 +120,21 @@ The lane check requires the `## Deepening pass` heading in both lane kinds; the 
 
 A phase is reviewed enough when the agent can state, in one sentence, the strongest objection to its own output and why it survives. If the objection survives, the phase fails and the output is corrected. If it cannot be stated, the review has not started.
 
+## Verification budget: what rigidity earns its keep
+
+Verification in PFCT comes in two currencies, and confusing them is how harnesses become hobbles (see `docs/research/unhobbling-harnesses/` in the kit).
+
+**Mechanical gates are nearly free and stay.** `pfct_check.py` carries roughly 400 assertions across its 19 commands plus 39 length floors, and a full gate suite over this kit's own tree completes in well under a second. They verify bucket-4 facts (existence, sums, scope, hashes, closed sets) that no model can supply from memory, so they are never ablation candidates. Every mechanical check must name the fact it supplies or the failure it prevents; a check that can state neither is deleted, because unproven rigidity in the kernel teaches agents to route around gates.
+
+**Judgment rituals are expensive and must earn their place.** Self-reviews, deepening passes, six-pass rationalization, blind re-derivations, and code reviews consume the scarcest resource in the run (agent tokens and turns), and Anthropic's benchmark puts ritual overhead at +23% cost per task with no accuracy gain when the ritual duplicates what a check already proves. The rules that keep PFCT's rituals honest:
+
+1. **No double-cover.** Where a gate mechanically proves a claim (counts reconciled, sections present, scope held), the ritual does not re-prove it; it judges what the gate cannot (truth, emphasis, missing meaning). A ritual found double-covering a gate is a bucket-1 removal candidate at the next unhobbling audit.
+2. **Provenance or removal.** Every ritual requirement (a section, a pass, a read) must name the failure it was added for. "We have always re-read everything" is not provenance. The read-every-file rule survives because its failure class (drift between a file's claim and its content) has no mechanical check; the moment a gate covers a class, the ritual narrows to the uncovered remainder.
+3. **Cost is measured before it is spent.** New rigid rituals require a stated token/turn budget and an ablation fixture (kit tests or DSPy fixtures) that can show cost per completed task before and after. Unmeasured rituals are the ones that compound silently.
+4. **Sensitivity scales the ritual.** Sensitive-path items and P0/leading claims get second readers; mechanical items get a gate and a skim. Uniform rigor everywhere is the +89% pattern with better branding.
+
+The budget is reviewed at every kit release and on every model change (see `AGENTS.md`, Unhobbling audit): buckets are reclassified, double-cover is deleted first, and the keep list is re-argued from provenance, not from habit.
+
 ## Enforcement
 
 `pfct_check.py reviews` requires an entry for every phase marker, a closed verdict, at least two checked items, a non-empty residual, and no `fail` verdict alongside a phase marker. It also warns when a run records no defect at all across every phase, because that is the signature of a review written after the fact.
