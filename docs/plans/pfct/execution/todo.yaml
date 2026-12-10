@@ -16,11 +16,12 @@ items:
     baseline)
   blocker: null
 - id: P-002
-  status: in_progress
+  status: done
   attempts: 1
-  commit: null
-  exit_output: ''
-  quality_output: ''
+  commit: 59d7588
+  exit_output: exit=0 StructuredExitEvidenceTest 3 OK; full suite 155 OK
+  quality_output: 'python3 -m unittest discover -s tests: 155 OK; recheck F20-2 fixed/absent;
+    no repo lint/typecheck config defined'
   baseline_output: suite 152 OK at P-001 close; StructuredExitEvidenceTest absent
     pre-fix
   blocker: null
@@ -65,12 +66,12 @@ items:
   baseline_output: ''
   blocker: null
 - id: P-008
-  status: pending
-  attempts: 0
+  status: in_progress
+  attempts: 1
   commit: null
   exit_output: ''
   quality_output: ''
-  baseline_output: ''
+  baseline_output: suite 155 OK at P-002 close
   blocker: null
 - id: P-009
   status: pending

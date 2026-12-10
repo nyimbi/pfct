@@ -218,11 +218,15 @@ findings:
     check_')[0]; assert f.index('findings.yaml') > f.index('for pid, it in todo.items()')"
   expect: load hoisted above both loops
   last_verified: '2026-12-10T12:30:00Z'
-  status: open
+  status: fixed
   history:
   - date: '2026-12-10T12:30:00Z'
     status: open
     note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  - date: '2026-12-10T16:35:00Z'
+    status: fixed
+    note: 'P-008: findings.yaml loaded once above both todo loops in check_execution;
+      behavioral probe in exit_test passes'
   required_fix: bin/pfct_check.py hoists the findings load above the done-item loop
     in check_execution
   evidence_ids:

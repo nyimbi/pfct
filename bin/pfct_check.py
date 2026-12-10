@@ -2236,6 +2236,9 @@ def check_execution(r):
 	r.ok(set(todo) == plan_ids, "execution",
 		f"todo ids {sorted(set(todo) - plan_ids)} unknown; missing {sorted(plan_ids - set(todo))}")
 
+	find = load_yaml(r, P(r.root, "findings.yaml"), "execution") or {}
+	fstatus = {x.get("id"): x.get("status") for x in find.get("findings") or []}
+
 	pending_items = [k for k, v in todo.items() if v.get("status") in ("pending", "in_progress")]
 	r.warn(not pending_items, "execution",
 		f"{len(pending_items)} item(s) not terminal ({pending_items[:4]}); "
@@ -2301,8 +2304,6 @@ def check_execution(r):
 		if not r.ok(bool(allowed), "execution",
 				f"{pid}: cannot verify scope, no declared files in items/{pid}.md"):
 			continue
-		find = load_yaml(r, P(r.root, "findings.yaml"), "execution") or {}
-		fstatus = {x.get("id"): x.get("status") for x in find.get("findings") or []}
 		for item in pitems:
 			if todo.get(item.get("id"), {}).get("status") != "done":
 				continue
