@@ -41,7 +41,7 @@ items:
     status: done            # pending | in_progress | done | blocked | skipped
     attempts: 1
     commit: 4f2c1ab
-    exit_output: "0"
+    exit_output: "exit=0"
     blocker: null
 ```
 
@@ -49,7 +49,7 @@ Rules the gate enforces:
 
 - every plan item has exactly one todo entry, and no entry without a plan item;
 - at most one item is `in_progress`, because execution is single-threaded;
-- `done` requires a commit sha and non-empty `exit_output`;
+- `done` requires a commit sha and structured `exit_output` carrying an `exit=N` token;
 - `attempts` is recorded before work starts and incremented per try; `pending` may be 0, every started status at least 1. Attempts are the resume record: without them a blocked item cannot say what was tried;
 - `blocked` requires a `blocker` string;
 - an item may not be `done` while any item in its `depends_on` is not `done` or `skipped`;

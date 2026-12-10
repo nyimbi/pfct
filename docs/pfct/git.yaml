@@ -25,3 +25,5 @@ runs:
     sha: 4252fa72192c5ae64e80b063015d25de95893cd9
   - point: rationalization
     sha: c987b592b455a69e1aff06f412d881b417fba867
+  - point: item-P-001
+    sha: 452d6e02a239a04727ee4e57565b001103bc0495

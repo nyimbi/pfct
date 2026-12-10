@@ -3,21 +3,26 @@ run_id: 2026-12-10T12-11-01Z
 branch: pfct/2026-12-10T12-11-01Z
 items:
 - id: P-001
+  status: done
+  attempts: 1
+  commit: 452d6e0
+  exit_output: 'exit=0 RecheckSafetyTest 9 tests OK; rg shell=True in bin/pfct_check.py:
+    no match'
+  quality_output: 'python3 -m unittest discover -s tests: 152 OK; llocal-ci --only
+    tests: 1 passed; recheck: F20-1 fixed/absent, 20 open findings present, 0 refusals
+    on live verify_cmds; no repo lint/typecheck config defined (no pyproject/ruff/pyrefly
+    at root)'
+  baseline_output: RecheckSafetyTest 2 tests OK; full suite 145 tests OK (pre-fix
+    baseline)
+  blocker: null
+- id: P-002
   status: in_progress
   attempts: 1
   commit: null
   exit_output: ''
   quality_output: ''
-  baseline_output: RecheckSafetyTest 2 tests OK; full suite 145 tests OK (pre-fix
-    baseline)
-  blocker: null
-- id: P-002
-  status: pending
-  attempts: 0
-  commit: null
-  exit_output: ''
-  quality_output: ''
-  baseline_output: ''
+  baseline_output: suite 152 OK at P-001 close; StructuredExitEvidenceTest absent
+    pre-fix
   blocker: null
 - id: P-003
   status: pending

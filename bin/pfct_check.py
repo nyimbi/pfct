@@ -2209,6 +2209,13 @@ def check_research(r):
 EXEC_STATUS = ("pending", "in_progress", "done", "blocked", "skipped")
 
 
+EXIT_TOKEN = re.compile(r"exit=\d{1,3}(?::|\s|$)")
+
+
+def _exit_token_ok(value):
+	return bool(value) and bool(EXIT_TOKEN.search(str(value)))
+
+
 def check_execution(r):
 	base = os.path.join(r.root, "docs", "plans", "pfct")
 	tpath = os.path.join(base, "execution", "todo.yaml")
@@ -2249,8 +2256,8 @@ def check_execution(r):
 		if status == "done":
 			r.ok(bool(re.fullmatch(r"[0-9a-f]{7,40}", str(it.get("commit") or ""))), "execution",
 				f"{pid}: done without a commit sha")
-			r.ok(bool(str(it.get("exit_output") or "").strip()), "execution",
-				f"{pid}: done without recorded exit output")
+			r.ok(_exit_token_ok(it.get("exit_output")), "execution",
+				f"{pid}: done without structured exit token (exit=N)")
 			r.ok(bool(str(it.get("quality_output") or "").strip()), "execution/quality",
 				f"{pid}: done without quality_output; record the repo lint and typecheck commands and their "
 				"results, or that the repo defines none (EXECUTION.md, Quality gates per item)")

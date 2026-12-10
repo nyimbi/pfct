@@ -9,7 +9,7 @@ items:
     status: done
     attempts: 1
     commit: 4f2c1ab
-    exit_output: "0"
+    exit_output: "exit=0"
     quality_output: "ruff check: clean; pyrefly check: 0 errors"
     blocker: null
   - id: P-002

@@ -1359,7 +1359,7 @@ class SlopGateTest(unittest.TestCase):
 		_wy(self.tmp, "docs/plans/pfct/execution/todo.yaml", {
 			"schema_version": 1, "run_id": "r1", "branch": "pfct/r1", "items": [
 				{"id": "P-001", "status": "done", "attempts": 1,
-				 "commit": sha, "exit_output": "ok", "quality_output": quality_output, "blocker": None}]})
+				 "commit": sha, "exit_output": "exit=0 ok", "quality_output": quality_output, "blocker": None}]})
 		report = "# Execution report\n\n## P-001\n\nrecheck passed, exit test green.\n"
 		if slop_report:
 			report += "\n## Slop audit\n\nNo markers in the diff; assertions added, none removed.\n"
@@ -1685,6 +1685,24 @@ class JsonOutputTest(unittest.TestCase):
 		self.assertTrue(all(isinstance(f, str) for f in payload["failures"]))
 
 
+
+
+class StructuredExitEvidenceTest(unittest.TestCase):
+	def test_token_forms_pass(self):
+		for value in ("exit=0", "exit=0 suite OK in 4s", "exit=1: 2 failures in RecheckSafetyTest"):
+			self.assertTrue(checker._exit_token_ok(value), value)
+
+	def test_non_token_forms_fail(self):
+		for value in ("ok", "0", "ran 0 tests in 4s", "", None):
+			self.assertFalse(checker._exit_token_ok(value), repr(value))
+
+	def test_gate_rejects_tokenless_done_output(self):
+		self.assertIn("done without structured exit token",
+			pathlib_src_of(checker))
+
+
+def pathlib_src_of(module):
+	return open(module.__file__).read()
 
 
 class RecheckSafetyTest(unittest.TestCase):
