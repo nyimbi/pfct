@@ -2123,3 +2123,20 @@ class SourceExceptionTest(unittest.TestCase):
 		self.source({"archive_exception": "bogus"})
 		self.assertTrue(failures_about(self.run_research(), "archive_exception 'bogus'"))
 
+
+class CapabilityMatrixSectionTest(unittest.TestCase):
+	NOTE = (
+		"# Landscape\n\n## Candidates\n\n| Candidate | Score |\n|---|---|\n| A | 9 |\n\n"
+		"## Capability matrix\n\n| Capability | A | B |\n|---|---|---|\n| milestone | yes | no |\n\n"
+		"## Depth review\n\nprose\n"
+	)
+
+	def test_matrix_is_the_text_under_its_own_heading(self):
+		section = checker.matrix_section(self.NOTE)
+		self.assertIn("| milestone | yes | no |", section)
+		self.assertNotIn("| Candidate | Score |", section)
+		self.assertNotIn("Depth review", section)
+
+	def test_no_heading_means_no_matrix(self):
+		self.assertEqual(checker.matrix_section("# Landscape\n\n| a | b |\n"), "")
+

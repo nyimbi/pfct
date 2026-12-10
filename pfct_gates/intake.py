@@ -13,6 +13,13 @@ from pfct_gates.research import SYNTHESIS_HEADINGS
 
 
 # ratchet: complexity debt, to be split into per-section helpers (see pfct_gates/DEBT.md)
+def matrix_section(body):
+	"""The capability matrix: the text under its own heading, up to the next section."""
+	if "## Capability matrix" not in body:
+		return ""
+	return body.split("## Capability matrix", 1)[1].split("\n## ", 1)[0]
+
+
 def check_intake(r):  # noqa: C901, PLR0915
 	d = load_yaml(r, P(r.root, "intake.yaml"), "intake")
 	if not d:
@@ -203,7 +210,7 @@ def check_intake(r):  # noqa: C901, PLR0915
 				"depth review scores a 1 or less but records no repair; a low score is a work order")
 		matrix = ""
 		if "## Capability matrix" in body:
-			matrix = body
+			matrix = matrix_section(body)
 		else:
 			for cand in glob.glob(os.path.join(os.path.dirname(note), "*matrix*.md")):
 				matrix += text(cand)

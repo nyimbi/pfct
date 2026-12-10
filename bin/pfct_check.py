@@ -40,6 +40,7 @@ from pfct_gates.git import (
 )
 from pfct_gates.intake import (
 	check_intake,
+	matrix_section,
 )
 from pfct_gates.lanes import (
 	AXES, check_lane, check_lanes,
@@ -133,6 +134,7 @@ __all__ = [
 	"check_disclosures",
 	"check_execution",
 	"check_intake",
+	"matrix_section",
 	"check_lane",
 	"check_lanes",
 	"check_lengths",
