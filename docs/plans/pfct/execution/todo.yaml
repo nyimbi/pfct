@@ -26,11 +26,14 @@ items:
     pre-fix
   blocker: null
 - id: P-003
-  status: in_progress
+  status: done
   attempts: 1
-  commit: null
-  exit_output: ''
-  quality_output: ''
+  commit: '4863219'
+  exit_output: exit=0 rg monolith decision README.md matches; PromptBundleTest 15
+    OK
+  quality_output: 'census re-run: checker 2,872 lines, 24 gate/phase functions, check_intake
+    301 lines (AST); suite 155 OK; recheck F10-1 fixed/absent; no repo lint/typecheck
+    config defined'
   baseline_output: suite 155 OK at P-013 close; census re-run this item
   blocker: null
 - id: P-004
@@ -134,12 +137,12 @@ items:
   baseline_output: ''
   blocker: null
 - id: P-016
-  status: pending
-  attempts: 0
+  status: in_progress
+  attempts: 1
   commit: null
   exit_output: ''
   quality_output: ''
-  baseline_output: ''
+  baseline_output: suite 155 OK at P-003 close
   blocker: null
 - id: P-017
   status: pending

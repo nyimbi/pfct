@@ -50,7 +50,7 @@ findings:
     > 1500" && ! rg -qi 'test-file decision' README.md
   expect: '0'
   last_verified: '2026-12-10T12:30:00Z'
-  status: open
+  status: fixed
   history:
   - date: '2026-12-10T12:30:00Z'
     status: open
@@ -63,6 +63,10 @@ findings:
     status: open
     note: verify_cmd rewritten substitution-free by P-001 so the allowlist executor
       can run it; assertion unchanged
+  - date: '2026-12-10T17:00:00Z'
+    status: fixed
+    note: 'P-016: test-file decision recorded in README.md Decisions row 51 with census
+      (1,886 lines, 32 classes, 158 methods) and numeric split triggers'
   required_fix: tests/test_pfct_check.py split by gate area following any checker
     split, or a test-file decision recorded in README.md Decisions with the coupling
     census
