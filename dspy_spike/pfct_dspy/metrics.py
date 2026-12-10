@@ -21,6 +21,11 @@ _spec = importlib.util.spec_from_file_location("pfct_checker_for_spike", _CHECKE
 checker = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(checker)
 
+try:
+	from dspy.teleprompt.gepa.gepa import ScoreWithFeedback
+except Exception:  # pragma: no cover - older DSPy without GEPA feedback type
+	ScoreWithFeedback = None
+
 SEVERITIES = ("P0", "P1", "P2", "P3")
 VERDICTS = ("pass", "pass_with_notes", "fail")
 
@@ -50,7 +55,7 @@ def _norm_verdict(text):
 	return ""
 
 
-def severity_feedback(gold, pred, trace=None, pred_name=None, pred_trace=None, program_trace=None):
+def _severity_calc(gold, pred, trace=None, pred_name=None, pred_trace=None, program_trace=None):
 	got = _norm_severity(getattr(pred, "severity", ""))
 	want = gold.severity
 	if got == want:
@@ -68,11 +73,16 @@ def severity_feedback(gold, pred, trace=None, pred_name=None, pred_trace=None, p
 	)
 
 
+def severity_feedback(gold, pred, trace=None, pred_name=None, pred_trace=None, program_trace=None):
+	score, feedback = _severity_calc(gold, pred, trace, pred_name, pred_trace, program_trace)
+	return ScoreWithFeedback(score=score, feedback=feedback) if ScoreWithFeedback else (score, feedback)
+
+
 def severity_metric_float(gold, pred, trace=None, pred_name=None, pred_trace=None, program_trace=None):
-	return severity_feedback(gold, pred, trace, pred_name, pred_trace, program_trace)[0]
+	return _severity_calc(gold, pred, trace, pred_name, pred_trace, program_trace)[0]
 
 
-def review_feedback(gold, pred, trace=None, pred_name=None, pred_trace=None, program_trace=None):
+def _review_calc(gold, pred, trace=None, pred_name=None, pred_trace=None, program_trace=None):
 	got = _norm_verdict(getattr(pred, "verdict", ""))
 	want = gold.verdict
 	text = f"{getattr(pred, 'weakest_point', '')} {getattr(pred, 'fix_suggestion', '')}".lower()
@@ -101,5 +111,10 @@ def review_feedback(gold, pred, trace=None, pred_name=None, pred_trace=None, pro
 	return round(score, 3), "; ".join(notes) if notes else f"partial score {score}"
 
 
+def review_feedback(gold, pred, trace=None, pred_name=None, pred_trace=None, program_trace=None):
+	score, feedback = _review_calc(gold, pred, trace, pred_name, pred_trace, program_trace)
+	return ScoreWithFeedback(score=score, feedback=feedback) if ScoreWithFeedback else (score, feedback)
+
+
 def review_metric_float(gold, pred, trace=None, pred_name=None, pred_trace=None, program_trace=None):
-	return review_feedback(gold, pred, trace, pred_name, pred_trace, program_trace)[0]
+	return _review_calc(gold, pred, trace, pred_name, pred_trace, program_trace)[0]

@@ -1,0 +1,11 @@
+# Compiled PFCT prompts (plain text for OpenCode agents)
+
+Model: `unsloth--Qwen3.6-35B-A3B-UD-MLX-4bit` at `http://127.0.0.1:8000/v1`. DSPy 3.5.0. Compile offline, consume as text; no DSPy at runtime.
+
+## review__baseline
+
+{'review': 'Review a lane excerpt and the gate output for it. Judge substance, not shape: gates already prove headings, counts, and tables. A review ends in verdict pass (no defect found and the checks were close enough to justify that), pass_with_notes (minor weakness named, residual stated), or fail (a placeholder, a missing required element, an unproved claim, or padded filler presented as measurement). Name the single weakest point in weakest_point, quoting or paraphrasing the exact defect (for example a placeholder token, a finding with no verify command, repeated filler sentences, a P0 resting on inferred evidence, a missing self-review). fix_suggestion states the concrete edit that resolves it. Length is not evidence: repeated text is padding, not depth.'}
+
+## severity__baseline
+
+{'adjudicate': "Adjudicate a finding's severity from its four axes and evidence strength. Axes: exploitability (anonymous, authenticated, insider, none), data_class (identity, sensitive, operational, public), reversibility (irreversible, recoverable_with_effort, trivially_reversible), blast_radius (platform, tenant, domain, feature). Floors (any one suffices, take the maximum that applies): P0 = anonymous or authenticated exploitation against identity or sensitive data at platform or tenant blast, or identity data with irreversible loss. P1 = authenticated against operational data at tenant blast, insider access to sensitive data, or irreversible loss at domain blast. P2 = insider access to operational data at domain blast, or recoverable-with-effort loss at feature blast. P3 = residual hygiene with trivially reversible effect and no data exposure. Measured blast and damage evidence can raise severity above a floor. Hard cap: P0 requires evidence_strength measured; a P0 combination with weaker evidence is P1. Exploitability none with data loss is still scored on the other axes. Reply with exactly one severity token P0, P1, P2, or P3, and one sentence naming the floor that decided it."}

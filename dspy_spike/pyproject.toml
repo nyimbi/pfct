@@ -3,7 +3,7 @@ name = "pfct-dspy-spike"
 version = "0.1.0"
 description = "Offline DSPy compilation spike for PFCT prompts: signatures + checker-wired metrics, MIPROv2/GEPA vs hand-written baselines."
 requires-python = ">=3.11"
-dependencies = ["dspy"]
+dependencies = ["dspy[optuna]"]
 
 [build-system]
 requires = ["setuptools>=61"]

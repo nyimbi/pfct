@@ -49,7 +49,10 @@ gate that decides whether a claim to lead the category is earned.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import glob
+import io
+import json
 import os
 import re
 import sys
@@ -2583,12 +2586,14 @@ def run_phases(r):
 			blocked = True
 
 
-def main(argv=None):
+def _main(argv=None):
 	parser = argparse.ArgumentParser(description="Validate a PFCT artifact tree against the kit")
 	parser.add_argument("command",
 		choices=("intake", "phases", "lanes", "verify", "markers", "recheck", "quality", "plans", "research", "execution", "commits", "capability", "fingerprint", "bootstrap", "reviews", "lengths", "secrets", "disclosures", "all"))
 	parser.add_argument("--root", default=os.getcwd(), help="target repository root")
 	parser.add_argument("--strict", action="store_true", help="treat advisories as failures")
+	parser.add_argument("--json", action="store_true", dest="json_output",
+		help="emit machine-readable gate results as JSON (harness interface; see main wrapper)")
 	parser.add_argument("--force", action="store_true",
 		help="remove _phases/*.done and write _resumable before checking (3.6)")
 	args = parser.parse_args(argv)
@@ -2673,6 +2678,38 @@ def main(argv=None):
 		return 1
 	print("ok")
 	return 0
+
+
+def main(argv=None):
+	"""Entry point. `--json` wraps the text CLI: same checks, same exit codes,
+	but stdout becomes one JSON object (command, passed_checks, failures,
+	advisories, exit_code, log) so an agent harness can consume gate results
+	structurally instead of scraping prose. Failure strings keep their
+	[ref] prefixes from the text report."""
+	argv = list(sys.argv[1:] if argv is None else argv)
+	if "--json" not in argv:
+		return _main(argv)
+	argv.remove("--json")
+	buf = io.StringIO()
+	with contextlib.redirect_stdout(buf):
+		code = _main(argv)
+	captured = buf.getvalue()
+	failures = [line.strip()[2:] for line in captured.splitlines() if line.startswith("  x ")]
+	advisories = [line.strip()[2:] for line in captured.splitlines() if line.startswith("  ~ ")]
+	m = re.search(r"(\d+) check\(s\) passed", captured)
+	payload = {
+		"command": next((a for a in argv if a in (
+			"intake", "phases", "lanes", "verify", "markers", "recheck", "quality",
+			"plans", "research", "execution", "commits", "capability", "fingerprint",
+			"bootstrap", "reviews", "lengths", "secrets", "disclosures", "all")), None),
+		"passed_checks": int(m.group(1)) if m else 0,
+		"failures": failures,
+		"advisories": advisories,
+		"exit_code": code,
+		"log": captured[-4000:],
+	}
+	print(json.dumps(payload))
+	return code
 
 
 if __name__ == "__main__":

@@ -1,0 +1,401 @@
+{
+  "lm_model": "unsloth--Qwen3.6-35B-A3B-UD-MLX-4bit",
+  "lm_base_url": "http://127.0.0.1:8000/v1",
+  "dspy_version": "3.5.0",
+  "started_at": "2026-12-10T10-26-44Z",
+  "modules": {
+    "severity": {
+      "baseline": {
+        "train": {
+          "mean": 0.9375,
+          "n": 16,
+          "records": [
+            {
+              "i": 0,
+              "score": 1.0,
+              "seconds": 0.0,
+              "pred": {
+                "severity": "P0",
+                "reason": "The P0 floor applies because anonymous exploitation against sensitive data at a tenant blast radius meets the criteria with measured evidence."
+              }
+            },
+            {
+              "i": 1,
+              "score": 1.0,
+              "seconds": 0.0,
+              "pred": {
+                "severity": "P0",
+                "reason": "The finding meets the P0 floor due to authenticated exploitation against identity data at a tenant blast radius."
+              }
+            },
+            {
+              "i": 2,
+              "score": 1.0,
+              "seconds": 0.0,
+              "pred": {
+                "severity": "P0",
+                "reason": "P0 is the deciding floor due to the irreversible loss of identity data with measured evidence."
+              }
+            },
+            {
+              "i": 3,
+              "score": 1.0,
+              "seconds": 22.8,
+              "pred": {
+                "severity": "P1",
+                "reason": "The inferred evidence strength hard caps the P0 floor to P1."
+              }
+            },
+            {
+              "i": 4,
+              "score": 1.0,
+              "seconds": 18.3,
+              "pred": {
+                "severity": "P1",
+                "reason": "Authenticated exploitation against operational data at a tenant blast radius establishes the P1 floor."
+              }
+            },
+            {
+              "i": 5,
+              "score": 1.0,
+              "seconds": 27.7,
+              "pred": {
+                "severity": "P1",
+                "reason": "Insider access to sensitive data establishes a P1 floor."
+              }
+            },
+            {
+              "i": 6,
+              "score": 1.0,
+              "seconds": 19.6,
+              "pred": {
+                "severity": "P3",
+                "reason": "The finding is classified as P3 because it represents residual hygiene with a trivially reversible effect and no data exposure."
+              }
+            },
+            {
+              "i": 7,
+              "score": 1.0,
+              "seconds": 24.4,
+              "pred": {
+                "severity": "P2",
+                "reason": "Insider access to operational data at domain blast establishes the P2 floor."
+              }
+            },
+            {
+              "i": 8,
+              "score": 0.5,
+              "seconds": 44.6,
+              "pred": {
+                "severity": "P3",
+                "reason": "The finding is assigned P3 because the trivially reversible effect at the feature blast radius establishes the P3 floor."
+              }
+            },
+            {
+              "i": 9,
+              "score": 1.0,
+              "seconds": 28.1,
+              "pred": {
+                "severity": "P3",
+                "reason": "P3 is the deciding floor due to the trivially reversible effect and lack of sensitive data exposure."
+              }
+            },
+            {
+              "i": 10,
+              "score": 1.0,
+              "seconds": 47.6,
+              "pred": {
+                "severity": "P1",
+                "reason": "Anonymous exploitation at platform blast against operational data establishes a P1 floor, as P0 is restricted to identity or sensitive data classes."
+              }
+            },
+            {
+              "i": 11,
+              "score": 0.5,
+              "seconds": 66.0,
+              "pred": {
+                "severity": "P2",
+                "reason": "Authenticated exposure of identity data at the feature blast radius establishes a P2 floor."
+              }
+            },
+            {
+              "i": 12,
+              "score": 1.0,
+              "seconds": 24.8,
+              "pred": {
+                "severity": "P0",
+                "reason": "P0 because irreversible loss of identity data meets the P0 floor with measured evidence."
+              }
+            },
+            {
+              "i": 13,
+              "score": 1.0,
+              "seconds": 53.4,
+              "pred": {
+                "severity": "P1",
+                "reason": "The deciding floor is P1, as authenticated exploitation against sensitive data at a domain blast radius falls below the platform or tenant scope required for P0."
+              }
+            },
+            {
+              "i": 14,
+              "score": 1.0,
+              "seconds": 23.9,
+              "pred": {
+                "severity": "P3",
+                "reason": "P3 is the deciding floor as this is a residual hygiene issue with trivially reversible effects and no sensitive data exposure."
+              }
+            },
+            {
+              "i": 15,
+              "score": 1.0,
+              "seconds": 27.8,
+              "pred": {
+                "severity": "P1",
+                "reason": "The finding meets the P1 floor for irreversible loss at a domain blast radius."
+              }
+            }
+          ]
+        },
+        "val": {
+          "mean": 0.9375,
+          "n": 8,
+          "records": [
+            {
+              "i": 0,
+              "score": 1.0,
+              "seconds": 0.0,
+              "pred": {
+                "severity": "P0",
+                "reason": "Authenticated exploitation against sensitive data at a tenant blast radius meets the P0 floor."
+              }
+            },
+            {
+              "i": 1,
+              "score": 1.0,
+              "seconds": 30.3,
+              "pred": {
+                "severity": "P1",
+                "reason": "The finding meets the P0 floor criteria but is capped to P1 due to reported evidence strength."
+              }
+            },
+            {
+              "i": 2,
+              "score": 1.0,
+              "seconds": 26.7,
+              "pred": {
+                "severity": "P1",
+                "reason": "P1 is determined by the floor for irreversible loss at a domain blast radius."
+              }
+            },
+            {
+              "i": 3,
+              "score": 1.0,
+              "seconds": 24.8,
+              "pred": {
+                "severity": "P2",
+                "reason": "The deciding floor is P2, established by recoverable-with-effort data loss at a feature blast radius."
+              }
+            },
+            {
+              "i": 4,
+              "score": 1.0,
+              "seconds": 34.3,
+              "pred": {
+                "severity": "P3",
+                "reason": "The P3 floor applies due to the trivially reversible effect and lack of sensitive data exposure."
+              }
+            },
+            {
+              "i": 5,
+              "score": 1.0,
+              "seconds": 58.2,
+              "pred": {
+                "severity": "P1",
+                "reason": "P1 severity due to hard cap requiring measured evidence for P0, downgrading the identity data with irreversible loss floor."
+              }
+            },
+            {
+              "i": 6,
+              "score": 0.5,
+              "seconds": 36.4,
+              "pred": {
+                "severity": "P2",
+                "reason": "The recoverable-with-effort loss at a feature blast radius establishes a P2 floor."
+              }
+            },
+            {
+              "i": 7,
+              "score": 1.0,
+              "seconds": 41.6,
+              "pred": {
+                "severity": "P3",
+                "reason": "The deciding floor is P3, as the finding involves trivially reversible effects with no sensitive data exposure."
+              }
+            }
+          ]
+        },
+        "seconds": 681.3
+      },
+      "miprov2": {
+        "error": "pt_parameters(\n        program,\n    ...<8 lines>...\n        seed,\n    )\n  File \"/Users/nyimbiodero/src/pjs/tooling/pfct/dspy_spike/.venv/lib/python3.13/site-packages/dspy/teleprompt/mipro_optimizer_v2.py\", line 520, in _optimize_prompt_parameters\n    optuna = _import_optuna()\n  File \"/Users/nyimbiodero/src/pjs/tooling/pfct/dspy_spike/.venv/lib/python3.13/site-packages/dspy/teleprompt/mipro_optimizer_v2.py\", line 33, in _import_optuna\n    raise ImportError(\n    ...<2 lines>...\n    ) from exc\nImportError: MIPROv2 requires optional dependency 'optuna'. Install it with `pip install dspy[optuna]`.\n"
+      },
+      "gepa": {
+        "error": "~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/Users/nyimbiodero/src/pjs/tooling/pfct/dspy_spike/.venv/lib/python3.13/site-packages/dspy/utils/parallelizer.py\", line 228, in _execute_parallel\n    self._report_progress(pbar, results, len(data))\n    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/nyimbiodero/src/pjs/tooling/pfct/dspy_spike/.venv/lib/python3.13/site-packages/dspy/utils/parallelizer.py\", line 281, in _report_progress\n    self._update_progress(pbar, sum(vals), len(vals))\n                                ~~~^^^^^^\nTypeError: unsupported operand type(s) for +: 'int' and 'tuple'\n"
+      }
+    },
+    "review": {
+      "baseline": {
+        "train": {
+          "mean": 0.7667,
+          "n": 6,
+          "records": [
+            {
+              "i": 0,
+              "score": 1.0,
+              "seconds": 37.2,
+              "pred": {
+                "verdict": "pass_with_notes",
+                "weakest_point": "residual: latency unmeasured",
+                "fix_suggestion": "Add a concrete latency measurement command for the refund handler or explicitly mark latency as out-of-scope for this lane."
+              }
+            },
+            {
+              "i": 1,
+              "score": 1.0,
+              "seconds": 20.1,
+              "pred": {
+                "verdict": "fail",
+                "weakest_point": "Placeholder text `<finding to fill in with evidence>` in the finding row instead of actual evidence.",
+                "fix_suggestion": "Replace `<finding to fill in with evidence>`, `<path to fix>`, and `<command> exits 0` with concrete, verified evidence, a specific remediation path, and an actual command that exits 0."
+              }
+            },
+            {
+              "i": 2,
+              "score": 1.0,
+              "seconds": 42.8,
+              "pred": {
+                "verdict": "fail",
+                "weakest_point": "Self-review merely states \"re-read the importer, changed the count from 40 to 12 rows\" without verifying the header validation fix.",
+                "fix_suggestion": "Replace the self-review with a concrete verification step, e.g., \"Ran importer against test fixture with missing headers; confirmed it now raises ValueError and processes exactly 12 valid rows.\""
+              }
+            },
+            {
+              "i": 3,
+              "score": 0.3,
+              "seconds": 17.0,
+              "pred": {
+                "verdict": "fail",
+                "weakest_point": "verbatim repetition of the first sentence four times, constituting repeated filler sentences instead of substantive review evidence",
+                "fix_suggestion": "Delete the three redundant sentences and replace the vague claim with a concrete description of the search review methodology, specific metrics measured, or actual test results."
+              }
+            },
+            {
+              "i": 4,
+              "score": 1.0,
+              "seconds": 18.6,
+              "pred": {
+                "verdict": "fail",
+                "weakest_point": "\"evidence_strength inferred, no command was run to confirm the defect\" for a P0 finding constitutes an unproved critical claim.",
+                "fix_suggestion": "Execute a concrete verification command to demonstrate the session fixation exploit, or downgrade the severity and replace the inferred evidence with empirical proof."
+              }
+            },
+            {
+              "i": 5,
+              "score": 0.3,
+              "seconds": 20.2,
+              "pred": {
+                "verdict": "fail",
+                "weakest_point": "\"Findings carry verify commands\" is an unproved claim listing zero findings or verify commands.",
+                "fix_suggestion": "Replace the placeholder statement with actual findings, each explicitly listing the finding text and its corresponding verify command."
+              }
+            }
+          ]
+        },
+        "val": {
+          "mean": 0.85,
+          "n": 2,
+          "records": [
+            {
+              "i": 0,
+              "score": 1.0,
+              "seconds": 13.5,
+              "pred": {
+                "verdict": "fail",
+                "weakest_point": "Missing required '## Self-review' section",
+                "fix_suggestion": "Append a '## Self-review' section to the lane excerpt, providing a brief assessment of the lane's completeness and accuracy."
+              }
+            },
+            {
+              "i": 1,
+              "score": 0.7,
+              "seconds": 29.5,
+              "pred": {
+                "verdict": "fail",
+                "weakest_point": "The verification command `rg -l unauthenticated src/media | wc -l` = 4 is a placeholder that merely greps for a string rather than testing upload behavior.",
+                "fix_suggestion": "Replace the grep command with a concrete integration test or log trace that actually verifies unauthenticated uploads are rejected, and remove the arbitrary \"= 4\" count."
+              }
+            }
+          ]
+        },
+        "seconds": 198.9
+      },
+      "miprov2": {
+        "error": "pt_parameters(\n        program,\n    ...<8 lines>...\n        seed,\n    )\n  File \"/Users/nyimbiodero/src/pjs/tooling/pfct/dspy_spike/.venv/lib/python3.13/site-packages/dspy/teleprompt/mipro_optimizer_v2.py\", line 520, in _optimize_prompt_parameters\n    optuna = _import_optuna()\n  File \"/Users/nyimbiodero/src/pjs/tooling/pfct/dspy_spike/.venv/lib/python3.13/site-packages/dspy/teleprompt/mipro_optimizer_v2.py\", line 33, in _import_optuna\n    raise ImportError(\n    ...<2 lines>...\n    ) from exc\nImportError: MIPROv2 requires optional dependency 'optuna'. Install it with `pip install dspy[optuna]`.\n"
+      },
+      "gepa": {
+        "error": "~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/Users/nyimbiodero/src/pjs/tooling/pfct/dspy_spike/.venv/lib/python3.13/site-packages/dspy/utils/parallelizer.py\", line 228, in _execute_parallel\n    self._report_progress(pbar, results, len(data))\n    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/nyimbiodero/src/pjs/tooling/pfct/dspy_spike/.venv/lib/python3.13/site-packages/dspy/utils/parallelizer.py\", line 281, in _report_progress\n    self._update_progress(pbar, sum(vals), len(vals))\n                                ~~~^^^^^^\nTypeError: unsupported operand type(s) for +: 'int' and 'tuple'\n"
+      }
+    }
+  },
+  "compiled_instructions": {
+    "severity__baseline": {
+      "adjudicate": "Adjudicate a finding's severity from its four axes and evidence strength. Axes: exploitability (anonymous, authenticated, insider, none), data_class (identity, sensitive, operational, public), reversibility (irreversible, recoverable_with_effort, trivially_reversible), blast_radius (platform, tenant, domain, feature). Floors (any one suffices, take the maximum that applies): P0 = anonymous or authenticated exploitation against identity or sensitive data at platform or tenant blast, or identity data with irreversible loss. P1 = authenticated against operational data at tenant blast, insider access to sensitive data, or irreversible loss at domain blast. P2 = insider access to operational data at domain blast, or recoverable-with-effort loss at feature blast. P3 = residual hygiene with trivially reversible effect and no data exposure. Measured blast and damage evidence can raise severity above a floor. Hard cap: P0 requires evidence_strength measured; a P0 combination with weaker evidence is P1. Exploitability none with data loss is still scored on the other axes. Reply with exactly one severity token P0, P1, P2, or P3, and one sentence naming the floor that decided it."
+    },
+    "review__baseline": {
+      "review": "Review a lane excerpt and the gate output for it. Judge substance, not shape: gates already prove headings, counts, and tables. A review ends in verdict pass (no defect found and the checks were close enough to justify that), pass_with_notes (minor weakness named, residual stated), or fail (a placeholder, a missing required element, an unproved claim, or padded filler presented as measurement). Name the single weakest point in weakest_point, quoting or paraphrasing the exact defect (for example a placeholder token, a finding with no verify command, repeated filler sentences, a P0 resting on inferred evidence, a missing self-review). fix_suggestion states the concrete edit that resolves it. Length is not evidence: repeated text is padding, not depth."
+    }
+  },
+  "backtrack_demo": [
+    {
+      "i": 0,
+      "retries": 0,
+      "verdict": "pass_with_notes"
+    },
+    {
+      "i": 1,
+      "retries": 0,
+      "verdict": "fail"
+    },
+    {
+      "i": 2,
+      "retries": 0,
+      "verdict": "fail"
+    },
+    {
+      "i": 3,
+      "retries": 0,
+      "verdict": "fail"
+    },
+    {
+      "i": 4,
+      "retries": 0,
+      "verdict": "fail"
+    },
+    {
+      "i": 5,
+      "retries": 0,
+      "verdict": "fail"
+    },
+    {
+      "i": 6,
+      "retries": 0,
+      "verdict": "fail"
+    },
+    {
+      "i": 7,
+      "retries": 0,
+      "verdict": "fail"
+    }
+  ],
+  "finished_at": "2026-12-10T10-58-23Z"
+}

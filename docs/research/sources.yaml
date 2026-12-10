@@ -400,3 +400,58 @@ sources:
   - Comparing internal quality attributes of LLM-generated and human-written code
     is an empirical question with attribute-level answers, not a blanket verdict in
     either direction.
+- id: src-agentskills-spec
+  title: Agent Skills specification
+  publisher: agentskills.io
+  url: https://agentskills.io/specification
+  fetched: '2026-12-10'
+  tier: T2
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentskills-spec.md
+  raw: docs/research/sources/raw/src-agentskills-spec.html
+  markdown: docs/research/sources/md/src-agentskills-spec.md
+  sha256: a34df85606ecf3a7b6f58c36b0cb1c21876e6450f93f8a647b0e7cc34cbb32f6
+  used_in: []
+  claims:
+  - 'A skill is a folder whose required SKILL.md carries YAML frontmatter (name and
+    description at minimum) plus instructions, loaded through three-stage progressive
+    disclosure: discovery, activation, execution.'
+- id: src-anthropic-effective-agents
+  title: Building effective agents (Anthropic engineering)
+  publisher: Anthropic
+  url: https://www.anthropic.com/engineering/building-effective-agents
+  fetched: '2026-12-10'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-anthropic-effective-agents.md
+  raw: docs/research/sources/raw/src-anthropic-effective-agents.html
+  markdown: docs/research/sources/md/src-anthropic-effective-agents.md
+  sha256: 8584137df2bd73b6fce8f4c71b10f3d5faf0f738730b435d0b8c7c1848c2cc0d
+  used_in: []
+  claims:
+  - Workflows (LLMs routed through predefined code paths) and agents (LLMs dynamically
+    directing their own process) are distinct patterns; effective systems start simple
+    and compose patterns such as prompt chaining, routing, parallelization, and evaluator-optimizer
+    loops.
+- id: src-deepset-harness
+  title: 'Harness Engineering: How to Build Reliable AI Agents'
+  publisher: deepset
+  url: https://www.deepset.ai/blog/harness-engineering
+  fetched: '2026-12-10'
+  tier: T3
+  kind: vendor_blog
+  publisher_sells: false
+  credibility: 0.35
+  archive: docs/research/sources/src-deepset-harness.md
+  raw: docs/research/sources/raw/src-deepset-harness.html
+  markdown: docs/research/sources/md/src-deepset-harness.md
+  sha256: c232513743313db54cefaf81c070c55785290fc6440c0fb17f4a738b3b09816d
+  used_in: []
+  claims:
+  - 'Agent reliability comes from engineering the system around the model: guardrails,
+    context control, and evaluation loops that classify and fix agent failures, not
+    from the model alone.'

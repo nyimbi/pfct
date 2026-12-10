@@ -24,7 +24,7 @@ These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMEN
 6. Score competitors on the eight-criterion rubric. Every candidate cites the sources its score rests on.
 7. Derive three to five core jobs from the README, the OpenAPI tags, or the primary navigation.
 8. Record every unknown with the default you took.
-9. Open the `RUN-LOG.md` run section: model id, harness, kit path, date, and the first failing check if bootstrap stopped you. A later reader must be able to tell which model produced these judgements.
+9. Open the `RUN-LOG.md` run section with its provenance header lines, exactly as the scaffold template lays them out: `model:` (id and endpoint), `routing:` (tier assignment and escalation rule), `prompts:` (`prose` or `compiled(<model-family>)`), plus harness, kit path, date, and the first failing check if bootstrap stopped you. The `verify` gate fails a run record missing any of the three labelled lines.
 
 **Must contain:** every block named in `DOCUMENTS.md` section 1, and at least 1200 non-space characters.
 
@@ -34,7 +34,7 @@ These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMEN
 
 ## 2. Repository inventory
 
-**Deliverable:** `docs/pfct/00-inventory.md`, `docs/pfct/00-inventory.yaml`.
+**Deliverable:** `docs/pfct/00-inventory.md`, `docs/pfct/00-inventory.yaml`, `docs/pfct/00-users.yaml`.
 
 **Question:** how big is this system, where is the weight, and what would a reviewer get wrong by guessing?
 
@@ -54,7 +54,7 @@ These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMEN
 10. Identify the users (`USERS.md`): segments from the authorization model, surfaces, and production distributions (precedence in that file); jobs in progress language tied to real entry points; pains with evidence and strength, or recorded negative searches. Write `00-users.yaml`. A segment with no evidence is not written down, and an inferred job caps every ergonomic claim built on it.
 11. Enumerate the unit taxonomy exhaustively (`DISSECTION.md`, Unit taxonomy): per domain, its modules, each module's components, each component's subcomponents, with paths from enumeration commands. Every file lands in exactly one subcomponent or in `unassigned` with a reason; shared-kernel modules are marked shared, not absorbed into a domain.
 
-**Must contain:** the numbers, the commands, the per-domain dissection (derivation, confidence, tables, dependencies, hotspots), the reconciliation, and a "Coverage implication" sentence stating how many domains Phase 3 must assign.
+**Must contain:** the numbers, the commands, the per-domain dissection (derivation, confidence, tables, dependencies, hotspots, unit taxonomy), the reconciliation, the users artifact (`00-users.yaml`), and a "Coverage implication" sentence stating how many domains Phase 3 must assign.
 
 **Standard:** every figure is reproducible by pasting the command. A total with no command is a rumour.
 
@@ -67,6 +67,8 @@ These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMEN
 **Deliverable:** `docs/pfct/01-controls.md`, `docs/pfct/01-controls.yaml`.
 
 **Question:** which domains look covered and are not?
+
+**Read first:** `DISSECTION.md` (the domain map Phase 0 produced) and `INTAKE.md` Step 2 (stack roots and per-stack idioms).
 
 **Do:**
 
@@ -85,6 +87,8 @@ These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMEN
 **Deliverable:** `docs/pfct/02-prod-evidence.md`, `docs/pfct/evidence/<session>.yaml`.
 
 **Question:** is this data real, and what is dead?
+
+**Read first:** `AGENTS.md` Production access (read-only session rules) and `INTAKE.md` 3.3 to 3.5 (credential handling, read-only verification).
 
 **Do:**
 
@@ -113,11 +117,11 @@ These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMEN
 1. Run the technique's commands. Paste the command and its output into the lane.
 2. Read what the output implies. Where a count is surprising, open one file and confirm the cause.
 3. Write findings only for defects you can prove with a command or a line reference.
-4. Apply the deepening pass to the three highest-severity findings: read the code at `file:line`, then confirm, correct, or deepen.
+4. Apply the deepening pass (`VERIFY.md`): the three highest-severity findings, every P0 among the rest, and one finding drawn at random from the remainder (rank-ordered review alone misses systematic misreads). Read the code at `file:line` plus one hop into callees, then confirm, correct, or deepen.
 5. Read the file end to end and fix what reads as filler. Record it in `## Self-review`.
 6. If you are a lane worker, write only this lane file (and your research note if assigned one). Findings, the source registry, and the git ledger are merged by the orchestrator; a worker that edits them creates the merge conflicts the single-writer rule exists to prevent.
 
-**Must contain:** the technique sections carrying real output, at least four recorded commands, findings with exact fixes, and the self-review.
+**Must contain:** the technique sections carrying real output, the Unit registry, at least four recorded commands, findings with exact fixes, a Deepening pass record, and the self-review.
 
 **Standard:** the lane answers its question in one sentence before the tables. If the reader cannot say what the technique revealed, the lane failed.
 
@@ -128,6 +132,8 @@ These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMEN
 **Deliverable:** `docs/pfct/NN-<domain>.md`.
 
 **Question:** what must a product in this domain do that this platform cannot, and what should be built first?
+
+**Read first:** `DISSECTION.md` (your domain assignment, unit taxonomy, and component map), `LANES.md` (your lane's required sections), `USERS.md`, `CAPABILITY.md`, and `schemas/lane-exemplar.example.md` for the depth standard.
 
 **Do:**
 
@@ -149,7 +155,7 @@ These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMEN
 16. Open the lane with its `### Unit registry` copied from the dissection: every module, component, and subcomponent this lane is accountable for, with paths. Every row of the file-by-file table names its component from this registry; a file in no registry row is out of scope by accident.
 17. Write the lane's research note and its sibling `SYNTHESIS.md` (`DEEP-RESEARCH.md`, The synthesis document): the domain's theory, history, and SOTA frontier synthesised for consumption by other lanes, with implications per component, not only an audit trail of searches.
 
-**Must contain:** the twenty requirements (each with a source tag), the prod evidence table, the UI/UX analysis, findings with exact fixes, the nine research subsections including innovation analysis, the file-by-file table covering every in-scope file, and the self-review.
+**Must contain:** the twenty requirements (each with a source tag), the prod evidence table, the UI/UX analysis, theoretical underpinnings with a conformance table, architecture and control-flow diagrams with rendered SVGs, findings with exact fixes, the ten research subsections including innovation and AI-native analyses, the file-by-file table covering every in-scope file, a Deepening pass record, and the self-review.
 
 **Standard:** the twenty requirements could not have been written without opening a source. The gap analysis distinguishes what to build from what a naive reviewer would rebuild.
 
@@ -188,6 +194,8 @@ These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMEN
 
 **Question:** what does this document actually say, in the passage that settles it?
 
+**Read first:** `RESEARCH.md` section 4 (the archive protocol and extract format).
+
 **Do:**
 
 1. Fetch once. Store the bytes.
@@ -207,6 +215,8 @@ These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMEN
 **Deliverable:** `docs/pfct/capability-model.yaml`.
 
 **Question:** where is the market ahead of this platform, by how much, and where can it get ahead?
+
+**Read first:** `CAPABILITY.md` in full and `DOCUMENTS.md` section 4.
 
 **Do:**
 
@@ -230,10 +240,12 @@ These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMEN
 
 **Question:** what is broken, provably, and what command proves it?
 
+**Read first:** `schemas/findings.example.yaml`, `AGENTS.md` (Evidence, Pre-verification, Severity), and `VERIFY.md` (substance rule).
+
 **Do:**
 
 1. Run each `verify_cmd` before writing the finding. If it does not confirm the defect, do not write it; log the rejection.
-2. Record the four axes and map them to a severity.
+2. Record the four axes and map them to a severity using the floors in `AGENTS.md` (Severity), capped by evidence strength.
 3. Name the exact fix: a file path or a database object.
 4. Record the evidence ids that support it.
 5. After execution, update `status` and append `history` for every finding the work closed.
@@ -250,6 +262,8 @@ These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMEN
 
 **Question:** what must a junior engineer not have to decide?
 
+**Read first:** `PLAN.md` (depth contract and item-file table) and `schemas/plan-item.example.md`.
+
 **Do:**
 
 1. Write the context from the finding and the evidence.
@@ -259,9 +273,9 @@ These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMEN
 5. Write the interfaces verbatim: types, signatures, DDL.
 6. Name the algorithm and its complexity, with a source.
 7. Write the ordered steps, then the exact tests with expected values, then the rollback.
-8. Write the acceptance command.
+8. Write the acceptance command, identical to the item's `exit_test` in `plan.yaml` (the gate checks containment).
 
-**Must contain:** ten sections, 3000 non-space characters minimum, two decisions minimum, no open-question phrase.
+**Must contain:** ten sections, 3000 non-space characters minimum, two decisions minimum, no open-question phrase, Context citing the item's findings or capabilities, and Acceptance containing the `exit_test`.
 
 **Standard:** read it as the implementer. List what you would still have to guess. If the list is not empty, the item is not done.
 
@@ -271,7 +285,9 @@ These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMEN
 
 **Deliverable:** `docs/pfct/99-roadmap.md`, `docs/pfct/README.md`.
 
-**Question:** if the team has four weeks, what ships first, what waits, and what do you refuse to do?
+**Question:** if the team has four weeks, what ships first, what waits, and what do you refuse to do? (Sequencing is ordering, not deferral: everything needed is planned.)
+
+**Read first:** `DOCUMENTS.md` section 6 and `RUNBOOK.md` Report quality.
 
 **Do:**
 
@@ -298,7 +314,7 @@ These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMEN
 
 1. Read the artifact end to end.
 2. Name what was wrong, thin, or uncertain. At least one thing.
-3. Fix it, or file it as a finding with the reason it waits.
+3. Fix it, or file it as a planned finding (deferral is not a disposition at any severity).
 4. Re-run the phase gate.
 5. Record: what you checked, what you found, what you fixed, what remains.
 6. For any P0, any `leads` claim, and the competitor selection: re-derive the judgement from the evidence before reading your own conclusion. Where the re-derivation disagrees, the review found something; record both answers and which one survived, and why.
@@ -352,7 +368,7 @@ These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMEN
 7. Commit with `pfct(<id>): <title>`, touching only declared files, and append the sha to `git.yaml`.
 8. Set the item `done` with the commit and the exit output.
 
-**Must contain:** a passing exit test, a diff scoped to the item, and a todo entry with the commit and output.
+**Must contain:** a passing exit test, a diff scoped to the item, and a todo entry with the commit, exit output, and `quality_output`.
 
 **Standard:** the diff reads like the surrounding code, and a reviewer can trace every line back to a step in the item.
 
@@ -363,6 +379,8 @@ These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMEN
 **Deliverable:** `docs/plans/pfct/execution/report.md`, the updated `findings.yaml`, and a truthful completion report.
 
 **Question:** did the work actually fix the defect, and did it break anything else?
+
+**Read first:** `EXECUTION.md` (Quality gates per item, AI slop) — validation is that table executed.
 
 **Do:**
 
@@ -386,6 +404,8 @@ These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMEN
 
 **Question:** what should exist once, what should each domain own, and where does this platform hurt to change?
 
+**Read first:** `DISSECTION.md` (Platform composition) and the Phase 6 entries in `DOCUMENTS.md`.
+
 **Do:**
 
 1. Draw the platform graph as mermaid from the Phase 0 dependency edges (not from memory of the lanes), and render `90-platform.svg`.
@@ -399,3 +419,25 @@ These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMEN
 **Standard:** a reader can see the platform whole, see what is duplicated and what was decided about it, and see which part to fix first when maintenance cost is the question.
 
 **Do not:** merge capabilities by name similarity alone (the `verify` gate flags it, and so should you), extract a service nobody consumes, or let the diagram drift from the Phase 0 edges without recording why.
+
+## 18. Lane plan (Phase 3)
+
+**Deliverable:** `docs/pfct/03-lanes.yaml`, `docs/pfct/03-lanes.md`.
+
+**Question:** given the dissection, which reviewable parts exist, how risky is each, and what coverage does each get?
+
+**Read first:** `DISSECTION.md` (derivation ladder, unit taxonomy, Phase 3 scoring bands, batching and escalation rules) and `LANES.md` (lane numbering and coverage semantics).
+
+**Do:**
+
+1. Score every dissected domain into the four bands (sensitivity from data classes and `config/sensitivity.yaml` overrides, user_impact from `00-users.yaml` core-job entries, mutation weight from Phase 0 counts, liveness weight from Phase 2 evidence). `risk_score` is their sum; the gate recomputes it.
+2. Assign coverage by the documented thresholds (deep, standard, inventory-only), one lane per deep domain, batching only non-deep domains (at most five, never mixing sensitivity >= 30 with public-only), naming batched lanes for their first member.
+3. Assign contiguous lane numbers from 20. Anything the 40 slots cannot hold after batching goes in `deferred:` with a reason and a coverage-debt entry; it does not silently vanish.
+4. Run the escalation sample before any lane file is written: one mutating handler from the highest-churn inventory-only domain and one from the highest-mutating batched member, checked against their scored sensitivity. A contradiction reassigns that domain now, while renumbering is still free.
+5. Write `03-lanes.md` as the reasoning surface: per-domain scores with sources, batching composition, deferred domains, sample results. The YAML is the contract; the Markdown is why.
+
+**Must contain:** `cross_cutting` listing all ten lanes, domain rows with risk components summing to `risk_score`, closed-set coverage, `domains` per lane, `deferred` with reasons, and the escalation sample record.
+
+**Standard:** every inventory domain is assigned or deferred on the record the gate can check, and a reader can recompute any lane's coverage from its four bands without trusting the author.
+
+**Do not:** freehand a lane's risk total, batch a deep-eligible domain to save effort, or skip the escalation sample because the scores look obvious.

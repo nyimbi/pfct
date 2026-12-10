@@ -82,12 +82,12 @@ Stage 3 is the only stage that edits source. Read `$KIT/EXECUTION.md` before it,
 
 - `pfct_check.py --root "$REPO" all` exits 0.
 - `$REPO/docs/pfct/_complete` exists.
-- `$REPO/docs/plans/pfct/plan.yaml` exists, and every P0 and P1 finding has a plan item.
+- `$REPO/docs/plans/pfct/plan.yaml` exists, and every finding that needs development has a plan item (all severities; `fixed`/`disputed`/`unverifiable` exempt by status with evidence).
 - Every plan item has `items/<id>.md` with closed decisions and an executable acceptance test.
-- `pfct_check.py capability` exits 0: every differentiating capability has a frontier with an archived source, all sixteen hygiene and management clusters are modelled, and every critical, table_stakes and differentiating capability (plus any hygiene or management capability below parity) reaches a plan item or a finding.
+- `pfct_check.py capability` exits 0: every differentiating capability has a frontier with an archived source, all sixteen hygiene and management clusters are modelled, and every critical, table_stakes and differentiating capability (plus any hygiene or management capability below parity and any optional capability below frontier/beyond) reaches a plan item or a finding.
 - `pfct_check.py plans --strict` exits 0 after rationalization, with no source change in the tree.
 - Every done item's commit touches only the files that item declared.
-- `pfct_check.py execution` exits 0, and every todo entry is `done` or `blocked` with a reason.
+- `pfct_check.py execution` exits 0, and every todo entry is terminal: `done`, or `blocked`/`skipped` with a reason.
 - `pfct_check.py commits` exits 0: every checkpoint has a ledger entry, and every message follows the convention.
 - `$REPO/docs/pfct/99-completion-report.yaml` has `result: complete` or `complete_with_degradation`.
 
@@ -95,27 +95,27 @@ Anything less is an incomplete run. Say which check failed and why; do not repor
 
 ### What you write
 
-Stages 1 and 2: only under `$REPO/docs/pfct/` and `$REPO/docs/plans/pfct/`. No source edits, no config. Commit at each checkpoint in `$KIT/GIT.md`.
+Stages 1 and 2: only under `$REPO/docs/pfct/`, `$REPO/docs/research/`, and `$REPO/docs/plans/pfct/`. No source edits, no config. Commit at each checkpoint in `$KIT/GIT.md`.
 
 Stage 3: source edits are permitted, but only the files named in each item's `## Files touched`, only on branch `pfct/<run-id>`, and only through a commit per item. `$KIT/EXECUTION.md` bounds this. Nothing outside the plan gets touched.
 
 In every stage, no migrations that are already applied, no dependency upgrades not named in an item, and no AI attribution in commits.
 
-The fingerprint ignores both roots:
+The fingerprint ignores all three roots. Changed paths outside them are compared against the intake baseline by `plans`; a non-zero count at intake is pre-existing dirt, recorded, not fatal:
 
 ```bash
-git status --porcelain | grep -vE '^.. docs/(pfct|plans/pfct)/' | wc -l   # must print 0
+git status --porcelain | grep -vE '^.. docs/(pfct|plans/pfct|research)/' | wc -l
 ```
 
 ### What you report
 
-1. Verdict: complete, complete_with_degradation, or failed at phase N.
-2. Counts by severity and by status, from `findings.yaml`.
-5. Every P0, with ID and one line.
-6. Coverage debt, with the reason for each entry.
-7. The top three items from `99-roadmap.md`.
-8. Execution: items done, blocked, commits, and the reason for each blocked item.
-9. Anything in `disclosures.md`, first.
+1. Anything in `disclosures.md`, first.
+2. Verdict: complete, complete_with_degradation, or failed at phase N.
+3. Counts by severity and by status, from `findings.yaml`.
+4. Every P0, with ID and one line.
+5. Coverage debt, with the reason for each entry.
+6. The top three items from `99-roadmap.md`.
+7. Execution: items done, blocked, skipped, commits, and the reason for each blocked or skipped item.
 
 ---
 

@@ -117,7 +117,7 @@ If the operator pre-seeded the tree, use what is there rather than overwriting i
 - Read-only SSH: `systemctl status`, `systemctl list-units`, `systemctl list-timers`, `systemctl cat`, `crontab -l`, `ls /etc/cron.d`, `journalctl --no-pager -n N`.
 - Read-only remote inspection on the deployed host: `sed -n`, `head`, `grep`, `test -r` against an `EnvironmentFile` or a deploy path, and read-only `psql` over the same SSH session. The credential is read and used on the host; it never crosses the wire and never lands in an artifact.
 
-Everything else is forbidden. In particular: no `git checkout`, `switch`, `stash`, `reset`, `rebase`, `merge`, or `push --force`; no push at all unless `config/git.yaml` enables it; no `INSERT`, `UPDATE`, `DELETE`, `CREATE`, `ALTER`, `DROP`, or `COPY` against the deployed instance (a local `pfct_test_` database is yours to create, migrate, and drop); no writes to object storage, queues, caches, or configuration on the deployed instance; no package installation; no Docker: never `docker run`, `docker compose up`, `docker build`, or any container start for any purpose; no write to a fleet service outside a `pfct-<run-id>` prefix, and no edit to an existing realm, client, user, role, policy, or relationship; no edits to source, tests, migrations, manifests, lockfiles, or CI configuration.
+Everything else is forbidden. In particular: no `git checkout` or `switch` except creating `pfct/<run-id>` at intake (`git checkout -b` / `git switch -c`), no `stash`, `reset`, `rebase`, `merge`, or `push --force`; no push at all unless `config/git.yaml` enables it; no `INSERT`, `UPDATE`, `DELETE`, `CREATE`, `ALTER`, `DROP`, or `COPY` against the deployed instance (a local `pfct_test_` database is yours to create, migrate, and drop); no writes to object storage, queues, caches, or configuration on the deployed instance; no package installation; no Docker: never `docker run`, `docker compose up`, `docker build`, or any container start for any purpose; no write to a fleet service outside a `pfct-<run-id>` prefix, and no edit to an existing realm, client, user, role, policy, or relationship; no edits to source, tests, migrations, manifests, lockfiles, or CI configuration.
 
 If a required measurement needs a forbidden command, that is a coverage gap, not a reason to break the rule. Record it in `coverage-debt.md`.
 
@@ -189,6 +189,16 @@ PFCT execution is itself an AI system, and it is designed like one. The protocol
 **Evaluation loop.** Gate outcomes are the metric the prompts are tuned against, whether by human revision or offline compilation. A lane that fails its gates twice, a finding class that keeps escaping review, or a prompt that produces shape without substance is a prompt defect: record it in `RUN-LOG.md`, revise the prompt (or queue recompilation), and continue on the current best form. The kit's own findings register (`$KIT/docs/findings.md`) is where prompt-level defects found across runs accumulate.
 
 Provenance is enforced, not aspirational: the `RUN-LOG.md` run header carries `model:`, `routing:`, and `prompts:` lines, and `pfct_check.py verify` fails a run record without them. A run that cannot say which model judged, how work was routed, and which prompts were used cannot be compared with any other run, and uncomparable runs cannot improve.
+
+## Harness design
+
+PFCT is a harness distribution, designed as one (`docs/research/agentic-harness-skill-design/`):
+
+- **Deterministic kernel.** `pfct_check.py` is the control plane: one CLI, subcommands per gate, identical semantics in text and `--json` modes (structured `passed_checks`/`failures`/`advisories` for harnesses that consume results mechanically; exit codes unchanged). The agent loop never grades its own homework where the kernel can.
+- **Workflow first, agents inside it.** Stages, gates, and checkpoints are predefined code paths (workflows); LLM judgement operates inside them at the points `VERIFY.md` names. Add an autonomous loop only where the path cannot be predefined, and bound it with retries and markers.
+- **Skill entry point.** `skills/pfct/SKILL.md` is the discoverable front door (Agent Skills format: trigger-rich frontmatter, progressive disclosure, references by path). Harnesses that support skills surface PFCT on matching requests; the skill body intentionally duplicates nothing, it routes to `prompt.md` and the kit documents.
+- **State and observability.** Markers, ledgers, `RUN-LOG.md` provenance, and per-phase reviews are the harness's state machine and telemetry. Known gap, named rather than hidden: per-lane token spend and routing accuracy are not yet recorded anywhere, so routing economics are designed but not yet calibrated from run data.
+- **Evaluation of the harness itself.** Kit tests run the gates against synthetic trees including failure modes; gate outcomes in real runs feed prompt revision or recompilation (the AI-native execution evaluation loop above). A harness change without a regression test is an unmeasured prompt change.
 
 ## Re-runs
 

@@ -91,3 +91,18 @@ findings:
     sources: [src-slopcodebench, src-ai-code-study]
     strength: reported
     status: supported
+  - id: KC-19
+    statement: "Agent Skills are loaded by three-stage progressive disclosure (discovery of name/description, activation on match, execution), with SKILL.md frontmatter name and description as the required minimum"
+    sources: [src-agentskills-spec]
+    strength: reported
+    status: supported
+  - id: KC-20
+    statement: "Workflows (predefined code paths through LLMs) and agents (LLMs directing their own process and tool use) are distinct patterns; effective systems start with the simplest composition that works"
+    sources: [src-anthropic-effective-agents]
+    strength: reported
+    status: supported
+  - id: KC-21
+    statement: "Agent reliability comes from engineering the harness around the model (guardrails, context control, evaluation and failure classification), not from the model alone"
+    sources: [src-deepset-harness, src-harness-effect]
+    strength: reported
+    status: supported

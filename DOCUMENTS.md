@@ -80,6 +80,18 @@ Anti-pattern: "Measured in this run: see Scope counts above", which is what lane
 
 Gate: `lanes`.
 
+### `docs/pfct/03-lanes.yaml` and `03-lanes.md`
+
+Phase 3. The lane plan: how the dissection becomes reviewable parts.
+
+Must contain: `cross_cutting` (all ten), domain rows with the four risk components summing to `risk_score`, closed-set `coverage`, `domains` per lane, `deferred` with reasons; the Markdown carries scoring sources, batching composition, and the escalation sample record.
+
+Strong: a reader can recompute any lane's coverage from its bands and see why the sample did or did not escalate a domain.
+
+Anti-pattern: a lane list with totals nobody can recompute, or domains that vanish between inventory and assignment.
+
+Gate: `phases` (phase 3, including assigned-or-deferred reconciliation against `00-inventory.yaml`).
+
 ### `docs/pfct/NN-<domain>.md`, domain
 
 Phase 5. One per lane assigned in `03-lanes.yaml`.

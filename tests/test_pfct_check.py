@@ -4,6 +4,7 @@ Run: python3 -m unittest discover -s tests -v
 """
 
 import importlib.util
+import json
 import os
 import re
 import shutil
@@ -1552,6 +1553,89 @@ class BootstrapIdentityTest(unittest.TestCase):
 		self.git_config("config", "user.name", "Human")
 		self.assertFalse(checker.ensure_git_identity(self.repo))
 		self.assertEqual(self.git_config("config", "user.email"), "human@example.com")
+
+
+
+
+class PromptBundleTest(unittest.TestCase):
+	"""The prompt bundle (prompt.md + PROMPTS.md + AGENTS.md) must not contradict the gates."""
+
+	def read(self, relpath):
+		with open(os.path.join(KIT, relpath), encoding="utf-8") as fh:
+			return fh.read()
+
+	def test_prompt_write_roots_include_research(self):
+		self.assertIn("$REPO/docs/research", self.read("prompt.md"))
+
+	def test_prompt_fingerprint_excludes_research(self):
+		self.assertIn("docs/(pfct|plans/pfct|research)/", self.read("prompt.md"))
+
+	def test_definition_of_done_covers_every_needed_finding(self):
+		body = self.read("prompt.md")
+		self.assertNotIn("every P0 and P1 finding has a plan item", body)
+		self.assertIn("every finding that needs development", body)
+
+	def test_report_list_is_sequential_with_disclosures_first(self):
+		body = self.read("prompt.md")
+		self.assertIn("1. Anything in `disclosures.md`", body)
+		self.assertNotIn("\n5. Every P0", body)
+
+	def test_branch_creation_permitted_in_agents(self):
+		self.assertIn("checkout -b", self.read("AGENTS.md"))
+
+	def test_phase3_lane_plan_brief_exists(self):
+		self.assertIn("## 18. Lane plan", self.read("PROMPTS.md"))
+
+	def test_deepening_selection_matches_verify(self):
+		self.assertIn("drawn at random", self.read("PROMPTS.md"))
+
+	def test_skill_packaging_exists(self):
+		body = self.read("skills/pfct/SKILL.md")
+		self.assertIn("name: pfct", body)
+		self.assertIn("description:", body)
+		self.assertIn("PFCT", body)
+		self.assertLess(len(body.splitlines()), 500)
+
+	def test_skill_points_at_kit_documents(self):
+		body = self.read("skills/pfct/SKILL.md")
+		self.assertIn("prompt.md", body)
+		self.assertIn("pfct_check.py", body)
+
+	def test_inventory_brief_delivers_users_artifact(self):
+		body = self.read("PROMPTS.md")
+		section2 = body.split("## 2. Repository inventory", 1)[1].split("## 3.", 1)[0]
+		self.assertIn("00-users.yaml", section2.split("**Do:**")[0])
+
+
+
+
+class JsonOutputTest(unittest.TestCase):
+	def setUp(self):
+		self.tmp = tempfile.mkdtemp(prefix="pfct-json-")
+		self.addCleanup(shutil.rmtree, self.tmp, True)
+		subprocess.run(["git", "init", "-q", self.tmp], check=True)
+		shutil.copytree(os.path.join(KIT, "scaffold", "docs"),
+						os.path.join(self.tmp, "docs"), dirs_exist_ok=True)
+
+	def run_checker(self, *args):
+		return subprocess.run(
+			[sys.executable, CHECKER, "--root", self.tmp, *args],
+			capture_output=True, text=True, timeout=120)
+
+	def test_json_verify_passes_structured(self):
+		proc = self.run_checker("--json", "verify")
+		self.assertEqual(proc.returncode, 0, proc.stderr)
+		payload = json.loads(proc.stdout)
+		self.assertEqual(payload["command"], "verify")
+		self.assertEqual(payload["failures"], [])
+		self.assertIn("passed_checks", payload)
+
+	def test_json_lanes_reports_failures_structured(self):
+		proc = self.run_checker("--json", "lanes")
+		self.assertEqual(proc.returncode, 1, proc.stderr)
+		payload = json.loads(proc.stdout)
+		self.assertTrue(payload["failures"])
+		self.assertTrue(all(isinstance(f, str) for f in payload["failures"]))
 
 
 if __name__ == "__main__":
