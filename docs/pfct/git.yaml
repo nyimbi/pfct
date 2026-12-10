@@ -21,3 +21,5 @@ runs:
     sha: bbee0902fd2c34ba5f57af063c7f9f9550197d64
   - point: phase-7
     sha: f2d5a15c480566a3eddb240eb8b78b920e75203e
+  - point: plan
+    sha: 4252fa72192c5ae64e80b063015d25de95893cd9
