@@ -16,7 +16,7 @@ Measurements do not need research. Assertions about the world do.
 | "WCAG 2.2 AA requires 4.5:1 for body text" | yes, archived |
 | "This capability is absent from the market" | yes, and a recorded negative search |
 
-Skip where the requirement is already established by an earlier lane in the same run; cite the lane instead of re-researching.
+Skip where the requirement is already established by an earlier lane in the same run; cite the lane instead of re-researching. The same rule applies across runs and to the repository's own prior research: an archived source in `docs/research/sources.yaml` (from development-time research or a prior PFCT run) is reused by id after sha256 verification, and a prior in-repo document is cited by path and locator with kind `repo`, strength `reported` until re-verified against current code. Refetching what the archive already holds is waste; trusting it without the sha/date check is credulity.
 
 ## 2. Where it is persisted
 

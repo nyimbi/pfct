@@ -1763,5 +1763,66 @@ class StaleLaneTest(unittest.TestCase):
 		self.assertFalse([f for f in failures_about(report, "stale lane file") if "20-billing" in f])
 
 
+
+
+class IntakePriorResearchTest(unittest.TestCase):
+	def setUp(self):
+		self.tmp = tempfile.mkdtemp(prefix="pfct-prior-")
+		self.addCleanup(shutil.rmtree, self.tmp, True)
+		_wt(self.tmp, "docs/pfct/coverage-debt.md", "# Coverage debt\n\nstandard coverage\n")
+		os.makedirs(os.path.join(self.tmp, "docs/research/prior-audit"), exist_ok=True)
+		_wt(self.tmp, "docs/research/prior-audit/README.md", "# Prior audit\n")
+
+	def build(self, prior):
+		doc = {
+			"schema_version": 1,
+			"completed_at": "2026-12-10T00:00:00Z",
+			"stack": {"id": "nextjs", "confidence": "measured"},
+			"constraints": {"source": "inferred"},
+			"credentials": {"status": "absent", "source": "", "attempts": []},
+			"market": {"category": "c", "buyer": "b", "job": "j", "deployment": "d", "source": "s"},
+			"competitors": {"selection_rule": "", "selected": [], "candidates": []},
+			"research": {"search_lanes": []},
+			"core_jobs": [{"id": "J-1", "name": "n", "entry": "e"}],
+			"thresholds": {"source": "defaults"},
+			"unknowns": [],
+			"git_baseline": "a" * 64,
+			"git_dirty": [],
+		}
+		if prior is not None:
+			doc["prior_research"] = prior
+		_wy(self.tmp, "docs/pfct/intake.yaml", doc)
+
+	def run_intake(self):
+		report = checker.Report(self.tmp)
+		checker.check_intake(report)
+		return report
+
+	def valid_prior(self):
+		return {"searched_paths": ["docs/research", "docs/adrs"],
+				"topics": [{"path": "docs/research/prior-audit", "kind": "audit",
+							"use": "landscape refresh baseline and lane evidence"}]}
+
+	def test_valid_prior_research_passes(self):
+		self.build(self.valid_prior())
+		self.assertEqual(failures_about(self.run_intake(), "prior_research"), [])
+
+	def test_missing_prior_research_key_fails(self):
+		self.build(None)
+		self.assertTrue(failures_about(self.run_intake(), "prior_research"))
+
+	def test_topic_path_must_exist(self):
+		prior = self.valid_prior()
+		prior["topics"][0]["path"] = "docs/research/does-not-exist"
+		self.build(prior)
+		self.assertTrue(failures_about(self.run_intake(), "does-not-exist"))
+
+	def test_searched_paths_must_be_recorded(self):
+		prior = self.valid_prior()
+		prior["searched_paths"] = []
+		self.build(prior)
+		self.assertTrue(failures_about(self.run_intake(), "searched_paths"))
+
+
 if __name__ == "__main__":
 	unittest.main()

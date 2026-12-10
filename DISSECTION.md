@@ -19,7 +19,7 @@ Derive domains by the first rung that yields a defensible partition. Record, per
 
 | Rung | Signal | How |
 |---|---|---|
-| 1 | Explicit bounded modules | Top-level packages/directories named for a business capability that contain their own routes and models (`apps/<service>`, `src/<domain>/`, `modules/<domain>/`). Evidence: directory listing plus handler count inside it. |
+| 1 | Explicit bounded modules | Top-level packages/directories named for a business capability that contain their own routes and models (`apps/<service>`, `src/<domain>/`, `modules/<domain>/`). Evidence: directory listing plus handler count inside it. ADRs or architecture docs naming bounded contexts (intake `prior_research`) count as rung-1 evidence when present. |
 | 2 | Route resource grouping | Normalize every route path (strip the API prefix, a version segment such as `v1`, and a locale segment), then group by resource root. Merge aliases (singular/plural, old/new prefix) only with evidence: same handler directory, same table, or a redirect route. Record every merge in the narrative. |
 | 3 | Data ownership | Assign each table to the domain that owns its schema, holds its foreign keys, or is its sole writer in code. A table written by two domains is **shared**: name it in both domains' narrative, assign it to neither one's `tables` list silently. |
 | 4 | UI reconciliation | Group UI routes by navigation/feature area and reconcile names to API domains and to the segments and jobs in `00-users.yaml` (`USERS.md`). A UI-only area becomes a domain marked `ui_only` in its derivation; do not force it into an API domain by name similarity. |

@@ -264,6 +264,16 @@ If `pass`, a `.env` file, or a compose file reveals a credential that is also co
 
 Read `docs/pfct/config/CONSTRAINTS.md` if present; otherwise infer from the repository and record `source: inferred`. Either way, `intake.yaml` carries the constraint list so later phases do not re-derive it.
 
+## Prior research inventory (before Step 5)
+
+Platforms arrive with research already done: competitive landscapes, ADRs, architecture assessments, prior audits in `docs/research/`, `docs/adrs/`, `docs/architecture/`. Re-deriving all of it wastes tokens and, worse, silently contradicts recorded decisions. Before the landscape is researched afresh, inventory what exists:
+
+1. Search, in this order: `docs/research/` (topic folders, `sources.yaml`, prior lane notes from earlier runs), `docs/adrs/`, `docs/architecture/`, then `docs/*research*`, `docs/*audit*`, `docs/*assessment*` at the docs root. Record every path searched in `prior_research.searched_paths`, including paths that do not exist.
+2. For each prior topic found, record `{path, kind (research|adr|audit|report|other), use}` in `prior_research.topics`: which lanes, sub-questions, or decisions it informs, or `background only` when it is inventoried but not relied on. The `intake` gate requires the block, the searched paths, and that every listed path exists.
+3. Bootstrap's scaffold copy is `--ignore-existing` by design: prior research survives seeding untouched. A prior `docs/research/sources.yaml` is a source cache, not a form to regenerate: reuse its entries by id after sha256 verification (the `research` gate checks them), and refetch only what is stale (its `fetched` date is old relative to the claim's sensitivity) or dead, recording the refresh decision in the new note's Decisions.
+
+Epistemic status: prior research is *evidence with provenance*, not findings. A prior audit's conclusion about this codebase is a lead to re-verify against current code (systems drift; the prior run may predate large changes), while its *sources* (archived competitor docs, standards read at the time) remain reusable evidence after sha and date checks. Cite prior in-repo research by path and locator with kind `repo` when a lane relies on it, strength `reported` until re-verified. ADRs naming bounded contexts are rung-1 evidence for `DISSECTION.md` domain derivation.
+
 ## Step 5. Competitive landscape (deep research)
 
 Record search availability before using it, in `intake.yaml`:

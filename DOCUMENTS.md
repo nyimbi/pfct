@@ -10,7 +10,7 @@ Common to all of them: a section states, it does not point. "See above" is a def
 
 Produced by intake, before Phase 0. The record of every decision the run made about its own inputs.
 
-Must contain: `stack` with evidence, `constraints` with source, `credentials` with the rung and no secret, `market` (category, buyer, job, deployment, source), `competitors` with scored candidates and the sources each rests on, `research` with search lanes and the note path, `core_jobs`, `thresholds`, `unknowns`, `git_baseline`, `git_dirty`, and `fleet_services` when the platform uses one.
+Must contain: `stack` with evidence, `constraints` with source, `credentials` with the rung and no secret, `market` (category, buyer, job, deployment, source), `competitors` with scored candidates and the sources each rests on, `research` with search lanes and the note path, `prior_research` (searched paths and inventoried topics with kind and use), `core_jobs`, `thresholds`, `unknowns`, `git_baseline`, `git_dirty`, and `fleet_services` when the platform uses one.
 
 Strong: every field names where it came from. `stack.evidence` quotes the manifest line. `credentials.attempts` lists what was tried and what each returned. `unknowns` carries the default taken.
 

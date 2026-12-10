@@ -46,6 +46,7 @@ The capability matrix in stage 8 answers row three. A landscape with no matrix h
 
 Write the plan first, because criteria chosen after the results are rationalisation.
 
+- **Prior corpus first.** Read `intake.yaml` `prior_research.topics` mapped to these sub-questions before issuing any query. Reuse archived sources by id after sha256 verification; refresh only stale or dead ones, recording each reuse/refresh decision in the note's Decisions. A prior landscape is a starting hypothesis to re-verify, never a conclusion to copy.
 - **Source classes** per sub-question. At minimum: one analyst or review platform, one vendor primary source per candidate, one regulatory or standards body, one press or OSS source. A class that yields nothing is recorded as a negative result.
 - **Boolean queries**, one line each, with the engine named.
 - **Inclusion criteria**: serves this buyer, this job, this deployment, still sold, public evidence exists.

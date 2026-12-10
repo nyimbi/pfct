@@ -943,7 +943,7 @@ def check_intake(r):
 	if not d:
 		return
 	need = {"schema_version", "completed_at", "stack", "constraints", "credentials",
-		"market", "competitors", "core_jobs", "thresholds", "unknowns"}
+		"market", "competitors", "core_jobs", "thresholds", "unknowns", "prior_research"}
 	missing = need - set(d)
 	r.ok(not missing, "intake", f"intake.yaml missing {sorted(missing)}")
 
@@ -1205,6 +1205,30 @@ def check_intake(r):
 		r.ok(bool(u.get("default_taken")), "intake",
 			f"unknown {u.get('id')} records no default taken")
 
+	prior = d.get("prior_research")
+	r.ok(isinstance(prior, dict), "intake",
+		"prior_research must be a mapping inventorying pre-existing research (INTAKE.md, Prior research); "
+		"an empty topics list with recorded searched_paths is the honest no-corpus case")
+	if isinstance(prior, dict):
+		searched = prior.get("searched_paths") or []
+		r.ok(isinstance(searched, list) and len(searched) >= 1, "intake",
+			"prior_research.searched_paths must list where prior research was looked for "
+			"(docs/research, docs/adrs, docs/architecture, ...)")
+		topics = prior.get("topics") or []
+		r.ok(isinstance(topics, list), "intake", "prior_research.topics must be a list")
+		for topic in topics if isinstance(topics, list) else []:
+			if not isinstance(topic, dict):
+				r.ok(False, "intake", "prior_research topic is not a mapping with path/kind/use")
+				continue
+			tpath = topic.get("path")
+			exists = bool(tpath) and (os.path.isfile(os.path.join(r.root, str(tpath)))
+									  or os.path.isdir(os.path.join(r.root, str(tpath))))
+			r.ok(exists, "intake",
+				f"prior_research topic {tpath!r} does not exist in the repository")
+			r.ok(bool(str(topic.get("kind") or "").strip()), "intake",
+				f"prior_research topic {tpath!r} has no kind (research|adr|audit|report|other)")
+			r.ok(bool(str(topic.get("use") or "").strip()), "intake",
+				f"prior_research topic {tpath!r} has no use statement (which lanes or decisions it informs, or background only)")
 	rpath = P(r.root, "REQUESTS.md")
 	if os.path.isfile(rpath):
 		for i, line in enumerate(text(rpath).splitlines(), 1):

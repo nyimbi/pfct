@@ -32,7 +32,7 @@ credentials:
   host: db.internal
   database: appdb
   # Rungs, in fallback order: pass, remote_env, env, kit, repo, platform,
-  # container, local, ci. Only the ones actually tried are listed, in order.
+  # local, ci. Only the ones actually tried are listed, in order.
   attempts:
     - {rung: pass, entry: "work/example/db", status: ok}
 
@@ -86,6 +86,13 @@ research:
     - {lane: native, status: ok}
     - {lane: ollama, status: failed, reason: "404 from the local endpoint"}
     - {lane: corpus, status: ok}
+
+prior_research:
+  searched_paths: [docs/research, docs/adrs, docs/architecture]
+  topics:
+    - path: docs/research/competitive-landscape
+      kind: research
+      use: "landscape refresh baseline; archived sources reused by id after sha checks"
 
 thresholds:
   source: defaults

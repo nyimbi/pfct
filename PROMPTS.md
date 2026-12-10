@@ -20,11 +20,12 @@ These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMEN
 2. Resolve the stack by the detection ladder, then by the framework fingerprints. Record the file and line that proved it.
 3. Walk the credential ladder in order. Record every rung tried, its status, and the reason. Never write a secret, and never pass a URL containing one as an argument: `psql` echoes options in errors. Use `PG*` variables in a subshell with `psql -w`.
 4. Probe search lanes with one real query each. Record `ok`, `failed`, or `absent`, with the error.
-5. Frame the market: category, buyer, job, deployment model. Each with a source.
-6. Score competitors on the eight-criterion rubric. Every candidate cites the sources its score rests on.
-7. Derive three to five core jobs from the README, the OpenAPI tags, or the primary navigation.
-8. Record every unknown with the default you took.
-9. Open the `RUN-LOG.md` run section with its provenance header lines, exactly as the scaffold template lays them out: `model:` (id and endpoint), `routing:` (tier assignment and escalation rule), `prompts:` (`prose` or `compiled(<model-family>)`), plus harness, kit path, date, and the first failing check if bootstrap stopped you. The `verify` gate fails a run record missing any of the three labelled lines.
+5. Inventory prior research (`INTAKE.md`, Prior research inventory): search `docs/research/`, `docs/adrs/`, `docs/architecture/` and research/audit-shaped docs before deriving anything afresh. Record `prior_research` (searched paths, topics with kind and use). Prior conclusions are leads to re-verify; prior archived sources are reusable after sha checks.
+6. Frame the market: category, buyer, job, deployment model. Each with a source.
+7. Score competitors on the eight-criterion rubric. Every candidate cites the sources its score rests on.
+8. Derive three to five core jobs from the README, the OpenAPI tags, or the primary navigation.
+9. Record every unknown with the default you took.
+10. Open the `RUN-LOG.md` run section with its provenance header lines, exactly as the scaffold template lays them out: `model:` (id and endpoint), `routing:` (tier assignment and escalation rule), `prompts:` (`prose` or `compiled(<model-family>)`), plus harness, kit path, date, and the first failing check if bootstrap stopped you. The `verify` gate fails a run record missing any of the three labelled lines.
 
 **Must contain:** every block named in `DOCUMENTS.md` section 1, and at least 1200 non-space characters.
 
@@ -137,7 +138,7 @@ These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMEN
 
 **Do:**
 
-1. Enumerate the capability universe from the four sources in `CAPABILITY.md` before reading the domain's code.
+1. Enumerate the capability universe from the four sources in `CAPABILITY.md` before reading the domain's code. Start from the intake `prior_research` topics mapped to this domain: prior conclusions are leads to re-verify against current code, prior archived sources are reusable evidence after sha checks.
 2. Write twenty domain requirements, each with the source that justifies it. No platform hygiene; those are separate.
 3. Measure the domain: routes, mutating handlers, tables, live data, controls.
 4. Build the capability inventory with the existence test: `present` needs code, data, and a consumer.
@@ -173,7 +174,7 @@ These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMEN
 
 1. Interpret: one market sentence, its hidden assumptions, two rejected framings.
 2. Decompose into sub-questions; mark each answered or unanswered.
-3. Plan before searching: source classes, Boolean queries, inclusion and exclusion criteria, protocol written before the first query runs. Log every query verbatim in the note's Method section with its engine, date, and hit count; criteria written after results are rationalisation, and the gate cannot tell the difference, so the log has to.
+3. Plan before searching: source classes, Boolean queries, inclusion and exclusion criteria, protocol written before the first query runs. Read the intake `prior_research` topics mapped to your sub-questions first; reuse archived sources by id after sha verification and record reuse-vs-refresh decisions. Log every query verbatim in the note's Method section with its engine, date, and hit count; criteria written after results are rationalisation, and the gate cannot tell the difference, so the log has to.
 4. Execute with credibility scoring and archive every source: raw, markdown, extract, sha256.
 5. Ground in the discipline's standards and regulation.
 6. Quantify with units and dates, or `unknown` with a reason.

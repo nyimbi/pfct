@@ -41,7 +41,7 @@ The operator says "do a PFCT on this repo" and supplies nothing else. You run in
 - stack, by the detection ladder in `INTAKE.md` Step 2;
 - credentials, by the discovery ladder, never by asking;
 - constraints, by inference from the repository;
-- competitors, by scored research with an auditable ranking;
+- competitors, by scored research with an auditable ranking, reusing prior research inventoried at intake instead of re-buying it;
 - core jobs, thresholds, and every unknown.
 
 Never wait for an answer. Never leave a question open. Where a value cannot be established, take the documented default, record it with its source, and mark dependent artifacts `provisional: true`. `REQUESTS.md` is a report of the decisions you took, not an inbox.
