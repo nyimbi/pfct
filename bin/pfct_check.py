@@ -486,7 +486,9 @@ def phase7(r):
 	if os.path.isfile(P(r.root, "_complete")):
 		r.ok(True, "phase-7", "_complete present")
 	else:
-		r.advisories.append("[11.10] _complete not written yet")
+		r.ok(False, "phase-7",
+			"_complete not written yet; write it only after every other gate passes, then re-run `all` "
+			"(a complete result without the marker is not complete)")
 
 
 # --------------------------------------------------------------------------

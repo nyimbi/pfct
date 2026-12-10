@@ -44,6 +44,16 @@ test -f "$KIT/1.md" && echo "stale kit: 1.md is still at the root" && exit 1
 
 Three stages, in order. Each gate must pass before the next stage starts.
 
+### Set an OpenCode goal first (where supported)
+
+If your harness supports persistent goals (OpenCode `/goal`, or the `create_goal` tool), set one before Stage 1. The prompt text stays the specification; the goal is the completion contract that keeps the run going across turns until evidence closes it. Objective:
+
+```
+/goal Complete a PFCT run on $REPO per $KIT/prompt.md to the Definition of done below: intake and phases 0-9 artifacts gated clean, plans --strict green, Phase 10 items done or blocked with reasons, every finding that needs development planned at every severity, _complete written, completion report complete or complete_with_degradation.
+```
+
+Persist a plan mirroring the three stages plus the Final audit, and close the goal only after the Final audit passes (below). A goal is the in-session persistence layer; `_complete`, markers, and `RUN-LOG.md` remain the cross-session record it complements, never replaces. If an environment precondition blocks completion, close the goal unmet with that blocker named (honest termination), never pause it indefinitely awaiting input: autonomy rules still apply in full.
+
 **Stage 1, review.** Answer the question each artifact exists for (`TASKING.md`), then write it. Create the branch, then run the bootstrap, then start the work. The bootstrap evaluates the preconditions, seeds the tree without clobbering it, records the git baseline, and decides. Exit 0 means proceed; any non-zero exit names the one check that failed.
 
 ```bash
@@ -92,6 +102,20 @@ Stage 3 is the only stage that edits source. Read `$KIT/EXECUTION.md` before it,
 - `$REPO/docs/pfct/99-completion-report.yaml` has `result: complete` or `complete_with_degradation`.
 
 Anything less is an incomplete run. Say which check failed and why; do not report success.
+
+### Final audit
+
+`all` exiting 0 is necessary but not sufficient on its own. Run the full completion sequence and require every line green before reporting success or closing any goal:
+
+```bash
+python3 "$KIT/bin/pfct_check.py" --root "$REPO" all
+python3 "$KIT/bin/pfct_check.py" --root "$REPO" plans --strict
+python3 "$KIT/bin/pfct_check.py" --root "$REPO" execution --strict
+python3 "$KIT/bin/pfct_check.py" --root "$REPO" commits
+test -f "$REPO/docs/pfct/_complete"
+```
+
+Write `_complete` only when the gate lines pass, then re-run `all`: phase 7 fails a complete result without the marker, so exit 0 afterward means the marker exists. If any line fails, the run is incomplete: record the failing check in `RUN-LOG.md`, write `_incomplete` where the failure protocol requires it, and report exactly that.
 
 ### What you write
 

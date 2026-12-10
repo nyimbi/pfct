@@ -478,6 +478,12 @@ class FindingsGateTest(unittest.TestCase):
 		self.build([valid_finding(severity="P0", evidence_strength="inferred")])
 		self.assertTrue(failures_about(self.run_phase7(), "P0"))
 
+	def test_complete_result_requires_complete_marker(self):
+		self.build([valid_finding()])
+		self.assertTrue(failures_about(self.run_phase7(), "_complete"))
+		_wt(self.tmp, "docs/pfct/_complete", "phase: complete\n")
+		self.assertFalse(failures_about(self.run_phase7(), "_complete not written"))
+
 	def test_manual_finding_must_appear_in_manual_checks(self):
 		row = valid_finding(verify_cmd="manual", status="manual",
 							history=[{"date": "2026-12-10T00:00:00Z", "status": "manual", "note": "x"}])
@@ -1600,6 +1606,16 @@ class PromptBundleTest(unittest.TestCase):
 
 	def test_deepening_selection_matches_verify(self):
 		self.assertIn("drawn at random", self.read("PROMPTS.md"))
+
+	def test_prompt_sets_goal_before_stage_one(self):
+		body = self.read("prompt.md")
+		self.assertIn("Set an OpenCode goal", body)
+		self.assertIn("close the goal only", body)
+
+	def test_prompt_has_final_audit_sequence(self):
+		body = self.read("prompt.md")
+		self.assertIn("Final audit", body)
+		self.assertIn("execution --strict", body)
 
 	def test_skill_packaging_exists(self):
 		body = self.read("skills/pfct/SKILL.md")

@@ -188,7 +188,7 @@ PFCT execution is itself an AI system, and it is designed like one. The protocol
 
 **Evaluation loop.** Gate outcomes are the metric the prompts are tuned against, whether by human revision or offline compilation. A lane that fails its gates twice, a finding class that keeps escaping review, or a prompt that produces shape without substance is a prompt defect: record it in `RUN-LOG.md`, revise the prompt (or queue recompilation), and continue on the current best form. The kit's own findings register (`$KIT/docs/findings.md`) is where prompt-level defects found across runs accumulate.
 
-Provenance is enforced, not aspirational: the `RUN-LOG.md` run header carries `model:`, `routing:`, and `prompts:` lines, and `pfct_check.py verify` fails a run record without them. A run that cannot say which model judged, how work was routed, and which prompts were used cannot be compared with any other run, and uncomparable runs cannot improve.
+Provenance is enforced, not aspirational: the `RUN-LOG.md` run header carries `model:`, `routing:`, and `prompts:` lines, and `pfct_check.py verify` fails a run record without them. A run that cannot say which model judged, how work was routed, and which prompts were used cannot be compared with any other run, and uncomparable runs cannot improve. Where the harness supports persistent goals (OpenCode `/goal`), set one before Stage 1 with the `prompt.md` Definition of done as its completion criteria and close it only on Final audit evidence; the goal is the in-session persistence layer, while markers and `RUN-LOG.md` remain the cross-session record.
 
 ## Harness design
 

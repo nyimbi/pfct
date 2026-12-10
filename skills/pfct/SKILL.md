@@ -23,6 +23,10 @@ only as each stage needs them.
 
 ## Workflow in one pass
 
+If your harness supports persistent goals (OpenCode `/goal`), set one
+before starting, using the objective template in `$KIT/prompt.md`
+(Set an OpenCode goal first). Close it only on Final audit evidence.
+
 1. Create branch `pfct/<UTC timestamp>`, run
    `python3 "$KIT/bin/pfct_check.py" --root "$REPO" bootstrap`, do intake
    (every input derived, nothing asked; see `$KIT/INTAKE.md`).
