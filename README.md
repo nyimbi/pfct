@@ -1,7 +1,5 @@
 # PFCT kit
 
-[![CI](https://github.com/nyimbi/pfct/actions/workflows/ci.yml/badge.svg)](https://github.com/nyimbi/pfct/actions/workflows/ci.yml)
-
 **Zero-touch, autonomous, evidence-gated platform reviews: from first fingerprint to executed plan, with no human in the loop, no deferrals, and no unverified claims.**
 
 Constitutive documents for the Platform Completeness and Fitness review. The kit is the specification.
@@ -171,9 +169,9 @@ Exit 0 only when everything requested passes. Failures print the spec section, t
 The kit is developed against its own gates:
 
 ```bash
-python3 -m unittest discover -s tests        # gate regression suite (incl. git-fixture execution/slop tests)
-python3 bin/pfct_check.py --root . research  # this repo's docs/research passes the research gate (dogfood)
-python3 bin/pfct_check.py --root . secrets   # and the secrets gate
+llocal-ci --tier fast                        # inner loop: research + secrets gates
+llocal-ci                                    # full: + the 100+ test regression suite
+python3 -m unittest discover -s tests        # the same suite, direct
 dspy_spike/.venv/bin/python dspy_spike/run_spike.py --optimizers miprov2,gepa   # offline prompt compilation
 ```
 
@@ -253,6 +251,7 @@ Provenance, not authority. Each row records a place where the kit departs from `
 | 41 | Autonomy by assertion vs autonomy by audit | "Never ask a human" was stated repeatedly, but grep found three residual human-required points (secret rotation mid-run, merge-conflict phase stop, unset git identity) with no dispositions | Every stop/ask/human point in the protocol now has a pre-committed autonomous disposition in the `AGENTS.md` Autonomy contract matrix; the only operator acts left are invocation, environment preconditions a run cannot self-fix, and post-run-owned actions (rotation, manual checks, branch deletion); bootstrap remediates git identity locally |
 | 43 | Docs-only distribution vs skill packaging (extends 41) | PFCT reached agents only when an operator pasted `prompt.md`; gate results were human prose a harness had to scrape, and the harness contract was implicit in scattered sections | PFCT now ships an Agent Skill (`skills/pfct/SKILL.md`, progressive disclosure into the kit documents), a machine-readable `--json` gate interface with unchanged exit codes, and an explicit harness-design contract in `AGENTS.md` (deterministic kernel, workflow-first control, skill entry point, state/observability, harness self-evaluation) |
 | 44 | Unguarded tool execution vs fail-closed pipeline (DeepSeek Harness) | Studying DeepSeek Harness (dsh) exposed that PFCT's `recheck` executed arbitrary shell from the findings ledger and its technique registry was prose-checked only; PFCT also lacked named capability seams and a session-record invariant | `recheck` now refuses destructive `verify_cmd` patterns without executing them (monotonic guard, later stages cannot re-allow); the technique registry is test-verified against `TECHNIQUES.md`; `AGENTS.md` Harness design names the seams (checker CLI, model endpoint, prompts/skills), the session-record invariant (what the model saw reconstructable from the log), and the staged fail-closed pipeline, while deliberately not adopting a plugin runtime or self-modifying gates |
+| 45 | Hosted CI badge vs local evidence | A GitHub Actions workflow was added for presentation, but the account's billing block meant no job ever started: a badge reporting failure for a reason unrelated to the code, while the same commands passed locally | GitHub Actions removed; CI is `llocal-ci` (`ci.toml` at repo root: tests, research, secrets gates, each with a falsify mutation and `require_falsification`, so a gate that has never been seen to fail blocks the run). The repo's evidence is produced on the machine that wrote it and can be watched |
 | 42 | Prompt bundle vs gates drift | The operator prompt and per-deliverable briefs accumulated their own stale copies of the rules (write roots, completion definition, fingerprint semantics, deepening selection, must-contain lists), so an agent following the prompt faithfully could fail gates it never violated in spirit | The bundle is now regression-tested as a bundle (`PromptBundleTest`): write roots, fingerprint filter, definition of done, report numbering, branch-creation permission, Phase 3 brief existence, deepening selection, and users-artifact delivery are asserted against the gate behaviour they describe |
 
 ## Scope note

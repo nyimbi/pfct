@@ -1,0 +1,45 @@
+# PFCT kit local CI. Run with `llocal-ci` (default tier) or
+# `llocal-ci --tier fast`. There is deliberately no GitHub Actions
+# workflow: the hosted runner on this account is billing-blocked and
+# never started a job, so a GitHub badge would have been exactly the
+# rumour-with-a-colour llocal-ci exists to prevent (see
+# docs/findings.md F-KIT-28). The tool is llocal-ci from
+# ~/src/pjs/llocal-ci; this file is the only place a gate is named.
+
+project = "pfct"
+schema_version = 18
+
+# Dogfood the tool's own thesis: a gate that has never been seen to fail
+# is not a gate. Every gate below carries a falsify mutation, and the
+# run refuses (exit 2) until each proof has been recorded.
+require_falsification = true
+
+[[gates]]
+name = "tests"
+run = "python3 -m unittest discover -s tests"
+tier = "default"
+proves = "the gate regression suite passes, including the tests that prove the guards can fail"
+falsify = { file = "bin/pfct_check.py", find = 'EM_DASH = "\u2014"', replace = 'EM_DASH = "X"' }
+touches = ["bin/pfct_check.py", "tests/**/*.py", "scaffold/**", "schemas/**", "ci.toml"]
+timeout = 600
+exits = [0, 1]
+
+[[gates]]
+name = "research"
+run = "python3 bin/pfct_check.py --root . research"
+tier = "fast"
+proves = "docs/research passes the kit's own research gate: 28 archived sources (raw+md+extracts+sha256), claims ledger, synthesis documents"
+falsify = { file = "docs/research/sources/INDEX.md", find = "src-owasp-llm01.md", replace = "src-owasp-llm01-renamed.md" }
+touches = ["docs/research/**", "bin/pfct_check.py"]
+timeout = 300
+exits = [0, 1]
+
+[[gates]]
+name = "secrets"
+run = "python3 bin/pfct_check.py --root . secrets"
+tier = "fast"
+proves = "no credential-shaped strings in authored artifacts (archived raw bytes exempt by design, RESEARCH.md section 7)"
+falsify = { file = "docs/research/findings.yaml", find = "- id: KC-01", replace = "- id: KC-01\n    statement: \"api_key=sk-live-1234567890abcdef1234567890\"" }
+touches = ["docs/research/**", "bin/pfct_check.py", "scaffold/**"]
+timeout = 300
+exits = [0, 1]
