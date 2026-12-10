@@ -37,12 +37,12 @@ items:
   baseline_output: suite 155 OK at P-013 close; census re-run this item
   blocker: null
 - id: P-004
-  status: pending
-  attempts: 0
+  status: in_progress
+  attempts: 1
   commit: null
   exit_output: ''
   quality_output: ''
-  baseline_output: ''
+  baseline_output: suite 155 OK at P-016 close
   blocker: null
 - id: P-005
   status: pending
@@ -137,11 +137,13 @@ items:
   baseline_output: ''
   blocker: null
 - id: P-016
-  status: in_progress
+  status: done
   attempts: 1
-  commit: null
-  exit_output: ''
-  quality_output: ''
+  commit: 95ba48f
+  exit_output: exit=0 rg test-file decision README.md matches; PromptBundleTest 15
+    OK; suite 155 OK in 2.9s
+  quality_output: 'census: tests 1,886 lines, 32 classes, 158 methods, suite 2.9s
+    wall; recheck F10-2 fixed/absent; no repo lint/typecheck config defined'
   baseline_output: suite 155 OK at P-003 close
   blocker: null
 - id: P-017

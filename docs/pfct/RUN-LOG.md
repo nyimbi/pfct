@@ -34,6 +34,7 @@ prompts: <prose | compiled(<model-family>) from $KIT/dspy_spike/results/compiled
 model: muse-ember-1.1-free via opencode-go (OpenCode session)
 routing: tier A orchestrator in-session; tier B/C sequential in-session (no subagent workers spawned in this run segment)
 prompts: prose (prompt.md read directly; pfct skill available but invocation was by prompt text)
+tokens: unmeasured (fill after Phase 10 validation)
 
 - bootstrap: ok (fingerprint e3b0c44298fc, 0 dirty paths at intake; ledger run opened on pfct/2026-12-10T12-11-01Z)
 - note: an external DSPy spike process is running concurrently and will write dspy_spike/results/run.json at completion, outside the write roots; if the plans fingerprint trips on that file alone, re-baseline via bootstrap and record it here.

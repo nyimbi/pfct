@@ -11,6 +11,13 @@ Each run section records, in this order:
 5. Every question written to `REQUESTS.md`, with the request ID.
 6. Every coverage change, with the lane number.
 
+## Run YYYY-MM-DDTHH-MM-SSZ
+
+model:
+routing:
+prompts:
+tokens: unmeasured (fill after Phase 10 validation)
+
 <!-- Template for one run:
 
 ## Run 2026-12-10T19:00:00Z
