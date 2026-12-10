@@ -11,7 +11,5 @@ runs:
     sha: f3e1b3cae112acfe5bfa2198de6c1cac64341b3b
   - point: phase-3
     sha: a14fbcbd65f146dc73f81a20b81d00a01dc5cce5
-  - point: phase-2
-    sha: f3e1b3cae112acfe5bfa2198de6c1cac64341b3b
   - point: phase-4
     sha: c62dcb23bac27675328a5e1cffbd889a554dc0da
