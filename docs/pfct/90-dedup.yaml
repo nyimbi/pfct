@@ -1,0 +1,26 @@
+schema_version: 1
+duplicates:
+- capability: checker monolith containment
+  service: S-01
+  rule: 1
+  members:
+  - lane: 10
+    row: 1
+    name: Checker monolith concentrates all gate risk
+  - lane: 20
+    row: 1
+    name: Recheck executes arbitrary shell from ledger
+  note: Same file, same containment question from census and contract angles; one
+    split-or-record decision closes both.
+- capability: spike dependency pinning
+  service: S-05
+  rule: 2
+  members:
+  - lane: 15
+    row: 1
+    name: Spike dependencies float unpinned
+  - lane: 24
+    row: 1
+    name: Spike dependencies float unpinned (lockfile absent)
+  note: Identical defect found independently by deploy census and spike lane; one
+    lockfile closes both.

@@ -1,0 +1,63 @@
+schema_version: 1
+services:
+- id: S-01
+  name: Gate engine
+  owner_lane: 20
+  consumer_lanes:
+  - 21
+  - 22
+  - 23
+  - 24
+  provides: Deterministic verification of every run artifact via 19 subcommands
+  excludes: Judgement calls (VERIFY.md layer)
+  capability_keys:
+  - gates.recheck_allowlist
+  - gates.structured_exit_evidence
+- id: S-02
+  name: Protocol documents
+  owner_lane: 21
+  consumer_lanes:
+  - 20
+  - 22
+  - 23
+  - 24
+  provides: Prompt bundle and contract documents every lane consumes
+  excludes: Checker implementation (S-01)
+  capability_keys:
+  - protocol.token_accounting
+  - protocol.skill_activation_evidence
+- id: S-03
+  name: Templates and schemas
+  owner_lane: 22
+  consumer_lanes:
+  - 20
+  - 21
+  provides: Blank state and shape examples seeded into targets
+  excludes: Filled artifacts (target runs own those)
+  capability_keys:
+  - templates.schema_smoke_coverage
+  - templates.runlog_provenance_skeleton
+- id: S-04
+  name: Research archive
+  owner_lane: 23
+  consumer_lanes:
+  - 20
+  - 21
+  - 22
+  - 24
+  provides: Archived sources and synthesis documents reused by id
+  excludes: Live web research (RESEARCH.md fetch protocol)
+  capability_keys:
+  - archive.retention_budget
+  - archive.source_freshness
+- id: S-05
+  name: DSPy spike
+  owner_lane: 24
+  consumer_lanes:
+  - 20
+  - 21
+  provides: Offline prompt compilation measured against checker gates
+  excludes: Runtime prompt execution (harness owns that)
+  capability_keys:
+  - spike.reproducible_compilation
+  - spike.measurement_tests
