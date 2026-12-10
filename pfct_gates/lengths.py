@@ -6,7 +6,7 @@ import glob
 import os
 import re
 
-from pfct_gates.core import text
+from pfct_gates.core import load_yaml, text
 
 
 # (glob relative to repo root, non-whitespace chars, label)
@@ -41,7 +41,6 @@ MINIMUMS = (
 	("docs/research/findings.yaml", 1500, "research findings"),
 	("docs/research/sources.yaml", 400, "source registry"),
 	("docs/research/sources/*.md", 800, "source extract"),
-	("docs/research/sources/md/*.md", 1000, "stored page"),
 	("docs/research/*/README.md", 2000, "research note"),
 	("docs/research/*/SYNTHESIS.md", 3000, "synthesis document"),
 	("docs/plans/pfct/plan.yaml", 800, "plan"),
@@ -53,10 +52,39 @@ MINIMUMS = (
 )
 
 
+STORED_PAGE_FLOOR = 1000
+RESEARCH_TOPIC = re.compile(r"docs/research/([^/]+)/")
+
+
+def _legacy_topics(r):
+	"""Topics the research scope lists as legacy: reported elsewhere, not held to the floors here."""
+	path = os.path.join(r.root, "docs", "pfct", "research-scope.yaml")
+	if not os.path.isfile(path):
+		return set()
+	scope = load_yaml(r, path, "length") or {}
+	return {str(x.get("topic")) for x in scope.get("legacy") or [] if isinstance(x, dict)}
+
+
+def _measure(r, path, floor, label):
+	body = text(path)
+	size = len(re.sub(r"\s", "", body))
+	r.ok(size >= floor, "length",
+		f"{os.path.relpath(path, r.root)}: {size} non-space chars, {label} floor is {floor}")
+
+
 def check_lengths(r):
+	legacy = _legacy_topics(r)
 	for pattern, floor, label in MINIMUMS:
 		for path in sorted(glob.glob(os.path.join(r.root, pattern))):
-			body = text(path)
-			size = len(re.sub(r"\s", "", body))
-			r.ok(size >= floor, "length",
-				f"{os.path.relpath(path, r.root)}: {size} non-space chars, {label} floor is {floor}")
+			topic = RESEARCH_TOPIC.search(os.path.relpath(path, r.root))
+			if topic and topic.group(1) in legacy:
+				continue
+			_measure(r, path, floor, label)
+	# A stored page is a full copy, named by the source's `markdown` field. Extracts share the
+	# md/ folder with them but are quote files, so they are not held to the page floor.
+	sources_path = os.path.join(r.root, "docs", "research", "sources.yaml")
+	if os.path.isfile(sources_path):
+		for src in (load_yaml(r, sources_path, "length") or {}).get("sources") or []:
+			md = str(src.get("markdown") or "")
+			if md and os.path.isfile(os.path.join(r.root, md)):
+				_measure(r, os.path.join(r.root, md), STORED_PAGE_FLOOR, "stored page")

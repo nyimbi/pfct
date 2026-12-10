@@ -24,7 +24,7 @@ spec = importlib.util.spec_from_file_location("pfct_check", CHECKER)
 checker = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(checker)
 
-from pfct_gates import preflight  # noqa: E402
+from pfct_gates import lengths, preflight  # noqa: E402
 
 HYGIENE = checker.HYGIENE_CLUSTERS
 MANAGEMENT = checker.MANAGEMENT_CLUSTERS
@@ -2166,4 +2166,36 @@ class PreflightTest(unittest.TestCase):
 				"docs/research/landscape/README.md", "docs/research/landscape/SYNTHESIS.md"):
 			_wt(self.tmp, rel, "x\n")
 		self.assertEqual(preflight.cmd_preflight(self.tmp), 0)
+
+
+class LengthScopeTest(unittest.TestCase):
+	def setUp(self):
+		self.tmp = tempfile.mkdtemp(prefix="pfct-length-")
+		self.addCleanup(shutil.rmtree, self.tmp, True)
+
+	def run_lengths(self):
+		report = checker.Report(self.tmp)
+		lengths.check_lengths(report)
+		return report
+
+	def test_legacy_topic_is_not_held_to_the_research_floors(self):
+		_wy(self.tmp, "docs/pfct/research-scope.yaml", {"schema_version": 1, "topics": [],
+			"legacy": [{"topic": "old", "reason": "predates this run"}]})
+		_wt(self.tmp, "docs/research/old/README.md", "short\n")
+		self.assertFalse(failures_about(self.run_lengths(), "docs/research/old/README.md"))
+
+	def test_run_topic_is_held_to_the_research_floor(self):
+		_wy(self.tmp, "docs/pfct/research-scope.yaml", {"schema_version": 1, "topics": ["new"], "legacy": []})
+		_wt(self.tmp, "docs/research/new/README.md", "short\n")
+		self.assertTrue(failures_about(self.run_lengths(), "docs/research/new/README.md"))
+
+	def test_extract_is_not_held_to_the_stored_page_floor_but_the_full_copy_is(self):
+		_wt(self.tmp, "docs/research/sources/md/src-a.md", "short extract\n")
+		_wt(self.tmp, "docs/research/sources/md/src-a-full.md", "short page\n")
+		_wy(self.tmp, "docs/research/sources.yaml", {"schema_version": 1, "sources": [
+			{"id": "src-a", "archive": "docs/research/sources/md/src-a.md",
+			 "markdown": "docs/research/sources/md/src-a-full.md"}]})
+		report = self.run_lengths()
+		self.assertFalse(failures_about(report, "src-a.md:"))
+		self.assertTrue(failures_about(report, "src-a-full.md"))
 
