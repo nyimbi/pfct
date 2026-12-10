@@ -1,0 +1,465 @@
+schema_version: 1
+findings:
+- id: F10-1
+  lane: 10
+  title: Checker monolith concentrates all gate risk in one 2,772-line file
+  severity: P2
+  evidence_strength: measured
+  axes:
+    exploitability: insider
+    data_class: operational
+    reversibility: recoverable_with_effort
+    blast_radius: domain
+  verify_cmd: test $(wc -l < bin/pfct_check.py) -gt 2000
+  expect: 2000 or fewer lines, or the recorded decision cites the current census
+  last_verified: '2026-12-10T12:30:00Z'
+  status: open
+  history:
+  - date: '2026-12-10T12:30:00Z'
+    status: open
+    note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  required_fix: bin/pfct_check.py split into gate modules behind the same CLI, or
+    a recorded decision citing the size census
+  evidence_ids:
+  - docs/pfct/10-core-platform.md
+- id: F10-2
+  lane: 10
+  title: Test suite single 1,828-line file couples all gate areas
+  severity: P3
+  evidence_strength: measured
+  axes:
+    exploitability: insider
+    data_class: operational
+    reversibility: trivially_reversible
+    blast_radius: feature
+  verify_cmd: test $(wc -l < tests/test_pfct_check.py) -gt 1500
+  expect: '0'
+  last_verified: '2026-12-10T12:30:00Z'
+  status: open
+  history:
+  - date: '2026-12-10T12:30:00Z'
+    status: open
+    note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  required_fix: tests/test_pfct_check.py split by gate area following any checker
+    split, or coupling recorded as accepted
+  evidence_ids:
+  - docs/pfct/10-core-platform.md
+- id: F11-1
+  lane: 11
+  title: intake/all commands seed files silently when intake.yaml is missing
+  severity: P3
+  evidence_strength: measured
+  axes:
+    exploitability: insider
+    data_class: operational
+    reversibility: trivially_reversible
+    blast_radius: feature
+  verify_cmd: rg -n 'not bootstrapped; running bootstrap' bin/pfct_check.py
+  expect: no match
+  last_verified: '2026-12-10T12:30:00Z'
+  status: open
+  history:
+  - date: '2026-12-10T12:30:00Z'
+    status: open
+    note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  required_fix: bin/pfct_check.py help/docstring states the seeding side effect, or
+    seeding moves behind explicit bootstrap
+  evidence_ids:
+  - docs/pfct/11-api-contract.md
+- id: F12-1
+  lane: 12
+  title: Spike metrics import fallback silently degrades GEPA feedback to plain tuples
+  severity: P3
+  evidence_strength: measured
+  axes:
+    exploitability: insider
+    data_class: operational
+    reversibility: trivially_reversible
+    blast_radius: feature
+  verify_cmd: rg -n 'ScoreWithFeedback = None' dspy_spike/pfct_dspy/metrics.py
+  expect: no match
+  last_verified: '2026-12-10T12:30:00Z'
+  status: open
+  history:
+  - date: '2026-12-10T12:30:00Z'
+    status: open
+    note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  required_fix: dspy_spike/pfct_dspy/metrics.py records the fallback loudly or fails
+    when GEPA is requested without the feedback type
+  evidence_ids:
+  - docs/pfct/12-silent-failures.md
+- id: F13-1
+  lane: 13
+  title: Archive integrity chain verifies only on manual gate invocation
+  severity: P3
+  evidence_strength: measured
+  axes:
+    exploitability: insider
+    data_class: operational
+    reversibility: trivially_reversible
+    blast_radius: feature
+  verify_cmd: '! rg -q ''llocal-ci.*research|research.*llocal-ci'' RUNBOOK.md'
+  expect: present
+  last_verified: '2026-12-10T12:30:00Z'
+  status: open
+  history:
+  - date: '2026-12-10T12:30:00Z'
+    status: open
+    note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  required_fix: ci.toml research gate retained in default tier (already true); record
+    invocation cadence in RUNBOOK.md
+  evidence_ids:
+  - docs/pfct/13-migrations.md
+- id: F14-1
+  lane: 14
+  title: Local CI gates have no machine-level invocation trigger
+  severity: P3
+  evidence_strength: measured
+  axes:
+    exploitability: insider
+    data_class: operational
+    reversibility: trivially_reversible
+    blast_radius: feature
+  verify_cmd: '! rg -q ''llocal-ci'' RUNBOOK.md'
+  expect: present
+  last_verified: '2026-12-10T12:30:00Z'
+  status: open
+  history:
+  - date: '2026-12-10T12:30:00Z'
+    status: open
+    note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  required_fix: RUNBOOK.md documents the llocal-ci invocation point (pre-push hook
+    template or accepted manual cadence)
+  evidence_ids:
+  - docs/pfct/14-gates.md
+- id: F15-1
+  lane: 15
+  title: Spike dependencies float unpinned with no lockfile
+  severity: P3
+  evidence_strength: measured
+  axes:
+    exploitability: insider
+    data_class: operational
+    reversibility: trivially_reversible
+    blast_radius: feature
+  verify_cmd: '! test -f dspy_spike/uv.lock'
+  expect: '0'
+  last_verified: '2026-12-10T12:30:00Z'
+  status: open
+  history:
+  - date: '2026-12-10T12:30:00Z'
+    status: open
+    note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  required_fix: dspy_spike/uv.lock exists, or pyproject pins exact versions
+  evidence_ids:
+  - docs/pfct/15-deploy.md
+- id: F16-1
+  lane: 16
+  title: Spike pipeline has no preflight; setup failures surface only after full runs
+  severity: P3
+  evidence_strength: measured
+  axes:
+    exploitability: insider
+    data_class: operational
+    reversibility: trivially_reversible
+    blast_radius: feature
+  verify_cmd: '! rg -q ''preflight'' dspy_spike/run_spike.py'
+  expect: '0'
+  last_verified: '2026-12-10T12:30:00Z'
+  status: open
+  history:
+  - date: '2026-12-10T12:30:00Z'
+    status: open
+    note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  required_fix: dspy_spike/run_spike.py gains a preflight probing one proposal and
+    one metric call before the full run
+  evidence_ids:
+  - docs/pfct/16-pipelines.md
+- id: F17-1
+  lane: 17
+  title: check_execution reloads findings.yaml inside the per-item loop
+  severity: P3
+  evidence_strength: measured
+  axes:
+    exploitability: insider
+    data_class: operational
+    reversibility: trivially_reversible
+    blast_radius: feature
+  verify_cmd: python3 -c "t=open('bin/pfct_check.py').read(); f=t.split('def check_execution')[1].split('def
+    check_')[0]; assert f.index('findings.yaml') > f.index('for pid, it in todo.items()')"
+  expect: load hoisted above both loops
+  last_verified: '2026-12-10T12:30:00Z'
+  status: open
+  history:
+  - date: '2026-12-10T12:30:00Z'
+    status: open
+    note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  required_fix: bin/pfct_check.py hoists the findings load above the done-item loop
+    in check_execution
+  evidence_ids:
+  - docs/pfct/17-indexes.md
+- id: F18-1
+  lane: 18
+  title: Protocol documents other than the bundle have no drift guard
+  severity: P3
+  evidence_strength: measured
+  axes:
+    exploitability: insider
+    data_class: operational
+    reversibility: trivially_reversible
+    blast_radius: feature
+  verify_cmd: '! rg -q ''TECHNIQUES'' tests/test_pfct_check.py'
+  expect: present
+  last_verified: '2026-12-10T12:30:00Z'
+  status: open
+  history:
+  - date: '2026-12-10T12:30:00Z'
+    status: open
+    note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  required_fix: tests/test_pfct_check.py gains a TECHNIQUES.md drift guard or the
+    acceptance is recorded in lane 14
+  evidence_ids:
+  - docs/pfct/18-page-audit.md
+- id: F19-1
+  lane: 19
+  title: No rendered verification exists for the kit's Markdown surfaces
+  severity: P3
+  evidence_strength: inferred
+  axes:
+    exploitability: insider
+    data_class: operational
+    reversibility: trivially_reversible
+    blast_radius: feature
+  verify_cmd: '! rg -qi ''inventory-only'' RUNBOOK.md'
+  expect: present
+  last_verified: '2026-12-10T12:30:00Z'
+  status: open
+  history:
+  - date: '2026-12-10T12:30:00Z'
+    status: open
+    note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  required_fix: 'RUNBOOK.md records the inventory-only rendered-review trigger: full
+    rendered review only if a web UI is added, re-argued each run'
+  evidence_ids:
+  - docs/pfct/19-visual-review.md
+- id: F20-1
+  lane: 20
+  title: recheck still executes arbitrary non-destructive shell from ledger verify_cmds
+  severity: P2
+  evidence_strength: measured
+  axes:
+    exploitability: authenticated
+    data_class: operational
+    reversibility: recoverable_with_effort
+    blast_radius: domain
+  verify_cmd: rg -n 'shell=True' bin/pfct_check.py
+  expect: no match
+  last_verified: '2026-12-10T12:30:00Z'
+  status: open
+  history:
+  - date: '2026-12-10T12:30:00Z'
+    status: open
+    note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  required_fix: bin/pfct_check.py recheck execution requires allowlist-shaped commands
+    or explicit opt-in recorded in run header
+  evidence_ids:
+  - docs/pfct/20-gate-engine.md
+- id: F20-2
+  lane: 20
+  title: exit_output is free text; any non-empty string satisfies the done check
+  severity: P3
+  evidence_strength: measured
+  axes:
+    exploitability: insider
+    data_class: operational
+    reversibility: trivially_reversible
+    blast_radius: feature
+  verify_cmd: '! rg -q ''_exit_token_ok'' bin/pfct_check.py'
+  expect: present
+  last_verified: '2026-12-10T12:30:00Z'
+  status: open
+  history:
+  - date: '2026-12-10T12:30:00Z'
+    status: open
+    note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  required_fix: bin/pfct_check.py parses an exit= token from done items' exit_output
+  evidence_ids:
+  - docs/pfct/20-gate-engine.md
+- id: F21-1
+  lane: 21
+  title: Token spend and routing accuracy are recorded nowhere in a run
+  severity: P3
+  evidence_strength: measured
+  axes:
+    exploitability: insider
+    data_class: operational
+    reversibility: trivially_reversible
+    blast_radius: feature
+  verify_cmd: '! rg -q ''tokens:'' scaffold/docs/pfct/RUN-LOG.md'
+  expect: present
+  last_verified: '2026-12-10T12:30:00Z'
+  status: open
+  history:
+  - date: '2026-12-10T12:30:00Z'
+    status: open
+    note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  required_fix: scaffold/docs/pfct/RUN-LOG.md template gains a tokens line and AGENTS.md
+    states when to fill it
+  evidence_ids:
+  - docs/pfct/21-protocol-docs.md
+- id: F21-2
+  lane: 21
+  title: Skill activation accuracy in OpenCode is untested
+  severity: P3
+  evidence_strength: measured
+  axes:
+    exploitability: insider
+    data_class: operational
+    reversibility: trivially_reversible
+    blast_radius: feature
+  verify_cmd: '! rg -q ''activation'' tests/test_pfct_check.py'
+  expect: present
+  last_verified: '2026-12-10T12:30:00Z'
+  status: open
+  history:
+  - date: '2026-12-10T12:30:00Z'
+    status: open
+    note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  required_fix: skills/pfct/SKILL.md triggers recorded check per harness upgrade in
+    RUNBOOK.md, bundle test asserts trigger wording
+  evidence_ids:
+  - docs/pfct/21-protocol-docs.md
+- id: F22-1
+  lane: 22
+  title: Most schema examples are never loaded by any test
+  severity: P3
+  evidence_strength: measured
+  axes:
+    exploitability: insider
+    data_class: operational
+    reversibility: trivially_reversible
+    blast_radius: feature
+  verify_cmd: test $(rg -o 'schemas/[a-z0-9._-]+' tests/test_pfct_check.py | sort
+    -u | wc -l) -lt 28
+  expect: '28'
+  last_verified: '2026-12-10T12:30:00Z'
+  status: open
+  history:
+  - date: '2026-12-10T12:30:00Z'
+    status: open
+    note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  required_fix: tests/test_pfct_check.py gains a schema-smoke test loading every schemas/*.yaml
+    and heading-checking schemas/*.md
+  evidence_ids:
+  - docs/pfct/22-templates-schemas.md
+- id: F22-2
+  lane: 22
+  title: RUN-LOG provenance lines exist only inside the template comment
+  severity: P3
+  evidence_strength: measured
+  axes:
+    exploitability: insider
+    data_class: operational
+    reversibility: trivially_reversible
+    blast_radius: feature
+  verify_cmd: test $(rg -c 'model:' scaffold/docs/pfct/RUN-LOG.md) -eq 1
+  expect: '>=2 entries'
+  last_verified: '2026-12-10T12:30:00Z'
+  status: open
+  history:
+  - date: '2026-12-10T12:30:00Z'
+    status: open
+    note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  required_fix: 'scaffold/docs/pfct/RUN-LOG.md skeleton carries model:/routing:/prompts:
+    lines visibly'
+  evidence_ids:
+  - docs/pfct/22-templates-schemas.md
+- id: F23-1
+  lane: 23
+  title: Raw archive corpus exceeds 3 MB with no recorded retention budget
+  severity: P3
+  evidence_strength: measured
+  axes:
+    exploitability: insider
+    data_class: operational
+    reversibility: trivially_reversible
+    blast_radius: feature
+  verify_cmd: '! rg -qi ''retention budget|corpus budget'' docs/research/README.md'
+  expect: present
+  last_verified: '2026-12-10T12:30:00Z'
+  status: open
+  history:
+  - date: '2026-12-10T12:30:00Z'
+    status: open
+    note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  required_fix: docs/research/README.md records the raw corpus budget with its measured
+    total
+  evidence_ids:
+  - docs/pfct/23-research-archive.md
+- id: F23-2
+  lane: 23
+  title: No source carries stale marking or age check in the registry
+  severity: P3
+  evidence_strength: measured
+  axes:
+    exploitability: insider
+    data_class: operational
+    reversibility: trivially_reversible
+    blast_radius: feature
+  verify_cmd: '! rg -q ''stale'' docs/research/sources.yaml'
+  expect: stale flags recorded
+  last_verified: '2026-12-10T12:30:00Z'
+  status: open
+  history:
+  - date: '2026-12-10T12:30:00Z'
+    status: open
+    note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  required_fix: docs/research/sources.yaml gains stale flags per AGENTS.md rerun rule,
+    or freshness sweep recorded in research index
+  evidence_ids:
+  - docs/pfct/23-research-archive.md
+- id: F24-1
+  lane: 24
+  title: Spike dependencies float unpinned (no lockfile)
+  severity: P3
+  evidence_strength: measured
+  axes:
+    exploitability: insider
+    data_class: operational
+    reversibility: trivially_reversible
+    blast_radius: feature
+  verify_cmd: '! test -f dspy_spike/uv.lock'
+  expect: '0'
+  last_verified: '2026-12-10T12:30:00Z'
+  status: open
+  history:
+  - date: '2026-12-10T12:30:00Z'
+    status: open
+    note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  required_fix: dspy_spike/uv.lock committed from the working venv, or exact pins
+    in pyproject.toml
+  evidence_ids:
+  - docs/pfct/24-dspy-spike.md
+- id: F24-2
+  lane: 24
+  title: Spike has no tests outside its venv
+  severity: P3
+  evidence_strength: measured
+  axes:
+    exploitability: insider
+    data_class: operational
+    reversibility: trivially_reversible
+    blast_radius: feature
+  verify_cmd: test $(find dspy_spike -name 'test_*.py' -not -path '*/.venv/*' | wc
+    -l) -eq 0
+  expect: '>=1'
+  last_verified: '2026-12-10T12:30:00Z'
+  status: open
+  history:
+  - date: '2026-12-10T12:30:00Z'
+    status: open
+    note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  required_fix: dspy_spike/tests/test_spike.py covers fixture validity and metric
+    wrappers offline
+  evidence_ids:
+  - docs/pfct/24-dspy-spike.md

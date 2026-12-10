@@ -1,0 +1,14 @@
+schema_version: 1
+invariants:
+- id: G-01
+  name: no em dash in authored artifacts
+  assert: rg -c '\u2014' docs/pfct --glob '*.md' | grep -v ':0$' | wc -l
+  expect: '0'
+- id: G-02
+  name: gate suite green on a clean tree
+  assert: python3 -m unittest discover -s tests
+  expect: OK
+- id: G-03
+  name: research archive integrity
+  assert: python3 bin/pfct_check.py --root . research
+  expect: exit 0

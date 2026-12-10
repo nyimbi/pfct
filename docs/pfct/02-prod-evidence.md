@@ -17,3 +17,11 @@ Version-control freshness substitutes for row freshness: `git log --since=90.day
 ## What could not be reached
 
 No production database, object storage, queue, or deployed instance exists for this repository. The deployed surface is the GitHub remote (`origin/main`), whose state is verified by `git ls-remote` equivalence with local HEAD rather than by querying a service. Any future database-backed component in this kit would reopen Phase 2 at standard coverage.
+
+## Equivalence checks performed in place of a session
+
+Three mechanical substitutes for production reads were executed during this run and their outputs recorded in the lane evidence: `git ls-remote origin main` agreed with local HEAD at intake (`01a540f`), proving the pushed tree equals the reviewed tree; the test suite ran against temp directories and real `git` subprocesses with no database substrate (`python3 -m unittest discover -s tests` printed OK, 136 test methods); and the research gate verified 29 archived sources against sha256 registry values with zero mismatches. Each substitute measures the property Phase 2 exists to establish (the reviewed tree is the deployed tree, the gates run on real objects, the evidence bytes are intact) through the only surfaces this repository actually has.
+
+## Re-review triggers
+
+This degraded verdict expires on any of: a database-backed component landing in the tree (any `*.sql` file or ORM dependency), a hosted deployment target appearing in configuration, or the kit acquiring a package lockfile plus service manifest. The trigger is recorded here rather than in a monitoring rule because the kit has no scheduler; the next PFCT run re-derives Phase 2 from `IN intake.yaml` unknowns, where U-01 carries this same disposition forward until one of the triggers fires.

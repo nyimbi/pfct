@@ -1,0 +1,107 @@
+schema_version: 1
+keys:
+- key: archive.retention_budget
+  owner_service: S-04
+  introduced_by: 23
+  description: Raw corpus size budget recorded with measured total
+- key: archive.source_freshness
+  owner_service: S-04
+  introduced_by: 23
+  description: Stale marking and claim-sensitive freshness sweeps for archived sources
+- key: gates.recheck_allowlist
+  owner_service: S-01
+  introduced_by: 20
+  description: Execute recheck commands only in allowlist shapes, refusing arbitrary
+    shell from ledgers
+- key: gates.structured_exit_evidence
+  owner_service: S-01
+  introduced_by: 20
+  description: Done-item exit evidence carries a parseable exit code token
+- key: hygiene.accessibility_i18n
+  owner_service: S-01
+  introduced_by: 10
+  description: hygiene cluster accessibility_i18n
+- key: hygiene.auth_session
+  owner_service: S-01
+  introduced_by: 10
+  description: hygiene cluster auth_session
+- key: hygiene.backup_restore
+  owner_service: S-01
+  introduced_by: 10
+  description: hygiene cluster backup_restore
+- key: hygiene.error_handling
+  owner_service: S-01
+  introduced_by: 10
+  description: hygiene cluster error_handling
+- key: hygiene.input_validation
+  owner_service: S-01
+  introduced_by: 10
+  description: hygiene cluster input_validation
+- key: hygiene.observability
+  owner_service: S-01
+  introduced_by: 10
+  description: hygiene cluster observability
+- key: hygiene.performance
+  owner_service: S-01
+  introduced_by: 10
+  description: hygiene cluster performance
+- key: hygiene.secrets
+  owner_service: S-01
+  introduced_by: 10
+  description: hygiene cluster secrets
+- key: management.audit_review
+  owner_service: S-01
+  introduced_by: 10
+  description: management cluster audit_review
+- key: management.data_export_deletion
+  owner_service: S-01
+  introduced_by: 10
+  description: management cluster data_export_deletion
+- key: management.entitlements
+  owner_service: S-01
+  introduced_by: 10
+  description: management cluster entitlements
+- key: management.migrations_rollback
+  owner_service: S-01
+  introduced_by: 10
+  description: management cluster migrations_rollback
+- key: management.roles_permissions
+  owner_service: S-01
+  introduced_by: 10
+  description: management cluster roles_permissions
+- key: management.support_impersonation
+  owner_service: S-01
+  introduced_by: 10
+  description: management cluster support_impersonation
+- key: management.tenant_config
+  owner_service: S-01
+  introduced_by: 10
+  description: management cluster tenant_config
+- key: management.user_admin
+  owner_service: S-01
+  introduced_by: 10
+  description: management cluster user_admin
+- key: protocol.skill_activation_evidence
+  owner_service: S-02
+  introduced_by: 21
+  description: Skill activation checked per harness upgrade and recorded
+- key: protocol.token_accounting
+  owner_service: S-02
+  introduced_by: 21
+  description: Per-run token spend recorded in the run header against measured budgets
+- key: spike.measurement_tests
+  owner_service: S-05
+  introduced_by: 24
+  description: Offline tests for spike fixtures and metric wrappers
+- key: spike.reproducible_compilation
+  owner_service: S-05
+  introduced_by: 24
+  description: Locked spike dependencies so compiled prompts are reproducible
+- key: templates.runlog_provenance_skeleton
+  owner_service: S-03
+  introduced_by: 22
+  description: RUN-LOG template carries provenance lines in its visible skeleton
+- key: templates.schema_smoke_coverage
+  owner_service: S-03
+  introduced_by: 22
+  description: Every schema example loaded by tests so shape drift fails in CI

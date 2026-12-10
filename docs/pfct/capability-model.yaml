@@ -1,0 +1,384 @@
+schema_version: 1
+market:
+  category: developer tooling for AI-assisted platform review
+  frontier_checked: '2026-12-10'
+capabilities:
+- id: gates.recheck_allowlist
+  domain: gate-engine
+  importance: critical
+  class: partial
+  statement: Recheck executes only allowlist-shaped commands from ledgers
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+  frontier:
+    statement: Append-only, hash-verified records with tamper-evident audit and least-privilege
+      execution
+    source: src-owasp-llm01
+    tier: T1
+    archive: docs/research/sources/src-owasp-llm01.md
+- id: gates.structured_exit_evidence
+  domain: gate-engine
+  importance: table_stakes
+  class: partial
+  statement: Done items carry parseable structured exit evidence
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: false
+  competitors_offering: []
+  standard: src-owasp-llm01
+- id: protocol.token_accounting
+  domain: protocol-docs
+  importance: optional
+  class: absent
+  statement: Per-run token spend is recorded against measured budgets
+  enumerations:
+    standards: false
+    competitors: true
+    literature: true
+    incidents: true
+- id: protocol.skill_activation_evidence
+  domain: protocol-docs
+  importance: optional
+  class: absent
+  statement: Skill activation is observed per harness upgrade, not asserted from spec
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: false
+- id: templates.schema_smoke_coverage
+  domain: templates-schemas
+  importance: optional
+  class: partial
+  statement: Every schema example is loaded by tests
+  enumerations:
+    standards: true
+    competitors: true
+    literature: false
+    incidents: true
+- id: templates.runlog_provenance_skeleton
+  domain: templates-schemas
+  importance: optional
+  class: partial
+  statement: Run-record skeleton carries provenance lines visibly
+  enumerations:
+    standards: true
+    competitors: false
+    literature: true
+    incidents: true
+- id: archive.retention_budget
+  domain: research-archive
+  importance: optional
+  class: absent
+  statement: Raw corpus size budget recorded with measured total
+  enumerations:
+    standards: false
+    competitors: true
+    literature: true
+    incidents: true
+- id: archive.source_freshness
+  domain: research-archive
+  importance: optional
+  class: absent
+  statement: Archived sources carry stale flags and claim-sensitive freshness sweeps
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+- id: spike.reproducible_compilation
+  domain: dspy-spike
+  importance: optional
+  class: absent
+  statement: Spike dependencies are locked for reproducible compilation
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+- id: spike.measurement_tests
+  domain: dspy-spike
+  importance: optional
+  class: absent
+  statement: Spike fixtures and metrics are covered by offline tests
+  enumerations:
+    standards: true
+    competitors: false
+    literature: true
+    incidents: true
+- id: hygiene.auth_session
+  domain: platform
+  importance: hygiene
+  cluster: auth_session
+  class: parity
+  statement: hygiene cluster auth_session at parity with measured frontier
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+  frontier:
+    statement: Session ids rotate on privilege change and old ids are invalidated
+      server-side
+    source: src-owasp-llm01
+    tier: T1
+    archive: docs/research/sources/src-owasp-llm01.md
+- id: hygiene.input_validation
+  domain: platform
+  importance: hygiene
+  cluster: input_validation
+  class: parity
+  statement: hygiene cluster input_validation at parity with measured frontier
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+  frontier:
+    statement: Every boundary validates schema before use; malformed input fails closed
+      with recorded failures
+    source: src-owasp-llm01
+    tier: T1
+    archive: docs/research/sources/src-owasp-llm01.md
+- id: hygiene.error_handling
+  domain: platform
+  importance: hygiene
+  cluster: error_handling
+  class: parity
+  statement: hygiene cluster error_handling at parity with measured frontier
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+  frontier:
+    statement: Failures surface with actionable references; no swallowed exceptions
+      in gate paths
+    source: src-sqrbok-maintainability
+    tier: T2
+    archive: docs/research/sources/src-sqrbok-maintainability.md
+- id: hygiene.observability
+  domain: platform
+  importance: hygiene
+  cluster: observability
+  class: parity
+  statement: hygiene cluster observability at parity with measured frontier
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+  frontier:
+    statement: Every run step is reconstructable from append-only records with gate
+      outputs retained
+    source: src-deepseek-harness-analysis
+    tier: T3
+    archive: docs/research/sources/src-deepseek-harness-analysis.md
+- id: hygiene.performance
+  domain: platform
+  importance: hygiene
+  cluster: performance
+  class: parity
+  statement: hygiene cluster performance at parity with measured frontier
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+  frontier:
+    statement: Gate suite completes in seconds on typical trees; routing spends frontier
+      tokens only on escalation
+    source: src-model-routing
+    tier: T2
+    archive: docs/research/sources/src-model-routing.md
+- id: hygiene.accessibility_i18n
+  domain: platform
+  importance: hygiene
+  cluster: accessibility_i18n
+  class: parity
+  statement: hygiene cluster accessibility_i18n at parity with measured frontier
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+  frontier:
+    statement: Documents use heading hierarchy and tables machine-checked by the verify
+      gate; wcag2.2 criteria applied where surfaces exist
+    source: src-wcag22
+    tier: T1
+    archive: docs/research/sources/src-wcag22.md
+- id: hygiene.backup_restore
+  domain: platform
+  importance: hygiene
+  cluster: backup_restore
+  class: parity
+  statement: hygiene cluster backup_restore at parity with measured frontier
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+  frontier:
+    statement: Git history plus append-only ledgers preserve the full run record;
+      restore is a fresh clone
+    source: src-deepseek-harness-analysis
+    tier: T3
+    archive: docs/research/sources/src-deepseek-harness-analysis.md
+- id: hygiene.secrets
+  domain: platform
+  importance: hygiene
+  cluster: secrets
+  class: parity
+  statement: hygiene cluster secrets at parity with measured frontier
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+  frontier:
+    statement: Credentials never in artifacts; credential-shaped strings scanned in
+      authored files and diffs
+    source: src-owasp-llm01
+    tier: T1
+    archive: docs/research/sources/src-owasp-llm01.md
+- id: management.user_admin
+  domain: platform
+  importance: management
+  cluster: user_admin
+  class: parity
+  statement: management cluster user_admin at parity with measured frontier
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+  frontier:
+    statement: Operators are managed through documented run roles with no database
+      shell required
+    source: src-nng-heuristics
+    tier: T2
+    archive: docs/research/sources/src-nng-heuristics.md
+- id: management.roles_permissions
+  domain: platform
+  importance: management
+  cluster: roles_permissions
+  class: parity
+  statement: management cluster roles_permissions at parity with measured frontier
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+  frontier:
+    statement: Permissions are assignable and auditable through the lane assignment
+      record
+    source: src-owasp-llm01
+    tier: T1
+    archive: docs/research/sources/src-owasp-llm01.md
+- id: management.tenant_config
+  domain: platform
+  importance: management
+  cluster: tenant_config
+  class: parity
+  statement: management cluster tenant_config at parity with measured frontier
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+  frontier:
+    statement: Per-repo overrides exist for constraints, sensitivity, and quality
+      without code changes
+    source: src-deepseek-harness-analysis
+    tier: T3
+    archive: docs/research/sources/src-deepseek-harness-analysis.md
+- id: management.audit_review
+  domain: platform
+  importance: management
+  cluster: audit_review
+  class: parity
+  statement: management cluster audit_review at parity with measured frontier
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+  frontier:
+    statement: Append-only audit trail reconstructs who changed what, exportable as
+      the run record
+    source: src-deepseek-harness-analysis
+    tier: T3
+    archive: docs/research/sources/src-deepseek-harness-analysis.md
+- id: management.data_export_deletion
+  domain: platform
+  importance: management
+  cluster: data_export_deletion
+  class: parity
+  statement: management cluster data_export_deletion at parity with measured frontier
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+  frontier:
+    statement: Run artifacts are plain files under docs roots, exportable and deletable
+      by directory operation
+    source: src-sqrbok-maintainability
+    tier: T2
+    archive: docs/research/sources/src-sqrbok-maintainability.md
+- id: management.support_impersonation
+  domain: platform
+  importance: management
+  cluster: support_impersonation
+  class: parity
+  statement: management cluster support_impersonation at parity with measured frontier
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+  frontier:
+    statement: Support reads run artifacts without production credentials by construction
+    source: src-owasp-llm01
+    tier: T1
+    archive: docs/research/sources/src-owasp-llm01.md
+- id: management.migrations_rollback
+  domain: platform
+  importance: management
+  cluster: migrations_rollback
+  class: parity
+  statement: management cluster migrations_rollback at parity with measured frontier
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+  frontier:
+    statement: Checkpoint commits revert cleanly per item; branch rollback is git
+      revert per item
+    source: src-deepseek-harness-analysis
+    tier: T3
+    archive: docs/research/sources/src-deepseek-harness-analysis.md
+- id: management.entitlements
+  domain: platform
+  importance: management
+  cluster: entitlements
+  class: parity
+  statement: management cluster entitlements at parity with measured frontier
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+  frontier:
+    statement: Gate enforcement is real (exit codes), not a UI flag anywhere in the
+      kit
+    source: src-owasp-llm01
+    tier: T1
+    archive: docs/research/sources/src-owasp-llm01.md

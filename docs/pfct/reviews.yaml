@@ -1,0 +1,227 @@
+schema_version: 1
+reviews:
+- phase: 10
+  verdict: pass_with_notes
+  reviewer: self:muse-ember-1.1-free
+  checked:
+  - check_lane(10) zero failures via checker import
+  - finding evidence commands re-run for F10-1, F10-2
+  found:
+  - F10-1
+  fixed: []
+  deferred:
+  - item: F10-1
+    reason: planned in Phase 8 plan items, not fixed during review
+    finding: F10-1
+  residual: judgement pass by the same model that wrote the lane; no second opinion
+    spawned this run
+- phase: 11
+  verdict: pass_with_notes
+  reviewer: self:muse-ember-1.1-free
+  checked:
+  - check_lane(11) zero failures via checker import
+  - finding evidence commands re-run for F11-1
+  found:
+  - F11-1
+  fixed: []
+  deferred:
+  - item: F11-1
+    reason: planned in Phase 8 plan items, not fixed during review
+    finding: F11-1
+  residual: judgement pass by the same model that wrote the lane; no second opinion
+    spawned this run
+- phase: 12
+  verdict: pass_with_notes
+  reviewer: self:muse-ember-1.1-free
+  checked:
+  - check_lane(12) zero failures via checker import
+  - finding evidence commands re-run for F12-1
+  found:
+  - F12-1
+  fixed: []
+  deferred:
+  - item: F12-1
+    reason: planned in Phase 8 plan items, not fixed during review
+    finding: F12-1
+  residual: judgement pass by the same model that wrote the lane; no second opinion
+    spawned this run
+- phase: 13
+  verdict: pass_with_notes
+  reviewer: self:muse-ember-1.1-free
+  checked:
+  - check_lane(13) zero failures via checker import
+  - finding evidence commands re-run for F13-1
+  found:
+  - F13-1
+  fixed: []
+  deferred:
+  - item: F13-1
+    reason: planned in Phase 8 plan items, not fixed during review
+    finding: F13-1
+  residual: judgement pass by the same model that wrote the lane; no second opinion
+    spawned this run
+- phase: 14
+  verdict: pass_with_notes
+  reviewer: self:muse-ember-1.1-free
+  checked:
+  - check_lane(14) zero failures via checker import
+  - finding evidence commands re-run for F14-1
+  found:
+  - F14-1
+  fixed: []
+  deferred:
+  - item: F14-1
+    reason: planned in Phase 8 plan items, not fixed during review
+    finding: F14-1
+  residual: judgement pass by the same model that wrote the lane; no second opinion
+    spawned this run
+- phase: 15
+  verdict: pass_with_notes
+  reviewer: self:muse-ember-1.1-free
+  checked:
+  - check_lane(15) zero failures via checker import
+  - finding evidence commands re-run for F15-1
+  found:
+  - F15-1
+  fixed: []
+  deferred:
+  - item: F15-1
+    reason: planned in Phase 8 plan items, not fixed during review
+    finding: F15-1
+  residual: judgement pass by the same model that wrote the lane; no second opinion
+    spawned this run
+- phase: 16
+  verdict: pass_with_notes
+  reviewer: self:muse-ember-1.1-free
+  checked:
+  - check_lane(16) zero failures via checker import
+  - finding evidence commands re-run for F16-1
+  found:
+  - F16-1
+  fixed: []
+  deferred:
+  - item: F16-1
+    reason: planned in Phase 8 plan items, not fixed during review
+    finding: F16-1
+  residual: judgement pass by the same model that wrote the lane; no second opinion
+    spawned this run
+- phase: 17
+  verdict: pass_with_notes
+  reviewer: self:muse-ember-1.1-free
+  checked:
+  - check_lane(17) zero failures via checker import
+  - finding evidence commands re-run for F17-1
+  found:
+  - F17-1
+  fixed: []
+  deferred:
+  - item: F17-1
+    reason: planned in Phase 8 plan items, not fixed during review
+    finding: F17-1
+  residual: judgement pass by the same model that wrote the lane; no second opinion
+    spawned this run
+- phase: 18
+  verdict: pass_with_notes
+  reviewer: self:muse-ember-1.1-free
+  checked:
+  - check_lane(18) zero failures via checker import
+  - finding evidence commands re-run for F18-1
+  found:
+  - F18-1
+  fixed: []
+  deferred:
+  - item: F18-1
+    reason: planned in Phase 8 plan items, not fixed during review
+    finding: F18-1
+  residual: judgement pass by the same model that wrote the lane; no second opinion
+    spawned this run
+- phase: 19
+  verdict: pass_with_notes
+  reviewer: self:muse-ember-1.1-free
+  checked:
+  - check_lane(19) zero failures via checker import
+  - finding evidence commands re-run for F19-1
+  found:
+  - F19-1
+  fixed: []
+  deferred:
+  - item: F19-1
+    reason: planned in Phase 8 plan items, not fixed during review
+    finding: F19-1
+  residual: judgement pass by the same model that wrote the lane; no second opinion
+    spawned this run
+- phase: 20
+  verdict: pass_with_notes
+  reviewer: self:muse-ember-1.1-free
+  checked:
+  - check_lane(20) zero failures via checker import
+  - finding evidence commands re-run for F20-1, F20-2
+  found:
+  - F20-1
+  fixed: []
+  deferred:
+  - item: F20-1
+    reason: planned in Phase 8 plan items, not fixed during review
+    finding: F20-1
+  residual: judgement pass by the same model that wrote the lane; no second opinion
+    spawned this run
+- phase: 21
+  verdict: pass_with_notes
+  reviewer: self:muse-ember-1.1-free
+  checked:
+  - check_lane(21) zero failures via checker import
+  - finding evidence commands re-run for F21-1, F21-2
+  found:
+  - F21-1
+  fixed: []
+  deferred:
+  - item: F21-1
+    reason: planned in Phase 8 plan items, not fixed during review
+    finding: F21-1
+  residual: judgement pass by the same model that wrote the lane; no second opinion
+    spawned this run
+- phase: 22
+  verdict: pass_with_notes
+  reviewer: self:muse-ember-1.1-free
+  checked:
+  - check_lane(22) zero failures via checker import
+  - finding evidence commands re-run for F22-1, F22-2
+  found:
+  - F22-1
+  fixed: []
+  deferred:
+  - item: F22-1
+    reason: planned in Phase 8 plan items, not fixed during review
+    finding: F22-1
+  residual: judgement pass by the same model that wrote the lane; no second opinion
+    spawned this run
+- phase: 23
+  verdict: pass_with_notes
+  reviewer: self:muse-ember-1.1-free
+  checked:
+  - check_lane(23) zero failures via checker import
+  - finding evidence commands re-run for F23-1, F23-2
+  found:
+  - F23-1
+  fixed: []
+  deferred:
+  - item: F23-1
+    reason: planned in Phase 8 plan items, not fixed during review
+    finding: F23-1
+  residual: judgement pass by the same model that wrote the lane; no second opinion
+    spawned this run
+- phase: 24
+  verdict: pass_with_notes
+  reviewer: self:muse-ember-1.1-free
+  checked:
+  - check_lane(24) zero failures via checker import
+  - finding evidence commands re-run for F24-1, F24-2
+  found:
+  - F24-1
+  fixed: []
+  deferred:
+  - item: F24-1
+    reason: planned in Phase 8 plan items, not fixed during review
+    finding: F24-1
+  residual: judgement pass by the same model that wrote the lane; no second opinion
+    spawned this run

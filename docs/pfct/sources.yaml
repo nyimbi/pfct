@@ -1,0 +1,5 @@
+schema_version: 1
+sources: []
+note: Canonical registry is docs/research/sources.yaml at the repository root (29
+  archived sources); this file exists for Phase 7 artifact completeness and points
+  there rather than duplicating it.

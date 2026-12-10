@@ -1,0 +1,17 @@
+schema_version: 1
+result: complete_with_degradation
+run_id: 2026-12-10T12-11-01Z
+branch: pfct/2026-12-10T12-11-01Z
+degradations:
+- 'Phase 2 static-only: no production database exists for this repository (U-01)'
+- 'Lane 19 inventory-only: no web UI exists to render'
+- 'Competitor positions unproven: no candidates scored in this self-review'
+- DSPy optimizer attempt in flight at intake (U-02); baselines measured, compiled
+  deltas pending
+findings_by_severity:
+  P0: 0
+  P1: 0
+  P2: 2
+  P3: 19
+notes: Self-review of the PFCT kit by the PFCT protocol. Findings F10-1..F24-2 all
+  planned (P-001..P-018).

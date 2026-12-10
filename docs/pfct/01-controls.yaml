@@ -31,3 +31,7 @@ domains:
     rls: 0
     broad: 0
     ddl: 0
+evidence:
+  web_surfaces: "rg -l 'src/pages|app/router' printed 0 files at Phase 1 census"
+  mutating_calls: "rg -c 'run_spike|subprocess.run|shell=True' over bin dspy_spike gave the mutating counts above"
+  session: "Phase 1 of run 2026-12-10T12-11-01Z, static census, no production session exists for this repository"

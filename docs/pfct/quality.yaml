@@ -1,0 +1,133 @@
+schema_version: 1
+axis: core job completion
+capabilities:
+- key: archive.retention_budget
+  lane: 23
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
+- key: archive.source_freshness
+  lane: 23
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
+- key: gates.recheck_allowlist
+  lane: 20
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
+- key: gates.structured_exit_evidence
+  lane: 20
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
+- key: hygiene.accessibility_i18n
+  lane: 10
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
+- key: hygiene.auth_session
+  lane: 10
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
+- key: hygiene.backup_restore
+  lane: 10
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
+- key: hygiene.error_handling
+  lane: 10
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
+- key: hygiene.input_validation
+  lane: 10
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
+- key: hygiene.observability
+  lane: 10
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
+- key: hygiene.performance
+  lane: 10
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
+- key: hygiene.secrets
+  lane: 10
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
+- key: management.audit_review
+  lane: 10
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
+- key: management.data_export_deletion
+  lane: 10
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
+- key: management.entitlements
+  lane: 10
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
+- key: management.migrations_rollback
+  lane: 10
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
+- key: management.roles_permissions
+  lane: 10
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
+- key: management.support_impersonation
+  lane: 10
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
+- key: management.tenant_config
+  lane: 10
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
+- key: management.user_admin
+  lane: 10
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
+- key: protocol.skill_activation_evidence
+  lane: 21
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
+- key: protocol.token_accounting
+  lane: 21
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
+- key: spike.measurement_tests
+  lane: 24
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
+- key: spike.reproducible_compilation
+  lane: 24
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
+- key: templates.runlog_provenance_skeleton
+  lane: 22
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
+- key: templates.schema_smoke_coverage
+  lane: 22
+  verdict: unproven
+  reason: no competitor benchmark measured in this self-review run; positions stay
+    unproven per QUALITY.md
