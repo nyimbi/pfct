@@ -93,6 +93,8 @@ On a re-run:
 - `plan.yaml` items keep `owner`, `status`, and any `execution` block.
 - Items whose findings are all `fixed` are marked `closing`, not deleted.
 - Items that no longer trace are marked `orphaned: true`, excluded from execution ordering, and carried in the todo as `blocked` with that blocker; the rationalization records why they no longer trace. No human decision is awaited (see `AGENTS.md` Autonomy contract).
+- Item IDs are stable across regenerations, keyed by their primary finding or capability trace; renumbering an item breaks its todo history, commits, and ledger joins, and is a regeneration defect.
+- `closing` items (all findings already `fixed`) are carried in the todo as `skipped` with blocker `closing: findings fixed in prior run`, so the execution gate's id-set equality holds without re-executing landed work.
 - `items/<id>.md` is regenerated for generated sections and preserves `## Notes from delivery`.
 - `rationalization.md` is overwritten; `execution/` is append-only.
 

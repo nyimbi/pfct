@@ -222,6 +222,8 @@ A re-run overwrites its own outputs and merges into the structured files.
 
 A status change without a `history` entry is not recorded, and a re-run that loses a fixed finding's history has undone work.
 
+Rerun hygiene, beyond the merge table: regenerated artifacts must not leave superseded files behind. Lane files (and their diagram SVGs) for domains the new dissection no longer assigns are deleted in the same change that regenerates `03-lanes.yaml`; the `lanes` gate fails any domain lane file its number is not assigned in `03-lanes.yaml`, so a stale lane from a prior run cannot silently pass as current evidence. Plan item IDs are stable by their primary finding or capability trace across regenerations (that stability is what makes todo history, commits, and ledger entries joinable); an item whose findings are all already `fixed` is `closing` in the plan and `skipped` in the todo with that blocker, never re-executed. Bootstrap on a new run resets `git_baseline` to the current fingerprint (the prior run's source changes, if merged, are the new baseline, verified by the same fingerprint mechanism, not by trust).
+
 Running it more than once is expected. `git.yaml` holds one entry per run, `bootstrap` opens it, and a second branch is a second run. What persists: findings history, evidence sessions, research sources, disclosures, `RUN-LOG.md`, the commit ledger. What is regenerated: lanes, plan, capability model, and `reviews.yaml` (the latest judgement per phase).
 
 ## Evidence

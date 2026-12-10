@@ -728,6 +728,21 @@ def check_lanes(r):
 	r.ok(bool(files), "lane", "no lane files found under docs/pfct")
 	for n, path in files:
 		check_lane(r, n, path)
+	lanes_doc = load_yaml(r, P(r.root, "03-lanes.yaml"), "lanes") or {}
+	if isinstance(lanes_doc, dict) and lanes_doc:
+		assigned = set()
+		for key in lanes_doc.get("domain") or {}:
+			try:
+				assigned.add(int(key))
+			except (TypeError, ValueError):
+				pass
+		if assigned:
+			for n, path in files:
+				if n >= 20 and n not in assigned:
+					r.ok(False, "lanes/rerun",
+						f"stale lane file {os.path.basename(path)} is not assigned in 03-lanes.yaml; "
+						"remove superseded lane files (and their diagrams) on rerun or assign the domain "
+						"(AGENTS.md, Re-runs)")
 
 
 # --------------------------------------------------------------------------

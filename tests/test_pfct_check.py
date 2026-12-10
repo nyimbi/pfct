@@ -1736,5 +1736,32 @@ class SubstancePrecisionTest(unittest.TestCase):
 		self.assertTrue(report.failures)
 
 
+
+
+class StaleLaneTest(unittest.TestCase):
+	def setUp(self):
+		self.tmp = tempfile.mkdtemp(prefix="pfct-stale-")
+		self.addCleanup(shutil.rmtree, self.tmp, True)
+		_wy(self.tmp, "docs/pfct/03-lanes.yaml", {"schema_version": 1,
+			"cross_cutting": list(range(10, 20)),
+			"domain": {"20": {"risk_score": 40, "coverage": "standard", "domains": ["billing"]}}})
+		_wt(self.tmp, "docs/pfct/20-billing.md", "# Lane 20: Billing\n")
+		_wt(self.tmp, "docs/pfct/21-ghost.md", "# Lane 21: Ghost (superseded)\n")
+
+	def run_lanes(self):
+		report = checker.Report(self.tmp)
+		checker.check_lanes(report)
+		return report
+
+	def test_unassigned_lane_file_from_prior_run_is_flagged(self):
+		report = self.run_lanes()
+		self.assertTrue(failures_about(report, "stale lane file"))
+		self.assertTrue(failures_about(report, "21-ghost"))
+
+	def test_assigned_lane_file_not_flagged_stale(self):
+		report = self.run_lanes()
+		self.assertFalse([f for f in failures_about(report, "stale lane file") if "20-billing" in f])
+
+
 if __name__ == "__main__":
 	unittest.main()
