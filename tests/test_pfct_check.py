@@ -2189,13 +2189,50 @@ class LengthScopeTest(unittest.TestCase):
 		_wt(self.tmp, "docs/research/new/README.md", "short\n")
 		self.assertTrue(failures_about(self.run_lengths(), "docs/research/new/README.md"))
 
-	def test_extract_is_not_held_to_the_stored_page_floor_but_the_full_copy_is(self):
+	def test_extract_is_not_held_to_the_stored_page_rule_but_an_empty_full_copy_is(self):
 		_wt(self.tmp, "docs/research/sources/md/src-a.md", "short extract\n")
-		_wt(self.tmp, "docs/research/sources/md/src-a-full.md", "short page\n")
+		_wt(self.tmp, "docs/research/sources/md/src-a-full.md", "\n")
 		_wy(self.tmp, "docs/research/sources.yaml", {"schema_version": 1, "sources": [
 			{"id": "src-a", "archive": "docs/research/sources/md/src-a.md",
 			 "markdown": "docs/research/sources/md/src-a-full.md"}]})
 		report = self.run_lengths()
 		self.assertFalse(failures_about(report, "src-a.md:"))
 		self.assertTrue(failures_about(report, "src-a-full.md"))
+
+
+class StructuralFloorTest(unittest.TestCase):
+	def setUp(self):
+		self.tmp = tempfile.mkdtemp(prefix="pfct-struct-")
+		self.addCleanup(shutil.rmtree, self.tmp, True)
+
+	def run_lengths(self):
+		report = checker.Report(self.tmp)
+		lengths.check_lengths(report)
+		return report
+
+	def test_document_without_sections_fails(self):
+		_wt(self.tmp, "docs/pfct/README.md", "a paragraph with no heading at all, long enough to pass a character count.\n")
+		self.assertTrue(failures_about(self.run_lengths(), "no ## sections"))
+
+	def test_empty_section_fails_even_in_a_long_document(self):
+		body = "## Problem\n\nThe customer cannot see the site before paying, and the buyer carries all of the risk.\n\n## Empty\n\n"
+		_wt(self.tmp, "docs/pfct/README.md", body)
+		self.assertTrue(failures_about(self.run_lengths(), "section 'Empty'"))
+
+	def test_two_substantive_sections_pass(self):
+		body = ("## Problem\n\nThe customer cannot see the site before paying, and the buyer carries all of the risk.\n\n"
+			"## Decision\n\nWe escrow each milestone and release money only after an independent inspector signs off.\n")
+		_wt(self.tmp, "docs/pfct/README.md", body)
+		self.assertFalse(failures_about(self.run_lengths(), "docs/pfct/README.md"))
+
+	def test_empty_yaml_fails(self):
+		_wt(self.tmp, "docs/pfct/git.yaml", "   \n")
+		self.assertTrue(failures_about(self.run_lengths(), "docs/pfct/git.yaml"))
+
+	def test_stored_page_is_source_text_not_held_to_headings(self):
+		_wt(self.tmp, "docs/research/sources/md/src-p-full.md", "Scraped page text with no headings at all.\n")
+		_wy(self.tmp, "docs/research/sources.yaml", {"schema_version": 1, "sources": [
+			{"id": "src-p", "archive": "docs/research/sources/md/src-p.md",
+			 "markdown": "docs/research/sources/md/src-p-full.md"}]})
+		self.assertFalse(failures_about(self.run_lengths(), "src-p-full.md"))
 

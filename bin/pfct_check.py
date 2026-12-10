@@ -46,7 +46,7 @@ from pfct_gates.lanes import (
 	AXES, check_lane, check_lanes,
 )
 from pfct_gates.lengths import (
-	MINIMUMS, check_lengths,
+	ARTIFACTS, check_lengths,
 )
 from pfct_gates.phases import (
 	CC_LANES, check_markers, lane_files, phase0, phase1, phase2,
@@ -99,7 +99,7 @@ __all__ = [
 	"HYGIENE_CLUSTERS",
 	"ITEM_SECTIONS",
 	"MANAGEMENT_CLUSTERS",
-	"MINIMUMS",
+	"ARTIFACTS",
 	"OPEN_QUESTIONS",
 	"P",
 	"POSITIONS",
