@@ -1,0 +1,9 @@
+sequenceDiagram
+  participant Lane
+  participant Registry
+  participant Archive
+  participant Gate
+  Lane->>Registry: look up source id
+  Registry->>Archive: sha256 verify raw bytes
+  Archive-->>Lane: quoted passage with locator
+  Lane->>Gate: research gate re-verifies chain

@@ -1,0 +1,9 @@
+sequenceDiagram
+  participant Harness
+  participant CLI
+  participant Gates
+  participant Report
+  Harness->>CLI: subcommand with --root and optional --json
+  CLI->>Gates: dispatch to check functions
+  Gates-->>CLI: verdicts recorded on Report
+  CLI-->>Harness: exit code plus text or JSON report

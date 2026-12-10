@@ -1,0 +1,11 @@
+sequenceDiagram
+  participant Operator
+  participant Runner
+  participant LM
+  participant Optimizer
+  Operator->>Runner: run_spike with optimizers
+  Runner->>LM: baseline evaluation
+  LM-->>Runner: held-out scores
+  Runner->>Optimizer: compile per module
+  Optimizer-->>Runner: compiled programs
+  Runner-->>Operator: run.json plus compiled_prompts.md

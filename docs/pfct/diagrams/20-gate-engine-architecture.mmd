@@ -1,0 +1,7 @@
+graph TD
+  Agent[Agent harness] --> CLI[pfct_check.py CLI]
+  CLI --> Load[YAML loading with recorded failures]
+  Load --> Gates[Gate functions]
+  Gates --> Report[Report: text or JSON]
+  CLI --> Git[git queries: fingerprint, scope, commits]
+  Gates --> Artifacts[docs_pfct artifacts]

@@ -1,0 +1,6 @@
+graph TD
+  Fixtures[fixtures.py cases] --> Runner[run_spike.py]
+  Sigs[signatures.py modules] --> Runner
+  Runner --> Metrics[metrics.py checker-wired]
+  Runner --> LM[Local LM endpoint]
+  Runner --> Results[results/run.json + compiled_prompts.md]

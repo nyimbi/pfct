@@ -1,0 +1,9 @@
+graph TD
+  Harness[Agent harness] --> Skill[skills/pfct]
+  Skill --> Prompt[prompt.md / PROMPTS.md]
+  Prompt --> Checker[bin/pfct_check.py]
+  Checker --> Scaffold[scaffold/docs]
+  Checker --> Schemas[schemas examples]
+  Checker --> Archive[docs/research archive]
+  Spike[dspy_spike] --> Checker
+  Spike -. compiled prompts .-> Prompt

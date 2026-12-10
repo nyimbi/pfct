@@ -1,0 +1,5 @@
+graph TD
+  Bootstrap[bootstrap copy-missing] --> Scaffold[scaffold/docs]
+  Scaffold --> TargetDocs[Target docs/pfct]
+  Schemas[schemas examples] --> Tests[Bundle and gate tests]
+  Tests --> Checker[pfct_check.py]

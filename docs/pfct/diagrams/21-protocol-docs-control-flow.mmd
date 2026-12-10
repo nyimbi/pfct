@@ -1,0 +1,10 @@
+sequenceDiagram
+  participant Operator
+  participant Skill
+  participant Agent
+  participant Gates
+  Operator->>Skill: do a PFCT request
+  Skill->>Agent: activate with prompt.md pointer
+  Agent->>Gates: stage gate invocations
+  Gates-->>Agent: verdicts with references
+  Agent-->>Operator: verdict-led report

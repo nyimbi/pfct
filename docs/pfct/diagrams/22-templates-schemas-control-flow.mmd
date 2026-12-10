@@ -1,0 +1,8 @@
+sequenceDiagram
+  participant Agent
+  participant Bootstrap
+  participant Target
+  Agent->>Bootstrap: run bootstrap
+  Bootstrap->>Target: copy missing scaffold files only
+  Target-->>Agent: seeded tree, existing files untouched
+  Agent->>Target: fill templates per lane briefs
