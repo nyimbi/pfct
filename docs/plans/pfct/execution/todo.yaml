@@ -58,12 +58,13 @@ items:
   baseline_output: suite 155 OK at P-004 close; schemas census 28 files
   blocker: null
 - id: P-006
-  status: pending
-  attempts: 0
+  status: in_progress
+  attempts: 1
   commit: null
   exit_output: ''
   quality_output: ''
-  baseline_output: ''
+  baseline_output: spike venv versions measured dspy 3.5.0 optuna 5.1.0; no spike
+    tests pre-fix; attempt-3 results in run.json
   blocker: null
 - id: P-007
   status: pending
@@ -165,10 +166,11 @@ items:
   baseline_output: suite 155 OK at P-003 close
   blocker: null
 - id: P-017
-  status: in_progress
+  status: done
   attempts: 1
-  commit: null
-  exit_output: ''
-  quality_output: ''
+  commit: 144fc6c
+  exit_output: exit=0 inventory-only in RUNBOOK.md; route census 0 tsx/0 jsx re-run
+    this item; token census 0 hex
+  quality_output: recheck F19-1 fixed/absent; no repo lint/typecheck config defined
   baseline_output: route census re-run this item before recording
   blocker: null

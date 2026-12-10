@@ -189,7 +189,7 @@ findings:
   verify_cmd: '! test -f dspy_spike/uv.lock && ! rg -q ''dspy=='' dspy_spike/pyproject.toml'
   expect: '0'
   last_verified: '2026-12-10T12:30:00Z'
-  status: open
+  status: fixed
   history:
   - date: '2026-12-10T12:30:00Z'
     status: open
@@ -198,6 +198,10 @@ findings:
     status: open
     note: verify_cmd and required_fix re-derived at Phase 8 pre-verification so exit
       0 means defect present and the recorded-decision branch can actually close
+  - date: '2026-12-10T18:20:00Z'
+    status: fixed
+    note: 'P-006: exact pins dspy==3.5.0 optuna==5.1.0 in pyproject; offline spike
+      suite dspy_spike/tests/test_spike.py (10 tests, zero LM calls)'
   required_fix: dspy_spike/pyproject.toml exact-pins dspy and optuna at the installed
     versions, or a committed dspy_spike/uv.lock
   evidence_ids:
@@ -543,7 +547,7 @@ findings:
   verify_cmd: '! test -f dspy_spike/uv.lock && ! rg -q ''dspy=='' dspy_spike/pyproject.toml'
   expect: '0'
   last_verified: '2026-12-10T12:30:00Z'
-  status: open
+  status: fixed
   history:
   - date: '2026-12-10T12:30:00Z'
     status: open
@@ -552,6 +556,10 @@ findings:
     status: open
     note: verify_cmd and required_fix re-derived at Phase 8 pre-verification so exit
       0 means defect present and the recorded-decision branch can actually close
+  - date: '2026-12-10T18:20:00Z'
+    status: fixed
+    note: 'P-006: exact pins dspy==3.5.0 optuna==5.1.0 in pyproject; offline spike
+      suite dspy_spike/tests/test_spike.py (10 tests, zero LM calls)'
   required_fix: dspy_spike/pyproject.toml exact-pins dspy and optuna at the installed
     versions, or a committed dspy_spike/uv.lock
   evidence_ids:
@@ -570,7 +578,7 @@ findings:
     recursive=True) if '/.venv/' not in x] == []"
   expect: '>=1'
   last_verified: '2026-12-10T12:30:00Z'
-  status: open
+  status: fixed
   history:
   - date: '2026-12-10T12:30:00Z'
     status: open
@@ -579,6 +587,10 @@ findings:
     status: open
     note: verify_cmd rewritten substitution-free by P-001 so the allowlist executor
       can run it; assertion unchanged
+  - date: '2026-12-10T18:20:00Z'
+    status: fixed
+    note: 'P-006: exact pins dspy==3.5.0 optuna==5.1.0 in pyproject; offline spike
+      suite dspy_spike/tests/test_spike.py (10 tests, zero LM calls)'
   required_fix: dspy_spike/tests/test_spike.py covers fixture validity and metric
     wrappers offline
   evidence_ids:
