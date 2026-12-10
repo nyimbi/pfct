@@ -129,8 +129,14 @@ def build_tree(root, fx):
 	]})
 	tree.write_text("docs/research/sources/src-std.md",
 					"# Standard\n\n> " + FRONTIER_STATEMENT + ".\n\n> A second quoted passage follows here.\n")
-	tree.write_text("docs/pfct/10-core-platform.md", "# lane 10\n")
-	tree.write_text("docs/pfct/20-warnings.md", "# lane 20\n")
+	# Each lane declares the keys it introduces, as its gap analysis does, so the
+	# taxonomy and the lanes agree by construction unless a test breaks it on purpose.
+	declared = {10: [], 20: []}
+	for entry in fx["taxonomy"]["keys"]:
+		declared.setdefault(entry["introduced_by"], []).append(entry["key"])
+	for lane, name in ((10, "10-core-platform.md"), (20, "20-warnings.md")):
+		body = f"# lane {lane}\n" + "".join(f"\n**capability:** {key}\n" for key in declared.get(lane, []))
+		tree.write_text(f"docs/pfct/{name}", body)
 	return tree
 
 
@@ -142,6 +148,37 @@ def run_capability(root):
 
 def failures_about(report, needle):
 	return [f for f in report.failures if needle in f]
+
+
+class LaneDeclarationJoinTest(unittest.TestCase):
+	"""The first link: a lane's **capability:** declarations and the taxonomy must agree."""
+
+	def setUp(self):
+		self.tmp = tempfile.mkdtemp(prefix="pfct-join-")
+		self.addCleanup(shutil.rmtree, self.tmp, True)
+		self.fx = base_fixture()
+		build_tree(self.tmp, self.fx)
+
+	def lane_path(self, name):
+		return os.path.join(self.tmp, "docs/pfct", name)
+
+	def test_declared_key_missing_from_taxonomy_fails(self):
+		with open(self.lane_path("20-warnings.md"), "a", encoding="utf-8") as fh:
+			fh.write("\n**capability:** warnings.undeclared\n")
+		self.assertTrue(failures_about(run_capability(self.tmp), "warnings.undeclared: declared by lane 20"))
+
+	def test_taxonomy_key_its_lane_never_declares_fails(self):
+		key = "orders.index_coverage"
+		with open(self.lane_path("20-warnings.md"), encoding="utf-8") as fh:
+			lines = [line for line in fh.read().splitlines(True) if key not in line]
+		with open(self.lane_path("20-warnings.md"), "w", encoding="utf-8") as fh:
+			fh.write("".join(lines))
+		self.assertTrue(failures_about(run_capability(self.tmp), f"{key}: introduced_by lane 20 never declares it"))
+
+	def test_key_declared_by_a_lane_other_than_its_owner_fails(self):
+		with open(self.lane_path("10-core-platform.md"), "a", encoding="utf-8") as fh:
+			fh.write("\n**capability:** orders.index_coverage\n")
+		self.assertTrue(failures_about(run_capability(self.tmp), "orders.index_coverage: declared by lane 10"))
 
 
 class CapabilityGateTest(unittest.TestCase):

@@ -68,6 +68,43 @@ def _cap_frontier(r, cid, frontier, src_index):
 	return ok
 
 
+CAP_DECLARATION = re.compile(r"^\*\*capability:\*\*[ \t]*([^\s`]+)[ \t]*$", re.M)
+
+
+def lane_declarations(root):
+	"""Map each capability key to the set of lanes whose gap analysis declares it."""
+	out = {}
+	for lane, path in lane_files(root):
+		with open(path, encoding="utf-8") as fh:
+			for key in CAP_DECLARATION.findall(fh.read()):
+				out.setdefault(key, set()).add(lane)
+	return out
+
+
+def check_lane_join(r, tax_keys):
+	"""The first link of the chain: each lane declares what it introduces, and the taxonomy agrees.
+
+	Without this, a taxonomy can name a lane that never mentions the key (the registry is then
+	written by hand and nothing ties it to the lanes), and a lane can declare a key the registry
+	never receives.
+	"""
+	ref = "capability"
+	declared = lane_declarations(r.root)
+	for key, lanes in sorted(declared.items()):
+		entry = tax_keys.get(key)
+		if entry is None:
+			for lane in sorted(lanes):
+				r.ok(False, ref, f"{key}: declared by lane {lane} but missing from capability-taxonomy.yaml")
+			continue
+		for lane in sorted(lanes):
+			r.ok(entry.get("introduced_by") == lane, ref,
+				f"{key}: declared by lane {lane} but the taxonomy says introduced_by {entry.get('introduced_by')}")
+	for key, entry in sorted(tax_keys.items()):
+		lane = entry.get("introduced_by")
+		r.ok(lane in declared.get(key, set()), ref,
+			f"{key}: introduced_by lane {lane} never declares it (no **capability:** line in that lane)")
+
+
 # ratchet: complexity debt, to be split into per-section helpers (see pfct_gates/DEBT.md)
 def check_capability(r):  # noqa: C901, PLR0915
 	ref = "capability"
@@ -131,6 +168,8 @@ def check_capability(r):  # noqa: C901, PLR0915
 	ordered = [e.get("key") if isinstance(e, dict) else e for e in tax_entries]
 	r.warn(all(isinstance(x, str) for x in ordered) and ordered == sorted(ordered), ref,
 		"taxonomy keys are not sorted; the registry is sorted")
+	if lane_numbers:
+		check_lane_join(r, tax_keys)
 
 	# Plan and finding joins, resolved once.
 	plan_caps = set()
