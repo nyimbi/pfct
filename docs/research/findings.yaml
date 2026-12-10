@@ -116,3 +116,8 @@ findings:
     sources: [src-deepseek-harness-analysis, src-deepseek-harness-repo]
     strength: reported
     status: supported
+  - id: KC-24
+    statement: "Retaining safeguards written for older models on frontier models raised cost per completed task by 11% to 89% in Anthropic's self-reported benchmark with no accuracy gain, while an undersized unenforced token countdown cut late-shift completion from 100% to 41%"
+    sources: [src-unhobbling]
+    strength: reported
+    status: supported

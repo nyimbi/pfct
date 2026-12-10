@@ -4,7 +4,7 @@
 
 One complete brief per deliverable. Each states the file, the question it answers, what to read first, the numbered method, what the output must contain, the standard it is judged against, what not to do, and the self-check.
 
-These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMENTS.md` holds the artifact contract, and the gates are the backstop. Where a compiled variant exists for your model family (`$KIT/dspy_spike/results/compiled_prompts.md`), it supersedes the prose below for that deliverable; record which form you used in the run header. Routing and token discipline for the run itself are in `AGENTS.md` (AI-native execution).
+These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMENTS.md` holds the artifact contract, and the gates are the backstop. Where a compiled variant exists for your model family (`$KIT/dspy_spike/results/compiled_prompts.md`), it supersedes the prose below for that deliverable; record which form you used in the run header. Routing and token discipline for the run itself are in `AGENTS.md` (AI-native execution). Control depth with routing and effort parameters, not with intensifiers in prose.
 
 ## 1. Intake
 

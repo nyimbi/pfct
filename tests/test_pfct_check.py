@@ -1608,6 +1608,18 @@ class PromptBundleTest(unittest.TestCase):
 			for section in sections:
 				self.assertIn(section, techniques, f"lane {lane} section {section!r} not in TECHNIQUES.md")
 
+	def test_no_effort_booster_prose(self):
+		for rel in ("PROMPTS.md", "prompt.md"):
+			body = self.read(rel).lower()
+			self.assertNotIn("extra careful", body)
+			self.assertNotIn("critical:", body)
+
+	def test_unhobbling_audit_documented(self):
+		body = self.read("AGENTS.md")
+		self.assertIn("four buckets", body)
+		self.assertIn("one change at a time", body)
+		self.assertIn("cost per completed", body)
+
 	def test_inventory_brief_delivers_users_artifact(self):
 		body = self.read("PROMPTS.md")
 		section2 = body.split("## 2. Repository inventory", 1)[1].split("## 3.", 1)[0]

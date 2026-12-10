@@ -494,3 +494,23 @@ sources:
     the append-only session log, capability seams that swap backends without swapping
     products, and a fail-closed tool pipeline whose safety guards cannot be re-allowed
     by later plugins define the architecture.
+- id: src-unhobbling
+  title: 'Unhobbling Agent Harnesses: Anti-Patterns, Cost Benchmarks, and Static Audit
+    Architecture'
+  publisher: AgentsPulse
+  url: https://agentspulse.github.io/tutorials/unhobbling-agent-harnesses/
+  fetched: '2026-12-10'
+  tier: T3
+  kind: press
+  publisher_sells: false
+  credibility: 0.45
+  archive: docs/research/sources/src-unhobbling.md
+  raw: docs/research/sources/raw/src-unhobbling.html
+  markdown: docs/research/sources/md/src-unhobbling.md
+  sha256: 680a100c59ce25bae6e0c84b4efc935e132f23df7c080ef97167caac3f15a004
+  used_in: []
+  claims:
+  - Keeping safeguards written for older models on frontier models raised cost per
+    task 11-89% with no accuracy gain in Anthropic's self-reported benchmark, and
+    the remedy is a static audit classifying harness components into four buckets
+    with one-change-at-a-time ablation testing.
