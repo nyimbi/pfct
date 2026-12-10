@@ -24,6 +24,8 @@ spec = importlib.util.spec_from_file_location("pfct_check", CHECKER)
 checker = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(checker)
 
+from pfct_gates import preflight  # noqa: E402
+
 HYGIENE = checker.HYGIENE_CLUSTERS
 MANAGEMENT = checker.MANAGEMENT_CLUSTERS
 ALL_ENUMS = {"standards": True, "competitors": True, "literature": True, "incidents": True}
@@ -2139,4 +2141,29 @@ class CapabilityMatrixSectionTest(unittest.TestCase):
 
 	def test_no_heading_means_no_matrix(self):
 		self.assertEqual(checker.matrix_section("# Landscape\n\n| a | b |\n"), "")
+
+
+class PreflightTest(unittest.TestCase):
+	def setUp(self):
+		self.tmp = tempfile.mkdtemp(prefix="pfct-preflight-")
+		self.addCleanup(shutil.rmtree, self.tmp, True)
+
+	def test_empty_run_lists_every_artifact_with_its_template(self):
+		rows = {rel: tpl for rel, present, tpl in preflight.preflight(self.tmp)}
+		self.assertIn("docs/pfct/intake.yaml", rows)
+		self.assertTrue(rows["docs/research/sources.yaml"].endswith("_templates/sources.yaml"))
+		self.assertEqual(preflight.cmd_preflight(self.tmp), 1)
+
+	def test_topic_artifacts_follow_the_research_scope(self):
+		_wy(self.tmp, "docs/pfct/research-scope.yaml", {"schema_version": 1, "topics": ["landscape"], "legacy": []})
+		rel = {r for r, _, _ in preflight.preflight(self.tmp)}
+		self.assertIn("docs/research/landscape/README.md", rel)
+		self.assertIn("docs/research/landscape/SYNTHESIS.md", rel)
+
+	def test_all_present_exits_zero(self):
+		_wy(self.tmp, "docs/pfct/research-scope.yaml", {"schema_version": 1, "topics": ["landscape"], "legacy": []})
+		for rel in ("docs/pfct/intake.yaml", "docs/research/sources.yaml", "docs/research/findings.yaml",
+				"docs/research/landscape/README.md", "docs/research/landscape/SYNTHESIS.md"):
+			_wt(self.tmp, rel, "x\n")
+		self.assertEqual(preflight.cmd_preflight(self.tmp), 0)
 

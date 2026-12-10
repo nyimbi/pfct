@@ -12,6 +12,7 @@ import re
 import sys
 
 from pfct_gates.bootstrap import cmd_bootstrap
+from pfct_gates.preflight import cmd_preflight
 from pfct_gates.capability import check_capability
 from pfct_gates.core import P, Report, dirty_fingerprint
 from pfct_gates.disclosures import check_disclosures
@@ -47,7 +48,7 @@ GATES = (
 	("secrets", check_secrets),
 	("disclosures", check_disclosures),
 )
-COMMANDS = tuple(name for name, _ in GATES) + ("bootstrap", "fingerprint", "all")
+COMMANDS = tuple(name for name, _ in GATES) + ("bootstrap", "fingerprint", "preflight", "all")
 
 
 def _run_intake_prelude(root, force):
@@ -109,6 +110,8 @@ def _main(argv=None):
 		_force_reset(root)
 	if args.command == "bootstrap":
 		return cmd_bootstrap(root, args.force)
+	if args.command == "preflight":
+		return cmd_preflight(root)
 	if args.command == "fingerprint":
 		if not os.path.isdir(os.path.join(root, ".git")):
 			sys.exit("fingerprint: not a git working tree")
