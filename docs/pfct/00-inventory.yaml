@@ -1,0 +1,189 @@
+schema_version: 1
+stack: generic
+api:
+  total: 98
+  mutating_total: 3
+  domains:
+    gate-engine:
+      units: 3
+      mutating: 2
+      derivation: "rung 1 explicit module: bin/pfct_check.py is the sole checker tool; tests and ci.toml are its verification surface"
+      confidence: measured
+      tables: []
+      modules:
+        - name: checker
+          kind: tool
+          path: bin/pfct_check.py
+          components:
+            - name: phase and intake gates
+              paths: [bin/pfct_check.py]
+              subcomponents:
+                - {name: bootstrap and fingerprint, paths: [bin/pfct_check.py]}
+                - {name: intake validation, paths: [bin/pfct_check.py]}
+            - name: lane and quality gates
+              paths: [bin/pfct_check.py]
+              subcomponents:
+                - {name: lane structure checks, paths: [bin/pfct_check.py]}
+                - {name: quality bar checks, paths: [bin/pfct_check.py]}
+            - name: plan and execution gates
+              paths: [bin/pfct_check.py]
+              subcomponents:
+                - {name: plans and rationalization checks, paths: [bin/pfct_check.py]}
+                - {name: execution, commits, recheck safety, paths: [bin/pfct_check.py]}
+        - name: test-suite
+          kind: module
+          path: tests
+          components:
+            - name: regression tests
+              paths: [tests/test_pfct_check.py]
+              subcomponents: []
+        - name: local-ci
+          kind: config
+          path: ci.toml
+          components:
+            - name: llocal-ci gates
+              paths: [ci.toml]
+              subcomponents: []
+      dependencies:
+        out: {templates-schemas: 4}
+        in: {protocol-docs: 17, templates-schemas: 3, research-archive: 3}
+      hotspots:
+        - {path: tests/test_pfct_check.py, commits_90d: 8, lines: 1828}
+        - {path: bin/pfct_check.py, commits_90d: 7, lines: 2772}
+    protocol-docs:
+      units: 21
+      mutating: 0
+      derivation: "rung 1 explicit modules: root *.md contract documents plus skills/pfct entry point; rung 2 agrees (prompt bundle names every checker command)"
+      confidence: measured
+      tables: []
+      modules:
+        - name: root-docs
+          kind: docs
+          path: .
+          components:
+            - name: contract
+              paths: [AGENTS.md, INTAKE.md, DISSECTION.md, USERS.md, LANES.md]
+              subcomponents: []
+            - name: prompt bundle
+              paths: [prompt.md, PROMPTS.md, TASKING.md]
+              subcomponents: []
+            - name: protocol
+              paths: [DOCUMENTS.md, TECHNIQUES.md, PLAN.md, QUALITY.md, RESEARCH.md, DEEP-RESEARCH.md, VERIFY.md, EXECUTION.md, GIT.md, CAPABILITY.md, RUNBOOK.md, README.md]
+              subcomponents: []
+        - name: skill-entry
+          kind: skill
+          path: skills/pfct
+          components:
+            - name: skill definition
+              paths: [skills/pfct/SKILL.md]
+              subcomponents: []
+      dependencies:
+        out: {gate-engine: 17}
+        in: {}
+      hotspots:
+        - {path: README.md, commits_90d: 12, lines: 260}
+        - {path: AGENTS.md, commits_90d: 7, lines: 280}
+        - {path: PROMPTS.md, commits_90d: 6, lines: 430}
+    templates-schemas:
+      units: 47
+      mutating: 0
+      derivation: "rung 1 explicit modules: scaffold/ (copied to targets) and schemas/ (shape examples), both named by bootstrap and DOCUMENTS.md"
+      confidence: measured
+      tables: []
+      modules:
+        - name: scaffold
+          kind: scaffold
+          path: scaffold/docs
+          components:
+            - name: lane templates
+              paths: [scaffold/docs/pfct/_templates/lane.md, scaffold/docs/pfct/_templates/cross-cutting.md]
+              subcomponents: []
+            - name: registries and config
+              paths: [scaffold/docs/pfct/RUN-LOG.md, scaffold/docs/pfct/config/quality.yaml]
+              subcomponents: []
+        - name: schemas
+          kind: examples
+          path: schemas
+          components:
+            - name: artifact shapes
+              paths: [schemas/inventory.example.yaml, schemas/findings.example.yaml, schemas/plan.example.yaml]
+              subcomponents: []
+            - name: exemplar lane
+              paths: [schemas/lane-exemplar.example.md]
+              subcomponents: []
+      dependencies:
+        out: {gate-engine: 4}
+        in: {gate-engine: 4, protocol-docs: 3}
+      hotspots: []
+    research-archive:
+      units: 19
+      mutating: 0
+      derivation: "rung 1 explicit module: docs/research topic folders from development-time research plus docs/findings.md register"
+      confidence: measured
+      tables: []
+      modules:
+        - name: research-corpus
+          kind: docs
+          path: docs/research
+          components:
+            - name: sources archive
+              paths: [docs/research/sources.yaml, docs/research/sources/INDEX.md]
+              subcomponents: []
+            - name: research notes and syntheses
+              paths: [docs/research/prompting-agents-dspy, docs/research/repository-dissection, docs/research/domain-depth-ux-innovation, docs/research/ai-native-platforms, docs/research/agentic-harness-skill-design, docs/research/deepseek-harness, docs/research/unhobbling-harnesses]
+              subcomponents: []
+            - name: claims ledger
+              paths: [docs/research/findings.yaml]
+              subcomponents: []
+        - name: kit-register
+          kind: docs
+          path: docs
+          components:
+            - name: findings register
+              paths: [docs/findings.md, docs/README.md]
+              subcomponents: []
+      dependencies:
+        out: {gate-engine: 3}
+        in: {}
+      hotspots:
+        - {path: docs/findings.md, commits_90d: 10, lines: 60}
+    dspy-spike:
+      units: 6
+      mutating: 1
+      derivation: "rung 1 explicit module: dspy_spike/ offline compilation spike with own pyproject"
+      confidence: inferred
+      tables: []
+      modules:
+        - name: spike
+          kind: tool
+          path: dspy_spike
+          components:
+            - name: signatures and modules
+              paths: [dspy_spike/pfct_dspy/signatures.py]
+              subcomponents: []
+            - name: metrics and fixtures
+              paths: [dspy_spike/pfct_dspy/metrics.py, dspy_spike/pfct_dspy/fixtures.py]
+              subcomponents: []
+            - name: runner
+              paths: [dspy_spike/run_spike.py, dspy_spike/pyproject.toml]
+              subcomponents: []
+      dependencies:
+        out: {gate-engine: 3}
+        in: {protocol-docs: 2}
+      hotspots: []
+  unassigned:
+    - {path: archive/1-manual.txt, units: 1, reason: "provenance archive, explicitly not part of a run (AGENTS.md Authority)"}
+    - {path: .gitignore, units: 1, reason: "repo hygiene config, no lane owns it"}
+ui:
+  total: 0
+  domains: {}
+data:
+  schemas: 0
+  tables_per_schema: {}
+  source: none
+supporting:
+  languages: {python: 2772, markdown: 3773}
+  test_framework: unittest (stdlib)
+  ci: llocal-ci (ci.toml)
+  deploy: git push to stocked remote; no deploy target for a docs/tooling kit
+  lockfile: "dspy_spike has pyproject.toml only (uv-managed .venv, gitignored)"

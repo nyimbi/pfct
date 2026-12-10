@@ -1,0 +1,63 @@
+schema_version: 1
+segments:
+  - id: kit-operator
+    name: "operator commissioning and reading PFCT runs"
+    evidence: "prompt.md operator brief and RUNBOOK.md operator procedure; README.md Quickstart"
+    strength: measured
+  - id: implementing-agent
+    name: "coding agent executing a PFCT run (orchestrator and lane workers)"
+    evidence: "AGENTS.md contract; PROMPTS.md briefs consume kit documents per deliverable"
+    strength: measured
+  - id: target-team
+    name: "team owning the reviewed platform who receive and execute the plan"
+    evidence: "PLAN.md two-roots partition; EXECUTION.md todo/report contract addressed to delivery"
+    strength: measured
+jobs:
+  - id: J-1
+    segment: kit-operator
+    job: "get a trustworthy completeness verdict on a repository in one sentence, with nothing to fill in"
+    entry: "prompt.md invocation ('Do a PFCT on this repo')"
+    evidence: "prompt.md 'If you are a human issuing this' section"
+    strength: measured
+  - id: J-2
+    segment: implementing-agent
+    job: "produce gated, evidence-backed lanes and a plan without asking for input mid-run"
+    entry: "PROMPTS.md briefs; pfct_check.py gates"
+    evidence: "AGENTS.md Initiation and Autonomy contract"
+    strength: measured
+  - id: J-3
+    segment: target-team
+    job: "execute the plan item by item exactly as specified, without re-deciding design questions"
+    entry: "docs/plans/pfct/items/<id>.md"
+    evidence: "PLAN.md depth contract; EXECUTION.md item loop"
+    strength: measured
+pains:
+  - id: P-1
+    job: J-1
+    statement: "a review can report success on weak evidence (green-looking checks that never ran or were advisory)"
+    evidence: "F-KIT-01 (capability gate crashed unnoticed), F-KIT-18 (completeness prose-only for P2/P3), F-KIT-31 (all exited 0 without _complete)"
+    strength: measured
+  - id: P-2
+    job: J-2
+    statement: "prior research in the repo is re-bought with fresh searches or silently contradicted"
+    evidence: "F-KIT-33: intake had no prior-research inventory before 2026-12-10"
+    strength: measured
+  - id: P-3
+    job: J-3
+    statement: "generated code drifts into slop (duplication, debris, weakened tests) that later reviews must excavate"
+    evidence: "F-KIT-17 (execution gate never inspected diff content); SlopCodeBench erosion/verbosity findings KC-18"
+    strength: measured
+  - id: P-4
+    job: J-1
+    statement: "long runs die mid-flight (context exhaustion, session loss) and restart from zero"
+    evidence: "AGENTS.md Delegation sequential fallback and Autonomy contract resumability rows exist because session death is expected"
+    strength: reported
+accommodations:
+  - segment: kit-operator
+    need: "plain-language verdict and counts without reading gate internals"
+    evidence: "RUNBOOK.md Report quality (verdict-led composition)"
+    strength: measured
+  - segment: implementing-agent
+    need: "machine-readable gate results instead of prose scraping"
+    evidence: "pfct_check.py --json harness interface (F-KIT-26 fix)"
+    strength: measured

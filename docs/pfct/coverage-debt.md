@@ -1,0 +1,22 @@
+# Coverage debt
+
+| Lane | Domains | Coverage | Reason | Owed |
+|---|---|---|---|---|
+
+<!--
+Accumulates across runs (see AGENTS.md, Re-runs). An entry is never deleted. When a
+re-run reaches deep or standard coverage for the same lane, append
+`resolved: <date>` to the entry's Owed cell instead of removing the row.
+
+Sources of entries:
+- a degradable precondition failure at intake (RUNBOOK.md section 1)
+- a lane batched or assigned inventory-only at Phase 3 (LANES.md)
+- a technique precondition failure (for example, no SSH for lane 15; TECHNIQUES.md)
+- production evidence unavailable for a lane (Phase 2 degradation; VERIFY.md)
+-->
+
+## Intake degradations
+
+| Lane | Domains | Coverage | Reason | Owed |
+|---|---|---|---|---|
+| intake | all | standard | no production database exists for this tooling repository; no credential rung applies (attempts recorded in intake.yaml) | static evidence only; re-run Phase 2 if a database-backed component is ever added |
