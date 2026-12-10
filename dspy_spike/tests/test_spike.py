@@ -89,5 +89,20 @@ class FeedbackFallbackTest(unittest.TestCase):
 		src = pathlib.Path(metrics.__file__).read_text()
 		self.assertNotIn("ScoreWithFeedback = N" + "one", src)
 
+
+class PreflightTest(unittest.TestCase):
+	def test_lm_probe_failure_exits_named(self):
+		import run_spike
+		with self.assertRaises(SystemExit) as ctx:
+			run_spike.preflight(None, [])
+		self.assertIn("preflight failed: lm probe", str(ctx.exception))
+
+	def test_fake_lm_probe_passes(self):
+		import run_spike
+		class FakeLM:
+			def __call__(self, prompt):
+				return ["ok"]
+		run_spike.preflight(FakeLM(), [])
+
 if __name__ == "__main__":
 	unittest.main()

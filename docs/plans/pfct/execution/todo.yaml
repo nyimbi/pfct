@@ -72,12 +72,13 @@ items:
     tests pre-fix; attempt-3 results in run.json
   blocker: null
 - id: P-007
-  status: pending
-  attempts: 0
+  status: in_progress
+  attempts: 1
   commit: null
   exit_output: ''
   quality_output: ''
-  baseline_output: ''
+  baseline_output: spike suite 12 OK at P-014 close; local endpoint attempt-3 proven
+    responsive
   blocker: null
 - id: P-008
   status: done
@@ -142,11 +143,14 @@ items:
     (verified)
   blocker: null
 - id: P-014
-  status: in_progress
+  status: done
   attempts: 1
-  commit: null
-  exit_output: ''
-  quality_output: ''
+  commit: 5517a08
+  exit_output: 'exit=0 spike suite 12 OK; rg ScoreWithFeedback=None: no match; recheck
+    F12-1 fixed/absent'
+  quality_output: 'cd dspy_spike && .venv/bin/python -m unittest discover -s tests:
+    12 OK; FEEDBACK_AVAILABLE True on dspy 3.5.0 so GEPA path unchanged; no repo lint/typecheck
+    config defined'
   baseline_output: spike suite 10 OK at P-006 close
   blocker: null
 - id: P-015

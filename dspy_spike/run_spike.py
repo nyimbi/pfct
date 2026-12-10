@@ -82,6 +82,28 @@ def compiled_instructions(program):
 	return out
 
 
+def preflight(lm, optimizers):
+	"""Probe imports and one bounded LM call; SystemExit on any failure."""
+	if "miprov2" in optimizers:
+		try:
+			import optuna  # noqa: F401
+		except Exception as exc:
+			raise SystemExit(f"preflight failed: optuna import: {type(exc).__name__}: {exc}")
+		print("preflight ok: optuna import", flush=True)
+	if "gepa" in optimizers:
+		if not metrics.FEEDBACK_AVAILABLE:
+			raise SystemExit("preflight failed: gepa ScoreWithFeedback unavailable in this DSPy (metrics.FEEDBACK_AVAILABLE is False)")
+		print("preflight ok: gepa feedback", flush=True)
+	try:
+		result = lm("Respond with ok.")
+		text = result[0] if isinstance(result, (list, tuple)) else str(result or "")
+	except Exception as exc:
+		raise SystemExit(f"preflight failed: lm probe: {type(exc).__name__}: {exc}")
+	if not str(text).strip():
+		raise SystemExit("preflight failed: lm probe returned empty text")
+	print("preflight ok: lm probe", flush=True)
+
+
 def main():
 	ap = argparse.ArgumentParser(description=__doc__)
 	ap.add_argument("--model", default=os.environ.get("PFCT_LM_MODEL", DEFAULT_MODEL))
@@ -94,6 +116,7 @@ def main():
 	ap.add_argument("--gepa-calls-severity", type=int, default=40)
 	ap.add_argument("--gepa-calls-review", type=int, default=24)
 	ap.add_argument("--out", default="results/run.json")
+	ap.add_argument("--skip-preflight", action="store_true", help="skip setup probes (fixture-only offline runs)")
 	args = ap.parse_args()
 
 	sev_cases = fixtures.severity_cases()
@@ -122,6 +145,10 @@ def main():
 		 metrics.review_metric_float, metrics.review_feedback, args.gepa_calls_review),
 	]
 	wanted = [x.strip() for x in args.optimizers.split(",") if x.strip() and x.strip() != "none"]
+	if args.skip_preflight:
+		print("preflight skipped: flag", flush=True)
+	else:
+		preflight(lm, wanted)
 
 	for name, cls, train, val, inputs, metric_float, metric_fb, gepa_calls in plan:
 		print(f"== {name}: baseline (train {len(train)}, val {len(val)}) ==", flush=True)
