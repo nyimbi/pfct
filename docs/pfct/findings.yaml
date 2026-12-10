@@ -500,11 +500,15 @@ findings:
   verify_cmd: '! rg -q ''stale'' docs/research/sources.yaml'
   expect: stale flags recorded
   last_verified: '2026-12-10T12:30:00Z'
-  status: open
+  status: fixed
   history:
   - date: '2026-12-10T12:30:00Z'
     status: open
     note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  - date: '2026-12-10T17:50:00Z'
+    status: fixed
+    note: 'P-009: freshness_sweep 2026-12-10 plus stale:false on all 29 registry entries;
+      per-kind thresholds (180/365/730 days) recorded in RESEARCH.md Freshness sweeps'
   required_fix: docs/research/sources.yaml gains stale flags per AGENTS.md rerun rule,
     or freshness sweep recorded in research index
   evidence_ids:

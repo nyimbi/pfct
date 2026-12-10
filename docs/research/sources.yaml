@@ -1,6 +1,8 @@
 schema_version: 1
+freshness_sweep: '2026-12-10'
 sources:
 - id: src-anthropic-context
+  stale: false
   title: Effective context engineering for AI agents
   publisher: Anthropic
   url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
@@ -19,6 +21,7 @@ sources:
     token set, externalized to files and retrieved just-in-time, outperforms maximal
     context.
 - id: src-anthropic-multiagent
+  stale: false
   title: 'Building multi-agent systems: when and how to use them'
   publisher: Anthropic
   url: https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them
@@ -36,6 +39,7 @@ sources:
   - Multi-agent architectures pay off under context pollution, parallelizable subtasks,
     and specialization, and otherwise cost 3-10x the tokens of a single agent.
 - id: src-owasp-llm01
+  stale: false
   title: LLM01:2026 Prompt Injection
   publisher: OWASP GenAI Security Project
   url: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
@@ -54,6 +58,7 @@ sources:
     defense must be architectural (constrain privilege and tool reach) rather than
     interceptive.
 - id: src-judge-bias
+  stale: false
   title: Self-Preference Bias in LLM-as-a-Judge
   publisher: arXiv:2410.21819
   url: https://arxiv.org/html/2410.21819v1
@@ -71,6 +76,7 @@ sources:
   - LLM judges exhibit self-preference, position, and verbosity biases that inflate
     scores for familiar, early-positioned, and longer outputs.
 - id: src-dspy-miprov2
+  stale: false
   title: DSPy MIPROv2 optimizer documentation
   publisher: Stanford DSPy
   url: https://dspy.ai/current/api/optimizers/MIPROv2/
@@ -88,6 +94,7 @@ sources:
   - MIPROv2 jointly optimizes instructions and few-shot examples by proposing candidates
     and searching combinations with Bayesian optimization against a metric.
 - id: src-dspy-gepa
+  stale: false
   title: DSPy GEPA optimizer overview (source docs)
   publisher: Stanford DSPy
   url: https://raw.githubusercontent.com/stanfordnlp/dspy/main/docs/docs/api/optimizers/GEPA/overview.md
@@ -105,6 +112,7 @@ sources:
   - GEPA evolves instructions reflectively from execution traces and textual feedback,
     selecting candidates on a Pareto frontier rather than a single scalar.
 - id: src-gepa-compare
+  stale: false
   title: 'MIPROv2 vs GEPA in DSPy: Which Prompt Optimizer Wins'
   publisher: Particula
   url: https://particula.tech/blog/dspy-gepa-vs-miprov2-automatic-prompt-optimization
@@ -122,6 +130,7 @@ sources:
   - GEPA beats MIPROv2 by over 10% using up to 35x fewer rollouts on reported benchmarks,
     and suits feedback-rich metrics with 20-100 examples.
 - id: src-hotspots-kmaxat
+  stale: false
   title: 'Code Hotspots: Where Complexity and Churn Meet'
   publisher: Maxat Ku (independent)
   url: https://kmaxat.com/blog/code-hotspots.html
@@ -139,6 +148,7 @@ sources:
   - Files that are both large and frequently changed attracted a disproportionate
     share of later bug-fix touches in holdout observation across five JavaScript projects.
 - id: src-sig-maintainability
+  stale: false
   title: Maintainability Model 2024 update
   publisher: Software Improvement Group
   url: https://www.softwareimprovementgroup.com/blog/maintainability-model-2024-update/
@@ -156,6 +166,7 @@ sources:
   - SIG's maintainability model rates systems against a benchmark of real systems
     and is updated as technology evolves.
 - id: src-sqrbok-maintainability
+  stale: false
   title: Measuring maintainability (SQRBOK)
   publisher: SQRBOK Handbook
   url: https://sqrbok.github.io/content/attributes/maintainability/measurement.html
@@ -173,6 +184,7 @@ sources:
   - The SIG model rates eight largely independent source properties against real-system
     benchmarks, and SQALE prices the remediation work.
 - id: src-mermaid-svg
+  stale: false
   title: Rendering Mermaid diagrams to SVG (diagrams-as-code pipeline)
   publisher: Joshua N. Grant
   url: https://sempervent.github.io/tutorials/diagrams/mermaid-to-svg-workflow-pipeline/
@@ -190,6 +202,7 @@ sources:
   - The mermaid source file is the version-controlled diagram source, and the rendered
     SVG is a committed artifact regenerated whenever the source changes.
 - id: src-triz-umbrex
+  stale: false
   title: TRIZ Framework (Umbrex)
   publisher: Umbrex
   url: https://umbrex.com/resources/frameworks/problem-solving-frameworks/triz/
@@ -207,6 +220,7 @@ sources:
   - TRIZ resolves design contradictions with generic inventive principles (40 principles,
     contradiction matrix) aimed at the Ideal Final Result.
 - id: src-jtbd
+  stale: false
   title: Jobs to Be Done (JTBD) in UX Research
   publisher: User Interviews
   url: https://www.userinterviews.com/ux-research-field-guide-chapter/jobs-to-be-done-jtbd-framework
@@ -224,6 +238,7 @@ sources:
   - 'JTBD is an outcome-driven research approach: discover the progress users hire
     a product for, then design and prioritise against those outcomes.'
 - id: src-ux-audit
+  stale: false
   title: 'UX Audit Checklist (2026): Heuristics, WCAG 2.2 and CWV'
   publisher: Elgrith
   url: https://elgrith.com/blog/ux-audit-checklist-2026
@@ -241,6 +256,7 @@ sources:
   - A sourced UX audit combines Nielsen heuristic evaluation with severity ratings
     and WCAG 2.2 AA criteria, ISO/IEC 40500:2025.
 - id: src-reporting-system
+  stale: false
   title: 'System Design: Reporting and BI System'
   publisher: Algoroq
   url: https://algoroq.io/system-design/design-reporting-system
@@ -258,6 +274,7 @@ sources:
   - Reporting systems separate scheduled generation, delivery channels, and interactive
     composition as distinct subsystems with distinct failure modes.
 - id: src-wcag22
+  stale: false
   title: Web Content Accessibility Guidelines (WCAG) 2.2
   publisher: W3C
   url: https://www.w3.org/TR/WCAG22/
@@ -275,6 +292,7 @@ sources:
   - WCAG 2.2 defines testable success criteria at levels A and AA against which interface
     conformance can be measured.
 - id: src-nng-heuristics
+  stale: false
   title: 10 Usability Heuristics for User Interface Design
   publisher: Nielsen Norman Group
   url: https://www.nngroup.com/articles/ten-usability-heuristics/
@@ -292,6 +310,7 @@ sources:
   - Nielsen's ten heuristics remain the standard evaluative vocabulary for usability
     findings in expert review.
 - id: src-arch-recovery-wiki
+  stale: false
   title: Software architecture recovery
   publisher: Wikipedia
   url: https://en.wikipedia.org/wiki/Software_architecture_recovery
@@ -309,6 +328,7 @@ sources:
   - Architecture recovery extracts architectural information from lower-level representations
     such as source code, commonly via clustering over dependencies.
 - id: src-harness-effect
+  stale: false
   title: 'The Harness Effect: How Orchestration Design Sets the Token Economics of
     Enterprise Agentic AI'
   publisher: arXiv:2607.06906
@@ -328,6 +348,7 @@ sources:
     grows spend faster than task value; the harness layer that assembles context,
     exposes tools, and sequences turns is the decisive lever on token economics.
 - id: src-model-routing
+  stale: false
   title: Smart Model Routing for Order-of-Magnitude LLM Cost Reduction
   publisher: arXiv:2611.15911
   url: https://arxiv.org/abs/2611.15911
@@ -346,6 +367,7 @@ sources:
     a formal cost-quality optimization, addresses the order-of-magnitude price gap
     between frontier and task-adequate smaller models.
 - id: src-eval-framework
+  stale: false
   title: LLM Evaluation Framework for Production Apps
   publisher: Domino Data Lab
   url: https://domino.ai/blog/llm-evaluation-framework
@@ -364,6 +386,7 @@ sources:
     automated judging as the measurement layer, with validation, guardrails, and human
     review as the action layer.
 - id: src-slopcodebench
+  stale: false
   title: 'SlopCodeBench: Benchmarking How Coding Agents Degrade Over Long-Horizon
     Iterative Tasks'
   publisher: arXiv:2603.24755
@@ -383,6 +406,7 @@ sources:
     erosion (concentrated complexity) and verbosity (redundant code), and no evaluated
     agent fully solves any problem end-to-end.
 - id: src-ai-code-study
+  stale: false
   title: Is LLM-Generated Code More Maintainable and Reliable than Human-Written Code?
   publisher: arXiv:2508.00700
   url: https://arxiv.org/abs/2508.00700
@@ -401,6 +425,7 @@ sources:
     is an empirical question with attribute-level answers, not a blanket verdict in
     either direction.
 - id: src-agentskills-spec
+  stale: false
   title: Agent Skills specification
   publisher: agentskills.io
   url: https://agentskills.io/specification
@@ -419,6 +444,7 @@ sources:
     description at minimum) plus instructions, loaded through three-stage progressive
     disclosure: discovery, activation, execution.'
 - id: src-anthropic-effective-agents
+  stale: false
   title: Building effective agents (Anthropic engineering)
   publisher: Anthropic
   url: https://www.anthropic.com/engineering/building-effective-agents
@@ -438,6 +464,7 @@ sources:
     and compose patterns such as prompt chaining, routing, parallelization, and evaluator-optimizer
     loops.
 - id: src-deepset-harness
+  stale: false
   title: 'Harness Engineering: How to Build Reliable AI Agents'
   publisher: deepset
   url: https://www.deepset.ai/blog/harness-engineering
@@ -456,6 +483,7 @@ sources:
     context control, and evaluation loops that classify and fix agent failures, not
     from the model alone.'
 - id: src-deepseek-harness-repo
+  stale: false
   title: DeepSeek Harness (official repository)
   publisher: DeepSeek (deepseek-ai)
   url: https://github.com/deepseek-ai/deepseek-harness
@@ -475,6 +503,7 @@ sources:
     composable plugins contributing services, typed events, and reversible side effects
     to a shared context.
 - id: src-deepseek-harness-analysis
+  stale: false
   title: 'A Look Inside DeepSeek Harness: An Agent Runtime Foundation Where Everything
     Is a Plugin'
   publisher: TorchTree
@@ -495,6 +524,7 @@ sources:
     products, and a fail-closed tool pipeline whose safety guards cannot be re-allowed
     by later plugins define the architecture.
 - id: src-unhobbling
+  stale: false
   title: 'Unhobbling Agent Harnesses: Anti-Patterns, Cost Benchmarks, and Static Audit
     Architecture'
   publisher: AgentsPulse

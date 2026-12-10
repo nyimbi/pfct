@@ -84,12 +84,12 @@ items:
   baseline_output: suite 155 OK at P-002 close
   blocker: null
 - id: P-009
-  status: pending
-  attempts: 0
+  status: in_progress
+  attempts: 1
   commit: null
   exit_output: ''
   quality_output: ''
-  baseline_output: ''
+  baseline_output: suite 158 OK at P-012 close; registry 29 sources, fetched 2026-12-10
   blocker: null
 - id: P-010
   status: pending
@@ -112,11 +112,13 @@ items:
   baseline_output: suite 156 OK at P-005 close
   blocker: null
 - id: P-012
-  status: in_progress
+  status: done
   attempts: 1
-  commit: null
-  exit_output: ''
-  quality_output: ''
+  commit: 2f43bc0
+  exit_output: exit=0 test_technique_commands_exist passes; suite 158 OK
+  quality_output: 'extracted invocation set from TECHNIQUES.md at writing: {lanes}
+    (only invocation-shaped mention; subset assertion per plan); recheck F18-1 fixed/absent;
+    no repo lint/typecheck config defined'
   baseline_output: PromptBundleTest 16 OK at P-011 close
   blocker: null
 - id: P-013

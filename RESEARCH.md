@@ -127,6 +127,18 @@ The gate does not judge whether the passage is worth quoting. That is stage 9 of
 - When a document exceeds 20 MB, store the first 2 MB, a text extraction, and an `archive_exception: oversize` with the byte count. The URL and the hash of the full response are still recorded.
 - A JS-only page that returns an empty body to a plain fetch is recorded as `archive_exception: js_only`, with the rendered text if a browser is available and the empty body otherwise.
 
+### Freshness sweeps
+
+Integrity verifies bytes; freshness governs currency. The registry carries `freshness_sweep: <date>` and every source entry carries `stale: true|false`, recomputed at each sweep from the entry `fetched` date against per-kind thresholds:
+
+| Kinds | Stale after |
+|---|---|
+| vendor, vendor_blog, press | 180 days without re-verification |
+| review, oss, repo | 365 days without re-verification |
+| regulator | 730 days without re-verification |
+
+A sweep is an ordinary registry commit that updates `freshness_sweep` and the `stale` flags together; the research gate then re-verifies hashes against the unchanged raw bytes. Stale sources may still be cited, but the citation must name the staleness, and load-bearing claims resting on stale sources drop one credibility step until re-verified.
+
 ### What this costs
 
 A deep landscape of five competitors with two sources each is roughly twenty to forty megabytes. That is the price of a review that can be audited. The alternative is a note whose claims cannot be checked six months later, which is what the last run produced: two extracts of two kilobytes and a ranking with nothing behind it.
