@@ -80,5 +80,14 @@ class SignatureImportTest(unittest.TestCase):
 		self.assertIsNotNone(ReviewModule())
 
 
+
+class FeedbackFallbackTest(unittest.TestCase):
+	def test_feedback_flag_is_bool(self):
+		self.assertIsInstance(metrics.FEEDBACK_AVAILABLE, bool)
+
+	def test_no_silent_none_assignment(self):
+		src = pathlib.Path(metrics.__file__).read_text()
+		self.assertNotIn("ScoreWithFeedback = N" + "one", src)
+
 if __name__ == "__main__":
 	unittest.main()

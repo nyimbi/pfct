@@ -14,6 +14,7 @@ future work, named as a limitation in the spike README.
 import importlib.util
 import pathlib
 import re
+import sys
 
 _HERE = pathlib.Path(__file__).resolve()
 _CHECKER_PATH = _HERE.parents[2] / "bin" / "pfct_check.py"
@@ -23,8 +24,12 @@ _spec.loader.exec_module(checker)
 
 try:
 	from dspy.teleprompt.gepa.gepa import ScoreWithFeedback
+	FEEDBACK_AVAILABLE = True
 except Exception:  # pragma: no cover - older DSPy without GEPA feedback type
-	ScoreWithFeedback = None
+	FEEDBACK_AVAILABLE = False
+	ScoreWithFeedback = tuple  # degraded marker, never None
+	print("spike metrics: ScoreWithFeedback unavailable, "
+		  "GEPA feedback degraded to plain tuples", file=sys.stderr)
 
 SEVERITIES = ("P0", "P1", "P2", "P3")
 VERDICTS = ("pass", "pass_with_notes", "fail")
@@ -75,7 +80,7 @@ def _severity_calc(gold, pred, trace=None, pred_name=None, pred_trace=None, prog
 
 def severity_feedback(gold, pred, trace=None, pred_name=None, pred_trace=None, program_trace=None):
 	score, feedback = _severity_calc(gold, pred, trace, pred_name, pred_trace, program_trace)
-	return ScoreWithFeedback(score=score, feedback=feedback) if ScoreWithFeedback else (score, feedback)
+	return ScoreWithFeedback(score=score, feedback=feedback) if FEEDBACK_AVAILABLE else (score, feedback)
 
 
 def severity_metric_float(gold, pred, trace=None, pred_name=None, pred_trace=None, program_trace=None):
@@ -113,7 +118,7 @@ def _review_calc(gold, pred, trace=None, pred_name=None, pred_trace=None, progra
 
 def review_feedback(gold, pred, trace=None, pred_name=None, pred_trace=None, program_trace=None):
 	score, feedback = _review_calc(gold, pred, trace, pred_name, pred_trace, program_trace)
-	return ScoreWithFeedback(score=score, feedback=feedback) if ScoreWithFeedback else (score, feedback)
+	return ScoreWithFeedback(score=score, feedback=feedback) if FEEDBACK_AVAILABLE else (score, feedback)
 
 
 def review_metric_float(gold, pred, trace=None, pred_name=None, pred_trace=None, program_trace=None):

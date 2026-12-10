@@ -58,11 +58,16 @@ items:
   baseline_output: suite 155 OK at P-004 close; schemas census 28 files
   blocker: null
 - id: P-006
-  status: in_progress
+  status: done
   attempts: 1
-  commit: null
-  exit_output: ''
-  quality_output: ''
+  commit: 28e0b8b
+  exit_output: exit=0 spike suite 10 OK offline; root suite 158 OK (corrective commit
+    6f7e7e3 restores pin grep)
+  quality_output: 'cd dspy_spike && .venv/bin/python -m unittest discover -s tests:
+    10 OK; root suite 158 OK; recheck F24-2 fixed/absent at P-006, F15-1/F24-1 fixed/absent
+    after corrective 6f7e7e3; deviations: review fixture split measured (6,2) not
+    plan-guessed (5,3) corrected in test; plan amendment added test file to P-014/P-007
+    declared files in P-006 commit'
   baseline_output: spike venv versions measured dspy 3.5.0 optuna 5.1.0; no spike
     tests pre-fix; attempt-3 results in run.json
   blocker: null
@@ -137,12 +142,12 @@ items:
     (verified)
   blocker: null
 - id: P-014
-  status: pending
-  attempts: 0
+  status: in_progress
+  attempts: 1
   commit: null
   exit_output: ''
   quality_output: ''
-  baseline_output: ''
+  baseline_output: spike suite 10 OK at P-006 close
   blocker: null
 - id: P-015
   status: done
