@@ -58,7 +58,7 @@ Each plan item has one file, `docs/plans/pfct/items/<id>.md`, with these section
 | `## Migration and rollback` | forward and back, in order | non-empty |
 | `## Acceptance` | runnable command or measurable outcome | contains the `exit_test` from `plan.yaml` (checker) |
 
-The gate rejects an item containing `TBD`, `TODO`, `to be decided`, `choose between`, `either ... or`, `as appropriate`, or `if needed` outside a code fence. Those are the words that move a decision from the plan to the implementer.
+The gate rejects an item containing `TBD`, `TODO`, `to be decided`, `choose between`, `as appropriate`, or `if needed` outside a code fence. Those are the words that move a decision from the plan to the implementer. (`either ... or` is deliberately not banned: rejected-alternative prose is legitimate writing, and policing it produced false positives.)
 
 ## Rationalization (Phase 9)
 

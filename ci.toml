@@ -3,7 +3,7 @@
 # workflow: the hosted runner on this account is billing-blocked and
 # never started a job, so a GitHub badge would have been exactly the
 # rumour-with-a-colour llocal-ci exists to prevent (see
-# docs/findings.md F-KIT-28). The tool is llocal-ci from
+# docs/findings.md F-KIT-29). The tool is llocal-ci from
 # ~/src/pjs/llocal-ci; this file is the only place a gate is named.
 
 project = "pfct"

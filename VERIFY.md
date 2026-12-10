@@ -135,6 +135,8 @@ Verification in PFCT comes in two currencies, and confusing them is how harnesse
 
 The budget is reviewed at every kit release and on every model change (see `AGENTS.md`, Unhobbling audit): buckets are reclassified, double-cover is deleted first, and the keep list is re-argued from provenance, not from habit.
 
+**Regex precision policy.** Lexical patterns are the weakest form of verification and are policed accordingly. Hard-fail regex is reserved for high-precision classes: structure and formats (headings, tables, key shapes), safety patterns in executed or committed content (destructive commands, credential shapes, slop markers), and unambiguous open-decision phrases (`TBD`, `to be decided`, `as appropriate`). Everything semantic is advisory or judgement-assessed: superlative vocabulary warns (the quality gate), mathematical-elucidation markers warn (the deepening and review passes assess the elucidation itself), and banned-phrase lists must pass a false-positive test on legitimate prose before landing (the `either ... or` ban failed one and was removed; the placeholder pattern requires a letter after `<` so inequalities do not read as placeholders). A regex proposed without a false-positive example it survives is not merged.
+
 ## Enforcement
 
 `pfct_check.py reviews` requires an entry for every phase marker, a closed verdict, at least two checked items, a non-empty residual, and no `fail` verdict alongside a phase marker. It also warns when a run records no defect at all across every phase, because that is the signature of a review written after the fact.
