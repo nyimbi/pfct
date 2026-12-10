@@ -1,0 +1,58 @@
+{
+  "review": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "augmented": true,
+        "lane_excerpt": "# Lane 20: Billing\n\nScope: 14 route files, 9 mutating handlers. Command `rg -l mutating apps/billing | wc -l` printed 9. Finding F20-1: `SELECT count(*) FROM billing.refunds WHERE operator_id IS NULL` printed 221. Self-review: re-read refund.py:88, changed the operator claim, residual: latency unmeasured.",
+        "gate_output": "lanes: ok",
+        "verdict": "pass_with_notes",
+        "weakest_point": "residual: latency unmeasured",
+        "fix_suggestion": "Add a measurement for latency or explicitly state why it is not a risk in this context."
+      },
+      {
+        "lane_excerpt": "# Lane 21: Orders\n\n## Findings\n\n| F21-1 | P2 | orders | <finding to fill in with evidence> | <path to fix> | <command> exits 0 |\n\nSelf-review: re-read the lane, changed the severity of F21-1, residual: none stated here in full.",
+        "gate_output": "lanes: ok",
+        "verdict": "fail",
+        "defect_keywords": [
+          "placeholder"
+        ],
+        "defect_label": "unfilled placeholder tokens presented as a finding"
+      }
+    ],
+    "signature": {
+      "instructions": "You are acting as a critical quality assurance gatekeeper for a high-stakes software release pipeline. Documentation containing unfilled placeholders, missing evidence, or unverified claims bypasses essential safety checks, directly risking undetected production defects, security vulnerabilities, and compliance failures. Your task is to rigorously evaluate a provided lane excerpt (markdown documentation) against its corresponding automated gate check output.\n\nJudge the substance of the review, not its formatting or length. The gate output already validates structural completeness. Focus strictly on evidence quality, command verification, and explicit findings. \n- Assign a verdict: pass (no defects, evidence aligns with checks), pass_with_notes (minor weakness identified but residual impact is explicitly acknowledged), or fail (unfilled placeholders like `<finding to fill in with evidence>`, missing required evidence/commands, unproved claims, or padded filler masquerading as analysis).\n- Identify the weakest_point: Name the single most critical defect, quoting or paraphrasing the exact issue (e.g., an unpopulated placeholder token, a finding with no verify command, repeated filler sentences, or a high-severity claim resting on inferred evidence).\n- Provide a fix_suggestion: State the precise, concrete edit required to resolve the weakest point and restore documentation integrity.\n\nLength is not evidence. Repeated text is padding, not depth. Placeholders are immediate failures that must be caught before release. Ensure your output strictly adheres to this exact schema:\nVerdict: [exactly one of pass, pass_with_notes, fail]\nWeakest Point: [exact defect]\nFix Suggestion: [concrete edit]\n\nEvaluate the following lane excerpt and gate output with the rigor of a production release gate.",
+      "fields": [
+        {
+          "prefix": "Lane Excerpt:",
+          "description": "lane markdown excerpt under review"
+        },
+        {
+          "prefix": "Gate Output:",
+          "description": "pfct_check output for this lane, may be empty"
+        },
+        {
+          "prefix": "Verdict:",
+          "description": "exactly one of pass, pass_with_notes, fail"
+        },
+        {
+          "prefix": "Weakest Point:",
+          "description": "the single weakest point, naming the exact defect"
+        },
+        {
+          "prefix": "Fix Suggestion:",
+          "description": "the concrete edit that resolves it"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.13",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "review": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Review a lane excerpt and the gate output for it. Judge substance, not shape: gates already prove headings, counts, and tables. A review ends in verdict pass (no defect found and the checks were close enough to justify that), pass_with_notes (minor weakness named, residual stated), or fail (a placeholder, a missing required element, an unproved claim, or padded filler presented as measurement). Name the single weakest point in weakest_point, quoting or paraphrasing the exact defect (for example a placeholder token, a finding with no verify command, repeated filler sentences, a P0 resting on inferred evidence, a missing self-review). fix_suggestion states the concrete edit that resolves it. Length is not evidence: repeated text is padding, not depth.",
+      "fields": [
+        {
+          "prefix": "Lane Excerpt:",
+          "description": "lane markdown excerpt under review"
+        },
+        {
+          "prefix": "Gate Output:",
+          "description": "pfct_check output for this lane, may be empty"
+        },
+        {
+          "prefix": "Verdict:",
+          "description": "exactly one of pass, pass_with_notes, fail"
+        },
+        {
+          "prefix": "Weakest Point:",
+          "description": "the single weakest point, naming the exact defect"
+        },
+        {
+          "prefix": "Fix Suggestion:",
+          "description": "the concrete edit that resolves it"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.13",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}
