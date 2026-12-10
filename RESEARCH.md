@@ -124,6 +124,7 @@ The gate does not judge whether the passage is worth quoting. That is stage 9 of
 - A PDF is stored as the PDF, not as an OCR transcription, unless OCR is the only way to read it, in which case both are stored.
 - `publisher_sells` is mandatory for `review` and `vendor_blog`: true when the publisher sells a product into the list it is reviewing. A seller is never an independent source.
 - When a document is behind a paywall, a login, or a licence that forbids local retention, store the citation, the hash of what was visible, and an `archive_exception` with the reason. The claim is then capped at `reported`, which caps it at P1.
+<!-- vocab: ARCHIVE_EXCEPTIONS oversize licence paywall js_only scrape_markdown stub_page -->
 - When a document exceeds 20 MB, store the first 2 MB, a text extraction, and an `archive_exception: oversize` with the byte count. The URL and the hash of the full response are still recorded.
 - A JS-only page that returns an empty body to a plain fetch is recorded as `archive_exception: js_only`, with the rendered text if a browser is available and the empty body otherwise.
 

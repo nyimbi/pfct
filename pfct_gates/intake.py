@@ -7,7 +7,7 @@ import os
 import re
 from urllib.parse import urlparse
 
-from pfct_gates.core import P, SOURCE_CEILINGS, load_yaml, text
+from pfct_gates.core import P, SEARCH_LANES, SOURCE_CEILINGS, load_yaml, text
 from pfct_gates.lanes import AXES
 from pfct_gates.research import SYNTHESIS_HEADINGS
 
@@ -279,7 +279,7 @@ def check_intake(r):  # noqa: C901, PLR0915
 		r.ok(any(row.get("status") == "ok" for row in lanes), "intake",
 			"no working search lane recorded; a market ranked without search is unproven")
 	for lane in lanes:
-		r.ok(lane.get("lane") in ("native", "ollama", "corpus"), "intake",
+		r.ok(lane.get("lane") in SEARCH_LANES, "intake",
 			f"search lane {lane.get('lane')!r} not native, ollama, or corpus")
 		r.ok(lane.get("status") in ("ok", "failed", "absent"), "intake",
 			f"{lane.get('lane')}: status {lane.get('status')!r} not ok, failed, or absent")

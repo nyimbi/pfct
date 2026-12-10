@@ -32,6 +32,9 @@ FINDING_AXES = {
 
 # DEEP-RESEARCH.md stage 4: base credibility by kind plus the best documented
 # adjustment. Corroboration raises a claim's score, never a source's own.
+# The highest credibility a source of each kind may carry: its base plus the largest
+# adjustment in DEEP-RESEARCH.md (stage 4).
+SEARCH_LANES = ("native", "ollama", "corpus")
 SOURCE_CEILINGS = {
 	"regulator": 0.90, "analyst": 0.90, "review": 0.80, "review_platform": 0.80,
 	"vendor_blog": 0.35, "press": 0.60, "oss": 0.70, "vendor": 0.60,

@@ -56,6 +56,7 @@ Write the plan first, because criteria chosen after the results are rationalisat
 
 Every finding is archived (`RESEARCH.md` 4) and scored. The score is not a vibe; it is the following sum, capped at 1.0.
 
+<!-- vocab: SOURCE_KINDS regulator analyst review review_platform vendor_blog press oss vendor comparison repo -->
 | Kind | Base | Adjustment |
 |---|---|---|
 | `regulator` | 0.90 | none |
@@ -66,6 +67,8 @@ Every finding is archived (`RESEARCH.md` 4) and scored. The score is not a vibe;
 | `press` | 0.60 | -0.10 if the outlet is paid placement |
 | `oss` | 0.60 | +0.10 if commits are recent |
 | `vendor` | 0.50 | +0.10 if the claim is verifiable in the product, not the brochure |
+| `comparison` | 0.40 | none; a third-party comparison table, never a ranking source on its own |
+| `repo` | 0.30 | none; a repository README or issue thread, never a ranking source on its own |
 | `comparison` | 0.40 | -0.15 if the publisher sells into the list |
 | `repo` | 0.30 | never used to rank a market |
 

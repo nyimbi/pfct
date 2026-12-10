@@ -286,6 +286,7 @@ research:
     - {lane: corpus, status: ok}
 ```
 
+<!-- vocab: SEARCH_LANES native ollama corpus -->
 A lane is `ok` only when a probe query returned a usable result. The native lane is probed with one query on the market category; the Ollama lane with the endpoint in `RESEARCH.md` 3; the corpus lane by confirming the repository and archives are readable. If no lane is `ok`, the landscape is `unproven`, and the run says so rather than ranking a market on nothing.
 
 Execution inherits this record. An item that needs a source the run never fetched is blocked, not improvised.

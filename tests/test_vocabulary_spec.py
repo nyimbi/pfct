@@ -14,15 +14,18 @@ import unittest
 KIT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, KIT)
 
-from pfct_gates import capability, core, execution  # noqa: E402
+from pfct_gates import capability, core, execution, research  # noqa: E402
 
 MARKER = re.compile(r"<!-- vocab: (\w+) ([^>]*?) -->")
-SPEC_DOCS = ("AGENTS.md", "CAPABILITY.md", "EXECUTION.md")
+SPEC_DOCS = ("AGENTS.md", "CAPABILITY.md", "EXECUTION.md", "DEEP-RESEARCH.md", "RESEARCH.md", "INTAKE.md")
 CODE = {
 	"STATUSES": core.STATUSES,
 	"CAP_CLASSES": capability.CAP_CLASSES,
 	"CAP_IMPORTANCE": capability.CAP_IMPORTANCE,
 	"EXEC_STATUS": execution.EXEC_STATUS,
+	"SOURCE_KINDS": set(core.SOURCE_CEILINGS),
+	"ARCHIVE_EXCEPTIONS": set(research.EXCEPTIONS),
+	"SEARCH_LANES": set(core.SEARCH_LANES),
 }
 
 
