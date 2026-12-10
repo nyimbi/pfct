@@ -14,10 +14,12 @@ For each domain, enumerate the capability universe from four independent sources
 
 | Source | What it yields | Minimum |
 |---|---|---|
-| Standards and regulation | mandatory and graded requirements (OWASP ASVS, WCAG, ISO, sector rules) | one T1 document, archived |
-| Competitor teardown | capabilities a buyer can actually select today | one capability matrix per selected competitor, from docs not marketing |
-| Literature and practice | techniques the market has not shipped yet | two T1 or T2 sources, archived |
+| Standards and regulation | mandatory and graded requirements (OWASP ASVS, WCAG, ISO, sector rules) | one T1 document, archived, or a recorded negative result |
+| Competitor teardown | capabilities a buyer can actually select today | one capability matrix per selected competitor, from docs not marketing, or a recorded negative result |
+| Literature and practice | techniques the market has not shipped yet | two T1 or T2 sources, archived, or a recorded negative result |
 | Incident and failure record | capabilities that exist because their absence was costly (CVEs, postmortems, regulator findings) | one source or a recorded negative result |
+
+A source class that yields nothing is a negative result, recorded in the lane's research note (`DEEP-RESEARCH.md`, `RESEARCH.md` section 3). It is not a reason to stop: the enumeration is recorded as `false`, the claims that depended on it are downgraded, and the list is built from the sources that did answer.
 
 The twenty baseline requirements are the raw material, not the output. Several requirements usually collapse into one capability: "validate CSRF", "bind tokens to session" and "rotate on privilege change" are three requirements and one capability, `session.binding`. The model records the capability, not the requirement list.
 

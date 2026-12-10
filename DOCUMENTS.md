@@ -148,6 +148,8 @@ The registry of capability keys, built from the lanes.
 
 Must contain: `key`, `owner_service`, `introduced_by` (lane), `description`.
 
+Each key is also declared by its introducing lane as a `**capability:** <key>` line in that lane's gap analysis. The taxonomy and the lanes must name the same keys with the same owner. The gate checks both directions, so a key that no lane declares fails, and a lane declaration with no taxonomy entry fails.
+
 Strong: a key names a capability, not a component: `audit.immutable_trail`, not `billing_module`.
 
 Gate: `capability`, `plans`.
