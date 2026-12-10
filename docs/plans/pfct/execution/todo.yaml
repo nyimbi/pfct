@@ -94,11 +94,13 @@ items:
   baseline_output: suite 158 OK at P-012 close; registry 29 sources, fetched 2026-12-10
   blocker: null
 - id: P-010
-  status: in_progress
+  status: done
   attempts: 1
-  commit: null
-  exit_output: ''
-  quality_output: ''
+  commit: 242a16c
+  exit_output: exit=0 retention budget + 6,648 KB in docs/research/README.md; research
+    gate 970 ok
+  quality_output: 'du -sk measured at item time: 6648 KB; research gate exit 0 post-edit;
+    recheck F23-1 fixed/absent; no repo lint/typecheck config defined'
   baseline_output: raw corpus 6,648 KB measured this item
   blocker: null
 - id: P-011
@@ -142,12 +144,13 @@ items:
   baseline_output: ''
   blocker: null
 - id: P-015
-  status: pending
-  attempts: 0
+  status: in_progress
+  attempts: 1
   commit: null
   exit_output: ''
   quality_output: ''
-  baseline_output: ''
+  baseline_output: suite 158 OK at P-012 close (unchanged since); llocal-ci doctor
+    to run in item
   blocker: null
 - id: P-016
   status: done

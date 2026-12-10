@@ -137,11 +137,15 @@ findings:
   verify_cmd: '! rg -q ''llocal-ci.*research|research.*llocal-ci'' RUNBOOK.md'
   expect: present
   last_verified: '2026-12-10T12:30:00Z'
-  status: open
+  status: fixed
   history:
   - date: '2026-12-10T12:30:00Z'
     status: open
     note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  - date: '2026-12-10T18:00:00Z'
+    status: fixed
+    note: 'P-015: RUNBOOK.md Local gates section records llocal-ci cadence, pre-push
+      hook template, and research-gate verification cadence'
   required_fix: ci.toml research gate retained in default tier (already true); record
     invocation cadence in RUNBOOK.md
   evidence_ids:
@@ -159,11 +163,15 @@ findings:
   verify_cmd: '! rg -q ''llocal-ci'' RUNBOOK.md'
   expect: present
   last_verified: '2026-12-10T12:30:00Z'
-  status: open
+  status: fixed
   history:
   - date: '2026-12-10T12:30:00Z'
     status: open
     note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  - date: '2026-12-10T18:00:00Z'
+    status: fixed
+    note: 'P-015: RUNBOOK.md Local gates section records llocal-ci cadence, pre-push
+      hook template, and research-gate verification cadence'
   required_fix: RUNBOOK.md documents the llocal-ci invocation point (pre-push hook
     template or accepted manual cadence)
   evidence_ids:

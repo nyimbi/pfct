@@ -153,6 +153,19 @@ Progress is in `docs/plans/pfct/execution/todo.yaml`. Read `execution/report.md`
 | `docs/plans/pfct/milestones.md` | Delivery phases in dependency order. |
 | `docs/plans/pfct/W-<nn>.md` | One workstream expanded into tasks. |
 
+## Local gates
+
+Run `llocal-ci` from the kit root before every push; it runs the research gate, the tests gate, and the secrets gate declared in `ci.toml`, each with a falsification mutation that must fail before the pass counts. Invocation cadence: `llocal-ci --tier fast` during development (research and secrets), the full `llocal-ci` run before pushing. The research gate is therefore the archive integrity cadence: every push re-verifies all 29 archived sources against their sha256 registry values, and no separate schedule exists or is needed.
+
+Optional pre-push hook (copy into `.git/hooks/pre-push` and make it executable; the kit does not install it for you):
+
+```bash
+#!/bin/sh
+llocal-ci --tier fast || exit 1
+```
+
+Hosted CI remains absent by the F-KIT-28 decision (account billing block made GitHub Actions jobs never start; a gate that never runs enforces nothing). Local invocation is the enforcement surface; this section is its record.
+
 ## 7. Recovery
 
 | Symptom | Cause | Action |
