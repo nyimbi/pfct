@@ -17,6 +17,13 @@ RESEARCH_SECTIONS = ("## Sources", "## Decisions", "## Rejected options",
 
 # The synthesis document (DEEP-RESEARCH.md): the knowledge product every deep
 # research topic must produce beside its audit-trail note.
+# Why a source has no raw copy, or no full copy at the usual size. Each type is explicit and
+# recorded per source, so a gate cannot be passed by silently leaving a copy out.
+#   oversize, licence, paywall, js_only: the document cannot be stored in full.
+#   scrape_markdown: only the scraped markdown was kept; raw HTML was not captured.
+#   stub_page: the page has no content of its own; exception_note says what was checked.
+EXCEPTIONS = ("oversize", "licence", "paywall", "js_only", "scrape_markdown", "stub_page")
+
 SYNTHESIS_HEADINGS = (
 	"## Executive synthesis", "## Problem framing",
 	"## Historical context and evolution", "## Theoretical underpinnings",
@@ -58,9 +65,10 @@ def check_research(r):  # noqa: C901, PLR0915
 			body = text(ap)
 			quotes = re.findall(r"^> (.+)$", body, re.M)
 			total = sum(len(q.strip()) for q in quotes)
-			r.ok(len(quotes) >= 2, "research",
+			stub = s.get("archive_exception") == "stub_page"
+			r.ok(len(quotes) >= 2 or stub, "research",
 				f"{sid}: extract has {len(quotes)} quoted passage(s); 2 required")
-			r.ok(total >= 300, "research",
+			r.ok(total >= 300 or stub, "research",
 				f"{sid}: quoted text totals {total} chars; 300 required, or it is a summary, not evidence")
 			r.ok(bool(re.search(r"^- locator:", body, re.M)), "research",
 				f"{sid}: no locator; every passage needs where it sits in the document")
@@ -71,6 +79,9 @@ def check_research(r):  # noqa: C901, PLR0915
 			f"{sid}: {os.path.basename(arc)} is not listed in INDEX.md")
 		raw = str(s.get("raw") or "")
 		exc = s.get("archive_exception")
+		if exc == "stub_page":
+			r.ok(len(str(s.get("exception_note") or "").strip()) >= 40, "research",
+				f"{sid}: stub_page needs an exception_note of at least 40 characters saying what was checked")
 		if raw:
 			rp = os.path.join(r.root, raw)
 			if r.ok(os.path.isfile(rp), "research", f"{sid}: raw file {raw} does not exist"):
@@ -89,8 +100,8 @@ def check_research(r):  # noqa: C901, PLR0915
 			r.ok(False, "research",
 				f"{sid}: no raw archive and no archive_exception; store the document")
 		if exc:
-			r.ok(exc in ("oversize", "licence", "paywall", "js_only"), "research",
-				f"{sid}: archive_exception {exc!r} not in oversize, licence, paywall, js_only")
+			r.ok(exc in EXCEPTIONS, "research",
+				f"{sid}: archive_exception {exc!r} not in {', '.join(EXCEPTIONS)}")
 		md = str(s.get("markdown") or "")
 		if not md:
 			md = f"docs/research/sources/md/{sid}.md"
@@ -98,7 +109,7 @@ def check_research(r):  # noqa: C901, PLR0915
 		if r.ok(os.path.isfile(mp), "research",
 				f"{sid}: full markdown {md} does not exist; store the page, not only a link",):
 			msize = os.path.getsize(mp)
-			r.ok(msize >= 1000, "research",
+			r.ok(msize >= 1000 or exc == "stub_page", "research",
 				f"{sid}: full markdown is {msize} bytes; a page is larger than a snippet",)
 			mbody = " ".join(text(mp).split())
 			nav = sum(mbody.count(x) for x in ("Log in", "Get Started", "Subscribe", "Light mode"))
@@ -155,7 +166,25 @@ def check_research(r):  # noqa: C901, PLR0915
 		for heading in RESEARCH_SECTIONS:
 			substance(r, body, os.path.relpath(note, r.root), heading, 100, "research")
 
-	for note in sorted(glob.glob(os.path.join(r.root, "docs", "research", "*", "README.md"))):
+	scope_path = os.path.join(r.root, "docs", "pfct", "research-scope.yaml")
+	scope = None
+	if os.path.isfile(scope_path):
+		scope = load_yaml(r, scope_path, "research") or {}
+	run_topics = set((scope or {}).get("topics") or [])
+	legacy = {str(x.get("topic")) for x in (scope or {}).get("legacy") or [] if isinstance(x, dict)}
+	notes = sorted(glob.glob(os.path.join(r.root, "docs", "research", "*", "README.md")))
+	on_disk = {os.path.basename(os.path.dirname(n)) for n in notes}
+	skipped = sorted(on_disk & legacy)
+	r.warn(not skipped, "research",
+		f"{len(skipped)} legacy research topic(s) not checked (docs/pfct/research-scope.yaml): {', '.join(skipped)}")
+	for note in notes:
+		topic = os.path.basename(os.path.dirname(note))
+		if scope is not None:
+			if topic in legacy:
+				continue
+			if not r.ok(topic in run_topics, "research",
+					f"{topic}: research topic not declared in docs/pfct/research-scope.yaml (topics or legacy)"):
+				continue
 		synth = os.path.join(os.path.dirname(note), "SYNTHESIS.md")
 		rel = os.path.relpath(synth, r.root)
 		if not r.ok(os.path.isfile(synth), "research",

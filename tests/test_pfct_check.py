@@ -2021,3 +2021,95 @@ class IntakePriorResearchTest(unittest.TestCase):
 
 if __name__ == "__main__":
 	unittest.main()
+
+
+class ResearchScopeTest(unittest.TestCase):
+	def setUp(self):
+		self.tmp = tempfile.mkdtemp(prefix="pfct-scope-")
+		self.addCleanup(shutil.rmtree, self.tmp, True)
+		_wy(self.tmp, "docs/research/sources.yaml", {"schema_version": 1, "sources": []})
+		_wt(self.tmp, "docs/research/sources/INDEX.md", "# Source archive index\n")
+		_wy(self.tmp, "docs/research/findings.yaml", {"schema_version": 1, "findings": []})
+
+	def topic(self, name):
+		_wt(self.tmp, f"docs/research/{name}/README.md", f"# {name}\n")
+
+	def scope(self, topics, legacy=()):
+		_wy(self.tmp, "docs/pfct/research-scope.yaml", {
+			"schema_version": 1, "topics": list(topics),
+			"legacy": [{"topic": t, "reason": "predates this run"} for t in legacy],
+		})
+
+	def run_research(self):
+		report = checker.Report(self.tmp)
+		checker.check_research(report)
+		return report
+
+	def test_without_manifest_every_topic_is_checked(self):
+		self.topic("legacy-x")
+		self.assertTrue(failures_about(self.run_research(), "missing synthesis document docs/research/legacy-x"))
+
+	def test_legacy_topic_is_not_checked_but_is_reported(self):
+		self.topic("legacy-x")
+		self.scope(topics=[], legacy=["legacy-x"])
+		report = self.run_research()
+		self.assertFalse(failures_about(report, "legacy-x"))
+		self.assertTrue(any("legacy" in a and "legacy-x" in a for a in report.advisories), report.advisories)
+
+	def test_run_topic_is_still_checked(self):
+		self.topic("run-y")
+		self.scope(topics=["run-y"])
+		self.assertTrue(failures_about(self.run_research(), "missing synthesis document docs/research/run-y"))
+
+	def test_undeclared_topic_fails_once_a_manifest_exists(self):
+		self.topic("stray")
+		self.scope(topics=["run-y"])
+		self.assertTrue(failures_about(self.run_research(), "stray"))
+
+
+class SourceExceptionTest(unittest.TestCase):
+	QUOTE = "Independent site inspections, milestone-based escrow payments, live photo evidence, and real time tracking."
+
+	def setUp(self):
+		self.tmp = tempfile.mkdtemp(prefix="pfct-exc-")
+		self.addCleanup(shutil.rmtree, self.tmp, True)
+		_wt(self.tmp, "docs/research/competitive-landscape/README.md", "# c\n")
+
+	def source(self, extra, quotes=(QUOTE,), page_size=1200):
+		sid = "src-x"
+		body = "# Page (extract)\n\n" + "".join(f"> {q}\n- locator: hero\n\n" for q in quotes)
+		_wt(self.tmp, f"docs/research/sources/md/{sid}-extract.md", body)
+		_wt(self.tmp, f"docs/research/sources/md/{sid}.md", self.QUOTE + "\n" + "x" * page_size)
+		_wt(self.tmp, "docs/research/sources/INDEX.md",
+			f"{sid}-extract.md\n{sid}.md\n")
+		entry = {"id": sid, "tier": "T3", "url": "https://x.example/", "fetched": "2026-12-11",
+			"archive": f"docs/research/sources/md/{sid}-extract.md", "credibility": 0.4}
+		entry.update(extra)
+		_wy(self.tmp, "docs/research/sources.yaml", {"schema_version": 1, "sources": [entry]})
+		_wy(self.tmp, "docs/research/findings.yaml", {"schema_version": 1, "findings": []})
+
+	def run_research(self):
+		report = checker.Report(self.tmp)
+		checker.check_research(report)
+		return report
+
+	def test_scrape_markdown_exception_replaces_the_raw_copy(self):
+		self.source({"archive_exception": "scrape_markdown"}, quotes=(self.QUOTE, self.QUOTE[:60] + " again"))
+		self.assertFalse(failures_about(self.run_research(), "raw archive"))
+
+	def test_stub_page_needs_a_note(self):
+		self.source({"archive_exception": "stub_page"}, quotes=("Coming soon.",), page_size=10)
+		self.assertTrue(failures_about(self.run_research(), "exception_note"))
+
+	def test_stub_page_with_note_skips_the_extract_minimums(self):
+		note = "Live page reads Coming soon. with noindex on 2026-12-11; nothing further to archive."
+		self.source({"archive_exception": "stub_page", "exception_note": note},
+			quotes=("Coming soon.",), page_size=10)
+		report = self.run_research()
+		self.assertFalse(failures_about(report, "quoted text totals"))
+		self.assertFalse(failures_about(report, "full markdown is"))
+
+	def test_unknown_exception_type_fails(self):
+		self.source({"archive_exception": "bogus"})
+		self.assertTrue(failures_about(self.run_research(), "archive_exception 'bogus'"))
+
