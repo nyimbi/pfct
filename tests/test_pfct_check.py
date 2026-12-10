@@ -1661,6 +1661,16 @@ class PromptBundleTest(unittest.TestCase):
 			for section in sections:
 				self.assertIn(section, techniques, f"lane {lane} section {section!r} not in TECHNIQUES.md")
 
+	def test_technique_commands_exist(self):
+		body = self.read("TECHNIQUES.md")
+		named = set(re.findall(r"pfct_check\.py (?:--root \S+ )?(\w+)", body))
+		self.assertTrue(named, "no checker invocation found in TECHNIQUES.md")
+		help_out = subprocess.run(
+			[sys.executable, "bin/pfct_check.py", "--help"],
+			capture_output=True, text=True, check=True, cwd=KIT).stdout
+		choices = set(re.search(r"\{([^}]+)\}", help_out).group(1).split(","))
+		self.assertLessEqual(named, choices)
+
 	def test_no_effort_booster_prose(self):
 		for rel in ("PROMPTS.md", "prompt.md"):
 			body = self.read(rel).lower()

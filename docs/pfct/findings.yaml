@@ -256,7 +256,7 @@ findings:
   verify_cmd: '! rg -q ''test_technique_commands_exist'' tests/test_pfct_check.py'
   expect: present
   last_verified: '2026-12-10T12:30:00Z'
-  status: open
+  status: fixed
   history:
   - date: '2026-12-10T12:30:00Z'
     status: open
@@ -265,6 +265,10 @@ findings:
     status: open
     note: verify_cmd and required_fix re-derived at Phase 8 pre-verification so exit
       0 means defect present and the recorded-decision branch can actually close
+  - date: '2026-12-10T17:40:00Z'
+    status: fixed
+    note: 'P-012: test_technique_commands_exist asserts every subcommand invoked in
+      TECHNIQUES.md exists in --help choices (extracted set at writing: lanes)'
   required_fix: tests/test_pfct_check.py gains test_technique_commands_exist asserting
     every subcommand named in TECHNIQUES.md exists in the checker CLI
   evidence_ids:
@@ -390,7 +394,7 @@ findings:
     status: fixed
     note: 'P-011: RUNBOOK activation probe recorded per harness upgrade; test_skill_activation_triggers
       pins operator phrasings (do a PFCT; Run a Platform Completeness and Fitness
-      (PFCT) review) кислота'
+      (PFCT) review)'
   required_fix: skills/pfct/SKILL.md triggers recorded check per harness upgrade in
     RUNBOOK.md, bundle test asserts trigger wording
   evidence_ids:

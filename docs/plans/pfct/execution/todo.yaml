@@ -100,20 +100,24 @@ items:
   baseline_output: ''
   blocker: null
 - id: P-011
+  status: done
+  attempts: 1
+  commit: 85cfed6
+  exit_output: exit=0 PromptBundleTest 16 OK (test_skill_activation_triggers added);
+    recheck F21-2 and F22-1 fixed/absent
+  quality_output: 'suite targeted OK; deviations recorded: activation phrasings pinned
+    are the measured strings present in SKILL.md (do a PFCT; Run a Platform Completeness
+    and Fitness (PFCT) review) instead of the plan literal PFCT run, which SKILL.md
+    does not contain; no repo lint/typecheck config defined'
+  baseline_output: suite 156 OK at P-005 close
+  blocker: null
+- id: P-012
   status: in_progress
   attempts: 1
   commit: null
   exit_output: ''
   quality_output: ''
-  baseline_output: suite 156 OK at P-005 close
-  blocker: null
-- id: P-012
-  status: pending
-  attempts: 0
-  commit: null
-  exit_output: ''
-  quality_output: ''
-  baseline_output: ''
+  baseline_output: PromptBundleTest 16 OK at P-011 close
   blocker: null
 - id: P-013
   status: done
