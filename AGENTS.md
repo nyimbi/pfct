@@ -209,6 +209,9 @@ PFCT is a harness distribution, designed as one (`docs/research/agentic-harness-
 
 A re-run overwrites its own outputs and merges into the structured files.
 
+A finding's `status` is one of `open`, `fixed`, `regressed`, `unverifiable`, `disputed`, or `manual`. No other value is valid, and deferral is not a status.
+<!-- vocab: STATUSES open fixed regressed unverifiable disputed manual -->
+
 | File | Merge rule |
 |---|---|
 | `findings.yaml` | existing IDs keep `status`, `history`, and `last_verified`; new IDs append; an `open` finding whose `verify_cmd` no longer confirms the defect becomes `unverifiable` |

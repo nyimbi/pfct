@@ -20,7 +20,7 @@ EM_DASH = "\u2014"
 STACKS = {"nextjs", "django", "rails", "go", "node", "generic"}
 
 
-STATUSES = {"open", "fixed", "regressed", "unverifiable", "disputed", "deferred", "manual"}
+STATUSES = {"open", "fixed", "regressed", "unverifiable", "disputed", "manual"}
 
 
 FINDING_AXES = {

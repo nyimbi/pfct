@@ -19,7 +19,7 @@ degradations:
   - {phase: 2, reason: "no SSH access for lane 15", coverage: standard, lanes: [15]}
 findings:
   by_severity: {P0: 1, P1: 1, P2: 1, P3: 0}
-  by_status: {open: 2, fixed: 0, regressed: 0, unverifiable: 0, disputed: 0, deferred: 0, manual: 1}
+  by_status: {open: 2, fixed: 0, regressed: 0, unverifiable: 0, disputed: 0, manual: 1}
 coverage:
   deep: 2
   standard: 12

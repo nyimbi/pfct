@@ -4,7 +4,7 @@
 #
 # Invariants the validator enforces:
 #   - every entry has id, severity, verify_cmd, status
-#   - status is one of the closed set in 1.6.2
+#   - status is one of the closed set in AGENTS.md (Re-runs)
 #   - history is non-empty and its last status equals status
 #   - required_fix names a file path matching 1.5.4 or a schema-qualified object
 #   - every finding with verify_cmd: manual appears in manual-checks.md

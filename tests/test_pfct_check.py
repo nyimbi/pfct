@@ -463,6 +463,10 @@ class FindingsGateTest(unittest.TestCase):
 		self.build([valid_finding()])
 		self.assertEqual(failures_about(self.run_phase7(), "F20-1"), [])
 
+	def test_deferred_is_not_a_finding_status(self):
+		self.build([valid_finding(status="deferred")])
+		self.assertTrue(failures_about(self.run_phase7(), "findings/status"))
+
 	def test_invalid_axis_value(self):
 		row = valid_finding()
 		row["axes"]["blast_radius"] = "galaxy"
