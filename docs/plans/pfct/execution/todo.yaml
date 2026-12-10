@@ -66,11 +66,13 @@ items:
   baseline_output: ''
   blocker: null
 - id: P-008
-  status: in_progress
+  status: done
   attempts: 1
-  commit: null
-  exit_output: ''
-  quality_output: ''
+  commit: 6d4b062
+  exit_output: exit=0 behavioral probe passes (load index before first loop); suite
+    155 OK
+  quality_output: 'python3 -m unittest discover -s tests: 155 OK; recheck F17-1 fixed/absent;
+    no repo lint/typecheck config defined'
   baseline_output: suite 155 OK at P-002 close
   blocker: null
 - id: P-009
@@ -106,12 +108,13 @@ items:
   baseline_output: ''
   blocker: null
 - id: P-013
-  status: pending
-  attempts: 0
+  status: in_progress
+  attempts: 1
   commit: null
   exit_output: ''
   quality_output: ''
-  baseline_output: ''
+  baseline_output: suite 155 OK at P-008 close; --help has no seed phrase pre-fix
+    (verified)
   blocker: null
 - id: P-014
   status: pending

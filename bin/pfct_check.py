@@ -2741,7 +2741,9 @@ def run_phases(r):
 
 
 def _main(argv=None):
-	parser = argparse.ArgumentParser(description="Validate a PFCT artifact tree against the kit")
+	parser = argparse.ArgumentParser(description="Validate a PFCT artifact tree against the kit",
+		epilog=("intake and all seed a missing scaffold into --root before checking "
+			"(bootstrap): scaffold copy, intake.yaml baseline, git.yaml ledger run."))
 	parser.add_argument("command",
 		choices=("intake", "phases", "lanes", "verify", "markers", "recheck", "quality", "plans", "research", "execution", "commits", "capability", "fingerprint", "bootstrap", "reviews", "lengths", "secrets", "disclosures", "all"))
 	parser.add_argument("--root", default=os.getcwd(), help="target repository root")

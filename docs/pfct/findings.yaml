@@ -77,7 +77,7 @@ findings:
   verify_cmd: '! python3 bin/pfct_check.py --help | rg -qi ''seed'''
   expect: no match
   last_verified: '2026-12-10T12:30:00Z'
-  status: open
+  status: fixed
   history:
   - date: '2026-12-10T12:30:00Z'
     status: open
@@ -86,6 +86,10 @@ findings:
     status: open
     note: verify_cmd and required_fix re-derived at Phase 8 pre-verification so exit
       0 means defect present and the recorded-decision branch can actually close
+  - date: '2026-12-10T16:45:00Z'
+    status: fixed
+    note: 'P-013: argparse epilog states the intake/all bootstrap seeding side effect;
+      --help greps seed'
   required_fix: bin/pfct_check.py --help epilog states the intake/all bootstrap seeding
     side effect in the word seed, or seeding moves behind explicit bootstrap only
   evidence_ids:
