@@ -854,6 +854,12 @@ def expect_ok(out, expect):
 	return None
 
 
+DESTRUCTIVE_CMD = re.compile(
+	r"\brm\s+-[a-z]*r|\bsudo\b|\bmkfs\b|\bdd\b[^\n]*of=|"
+	r"\b(curl|wget)\b[^\n]*\|\s*(sudo\s+)?(sh|bash)\b|"
+	r">\s*/dev/|chmod\s+-R|kill\s+-9|\bshutdown\b|\breboot\b")
+
+
 def check_recheck(r):
 	import subprocess
 	d = load_yaml(r, P(r.root, "findings.yaml"), "recheck")
@@ -867,6 +873,12 @@ def check_recheck(r):
 		cmd = item.get("verify_cmd")
 		if not cmd or cmd == "manual":
 			print(f"  - {fid}: {status}, manual, skipped")
+			continue
+		if DESTRUCTIVE_CMD.search(str(cmd)):
+			# Monotonic safety guard (harness design): a refusal here cannot be
+			# re-allowed by later stages, and the command is never executed.
+			r.ok(False, "recheck/safety",
+				f"{fid}: verify_cmd matches a destructive pattern, refusing to execute it: {str(cmd)[:80]!r}")
 			continue
 		try:
 			proc = subprocess.run(cmd, shell=True, cwd=r.root, capture_output=True,

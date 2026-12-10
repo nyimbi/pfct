@@ -1,0 +1,33 @@
+# Synthesis: DeepSeek Harness lessons for PFCT
+
+## Executive synthesis
+
+DeepSeek Harness validates PFCT's core architectural bet and sharpens three of its edges. The bet: reliability comes from the harness, not the model — a deterministic kernel with staged tool policy, an append-only session record, composable capabilities behind seams, and fail-closed defaults. PFCT already implements that bet in document-and-CLI form. The sharpening: (1) treat extension points as a verified registry (techniques, gates, skills, prompt bundles) rather than conventions; (2) extend the session-record invariant from decisions to model-visible inputs, so any step can be replayed; (3) make the tool pipeline explicitly staged with monotonic safety guards that later stages cannot override. Confidence is high on the architectural patterns (directly observed in a shipped open-source runtime), medium on their transfer economics to a document-driven harness, and low on dsh specifics that a preview release will break.
+
+## Problem framing
+
+The decision this research informs: which elements of a production agent runtime design PFCT should adopt, adapt, or deliberately not adopt, given PFCT must remain a harness-agnostic kit of documents plus one dependency-light CLI consumed inside OpenCode and similar agents. Rejected framings: "PFCT should become a runtime" (a Node/microkernel dependency would break portability and the single-file checker discipline) and "nothing to learn, PFCT already does this" (the audit found two real gaps: unguarded `verify_cmd` execution and an unverified technique registry). Scope boundary: design principles only; no dsh code, license obligations, or runtime mechanics are imported.
+
+## Historical context and evolution
+
+Agent harnesses evolved from chat wrappers to runtimes: early coding agents were single binaries with hardcoded tool loops; the 2025–2026 generation (Claude Code, Codex, OpenCode, then DeepSeek Harness in August 2026) converged on the same separation — model as replaceable reasoning core, harness as the engineered system around it. DeepSeek's contribution is making that separation literal and public: a Cordis microkernel where a running agent is a composed plugin tree, sessions are event-sourced logs, and capability backends swap behind typed seams. Its ecosystem forming within a day of release (hundreds of third-party plugins) is itself evidence for the design: when extension points are the product, third parties extend faster than the vendor can plan.
+
+## Theoretical underpinnings
+
+Formally, a harness is a feedback controller around a stochastic policy. For a serial pipeline of k stages with per-stage success probabilities p_i, end-to-end success obeys P = Π_{i=1..k} p_i, equivalently P_success >= p_min^k for the weakest stage p_min, so harness engineering effort belongs on the weakest stages (gates, retries, verification), not on model choice. Bounded retries follow the geometric law: with per-attempt success p and cap r, expected attempts E[T] = Σ_{t=0}^{r-1} (1-p)^t, and escalation to a stronger model is rational exactly when cost-per-success falls, C_frontier / p_frontier < C_local / p_local. The session-log invariant is a reconstructability claim: model-visible history H_t must equal deriveMessages(L_t) for the append-only log L_t, making any run replayable and auditable from one stream. Fail-closed policy is a lattice claim: permissions form a lattice where deny ⊑ allow for safety guards, and monotonicity (later pipeline stages cannot widen beyond earlier guards) is what prevents policy composition from becoming policy dilution.
+
+## SOTA synthesis
+
+Current runtime practice converges on the elements dsh makes explicit. Plugin/microkernel composition with reversible registrations; event-sourced sessions as the single source of truth for replay, resume, and fork; capability seams (definition/provider/presentation) so backends swap without product rewrites; staged tool pipelines (pre-policy, monotonic guards, execution, post-processing) with concurrency declared per tool and serialization barriers at anything mutating; fail-closed defaults with explicit approval for expanded privilege; and modes as compositions (full, code-composing, minimal-toolset) selected by task shape rather than forked codebases. PFCT's equivalents (gates as kernel, lanes as workflows, markers/ledgers as session log, routing tiers as profiles) predate this research in structure; dsh contributes the vocabulary and the three sharp edges adopted here.
+
+## Contested and open questions
+
+Whether microkernel plugin complexity pays for harnesses of PFCT's size (dsh's own learning curve and preview instability are the counter-evidence); how much of the model-visible stream a document-driven run should record before logging cost exceeds replay value; whether concurrency-safe parallelism for read-only lane work is safe in practice when lanes share a tree; and whether registry-verification (techniques vs checker) generalizes to gates and prompts without bureaucracy exceeding value. Settling evidence: the first multi-lane parallel PFCT run's defect rate versus sequential runs, and replay debugging of a real failed run from RUN-LOG alone.
+
+## Implications for design
+
+Adopted: monotonic safety refusal in `recheck` (destructive `verify_cmd` patterns are refused without execution and cannot be re-allowed downstream); technique-registry consistency enforced by test (checker registry must match `TECHNIQUES.md`); capability seams and the session-record invariant named in the harness contract; minimal-mode worker packets and fail-closed defaults stated as design principles. Deliberately not adopted: a plugin runtime or self-modifying agent (PFCT's kernel lives outside target write roots by design, and a run editing its own gates has no gates); Code Mode as a requirement (technique command pipelines already batch mechanical work, and model-written orchestration code is confined to scratch under the same allowlist). Anti-patterns gained a name: policy dilution across pipeline stages, and extension points that exist only as prose conventions nobody verifies.
+
+## Gaps and next research
+
+Per-step model-visible input recording (full session-log parity) is designed but not implemented: RUN-LOG captures decisions, failures, and provenance, lane files carry evidence, but exact prompts per step are not reconstructable, and the cost/benefit threshold for closing that gap is unmeasured. Token spend and routing accuracy remain the named observability gaps. Re-review trigger: the DSPy spike's optimizer results (compiled prompts change what must be logged to replay a run) and the first PFCT run executed through the pfct skill under a third-party harness.

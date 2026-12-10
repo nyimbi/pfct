@@ -106,3 +106,13 @@ findings:
     sources: [src-deepset-harness, src-harness-effect]
     strength: reported
     status: supported
+  - id: KC-22
+    statement: "DeepSeek Harness stipulates that anything the model sees must be reconstructable from an append-only session log, making replay, resume, and audit derivations of one event stream"
+    sources: [src-deepseek-harness-analysis]
+    strength: reported
+    status: supported
+  - id: KC-23
+    statement: "DeepSeek Harness composes models, tools, skills, sessions, storage, and sandboxes as plugins on a microkernel, with fail-closed tool pipelines whose safety guards cannot be re-allowed by later plugins"
+    sources: [src-deepseek-harness-analysis, src-deepseek-harness-repo]
+    strength: reported
+    status: supported

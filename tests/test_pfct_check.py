@@ -1601,6 +1601,13 @@ class PromptBundleTest(unittest.TestCase):
 		self.assertIn("prompt.md", body)
 		self.assertIn("pfct_check.py", body)
 
+	def test_technique_registry_matches_documents(self):
+		self.assertEqual(set(checker.TECHNIQUE_SECTIONS), set(range(10, 20)))
+		techniques = self.read("TECHNIQUES.md")
+		for lane, sections in checker.TECHNIQUE_SECTIONS.items():
+			for section in sections:
+				self.assertIn(section, techniques, f"lane {lane} section {section!r} not in TECHNIQUES.md")
+
 	def test_inventory_brief_delivers_users_artifact(self):
 		body = self.read("PROMPTS.md")
 		section2 = body.split("## 2. Repository inventory", 1)[1].split("## 3.", 1)[0]
@@ -1636,6 +1643,35 @@ class JsonOutputTest(unittest.TestCase):
 		payload = json.loads(proc.stdout)
 		self.assertTrue(payload["failures"])
 		self.assertTrue(all(isinstance(f, str) for f in payload["failures"]))
+
+
+
+
+class RecheckSafetyTest(unittest.TestCase):
+	def setUp(self):
+		self.tmp = tempfile.mkdtemp(prefix="pfct-recheck-")
+		self.addCleanup(shutil.rmtree, self.tmp, True)
+
+	def build(self, cmd):
+		_wy(self.tmp, "docs/pfct/findings.yaml", {"schema_version": 1, "findings": [
+			valid_finding(verify_cmd=cmd)]})
+
+	def run_recheck(self):
+		report = checker.Report(self.tmp)
+		checker.check_recheck(report)
+		return report
+
+	def test_destructive_verify_cmd_refused_without_executing(self):
+		marker = os.path.join(self.tmp, "pwned")
+		self.build(f"touch {marker} && rm -rf /nonexistent-pfct-target")
+		report = self.run_recheck()
+		self.assertTrue(failures_about(report, "destructive"))
+		self.assertFalse(os.path.exists(marker))
+
+	def test_safe_verify_cmd_still_runs(self):
+		self.build("true")
+		report = self.run_recheck()
+		self.assertFalse(failures_about(report, "destructive"))
 
 
 if __name__ == "__main__":

@@ -30,3 +30,5 @@ Manifest for `docs/research/sources.yaml`, per `RESEARCH.md` section 4. Every so
 | src-agentskills-spec | a34df85606ec | 247938 | T2 | regulator | 0.9 | src-agentskills-spec.html | src-agentskills-spec.md | kit research notes |
 | src-anthropic-effective-agents | 8584137df2bd | 226052 | T2 | vendor | 0.6 | src-anthropic-effective-agents.html | src-anthropic-effective-agents.md | kit research notes |
 | src-deepset-harness | c23251374331 | 205909 | T3 | vendor_blog | 0.35 | src-deepset-harness.html | src-deepset-harness.md | kit research notes |
+| src-deepseek-harness-repo | dc59d6f71af9 | 369093 | T2 | vendor | 0.6 | src-deepseek-harness-repo.html | src-deepseek-harness-repo.md | kit research notes |
+| src-deepseek-harness-analysis | 82981773413a | 43759 | T3 | press | 0.45 | src-deepseek-harness-analysis.html | src-deepseek-harness-analysis.md | kit research notes |

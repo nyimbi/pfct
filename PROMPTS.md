@@ -384,7 +384,7 @@ These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMEN
 
 **Do:**
 
-1. Run `recheck`. For every finding whose item is `done`, the `verify_cmd` must now report the defect absent. If it still fires, the item is not done.
+1. Run `recheck`. For every finding whose item is `done`, the `verify_cmd` must now report the defect absent. If it still fires, the item is not done. The gate refuses destructive `verify_cmd` patterns without executing them (monotonic safety guard); a refusal is a finding about the ledger, to be rewritten as a safe command, never worked around.
 2. Re-run every `exit_test` in the todo, from the committed state, and record the output.
 3. Run the project's own suite. Compare failures against the baseline you recorded before execution. A new failure is a regression, not a flake.
 4. Review the branch diff as a whole: does it cohere, are there debug prints, commented-out code, or unrelated changes.
