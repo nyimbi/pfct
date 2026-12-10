@@ -1,1 +1,6 @@
-complete_with_degradation
+phase: complete
+completed_at: 2026-12-10T12-30-04Z
+inputs_hash: sha256:a91c7df6edf46c7522b40ea0949284d098962b7bce70448075e72cf6b46f4f32
+tree_hash: sha256:9a15410c4fba83d90d6013c4956c39e74faac9e53b981d049aa5fb3fe97ad1d4
+check_output: all gates passed at writing; result=complete_with_degradation; 21/21
+  findings fixed; validation in docs/plans/pfct/execution/report.md
