@@ -84,20 +84,22 @@ items:
   baseline_output: suite 155 OK at P-002 close
   blocker: null
 - id: P-009
+  status: done
+  attempts: 1
+  commit: 10fa1ab
+  exit_output: 'exit=0 rg stale: shows 29; research gate 970 checks ok; secrets ok'
+  quality_output: 'registry parses post-sweep (29 sources, all stale false, fetched
+    all 2026-12-10); research+secrets gates exit 0; kind mapping: vendor/vendor_blog/press
+    180d, review/oss/repo 365d, regulator 730d; no repo lint/typecheck config defined'
+  baseline_output: suite 158 OK at P-012 close; registry 29 sources, fetched 2026-12-10
+  blocker: null
+- id: P-010
   status: in_progress
   attempts: 1
   commit: null
   exit_output: ''
   quality_output: ''
-  baseline_output: suite 158 OK at P-012 close; registry 29 sources, fetched 2026-12-10
-  blocker: null
-- id: P-010
-  status: pending
-  attempts: 0
-  commit: null
-  exit_output: ''
-  quality_output: ''
-  baseline_output: ''
+  baseline_output: raw corpus 6,648 KB measured this item
   blocker: null
 - id: P-011
   status: done

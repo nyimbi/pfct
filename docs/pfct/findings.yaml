@@ -478,11 +478,15 @@ findings:
   verify_cmd: '! rg -qi ''retention budget|corpus budget'' docs/research/README.md'
   expect: present
   last_verified: '2026-12-10T12:30:00Z'
-  status: open
+  status: fixed
   history:
   - date: '2026-12-10T12:30:00Z'
     status: open
     note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  - date: '2026-12-10T17:55:00Z'
+    status: fixed
+    note: 'P-010: retention budget recorded in docs/research/README.md with measured
+      raw total 6,648 KB and 25,000 KB working budget'
   required_fix: docs/research/README.md records the raw corpus budget with its measured
     total
   evidence_ids:

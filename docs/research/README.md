@@ -13,3 +13,7 @@ Deep-research notes behind PFCT protocol decisions. Each note records the questi
 | `unhobbling-harnesses/` | Anti-pattern costs of stale scaffolding; four-bucket static audit; keep lists; one-change ablation protocol, applied to PFCT itself | `AGENTS.md` Unhobbling audit, effort-via-parameter rule, measured-values-only budgeting |
 
 Status: sources archived per `RESEARCH.md` section 4 on 2026-12-10 (`sources.yaml` registry, `sources/raw/`, `sources/md/`, located extracts, `sources/INDEX.md`, claims ledger in `findings.yaml`); `python3 bin/pfct_check.py --root . research` exits 0 against this folder. Research done after this date is archived at write time, not retroactively.
+
+## Retention budget
+
+Raw corpus measured 2026-12-10: 6,648 KB (`du -sk docs/research/sources/raw`, 29 archived sources). Working budget: 25,000 KB raw. Crossing the budget triggers a downsizing review: re-derive extracts and record `archive_exception` entries for superseded raw files; archived bytes are never edited or silently deleted, because the sha256 registry verifies them. Conversions and extracts add roughly 1.2x on top of raw volume. Re-measure at every freshness sweep (see `RESEARCH.md` Freshness sweeps) and update the number above in the same commit.
