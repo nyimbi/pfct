@@ -6,7 +6,7 @@ import glob
 import os
 import re
 
-from pfct_gates.core import DB_OBJECT, FINDING_AXES, FIX_PATH, P, STACKS, STATUSES, is_int, load_yaml, require_yaml, substance, text
+from pfct_gates.core import DB_OBJECT, FINDING_AXES, FIX_PATH, P, STATUSES, is_int, load_yaml, require_yaml, substance, text
 
 
 CC_LANES = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
@@ -26,7 +26,7 @@ def phase0(r):  # noqa: C901, PLR0915
 	r.ok(is_int(api.get("total")) and api["total"] >= 0, "phase-0", "api.total must be an integer >= 0")
 	r.ok(is_int(ui.get("total")) and ui["total"] >= 0, "phase-0", "ui.total must be an integer >= 0")
 	r.ok(is_int(data.get("schemas")) and data["schemas"] >= 0, "phase-0", "data.schemas must be an integer >= 0")
-	r.ok(d.get("stack") in STACKS, "phase-0", f"stack {d.get('stack')!r} not in {sorted(STACKS)}")
+	r.ok(bool(str(d.get("stack") or "").strip()), "phase-0", "stack is empty; name the stack the inventory is based on")
 	r.ok(isinstance(api.get("unassigned"), list), "phase-0",
 		"api.unassigned missing; list every unit no domain claimed, or an explicit empty list")
 	api_domains = api.get("domains")

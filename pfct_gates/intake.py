@@ -7,7 +7,7 @@ import os
 import re
 from urllib.parse import urlparse
 
-from pfct_gates.core import P, SOURCE_CEILINGS, STACKS, load_yaml, text
+from pfct_gates.core import P, SOURCE_CEILINGS, load_yaml, text
 from pfct_gates.lanes import AXES
 from pfct_gates.research import SYNTHESIS_HEADINGS
 
@@ -29,7 +29,10 @@ def check_intake(r):  # noqa: C901, PLR0915
 		"intake", "intake.yaml contains something that looks like a credential value")
 
 	stack = d.get("stack") or {}
-	r.ok(stack.get("id") in STACKS, "intake", f"stack {stack.get('id')!r} not in {sorted(STACKS)}")
+	# No closed list of frameworks: the agent names the stack and cites the files that show it.
+	r.ok(bool(str(stack.get("id") or "").strip()), "intake", "stack id is empty")
+	r.ok(len(str(stack.get("evidence") or "").strip()) >= 20, "intake",
+		"stack evidence is missing or too short; cite the manifests and files that establish the stack")
 	r.ok(stack.get("confidence") in ("measured", "inferred"), "intake",
 		f"stack confidence {stack.get('confidence')!r} not measured or inferred")
 

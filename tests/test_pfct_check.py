@@ -540,11 +540,12 @@ class IntakeKindsTest(unittest.TestCase):
 		self.tmp = tempfile.mkdtemp(prefix="pfct-intake-")
 		self.addCleanup(shutil.rmtree, self.tmp, True)
 
-	def build(self, source, selected=False, extra=None):
+	def build(self, source, selected=False, extra=None, stack=None):
 		_wy(self.tmp, "docs/pfct/intake.yaml", {
 			"schema_version": 1,
 			"completed_at": "2026-12-10T00:00:00Z",
-			"stack": {"id": "nextjs", "confidence": "measured"},
+			"stack": stack or {"id": "nextjs", "confidence": "measured",
+				"evidence": "package.json lists next; app/ directory present"},
 			"constraints": {"source": "inferred"},
 			"credentials": {"status": "absent", "source": "", "attempts": []},
 			"market": {"category": "c", "buyer": "b", "job": "j", "deployment": "d", "source": "s"},
@@ -573,6 +574,15 @@ class IntakeKindsTest(unittest.TestCase):
 		report = checker.Report(self.tmp)
 		checker.check_intake(report)
 		return report
+
+	def test_any_stack_id_with_evidence_passes(self):
+		self.build(self.one_source(), stack={"id": "elixir-phoenix",
+			"confidence": "measured", "evidence": "mix.exs lists phoenix 1.7; lib/app_web/router.ex"})
+		self.assertFalse(failures_about(self.run_intake(), "stack"))
+
+	def test_stack_without_evidence_fails(self):
+		self.build(self.one_source(), stack={"id": "elixir-phoenix", "confidence": "measured", "evidence": ""})
+		self.assertTrue(failures_about(self.run_intake(), "stack evidence"))
 
 	def one_source(self):
 		return {"id": "src-a", "tier": "T3", "kind": "vendor", "url": "https://x.example/",

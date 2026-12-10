@@ -17,7 +17,6 @@ import sys
 EM_DASH = "\u2014"
 
 
-STACKS = {"nextjs", "django", "rails", "go", "node", "generic"}
 
 
 STATUSES = {"open", "fixed", "regressed", "unverifiable", "disputed", "manual"}

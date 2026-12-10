@@ -40,9 +40,9 @@ If `_incomplete` exists from an earlier abandoned attempt, remove it at intake a
 
 ## Step 2. Stack resolution
 
-Run the detection ladder below. If it lands on `generic`, do not stop: resolve against the framework fingerprints below, in order, and record which one matched.
+Name the stack yourself, from the files in the repository. The table below lists common fingerprints as hints for where to look. It is not a closed list: a stack the table does not name is still a stack. Record the id you chose (free text, such as `elixir-phoenix` or `nextjs`), `confidence` (`measured` or `inferred`), and `evidence`: the manifests and files that establish it. The intake gate checks that the evidence is present, not that the id is on a list.
 
-| Fingerprint | Stack id | API root | UI root |
+| Fingerprint (hint) | Typical stack id | API root | UI root |
 |---|---|---|---|
 | `package.json` with `next` | nextjs | `app/api`, `pages/api` | `app/`, `pages/` |
 | `remix` or `@remix-run` | remix | `app/routes` | `app/routes` |
@@ -61,7 +61,7 @@ Run the detection ladder below. If it lands on `generic`, do not stop: resolve a
 | `axum`, `actix-web` | rust-http | `.route(` registrations | `templates/` |
 | `Microsoft.AspNetCore` | dotnet | `MapGet`, `[HttpGet]` | `Pages/`, `Views/` |
 
-If nothing matches, the stack is `generic` with `confidence: inferred`, and the API surface is enumerated by route registration rather than by directory. The resulting paths are rung 2 raw material for `DISSECTION.md`, not final domains: Phase 0 normalizes, merges, and reconciles them before anything is counted per domain:
+If no fingerprint matches and the stack is still unclear, record your best id with `confidence: inferred`, and enumerate the API surface by route registration rather than by directory. The resulting paths are rung 2 raw material for `DISSECTION.md`, not final domains: Phase 0 normalizes, merges, and reconciles them before anything is counted per domain:
 
 ```bash
 rg -n --glob '!**/node_modules/**' --glob '!**/vendor/**' \

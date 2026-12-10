@@ -25,7 +25,7 @@ from pfct_gates.cli import (
 )
 from pfct_gates.core import (
 	DB_OBJECT, EFFORTS, EM_DASH, FINDINGS_HEADER, FINDING_AXES, FIX_PATH,
-	P, Report, SOURCE_CEILINGS, STACKS, STATUSES, TECHNIQUE_SECTIONS,
+	P, Report, SOURCE_CEILINGS, STATUSES, TECHNIQUE_SECTIONS,
 	WEAK, declared_files, dirty_fingerprint, expect_ok, git_run, has_cycle,
 	is_int, load_yaml, section_of, strip_fences, substance, text,
 )
@@ -112,7 +112,6 @@ __all__ = [
 	"SORT_DENY_LONG",
 	"SORT_DENY_SHORT",
 	"SOURCE_CEILINGS",
-	"STACKS",
 	"STATUSES",
 	"SUPERLATIVES",
 	"SYNTHESIS_HEADINGS",
