@@ -540,7 +540,7 @@ class IntakeKindsTest(unittest.TestCase):
 		self.tmp = tempfile.mkdtemp(prefix="pfct-intake-")
 		self.addCleanup(shutil.rmtree, self.tmp, True)
 
-	def build(self, source):
+	def build(self, source, selected=False, extra=None):
 		_wy(self.tmp, "docs/pfct/intake.yaml", {
 			"schema_version": 1,
 			"completed_at": "2026-12-10T00:00:00Z",
@@ -550,12 +550,13 @@ class IntakeKindsTest(unittest.TestCase):
 			"market": {"category": "c", "buyer": "b", "job": "j", "deployment": "d", "source": "s"},
 			"competitors": {
 				"selection_rule": "top scores",
-				"selected": [],
+				"selected": ["C-01"] if selected else [],
 				"candidates": [{
 					"id": "C-01", "name": "X", "url": "https://x.example",
 					"axes": {"user_overlap": 1, "job_overlap": 1, "scale": 1, "availability": 1},
-					"score": 4, "selected": False, "rejected_because": "too small",
-					"sources": [source["id"]],
+					"score": 4, "selected": selected,
+					**({} if selected else {"rejected_because": "too small"}),
+					"sources": [source["id"]], **(extra or {}),
 				}],
 			},
 			"research": {"search_lanes": []},
@@ -572,6 +573,21 @@ class IntakeKindsTest(unittest.TestCase):
 		report = checker.Report(self.tmp)
 		checker.check_intake(report)
 		return report
+
+	def one_source(self):
+		return {"id": "src-a", "tier": "T3", "kind": "vendor", "url": "https://x.example/",
+			"fetched": "2026-12-10", "archive": "docs/research/sources/md/a.md", "credibility": 0.4}
+
+	def test_selected_on_one_source_fails_without_negative_result(self):
+		self.build(self.one_source(), selected=True)
+		report = self.run_intake()
+		self.assertTrue(any("selected on 1 source(s); 2 required" in f for f in report.failures), report.failures)
+
+	def test_selected_on_one_source_passes_with_recorded_negative_result(self):
+		note = "Searched the Ghana company registry and LinkedIn for a second source on 2026-12-11; nothing found."
+		self.build(self.one_source(), selected=True, extra={"second_source_negative": note})
+		report = self.run_intake()
+		self.assertFalse(any("selected on" in f for f in report.failures), report.failures)
 
 	def test_vendor_blog_is_a_source_class(self):
 		self.build({"id": "src-b", "kind": "vendor_blog", "credibility": 0.35, "publisher_sells": True})

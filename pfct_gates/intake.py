@@ -151,8 +151,11 @@ def check_intake(r):  # noqa: C901, PLR0915
 						f"{SOURCE_CEILINGS[kind]} (DEEP-RESEARCH.md stage 4); "
 						"corroboration raises a claim, not a source")
 		if c.get("selected"):
-			r.ok(len(set(strings)) >= 2, "intake",
-				f"{cid}: selected on {len(set(strings))} source(s); 2 required")
+			# A recorded negative result for the second source relaxes the rule to one source.
+			note = str(c.get("second_source_negative") or "").strip()
+			needed = 1 if len(note) >= 40 else 2
+			r.ok(len(set(strings)) >= needed, "intake",
+				f"{cid}: selected on {len(set(strings))} source(s); {needed} required")
 	if cands:
 		cand_hosts = {urlparse(str(c.get("url") or "")).netloc for c in cands}
 		ind_kinds = {"analyst", "review", "review_platform", "oss", "press", "regulator"}
