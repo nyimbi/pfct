@@ -129,6 +129,10 @@ cp -R scaffold/docs /path/to/target/
 
 The validator stays in the kit. The artifact tree is declared complete, so a copy under `docs/pfct/` would itself be an undocumented artifact.
 
+Prerequisites on the machine running the agent: Python >= 3.10 with PyYAML (`python3 -m pip install pyyaml`; the checker exits with that instruction if it is missing), `git`, and an LLM agent harness (OpenCode recommended). `rg`, `psql`, and `jq` are used when present and degrade coverage when absent (bootstrap reports them).
+
+To deploy as a skill instead of pasting the prompt: copy or symlink `skills/pfct/` into your harness's skills directory (OpenCode: `~/.config/opencode/skills/pfct` globally, or `<repo>/.opencode/skills/pfct` per project). The skill is an entry point only; it routes to `prompt.md` in this kit, so the kit checkout must remain on disk at the resolved path.
+
 ## Three invariants the kit enforces
 
 1. **No em dash (U+2014) anywhere under `docs/pfct/`.** Every lane check fails on it. This README, the templates, and the schemas follow the same rule so that copying them cannot fail a later check.
