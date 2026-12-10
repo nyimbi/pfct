@@ -1,118 +1,121 @@
 schema_version: 1
-completed_at: 2026-12-10T12:15:00Z
-invocation: "do a pfct on the pfct repo"
+completed_at: 2026-12-10 12:15:00+00:00
+invocation: do a pfct on the pfct repo
 provisional: true
-
 stack:
   id: generic
   confidence: inferred
-  evidence: "no root package.json/pyproject.toml; bin/pfct_check.py is stdlib Python; ci.toml (llocal-ci) at root; dspy_spike/pyproject.toml is spike-local"
+  evidence: no root package.json/pyproject.toml; bin/pfct_check.py is stdlib Python;
+    ci.toml (llocal-ci) at root; dspy_spike/pyproject.toml is spike-local
   api_root: bin/pfct_check.py (CLI subcommands are the API surface)
   ui_root: none (skill entry point skills/pfct/SKILL.md)
-
 constraints:
   source: inferred
   items:
-    - "no em dash (U+2014) in authored artifacts"
-    - "no writes outside docs/pfct, docs/research, docs/plans/pfct until Phase 10"
-    - "checker depends only on stdlib + PyYAML"
-    - "local CI via llocal-ci ci.toml; no hosted runners"
-
+  - no em dash (U+2014) in authored artifacts
+  - no writes outside docs/pfct, docs/research, docs/plans/pfct until Phase 10
+  - checker depends only on stdlib + PyYAML
+  - local CI via llocal-ci ci.toml; no hosted runners
 credentials:
   status: absent
-  source: ""
+  source: ''
   attempts:
-    - {rung: pass, status: absent}
-    - {rung: repo, status: absent}
-
+  - rung: pass
+    status: absent
+  - rung: repo
+    status: absent
 market:
-  category: "developer tooling for AI-assisted platform review"
-  buyer: "engineering teams running coding agents (OpenCode-class harnesses)"
-  job: "assess a platform's completeness and fitness and execute the improvement plan without human gatekeeping"
-  deployment: "local, agent-driven; local model preferred"
-  source: "README.md title and abstract; prompt.md autonomy clause"
-
+  category: developer tooling for AI-assisted platform review
+  buyer: engineering teams running coding agents (OpenCode-class harnesses)
+  job: assess a platform's completeness and fitness and execute the improvement plan
+    without human gatekeeping
+  deployment: local, agent-driven; local model preferred
+  source: README.md title and abstract; prompt.md autonomy clause
 competitors:
-  selection_rule: ""
+  selection_rule: ''
   candidates: []
   selected: []
-
 fleet_services: []
-
 prior_research:
   searched_paths:
-    - docs/research
-    - docs/adrs
-    - docs/architecture
-    - docs
+  - docs/research
+  - docs/adrs
+  - docs/architecture
+  - docs
   topics:
-    - path: docs/research/prompting-agents-dspy
-      kind: research
-      use: "lane 21 protocol-docs and gate-engine prompt/judge evidence; archived sources reused by id"
-    - path: docs/research/repository-dissection
-      kind: research
-      use: "dissection method evidence for Phases 0 and 3"
-    - path: docs/research/domain-depth-ux-innovation
-      kind: research
-      use: "domain lane depth, UI/UX, and innovation method evidence"
-    - path: docs/research/ai-native-platforms
-      kind: research
-      use: "AI-native analysis method for all domain lanes"
-    - path: docs/research/agentic-harness-skill-design
-      kind: research
-      use: "harness and skill design findings for gate-engine lane"
-    - path: docs/research/deepseek-harness
-      kind: research
-      use: "harness pipeline and session-record findings"
-    - path: docs/research/unhobbling-harnesses
-      kind: research
-      use: "verification-budget audit for controls and execution lanes"
-    - path: docs/research/sources.yaml
-      kind: research
-      use: "archived source registry (29 sources) reused by id after sha verification"
-    - path: docs/findings.md
-      kind: report
-      use: "known kit defects F-KIT-01..32 as finding leads to re-verify against current code"
-
+  - path: docs/research/prompting-agents-dspy
+    kind: research
+    use: lane 21 protocol-docs and gate-engine prompt/judge evidence; archived sources
+      reused by id
+  - path: docs/research/repository-dissection
+    kind: research
+    use: dissection method evidence for Phases 0 and 3
+  - path: docs/research/domain-depth-ux-innovation
+    kind: research
+    use: domain lane depth, UI/UX, and innovation method evidence
+  - path: docs/research/ai-native-platforms
+    kind: research
+    use: AI-native analysis method for all domain lanes
+  - path: docs/research/agentic-harness-skill-design
+    kind: research
+    use: harness and skill design findings for gate-engine lane
+  - path: docs/research/deepseek-harness
+    kind: research
+    use: harness pipeline and session-record findings
+  - path: docs/research/unhobbling-harnesses
+    kind: research
+    use: verification-budget audit for controls and execution lanes
+  - path: docs/research/sources.yaml
+    kind: research
+    use: archived source registry (29 sources) reused by id after sha verification
+  - path: docs/findings.md
+    kind: report
+    use: known kit defects F-KIT-01..32 as finding leads to re-verify against current
+      code
 core_jobs:
-  - id: J-1
-    name: "Run a PFCT on a target repository unattended"
-    entry: "prompt.md (operator brief) / skills/pfct/SKILL.md"
-    source: "prompt.md Stages 1-3"
-  - id: J-2
-    name: "Verify a run's claims mechanically"
-    entry: "bin/pfct_check.py gates"
-    source: "README.md Validator section"
-  - id: J-3
-    name: "Execute a rationalized plan item safely"
-    entry: "docs/plans/pfct/items/<id>.md via EXECUTION.md"
-    source: "EXECUTION.md item loop"
-
+- id: J-1
+  name: Run a PFCT on a target repository unattended
+  entry: prompt.md (operator brief) / skills/pfct/SKILL.md
+  source: prompt.md Stages 1-3
+- id: J-2
+  name: Verify a run's claims mechanically
+  entry: bin/pfct_check.py gates
+  source: README.md Validator section
+- id: J-3
+  name: Execute a rationalized plan item safely
+  entry: docs/plans/pfct/items/<id>.md via EXECUTION.md
+  source: EXECUTION.md item loop
 research:
   search_lanes:
-    - {lane: native, status: ok}
-    - {lane: ollama, status: ok}
-    - {lane: corpus, status: ok}
+  - lane: native
+    status: ok
+  - lane: ollama
+    status: ok
+  - lane: corpus
+    status: ok
   note: docs/research/competitive-landscape/README.md
-
 thresholds:
   source: defaults
   overrides: []
-
 unknowns:
-  - id: U-01
-    question: "production database evidence for a tooling/docs repository"
-    default_taken: "no production DB exists for this repo; Phase 2 degraded standard (static only)"
-    provisional: [phase-2]
-  - id: U-02
-    question: "DSPy optimizer results for prompt compilation"
-    default_taken: "spike attempt still running at intake; prose prompts are authoritative, compiled variants adopted only if measured better"
-    provisional: [phase-5]
-  - id: U-03
-    question: "competitor set for a self-review of the kit issuer"
-    default_takes: "no candidates scored; all quality positions unproven per QUALITY.md no-competitors rule"
-    default_taken: "candidates empty; positions unproven"
-    provisional: [phase-7]
-
+- id: U-01
+  question: production database evidence for a tooling/docs repository
+  default_taken: no production DB exists for this repo; Phase 2 degraded standard
+    (static only)
+  provisional:
+  - phase-2
+- id: U-02
+  question: DSPy optimizer results for prompt compilation
+  default_taken: spike attempt still running at intake; prose prompts are authoritative,
+    compiled variants adopted only if measured better
+  provisional:
+  - phase-5
+- id: U-03
+  question: competitor set for a self-review of the kit issuer
+  default_takes: no candidates scored; all quality positions unproven per QUALITY.md
+    no-competitors rule
+  default_taken: candidates empty; positions unproven
+  provisional:
+  - phase-7
 git_baseline: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 git_dirty: []

@@ -1,0 +1,199 @@
+schema_version: 1
+run_id: 2026-12-10T12-11-01Z
+items:
+- id: P-001
+  title: Allowlist-shaped recheck execution
+  workstream: W-01
+  effort: medium
+  exit_test: rg -q 'def _run_verify_cmd' bin/pfct_check.py && python3 -m unittest
+    discover -s tests -k RecheckSafetyTest
+  owner: pfct-agent
+  findings:
+  - F20-1
+  capabilities:
+  - gates.recheck_allowlist
+  depends_on: []
+- id: P-002
+  title: Structured exit evidence token
+  workstream: W-01
+  effort: low
+  exit_test: rg -q 'class StructuredExitEvidenceTest' tests/test_pfct_check.py &&
+    python3 -m unittest discover -s tests -k StructuredExitEvidenceTest
+  owner: pfct-agent
+  findings:
+  - F20-2
+  capabilities:
+  - gates.structured_exit_evidence
+  depends_on: []
+- id: P-003
+  title: Checker monolith decision record
+  workstream: W-01
+  effort: low
+  exit_test: rg -qi 'monolith decision' README.md
+  owner: pfct-agent
+  findings:
+  - F10-1
+  capabilities: []
+  depends_on:
+  - P-001
+  - P-002
+- id: P-004
+  title: RUN-LOG skeleton provenance and token line
+  workstream: W-02
+  effort: low
+  exit_test: rg -q 'tokens:' scaffold/docs/pfct/RUN-LOG.md && test $(rg -c 'model:'
+    scaffold/docs/pfct/RUN-LOG.md) -ge 2
+  owner: pfct-agent
+  findings:
+  - F22-2
+  - F21-1
+  capabilities:
+  - templates.runlog_provenance_skeleton
+  - protocol.token_accounting
+  depends_on: []
+- id: P-005
+  title: Schema smoke coverage for every example
+  workstream: W-02
+  effort: low
+  exit_test: rg -q 'class SchemaSmokeTest' tests/test_pfct_check.py && python3 -m
+    unittest discover -s tests -k SchemaSmokeTest
+  owner: pfct-agent
+  findings:
+  - F22-1
+  capabilities:
+  - templates.schema_smoke_coverage
+  depends_on: []
+- id: P-006
+  title: Spike dependency pins and offline tests
+  workstream: W-04
+  effort: low
+  exit_test: rg -q 'dspy==' dspy_spike/pyproject.toml && test $(find dspy_spike/tests
+    -name 'test_*.py' | wc -l) -ge 1
+  owner: pfct-agent
+  findings:
+  - F15-1
+  - F24-1
+  - F24-2
+  capabilities:
+  - spike.reproducible_compilation
+  - spike.measurement_tests
+  depends_on: []
+- id: P-007
+  title: Spike preflight probe
+  workstream: W-04
+  effort: low
+  exit_test: rg -q 'def preflight' dspy_spike/run_spike.py
+  owner: pfct-agent
+  findings:
+  - F16-1
+  capabilities: []
+  depends_on:
+  - P-006
+- id: P-008
+  title: Hoist findings load in check_execution
+  workstream: W-01
+  effort: low
+  exit_test: python3 -c "t=open('bin/pfct_check.py').read(); f=t.split('def check_execution')[1].split('def
+    check_')[0]; assert f.index('findings.yaml') < f.index('for pid, it in todo.items()')"
+  owner: pfct-agent
+  findings:
+  - F17-1
+  capabilities: []
+  depends_on: []
+- id: P-009
+  title: Archive source freshness marking
+  workstream: W-03
+  effort: low
+  exit_test: rg -q 'stale:' docs/research/sources.yaml
+  owner: pfct-agent
+  findings:
+  - F23-2
+  capabilities:
+  - archive.source_freshness
+  depends_on: []
+- id: P-010
+  title: Archive retention budget record
+  workstream: W-03
+  effort: low
+  exit_test: rg -qi 'retention budget' docs/research/README.md
+  owner: pfct-agent
+  findings:
+  - F23-1
+  capabilities:
+  - archive.retention_budget
+  depends_on: []
+- id: P-011
+  title: Skill activation check record
+  workstream: W-02
+  effort: low
+  exit_test: rg -q 'activation' tests/test_pfct_check.py && rg -qi 'activation' RUNBOOK.md
+  owner: pfct-agent
+  findings:
+  - F21-2
+  capabilities:
+  - protocol.skill_activation_evidence
+  depends_on: []
+- id: P-012
+  title: TECHNIQUES.md command drift guard
+  workstream: W-02
+  effort: low
+  exit_test: rg -q 'def test_technique_commands_exist' tests/test_pfct_check.py &&
+    python3 -m unittest discover -s tests -k test_technique_commands_exist
+  owner: pfct-agent
+  findings:
+  - F18-1
+  capabilities: []
+  depends_on: []
+- id: P-013
+  title: Document intake seeding side effect in help
+  workstream: W-01
+  effort: low
+  exit_test: python3 bin/pfct_check.py --help | rg -qi seed
+  owner: pfct-agent
+  findings:
+  - F11-1
+  capabilities: []
+  depends_on: []
+- id: P-014
+  title: Loud GEPA feedback fallback in spike metrics
+  workstream: W-04
+  effort: low
+  exit_test: '! rg -q ''ScoreWithFeedback = None'' dspy_spike/pfct_dspy/metrics.py'
+  owner: pfct-agent
+  findings:
+  - F12-1
+  capabilities: []
+  depends_on:
+  - P-006
+- id: P-015
+  title: Local CI invocation and archive cadence record
+  workstream: W-03
+  effort: low
+  exit_test: rg -q 'llocal-ci' RUNBOOK.md && rg -qi 'pre-push|invocation' RUNBOOK.md
+  owner: pfct-agent
+  findings:
+  - F14-1
+  - F13-1
+  capabilities: []
+  depends_on: []
+- id: P-016
+  title: Test-file coupling decision record
+  workstream: W-01
+  effort: low
+  exit_test: rg -qi 'test-file decision' README.md
+  owner: pfct-agent
+  findings:
+  - F10-2
+  capabilities: []
+  depends_on:
+  - P-003
+- id: P-017
+  title: Rendered-review trigger record
+  workstream: W-03
+  effort: low
+  exit_test: rg -qi 'inventory-only' RUNBOOK.md
+  owner: pfct-agent
+  findings:
+  - F19-1
+  capabilities: []
+  depends_on: []

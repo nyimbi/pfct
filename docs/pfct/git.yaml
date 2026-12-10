@@ -13,3 +13,11 @@ runs:
     sha: a14fbcbd65f146dc73f81a20b81d00a01dc5cce5
   - point: phase-4
     sha: c62dcb23bac27675328a5e1cffbd889a554dc0da
+  - point: phase-0
+    sha: c28b39b848cc619b0144f2be1b05e71347105ca5
+  - point: phase-5
+    sha: 3f8bc5e24131cb3bf47b29115c42bdd8ead25947
+  - point: phase-6
+    sha: bbee0902fd2c34ba5f57af063c7f9f9550197d64
+  - point: phase-7
+    sha: f2d5a15c480566a3eddb240eb8b78b920e75203e

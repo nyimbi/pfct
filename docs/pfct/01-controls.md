@@ -14,7 +14,7 @@ Commands (per domain path): `rg -l 'validateCsrfProtection' <path>`, `rg -l 'wit
 
 ## Inverse signals
 
-- **Environment reads in library code:** 1 file. `rg -n 'os\.environ' bin/pfct_check.py tests/test_pfct_check.py dspy_spike/run_spike.py` shows the checker itself reads no environment secrets (it reads `PFCT_LM_*` nowhere); `dspy_spike/run_spike.py:87-89` reads `PFCT_LM_MODEL`/`PFCT_LM_BASE_URL`/`PFCT_LM_API_KEY` from the environment with defaults — the spike's intended configuration surface, the only env-reading code in the tree.
+- **Environment reads in library code:** 1 file. `rg -n 'os\.environ' bin/pfct_check.py tests/test_pfct_check.py dspy_spike/run_spike.py` shows the checker itself reads no environment secrets (it reads `PFCT_LM_*` nowhere); `dspy_spike/run_spike.py:87-89` reads `PFCT_LM_MODEL`/`PFCT_LM_BASE_URL`/`PFCT_LM_API_KEY` from the environment with defaults: the spike's intended configuration surface, the only env-reading code in the tree.
 - **Units with no adjacent test:** the checker has 24 gate/phase functions (`rg -c '^def (check_|phase)' bin/pfct_check.py` printed 24) against 136 test methods in `tests/test_pfct_check.py`; the gates without a dedicated test class are the bootstrap/fingerprint path (covered only by CLI smoke in `CliSmokeTest`) and `check_lengths` floors beyond the smoke run. Recorded here as triage for lane 14, not as a finding by subtraction.
 
 ## Systemic reading

@@ -10,15 +10,15 @@ Findings by severity: P0 0, P1 0, P2 2 (F10-1, F20-1), P3 19. By status at Phase
 
 ## Index
 
-- `00-inventory.md` — dissection of the kit into 5 domains, 11 modules, 20+ components
-- `00-users.yaml` — operator, implementing-agent, and target-team segments, jobs, pains
-- `01-controls.md` — what controls exist when the surface is a CLI, not HTTP
-- `02-prod-evidence.md` — degraded-standard record (no DB by construction)
-- `03-lanes.md` — scoring and assignment, escalation sample
-- `10-*.md` to `19-*.md` — cross-cutting lanes; `20-*.md` to `24-*.md` — domain lanes
-- `90-architecture.md` — platform graph, maintainability scorecard, programme backlog
-- `99-roadmap.md` — priority table (17 items, every finding traced)
-- `findings.yaml` — the ledger; `docs/research/` in this repo holds the archived evidence base
+- `00-inventory.md`: dissection of the kit into 5 domains, 11 modules, 20+ components
+- `00-users.yaml`: operator, implementing-agent, and target-team segments, jobs, pains
+- `01-controls.md`: what controls exist when the surface is a CLI, not HTTP
+- `02-prod-evidence.md`: degraded-standard record (no DB by construction)
+- `03-lanes.md`: scoring and assignment, escalation sample
+- `10-*.md` to `19-*.md`: cross-cutting lanes; `20-*.md` to `24-*.md`: domain lanes
+- `90-architecture.md`: platform graph, maintainability scorecard, programme backlog
+- `99-roadmap.md`: priority table (17 items, every finding traced)
+- `findings.yaml`: the ledger; `docs/research/` in this repo holds the archived evidence base
 
 ## Gate evidence at synthesis
 

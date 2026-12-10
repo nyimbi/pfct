@@ -1,0 +1,5 @@
+# Plan: PFCT self-review run 2026-12-10T12-11-01Z
+
+This plan covers every open finding from the self-review of the PFCT kit (21 findings, P2 to P3, none deferred) and every capability-model entry below frontier. Items P-001 to P-017 execute in dependency order on branch pfct/2026-12-10T12-11-01Z during Phase 10, one commit per item, tracked in execution/todo.yaml. Workstreams W-01 to W-04 group the items by owning surface; milestones M1 to M4 group them by outcome. Rationalization (Phase 9) is recorded in rationalization.md with its six passes.
+
+How to read an item: Context cites the finding and capability evidence, Target state states observable facts after the item, Decisions closed records chosen and rejected options with reasons, Files touched is the exact scope contract the execution gate enforces, Interfaces carries verbatim signatures, Algorithm cites the archived source governing the approach, Implementation steps are ordered without branches, Tests pin exact input and output pairs, Migration and rollback states both directions, and Acceptance carries the runnable exit_test from plan.yaml.

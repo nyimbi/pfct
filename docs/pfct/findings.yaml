@@ -10,7 +10,8 @@ findings:
     data_class: operational
     reversibility: recoverable_with_effort
     blast_radius: domain
-  verify_cmd: test $(wc -l < bin/pfct_check.py) -gt 2000
+  verify_cmd: test $(wc -l < bin/pfct_check.py) -gt 2000 && ! rg -qi 'monolith decision'
+    README.md
   expect: 2000 or fewer lines, or the recorded decision cites the current census
   last_verified: '2026-12-10T12:30:00Z'
   status: open
@@ -18,8 +19,13 @@ findings:
   - date: '2026-12-10T12:30:00Z'
     status: open
     note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  - date: '2026-12-10T15:40:00Z'
+    status: open
+    note: verify_cmd and required_fix re-derived at Phase 8 pre-verification so exit
+      0 means defect present and the recorded-decision branch can actually close
   required_fix: bin/pfct_check.py split into gate modules behind the same CLI, or
-    a recorded decision citing the size census
+    a monolith decision recorded in README.md Decisions with the size census and a
+    revisit trigger
   evidence_ids:
   - docs/pfct/10-core-platform.md
 - id: F10-2
@@ -32,7 +38,8 @@ findings:
     data_class: operational
     reversibility: trivially_reversible
     blast_radius: feature
-  verify_cmd: test $(wc -l < tests/test_pfct_check.py) -gt 1500
+  verify_cmd: test $(wc -l < tests/test_pfct_check.py) -gt 1500 && ! rg -qi 'test-file
+    decision' README.md
   expect: '0'
   last_verified: '2026-12-10T12:30:00Z'
   status: open
@@ -40,8 +47,13 @@ findings:
   - date: '2026-12-10T12:30:00Z'
     status: open
     note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  - date: '2026-12-10T15:40:00Z'
+    status: open
+    note: verify_cmd and required_fix re-derived at Phase 8 pre-verification so exit
+      0 means defect present and the recorded-decision branch can actually close
   required_fix: tests/test_pfct_check.py split by gate area following any checker
-    split, or coupling recorded as accepted
+    split, or a test-file decision recorded in README.md Decisions with the coupling
+    census
   evidence_ids:
   - docs/pfct/10-core-platform.md
 - id: F11-1
@@ -54,7 +66,7 @@ findings:
     data_class: operational
     reversibility: trivially_reversible
     blast_radius: feature
-  verify_cmd: rg -n 'not bootstrapped; running bootstrap' bin/pfct_check.py
+  verify_cmd: '! python3 bin/pfct_check.py --help | rg -qi ''seed'''
   expect: no match
   last_verified: '2026-12-10T12:30:00Z'
   status: open
@@ -62,8 +74,12 @@ findings:
   - date: '2026-12-10T12:30:00Z'
     status: open
     note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
-  required_fix: bin/pfct_check.py help/docstring states the seeding side effect, or
-    seeding moves behind explicit bootstrap
+  - date: '2026-12-10T15:40:00Z'
+    status: open
+    note: verify_cmd and required_fix re-derived at Phase 8 pre-verification so exit
+      0 means defect present and the recorded-decision branch can actually close
+  required_fix: bin/pfct_check.py --help epilog states the intake/all bootstrap seeding
+    side effect in the word seed, or seeding moves behind explicit bootstrap only
   evidence_ids:
   - docs/pfct/11-api-contract.md
 - id: F12-1
@@ -142,7 +158,7 @@ findings:
     data_class: operational
     reversibility: trivially_reversible
     blast_radius: feature
-  verify_cmd: '! test -f dspy_spike/uv.lock'
+  verify_cmd: '! test -f dspy_spike/uv.lock && ! rg -q ''dspy=='' dspy_spike/pyproject.toml'
   expect: '0'
   last_verified: '2026-12-10T12:30:00Z'
   status: open
@@ -150,7 +166,12 @@ findings:
   - date: '2026-12-10T12:30:00Z'
     status: open
     note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
-  required_fix: dspy_spike/uv.lock exists, or pyproject pins exact versions
+  - date: '2026-12-10T15:40:00Z'
+    status: open
+    note: verify_cmd and required_fix re-derived at Phase 8 pre-verification so exit
+      0 means defect present and the recorded-decision branch can actually close
+  required_fix: dspy_spike/pyproject.toml exact-pins dspy and optuna at the installed
+    versions, or a committed dspy_spike/uv.lock
   evidence_ids:
   - docs/pfct/15-deploy.md
 - id: F16-1
@@ -208,7 +229,7 @@ findings:
     data_class: operational
     reversibility: trivially_reversible
     blast_radius: feature
-  verify_cmd: '! rg -q ''TECHNIQUES'' tests/test_pfct_check.py'
+  verify_cmd: '! rg -q ''test_technique_commands_exist'' tests/test_pfct_check.py'
   expect: present
   last_verified: '2026-12-10T12:30:00Z'
   status: open
@@ -216,8 +237,12 @@ findings:
   - date: '2026-12-10T12:30:00Z'
     status: open
     note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
-  required_fix: tests/test_pfct_check.py gains a TECHNIQUES.md drift guard or the
-    acceptance is recorded in lane 14
+  - date: '2026-12-10T15:40:00Z'
+    status: open
+    note: verify_cmd and required_fix re-derived at Phase 8 pre-verification so exit
+      0 means defect present and the recorded-decision branch can actually close
+  required_fix: tests/test_pfct_check.py gains test_technique_commands_exist asserting
+    every subcommand named in TECHNIQUES.md exists in the checker CLI
   evidence_ids:
   - docs/pfct/18-page-audit.md
 - id: F19-1
@@ -428,7 +453,7 @@ findings:
     data_class: operational
     reversibility: trivially_reversible
     blast_radius: feature
-  verify_cmd: '! test -f dspy_spike/uv.lock'
+  verify_cmd: '! test -f dspy_spike/uv.lock && ! rg -q ''dspy=='' dspy_spike/pyproject.toml'
   expect: '0'
   last_verified: '2026-12-10T12:30:00Z'
   status: open
@@ -436,8 +461,12 @@ findings:
   - date: '2026-12-10T12:30:00Z'
     status: open
     note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
-  required_fix: dspy_spike/uv.lock committed from the working venv, or exact pins
-    in pyproject.toml
+  - date: '2026-12-10T15:40:00Z'
+    status: open
+    note: verify_cmd and required_fix re-derived at Phase 8 pre-verification so exit
+      0 means defect present and the recorded-decision branch can actually close
+  required_fix: dspy_spike/pyproject.toml exact-pins dspy and optuna at the installed
+    versions, or a committed dspy_spike/uv.lock
   evidence_ids:
   - docs/pfct/24-dspy-spike.md
 - id: F24-2

@@ -119,7 +119,7 @@ sequenceDiagram
 | ID | Sev | Area | Finding (evidence) | Required fix (exact) | Done when (test/metric) |
 |---|---|---|---|---|---|
 | F24-1 | P3 | dspy-spike (exp:insider data:operational rev:trivially_reversible blast:feature) | Spike dependencies float (`dspy_spike/pyproject.toml` declares dspy[optuna] with no lockfile: `test -f dspy_spike/uv.lock` fails), so compilation results are not reproducible across machines or months | `dspy_spike/pyproject.toml` gains exact pins or a committed uv.lock generated from the working venv | `ls dspy_spike/uv.lock` exists, or pyproject pins exact versions for dspy and optuna |
-| F24-2 | P3 | dspy-spike (exp:insider data:operational rev:trivially_reversible blast:feature) | The spike has no tests: `find dspy_spike -name 'test_*.py'` outside the venv prints 0 files, so fixture-label or metric regressions would silently invalidate compiler comparisons | `dspy_spike/tests/test_spike.py` covers fixture validity against checker axes and metric wrapper behaviour without calling the LM | `find dspy_spike -name 'test_*.py' -not -path '*/.venv/*' | wc -l` prints >= 1 and the suite passes offline |
+| F24-2 | P3 | dspy-spike (exp:insider data:operational rev:trivially_reversible blast:feature) | The spike has no tests: `find dspy_spike -name 'test_*.py'` outside the venv prints 0 files, so fixture-label or metric regressions would silently invalidate compiler comparisons | `dspy_spike/tests/test_spike.py` covers fixture validity against checker axes and metric wrapper behaviour without calling the LM | `find dspy_spike -name 'test_*.py' -not -path '*/.venv/*' \| wc -l` prints >= 1 and the suite passes offline |
 
 ## Prescriptive target architecture
 
