@@ -1,0 +1,159 @@
+"""Command-line entry: gate registry, argument parsing, and the --json wrapper."""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import glob
+import io
+import json
+import os
+import re
+import sys
+
+from pfct_gates.bootstrap import cmd_bootstrap
+from pfct_gates.capability import check_capability
+from pfct_gates.core import P, Report, dirty_fingerprint
+from pfct_gates.disclosures import check_disclosures
+from pfct_gates.execution import check_execution
+from pfct_gates.git import check_commits
+from pfct_gates.intake import check_intake
+from pfct_gates.lanes import check_lanes
+from pfct_gates.lengths import check_lengths
+from pfct_gates.phases import check_markers, run_phases
+from pfct_gates.plans import check_plans
+from pfct_gates.quality import check_quality
+from pfct_gates.research import check_research
+from pfct_gates.reviews import check_reviews
+from pfct_gates.secrets import check_secrets
+from pfct_gates.verify import check_recheck, check_verify
+
+# Gates in the order `all` runs them. Adding a gate means adding one row here.
+GATES = (
+	("intake", check_intake),
+	("phases", run_phases),
+	("lanes", check_lanes),
+	("verify", check_verify),
+	("markers", check_markers),
+	("recheck", check_recheck),
+	("quality", check_quality),
+	("plans", check_plans),
+	("research", check_research),
+	("execution", check_execution),
+	("commits", check_commits),
+	("capability", check_capability),
+	("reviews", check_reviews),
+	("lengths", check_lengths),
+	("secrets", check_secrets),
+	("disclosures", check_disclosures),
+)
+COMMANDS = tuple(name for name, _ in GATES) + ("bootstrap", "fingerprint", "all")
+
+
+def _run_intake_prelude(root, force):
+	"""intake seeds a missing scaffold first; returns a non-zero exit code on failure."""
+	if os.path.isfile(P(root, "intake.yaml")) or not os.path.isdir(os.path.join(root, ".git")):
+		return 0
+	print("not bootstrapped; running bootstrap")
+	code = cmd_bootstrap(root, force)
+	if code == 0:
+		print("")
+	return code
+
+
+def _force_reset(root):
+	if not os.path.isdir(P(root)):
+		sys.exit(f"--force: no docs/pfct under {root}")
+	removed = []
+	for path in sorted(glob.glob(P(root, "_phases", "*.done"))):
+		os.remove(path)
+		removed.append(os.path.basename(path))
+	with open(P(root, "_resumable"), "w", encoding="utf-8") as fh:
+		fh.write("")
+	print(f"forced: removed {len(removed)} phase marker(s), wrote _resumable")
+
+
+def _print_report(report, strict):
+	if report.passed or report.advisories:
+		print(f"{report.passed} check(s) passed")
+	if report.advisories:
+		print(f"\n{len(report.advisories)} advisory:")
+		for item in report.advisories:
+			print(f"  ~ {item}")
+	if report.failures:
+		print(f"\n{len(report.failures)} failure(s):")
+		for item in report.failures:
+			print(f"  x {item}")
+		return 1
+	if strict and report.advisories:
+		return 1
+	print("ok")
+	return 0
+
+
+def _main(argv=None):
+	parser = argparse.ArgumentParser(description="Validate a PFCT artifact tree against the kit",
+		epilog=("intake and all seed a missing scaffold into --root before checking "
+			"(bootstrap): scaffold copy, intake.yaml baseline, git.yaml ledger run."))
+	parser.add_argument("command", choices=COMMANDS)
+	parser.add_argument("--root", default=os.getcwd(), help="target repository root")
+	parser.add_argument("--strict", action="store_true", help="treat advisories as failures")
+	parser.add_argument("--json", action="store_true", dest="json_output",
+		help="emit machine-readable gate results as JSON (harness interface; see main wrapper)")
+	parser.add_argument("--force", action="store_true",
+		help="remove _phases/*.done and write _resumable before checking (3.6)")
+	args = parser.parse_args(argv)
+
+	root = os.path.abspath(args.root)
+	if args.force:
+		_force_reset(root)
+	if args.command == "bootstrap":
+		return cmd_bootstrap(root, args.force)
+	if args.command == "fingerprint":
+		if not os.path.isdir(os.path.join(root, ".git")):
+			sys.exit("fingerprint: not a git working tree")
+		value, paths = dirty_fingerprint(root)
+		print(value)
+		for p in paths:
+			print(p, file=sys.stderr)
+		return 0
+
+	report = Report(root, strict=bool(args.strict))
+	for name, gate in GATES:
+		if args.command not in (name, "all"):
+			continue
+		if name == "intake":
+			code = _run_intake_prelude(root, args.force)
+			if code != 0:
+				return code
+		gate(report)
+	return _print_report(report, args.strict)
+
+
+def main(argv=None):
+	"""Entry point. `--json` wraps the text CLI: same checks, same exit codes,
+	but stdout becomes one JSON object (command, passed_checks, failures,
+	advisories, exit_code, log) so an agent harness can consume gate results
+	structurally instead of scraping prose. Failure strings keep their
+	[ref] prefixes from the text report."""
+	argv = list(sys.argv[1:] if argv is None else argv)
+	if "--json" not in argv:
+		return _main(argv)
+	argv.remove("--json")
+	buf = io.StringIO()
+	with contextlib.redirect_stdout(buf):
+		code = _main(argv)
+	captured = buf.getvalue()
+	failures = [line.strip()[2:] for line in captured.splitlines() if line.startswith("  x ")]
+	advisories = [line.strip()[2:] for line in captured.splitlines() if line.startswith("  ~ ")]
+	m = re.search(r"(\d+) check\(s\) passed", captured)
+	payload = {
+		"command": next((a for a in argv if a in COMMANDS), None),
+		"passed_checks": int(m.group(1)) if m else 0,
+		"failures": failures,
+		"advisories": advisories,
+		"exit_code": code,
+		"log": captured[-4000:],
+	}
+	print(json.dumps(payload))
+	return code

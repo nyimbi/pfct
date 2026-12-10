@@ -4,6 +4,7 @@ Run: python3 -m unittest discover -s tests -v
 """
 
 import importlib.util
+import inspect
 import json
 import os
 import re
@@ -332,7 +333,7 @@ class CliSmokeTest(unittest.TestCase):
 	def run_checker(self, *args):
 		return subprocess.run(
 			[sys.executable, CHECKER, "--root", self.tmp, *args],
-			capture_output=True, text=True, timeout=120)
+			check=False, capture_output=True, text=True, timeout=120)
 
 	def test_capability_command_does_not_crash_on_empty_tree(self):
 		proc = self.run_checker("capability")
@@ -1032,9 +1033,9 @@ class DomainDocumentationTest(unittest.TestCase):
 
 	def test_theory_needs_conformance_table(self):
 		lines = self.exemplar.splitlines()
-		start = next(i for i, l in enumerate(lines) if l.startswith("## Theoretical"))
-		end = next(i for i, l in enumerate(lines) if l.startswith("## Architecture"))
-		body = "\n".join(lines[:start] + [l for l in lines[start:end] if not l.startswith("|")] + lines[end:])
+		start = next(i for i, line in enumerate(lines) if line.startswith("## Theoretical"))
+		end = next(i for i, line in enumerate(lines) if line.startswith("## Architecture"))
+		body = "\n".join(lines[:start] + [line for line in lines[start:end] if not line.startswith("|")] + lines[end:])
 		self.assertTrue(failures_about(self.run_lane(body), "conformance table"))
 
 
@@ -1164,9 +1165,9 @@ class AiNativeTest(unittest.TestCase):
 
 	def test_ai_native_needs_component_table(self):
 		lines = self.exemplar.splitlines()
-		start = next(i for i, l in enumerate(lines) if l.startswith("### AI-native"))
-		end = next(i for i, l in enumerate(lines) if l.startswith("## Audit status"))
-		body = "\n".join(lines[:start] + [l for l in lines[start:end] if not l.startswith("|")] + lines[end:])
+		start = next(i for i, line in enumerate(lines) if line.startswith("### AI-native"))
+		end = next(i for i, line in enumerate(lines) if line.startswith("## Audit status"))
+		body = "\n".join(lines[:start] + [line for line in lines[start:end] if not line.startswith("|")] + lines[end:])
 		self.assertTrue(failures_about(self.run_lane(body), "table"))
 
 
@@ -1199,9 +1200,9 @@ class UnitRegistryTest(unittest.TestCase):
 
 	def test_unit_registry_needs_rows(self):
 		lines = self.exemplar.splitlines()
-		start = next(i for i, l in enumerate(lines) if l.startswith("### Unit registry"))
-		end = next(i for i, l in enumerate(lines) if l.startswith("## SOTA baseline"))
-		body = "\n".join(lines[:start] + [l for l in lines[start:end] if not l.startswith("|")] + lines[end:])
+		start = next(i for i, line in enumerate(lines) if line.startswith("### Unit registry"))
+		end = next(i for i, line in enumerate(lines) if line.startswith("## SOTA baseline"))
+		body = "\n".join(lines[:start] + [line for line in lines[start:end] if not line.startswith("|")] + lines[end:])
 		self.assertTrue(failures_about(self.run_lane(body), "Unit registry"))
 
 
@@ -1423,8 +1424,7 @@ class RationalizationCompletenessTest(unittest.TestCase):
 	def setUp(self):
 		self.tmp = tempfile.mkdtemp(prefix="pfct-rat-")
 		self.addCleanup(shutil.rmtree, self.tmp, True)
-		self.old_strict = checker.STRICT
-		self.addCleanup(setattr, checker, "STRICT", self.old_strict)
+		self.strict = False
 		_wt(self.tmp, "src/exists.py", "# exists\n")
 		_wy(self.tmp, "docs/pfct/findings.yaml", {"schema_version": 1, "findings": [
 			valid_finding(), valid_finding(id="F20-9", severity="P2")]})
@@ -1450,12 +1450,12 @@ class RationalizationCompletenessTest(unittest.TestCase):
 		_wt(self.tmp, "docs/plans/pfct/rationalization.md", "# Rationalization\n\n" + "\n".join(parts))
 
 	def run_plans(self):
-		report = checker.Report(self.tmp)
+		report = checker.Report(self.tmp, strict=self.strict)
 		checker.check_plans(report)
 		return report
 
 	def test_strict_requires_rationalization(self):
-		checker.STRICT = True
+		self.strict = True
 		self.assertTrue(failures_about(self.run_plans(), "rationalization"))
 
 	def _set_plan_findings(self, ids):
@@ -1465,7 +1465,7 @@ class RationalizationCompletenessTest(unittest.TestCase):
 			"capabilities": [], "depends_on": []}]})
 
 	def test_valid_rationalization_with_deferral_ledger_passes(self):
-		checker.STRICT = True
+		self.strict = True
 		self.rationalization(mention=True)
 		report = self.run_plans()
 		self.assertFalse(failures_about(report, "rationalization"))
@@ -1558,7 +1558,7 @@ class BootstrapIdentityTest(unittest.TestCase):
 
 	def git_config(self, *args):
 		return subprocess.run(["git", "-C", self.repo, *args],
-							  capture_output=True, text=True).stdout.strip()
+							  check=False, capture_output=True, text=True).stdout.strip()
 
 	def test_sets_local_identity_when_unset(self):
 		self.assertEqual(self.git_config("config", "user.email"), "")
@@ -1584,13 +1584,11 @@ class SchemaSmokeTest(unittest.TestCase):
 			path = os.path.join(root, name)
 			if name.endswith((".yaml", ".yml")):
 				with open(path) as fh:
-					first = fh.readline()
-					fh.seek(0)
 					data = yaml.safe_load(fh)
 				self.assertTrue(data is None or isinstance(data, (dict, list)), name)
 			elif name.endswith(".md"):
 				with open(path) as fh:
-					headings = [l for l in fh.read().splitlines() if l.startswith("## ")]
+					headings = [line for line in fh.read().splitlines() if line.startswith("## ")]
 				self.assertGreaterEqual(len(headings), 2, name)
 
 
@@ -1702,7 +1700,7 @@ class JsonOutputTest(unittest.TestCase):
 	def run_checker(self, *args):
 		return subprocess.run(
 			[sys.executable, CHECKER, "--root", self.tmp, *args],
-			capture_output=True, text=True, timeout=120)
+			check=False, capture_output=True, text=True, timeout=120)
 
 	def test_json_verify_passes_structured(self):
 		proc = self.run_checker("--json", "verify")
@@ -1733,11 +1731,7 @@ class StructuredExitEvidenceTest(unittest.TestCase):
 
 	def test_gate_rejects_tokenless_done_output(self):
 		self.assertIn("done without structured exit token",
-			pathlib_src_of(checker))
-
-
-def pathlib_src_of(module):
-	return open(module.__file__).read()
+			inspect.getsource(checker.check_execution))
 
 
 class RecheckSafetyTest(unittest.TestCase):

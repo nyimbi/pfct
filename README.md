@@ -36,9 +36,14 @@ Every point where the kit departs from the archived manual is recorded in [Decis
 ├── GIT.md                          commit checkpoints, message convention, ledger
 ├── CAPABILITY.md                   enumerate the universe, record the frontier, join to the plan
 ├── bin/
-│   └── pfct_check.py               implements every completion check
+│   └── pfct_check.py               CLI entry point; re-exports the gate API
+├── pfct_gates/                     the completion checks, one module per kit section
+│   ├── DEBT.md                     over-complex gates still awaiting decomposition
+│   └── cli.py                      gate registry and the --json wrapper
+├── pyproject.toml                  ruff rules for pfct_gates, bin and tests
 ├── tests/
-│   └── test_pfct_check.py            gate regression tests (python3 -m unittest discover -s tests)
+│   ├── test_pfct_check.py          gate regression tests (python3 -m unittest discover -s tests)
+│   └── test_vocabulary_spec.py     spec vocabularies match the code constants
 ├── skills/
 │   └── pfct/SKILL.md                 Agent Skills entry point (progressive disclosure into prompt.md)
 ├── dspy_spike/                       offline prompt-compilation spike (DSPy signatures + checker-wired metrics;

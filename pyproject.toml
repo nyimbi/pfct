@@ -1,0 +1,31 @@
+[project]
+name = "pfct-gates"
+version = "0.2.0"
+description = "PFCT artifact gates: the completion checks behind bin/pfct_check.py"
+requires-python = ">=3.10"
+dependencies = ["pyyaml"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["dspy_spike/.venv", "archive", "scaffold", ".ci-runs"]
+
+[tool.ruff.lint]
+# Tab indentation is the project standard (see the root CLAUDE.md), so E1/W1 indentation
+# rules are not selected. E501 stays off: prose-heavy string literals are wrapped by hand.
+select = [
+	"E9",        # syntax and I/O errors
+	"E741",      # ambiguous names such as l, O, I
+	"F",         # pyflakes: undefined and unused names
+	"B",         # bugbear: common footguns
+	"PLC0415",   # imports inside functions
+	"PLW1510",   # subprocess.run without an explicit check=
+	"C901",      # cyclomatic complexity
+	"PLR0915",   # too many statements
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15
+
+[tool.ruff.lint.pylint]
+max-statements = 50

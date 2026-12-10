@@ -1,0 +1,314 @@
+"""The intake gate: the zero-touch inputs derived before Phase 0."""
+
+from __future__ import annotations
+
+import glob
+import os
+import re
+from urllib.parse import urlparse
+
+from pfct_gates.core import P, SOURCE_CEILINGS, STACKS, load_yaml, text
+from pfct_gates.lanes import AXES
+from pfct_gates.research import SYNTHESIS_HEADINGS
+
+
+# ratchet: complexity debt, to be split into per-section helpers (see pfct_gates/DEBT.md)
+def check_intake(r):  # noqa: C901, PLR0915
+	d = load_yaml(r, P(r.root, "intake.yaml"), "intake")
+	if not d:
+		return
+	need = {"schema_version", "completed_at", "stack", "constraints", "credentials",
+		"market", "competitors", "core_jobs", "thresholds", "unknowns", "prior_research"}
+	missing = need - set(d)
+	r.ok(not missing, "intake", f"intake.yaml missing {sorted(missing)}")
+
+	raw = text(P(r.root, "intake.yaml"))
+	r.ok(not re.search(r"://[^/\s\"']+:[^@\s\"']+@", raw), "intake",
+		"intake.yaml contains a URL with embedded credentials")
+	r.ok(not re.search(r"(?i)(password|secret|api[_-]?key)\s*[:=]\s*[A-Za-z0-9+/_-]{12,}", raw),
+		"intake", "intake.yaml contains something that looks like a credential value")
+
+	stack = d.get("stack") or {}
+	r.ok(stack.get("id") in STACKS, "intake", f"stack {stack.get('id')!r} not in {sorted(STACKS)}")
+	r.ok(stack.get("confidence") in ("measured", "inferred"), "intake",
+		f"stack confidence {stack.get('confidence')!r} not measured or inferred")
+
+	r.ok((d.get("constraints") or {}).get("source") in ("inferred", "config"), "intake",
+		"constraints source not inferred or config")
+
+	cred = d.get("credentials") or {}
+	status = cred.get("status")
+	r.ok(status in ("ok", "absent", "refused"), "intake", f"credentials status {status!r} invalid")
+	source = str(cred.get("source") or "")
+	if status == "ok":
+		r.ok(cred.get("read_only") is True, "intake", "credentials ok but read_only is not true")
+		r.ok(bool(re.match(r"^(pass|remote_env|env|kit|repo|platform|local|ci):", source)),
+			"intake", f"credentials source {source!r} names no rung")
+	else:
+		debt = text(P(r.root, "coverage-debt.md")).lower()
+		r.ok("degrad" in debt or "standard" in debt, "intake",
+			f"credentials {status} but coverage-debt.md records no degradation")
+		if status == "refused":
+			r.ok(bool(cred.get("reason")), "intake", "credentials refused without a reason")
+	attempts = cred.get("attempts") or []
+	for a in attempts:
+		r.ok(a.get("rung") in ("pass", "remote_env", "env", "kit", "repo", "platform",
+			"local", "ci"), "intake",
+			f"credential attempt rung {a.get('rung')!r} invalid")
+		r.ok(a.get("status") in ("ok", "absent", "refused"), "intake",
+			f"credential attempt {a.get('rung')}: status {a.get('status')!r} invalid")
+		if a.get("rung") == "remote_env":
+			r.ok(bool(a.get("host")), "intake", "remote_env attempt records no host")
+	if attempts:
+		succeeded = any(a.get("status") == "ok" for a in attempts)
+		if status == "ok":
+			r.ok(succeeded, "intake", "credentials ok but no attempt recorded success")
+			r.ok(attempts[-1].get("status") == "ok", "intake",
+				"credentials ok but the last recorded attempt did not succeed")
+		else:
+			r.ok(not succeeded, "intake",
+				"an attempt succeeded but credentials status is not ok")
+
+	market = d.get("market") or {}
+	for field in ("category", "buyer", "job", "deployment", "source"):
+		r.ok(bool(market.get(field)), "intake", f"market.{field} is empty")
+
+	block = d.get("competitors") or {}
+	cands = block.get("candidates") or []
+	selected_list = block.get("selected") or []
+	if cands:
+		r.ok(bool(block.get("selection_rule")), "intake", "competitors.selection_rule is empty")
+		r.ok(len(cands) >= 3, "intake",
+			f"only {len(cands)} candidate(s) evaluated; 3 required before selecting")
+	ids = [c.get("id") for c in cands]
+	r.ok(len(ids) == len(set(ids)), "intake", "duplicate competitor id")
+	for c in cands:
+		cid = c.get("id")
+		ax = c.get("axes") or {}
+		gone = set(AXES) - set(ax)
+		r.ok(not gone, "intake", f"{cid}: axes missing {sorted(gone)}")
+		if not gone:
+			total = sum(ax.values())
+			r.ok(total == c.get("score"), "intake",
+				f"{cid}: score {c.get('score')} does not equal axes sum {total}")
+			r.ok(all(isinstance(v, int) and 0 <= v <= 3 for v in ax.values()), "intake",
+				f"{cid}: axis values must be integers 0 to 3")
+		if not c.get("selected"):
+			r.ok(bool(c.get("rejected_because")), "intake", f"{cid}: rejected without a reason")
+			continue
+	if cands:
+		flagged = {c.get("id") for c in cands if c.get("selected")}
+		r.ok(flagged == set(selected_list), "intake",
+			f"selected list {sorted(selected_list)} != flagged {sorted(flagged)}")
+		k = 5
+		if os.path.isfile(P(r.root, "config", "quality.yaml")):
+			cfg = load_yaml(r, P(r.root, "config", "quality.yaml"), "intake") or {}
+			k = cfg.get("competitor_count") or 5
+		admissible = [c for c in cands
+			if (c.get("axes") or {}).get("user_overlap", 0) >= 2
+			and (c.get("axes") or {}).get("job_overlap", 0) >= 2]
+		k = min(k, len(admissible))
+		order = sorted(admissible, key=lambda c: (
+			-c.get("score", 0), -((c.get("axes") or {}).get("scale", 0)), c.get("name", "")))
+		top = {c.get("id") for c in order[:k]}
+		r.ok(flagged == top, "intake",
+			f"selection {sorted(flagged)} is not the top {k} of the admissible ranking {sorted(top)}")
+		r.ok(len(admissible) >= 2, "intake",
+			f"only {len(admissible)} admissible competitor(s); a market claim needs 2")
+		r.warn(any(c.get("on_vendor_site") is False for c in cands if c.get("selected")),
+			"intake", "no independently sourced competitor; the set may mirror the vendor's own comparison page")
+
+	src_index = {}
+	spath = os.path.join(r.root, "docs", "research", "sources.yaml")
+	if os.path.isfile(spath):
+		sd = load_yaml(r, spath, "intake") or {}
+		for s in sd.get("sources") or []:
+			src_index[s.get("id")] = s
+	kinds = set()
+	for c in cands:
+		cid = c.get("id")
+		cites = c.get("sources") or []
+		strings = [x for x in cites if isinstance(x, str)]
+		r.ok(len(strings) == len(cites), "intake",
+			f"{cid}: sources must be a list of source ids from sources.yaml, not inline objects")
+		for sid in strings:
+			r.ok(sid in src_index, "intake", f"{cid}: cites unknown source {sid!r}")
+			if sid in src_index:
+				kind = src_index[sid].get("kind")
+				r.ok(kind in SOURCE_CEILINGS, "intake",
+					f"{sid}: kind {kind!r} is not a source class")
+				kinds.add(kind)
+				if kind in ("review", "vendor_blog", "review_platform"):
+					r.ok(isinstance(src_index[sid].get("publisher_sells"), bool), "intake",
+						f"{sid}: {kind} must record publisher_sells true or false")
+				cred = src_index[sid].get("credibility")
+				r.ok(isinstance(cred, (int, float)) and not isinstance(cred, bool)
+					and 0.0 <= cred <= 1.0, "intake",
+					f"{sid}: credibility {cred!r} must be a number in 0..1")
+				if isinstance(cred, (int, float)) and not isinstance(cred, bool) and kind in SOURCE_CEILINGS:
+					r.ok(cred <= SOURCE_CEILINGS[kind], "intake",
+						f"{sid}: credibility {cred} exceeds the {kind} ceiling "
+						f"{SOURCE_CEILINGS[kind]} (DEEP-RESEARCH.md stage 4); "
+						"corroboration raises a claim, not a source")
+		if c.get("selected"):
+			r.ok(len(set(strings)) >= 2, "intake",
+				f"{cid}: selected on {len(set(strings))} source(s); 2 required")
+	if cands:
+		cand_hosts = {urlparse(str(c.get("url") or "")).netloc for c in cands}
+		ind_kinds = {"analyst", "review", "review_platform", "oss", "press", "regulator"}
+		independent = set()
+		for sid in {x for c in cands for x in (c.get("sources") or []) if isinstance(x, str)}:
+			src = src_index.get(sid) or {}
+			if src.get("kind") not in ind_kinds:
+				continue
+			if src.get("publisher_sells") is True:
+				continue
+			if urlparse(str(src.get("url") or "")).netloc in cand_hosts:
+				continue
+			independent.add(sid)
+		r.ok(bool(independent), "intake",
+			f"competitor evidence has no independent source: {sorted(kinds)} found, but every one "
+			"is vendor-authored, sells into the list, or shares a host with a candidate")
+
+	research = d.get("research") or {}
+	note_rel = str(research.get("note") or "docs/research/competitive-landscape/README.md")
+	note = os.path.join(r.root, note_rel)
+	if cands:
+		r.ok(os.path.isfile(note), "intake", f"missing research note {note_rel}")
+		body = text(note)
+		for heading in ("## Sources", "## Decisions", "## Rejected options",
+			"## Negative results", "## Search lanes", "## Citation discharge"):
+			r.ok(heading in body, "intake", f"{note_rel} missing {heading!r}")
+		r.ok(bool(re.search(r"(?im)^(-\s+)?category:|^## .*market", body)), "intake",
+			f"{note_rel} defines no market, buyer, or job")
+		for concept, pat in (("contradictions", r"(?i)contradict"),
+			("gaps or unknowns", r"(?i)\bgap|\bunknown|not evidenced"),
+			("limitations", r"(?i)limitation|\bstop\b")):
+			r.ok(bool(re.search(pat, body)), "intake", f"{note_rel} records no {concept}")
+		depth = body.split("## Depth review", 1)[-1].split("\n## ", 1)[0].strip() if "## Depth review" in body else ""
+		r.ok(len(depth) >= 300, "intake",
+			f"{note_rel} has no depth review; the research must judge itself")
+		r.ok(bool(re.search(r"(?i)weakest|weakness|would change|not checked", depth)), "intake",
+			"depth review names no weakness; a review that finds nothing is unfinished")
+		scores = [int(m.group(1)) for m in re.finditer(r"^\| [A-Za-z][\w ]+ \| (\d) \|", depth, re.M)]
+		if any(s <= 1 for s in scores):
+			repair = depth.split("Fixed after review", 1)[-1] if "Fixed after review" in depth else ""
+			r.ok(len(repair.strip()) >= 40, "intake",
+				"depth review scores a 1 or less but records no repair; a low score is a work order")
+		matrix = ""
+		if "## Capability matrix" in body:
+			matrix = body
+		else:
+			for cand in glob.glob(os.path.join(os.path.dirname(note), "*matrix*.md")):
+				matrix += text(cand)
+		r.ok(bool(matrix), "intake",
+			f"{note_rel} and its folder have no capability matrix")
+		rows = [row for row in matrix.splitlines() if row.startswith("| ") and "---" not in row]
+		r.ok(len(rows) >= 11, "intake",
+			f"capability matrix has {max(len(rows) - 1, 0)} rows; 10 capabilities required")
+		header = next((row for row in matrix.splitlines() if row.startswith("| ")), "")
+		cols = [c for c in header.strip().strip("|").split("|") if c.strip()]
+		r.ok(len(cols) >= len(selected_list) + 1, "intake",
+			f"capability matrix has {len(cols)} columns; {len(selected_list)} competitors plus a label required")
+		if "## PRISMA flow" in body:
+			prisma = {}
+			for key in ("identified", "screened", "included", "archived"):
+				m = re.search(rf"(?i)^- {key}:\s*(\d+)", body, re.M)
+				if m:
+					prisma[key] = int(m.group(1))
+			r.ok(len(prisma) == 4, "intake", f"PRISMA flow incomplete: found {sorted(prisma)}")
+			if len(prisma) == 4:
+				r.ok(prisma["identified"] >= prisma["screened"] >= prisma["included"] >= 1,
+					"intake", f"PRISMA counts do not add up: {prisma}")
+
+	synth_path = os.path.join(os.path.dirname(note), "SYNTHESIS.md") if cands else ""
+	if cands:
+		rel_synth = os.path.relpath(synth_path, r.root)
+		if r.ok(os.path.isfile(synth_path), "intake",
+				f"missing synthesis document {rel_synth}; the landscape note is the audit trail, "
+				"SYNTHESIS.md is the knowledge product (DEEP-RESEARCH.md)"):
+			sbody = text(synth_path)
+			for heading in SYNTHESIS_HEADINGS:
+				r.ok(heading in sbody, "intake", f"{rel_synth} missing {heading!r}")
+
+	jobs = d.get("core_jobs") or []
+	r.ok(1 <= len(jobs) <= 5, "intake", f"{len(jobs)} core jobs; 1 to 5 required")
+	for j in jobs:
+		gone = {"id", "name", "entry"} - set(j)
+		r.ok(not gone, "intake", f"core job {j.get('id')} missing {sorted(gone)}")
+
+	baseline = str(d.get("git_baseline") or "")
+	r.ok(bool(re.fullmatch(r"[0-9a-f]{64}", baseline)), "intake",
+		"intake.yaml has no git_baseline fingerprint; run pfct_check.py fingerprint and record it")
+	r.ok(isinstance(d.get("git_dirty"), list), "intake", "intake.yaml has no git_dirty path list")
+
+	fleet = d.get("fleet_services")
+	if fleet is not None:
+		r.ok(isinstance(fleet, list), "intake", "fleet_services must be a list")
+		for entry in fleet or []:
+			svc = entry.get("service")
+			r.ok(svc in ("keycloak", "openbao", "spicedb"), "intake",
+				f"fleet service {svc!r} not in keycloak, openbao, spicedb")
+			r.ok(entry.get("mode") in ("readonly", "scoped"), "intake",
+				f"{svc}: mode {entry.get('mode')!r} not readonly or scoped")
+			r.ok(entry.get("status") in ("ok", "unreachable", "absent"), "intake",
+				f"{svc}: status {entry.get('status')!r} not ok, unreachable, or absent")
+			endpoint = str(entry.get("endpoint") or "")
+			r.ok(bool(endpoint), "intake", f"{svc}: no endpoint recorded")
+			r.ok(not re.search(r"://[^/\s\"']+:[^@\s\"']+@", endpoint), "intake",
+				f"{svc}: endpoint carries credentials")
+
+	research = d.get("research") or {}
+	lanes = research.get("search_lanes") or []
+	if cands:
+		r.ok(bool(lanes), "intake",
+			"no research.search_lanes recorded; search availability is unproven")
+		r.ok(any(row.get("status") == "ok" for row in lanes), "intake",
+			"no working search lane recorded; a market ranked without search is unproven")
+	for lane in lanes:
+		r.ok(lane.get("lane") in ("native", "ollama", "corpus"), "intake",
+			f"search lane {lane.get('lane')!r} not native, ollama, or corpus")
+		r.ok(lane.get("status") in ("ok", "failed", "absent"), "intake",
+			f"{lane.get('lane')}: status {lane.get('status')!r} not ok, failed, or absent")
+
+	r.ok((d.get("thresholds") or {}).get("source") in ("defaults", "repo"), "intake",
+		"thresholds source not defaults or repo")
+
+	for u in d.get("unknowns") or []:
+		r.ok(bool(u.get("default_taken")), "intake",
+			f"unknown {u.get('id')} records no default taken")
+
+	prior = d.get("prior_research")
+	r.ok(isinstance(prior, dict), "intake",
+		"prior_research must be a mapping inventorying pre-existing research (INTAKE.md, Prior research); "
+		"an empty topics list with recorded searched_paths is the honest no-corpus case")
+	if isinstance(prior, dict):
+		searched = prior.get("searched_paths") or []
+		r.ok(isinstance(searched, list) and len(searched) >= 1, "intake",
+			"prior_research.searched_paths must list where prior research was looked for "
+			"(docs/research, docs/adrs, docs/architecture, ...)")
+		topics = prior.get("topics") or []
+		r.ok(isinstance(topics, list), "intake", "prior_research.topics must be a list")
+		for topic in topics if isinstance(topics, list) else []:
+			if not isinstance(topic, dict):
+				r.ok(False, "intake", "prior_research topic is not a mapping with path/kind/use")
+				continue
+			tpath = topic.get("path")
+			exists = bool(tpath) and (os.path.isfile(os.path.join(r.root, str(tpath)))
+									  or os.path.isdir(os.path.join(r.root, str(tpath))))
+			r.ok(exists, "intake",
+				f"prior_research topic {tpath!r} does not exist in the repository")
+			r.ok(bool(str(topic.get("kind") or "").strip()), "intake",
+				f"prior_research topic {tpath!r} has no kind (research|adr|audit|report|other)")
+			r.ok(bool(str(topic.get("use") or "").strip()), "intake",
+				f"prior_research topic {tpath!r} has no use statement (which lanes or decisions it informs, or background only)")
+	rpath = P(r.root, "REQUESTS.md")
+	if os.path.isfile(rpath):
+		for i, line in enumerate(text(rpath).splitlines(), 1):
+			if not line.startswith("| "):
+				continue
+			if line.startswith("| id ") or set(line.replace("|", "").strip()) <= set("-: "):
+				continue
+			cells = [c.strip() for c in line.strip().strip("|").split("|")]
+			r.ok(len(cells) >= 3 and bool(cells[2]), "intake",
+				f"REQUESTS.md:{i} records no decision in the 'default taken' column")

@@ -1,0 +1,170 @@
+"""The research gate: archived sources, findings, and synthesis documents."""
+
+from __future__ import annotations
+
+import glob
+import hashlib
+import os
+import re
+
+from pfct_gates.core import load_yaml, substance, text
+from pfct_gates.phases import lane_files
+
+
+RESEARCH_SECTIONS = ("## Sources", "## Decisions", "## Rejected options",
+	"## Negative results", "## Search lanes", "## Citation discharge", "## Depth review")
+
+
+# The synthesis document (DEEP-RESEARCH.md): the knowledge product every deep
+# research topic must produce beside its audit-trail note.
+SYNTHESIS_HEADINGS = (
+	"## Executive synthesis", "## Problem framing",
+	"## Historical context and evolution", "## Theoretical underpinnings",
+	"## SOTA synthesis", "## Contested and open questions",
+	"## Implications for design", "## Gaps and next research",
+)
+
+
+# ratchet: complexity debt, to be split into per-section helpers (see pfct_gates/DEBT.md)
+def check_research(r):  # noqa: C901, PLR0915
+	spath = os.path.join(r.root, "docs", "research", "sources.yaml")
+	if not os.path.isfile(spath):
+		r.warn(False, "research", "no sources.yaml: nothing cited, nothing archived")
+		return
+	d = load_yaml(r, spath, "research") or {}
+	srcs = d.get("sources") or []
+	adir = os.path.join(r.root, "docs", "research", "sources")
+	index_path = os.path.join(adir, "INDEX.md")
+	r.ok(os.path.isdir(adir), "research", "missing docs/research/sources/")
+	r.ok(os.path.isfile(index_path), "research", "missing docs/research/sources/INDEX.md")
+	index_body = text(index_path)
+	lanes = {n for n, _ in lane_files(r.root)}
+
+	for s in srcs:
+		sid = s.get("id")
+		need = {"id", "tier", "url", "fetched", "archive"}
+		missing = need - set(s)
+		r.ok(not missing, "research", f"source {sid} missing {sorted(missing)}")
+		r.ok(s.get("tier") in ("T1", "T2", "T3"), "research",
+			f"{sid}: tier {s.get('tier')!r} not T1, T2, or T3")
+		arc = str(s.get("archive") or "")
+		if not r.ok(arc.startswith("docs/research/sources/"), "research",
+				f"{sid}: archive {arc!r} is not under docs/research/sources/"):
+			continue
+		ap = os.path.join(r.root, arc)
+		if r.ok(os.path.isfile(ap), "research", f"{sid}: archive {arc} does not exist"):
+			size = os.path.getsize(ap)
+			r.ok(size >= 200, "research", f"{sid}: archive is a stub ({size} bytes)")
+			body = text(ap)
+			quotes = re.findall(r"^> (.+)$", body, re.M)
+			total = sum(len(q.strip()) for q in quotes)
+			r.ok(len(quotes) >= 2, "research",
+				f"{sid}: extract has {len(quotes)} quoted passage(s); 2 required")
+			r.ok(total >= 300, "research",
+				f"{sid}: quoted text totals {total} chars; 300 required, or it is a summary, not evidence")
+			r.ok(bool(re.search(r"^- locator:", body, re.M)), "research",
+				f"{sid}: no locator; every passage needs where it sits in the document")
+			nav = sum(body.count(x) for x in ("Log in", "Get Started", "Cookie", "Subscribe", "Menu", "Light mode"))
+			r.ok(nav < 3, "research",
+				f"{sid}: extract carries {nav} navigation markers; it is a page dump, not a passage")
+		r.ok(os.path.basename(arc) in index_body, "research",
+			f"{sid}: {os.path.basename(arc)} is not listed in INDEX.md")
+		raw = str(s.get("raw") or "")
+		exc = s.get("archive_exception")
+		if raw:
+			rp = os.path.join(r.root, raw)
+			if r.ok(os.path.isfile(rp), "research", f"{sid}: raw file {raw} does not exist"):
+				size = os.path.getsize(rp)
+				r.ok(size >= 1024 or exc, "research",
+					f"{sid}: raw file is {size} bytes; store the document or record an archive_exception")
+				sha = str(s.get("sha256") or "")
+				if sha:
+					with open(rp, "rb") as fh:
+						h = hashlib.sha256(fh.read()).hexdigest()
+					r.ok(h == sha, "research",
+						f"{sid}: sha256 mismatch for {raw}; extract and document are different documents")
+			r.ok(os.path.basename(raw) in index_body, "research",
+				f"{sid}: raw {os.path.basename(raw)} is not listed in INDEX.md")
+		elif not exc:
+			r.ok(False, "research",
+				f"{sid}: no raw archive and no archive_exception; store the document")
+		if exc:
+			r.ok(exc in ("oversize", "licence", "paywall", "js_only"), "research",
+				f"{sid}: archive_exception {exc!r} not in oversize, licence, paywall, js_only")
+		md = str(s.get("markdown") or "")
+		if not md:
+			md = f"docs/research/sources/md/{sid}.md"
+		mp = os.path.join(r.root, md)
+		if r.ok(os.path.isfile(mp), "research",
+				f"{sid}: full markdown {md} does not exist; store the page, not only a link",):
+			msize = os.path.getsize(mp)
+			r.ok(msize >= 1000, "research",
+				f"{sid}: full markdown is {msize} bytes; a page is larger than a snippet",)
+			mbody = " ".join(text(mp).split())
+			nav = sum(mbody.count(x) for x in ("Log in", "Get Started", "Subscribe", "Light mode"))
+			r.ok(nav < 5, "research",
+				f"{sid}: full markdown carries {nav} navigation markers; strip the chrome",)
+			for q in quotes:
+				head = " ".join(q.split())[:80]
+				if head:
+					r.ok(head in mbody, "research",
+						f"{sid}: quoted passage is not in the stored markdown: {head[:50]!r}",)
+			r.ok(os.path.basename(md) in index_body, "research",
+				f"{sid}: markdown {os.path.basename(md)} is not listed in INDEX.md",)
+		for lane in s.get("used_in") or []:
+			try:
+				n = int(lane)
+			except (TypeError, ValueError):
+				r.ok(False, "research", f"{sid}: used_in {lane!r} is not a lane number")
+				continue
+			r.ok(n in lanes, "research", f"{sid}: used_in lane {n} has no lane file")
+
+	rpath = os.path.join(r.root, "docs", "research", "findings.yaml")
+	if os.path.isfile(rpath):
+		rd = load_yaml(r, rpath, "research") or {}
+		known = {s.get("id") for s in srcs}
+		seen = set()
+		for f in rd.get("findings") or []:
+			fid = f.get("id")
+			r.ok(fid not in seen, "research", f"duplicate research finding {fid}")
+			seen.add(fid)
+			r.ok(f.get("status") in ("supported", "contradicted", "unresolved"), "research",
+				f"{fid}: status {f.get('status')!r} invalid")
+			cites = f.get("sources") or []
+			r.ok(bool(cites), "research", f"{fid}: cites no source")
+			unknown = [x for x in cites if x not in known]
+			r.ok(not unknown, "research", f"{fid}: cites unknown sources {unknown}")
+			if f.get("status") == "contradicted":
+				r.ok(len(cites) >= 2, "research",
+					f"{fid}: contradicted needs at least two sources, both sides")
+	else:
+		r.ok(False, "research",
+			"no docs/research/findings.yaml; every claim the lanes make is untraceable to a stored finding")
+
+	for n, path in lane_files(r.root):
+		if n < 20:
+			continue
+		note = None
+		for cand in (os.path.join(r.root, "docs", "research", os.path.basename(path)[:-3], "README.md"),):
+			if os.path.isfile(cand):
+				note = cand
+				break
+		if not r.ok(note is not None, "research", f"lane {n}: missing research note"):
+			continue
+		body = text(note)
+		for heading in RESEARCH_SECTIONS:
+			substance(r, body, os.path.relpath(note, r.root), heading, 100, "research")
+
+	for note in sorted(glob.glob(os.path.join(r.root, "docs", "research", "*", "README.md"))):
+		synth = os.path.join(os.path.dirname(note), "SYNTHESIS.md")
+		rel = os.path.relpath(synth, r.root)
+		if not r.ok(os.path.isfile(synth), "research",
+				f"missing synthesis document {rel}; deep research always produces a synthesis (DEEP-RESEARCH.md)"):
+			continue
+		sbody = text(synth)
+		for heading in SYNTHESIS_HEADINGS:
+			substance(r, sbody, rel, heading, 100, "research")
+		stheory = sbody.split("## Theoretical underpinnings", 1)[-1].split("\n## ", 1)[0] if "## Theoretical underpinnings" in sbody else ""
+		r.warn(bool(re.search(r"O\(|\$\$|>=|<=|≥|≤|∑|∏|Pr\[|no formal", stheory, re.I)), "research",
+			f"{rel}: Theoretical underpinnings carries no mathematical elucidation; state the theory formally "
+			"(invariant, bound, complexity, probability, cost identity) or say why it does not formalise")

@@ -1,0 +1,226 @@
+"""Lane gates: lane files, their substance and weak-phrase checks, and cross-cutting
+lanes."""
+
+from __future__ import annotations
+
+import os
+import re
+
+from pfct_gates.core import EM_DASH, FINDINGS_HEADER, P, TECHNIQUE_SECTIONS, WEAK, load_yaml, substance, text
+from pfct_gates.phases import lane_files
+
+
+# ratchet: complexity debt, to be split into per-section helpers (see pfct_gates/DEBT.md)
+def check_lane(r, n, path):  # noqa: C901, PLR0915
+	name = os.path.basename(path)
+	body = text(path)
+	r.ok(EM_DASH not in body, "lane", f"{name} contains an em dash (U+2014)")
+	if 10 <= n <= 19:
+		for heading in (
+			"## Method", "## Scope and inventory (measured)", "## Findings",
+			"## Verification gates", "## Acceptance criteria", "## Audit status",
+			"## Deepening pass",
+		):
+			r.ok(heading in body, "lane/cc", f"{name} missing {heading!r}")
+		self_rev = body.split("## Self-review", 1)[-1].split("\n## ", 1)[0].strip() if "## Self-review" in body else ""
+		r.ok(bool(self_rev), "lane/self", f"{name}: no '## Self-review'; read what you wrote")
+		r.ok(len(self_rev) >= 200, "lane/self",
+			f"{name}: self-review is {len(self_rev)} chars; a heading is not a review")
+		r.ok(bool(re.search(r"(?im)^- Re-read:\s*\S", self_rev)), "lane/self",
+			f"{name}: self-review does not say what was re-read")
+		r.ok(bool(re.search(r"(?im)^- (Changed|Nothing changed because):\s*\S", self_rev)), "lane/self",
+			f"{name}: self-review records neither a change nor a reason for none")
+		r.ok(not re.search(r"<[^>]{4,}>", self_rev), "lane/self",
+			f"{name}: self-review still contains placeholders")
+		r.ok(bool(re.search(r"(?im)^- Residual:\s*\S", self_rev)), "lane/self",
+			f"{name}: self-review states no residual weakness")
+
+		for heading, floor in (("## Method", 150), ("## Scope and inventory (measured)", 120),
+				("## Findings", 100), ("## Verification gates", 80),
+				("## Acceptance criteria", 80), ("## Deepening pass", 100)):
+			substance(r, body, name, heading, floor, "lane/cc")
+		r.ok(re.search(r"^coverage: ", body, re.M), "lane/cc", f"{name} missing 'coverage:' line")
+		r.ok(re.search(r"^signoff: ", body, re.M), "lane/cc", f"{name} missing 'signoff:' block")
+		r.ok(FINDINGS_HEADER.search(body), "lane/cc", f"{name} findings table header does not match")
+		for heading in TECHNIQUE_SECTIONS.get(n, ()):
+			marker = f"## {heading}"
+			if not r.ok(marker in body, "lane/technique", f"{name} missing technique section {heading!r}"):
+				continue
+			sec = body.split(marker, 1)[-1].split("\n## ", 1)[0]
+			r.ok(len(sec.strip()) >= 200, "lane/technique",
+				f"{name}: {heading!r} is {len(sec.strip())} chars; a section without measurement is a placeholder")
+			r.ok("```" in sec or "\n| " in sec, "lane/technique",
+				f"{name}: {heading!r} carries no command output and no table")
+			hit = WEAK.search(sec)
+			r.ok(hit is None, "lane/technique",
+				f"{name}: {heading!r} defers instead of stating ({hit.group(0)!r})" if hit else "")
+		cmds = len(re.findall(r"`(?:rg|psql|find|curl|ssh|python3|node|redis-cli|bao|zed|git)\b", body))
+		r.ok(cmds >= 4, "lane/technique",
+			f"{name}: {cmds} command(s) recorded; a measured lane records at least 4")
+		ureg_sec = body.split("### Unit registry", 1)[-1].split("\n## ", 1)[0] if "### Unit registry" in body else ""
+		ureg_rows = [entry for entry in ureg_sec.splitlines()
+			if entry.startswith("| ") and "---" not in entry and not entry.lower().startswith("| module")]
+		r.ok("### Unit registry" in body and len(ureg_rows) >= 2, "lane/cc",
+			f"{name}: missing or thin Unit registry; cross-cutting lanes also work against enumerated "
+			f"modules/components/subcomponents, found {len(ureg_rows)} unit rows")
+		return
+	for heading in (
+		"## Scope and inventory", "## SOTA baseline", "## Prod read-only evidence",
+		"## Findings", "## Prescriptive target architecture", "## Verification gates",
+		"## Acceptance criteria", "## Immediate execution order",
+		"## Deep capability research", "## Audit status",
+		"## UI/UX analysis", "## File-by-file analysis",
+		"## Theoretical underpinnings", "## Architecture and control flow",
+		"## Deepening pass",
+	):
+		r.ok(heading in body, "lane/domain", f"{name} missing {heading!r}")
+	for heading in (
+		"### Method", "### Existing capability inventory", "### SOTA capability research",
+		"### Gap analysis", "### Capability maturity assessment",
+		"### Prioritized new capability backlog", "### Capability gap summary",
+		"### Recommended implementation sequence", "### Innovation analysis",
+		"### AI-native analysis",
+	):
+		r.ok(heading in body, "lane/domain", f"{name} missing {heading!r}")
+	self_rev = body.split("## Self-review", 1)[-1].split("\n## ", 1)[0].strip() if "## Self-review" in body else ""
+	r.ok(bool(self_rev), "lane/self", f"{name}: no '## Self-review'; read what you wrote")
+	r.ok(len(self_rev) >= 200, "lane/self",
+		f"{name}: self-review is {len(self_rev)} chars; a heading is not a review")
+	r.ok(bool(re.search(r"(?im)^- Re-read:\s*\S", self_rev)), "lane/self",
+		f"{name}: self-review does not say what was re-read")
+	r.ok(bool(re.search(r"(?im)^- (Changed|Nothing changed because):\s*\S", self_rev)), "lane/self",
+		f"{name}: self-review records neither a change nor a reason for none")
+	r.ok(bool(re.search(r"(?im)^- Residual:\s*\S", self_rev)), "lane/self",
+		f"{name}: self-review states no residual weakness")
+	for heading, floor in (
+			("## Scope and inventory", 150), ("## SOTA baseline", 200),
+			("## Prod read-only evidence", 80), ("## Findings", 100),
+			("## Prescriptive target architecture", 200), ("## Verification gates", 80),
+			("## Acceptance criteria", 80), ("## Immediate execution order", 80),
+			("## Deep capability research", 150), ("## UI/UX analysis", 200),
+			("## File-by-file analysis", 100), ("## Theoretical underpinnings", 200),
+			("## Architecture and control flow", 150), ("## Deepening pass", 100)):
+		substance(r, body, name, heading, floor, "lane/domain")
+	for heading in ("### Method", "### Existing capability inventory", "### SOTA capability research",
+			"### Gap analysis", "### Capability maturity assessment",
+			"### Prioritized new capability backlog", "### Capability gap summary",
+			"### Recommended implementation sequence", "### Innovation analysis",
+			"### AI-native analysis"):
+		substance(r, body, name, heading, 100, "lane/domain")
+	r.ok(re.search(r"^coverage: ", body, re.M), "lane/domain", f"{name} missing 'coverage:' line")
+	r.ok(re.search(r"^signoff: ", body, re.M), "lane/domain", f"{name} missing 'signoff:' block")
+	ui_sec = body.split("## UI/UX analysis", 1)[-1].split("\n## ", 1)[0] if "## UI/UX analysis" in body else ""
+	r.ok("```" in ui_sec or "\n| " in ui_sec or ui_sec.lstrip().startswith("|"), "lane/domain",
+		f"{name}: UI/UX analysis carries no table or command output; surface, state, WCAG, and i18n claims need a table")
+	inn_sec = ""
+	if "### Innovation analysis" in body:
+		inn_sec = body.split("### Innovation analysis", 1)[-1].split("\n### ", 1)[0].split("\n## ", 1)[0]
+	r.ok(any(k in inn_sec.lower() for k in ("triz", "kano", "errc", "jobs-to-be-done", "jtbd", "contradiction")),
+		"lane/domain",
+		f"{name}: Innovation analysis names no framework (TRIZ contradiction, Kano, ERRC, JTBD); "
+		"innovation by adjective is not innovation")
+	theory_sec = body.split("## Theoretical underpinnings", 1)[-1].split("\n## ", 1)[0] if "## Theoretical underpinnings" in body else ""
+	r.ok("\n| " in theory_sec or theory_sec.lstrip().startswith("|"), "lane/domain",
+		f"{name}: Theoretical underpinnings carries no conformance table; theory, implemented behaviour, and conformance verdict belong in rows")
+	r.warn(bool(re.search(r"O\(|\$\$|>=|<=|≥|≤|∑|∏|Pr\[|no formal", theory_sec, re.I)), "lane/domain",
+		f"{name}: Theoretical underpinnings carries no mathematical elucidation; state the claim as an invariant, bound, "
+		"complexity, or probability where the theory admits it, or say why it does not formalise")
+	arch_sec = body.split("## Architecture and control flow", 1)[-1].split("\n## ", 1)[0] if "## Architecture and control flow" in body else ""
+	r.ok(arch_sec.count("```mermaid") >= 2, "lane/domain",
+		f"{name}: Architecture and control flow needs at least two mermaid diagrams (architecture and control flow), "
+		f"found {arch_sec.count('```mermaid')}")
+	r.ok("### Integration" in arch_sec, "lane/domain",
+		f"{name}: Architecture and control flow has no ### Integration subsection; contracts with other components belong there")
+	stem = os.path.basename(path)[:-3]
+	for kind in ("architecture", "control-flow"):
+		sp = P(r.root, "diagrams", f"{stem}-{kind}.svg")
+		r.ok(os.path.isfile(sp) and "<svg" in text(sp) and os.path.getsize(sp) >= 400, "lane/domain",
+			f"{name}: rendered diagram diagrams/{stem}-{kind}.svg missing or not a real SVG; "
+			"the mermaid source renders to a committed SVG artifact (DISSECTION.md, Diagrams)")
+	if "## File-by-file analysis" in body:
+		fsec_all = body.split("## File-by-file analysis", 1)[-1].split("\n## ", 1)[0]
+		for fline in fsec_all.splitlines():
+			if not fline.startswith("| ") or "---" in fline or fline.lower().startswith("| path"):
+				continue
+			cells = [c.strip() for c in fline.strip().strip("|").split("|")]
+			if len(cells) >= 4 and any(k in cells[2].lower() for k in ("correct", "optimize", "improve", "enhance")):
+				r.ok(bool(re.search(r"F\d+-\d+|[a-z][a-z0-9_]*\.[a-z][a-z0-9_]+", cells[3])), "lane/domain",
+					f"{name}: file-by-file row for {cells[0]} disposition {cells[2]!r} cites no finding or capability key; "
+					"corrections, optimizations, and enhancements must trace to the ledger")
+	scope_m = re.search(r"^files_in_scope:\s*(\d+)", body, re.M)
+	r.ok(scope_m is not None, "lane/domain",
+		f"{name}: missing 'files_in_scope: <count>' line; every in-scope source file is read and dispositioned")
+	if scope_m:
+		fsec = body.split("## File-by-file analysis", 1)[-1].split("\n## ", 1)[0] if "## File-by-file analysis" in body else ""
+		frows = [entry for entry in fsec.splitlines()
+			if entry.startswith("| ") and "---" not in entry and not entry.lower().startswith("| path")]
+		r.ok(len(frows) >= int(scope_m.group(1)), "lane/domain",
+			f"{name}: files_in_scope declares {scope_m.group(1)} files but the file-by-file table has "
+			f"{len(frows)} rows; every in-scope source file gets a row and a disposition")
+	ureg_sec = body.split("### Unit registry", 1)[-1].split("\n## ", 1)[0] if "### Unit registry" in body else ""
+	ureg_rows = [entry for entry in ureg_sec.splitlines()
+		if entry.startswith("| ") and "---" not in entry and not entry.lower().startswith("| module")]
+	r.ok("### Unit registry" in body and len(ureg_rows) >= 2, "lane/domain",
+		f"{name}: missing or thin Unit registry; a lane works against an enumerated list of modules/components/subcomponents "
+		f"(DISSECTION.md, Unit taxonomy), found {len(ureg_rows)} unit rows")
+	ain_sec = body.split("### AI-native analysis", 1)[-1].split("\n### ", 1)[0].split("\n## ", 1)[0] if "### AI-native analysis" in body else ""
+	r.ok("\n| " in ain_sec or ain_sec.lstrip().startswith("|"), "lane/domain",
+		f"{name}: AI-native analysis carries no per-component table; intelligence is embedded per component, not per slogan")
+	ain_rows = [entry for entry in ain_sec.splitlines()
+		if entry.startswith("| ") and "---" not in entry and not entry.lower().startswith("| component")]
+	r.ok(len(ain_rows) >= 2, "lane/domain",
+		f"{name}: AI-native analysis table has {len(ain_rows)} component rows; analyse components and subcomponents, at least two")
+	r.ok("token" in ain_sec.lower(), "lane/domain",
+		f"{name}: AI-native analysis never addresses token or context cost; intelligence without a token budget is wished, not designed")
+	r.ok(bool(re.search(r"\b[JP]-\d+\b", ain_sec)), "lane/domain",
+		f"{name}: AI-native analysis cites no job or pain id from 00-users.yaml; embedded intelligence must serve a named user job or pain")
+	sec = body.split("## SOTA baseline", 1)[-1].split("\n## ", 1)[0]
+	reqs = re.findall(r"^\d+\.\s+\S", sec, re.M)
+	r.ok(len(reqs) >= 20, "lane/domain",
+		f"{name}: SOTA baseline lists {len(reqs)} requirements, 20 required")
+	for line in sec.splitlines():
+		if re.match(r"^\d+\.\s+\S", line):
+			r.ok(bool(re.search(r"src-[\w-]+|own platform|existing capability|\([^)]*\)\s*\.?\s*$", line)),
+				"lane/domain",
+				f"{name}: SOTA requirement without a source tag: {line[:70]!r}")
+	plumbing = re.compile(r"(?i)\b(backup|restore|observability|tracing|log aggregation|"
+		r"password reset|session expiry|pagination|credential rotation|audit log export|"
+		r"role management|impersonation|entitlements|migration rollback)\b")
+	hits = [entry.strip() for entry in sec.splitlines() if plumbing.search(entry)]
+	r.warn(not hits, "lane/domain",
+		f"{name}: SOTA baseline reads like platform hygiene {hits[:2]}; those belong to "
+		"capability-model.yaml at domain 'platform'")
+	gaps = len(re.findall(r"^\*\*New capability:\*\*", body, re.M))
+	keys = len(re.findall(r"^\*\*capability:\*\*", body, re.M))
+	links = len(re.findall(r"^\*\*Link:\*\* F\d+-\d+", body, re.M))
+	r.ok(gaps == keys == links, "lane/domain",
+		f"{name} gap triplet mismatch: {gaps} New capability / {keys} capability / {links} Link")
+	r.warn(gaps > 0, "lane/domain", f"{name} has no gaps in its gap analysis")
+	for row in re.findall(r"^\| F\d+-\d+ \|.*$", body, re.M):
+		r.warn("exp:" in row and "blast:" in row, "severity",
+			f"{name} finding row without the four-axis annotation: {row[:60]}...")
+
+
+def check_lanes(r):
+	files = lane_files(r.root)
+	r.ok(bool(files), "lane", "no lane files found under docs/pfct")
+	for n, path in files:
+		check_lane(r, n, path)
+	lanes_doc = load_yaml(r, P(r.root, "03-lanes.yaml"), "lanes") or {}
+	if isinstance(lanes_doc, dict) and lanes_doc:
+		assigned = set()
+		for key in lanes_doc.get("domain") or {}:
+			try:
+				assigned.add(int(key))
+			except (TypeError, ValueError):
+				pass
+		if assigned:
+			for n, path in files:
+				if n >= 20 and n not in assigned:
+					r.ok(False, "lanes/rerun",
+						f"stale lane file {os.path.basename(path)} is not assigned in 03-lanes.yaml; "
+						"remove superseded lane files (and their diagrams) on rerun or assign the domain "
+						"(AGENTS.md, Re-runs)")
+
+
+AXES = ("user_overlap", "job_overlap", "scale", "availability")
