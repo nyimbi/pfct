@@ -1643,6 +1643,12 @@ class PromptBundleTest(unittest.TestCase):
 		self.assertIn("PFCT", body)
 		self.assertLess(len(body.splitlines()), 500)
 
+	def test_skill_activation_triggers(self):
+		# activation evidence: description must carry the recorded operator phrases
+		body = self.read("skills/pfct/SKILL.md")
+		self.assertIn("do a PFCT", body)
+		self.assertIn("Run a Platform Completeness and Fitness (PFCT) review", body)
+
 	def test_skill_points_at_kit_documents(self):
 		body = self.read("skills/pfct/SKILL.md")
 		self.assertIn("prompt.md", body)

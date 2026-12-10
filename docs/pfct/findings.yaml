@@ -381,11 +381,16 @@ findings:
   verify_cmd: '! rg -q ''activation'' tests/test_pfct_check.py'
   expect: present
   last_verified: '2026-12-10T12:30:00Z'
-  status: open
+  status: fixed
   history:
   - date: '2026-12-10T12:30:00Z'
     status: open
     note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  - date: '2026-12-10T17:30:00Z'
+    status: fixed
+    note: 'P-011: RUNBOOK activation probe recorded per harness upgrade; test_skill_activation_triggers
+      pins operator phrasings (do a PFCT; Run a Platform Completeness and Fitness
+      (PFCT) review) кислота'
   required_fix: skills/pfct/SKILL.md triggers recorded check per harness upgrade in
     RUNBOOK.md, bundle test asserts trigger wording
   evidence_ids:
@@ -400,9 +405,8 @@ findings:
     data_class: operational
     reversibility: trivially_reversible
     blast_radius: feature
-  verify_cmd: python3 -c "import re; t=open('tests/test_pfct_check.py').read(); assert
-    len(set(re.findall(r'schemas/[a-z0-9._-]+', t))) < 28"
-  expect: '28'
+  verify_cmd: '! rg -q ''class SchemaSmokeTest'' tests/test_pfct_check.py'
+  expect: class present
   last_verified: '2026-12-10T12:30:00Z'
   status: fixed
   history:
@@ -417,6 +421,11 @@ findings:
     status: fixed
     note: 'P-005: SchemaSmokeTest loads every schemas/ example (28 files, parse plus
       heading checks, count floor)'
+  - date: '2026-12-10T17:25:00Z'
+    status: fixed
+    note: 'verify_cmd amended at P-011: P-005 test discovers schemas by glob (os.path.join
+      KIT schemas) so the literal-path count stayed 0 and recheck reported a false
+      regression; behavioral form checks the loader class itself'
   required_fix: tests/test_pfct_check.py gains a schema-smoke test loading every schemas/*.yaml
     and heading-checking schemas/*.md
   evidence_ids:

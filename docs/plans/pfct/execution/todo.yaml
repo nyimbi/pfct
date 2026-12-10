@@ -47,11 +47,14 @@ items:
   baseline_output: suite 155 OK at P-016 close
   blocker: null
 - id: P-005
-  status: in_progress
+  status: done
   attempts: 1
-  commit: null
-  exit_output: ''
-  quality_output: ''
+  commit: 0178cd6
+  exit_output: exit=0 SchemaSmokeTest 1 OK (28 files); suite 156 OK
+  quality_output: 'python3 -m unittest discover -s tests: 156 OK; NOTE recheck flagged
+    F22-1 present because its verify_cmd counts literal schema paths while the test
+    discovers by glob; verify_cmd amended to the behavioral form in the P-011 commit
+    with history note; no repo lint/typecheck config defined'
   baseline_output: suite 155 OK at P-004 close; schemas census 28 files
   blocker: null
 - id: P-006
@@ -97,12 +100,12 @@ items:
   baseline_output: ''
   blocker: null
 - id: P-011
-  status: pending
-  attempts: 0
+  status: in_progress
+  attempts: 1
   commit: null
   exit_output: ''
   quality_output: ''
-  baseline_output: ''
+  baseline_output: suite 156 OK at P-005 close
   blocker: null
 - id: P-012
   status: pending

@@ -86,6 +86,10 @@ Never write a credential to `config/db.env` unless you want to skip discovery en
 
 Everything the agent decides is recorded with its source in `intake.yaml`. Everything it could not establish becomes an `unknowns` row with the default it took and a `provisional: true` mark on dependent artifacts. `REQUESTS.md` is a report of those decisions, never an inbox: no row may block, and every row carries the default that was taken.
 
+### Skill activation check (per harness upgrade)
+
+After any OpenCode or harness major upgrade, verify the pfct skill still activates: in a scratch git tree, issue the probe sentence `do a PFCT on this repo` and record here the date, harness version, and whether the pfct skill activated. Description vocabulary is pinned by `test_skill_activation_triggers` in the kit suite; this probe is the observed counterpart, because specification conformance alone does not prove activation among competing installed skills.
+
 ## 3. Run
 
 ```bash
