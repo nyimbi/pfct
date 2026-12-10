@@ -27,6 +27,8 @@ A capability that appears in none of the four is a preference. It does not enter
 
 Each capability records the **best known implementation**, not the average:
 
+<!-- vocab: CAP_CLASSES absent partial parity frontier beyond -->
+<!-- vocab: CAP_IMPORTANCE critical table_stakes hygiene management differentiating optional -->
 | Field | Meaning |
 |---|---|
 | `frontier.source` | the archived artifact showing the best implementation or the requirement |

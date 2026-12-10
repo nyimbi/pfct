@@ -32,6 +32,7 @@ The first means phases 0 to 9 cannot quietly fix the code they are reviewing. Th
 
 `docs/plans/pfct/execution/todo.yaml` is the execution record and the resume point. It is updated before and after every item, never retroactively.
 
+<!-- vocab: EXEC_STATUS pending in_progress done blocked skipped -->
 ```yaml
 schema_version: 1
 run_id: 2026-12-10T19-00-00Z
