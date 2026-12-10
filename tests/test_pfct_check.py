@@ -1713,6 +1713,46 @@ class RecheckSafetyTest(unittest.TestCase):
 		report = self.run_recheck()
 		self.assertFalse(failures_about(report, "destructive"))
 
+	def test_non_allowlisted_argv0_refused(self):
+		marker = os.path.join(self.tmp, "marker2")
+		self.build(f"touch {marker}")
+		report = self.run_recheck()
+		self.assertTrue(failures_about(report, "recheck/safety"))
+		self.assertFalse(os.path.exists(marker))
+
+	def test_redirection_refused(self):
+		self.build("rg -c x docs/pfct/findings.yaml > out.txt")
+		report = self.run_recheck()
+		self.assertTrue(failures_about(report, "recheck/safety"))
+		self.assertFalse(os.path.exists(os.path.join(self.tmp, "out.txt")))
+
+	def test_substitution_refused(self):
+		self.build("test $(wc -l docs/pfct/findings.yaml) -gt 1")
+		report = self.run_recheck()
+		self.assertTrue(failures_about(report, "recheck/safety"))
+
+	def test_pipeline_runs_allowlisted(self):
+		self.build("python3 -c \"print('seeded')\" | rg -qi seed")
+		report = self.run_recheck()
+		self.assertFalse(failures_about(report, "recheck/safety"))
+
+	def test_negated_pipeline(self):
+		self.build("! rg -q absent_phrase_xyz docs/pfct/findings.yaml")
+		report = self.run_recheck()
+		self.assertFalse(failures_about(report, "recheck/safety"))
+
+	def test_dangerous_python_payload_refused(self):
+		marker = os.path.join(self.tmp, "pwned")
+		self.build(f"python3 -c \"import os; os.system('touch {marker}')\"")
+		report = self.run_recheck()
+		self.assertTrue(failures_about(report, "recheck/safety"))
+		self.assertFalse(os.path.exists(marker))
+
+	def test_and_join_runs_both_sides(self):
+		self.build("test -f docs/pfct/findings.yaml && rg -q absent_phrase_xyz docs/pfct/findings.yaml")
+		report = self.run_recheck()
+		self.assertFalse(failures_about(report, "recheck/safety"))
+
 
 
 

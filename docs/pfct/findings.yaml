@@ -10,8 +10,8 @@ findings:
     data_class: operational
     reversibility: recoverable_with_effort
     blast_radius: domain
-  verify_cmd: test $(wc -l < bin/pfct_check.py) -gt 2000 && ! rg -qi 'monolith decision'
-    README.md
+  verify_cmd: python3 -c "assert len(open('bin/pfct_check.py').readlines()) > 2000"
+    && ! rg -qi 'monolith decision' README.md
   expect: 2000 or fewer lines, or the recorded decision cites the current census
   last_verified: '2026-12-10T12:30:00Z'
   status: open
@@ -23,6 +23,10 @@ findings:
     status: open
     note: verify_cmd and required_fix re-derived at Phase 8 pre-verification so exit
       0 means defect present and the recorded-decision branch can actually close
+  - date: '2026-12-10T16:05:00Z'
+    status: open
+    note: verify_cmd rewritten substitution-free by P-001 so the allowlist executor
+      can run it; assertion unchanged
   required_fix: bin/pfct_check.py split into gate modules behind the same CLI, or
     a monolith decision recorded in README.md Decisions with the size census and a
     revisit trigger
@@ -38,8 +42,8 @@ findings:
     data_class: operational
     reversibility: trivially_reversible
     blast_radius: feature
-  verify_cmd: test $(wc -l < tests/test_pfct_check.py) -gt 1500 && ! rg -qi 'test-file
-    decision' README.md
+  verify_cmd: python3 -c "assert len(open('tests/test_pfct_check.py').readlines())
+    > 1500" && ! rg -qi 'test-file decision' README.md
   expect: '0'
   last_verified: '2026-12-10T12:30:00Z'
   status: open
@@ -51,6 +55,10 @@ findings:
     status: open
     note: verify_cmd and required_fix re-derived at Phase 8 pre-verification so exit
       0 means defect present and the recorded-decision branch can actually close
+  - date: '2026-12-10T16:05:00Z'
+    status: open
+    note: verify_cmd rewritten substitution-free by P-001 so the allowlist executor
+      can run it; assertion unchanged
   required_fix: tests/test_pfct_check.py split by gate area following any checker
     split, or a test-file decision recorded in README.md Decisions with the coupling
     census
@@ -280,11 +288,15 @@ findings:
   verify_cmd: rg -n 'shell=True' bin/pfct_check.py
   expect: no match
   last_verified: '2026-12-10T12:30:00Z'
-  status: open
+  status: fixed
   history:
   - date: '2026-12-10T12:30:00Z'
     status: open
     note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  - date: '2026-12-10T16:05:00Z'
+    status: fixed
+    note: 'P-001: recheck executes parsed allowlist segments without a shell; shell=True
+      gone from bin/pfct_check.py (rg exit 1)'
   required_fix: bin/pfct_check.py recheck execution requires allowlist-shaped commands
     or explicit opt-in recorded in run header
   evidence_ids:
@@ -364,8 +376,8 @@ findings:
     data_class: operational
     reversibility: trivially_reversible
     blast_radius: feature
-  verify_cmd: test $(rg -o 'schemas/[a-z0-9._-]+' tests/test_pfct_check.py | sort
-    -u | wc -l) -lt 28
+  verify_cmd: python3 -c "import re; t=open('tests/test_pfct_check.py').read(); assert
+    len(set(re.findall(r'schemas/[a-z0-9._-]+', t))) < 28"
   expect: '28'
   last_verified: '2026-12-10T12:30:00Z'
   status: open
@@ -373,6 +385,10 @@ findings:
   - date: '2026-12-10T12:30:00Z'
     status: open
     note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  - date: '2026-12-10T16:05:00Z'
+    status: open
+    note: verify_cmd rewritten substitution-free by P-001 so the allowlist executor
+      can run it; assertion unchanged
   required_fix: tests/test_pfct_check.py gains a schema-smoke test loading every schemas/*.yaml
     and heading-checking schemas/*.md
   evidence_ids:
@@ -387,7 +403,8 @@ findings:
     data_class: operational
     reversibility: trivially_reversible
     blast_radius: feature
-  verify_cmd: test $(rg -c 'model:' scaffold/docs/pfct/RUN-LOG.md) -eq 1
+  verify_cmd: python3 -c "assert sum(1 for l in open('scaffold/docs/pfct/RUN-LOG.md')
+    if 'model:' in l) == 1"
   expect: '>=2 entries'
   last_verified: '2026-12-10T12:30:00Z'
   status: open
@@ -395,6 +412,10 @@ findings:
   - date: '2026-12-10T12:30:00Z'
     status: open
     note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  - date: '2026-12-10T16:05:00Z'
+    status: open
+    note: verify_cmd rewritten substitution-free by P-001 so the allowlist executor
+      can run it; assertion unchanged
   required_fix: 'scaffold/docs/pfct/RUN-LOG.md skeleton carries model:/routing:/prompts:
     lines visibly'
   evidence_ids:
@@ -479,8 +500,8 @@ findings:
     data_class: operational
     reversibility: trivially_reversible
     blast_radius: feature
-  verify_cmd: test $(find dspy_spike -name 'test_*.py' -not -path '*/.venv/*' | wc
-    -l) -eq 0
+  verify_cmd: python3 -c "import glob; assert [x for x in glob.glob('dspy_spike/**/test_*.py',
+    recursive=True) if '/.venv/' not in x] == []"
   expect: '>=1'
   last_verified: '2026-12-10T12:30:00Z'
   status: open
@@ -488,6 +509,10 @@ findings:
   - date: '2026-12-10T12:30:00Z'
     status: open
     note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  - date: '2026-12-10T16:05:00Z'
+    status: open
+    note: verify_cmd rewritten substitution-free by P-001 so the allowlist executor
+      can run it; assertion unchanged
   required_fix: dspy_spike/tests/test_spike.py covers fixture validity and metric
     wrappers offline
   evidence_ids:

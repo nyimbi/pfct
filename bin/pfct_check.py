@@ -877,6 +877,92 @@ DESTRUCTIVE_CMD = re.compile(
 	r">\s*/dev/|chmod\s+-R|kill\s+-9|\bshutdown\b|\breboot\b")
 
 
+VERIFY_ALLOWLIST = frozenset({
+	"test", "rg", "grep", "python3", "true", "false",
+	"wc", "ls", "du", "find", "cat", "head", "tail", "sort", "uniq",
+})
+# Top-level tokens that refuse a verify_cmd before execution: redirection,
+# sequencing, alternation, grouping, and any substitution or backtick fragment.
+VERIFY_REFUSED_TOKENS = frozenset({";", "||", ">", ">>", "<", "<<", "&", "(", ")"})
+VERIFY_PAYLOAD_DENY = ("os.system", "subprocess", "eval(", "exec(", "__import__", "shutil")
+VERIFY_WRITE_OPEN = re.compile(r"open\([^)]*['\"][wax]")
+
+
+def _parse_verify_cmd(cmd):
+	"""Parse cmd into pipelines of argv segments, or None when refused.
+
+	Grammar: pipelines joined by &&, segments joined by |, an optional leading
+	! per pipeline negates its exit code. Every segment argv[0] basename must
+	be in VERIFY_ALLOWLIST; python3 -c payloads face the deny list above.
+	"""
+	import os as _os
+	import shlex as _shlex
+	try:
+		lexer = _shlex.shlex(str(cmd), posix=True, punctuation_chars=True)
+		lexer.whitespace_split = True
+		tokens = list(lexer)
+	except ValueError:
+		return None
+	if not tokens:
+		return None
+	for tok in tokens:
+		if tok in VERIFY_REFUSED_TOKENS or "$" in tok or "`" in tok:
+			return None
+	pipelines = [[]]
+	for tok in tokens:
+		if tok == "&&":
+			pipelines.append([])
+		else:
+			pipelines[-1].append(tok)
+	parsed = []
+	for pipeline in pipelines:
+		segments = [[]]
+		negate = False
+		for tok in pipeline:
+			if tok == "!":
+				if segments[0] or negate:
+					return None
+				negate = True
+			elif tok == "|":
+				segments.append([])
+			else:
+				segments[-1].append(tok)
+		if any(not seg for seg in segments):
+			return None
+		for seg in segments:
+			if _os.path.basename(seg[0]) not in VERIFY_ALLOWLIST:
+				return None
+			if _os.path.basename(seg[0]) == "python3" and "-c" in seg:
+				payload = seg[seg.index("-c") + 1] if seg.index("-c") + 1 < len(seg) else ""
+				if any(bad in payload for bad in VERIFY_PAYLOAD_DENY) or VERIFY_WRITE_OPEN.search(payload):
+					return None
+		parsed.append((negate, segments))
+	return parsed
+
+
+def _run_verify_cmd(cmd, cwd):
+	"""Execute a parsed verify_cmd without a shell; None means refused."""
+	import subprocess as _subprocess
+	parsed = _parse_verify_cmd(cmd)
+	if parsed is None:
+		return None
+	last = None
+	for negate, segments in parsed:
+		input_data = None
+		for argv in segments:
+			last = _subprocess.run(argv, cwd=cwd, input=input_data,
+				capture_output=True, text=True, timeout=120)
+			input_data = last.stdout
+		rc = last.returncode
+		if negate:
+			rc = 1 if rc == 0 else 0
+		if rc != 0:
+			return _subprocess.CompletedProcess(args=str(cmd), returncode=rc,
+				stdout=last.stdout if last else "", stderr="")
+	return _subprocess.CompletedProcess(args=str(cmd), returncode=0,
+		stdout=last.stdout if last else "", stderr="")
+
+
 def check_recheck(r):
 	import subprocess
 	d = load_yaml(r, P(r.root, "findings.yaml"), "recheck")
@@ -898,10 +984,14 @@ def check_recheck(r):
 				f"{fid}: verify_cmd matches a destructive pattern, refusing to execute it: {str(cmd)[:80]!r}")
 			continue
 		try:
-			proc = subprocess.run(cmd, shell=True, cwd=r.root, capture_output=True,
-				text=True, timeout=120)
+			proc = _run_verify_cmd(cmd, cwd=r.root)
 		except subprocess.TimeoutExpired:
 			r.ok(False, "recheck", f"{fid}: verify_cmd exceeded 120s")
+			continue
+		if proc is None:
+			# Allowlist refusal (F20-1): parsed shapes only, nothing executed.
+			r.ok(False, "recheck/safety",
+				f"{fid}: verify_cmd is outside the recheck allowlist, refusing to execute it: {str(cmd)[:80]!r}")
 			continue
 		exit0 = proc.returncode == 0
 		met = expect_ok(proc.stdout, item.get("expect"))
