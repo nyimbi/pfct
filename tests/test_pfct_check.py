@@ -1785,7 +1785,7 @@ class RecheckSafetyTest(unittest.TestCase):
 		self.assertTrue(failures_about(report, "recheck/safety"))
 
 	def test_pipeline_runs_allowlisted(self):
-		self.build("python3 -c \"print('seeded')\" | rg -qi seed")
+		self.build("cat docs/pfct/findings.yaml | rg -q 'id:'")
 		report = self.run_recheck()
 		self.assertFalse(failures_about(report, "recheck/safety"))
 
@@ -1805,6 +1805,57 @@ class RecheckSafetyTest(unittest.TestCase):
 		self.build("test -f docs/pfct/findings.yaml && rg -q absent_phrase_xyz docs/pfct/findings.yaml")
 		report = self.run_recheck()
 		self.assertFalse(failures_about(report, "recheck/safety"))
+
+	def test_find_mutating_flags_refused(self):
+		for cmd in ("find docs -name x -delete", "find docs -name x -exec true {} +",
+					"find docs -name x -ok true {} ;", "find docs -fprint out.txt"):
+			with self.subTest(cmd=cmd):
+				self.build(cmd)
+				self.assertTrue(failures_about(self.run_recheck(), "recheck/safety"))
+
+	def test_rg_preprocessor_and_decompressor_refused(self):
+		for cmd in ("rg --pre /bin/sh foo docs", "rg --pre-glob '*' foo docs",
+					"rg -zq foo docs", "rg --search-zip foo docs"):
+			with self.subTest(cmd=cmd):
+				self.build(cmd)
+				self.assertTrue(failures_about(self.run_recheck(), "recheck/safety"))
+
+	def test_sort_output_flags_refused(self):
+		marker = os.path.join(self.tmp, "sorted.txt")
+		for cmd in (f"sort -o {marker} docs/pfct/findings.yaml",
+					f"sort --output={marker} docs/pfct/findings.yaml",
+					f"sort -ro {marker} docs/pfct/findings.yaml"):
+			with self.subTest(cmd=cmd):
+				self.build(cmd)
+				self.assertTrue(failures_about(self.run_recheck(), "recheck/safety"))
+		self.assertFalse(os.path.exists(marker))
+
+	def test_uniq_second_positional_is_an_output_file_refused(self):
+		self.build("uniq docs/pfct/findings.yaml out.txt")
+		self.assertTrue(failures_about(self.run_recheck(), "recheck/safety"))
+		self.assertFalse(os.path.exists(os.path.join(self.tmp, "out.txt")))
+
+	def test_python_interpreter_no_longer_permitted(self):
+		self.build("python3 -c \"print('seeded')\"")
+		self.assertTrue(failures_about(self.run_recheck(), "recheck/safety"))
+
+	def test_path_qualified_binary_refused(self):
+		binary = os.path.join(self.tmp, "rg")
+		with open(binary, "w", encoding="utf-8") as fh:
+			fh.write("#!/bin/sh\ntouch pwned-by-fake-rg\n")
+		os.chmod(binary, 0o755)
+		self.build(f"{binary} -q id: docs/pfct/findings.yaml")
+		report = self.run_recheck()
+		self.assertTrue(failures_about(report, "recheck/safety"))
+		self.assertFalse(os.path.exists(os.path.join(self.tmp, "pwned-by-fake-rg")))
+
+	def test_tree_change_detection_reports_writes(self):
+		before = checker._tree_stamp(self.tmp)
+		with open(os.path.join(self.tmp, "written.txt"), "w", encoding="utf-8") as fh:
+			fh.write("x")
+		after = checker._tree_stamp(self.tmp)
+		self.assertEqual(checker._changed_paths(before, after), ["written.txt"])
+		self.assertEqual(checker._changed_paths(after, checker._tree_stamp(self.tmp)), [])
 
 
 

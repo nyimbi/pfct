@@ -877,15 +877,46 @@ DESTRUCTIVE_CMD = re.compile(
 	r">\s*/dev/|chmod\s+-R|kill\s+-9|\bshutdown\b|\breboot\b")
 
 
-VERIFY_ALLOWLIST = frozenset({
-	"test", "rg", "grep", "python3", "true", "false",
-	"wc", "ls", "du", "find", "cat", "head", "tail", "sort", "uniq",
+# Programs a verify_cmd may run, each with the argument rules that keep it read-only.
+# Allowlisting the program alone is not enough: find -delete, rg --pre and
+# sort -o turn a read into an exec or a write. Interpreters are not permitted.
+FIND_SAFE_FLAGS = frozenset({
+	"-name", "-iname", "-path", "-ipath", "-type", "-size", "-empty", "-newer",
+	"-maxdepth", "-mindepth", "-o", "-a", "-not", "-print", "-prune", "-L", "-H", "-P",
+})
+RG_DENY_LONG = ("--pre", "--hostname-bin", "--search-zip")
+SORT_DENY_LONG = ("--output", "--compress-program", "--temporary-directory")
+# Short-flag clusters that would enable an external decompressor (rg -z) or write (sort -o/-T).
+RG_DENY_SHORT = frozenset("z")
+SORT_DENY_SHORT = frozenset("oT")
+
+
+def _short_cluster_has(arg, letters):
+	return arg.startswith("-") and not arg.startswith("--") and bool(set(arg[1:]) & letters)
+
+
+def _argv_is_read_only(argv):
+	"""True when this argv is a program in the verify grammar with safe arguments."""
+	name, args = argv[0], argv[1:]
+	if "/" in name:
+		return False
+	if name == "find":
+		return all(not a.startswith("-") or a in FIND_SAFE_FLAGS for a in args)
+	if name == "rg":
+		return not any(a.startswith(RG_DENY_LONG) or _short_cluster_has(a, RG_DENY_SHORT) for a in args)
+	if name == "sort":
+		return not any(a.startswith(SORT_DENY_LONG) or _short_cluster_has(a, SORT_DENY_SHORT) for a in args)
+	if name == "uniq":
+		return sum(1 for a in args if not a.startswith("-")) <= 1
+	return name in VERIFY_READ_ONLY_PROGRAMS
+
+
+VERIFY_READ_ONLY_PROGRAMS = frozenset({
+	"test", "true", "false", "grep", "wc", "ls", "du", "cat", "head", "tail",
 })
 # Top-level tokens that refuse a verify_cmd before execution: redirection,
 # sequencing, alternation, grouping, and any substitution or backtick fragment.
 VERIFY_REFUSED_TOKENS = frozenset({";", "||", ">", ">>", "<", "<<", "&", "(", ")"})
-VERIFY_PAYLOAD_DENY = ("os.system", "subprocess", "eval(", "exec(", "__import__", "shutil")
-VERIFY_WRITE_OPEN = re.compile(r"open\([^)]*['\"][wax]")
 
 
 def _parse_verify_cmd(cmd):
@@ -929,13 +960,8 @@ def _parse_verify_cmd(cmd):
 				segments[-1].append(tok)
 		if any(not seg for seg in segments):
 			return None
-		for seg in segments:
-			if _os.path.basename(seg[0]) not in VERIFY_ALLOWLIST:
-				return None
-			if _os.path.basename(seg[0]) == "python3" and "-c" in seg:
-				payload = seg[seg.index("-c") + 1] if seg.index("-c") + 1 < len(seg) else ""
-				if any(bad in payload for bad in VERIFY_PAYLOAD_DENY) or VERIFY_WRITE_OPEN.search(payload):
-					return None
+		if not all(_argv_is_read_only(seg) for seg in segments):
+			return None
 		parsed.append((negate, segments))
 	return parsed
 
@@ -963,6 +989,26 @@ def _run_verify_cmd(cmd, cwd):
 		stdout=last.stdout if last else "", stderr="")
 
 
+def _tree_stamp(root):
+	"""Map each file under root to (size, mtime_ns). .git is skipped."""
+	stamp = {}
+	for dirpath, dirnames, filenames in os.walk(root):
+		dirnames[:] = [d for d in dirnames if d != ".git"]
+		for name in filenames:
+			path = os.path.join(dirpath, name)
+			try:
+				st = os.lstat(path)
+			except OSError:
+				continue
+			stamp[os.path.relpath(path, root)] = (st.st_size, st.st_mtime_ns)
+	return stamp
+
+
+def _changed_paths(before, after):
+	"""Paths added, removed, or modified between two _tree_stamp snapshots."""
+	return sorted(p for p in set(before) | set(after) if before.get(p) != after.get(p))
+
+
 def check_recheck(r):
 	import subprocess
 	d = load_yaml(r, P(r.root, "findings.yaml"), "recheck")
@@ -983,10 +1029,18 @@ def check_recheck(r):
 			r.ok(False, "recheck/safety",
 				f"{fid}: verify_cmd matches a destructive pattern, refusing to execute it: {str(cmd)[:80]!r}")
 			continue
+		before = _tree_stamp(r.root)
 		try:
 			proc = _run_verify_cmd(cmd, cwd=r.root)
 		except subprocess.TimeoutExpired:
 			r.ok(False, "recheck", f"{fid}: verify_cmd exceeded 120s")
+			continue
+		changed = _changed_paths(before, _tree_stamp(r.root))
+		if changed:
+			# Defence in depth behind the argument grammar: a verify step is read-only,
+			# so any write it causes makes its verdict untrustworthy.
+			r.ok(False, "recheck/safety",
+				f"{fid}: verify_cmd changed the tree, verdict discarded: {changed[:5]}")
 			continue
 		if proc is None:
 			# Allowlist refusal (F20-1): parsed shapes only, nothing executed.
