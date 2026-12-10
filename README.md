@@ -1,5 +1,9 @@
 # PFCT kit
 
+[![CI](https://github.com/nyimbi/pfct/actions/workflows/ci.yml/badge.svg)](https://github.com/nyimbi/pfct/actions/workflows/ci.yml)
+
+**Zero-touch, autonomous, evidence-gated platform reviews: from first fingerprint to executed plan, with no human in the loop, no deferrals, and no unverified claims.**
+
 Constitutive documents for the Platform Completeness and Fitness review. The kit is the specification.
 
 The manual the kit grew from is in `archive/1-manual.txt`, kept for provenance and never read during a run: its clauses and the kit's rules diverged, and a process with two authorities has none. The complete, operative process is the set of files here.
