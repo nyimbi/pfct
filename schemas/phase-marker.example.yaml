@@ -1,0 +1,24 @@
+# Example only. Shape per 1.md section 3.3.
+# One marker per completed phase, at docs/pfct/_phases/<NN>.done, plus one per
+# completed lane at docs/pfct/_phases/<lane>.done (lane numbers as keys, so
+# _phases/20.done for lane 20).
+#
+# inputs_hash is sha256 over the sorted list of (input path, sha256 of contents).
+# A resumed run compares it; a mismatch re-runs the phase and replaces the marker.
+
+phase: 0
+completed_at: 2026-12-10T19:23:10Z
+inputs_hash: "sha256:6f1c0e9d5a4b3c2d1e0f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d"
+check_output: "00-inventory.yaml 00-inventory.md _templates/lane.md present; stack=nextjs; api=412 ui=96 schemas=7"
+
+# ---------------------------------------------------------------------------
+# The completion marker, docs/pfct/_complete, uses the same shape with
+# phase: complete and an added tree_hash. Section 11.10 says "timestamp and a
+# hash of the artifact tree"; section 3.3 defines no schema for it, so this is
+# the reading this kit implements (see README, ambiguity 4).
+#
+# phase: complete
+# completed_at: 2026-12-10T23:45:00Z
+# inputs_hash: "sha256:<hash over the sorted artifact list and their contents>"
+# tree_hash: "sha256:<hash of the tar of docs/pfct, excluding _complete>"
+# check_output: "all Phase 7 files present; findings schema valid; result=complete"

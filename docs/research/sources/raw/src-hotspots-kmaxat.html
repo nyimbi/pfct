@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Code Hotspots: Where Complexity and Churn Meet | Maxat Ku</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="preload" href="../fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/lora-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="description" content="Hotspots picked from 18 months of git history, 18 percent of files, caught 64 percent of later bug-fix touches in five JavaScript codebases." />
+    <meta name="author" content="Maxat Ku" />
+    <meta name="keywords" content="code hotspots, change frequency, code churn, technical debt, code quality, CodeScene, software architecture, mining software repositories" />
+    <link rel="canonical" href="https://kmaxat.com/blog/code-hotspots" />
+    <link rel="alternate" type="application/rss+xml" title="kmaxat.com" href="https://kmaxat.com/feed.xml" />
+    <link rel="icon" href="../favicon.ico" sizes="32x32" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="kmaxat.com" />
+    <meta property="og:title" content="Code Hotspots: Where Complexity and Churn Meet" />
+    <meta property="og:description" content="325 of 1,809 files captured 63.6 percent of later bug-fix touches. A temporal test of the code-hotspot method on five repositories." />
+    <meta property="og:url" content="https://kmaxat.com/blog/code-hotspots" />
+    <meta property="og:image" content="https://kmaxat.com/og-default.png" />
+    <meta property="article:published_time" content="2026-08-03" />
+    <meta property="article:author" content="Maxat Ku" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Code Hotspots: Where Complexity and Churn Meet" />
+    <meta name="twitter:description" content="I ranked hotspots from 18 months of history and tested them on the next six. The result was strong, uneven, and useful." />
+    <meta name="twitter:image" content="https://kmaxat.com/og-default.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Code Hotspots: Where Complexity and Churn Meet",
+        "description": "Hotspots picked from 18 months of git history, 18 percent of files, caught 64 percent of later bug-fix touches in five JavaScript codebases.",
+        "image": "https://kmaxat.com/og-default.png",
+        "datePublished": "2026-08-03",
+        "dateModified": "2026-09-17",
+        "author": { "@type": "Person", "@id": "https://kmaxat.com/#person", "name": "Maxat Ku", "url": "https://kmaxat.com/about", "sameAs": ["https://github.com/kmaxat"] },
+        "publisher": { "@type": "Person", "@id": "https://kmaxat.com/#person", "name": "Maxat Ku", "url": "https://kmaxat.com/about", "sameAs": ["https://github.com/kmaxat"] },
+        "isPartOf": { "@type": "CreativeWorkSeries", "name": "Measuring software architecture", "url": "https://kmaxat.com/blog/measuring-software-architecture" }, "position": 7, "mainEntityOfPage": { "@type": "WebPage", "@id": "https://kmaxat.com/blog/code-hotspots" },
+        "url": "https://kmaxat.com/blog/code-hotspots",
+        "keywords": "code hotspots, change frequency, technical debt, code quality, software architecture",
+        "articleSection": "Software engineering"
+      }
+    </script>
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kmaxat.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://kmaxat.com/blog"},{"@type":"ListItem","position":3,"name":"Code Hotspots: Where Complexity and Churn Meet","item":"https://kmaxat.com/blog/code-hotspots"}]}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="container">
+      <header class="site-header">
+        <a class="logo" href="/">Maxat Ku</a>
+        <nav>
+          <a href="/">Home</a>
+          <a href='/about'>About</a>
+          <a href='/projects'>Work</a>
+          <a class='active' href='/blog'>Blog</a>
+        </nav>
+      </header>
+      <main id="main">
+        <article class="post">
+          <header class="post-header">
+            <time class="date" datetime="2026-08-03">August 3, 2026</time>
+            <p class="post-meta">Maxat Ku &middot; 9 min read</p>
+            <h1>Code Hotspots: Where Complexity and Churn Meet</h1>
+            <nav class="series-nav" aria-label="Series">
+              <a class='series-label' href='/blog/measuring-software-architecture'>Measuring software architecture · part 7 of 10</a>
+              <span class="series-links">
+                <a href='/blog/change-coupling'>&larr; Change coupling</a>
+                <a href='/blog/conways-law-measured'>Conway's law &rarr;</a>
+              </span>
+            </nav>
+          </header>
+
+          <section class="post-content">
+            <p class="in-short">
+              <strong>In short:</strong>
+              A hotspot is a file that is both large and frequently
+              changed. I selected hotspots from 18 months of history in
+              five JavaScript projects, then watched an untouched
+              six-month holdout. 325 of 1,809 files caught 446 of 701
+              later likely bug-fix touches, 3.54 times their share of
+              files. Four repositories produced a sharp shortlist.
+              ESLint barely did, at 1.31 times.
+            </p>
+
+            <p class="serif italic lead">
+              A codebase does not cost the same everywhere. Two cheap
+              measurements, file size and change frequency, pointed at most of
+              the files where later fixes landed.
+            </p>
+
+            <h2>A 3,499-line warning</h2>
+            <p>
+              Vite has a file called <code>plugins/css.ts</code>. At my training
+              cutoff it was 3,499 lines long. It had appeared in 127 commits
+              during the previous 18 months. Both numbers put it well into the
+              top quarter of Vite's source files.
+            </p>
+            <p>
+              Then I stopped looking at the training data. Over the next six
+              months, the file changed in 27 more commits. Eighteen had subjects
+              that looked like fixes. They covered CSS chunk maps, null bytes,
+              Sass imports, source maps, minification, asset paths, worker
+              disposal and several other corners of the build pipeline.
+            </p>
+            <p>
+              None of this says the file is badly written. A CSS pipeline has
+              real surface area, and popular tools receive real edge cases. But
+              if I could review only one Vite file before a risky change, this
+              one would be difficult to ignore. I found it with two cheap
+              measurements: current size and past change frequency.
+            </p>
+
+            <p>
+              Lines of code is a rough stand-in for complexity. A long file may
+              contain a table, generated data or repetitive declarations. It
+              can also be a coherent implementation that has not caused trouble
+              in years. Size alone produces a familiar but unhelpful queue:
+              refactor the biggest files first.
+            </p>
+            <p>
+              Change frequency has the opposite blind spot. A five-line version
+              constant might change every week. So might a lockfile maintained
+              by a bot. Git can tell us where activity happened, but not whether
+              the code was difficult.
+            </p>
+            <p>
+              A hotspot is the overlap. CodeScene's public documentation uses
+              lines of code as the complexity proxy and commit frequency as the
+              effort proxy. The map matters more than either axis on its own.
+            </p>
+
+            <figure class="fig">
+              <img src="assets/code-hotspots/fig1-method.svg" alt="A two-axis map with lines of code on the horizontal axis and training-window commits on the vertical axis. The upper-right quadrant contains hotspots." width="760" height="390" />
+              <figcaption>
+                The open hotspot model. Large, stable files and small, busy
+                files each trip one signal. Hotspots trip both.
+              </figcaption>
+            </figure>
+
+            <p>
+              There is no universal border between the quadrants. I used the
+              top quarter on each axis because it is easy to reproduce and does
+              not borrow a commercial scoring model. Ties stay in, so a project
+              may end up with more than exactly 25 percent above a threshold.
+              A file must clear both thresholds to count.
+            </p>
+
+            <h2>A test with a clock in it</h2>
+            <p>
+              A common hotspot demonstration ranks files and then points out
+              that those same files had many fixes. That reuses the answer as
+              evidence. Since change frequency helps select the files, the
+              conclusion is nearly built in.
+            </p>
+            <p>
+              I split time instead. For webpack, ESLint, Prettier, Rollup and
+              Vite, I took the 24 months before the pinned commit used in the
+              earlier posts. The first 18 months are training. File size comes
+              from the tree at that cutoff, and non-merge commits provide the
+              revision count. The last six months are a holdout that cannot
+              affect hotspot selection.
+            </p>
+            <p>
+              In the holdout, I count each source file once per commit. A
+              subject containing words such as <code>fix</code>, <code>bug</code>,
+              <code>defect</code> or <code>corrected</code> marks a likely fix.
+              This is the same conservative heuristic as the
+              <a class='link' href='/blog/architecture-debt'>architecture-debt experiment</a>.
+              It misses fixes with vague subjects and admits some false
+              positives. It is not a Jira defect record.
+            </p>
+
+            <figure class="fig">
+              <img src="assets/code-hotspots/fig2-webpack-scatter.svg" alt="A log-scale scatter plot of 576 webpack files by physical lines and training commits. The 122 files above both top-quartile thresholds are orange." width="760" height="382" loading="lazy" decoding="async" />
+              <figcaption>
+                webpack at the training cutoff. The dashed lines are 238
+                physical lines and seven commits. The 122 files above both
+                thresholds become the prediction set.
+              </figcaption>
+            </figure>
+
+            <h2>18 percent of the files, 64 percent of the fixes</h2>
+            <p>
+              Across all five repositories, 325 of 1,809 files qualified as
+              hotspots. That is 18 percent of the files. They held 57.3 percent
+              of the source lines and received 50.5 percent of all later file
+              touches. More importantly for the test, they received 446 of 701
+              likely bug-fix touches, or 63.6 percent.
+            </p>
+            <p>
+              Their share of fix activity was 3.54 times their share of files.
+              That ratio is a prioritization lift, not a claim that hotspots
+              caused the bugs. It tells me how much more concentrated the review
+              queue became after using the two filters.
+            </p>
+
+            <figure class="fig">
+              <img src="assets/code-hotspots/fig3-results.svg" alt="Paired bars for five repositories compare each hotspot set's share of files with its share of later bug-fix touches." width="760" height="408" loading="lazy" decoding="async" />
+              <figcaption>
+                The method concentrated later fix activity in every repository,
+                but not by the same amount.
+              </figcaption>
+            </figure>
+
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>repository</th><th>hotspots/files</th><th>later fix touches</th><th>lift</th></tr></thead>
+                <tbody>
+                  <tr><td>webpack</td><td>122/576</td><td>70.9%</td><td>3.34x</td></tr>
+                  <tr><td>eslint</td><td>59/386</td><td>20%</td><td>1.31x</td></tr>
+                  <tr><td>prettier</td><td>73/456</td><td>66.7%</td><td>4.17x</td></tr>
+                  <tr><td>rollup</td><td>47/267</td><td>37.5%</td><td>2.13x</td></tr>
+                  <tr><td>vite</td><td>24/124</td><td>63.2%</td><td>3.26x</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              Prettier produced the sharpest queue. Its 73 hotspot files were
+              16 percent of the source tree and took 66.7 percent of later fix
+              touches, a 4.17x lift. webpack was close. ESLint was not. Its
+              hotspots covered 15.3 percent of files and only 20 percent of fix
+              touches. A 1.31x lift is better than random selection, but not by
+              much.
+            </p>
+            <p>
+              That weak ESLint result is useful. The metric is not a law. A
+              project can move work into new files, stabilize an old subsystem,
+              or have a short holdout with few fixes. ESLint's training leaders
+              included <code>linter.js</code> and <code>rule-tester.js</code>, yet
+              neither attracted a likely fix in the holdout. Past pressure can
+              fade.
+            </p>
+
+            <p>
+              The most quoted numbers near hotspot analysis come from Adam
+              Tornhill and Markus Borg's 2022 "Code Red" paper: 15 times more
+              defects, 124 percent longer issue resolution and about nine times
+              longer maximum resolution time in low-quality code.
+            </p>
+            <p>
+              Those are not results for the size-plus-frequency method above.
+              The paper studied CodeScene's proprietary Code Health score. That
+              score combines many source-code signals on a 1 to 10 scale. The
+              study placed files at 8 or above in the healthy group and files at
+              4 or below in the alert group. Hotspot activity is how CodeScene
+              decides where that health score matters most.
+            </p>
+            <p>
+              The dataset contained 30,737 files from 39 proprietary production
+              systems linked to Jira and version-control data. Healthy files
+              averaged 0.25 reported defects; alert files averaged 3.70. That is
+              the 14.8 ratio rounded to 15. Average development time rose from
+              7,816 to 17,545 minutes. Maximum time rose from 15,112 to 129,940
+              minutes.
+            </p>
+            <p>
+              The study found a strong association, with statistically
+              significant group differences. It did not prove direction. The
+              authors say so: difficult code may create defects, repeated
+              defect work may damage the code, or both may follow another
+              factor. Only 350 files, 1.14 percent of the sample, were in the
+              alert group. The projects were CodeScene customers and C++ was
+              the most common language. The numbers deserve attention, but they
+              do not turn any red square on a map into a causal diagnosis.
+            </p>
+
+            <p>
+              My own result survives reasonable threshold changes. Using the top
+              20 percent on each axis selected 259 files and caught 58.6% of
+              fix touches. The default top 25 percent selected 325 and caught
+              63.6%. At top 30 percent, 409 files caught 67.9%. The queue grows,
+              the coverage rises, and the lift falls from 4.10x to 3.00x. That
+              is the expected trade.
+            </p>
+
+            <div class="sensitivity-data" aria-hidden="true">
+              <span data-cutoff="20">58.6%</span>
+              <span data-cutoff="25">63.6%</span>
+              <span data-cutoff="30">67.9%</span>
+            </div>
+            <figure class="fig">
+              <img src="assets/code-hotspots/fig4-sensitivity.svg" alt="A sensitivity chart shows file share and later fix-touch share at top 20, 25 and 30 percent thresholds. A note compares default lift with bot-filtered lift." width="760" height="400" loading="lazy" decoding="async" />
+              <figcaption>
+                A stricter cutoff gives a smaller, higher-lift queue. A looser
+                one buys more coverage.
+              </figcaption>
+            </figure>
+
+            <p>
+              Bot traffic is a newer and messier problem. A 2026 MSR study of
+              91 repositories reported that automated accounts made 74 percent
+              of the line-level hotspot edits it examined. In my data, removing
+              1,839 bot commits changed the aggregate set from 325 files to 317.
+              The fix-touch lift moved from 3.54 to 3.61 times. Most excluded
+              bot commits never touched the selected source boundaries, which
+              explains the small effect here. That will not be true for every
+              repository, especially when generated files and dependency
+              manifests sit inside the analysis boundary.
+            </p>
+
+            <h2>How I would use the map</h2>
+            <p>
+              I would run this analysis before quarterly planning or a risky
+              subsystem change. Pick a recent window, exclude generated and
+              test code, and plot size against revisions. Then read the first
+              few files in the upper-right corner with their commit history
+              open.
+            </p>
+            <p>
+              Some hotspots will be healthy centers of the design. Leave them
+              alone, but review their changes carefully. Some will contain
+              mixed responsibilities or recurring workarounds. Those are good
+              refactoring candidates. Others will be release files, bots or
+              bulk migrations that need to be removed from the data. The map
+              finds where to investigate. The code and its history explain why.
+            </p>
+            <p>
+              The test here has limits. Commit subjects stand in for linked
+              defects. File touches stand in for effort. All five subjects are
+              open-source JavaScript tools, and the six-month holdout is short.
+              The size and revision thresholds are relative within each project,
+              so the numbers should not be used to rank projects against one
+              another.
+            </p>
+
+            <p class="takeaway">
+              The hotspot method turned 1,809 files into a review queue of 325.
+              That queue caught 63.6 percent of likely bug-fix touches in a
+              later six-month window, 3.54 times its share of files. Four
+              repositories produced a sharp shortlist. ESLint barely did. I
+              would use the map to choose what to read first, then make the
+              refactoring decision from the code and its history.
+            </p>
+
+            <p class="author-note">
+              I'm <a class='link' href='/about'>Maxat</a>, a software engineer testing architecture research
+              against real repositories. The dependency-free analyzer, pinned
+              commits and raw results behind this post are not public yet.
+              Email
+              <a class="link" href="mailto:contact@kmaxat.com">contact@kmaxat.com</a>
+              and I will send them.
+            </p>
+
+            <h2>References</h2>
+            <ul class="refs">
+              <li>
+                Adam Tornhill and Markus Borg,
+                <a class="link" href="https://arxiv.org/abs/2203.04374">"Code Red: The Business Impact of Code Quality"</a>,
+                International Conference on Technical Debt 2022. Source of the
+                39-system Code Health results and their stated validity limits.
+              </li>
+              <li>
+                <a class="link" href="https://docs.enterprise.codescene.io/versions/2.0.0/guides/technical/hotspots.html">CodeScene, "Hotspots"</a>.
+                The public definition based on file size and change frequency.
+              </li>
+              <li>
+                Saleha Muzammil, Mughees Ur Rehman, Zoe Kotti and Diomidis Spinellis,
+                <a class="link" href="https://arxiv.org/abs/2602.13170">"Source Code Hotspots: A Diagnostic Method for Quality Issues"</a>,
+                MSR 2026. Source of the 91-repository bot-noise result.
+              </li>
+            </ul>
+          </section>
+        </article>
+      </main>
+      <footer class="site-footer">
+        <a href="mailto:contact@kmaxat.com">contact@kmaxat.com</a><span class="sep">&middot;</span>
+        <a href="https://github.com/kmaxat">GitHub</a><span class="sep">&middot;</span>
+        <a href="../feed.xml">RSS</a>
+      </footer>
+    </div>
+    <script src="../app.js"></script>
+    <style>
+      .post h1 { font-family: "Lora", serif; font-size: 2.5rem; margin-bottom: 0.5rem; }
+      .post .date { color: var(--text-muted); font-size: 0.9rem; }
+      .post-content h2 { font-family: "Lora", serif; margin-top: 3rem; margin-bottom: 1.5rem; border-bottom: none; }
+      .post-content p { margin-bottom: 1.5rem; }
+      .post-content .lead { font-size: 1.25rem; margin-bottom: 2rem; }
+      .post-content code { font-family: "JetBrains Mono", monospace; font-size: 0.85em; background: #f0efed; padding: 0.1em 0.35em; border-radius: 3px; }
+      .post-content a.link { color: var(--text-primary); border-bottom: 1px solid var(--text-muted); text-decoration: none; }
+      .fig { margin: 0 0 1.75rem; background: #f5f4f2; border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; }
+      .fig img { display: block; width: 100%; height: auto; }
+      .fig figcaption { margin-top: 0.8rem; color: var(--text-secondary); font-size: 0.88rem; line-height: 1.55; }
+      .table-wrap { overflow-x: auto; margin: 0 0 1.75rem; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+      th, td { padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border-color); text-align: right; white-space: nowrap; }
+      th:first-child, td:first-child { text-align: left; }
+      th { color: var(--text-secondary); font-weight: 500; }
+      .post-content ul.refs { font-size: 0.92rem; color: var(--text-secondary); padding-left: 1.25rem; }
+      .post-content ul.refs li { margin-bottom: 0.9rem; }
+      .sensitivity-data { display: none; }
+      @media (max-width: 640px) { .post h1 { font-size: 2rem; } .fig { padding: 0.55rem; } }
+      html[data-mode="night"] .post-content code { background: var(--surface-raised); }
+      html[data-mode="night"] .fig { background: #f5f4f2; }
+    </style>
+  </body>
+</html>

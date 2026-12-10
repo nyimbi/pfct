@@ -1,0 +1,12 @@
+# Example only. Shape per 1.md Appendix C.7. Produced by Phase 1.
+# Every row must carry all five counters; the Phase 1 check asserts it.
+
+schema_version: 1
+domain_count: 3
+domains:
+  orders: {mutating: 11, csrf: 11, rls: 11, broad: 0, ddl: 0}
+  catalog: {mutating: 3, csrf: 3, rls: 3, broad: 1, ddl: 0}
+  billing: {mutating: 7, csrf: 0, rls: 7, broad: 4, ddl: 2}
+inverse:
+  env_reads: 41
+  routes_without_tests: 63

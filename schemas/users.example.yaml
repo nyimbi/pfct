@@ -1,0 +1,43 @@
+# Example only. Shape of docs/pfct/00-users.yaml (USERS.md), produced by Phase 0.
+# Every row carries evidence and a strength; the phase-0 gate enforces the
+# segment/job/pain joins and the closed strength set.
+
+schema_version: 1
+segments:
+  - id: support-ops
+    name: "support operators"
+    evidence: "requireRole('support') in apps/web/lib/auth.ts:12"
+    strength: measured
+  - id: finance-ops
+    name: "finance operators"
+    evidence: "approval threshold config read by apps/billing/refund.py:140"
+    strength: measured
+jobs:
+  - id: J-1
+    segment: support-ops
+    job: "refund a duplicate charge without finance help"
+    entry: "order page, Refund button"
+    evidence: "route apps/web/app/api/billing/refund/route.ts; 611 refunds in 30d"
+    strength: measured
+  - id: J-2
+    segment: finance-ops
+    job: "close the month with every refund attributed"
+    entry: "nightly reconciliation job output"
+    evidence: "221 unattributed rows defeat the close (billing.refunds query)"
+    strength: measured
+pains:
+  - id: P-1
+    job: J-2
+    statement: "nightly refunds cannot be attributed, so reconciliation is manual matching"
+    evidence: "SELECT count(*) FROM billing.refunds WHERE operator_id IS NULL printed 221"
+    strength: measured
+  - id: P-2
+    job: J-1
+    statement: "a retried refund submission can double-refund because no idempotency key is accepted"
+    evidence: "rg -l idempotency apps/billing printed 0 across 9 mutating handlers"
+    strength: measured
+accommodations:
+  - segment: support-ops
+    need: "keyboard-only completion of the refund flow with visible focus"
+    evidence: "confirm dialog buttons measure 32px with no focus outline (rendered check)"
+    strength: reported

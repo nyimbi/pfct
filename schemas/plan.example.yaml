@@ -1,0 +1,48 @@
+# Example only. Shape of docs/plans/pfct/plan.yaml.
+# Derived by Phases 6 and 7 from 90-architecture.md, 91-workstreams.md,
+# 99-roadmap.md, findings.yaml, and capability-taxonomy.yaml. Never invented:
+# every item cites a finding id or a capability key that already exists.
+
+schema_version: 1
+generated: 2026-12-10T23:45:00Z
+source_review: docs/pfct/99-completion-report.yaml
+items:
+  - id: P-001
+    title: "Enforce CSRF on every billing mutation"
+    workstream: W-01
+    findings: [F20-1]
+    capabilities: []
+    depends_on: []
+    effort: low
+    exit_test: "rg -L 'validateCsrfProtection' apps/web/app/api/billing --glob 'route.ts' | wc -l  # prints 0"
+    owner: unassigned
+
+  - id: P-002
+    title: "Add an index for the order list query"
+    workstream: W-02
+    findings: [F21-1]
+    capabilities: [orders.index_coverage]
+    depends_on: []
+    effort: low
+    exit_test: "psql \"$PFCT_DB_URL\" -tAc \"EXPLAIN SELECT * FROM orders.orders ORDER BY created_at DESC LIMIT 50\" | grep -c 'Seq Scan'  # prints 0"
+    owner: unassigned
+
+  - id: P-003
+    title: "Attribute every manual refund to an operator"
+    workstream: W-01
+    findings: [F20-2]
+    capabilities: []
+    depends_on: [P-001]
+    effort: medium
+    exit_test: "psql \"$PFCT_DB_URL\" -tAc \"SELECT count(*) FROM billing.refunds WHERE operator_id IS NULL\"  # prints 0"
+    owner: unassigned
+
+  - id: P-004
+    title: "Split the append-only audit trail out of the billing module"
+    workstream: W-03
+    findings: []
+    capabilities: [audit.immutable_trail]
+    depends_on: [P-001]
+    effort: high
+    exit_test: "rg -l 'INSERT INTO billing\\.refunds' apps/web/app/api --glob 'route.ts' | grep -v 'api/billing/refund' | wc -l  # prints 0"
+    owner: unassigned

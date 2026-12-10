@@ -1,0 +1,41 @@
+# Example only. Shape per 1.md section 10.1 and 10.2. Produced by Phase 6.
+# One entry per duplication set: capability names that appear in more than one
+# lane's backlog, grouped by normalized name and by capability key.
+#
+# rule records which composition rule in 10.2 decided it:
+#   1  touches every table              -> platform service
+#   2  same semantics across lanes      -> platform service
+#   3  materially different semantics   -> shared service, per-domain config
+#   4  genuinely domain-unique          -> domain owns it
+#   5  not actually duplicated          -> do not build
+
+schema_version: 1
+duplicates:
+  - capability: "immutable audit trail"
+    members:
+      - {lane: 20, row: 1, name: "Operator attribution on refunds"}
+      - {lane: 21, row: 2, name: "Order state change log"}
+    service: S-01
+    rule: 2
+    note: "Same semantics: append-only, actor-attributed. Build once in lane 10."
+  - capability: "idempotency key"
+    members:
+      - {lane: 20, row: 2, name: "Idempotent refund"}
+      - {lane: 21, row: 1, name: "Idempotent order create"}
+    service: S-02
+    rule: 2
+    note: "Same storage and replay semantics; TTL is the only per-domain knob."
+  - capability: "row level tenant scope"
+    members:
+      - {lane: 20, row: 3, name: "Billing tenant scope"}
+      - {lane: 22, row: 1, name: "Catalog tenant scope"}
+    service: S-01
+    rule: 3
+    note: "Shared mechanism, per-domain policy. configuration_keys: [policy_table, bypass_role]."
+  - capability: "print stylesheet"
+    members:
+      - {lane: 20, row: 4, name: "Invoice print view"}
+      - {lane: 21, row: 3, name: "Packing slip print view"}
+    service: null
+    rule: 4
+    note: "Domain-unique: different regulators, different layout requirements."

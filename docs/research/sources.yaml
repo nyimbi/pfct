@@ -1,0 +1,402 @@
+schema_version: 1
+sources:
+- id: src-anthropic-context
+  title: Effective context engineering for AI agents
+  publisher: Anthropic
+  url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+  fetched: '2026-12-10'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-anthropic-context.md
+  raw: docs/research/sources/raw/src-anthropic-context.html
+  markdown: docs/research/sources/md/src-anthropic-context.md
+  sha256: d560f6131b5e6c3f7ec34a7084aa959fab7d6a8c2276e56cdb2ecb86c08b5cf5
+  used_in: []
+  claims:
+  - Context must be curated as a finite attention budget; the smallest high-signal
+    token set, externalized to files and retrieved just-in-time, outperforms maximal
+    context.
+- id: src-anthropic-multiagent
+  title: 'Building multi-agent systems: when and how to use them'
+  publisher: Anthropic
+  url: https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them
+  fetched: '2026-12-10'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-anthropic-multiagent.md
+  raw: docs/research/sources/raw/src-anthropic-multiagent.html
+  markdown: docs/research/sources/md/src-anthropic-multiagent.md
+  sha256: d4353babbb20ec1c009ce006468e2567ebbfd50a147dbada19a32f44bdf096f9
+  used_in: []
+  claims:
+  - Multi-agent architectures pay off under context pollution, parallelizable subtasks,
+    and specialization, and otherwise cost 3-10x the tokens of a single agent.
+- id: src-owasp-llm01
+  title: LLM01:2026 Prompt Injection
+  publisher: OWASP GenAI Security Project
+  url: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
+  fetched: '2026-12-10'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-owasp-llm01.md
+  raw: docs/research/sources/raw/src-owasp-llm01.html
+  markdown: docs/research/sources/md/src-owasp-llm01.md
+  sha256: 2d1dbf336f4beabeed5dd43126e6910d0555ea3ca5ce37920a2685cbe0f0c0d5
+  used_in: []
+  claims:
+  - LLMs make no architectural distinction between instructions and data, so prompt-injection
+    defense must be architectural (constrain privilege and tool reach) rather than
+    interceptive.
+- id: src-judge-bias
+  title: Self-Preference Bias in LLM-as-a-Judge
+  publisher: arXiv:2410.21819
+  url: https://arxiv.org/html/2410.21819v1
+  fetched: '2026-12-10'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-judge-bias.md
+  raw: docs/research/sources/raw/src-judge-bias.html
+  markdown: docs/research/sources/md/src-judge-bias.md
+  sha256: 54ac265bcc9ddd7bf389642e11f917f502f87654711962a8356b0e703056225d
+  used_in: []
+  claims:
+  - LLM judges exhibit self-preference, position, and verbosity biases that inflate
+    scores for familiar, early-positioned, and longer outputs.
+- id: src-dspy-miprov2
+  title: DSPy MIPROv2 optimizer documentation
+  publisher: Stanford DSPy
+  url: https://dspy.ai/current/api/optimizers/MIPROv2/
+  fetched: '2026-12-10'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-dspy-miprov2.md
+  raw: docs/research/sources/raw/src-dspy-miprov2.html
+  markdown: docs/research/sources/md/src-dspy-miprov2.md
+  sha256: 12bd9d2196c6f193a6920c664150a99709cc8a42258079695210210021588be3
+  used_in: []
+  claims:
+  - MIPROv2 jointly optimizes instructions and few-shot examples by proposing candidates
+    and searching combinations with Bayesian optimization against a metric.
+- id: src-dspy-gepa
+  title: DSPy GEPA optimizer overview (source docs)
+  publisher: Stanford DSPy
+  url: https://raw.githubusercontent.com/stanfordnlp/dspy/main/docs/docs/api/optimizers/GEPA/overview.md
+  fetched: '2026-12-10'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-dspy-gepa.md
+  raw: docs/research/sources/raw/src-dspy-gepa.md
+  markdown: docs/research/sources/md/src-dspy-gepa.md
+  sha256: f675bdd378a7c4d94fe6897427994624912d3bb41958a9d485686df10ba5cfef
+  used_in: []
+  claims:
+  - GEPA evolves instructions reflectively from execution traces and textual feedback,
+    selecting candidates on a Pareto frontier rather than a single scalar.
+- id: src-gepa-compare
+  title: 'MIPROv2 vs GEPA in DSPy: Which Prompt Optimizer Wins'
+  publisher: Particula
+  url: https://particula.tech/blog/dspy-gepa-vs-miprov2-automatic-prompt-optimization
+  fetched: '2026-12-10'
+  tier: T3
+  kind: press
+  publisher_sells: false
+  credibility: 0.45
+  archive: docs/research/sources/src-gepa-compare.md
+  raw: docs/research/sources/raw/src-gepa-compare.html
+  markdown: docs/research/sources/md/src-gepa-compare.md
+  sha256: b3063b36a7c956244abc36a14bef9ceb9729a1615f46e579be7785fc097648d8
+  used_in: []
+  claims:
+  - GEPA beats MIPROv2 by over 10% using up to 35x fewer rollouts on reported benchmarks,
+    and suits feedback-rich metrics with 20-100 examples.
+- id: src-hotspots-kmaxat
+  title: 'Code Hotspots: Where Complexity and Churn Meet'
+  publisher: Maxat Ku (independent)
+  url: https://kmaxat.com/blog/code-hotspots.html
+  fetched: '2026-12-10'
+  tier: T3
+  kind: press
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-hotspots-kmaxat.md
+  raw: docs/research/sources/raw/src-hotspots-kmaxat.html
+  markdown: docs/research/sources/md/src-hotspots-kmaxat.md
+  sha256: 8fcc1d0dbd44d9d3c3b4de2bb00388232cd5d2f8b4fce57235201745feebdda5
+  used_in: []
+  claims:
+  - Files that are both large and frequently changed attracted a disproportionate
+    share of later bug-fix touches in holdout observation across five JavaScript projects.
+- id: src-sig-maintainability
+  title: Maintainability Model 2024 update
+  publisher: Software Improvement Group
+  url: https://www.softwareimprovementgroup.com/blog/maintainability-model-2024-update/
+  fetched: '2026-12-10'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.6
+  archive: docs/research/sources/src-sig-maintainability.md
+  raw: docs/research/sources/raw/src-sig-maintainability.html
+  markdown: docs/research/sources/md/src-sig-maintainability.md
+  sha256: f12f533abe98130716280b2827b18327f89ea4bd2c60929f3cac4d083081f759
+  used_in: []
+  claims:
+  - SIG's maintainability model rates systems against a benchmark of real systems
+    and is updated as technology evolves.
+- id: src-sqrbok-maintainability
+  title: Measuring maintainability (SQRBOK)
+  publisher: SQRBOK Handbook
+  url: https://sqrbok.github.io/content/attributes/maintainability/measurement.html
+  fetched: '2026-12-10'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-sqrbok-maintainability.md
+  raw: docs/research/sources/raw/src-sqrbok-maintainability.html
+  markdown: docs/research/sources/md/src-sqrbok-maintainability.md
+  sha256: c4300fbd309bc49bac1abe94cdf80ebb5f42cf700d588c01878a2bdc25b8c51e
+  used_in: []
+  claims:
+  - The SIG model rates eight largely independent source properties against real-system
+    benchmarks, and SQALE prices the remediation work.
+- id: src-mermaid-svg
+  title: Rendering Mermaid diagrams to SVG (diagrams-as-code pipeline)
+  publisher: Joshua N. Grant
+  url: https://sempervent.github.io/tutorials/diagrams/mermaid-to-svg-workflow-pipeline/
+  fetched: '2026-12-10'
+  tier: T3
+  kind: vendor_blog
+  publisher_sells: false
+  credibility: 0.35
+  archive: docs/research/sources/src-mermaid-svg.md
+  raw: docs/research/sources/raw/src-mermaid-svg.html
+  markdown: docs/research/sources/md/src-mermaid-svg.md
+  sha256: 88d186f0a250f9ead023410a24e18f00bcbe3ef2754b4190f52904ef16b08e39
+  used_in: []
+  claims:
+  - The mermaid source file is the version-controlled diagram source, and the rendered
+    SVG is a committed artifact regenerated whenever the source changes.
+- id: src-triz-umbrex
+  title: TRIZ Framework (Umbrex)
+  publisher: Umbrex
+  url: https://umbrex.com/resources/frameworks/problem-solving-frameworks/triz/
+  fetched: '2026-12-10'
+  tier: T3
+  kind: press
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-triz-umbrex.md
+  raw: docs/research/sources/raw/src-triz-umbrex.html
+  markdown: docs/research/sources/md/src-triz-umbrex.md
+  sha256: a65dbe2817bb68c923e9db7ceae104e171f5c162f65de7209a955f1bd1187809
+  used_in: []
+  claims:
+  - TRIZ resolves design contradictions with generic inventive principles (40 principles,
+    contradiction matrix) aimed at the Ideal Final Result.
+- id: src-jtbd
+  title: Jobs to Be Done (JTBD) in UX Research
+  publisher: User Interviews
+  url: https://www.userinterviews.com/ux-research-field-guide-chapter/jobs-to-be-done-jtbd-framework
+  fetched: '2026-12-10'
+  tier: T3
+  kind: review
+  publisher_sells: true
+  credibility: 0.65
+  archive: docs/research/sources/src-jtbd.md
+  raw: docs/research/sources/raw/src-jtbd.html
+  markdown: docs/research/sources/md/src-jtbd.md
+  sha256: 2d853c9dc2cdedf80da4d25e93f51d9a95b28455cb88b9d5d5fbdbab5aff3559
+  used_in: []
+  claims:
+  - 'JTBD is an outcome-driven research approach: discover the progress users hire
+    a product for, then design and prioritise against those outcomes.'
+- id: src-ux-audit
+  title: 'UX Audit Checklist (2026): Heuristics, WCAG 2.2 and CWV'
+  publisher: Elgrith
+  url: https://elgrith.com/blog/ux-audit-checklist-2026
+  fetched: '2026-12-10'
+  tier: T3
+  kind: press
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-ux-audit.md
+  raw: docs/research/sources/raw/src-ux-audit.html
+  markdown: docs/research/sources/md/src-ux-audit.md
+  sha256: 7eedce0e0ef8eb0e1fe360651d5ba7a204029e451d87ba1c65efd455d212cd04
+  used_in: []
+  claims:
+  - A sourced UX audit combines Nielsen heuristic evaluation with severity ratings
+    and WCAG 2.2 AA criteria, ISO/IEC 40500:2025.
+- id: src-reporting-system
+  title: 'System Design: Reporting and BI System'
+  publisher: Algoroq
+  url: https://algoroq.io/system-design/design-reporting-system
+  fetched: '2026-12-10'
+  tier: T3
+  kind: press
+  publisher_sells: false
+  credibility: 0.45
+  archive: docs/research/sources/src-reporting-system.md
+  raw: docs/research/sources/raw/src-reporting-system.html
+  markdown: docs/research/sources/md/src-reporting-system.md
+  sha256: 5d5641750d6f32ceea6f7137e4eec5d8605939e6882368bd637d1dca4b166dd8
+  used_in: []
+  claims:
+  - Reporting systems separate scheduled generation, delivery channels, and interactive
+    composition as distinct subsystems with distinct failure modes.
+- id: src-wcag22
+  title: Web Content Accessibility Guidelines (WCAG) 2.2
+  publisher: W3C
+  url: https://www.w3.org/TR/WCAG22/
+  fetched: '2026-12-10'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-wcag22.md
+  raw: docs/research/sources/raw/src-wcag22.html
+  markdown: docs/research/sources/md/src-wcag22.md
+  sha256: 6e3c5fe397257cae509a2fb4752b73062cf8cbeb92c2cec618989b17e4cf7057
+  used_in: []
+  claims:
+  - WCAG 2.2 defines testable success criteria at levels A and AA against which interface
+    conformance can be measured.
+- id: src-nng-heuristics
+  title: 10 Usability Heuristics for User Interface Design
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/ten-usability-heuristics/
+  fetched: '2026-12-10'
+  tier: T2
+  kind: review
+  publisher_sells: true
+  credibility: 0.7
+  archive: docs/research/sources/src-nng-heuristics.md
+  raw: docs/research/sources/raw/src-nng-heuristics.html
+  markdown: docs/research/sources/md/src-nng-heuristics.md
+  sha256: 279b813f32a0f4f6ab2602d380d83f98f45a6676d19f4ec4ee06947f2fee91d2
+  used_in: []
+  claims:
+  - Nielsen's ten heuristics remain the standard evaluative vocabulary for usability
+    findings in expert review.
+- id: src-arch-recovery-wiki
+  title: Software architecture recovery
+  publisher: Wikipedia
+  url: https://en.wikipedia.org/wiki/Software_architecture_recovery
+  fetched: '2026-12-10'
+  tier: T3
+  kind: repo
+  publisher_sells: false
+  credibility: 0.3
+  archive: docs/research/sources/src-arch-recovery-wiki.md
+  raw: docs/research/sources/raw/src-arch-recovery-wiki.html
+  markdown: docs/research/sources/md/src-arch-recovery-wiki.md
+  sha256: 6dca2fdff4b8f1fa89ed2a20bcb2c1df9275614b710f3a1b211d56bc021e768c
+  used_in: []
+  claims:
+  - Architecture recovery extracts architectural information from lower-level representations
+    such as source code, commonly via clustering over dependencies.
+- id: src-harness-effect
+  title: 'The Harness Effect: How Orchestration Design Sets the Token Economics of
+    Enterprise Agentic AI'
+  publisher: arXiv:2607.06906
+  url: https://arxiv.org/abs/2607.06906
+  fetched: '2026-12-10'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-harness-effect.md
+  raw: docs/research/sources/raw/src-harness-effect.html
+  markdown: docs/research/sources/md/src-harness-effect.md
+  sha256: bfeb504690c205d9930cefd1ef6c36e0eadaf664fa64f57cdd8a086e252e919d
+  used_in: []
+  claims:
+  - Buying capability with ever-longer traces and replayed contexts (token maxing)
+    grows spend faster than task value; the harness layer that assembles context,
+    exposes tools, and sequences turns is the decisive lever on token economics.
+- id: src-model-routing
+  title: Smart Model Routing for Order-of-Magnitude LLM Cost Reduction
+  publisher: arXiv:2611.15911
+  url: https://arxiv.org/abs/2611.15911
+  fetched: '2026-12-10'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-model-routing.md
+  raw: docs/research/sources/raw/src-model-routing.html
+  markdown: docs/research/sources/md/src-model-routing.md
+  sha256: 5b57cf5a8698da38e18daf6ce6980401b11b20bdf58ae82119a80c5ba78ccf2a
+  used_in: []
+  claims:
+  - Assigning each request to the cheapest model expected to answer adequately, under
+    a formal cost-quality optimization, addresses the order-of-magnitude price gap
+    between frontier and task-adequate smaller models.
+- id: src-eval-framework
+  title: LLM Evaluation Framework for Production Apps
+  publisher: Domino Data Lab
+  url: https://domino.ai/blog/llm-evaluation-framework
+  fetched: '2026-12-10'
+  tier: T3
+  kind: press
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-eval-framework.md
+  raw: docs/research/sources/raw/src-eval-framework.html
+  markdown: docs/research/sources/md/src-eval-framework.md
+  sha256: 48ec8aaa611ef611010bc8f856897e43ccfb71652c86ff6d1138a8c9e9ba05a1
+  used_in: []
+  claims:
+  - Production LLM evaluation combines offline regression tests, online scoring, and
+    automated judging as the measurement layer, with validation, guardrails, and human
+    review as the action layer.
+- id: src-slopcodebench
+  title: 'SlopCodeBench: Benchmarking How Coding Agents Degrade Over Long-Horizon
+    Iterative Tasks'
+  publisher: arXiv:2603.24755
+  url: https://arxiv.org/abs/2603.24755
+  fetched: '2026-12-10'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-slopcodebench.md
+  raw: docs/research/sources/raw/src-slopcodebench.html
+  markdown: docs/research/sources/md/src-slopcodebench.md
+  sha256: 510f22da500e17ca5c5655e567cd0d456d80159d5cee5036237272c5b883c7dc
+  used_in: []
+  claims:
+  - Over long-horizon iterative tasks, coding agents degrade measurably as structural
+    erosion (concentrated complexity) and verbosity (redundant code), and no evaluated
+    agent fully solves any problem end-to-end.
+- id: src-ai-code-study
+  title: Is LLM-Generated Code More Maintainable and Reliable than Human-Written Code?
+  publisher: arXiv:2508.00700
+  url: https://arxiv.org/abs/2508.00700
+  fetched: '2026-12-10'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-ai-code-study.md
+  raw: docs/research/sources/raw/src-ai-code-study.html
+  markdown: docs/research/sources/md/src-ai-code-study.md
+  sha256: f6ba3d614b4b1dd1bc040d13eef33d933901987b14c0b401a456351460fabc74
+  used_in: []
+  claims:
+  - Comparing internal quality attributes of LLM-generated and human-written code
+    is an empirical question with attribute-level answers, not a blanket verdict in
+    either direction.

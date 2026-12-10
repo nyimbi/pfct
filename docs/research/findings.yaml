@@ -1,0 +1,93 @@
+schema_version: 1
+findings:
+  - id: KC-01
+    statement: "Context is a finite attention budget; the smallest high-signal token set, externalized to files and retrieved just-in-time, outperforms maximal context"
+    sources: [src-anthropic-context]
+    strength: reported
+    status: supported
+  - id: KC-02
+    statement: "Multi-agent architectures pay off only under context pollution, parallelizable subtasks, or specialization, and otherwise cost 3-10x the tokens of a single agent"
+    sources: [src-anthropic-multiagent]
+    strength: reported
+    status: supported
+  - id: KC-03
+    statement: "LLM judges exhibit self-preference, position, and verbosity biases"
+    sources: [src-judge-bias]
+    strength: reported
+    status: supported
+  - id: KC-04
+    statement: "LLMs make no architectural distinction between instructions and data, so prompt-injection defense must be architectural rather than interceptive"
+    sources: [src-owasp-llm01]
+    strength: reported
+    status: supported
+  - id: KC-05
+    statement: "GEPA outperforms MIPROv2 by over 10% using up to 35x fewer rollouts on prompt-optimization benchmarks"
+    sources: [src-gepa-compare, src-dspy-gepa]
+    strength: reported
+    status: unresolved
+  - id: KC-06
+    statement: "Multi-agent systems are generally superior to single agents for the same task"
+    sources: [src-anthropic-multiagent, src-anthropic-context]
+    strength: reported
+    status: contradicted
+  - id: KC-07
+    statement: "Software architecture can be recovered from source by clustering over dependency and context models (module view)"
+    sources: [src-arch-recovery-wiki]
+    strength: reported
+    status: supported
+  - id: KC-08
+    statement: "Files that are both large and frequently changed attract a disproportionate share of later bug-fix touches"
+    sources: [src-hotspots-kmaxat]
+    strength: reported
+    status: supported
+  - id: KC-09
+    statement: "The SIG maintainability model rates eight largely independent source properties against benchmarks of real systems"
+    sources: [src-sqrbok-maintainability, src-sig-maintainability]
+    tier_note: "benchmark distributions themselves are proprietary and not reproduced"
+    strength: reported
+    status: supported
+  - id: KC-10
+    statement: "Mermaid source committed as .mmd plus a rendered SVG artifact regenerated on change keeps architecture diagrams reviewable and current"
+    sources: [src-mermaid-svg]
+    strength: reported
+    status: supported
+  - id: KC-11
+    statement: "TRIZ resolves design problems by formulating contradictions and applying generic inventive principles toward an Ideal Final Result"
+    sources: [src-triz-umbrex]
+    strength: reported
+    status: supported
+  - id: KC-12
+    statement: "Jobs-to-be-done frames research around the progress users hire a product for, stated as outcomes"
+    sources: [src-jtbd]
+    strength: reported
+    status: supported
+  - id: KC-13
+    statement: "WCAG 2.2 AA defines testable success criteria and Nielsen's ten heuristics remain the evaluative vocabulary for expert usability review"
+    sources: [src-wcag22, src-nng-heuristics, src-ux-audit]
+    strength: reported
+    status: supported
+  - id: KC-14
+    statement: "Reporting systems separate composition, editing, scheduling, and distribution into distinct subsystems with distinct failure modes"
+    sources: [src-reporting-system]
+    strength: reported
+    status: supported
+  - id: KC-15
+    statement: "Token maxing (longer traces, more turns, wider payloads, replayed contexts) grows spend faster than task value; the harness layer assembling context and sequencing work is the decisive lever on token economics"
+    sources: [src-harness-effect]
+    strength: reported
+    status: supported
+  - id: KC-16
+    statement: "Routing each request to the cheapest model expected to answer adequately, escalating on low confidence, addresses the order-of-magnitude price gap between frontier and task-adequate smaller models"
+    sources: [src-model-routing]
+    strength: reported
+    status: supported
+  - id: KC-17
+    statement: "Production LLM evaluation combines offline regression tests, online scoring, and automated judging (measurement) with validation, guardrails, and human review (action)"
+    sources: [src-eval-framework]
+    strength: reported
+    status: supported
+  - id: KC-18
+    statement: "Over long-horizon iterative tasks, coding agents degrade as structural erosion (concentrated complexity) and verbosity (redundant code); no evaluated agent fully solves any benchmark problem end-to-end"
+    sources: [src-slopcodebench, src-ai-code-study]
+    strength: reported
+    status: supported

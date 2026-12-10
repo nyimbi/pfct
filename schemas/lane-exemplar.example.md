@@ -1,0 +1,251 @@
+<!-- Example only. A complete domain lane that passes pfct_check.py lanes and quality when saved as NN-billing.md. Fictional measurements, real shape: every number carries the command that produced it. -->
+# Lane 20: Billing refunds (apps/billing)
+
+reviewed: 2026-12-10..2026-12-10. Method: static code review, schema audit, and prod read-only DB audit. No prod writes, no config changes, no source changes.
+
+coverage: deep
+files_in_scope: 6
+signoff: {reviewed_by: pfct-agent, verdict: pass_with_notes, date_range: 2026-12-10..2026-12-10}
+
+## Scope and inventory
+
+- API surface: 14 route files under `apps/billing`, of which 9 export a mutating handler. Command: `rg -l 'def (post|put|patch|delete)_' apps/billing | wc -l` printed 9.
+- Money movement: refund creation is the only handler that writes `billing.refunds`; it is called from the admin console and from one nightly reconciliation job.
+- Data layer: schema `billing` with 11 tables in production. Command: `SELECT count(*) FROM information_schema.tables WHERE table_schema = 'billing'` printed 11.
+- Test surface: 3 test files cover read endpoints only; no test file imports the refund creation handler. Command: `rg -l 'create_refund' tests apps/billing | wc -l` printed 4, all in `apps/billing` itself.
+
+### Unit registry
+
+Every unit this lane is accountable for, enumerated from the Phase 0 dissection. One row per component; subcomponents name the files or functions that implement the part.
+
+| Module | Component | Subcomponent | Paths |
+|---|---|---|---|
+| billing-web (app) | refunds API | refund creation handler | apps/billing/refund.py |
+| billing-web (app) | refunds API | ledger and event writer | apps/billing/refund.py |
+| nightly-jobs (service) | reconciliation job | attribution writer | apps/billing/nightly_job.py |
+| reports-lib (package) | finance reporting | PDF report builder | apps/billing/pdf_report.py |
+| billing-web (app) | refund history list | export serializer | apps/billing/export.py |
+
+## SOTA baseline
+
+Twenty domain requirements for a billing and refunds capability, each traced to an enumeration source (standards, competitors, literature, incident record) archived under `docs/research/sources/`:
+
+1. Every refund carries an idempotency key so a retried request cannot double-refund a customer (standards: payment API guidance, archived as src-payments-idempotency).
+2. A refund cannot exceed the captured amount of the original charge (standards: card scheme rules, src-card-scheme-refunds).
+3. Refunds return to the original payment instrument, never to a destination supplied by the caller (standards: src-card-scheme-refunds).
+4. Every manual refund names the operator who approved it, distinct from the operator who created it for amounts above the approval threshold (competitors: vendor documentation teardown, src-competitor-refund-docs).
+5. Partial refunds across multiple events sum to no more than the captured amount, enforced by the database, not only by application logic (literature: ledger design practice, src-ledger-partial-refunds).
+6. A refund in a non-settled currency state is refused with the state named in the error (competitors: src-competitor-refund-docs).
+7. Webhook and API refund confirmations carry the same refund identifier and amount, so downstream reconciliation needs no fuzzy matching (literature: src-webhook-contracts).
+8. Duplicate refund notifications are absorbed without double-counting revenue (incident record: double-counted payout postmortem, src-incident-double-payout).
+9. Refund reason codes come from a closed enumerated set shared with finance reporting (standards: accounting guidance, src-refund-reason-codes).
+10. A refund created by the nightly job is attributable to that job identity in the same field a human operator uses (existing capability inventory, own platform).
+11. Refund amounts are stored as integer minor units with the currency code on the same row (standards: src-money-representation).
+12. Tax treatment of a refunded charge is recorded at refund time, not recomputed from mutable charge rows (standards: src-vat-refund-records).
+13. A refund against a charge that was itself refunded in part states the remaining refundable balance in its response (competitors: src-competitor-refund-docs).
+14. Refund creation is refused when the tenant scope of the caller does not own the charge, tested with a cross-tenant probe (incident record: cross-tenant refund in a neighbouring sector, src-incident-cross-tenant).
+15. Every refund transition writes an append-only event with before and after amounts (literature: src-event-sourced-billing).
+16. Refund search by charge identifier returns a stable order so finance exports reconcile row for row (existing capability inventory, own platform).
+17. A refund request that times out at the payment provider is recoverable by querying the provider with the same idempotency key, landing in exactly one of created or failed (literature: src-idempotent-provider-recovery).
+18. Refund approval thresholds are configuration owned by finance, not constants in handler code (competitors: src-competitor-refund-docs).
+19. Refund denial states the policy ground in a machine-readable reason code, separate from the human message (standards: src-refund-reason-codes).
+20. The refund ledger can be replayed from the append-only events to reproduce the balance of any charge (literature: src-event-sourced-billing).
+
+## Prod read-only evidence
+
+Session ev-2026-12-10 (read-only transaction confirmed with `current_setting('transaction_read_only')` returning on):
+
+| Table | Rows | Latest | Last 30d | Source (top) | Reading |
+|---|---:|---|---:|---|---|
+| billing.refunds | 48211 | 2026-12-09 | 611 | console 47990, nightly job 221 | 221 nightly rows carry a null operator; the console path always sets one |
+| billing.refund_events | 48211 | 2026-12-09 | 611 | console 47990, seed 221 | events mirror refunds one for one; no event lacks a refund row |
+
+The distribution query was `SELECT source, count(*) FROM billing.refunds GROUP BY 1 ORDER BY 2 DESC`.
+
+## Quality bar
+
+| Property | Threshold | Measured | Verdict |
+|---|---|---|---|
+| state of the art | maturity >= medium-high against a T1 requirement | scheme rules require original-instrument refunds (src-card-scheme-refunds, tier T1); the handler accepts any destination account in 2 of 14 routes | fail |
+| leading | platform value better than every competitor on refund completion time, margin over noise | no benchmark row exists for this axis; competitors are configured but unmeasured | unproven |
+| stable | no unexplained change in 30 days | newest refund 2026-12-09, oldest in window 2026-11-10, row growth continuous at 611 in 30 days | pass |
+| reliable | p95 <= 300 ms, error budget <= 0.1% | p95 not measured in this run; no latency evidence session exists for billing | unproven |
+| robust | timeout on every call, 0 swallowed errors, idempotent mutations | 0 of 9 mutating handlers accepts an idempotency key (command in Findings); refund creation has no provider timeout | fail |
+| ergonomic | <= 3 interactions per core job, keyboard path complete | refund creation is 2 interactions from the console order view; keyboard path not exercised in this run | unproven |
+| beautiful | 0 hardcoded colours, AA contrast, 4 states per surface | token census belongs to lane 19 and was not run against the billing console in this run | unproven |
+
+## UI/UX analysis
+
+The billing console serves two segments from `00-users.yaml`: support operators creating refunds from the order page, and finance operators reconciling the nightly job output. Task flow for the core job (refund a duplicate charge) is two interactions from the order view, measured by walking the rendered console path; keyboard completion was not exercised in this run and the ergonomic quality row stays unproven for exactly that reason. The state matrix across five billing surfaces shows loading and success everywhere, an empty state on the refunds list missing (the surface renders a blank panel with no guidance and no recovery action), and error states present on four of five surfaces. Findings behind the table: tap targets on the refund confirm dialog measure 32px against the 44px floor, and currency amounts render with a hardcoded USD format in seven places, so a EUR-denominated tenant sees USD labels on real money movement.
+
+| Area | Surface or job | Measured state | Verdict |
+|---|---|---|---|
+| Task flow | Refund from order page (core job entry) | 2 interactions counted; keyboard path not exercised | unproven |
+| States | Refunds list empty state | Blank panel, no empty guidance, across the one list surface | fail |
+| WCAG 2.2 AA | Confirm dialog targets and focus | Tap targets 32px measured in the rendered dialog; focus outline absent on the confirm button | fail |
+| Internationalization | Amount formatting | 7 hardcoded USD format sites; command `rg -n 'USD' apps/billing --glob '*.tsx' | wc -l` printed 7 | fail |
+| CSS consistency | Console tokens | 14 hardcoded hex colours in billing components against the token census in lane 19 | fail |
+| Reporting | Nightly refund PDF for finance | Fixed template with no filters (composition), cron at 02:00 with no timezone handling (scheduling), emailed to a finance list with no per-recipient access audit (distribution) | fail |
+
+## Theoretical underpinnings
+
+| Component | Theoretical claim | Implemented | Conformance |
+|---|---|---|---|
+| Refund ledger | Double-entry invariant: every refund event moves value between the charge liability and cash, and the ledger sum is conserved (src-ledger-partial-refunds) | Append-only events mirror refunds one for one; nightly rows carry no operator (F20-1) | Partial: value conservation holds, attribution invariant fails on 221 live rows |
+| Idempotency | At-least-once delivery over unreliable networks requires deduplication state with O(1) key lookup to make retries safe (src-payments-idempotency) | No key is accepted on any mutating handler; a retry is indistinguishable from a new refund (F20-2) | Diverges: the dedup state the theory requires is absent |
+| Partial refund cap | The sum of partial refunds against one charge is bounded by the captured amount; enforcing the bound inside the writing transaction makes concurrent partials safe (src-ledger-partial-refunds) | The handler checks the remaining balance in application code before inserting, with no lock on the charge row | Diverges under concurrency: two simultaneous partials can both pass the check |
+| Money representation | Integer minor units avoid binary floating point drift in sums (src-money-representation) | Amounts are integer minor units with currency on the row | Conforms |
+
+The conformance column is the point of the section: a component can be conventionally built and theoretically divergent in exactly one row, and the finding should name that row. F20-1 and F20-2 above are rows two and one of this table made actionable.
+
+## Architecture and control flow
+
+```mermaid
+graph TD
+  Console[Support console] --> RefundAPI[apps/billing/refund.py]
+  Nightly[Nightly reconciliation job] --> RefundAPI
+  RefundAPI --> Ledger[(billing.refunds)]
+  RefundAPI --> Events[(billing.refund_events)]
+  RefundAPI --> Provider[Payment provider]
+  Events --> Finance[Finance export]
+```
+
+```mermaid
+sequenceDiagram
+  participant Console
+  participant RefundAPI
+  participant Provider
+  participant Ledger
+  Console->>RefundAPI: POST refund with charge id and amount
+  RefundAPI->>Ledger: read charge and remaining refundable balance
+  RefundAPI->>Provider: refund request
+  Provider-->>RefundAPI: provider refund id
+  RefundAPI->>Ledger: insert refund row and event in one transaction
+  RefundAPI-->>Console: refund id and new balance
+```
+
+### Integration
+
+| Component | Direction | Contract | Evidence |
+|---|---|---|---|
+| Payment provider | Outbound | Refund by charge id and amount, provider refund id returned; no idempotency key is sent today (F20-2) | apps/billing/refund.py provider call site |
+| Finance export | Outbound | Reads billing.refund_events only; expects one event per refund row | 48211 events against 48211 refunds in the evidence session |
+| Nightly job | Inbound | Creates refunds directly against the ledger with no caller identity | 221 null-operator rows (F20-1) |
+| Identity | Inbound | Operator identity comes from the session; the job path bypasses it | refund.py:88 insert path |
+
+## Findings
+
+| ID | Sev | Area | Finding (evidence) | Required fix (exact) | Done when (test/metric) |
+|---|---|---|---|---|---|
+| F20-1 | P1 | billing refunds (exp:authenticated data:sensitive rev:recoverable_with_effort blast:tenant) | 221 of 48211 refund rows from the nightly job carry a null operator_id while every console row sets one; command `SELECT count(*) FROM billing.refunds WHERE operator_id IS NULL` printed 221, and `apps/billing/refund.py:88` writes the row without the job identity | `apps/billing/refund.py` sets operator_id from the caller identity on every insert path, including the job path | `SELECT count(*) FROM billing.refunds WHERE operator_id IS NULL` prints 0 and the refund test suite passes |
+| F20-2 | P1 | billing refunds (exp:authenticated data:sensitive rev:irreversible blast:tenant) | No mutating handler in the domain accepts an idempotency key, so a retried refund creation can double-refund; command `rg -l idempotency apps/billing | wc -l` printed 0 across 9 mutating handlers, and requirement 1 in the baseline is a scheme rule | `apps/billing/refund.py` requires an Idempotency-Key header, stores it unique per tenant, and replays the first response on a repeat | Replaying one refund creation twice with one key returns one refund row; `rg -l idempotency apps/billing | wc -l` prints 1 or more |
+
+## Prescriptive target architecture
+
+The refund path becomes: authenticate, resolve tenant scope from the session (never from the request body), validate the charge belongs to that tenant, require the idempotency key, then create the refund and its event in one transaction. Manual refunds above the finance-owned threshold require a second operator identity in `billing.refunds.approved_by`. The nightly job passes its own service identity through the same operator field, so one column answers attribution for every creator. Amounts stay integer minor units with currency on the row, and the refundable balance is computed from the append-only events inside the same transaction that writes a new refund, so two concurrent partial refunds cannot both pass against the same remaining balance. Provider timeouts are bounded at 10 seconds, and a timeout leaves the refund in `pending_provider` state, recoverable by re-presenting the same idempotency key.
+
+## Verification gates
+
+- `python3 bin/pfct_check.py --root "$REPO" lanes` exits 0 for this lane.
+- The null-operator count query returns 0 after the fix lands.
+- The idempotency replay test creates one row for two identical requests.
+- Requirement 14 is exercised by a cross-tenant probe test with a second tenant fixture.
+- The event replay check rebuilds one charge balance from `billing.refund_events` and matches the stored balance.
+
+## Acceptance criteria
+
+This lane is accepted when F20-1 and F20-2 each carry a verify command that was run before the finding was written, the two capability gaps below trace to those findings, and the quality bar rows for state of the art and robust move only when new measurements exist. A row that reads pass without a measurement in its cell is a defect in this file, to be fixed in the self-review pass rather than noted and left.
+
+## Immediate execution order
+
+1. F20-1 first: it is the smaller change and it makes the nightly job attributable, which the reconciliation work in lane 17 depends on.
+2. F20-2 second: it needs the idempotency storage decision from the plan item, and its test needs a second tenant fixture that F20-1 does not.
+3. The quality bar re-measurement for robust follows F20-2, since both fail rows trace to the same handler.
+
+## Deep capability research
+
+### Method
+
+The capability universe was enumerated from the four sources before the billing code was read: card scheme refund rules and payment API guidance for standards, two competitor refund documentation sets for the teardown, ledger and idempotency literature for techniques the market has not shipped, and two incident records (a double-counted payout and a cross-tenant refund) for capabilities that exist because absence was costly. Each source is archived under `docs/research/sources/` and listed in the domain research note with its tier and hash.
+
+### Existing capability inventory
+
+Present, with a consumer: refund creation from the console with operator attribution (console order view), partial refunds against a settled charge (nightly reconciliation), a refund event per refund row (finance export), and refund listing by charge identifier (support search). Absent: idempotency handling on every mutating handler, a database-enforced cap on partial refund sums, an approval identity distinct from the creator, and a recoverable pending state for provider timeouts. Each present capability was confirmed by code, by live rows, and by naming the consumer that reads it.
+
+### SOTA capability research
+
+The scheme rules set the floor: original-instrument refunds and a cap at the captured amount. Competitor documentation goes one step further on approval thresholds held as finance-owned configuration and on stating the remaining refundable balance in the response. The literature contributes the two techniques no selected competitor documents: replaying the refund ledger from append-only events, and recovering a timed-out provider call by re-presenting the same idempotency key. Requirement 8 comes from the incident record rather than any standard, which is why it is stated as a capability the platform must absorb duplicate notifications without double-counting.
+
+### Gap analysis
+
+Two gaps survive the existence test. The first is attribution: the nightly job writes refund rows with a null operator, so 221 live rows cannot be attributed to a creator, and requirement 10 plus requirement 4 both fail on live data rather than on opinion. The second is retry safety: no handler accepts an idempotency key, so the double-refund incident pattern is one retried request away, and requirement 1 fails across all 9 mutating handlers by direct count.
+
+**New capability:** Operator attribution on every refund row, including rows written by scheduled jobs, using the same identity field the console path already populates.
+**capability:** billing.operator_attribution
+**Link:** F20-1
+
+**New capability:** Idempotency-Key handling on refund creation, stored unique per tenant, replaying the first response for a repeat request.
+**capability:** billing.idempotency
+**Link:** F20-2
+
+### Capability maturity assessment
+
+Attribution reads medium for the console path and absent for the job path, so the capability as a whole is partial: the mechanism exists and one producer bypasses it. Retry safety is absent: the concept does not appear in the domain at all. The remaining baseline requirements (original instrument, captured-amount cap, minor-unit storage) are present and were confirmed against live rows, which is why they generate no gap and no finding. Maturity was assessed per requirement against the archived source text, not against the handler names.
+
+### Prioritized new capability backlog
+
+| Priority | Capability | Effort | Evidence |
+|---:|---|---|---|
+| 1 | billing.operator_attribution | low | F20-1, 221 unattributed live rows |
+| 2 | billing.idempotency | medium | F20-2, 0 of 9 handlers, scheme requirement 1 |
+
+### Capability gap summary
+
+Two findings, two capabilities, one mechanism each. Attribution is partial because production data proves the bypass; idempotency is absent because a count across the whole domain proves the concept is missing. No other baseline requirement failed its existence test, and the two quality bar failures (state of the art, robust) trace to these same two gaps rather than to additional findings.
+
+### Recommended implementation sequence
+
+Ship attribution first because it is a one-writer change at `apps/billing/refund.py:88` and the nightly reconciliation in lane 17 consumes attributed rows. Ship idempotency second because it needs the storage decision and a replay test with a second tenant. Re-measure the robust quality row only after idempotency lands; measuring it earlier would record the same absence twice.
+
+### Innovation analysis
+
+The sharpest pain in `00-users.yaml` for this domain is P-1: finance cannot attribute nightly refunds, so reconciliation before close means manually matching 221 unattributed rows. Formulated as a TRIZ contradiction: making refunds safer to audit (more approval friction, parameter: control) worsens reconciliation speed (parameter: time), and the inverse: automating attribution (speed) weakens the approval control. The TRIZ resolution used by the target architecture is prior action plus segmentation: attribution is captured at creation by every producer including the job (the control costs no operator time), and the approval threshold applies only above a finance-owned amount, so routine refunds keep their speed. The Ideal Final Result is a refund ledger that explains itself: every row names its creator and its approver with no operator effort. Kano classification: operator attribution is basic (its absence blocks close), idempotent retry safety is performance (buyers notice it when a retry goes wrong), and ledger replay from events is excitement (no selected competitor documents it). ERRC move: eliminate the manual matching step for finance, raise nightly attribution to parity with console refunds.
+
+### AI-native analysis
+
+Intelligence is embedded only where a named job or pain pays for it, deterministic mechanisms stay deterministic, and every row carries its token economics. The governing rule for this domain: tokens are spent by the harness design (what context is assembled, what the model is asked to decide), so the design question per component is what context is worth its tokens, which model tier answers first, and what happens when confidence is low.
+
+| Component | Intelligence embedded | User value | Token and context strategy | Guardrail and evaluation | Verdict |
+|---|---|---|---|---|---|
+| apps/billing/nightly_job.py | Anomaly surfacing over nightly aggregates: unattributed rows, duplicate patterns, and balance breaks summarised for finance before close | P-1 (J-2: close the month with every refund attributed) | Batch over aggregated counts only, never row-level personal data; one bounded call per night on a local model, prompts cached across nights; token spend is per close, not per refund | Suggestions only, finance confirms before acting; regression set of 50 past nights re-scored on every model or prompt change; numbers-only fallback report when the model is unavailable | pilot |
+| apps/billing/pdf_report.py | Draft the finance summary narrative from computed ledger aggregates | J-2 (close the month with every refund attributed) | Numbers computed deterministically in code; the model verbalises aggregates only, under 2,000 tokens per report, compiled prompt per model family | Faithfulness check before distribution: every number in the narrative must match an aggregate or the report is blocked and the numbers-only version ships; human approval before sending | pilot |
+| apps/billing/export.py | Natural-language exploration over refund events for support investigations | J-1 (refund a duplicate charge without finance help) | Schema-linked retrieval instead of context stuffing; small local model first, escalation to a frontier model only on low confidence; read-only SQL with row caps | Human approval before any export leaves the boundary; every generated query and result is audit-logged; golden investigation set must pass before rollout | defer: pain evidence is indirect today, revisit when J-1 exploration volume is measured |
+
+Two deliberate non-embeddings: idempotency stays a deterministic mechanism (F20-2 needs a storage decision, not a model), and reason-code assignment stays a closed enumerated set: a small local classifier is the pilot candidate only for free text that today lands in an unmapped bucket, with the deterministic mapping consulted first. The realms genuinely expanded are operating on unstructured nightly output and on natural-language investigation, neither of which the deterministic platform can do at all.
+
+## Audit status
+
+Static review and production read-only evidence only. No production writes were made, no configuration was changed, and no source was edited during this lane. Findings were pre-verified by running each verify command before the finding was written to the lane table.
+
+## File-by-file analysis
+
+files_in_scope: 6
+
+| Path | Component | Disposition | Evidence |
+|---|---|---|---|
+| apps/billing/refund.py | refunds API / refund creation handler | correct | Line 88 writes the row without the caller identity on the job path; F20-1 and F20-2 both land here |
+| apps/billing/nightly_job.py | reconciliation job / attribution writer | correct | Passes no service identity to refund creation; 221 null-operator rows trace to this caller (F20-1) |
+| apps/billing/pdf_report.py | finance reporting / PDF report builder | enhance | Fixed template, no filters, cron without timezone handling; reporting row in UI/UX analysis (billing.reporting) |
+| apps/billing/list_route.py | refunds API / history list | no change | Read end to end; tenant scope enforced at line 41, stable ordering by charge id at line 57 |
+| apps/billing/export.py | refund history list / export serializer | optimize | Regenerates identical rows three times per export in the staging run; memoize by charge id set (billing.export_efficiency) |
+| apps/billing/test_refund.py | refunds API / refund creation handler | enhance | Covers read endpoints only; no test imports the creation handler, which is why F20-2 had no failing test |
+
+## Deepening pass
+
+The three highest-severity findings were re-read at line level with one hop into each callee. F20-1 confirmed: refund.py:88 writes the row with the operator taken from the session context, and the nightly caller passes no identity at all, so the null-operator rows are a producer bypass, not a display bug. F20-2 confirmed and deepened: searching all nine mutating handlers found no identifier parameter in any signature, and the provider call at refund.py:121 sends no idempotency key either, so a retry after a provider timeout is indistinguishable from a new refund on both sides. One finding drawn at random (the history list ordering) was also re-read and held up: stable ordering by charge id at list_route.py:57 is real. No finding was corrected away; F20-2 deepened from a missing header to a missing dedup state on both ends.
+
+## Self-review
+
+- Re-read: the whole lane after drafting, then `apps/billing/refund.py` around line 88 and the null-operator query output, because the first draft claimed the job path set the operator from a service account and the code shows it sets nothing.
+- Changed: corrected the attribution finding to name the null rows and the exact insert line, downgraded the leading quality row from pass to unproven because no benchmark row exists for this axis, and removed a third gap that duplicated the operator-attribution gap under a reconciliation name.
+- Residual: the p95 latency and keyboard-path quality rows stay unproven because this run collected no latency session and exercised no keyboard path; both need tooling this lane did not run, and neither was upgraded on prose.

@@ -1,0 +1,22 @@
+# Example only. Shape per 1.md Appendix C.4. Produced by Phase 7 from
+# 90-architecture.md's invariants and the non-goals list. Each invariant is a
+# runnable assertion with an expected result. A re-run that finds an invariant
+# no longer holding marks it `stale: true` with the failing output (13.1).
+
+schema_version: 1
+invariants:
+  - id: no-request-ddl
+    assert: "rg -l 'CREATE TABLE|CREATE SCHEMA|ensureSchema' apps/web/app/api --glob 'route.ts' | wc -l"
+    expect: "0"
+    rationale: "Schema changes go through migrations only."
+    source_lane: 13
+  - id: single-refund-writer
+    assert: "rg -l 'INSERT INTO billing\\.refunds' apps/web/app/api --glob 'route.ts' | grep -v 'api/billing/refund' | wc -l"
+    expect: "0"
+    rationale: "Only the refund domain writes refund records."
+    source_lane: 20
+  - id: no-env-in-lib
+    assert: "rg -l 'process\\.env' apps/web/lib --glob '*.ts' | wc -l"
+    expect: "0"
+    rationale: "Environment is read at the edge and injected; library code stays pure."
+    source_lane: 10

@@ -1,0 +1,94 @@
+# Example only. Shape per 1.md Appendix C.6, extended by DISSECTION.md. Never
+# copied into a target as-is: a real 00-inventory.yaml is produced by Phase 0
+# and cites its commands in the Markdown companion. Domain units plus
+# unassigned units sum to api.total; that arithmetic is the phase-0 gate.
+
+schema_version: 1
+stack: nextjs
+api:
+  total: 53
+  mutating_total: 21
+  domains:
+    orders:
+      modules:
+        - name: orders-api
+          kind: app
+          path: apps/web/app/api/orders
+          components:
+            - name: order CRUD
+              paths: [apps/web/app/api/orders/**]
+              subcomponents:
+                - {name: pricing, paths: [apps/web/lib/orders/pricing.ts]}
+            - name: order history list
+              paths: [apps/web/app/api/orders/history/**]
+              subcomponents: []
+        - name: orders-jobs
+          kind: service
+          path: apps/jobs/orders
+          components:
+            - name: fulfilment projector
+              paths: [apps/jobs/orders/**]
+              subcomponents: []
+      units: 24
+      mutating: 11
+      derivation: "rung 2 route grouping (api/orders, api/checkout merged: same handler dir), rung 3 agrees (schema orders)"
+      confidence: measured
+      tables: [orders.orders, orders.order_lines]
+      dependencies: {out: {billing: 3, identity: 5}, in: {catalog: 2}}
+      hotspots:
+        - {path: apps/web/app/api/orders/route.ts, commits_90d: 31, lines: 1402}
+        - {path: apps/web/lib/orders/pricing.ts, commits_90d: 22, lines: 980}
+    catalog:
+      modules:
+        - name: catalog
+          kind: module
+          path: apps/catalog
+          components:
+            - name: catalogue maintenance
+              paths: [apps/catalog/**]
+              subcomponents: []
+      units: 18
+      mutating: 3
+      derivation: "rung 1 explicit module apps/catalog"
+      confidence: measured
+      tables: [catalog.items, catalog.categories]
+      dependencies: {out: {identity: 2}, in: {}}
+      hotspots:
+        - {path: apps/catalog/search.py, commits_90d: 9, lines: 640}
+    billing:
+      modules:
+        - name: billing-web
+          kind: app
+          path: apps/billing
+          components:
+            - name: refunds API
+              paths: [apps/billing/refund.py]
+              subcomponents:
+                - {name: ledger writer, paths: [apps/billing/refund.py]}
+      units: 9
+      mutating: 7
+      derivation: "rung 1 explicit module apps/billing; table billing.refunds is shared with reporting (see narrative), owned nowhere"
+      confidence: inferred
+      tables: [billing.charges]
+      dependencies: {out: {identity: 4}, in: {orders: 3}}
+      hotspots: []
+  unassigned:
+    - {path: app/api/health, units: 2, reason: "platform probes, no business domain; reviewed by lane 10"}
+ui:
+  total: 21
+  domains:
+    orders: 12
+    catalog: 9
+data:
+  schemas: 7
+  tables_per_schema:
+    public: 54
+    orders: 12
+    catalog: 8
+  source: production
+supporting:
+  languages: {tsx: 720, ts: 410, sql: 38, md: 22}
+  test_framework: vitest
+  ci: github-actions
+  deploy: scripts/deploy.sh
+  lockfile: pnpm-lock.yaml

@@ -1,0 +1,249 @@
+# PFCT kit
+
+Constitutive documents for the Platform Completeness and Fitness review. The kit is the specification.
+
+The manual the kit grew from is in `archive/1-manual.txt`, kept for provenance and never read during a run: its clauses and the kit's rules diverged, and a process with two authorities has none. The complete, operative process is the set of files here.
+
+Every point where the kit departs from the archived manual is recorded in [Decisions](#decisions-against-the-archived-manual), with the reason, so a reader can tell a deliberate choice from a drift.
+
+## Tree
+
+```
+.
+├── archive/1-manual.txt            source material, not part of a run
+├── docs/                           kit maintainers' research and findings register (never copied to targets)
+│   ├── research/                   prompting/agents/DSPy, dissection, domain-depth research notes
+│   └── findings.md                 defects found in the kit itself, with evidence and disposition
+├── README.md                       this file
+├── AGENTS.md                       operating contract for the executing agent
+├── RUNBOOK.md                      operator procedure: preconditions, flags, recovery
+├── INTAKE.md                       zero-touch initiation: every input derived, none supplied
+├── DISSECTION.md                   repository to domains/components/subsystems; Phase 3 scoring, batching, escalation
+├── USERS.md                        segments, jobs-to-be-done, and pains with evidence (Phase 0)
+├── LANES.md                        lane manifest: every lane file and its required sections
+├── DOCUMENTS.md                    one entry per artifact: purpose, contract, anti-pattern
+├── TASKING.md                      the question behind each artifact, and how to ask it
+├── PROMPTS.md                      one complete brief per deliverable: method, standard, self-check
+├── TECHNIQUES.md                   the ten cross-cutting recipes: commands, outputs, depth floor
+├── PLAN.md                         three roots: evidence, research, executable plan
+├── QUALITY.md                      the bar: what "good" means, and how a claim is earned
+├── RESEARCH.md                     persist decisions, archive sources, discharge citations
+├── DEEP-RESEARCH.md                nine stages behind a market or capability claim
+├── VERIFY.md                       judgement at every phase; the record a gate cannot write
+├── EXECUTION.md                    the only phase that edits source, and its gates
+├── GIT.md                          commit checkpoints, message convention, ledger
+├── CAPABILITY.md                   enumerate the universe, record the frontier, join to the plan
+├── bin/
+│   └── pfct_check.py               implements every completion check
+├── tests/
+│   └── test_pfct_check.py            gate regression tests (python3 -m unittest discover -s tests)
+├── dspy_spike/                       offline prompt-compilation spike (DSPy signatures + checker-wired metrics;
+│                                     compiled prompts export as text for OpenCode agents; never a runtime dependency)
+├── schemas/                        annotated, parseable examples of each artifact
+│   ├── inventory.example.yaml           C.6  00-inventory.yaml
+│   ├── users.example.yaml               USERS.md 00-users.yaml
+│   ├── controls.example.yaml            C.7  01-controls.yaml
+│   ├── evidence-session.example.yaml    C.3  evidence/<session>.yaml
+│   ├── lanes.example.yaml               C.8  03-lanes.yaml
+│   ├── findings.example.yaml            C.1  findings.yaml
+│   ├── benchmarks.example.yaml          QUALITY.md benchmarks.yaml
+│   ├── quality.example.yaml             QUALITY.md quality.yaml
+│   ├── intake.example.yaml              INTAKE.md  intake.yaml
+│   ├── competitive-landscape.example.md INTAKE.md  docs/research/competitive-landscape/README.md
+│   ├── plan.example.yaml                PLAN.md    docs/plans/pfct/plan.yaml
+│   ├── workstream.example.md            PLAN.md    docs/plans/pfct/W-<nn>.md
+│   ├── source-index.example.md          RESEARCH.md docs/research/sources/INDEX.md
+│   ├── research.example.yaml            RESEARCH.md docs/research/findings.yaml
+│   ├── reviews.example.yaml             VERIFY.md  docs/pfct/reviews.yaml
+│   ├── plan-item.example.md             PLAN.md    docs/plans/pfct/items/<id>.md
+│   ├── lane-exemplar.example.md         PROMPTS.md 6 docs/pfct/NN-<domain>.md (complete passing lane)
+│   ├── execution-todo.example.yaml      EXECUTION.md execution/todo.yaml
+│   ├── git-ledger.example.yaml          GIT.md     docs/pfct/git.yaml
+│   ├── capability-model.example.yaml    CAPABILITY.md docs/pfct/capability-model.yaml
+│   ├── capability-taxonomy.example.yaml C.2  capability-taxonomy.yaml
+│   ├── governance.example.yaml          C.4  governance.yaml
+│   ├── sources.example.yaml             C.10 sources.yaml
+│   ├── services.example.yaml            C.9  90-services.yaml
+│   ├── dedup.example.yaml               10.2 90-dedup.yaml
+│   ├── completion-report.example.yaml   C.12 99-completion-report.yaml
+│   └── phase-marker.example.yaml        3.3  _phases/<NN>.done
+└── scaffold/
+    └── docs/pfct/                  copy this into the target repository
+        ├── _templates/
+        │   ├── lane.md                 B.2  domain lane
+        │   └── cross-cutting.md        B.1  cross-cutting lane
+        ├── config/
+        │   ├── CONSTRAINTS.md          operator constraints (overrides inference)
+        │   ├── sensitivity.yaml        optional sensitivity overrides (7.2)
+        │   ├── quality.yaml            the bar: competitors, thresholds, core jobs
+        │   └── db.env.example          copy to db.env, git-ignored
+        ├── RUN-LOG.md                  append-only
+        ├── REQUESTS.md                 append-only
+        ├── coverage-debt.md            accumulates, entries resolved not deleted
+        ├── out-of-scope.md
+        ├── manual-checks.md
+        ├── disclosures.md              append-only
+        ├── evidence/.gitkeep
+        ├── diagrams/.gitkeep
+        └── _phases/.gitkeep
+    └── research/                     shared source archive (scaffold/docs/research/)
+        └── sources/{raw,md}/.gitkeep
+```
+
+`scaffold/docs/` holds all three write roots: `pfct/`, `plans/pfct/`, and `research/`. One `cp -R scaffold/docs "$TARGET/"` creates all of them. (`bootstrap` does this with `--ignore-existing`.)
+
+`scaffold/docs/pfct/` contains only files that are legitimate blank state. Anything that would have to lie to exist (a `findings.yaml` with zero findings, a completion report claiming `result: complete`) lives in `schemas/` as an example instead, so no artifact in the tree can pass a check it did not earn.
+
+## Quickstart
+
+One sentence. Nothing to fill in.
+
+> Do a PFCT on this repo.
+
+The agent runs intake (`INTAKE.md`), dissection and users research, then phases 0 to 7 (review), 8 to 9 (plan and rationalization), and 10 (execution), validating itself at every stage:
+
+```bash
+python3 bin/pfct_check.py --root /path/to/target intake   # initiation complete, Phase 0 may start
+python3 bin/pfct_check.py --root /path/to/target all      # run complete
+```
+
+Every input is derived: stack, credentials, constraints, competitors, core jobs, thresholds, domains/components/subcomponents, users/jobs/pains. Three overrides exist and all are optional:
+
+| File | Absent means |
+|---|---|
+| `config/CONSTRAINTS.md` | constraints inferred from the repository |
+| `config/sensitivity.yaml` | the default sensitivity rules |
+| `config/quality.yaml` | defaults from `QUALITY.md` |
+
+To pre-seed the tree instead of letting the agent create it:
+
+```bash
+cp -R scaffold/docs /path/to/target/
+```
+
+The validator stays in the kit. The artifact tree is declared complete, so a copy under `docs/pfct/` would itself be an undocumented artifact.
+
+## Three invariants the kit enforces
+
+1. **No em dash (U+2014) anywhere under `docs/pfct/`.** Every lane check fails on it. This README, the templates, and the schemas follow the same rule so that copying them cannot fail a later check.
+2. **Templates satisfy their own structural checks.** `_templates/lane.md` and `_templates/cross-cutting.md` pass every check that applies to a blank template: the section list, the heading list, the findings table header, the capability triplet shape, `coverage:`, `signoff:`, and the em-dash prohibition. Substance floors fail on their placeholders, by design: a template that passed them would be teaching padding. Technique sections are per-lane (see `LANES.md`) and are hard failures when missing or unmeasured; templates omit them because the lane number chooses them. A template that cannot pass its own structural check teaches drift.
+3. **Checks are mechanical, not editorial.** `bin/pfct_check.py` asserts structure only. It cannot judge whether a finding is true. That stays with the deepening pass (`LANES.md`).
+
+## Validator
+
+```bash
+python3 bin/pfct_check.py phases     # sections 4.7 to 11.10, in order
+python3 bin/pfct_check.py lanes      # 8.3 (10 to 19) and 9.6 (20 to 59)
+python3 bin/pfct_check.py verify     # the five checks in 11.9
+python3 bin/pfct_check.py recheck    # run every verify_cmd, flag regressions
+python3 bin/pfct_check.py quality    # benchmark integrity, ranking rule, the seven rows
+python3 bin/pfct_check.py plans      # plan items trace to findings, dependencies are a DAG
+python3 bin/pfct_check.py research   # every cited source archived, every note carries its decisions
+python3 bin/pfct_check.py execution  # one commit per item, dependencies closed, no phantom done
+python3 bin/pfct_check.py commits    # a checkpoint per phase, messages on convention, shas real
+python3 bin/pfct_check.py bootstrap   # seed the artifact tree, record the git fingerprint, open the ledger run
+python3 bin/pfct_check.py fingerprint # print the dirty-tree fingerprint intake records
+python3 bin/pfct_check.py capability # four enumerations recorded, archived frontier where required, sixteen clusters present, core capabilities mapped to plan items
+python3 bin/pfct_check.py reviews     # judgement record per phase (VERIFY.md), second opinions carry their basis
+python3 bin/pfct_check.py markers     # every _phases/*.done and _complete carries the marker shape
+python3 bin/pfct_check.py secrets     # credential-shaped strings in authored artifacts (archived raw bytes excluded by design)
+python3 bin/pfct_check.py disclosures # disclosure status vs findings ledger consistency
+python3 bin/pfct_check.py lengths     # every document above its non-whitespace floor
+python3 bin/pfct_check.py all
+python3 bin/pfct_check.py --root /path/to/target all
+python3 bin/pfct_check.py --root /path/to/target --force all
+```
+
+Exit 0 only when everything requested passes. Failures print the spec section, the file, and the assertion, so a failure is actionable without re-reading the spec. `--strict` also fails on advisories and, for `plans`, requires the Phase 9 rationalization artifact.
+
+## Kit development
+
+The kit is developed against its own gates:
+
+```bash
+python3 -m unittest discover -s tests        # gate regression suite (incl. git-fixture execution/slop tests)
+python3 bin/pfct_check.py --root . research  # this repo's docs/research passes the research gate (dogfood)
+python3 bin/pfct_check.py --root . secrets   # and the secrets gate
+dspy_spike/.venv/bin/python dspy_spike/run_spike.py --optimizers miprov2,gepa   # offline prompt compilation
+```
+
+`docs/` holds maintainer research and the kit findings register (`docs/findings.md`); new defects found by auditing the kit are filed there with evidence, and fixed only when a test proves it. `dspy_spike/` compiles PFCT prompts per model family offline (default target: the locally configured Qwen3.6-35B-A3B via the OpenAI-compatible endpoint); PFCT runs consume the exported text and need no DSPy at runtime.
+
+## Running it more than once
+
+Yes. Each run is a branch and a ledger entry.
+
+| Invocation | What happens |
+|---|---|
+| new branch, `bootstrap` | a new run entry; the review re-runs against the current tree |
+| `--force` on the same branch | markers cleared, phases re-run, artifacts overwritten, findings keep history |
+| no force, markers present | resume: a phase whose inputs match is skipped |
+| `recheck` | statuses recomputed from `verify_cmd`, no re-review |
+
+Persisted across runs: findings and their history, evidence sessions, archived sources, disclosures, the run log, the commit ledger. Regenerated: lanes, plan, capability model, and the judgement record.
+
+## The bar
+
+`QUALITY.md` defines what "good" means for this process: state of the art, leading, stable, reliable, robust, ergonomic, beautiful. Six are properties with a threshold. The seventh, "better than all", is a relation, so it is reduced to a test:
+
+- every `leads` position needs a `benchmarks.yaml` row that names two or more competitors, states a unit, method, and direction, and shows the platform strictly better by more than the stated noise;
+- every `behind` position needs a finding link, so the gap is actionable;
+- with no competitors configured, every position is `unproven` and the gate still passes, because making no claim is honest and making an unearned one is not.
+
+The reviewer's own prose is subject to the same test: a superlative without a benchmark id on the line is reported as theatre. That check exists because "world-class" is the most common way a weak review hides a weak platform.
+
+Findings, gaps, and positions are separate objects with separate machinery, and the verdict depends on all three. A platform with zero P0 findings and a `behind` position on its core capability is not good.
+
+## Decisions against the archived manual
+
+Provenance, not authority. Each row records a place where the kit departs from `1.md`, what the manual said, and what the kit does instead. The kit's documents are the process; this table exists so a reader can tell a deliberate decision from a drift.
+
+| # | Where in the manual | What it said | What the kit does |
+|---|---|---|---|
+| 1 | 3.6 vs 13.3 | 3.6 calls `--force` "the only permitted CLI argument"; 13.3 introduces `--recheck` as another mode flag | Two flags. `--force` clears `_phases/*.done` and sets `_resumable`; `--recheck` runs Phase 7 only. Precondition 4 depends on `--force` alone. |
+| 2 | Appendix A, 4.0 | Appendix A lists `_templates/cross-cutting.md`, but Phase 0's completion check requires only `_templates/lane.md` | Both shipped. `lane.md` is the domain template (B.2); `cross-cutting.md` is B.1. |
+| 3 | 7.6 rule 4 | Unreachable. Minimum `risk_score` is 20 (sensitivity 10 + user_impact 10 + mutation 0 + liveness 0), so `risk_score < 20` never holds and the `inventory-only` batch can never be assigned by this rule | `inventory-only` remains reachable through 12 (technique precondition failure) and 14.2 (degradation). Rule 4 is implemented literally and is dead code; coverage debt is still populated from those two paths. |
+| 4 | 11.10 vs 3.3 | 11.10 writes `_complete` with "timestamp and a hash of the artifact tree"; 3.3 defines a schema for phase markers only | `_complete` uses the `phase-marker.example.yaml` shape with `phase: complete` plus `tree_hash`. |
+| 5 | 2 row 8 vs 2.1 vs Appendix A | Appendix A calls `config/CONSTRAINTS.md` agent-created "only if absent"; 2.1 defines inference when it is absent; 2 row 8 only requires it to be readable if present | 2.1 inference is authoritative. The shipped `CONSTRAINTS.md` is an operator override, never an agent output. |
+| 6 | 1.5.4 | `required_fix` must name a path matching a fixed extension list that excludes `.css`, `.html`, `.vue`, `.php`, `.kt`, `.swift` | Findings against non-listed stacks cannot be written. The agent must route such fixes through an adjacent listed file (a test, config, or migration) or mark the finding `manual`. |
+| 7 | 9.6 | Requires `### Method`, which also matches `#### Method`; 8.3 requires `## Method` | Templates use the exact depths so both checks are unambiguous. |
+| 8 | 2 row 2 | `git status --porcelain \| grep -v '^.. docs/pfct/' \| wc -l` returns 0 only when nothing outside `docs/pfct/` is dirty; untracked files inside are tolerated | Kit override: the filter excludes both write roots, `grep -vE '^.. docs/(pfct\|plans/pfct)/'`. With the original filter, a resumed run would abort because the previous run created a plan. |
+| 9 | 9.2 vs 6.3 | Domain lanes are told to "run the measurement queries from Phase 2", but Phase 2 truncates to 20 rows and the lane needs counts | Lanes cite session IDs and may re-run the same deterministic queries; new results go to the same session file as new measurement IDs, never overwriting. |
+| 10 | Appendix B vs 8.3 / 9.6 | Both Appendix B templates write `signoff:` as a block scalar with indented keys. The lane checks run `grep -q "^signoff: "`, which requires a trailing space, so the template's own signoff block fails its own check | The templates use a single-line flow mapping, `signoff: {reviewed_by: pfct-agent, ...}`, which satisfies the grep and parses as YAML. A block scalar with a trailing space would also pass but is invisible and fragile. |
+| 11 | Appendix B.2 vs 9.6 | B.2 writes the gap triplet as Markdown bullets (`- **New capability:**`). The 9.6 check anchors each line with `^`, so bullets make all three counts zero and the equality test passes vacuously, disabling the only test for missing capabilities | The counted triplet sits at column 0 with no bullet. Keep it that way; the validator also warns when a domain lane has zero gaps. |
+| 12 | 1.2.3 vs E.5, E.13 | The permitted-command list is read-only shell, but E.5 requires executing `<typecheck>`, `<lint>`, and `<test>`, and E.13 uses `node -e` and `du -sh` | Appendix E commands are specific grants layered on the global allowlist. The one limit that does not bend: no technique writes outside `docs/pfct/`. Lane 14 runs gates only when their output paths are gitignored and the tree is still clean afterwards; otherwise it degrades to `inventory-only` rather than reverting. See `LANES.md`. |
+| 13 | 1.5.2 vs 1.6.4 | 1.6.4 detects regressions from `verify_cmd` exiting 0. But the spec's own canonical command pipes into `wc -l`, so the exit code is `wc`'s, which is 0 whenever `wc` runs. Regression detection is vacuous for every piped command | `recheck` treats `expect` as a second, independent signal: a `fixed` finding is regressed when the command exits 0 or when its stdout fails an evaluable `expect`. An unscorable piped command is reported as an advisory, because no mechanical signal remains. |
+| 14 | Appendix A vs QUALITY.md | Appendix A claims the artifact tree is complete, but the bar needs two machine-readable files (`benchmarks.yaml`, `quality.yaml`) that no `1.md` section produces | Declared extension. Appendix A remains complete for `1.md`. The kit adds two artifacts and names them in `QUALITY.md` and in this table, so the tree is extended explicitly rather than quietly. |
+| 15 | 1.2.3 vs deployed `.env` | The SSH allowlist names only `systemctl`, `crontab`, and `journalctl`. The deployed instance's credential lives in an environment file that none of those read, and the database often trusts the host rather than the reviewer | Reading that file and running read-only SQL over the same session is a specific grant, bounded by the same rules: redaction and queries both run on the host, nothing crosses the wire, and `sudo` is never used. |
+| 16 | 1.2.1 vs PLAN.md | Section 1.2 says artifacts go under `docs/pfct/` and nothing is written outside it. The operator requires a second root for the executable plan | Operator override, scoped: `docs/pfct/` for evidence and diagnosis, `docs/plans/pfct/` for prescription and execution, nothing else. `PLAN.md` defines the partition and the rule that plan items must cite an existing finding or capability. |
+| 17 | 1.md 9.5 vs RESEARCH.md | 9.5 defines the research note as searches, URLs, negative results, enumeration, and the four-way classification. It says nothing about decisions, rejected options, or archiving | 9.5 is a floor. `RESEARCH.md` adds `## Decisions`, `## Rejected options`, `## Citation discharge`, and the requirement that every source has an archive under `docs/research/sources/`. The old sections remain mandatory. |
+| 18 | 1.md 1.2 vs EXECUTION.md | 1.2 forbids modifying source, config, and migrations. Phase 10 exists to implement the plan, which means editing exactly those | Operator override, bounded: Phase 10 runs only after `plans --strict` passes, on branch `pfct/<run-id>`, one commit per item, and only the files named in each item. `EXECUTION.md` lists the prohibitions. Phases 0 to 9 remain read-only |
+| 19 | 1.md 1.2 vs GIT.md | 1.2 forbids `git add` and `git commit` outright. A ten-phase run that never commits cannot survive an interruption, and its artifacts cannot be bisected | Operator override: the run commits at every phase boundary and at every executed item, with the ledger in `docs/pfct/git.yaml`. History-changing commands stay forbidden, and push is opt-in |
+| 20 | Appendix B.2 vs CAPABILITY.md | The domain lane template lists ten SOTA requirements. Ten is one per line of a vendor brochure and does not force the four enumerations to be read | Operator override: twenty. The template carries twenty placeholders and the `lanes` gate rejects a domain lane with fewer. |
+| 21 | 2 row 2 vs INTAKE.md | Row 2 aborts on any dirty path outside `docs/pfct/`, which blocks a review because the operator had a branch in progress. The requirement is that the run change nothing, not that the tree be pristine | Fingerprint instead of abort: intake records a hash of status, diff, and untracked content outside the three roots, and `plans` fails if it moved. Cleaning, stashing, and committing stay forbidden. |
+| 22 | PLAN.md machine-check column vs `pfct_check.py plans` | The table claimed path-exists-or-new, acceptance-equals-exit_test, algorithm-cites-source, and context-cites checks; the gate performed none of them, so rationalization rested on prose | The gate now performs all four, plus requires `owner`. A machine-check column nothing checks teaches trust in prose, which is the failure the column exists to prevent |
+| 23 | Findings schema invariants vs phase-7 gate | The schema header claimed axes, evidence-strength, and manual-checks enforcement; the gate checked id, severity presence, status, and history only | The gate validates the severity enum, the four axes against closed sets, `evidence_strength`, the P0-requires-measured cap, and manual findings appearing in `manual-checks.md` (measured findings without evidence ids warn) |
+| 24 | DEEP-RESEARCH credibility table vs intake gate | `vendor_blog` and `review_platform` were documented kinds (one with mandatory `publisher_sells`) that the intake gate rejected as "not a source class", and the credibility ceilings were unenforced | Both kinds admitted, `publisher_sells` required for `review_platform` too, and credibility capped per kind at base plus best documented adjustment. Corroboration raises a claim, not a source |
+| 25 | AGENTS.md permitted commands vs GIT.md, RESEARCH.md, lane 19 | Checkpoint commits, research fetch/convert, scaffold seeding, and browser rendering were required by other kit documents but absent from the allowlist, leaving the agent to choose between two authorities | Specific grants added in the `LANES.md` pattern, each bounded (explicit paths only, output under `docs/research/sources/`, read-only rendering). The forbidden list is unchanged |
+| 26 | Archived 7.2/7.6 lane scoring vs operative kit docs | `risk_score` bands, batching rules, and domain derivation existed only in the archived manual; operative docs offered "first path segment" and no Phase 3 brief, so lane assignment was improvised per run and unverifiable | `DISSECTION.md` defines the derivation ladder, component map, hotspot method, scoring bands, batching, deferral, and escalation sampling; `phase-0`/`phase-3` gates enforce derivation, confidence, reconciliation sums, risk arithmetic, and assigned-or-deferred completeness |
+| 27 | Per-domain depth vs sampled lanes | Domain lanes sampled code, had no UI/UX section, no innovation method, and no user/pain artifact, so SOTA claims rested on skimmed files and invented jobs | Domain lanes now require every in-scope file read and dispositioned (`files_in_scope:` reconciled against the table), a UI/UX analysis (WCAG 2.2, i18n, states, including reporting surfaces), a TRIZ/Kano/ERRC innovation analysis grounded in `00-users.yaml` pains, and source-tagged SOTA requirements; Phase 0 requires the users artifact and Phase 7 requires a verdict-led report |
+| 28 | Lane as audit memo vs module documentation | Domain lanes carried findings and baselines but no theory, no diagrams, no per-component SOTA, and no integration contracts; platform duplication was a late name-based dedup | Lanes now require Theoretical underpinnings with a conformance table, architecture and control-flow mermaid rendered to committed SVGs, and an Integration subsection; Phase 6 requires the platform diagram, a maintainability scorecard, and duplication sets grounded in three passes (capability names, algorithm idioms, dependency hubs) |
+| 29 | Kit research with no home | Research done on the kit lived in chat history, uncited and unfindable, while the kit demands archived sources from every run it directs | `docs/` in the kit root holds maintainer research notes and a findings register for the kit itself; it is development record, never copied to targets (only `scaffold/docs/` is), and incomplete retroactive archiving is tracked openly as F-KIT-14 rather than claimed complete |
+| 30 | Deterministic platform vs AI-native expectation | Lanes documented theory, diagrams, and files but never asked where intelligence belongs, at what token cost, or with what guardrails, so AI opportunities were slogans and token spend undesigned | Every domain lane now carries an AI-native analysis per component (deterministic-first, pain-anchored in `00-users.yaml`, token/context economics with model routing, evaluation and human-approval guardrails, local-first data boundary), gate-enforced on table, token, and job/pain references; principle and research in `CAPABILITY.md` and `docs/research/ai-native-platforms.md` |
+| 31 | Lindela lane scope vs PFCT lane scope | Lindela lanes worked against explicit module/component/subcomponent registries enumerated exhaustively in Scope; PFCT lanes scoped by domain name and flat file lists, so accountability stopped at the domain label and batched lanes hid their units | `DISSECTION.md` fixes a four-level unit taxonomy (domain, module, component, subcomponent) enumerated in Phase 0 and gated at `phase-0`; every lane (domain and cross-cutting) carries a Unit registry and the file-by-file table names its component, so coverage is auditable unit by unit |
+| 32 | Audit-trail research notes vs synthesis documents | Research produced audit trails (sources, searches, decisions) but no integrated knowledge product, so synthesised understanding lived in chat history and framing, theory, and history were optional | Every research topic now pairs its audit note with a `SYNTHESIS.md` knowledge product (executive synthesis, problem framing, historical context and evolution, theoretical underpinnings, SOTA synthesis, contested questions, implications, gaps), required by the `research` and `intake` gates with substance floors; the kit's own `docs/research/` dogfoods the format |
+| 33 | Theory named vs theory explicated | Theoretical underpinnings sections could name a model ("token bucket", "double-entry") without stating it, making conformance unverifiable | Lane and synthesis theory sections must state claims mathematically where the theory admits it (invariant, bound, complexity, probability, cost identity, worked instance) or record why it does not formalise; both gates enforce a mathematical marker or the explicit qualitative escape |
+| 34 | Prose slop restraint vs mechanical detection | Execution restraint was exhortation (read the diff, do not weaken tests) with no gate looking inside the diff; long-horizon agent degradation (structural erosion, verbosity) is empirically the default outcome | `EXECUTION.md` defines AI slop mechanically (hallucinated surface, duplication, scaffold debris, over-abstraction, boilerplate bloat, test slop, style drift); the `execution` gate scans done commits for markers and net assertion removal and requires a slop audit in the report; search-first reuse, baseline recording, and lint/typecheck are item-loop duties |
+| 35 | P0/P1-only completeness vs four-ledger completeness | Plan completeness was gated only for P0/P1 findings; P2/P3 deferrals, quality/theory failures, file dispositions, and the rationalization artifact itself were prose obligations no gate checked | Completeness now walks four ledgers (findings all severities, capabilities, quality/theory failures, file dispositions): `plans --strict` requires `rationalization.md` with six mandated sections, uncovered findings must be recorded there, dispositions must cite finding/capability keys, and non-terminal execution entries warn until the run is actually complete |
+| 36 | Deferral ledger vs no-deferral (supersedes the deferral half of 35) | Decision 35 allowed uncovered non-P0/P1 findings to be recorded as deferrals in `rationalization.md` and optional capabilities to stand on a `deferral_reason`; operator direction 2026-12-10 rejects deferral for anything that needs development at any severity | No deferral disposition exists: every finding not `fixed`/`disputed`/`unverifiable` must have a plan item (P3 included), and every optional capability below frontier must be joined and sequenced; exemptions are evidentiary (fixed, disputed, unverifiable), never temporal. Blocked execution remains a reported impediment, not a planning deferral |
+| 37 | Quality by exhortation vs quality as falsifiable evidence | Execution quality rested on free-text `exit_output` and self-read diffs; lint/typecheck were prose duties, no reviewer was recorded, and credentials in code matched no gate | Every done item now carries structured `quality_output` (repo lint/typecheck commands and results), the gate scans commit diffs for credential-shaped strings, and the report must record a per-item code review with second-opinion passes for sensitive-path items where the harness allows; `EXECUTION.md` Quality gates per item tabulates what each gate proves and what it cannot |
+| 38 | Scattered code-quality checks vs a canonical dimension list | Quality checks existed as fragments (slop scan, lint record, maintainability scorecard, lane censuses) with no complete enumeration, so whole dimensions (complexity, duplication density, observability, API ergonomics, generated-UI accessibility, rollback exercise, portability) could be skipped silently | `QUALITY.md` now carries a fifteen-dimension code-quality taxonomy (ISO/IEC 25010 spine, SIG code-level measures) mapping each dimension to its evidence and its PFCT enforcement strength (gate, recorded, or review); lane 14 censuses the dimensions or records tool-absent as unproven, and the diff scan also refuses debug-output calls in product code |
+| 39 | Self-asserted judgement vs evidenced judgement | The non-deterministic layer (self-review, deepening, second opinions, code review) was real protocol but verified only format: a `second-opinion:` name needed no basis, domain lanes could skip the deepening pass, and a code review could be claimed with no reviewer named | Second-opinion reviews must carry `second_opinion_basis` (what was re-derived blind), the Deepening pass is required in both lane kinds, and the execution report must name a reviewer token per the code-review record; disagreement recording is mandated in `VERIFY.md` because perfect agreement is itself a smell |
+| 40 | Prose-prompted execution vs AI-native execution | PFCT prescribed AI-native design for target platforms while its own execution ran on uncompiled prose prompts with implicit routing and no provenance, so its token economics and prompt quality were undesigned and unimprovable as a system | Execution is now specified as an AI system in `AGENTS.md`: deterministic gates first, tier routing (local-first, frontier escalation on evidence), context assembly by reference with research reuse, compiled prompts per model family preferred where measured, gate outcomes feeding prompt revision, and a `verify`-enforced RUN-LOG provenance header (`model:`/`routing:`/`prompts:`); the DSPy spike is the compilation pipeline |
+| 41 | Autonomy by assertion vs autonomy by audit | "Never ask a human" was stated repeatedly, but grep found three residual human-required points (secret rotation mid-run, merge-conflict phase stop, unset git identity) with no dispositions | Every stop/ask/human point in the protocol now has a pre-committed autonomous disposition in the `AGENTS.md` Autonomy contract matrix; the only operator acts left are invocation, environment preconditions a run cannot self-fix, and post-run-owned actions (rotation, manual checks, branch deletion); bootstrap remediates git identity locally |
+
+## Scope note
+
+This kit is tooling. It does not assert that any PFCT run has occurred, it does not modify a target repository, and it holds no production credentials. `db.env.example` exists so the operator can create `db.env` locally; that file is ignored by the target's `.gitignore` and must never be committed.
+
+Two shipped artifacts deserve note. `docs/research/sources/raw/` archives vendor pages verbatim by design (sha256 evidence chain, `RESEARCH.md` §4); two of those pages carry credential-shaped strings in their own published page script, which is why the `secrets` gate scans authored artifacts but exempts archived raw bytes (see decision in `RESEARCH.md` §7 and F-KIT-16 in `docs/findings.md`). And `dspy_spike/results/` holds compilation run outputs (JSON plus exported prompts); run logs are gitignored as ephemeral.

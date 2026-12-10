@@ -1,0 +1,59 @@
+# Every source stores the raw bytes, not just an extract. sha256 is computed
+# from the raw file; a mismatch fails the research gate.
+# Example only. Shape per 1.md Appendix C.10, extended by RESEARCH.md.
+# Every source carries an archive under docs/research/sources/. A citation that
+# cannot be re-read at review time is not evidence.
+
+schema_version: 1
+sources:
+  - id: src-owasp-asvs
+    title: "OWASP Application Security Verification Standard 5.0"
+    publisher: OWASP
+    url: "https://owasp.org/www-project-application-security-verification-standard/"
+    fetched: 2026-12-09
+    tier: T1
+    kind: regulator
+    publisher_sells: false
+    credibility: 0.9
+    archive: docs/research/sources/src-owasp-asvs.md
+    raw: docs/research/sources/raw/src-owasp-asvs.html
+    markdown: docs/research/sources/md/src-owasp-asvs.md
+    sha256: "<sha256 of the raw file>"
+    used_in: [11, 20]
+    claims:
+      - "Authentication and session management requirements are verifiable per level"
+      - "Input validation is a required control at every level"
+
+  - id: src-undrr-ew4all
+    title: "Early Warnings for All: the four pillars"
+    publisher: UNDRR
+    url: "https://www.undrr.org/early-warnings-for-all"
+    fetched: 2026-12-09
+    tier: T1
+    kind: regulator
+    publisher_sells: false
+    credibility: 0.9
+    archive: docs/research/sources/src-undrr-ew4all.md
+    raw: docs/research/sources/raw/src-undrr-ew4all.pdf
+    sha256: "<sha256 of the raw file>"
+    used_in: [20]
+    claims:
+      - "A warning system is judged on dissemination and preparedness, not detection alone"
+      - "Multi-channel delivery is a pillar requirement"
+
+  - id: src-pg-explain
+    title: "PostgreSQL documentation: Using EXPLAIN"
+    publisher: PostgreSQL Global Development Group
+    url: "https://www.postgresql.org/docs/current/using-explain.html"
+    fetched: 2026-12-09
+    tier: T1
+    kind: regulator
+    publisher_sells: false
+    credibility: 0.9
+    archive: docs/research/sources/src-pg-explain.md
+    raw: docs/research/sources/raw/src-pg-explain.html
+    sha256: "<sha256 of the raw file>"
+    used_in: [17, 21]
+    claims:
+      - "ANALYZE executes the query; plain EXPLAIN does not"
+      - "BUFFERS reports blocks hit versus read"

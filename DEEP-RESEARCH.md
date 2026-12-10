@@ -1,0 +1,185 @@
+<!-- docs-qa: ignore-file SLOP001 -->
+<!-- 'landscape' is the domain term from competitive analysis. -->
+# Deep research
+
+Adapted from the PersonalOS advanced research protocol. A competitive landscape built from three search results and one vendor comparison is not research, it is a first impression with citations. This file defines the depth a PFCT run owes before it may rank a market or call a capability state of the art.
+
+## Nine stages
+
+Each stage has an output that the next stage consumes. Skipping one is visible in the report.
+
+| # | Stage | Output | Failure it prevents |
+|---|---|---|---|
+| 1 | Interpret | the question, its assumptions, two or three framings, the one chosen and why | researching the wrong market |
+| 2 | Decompose | a DAG of sub-questions, one per unknown | a single query standing in for a market |
+| 3 | Plan | source class per sub-question, Boolean queries, inclusion and exclusion criteria, written before searching | criteria invented after the results to justify them |
+| 4 | Execute | findings, each archived, each scored for credibility | links without excerpts, excerpts without provenance |
+| 5 | Ground | the standards and regulation that define the discipline | capability claims with no external reference |
+| 6 | Quantify | market size, pricing bands, adoption counts, with units and dates | adjectives where numbers belong |
+| 7 | Synthesize | patterns, contradictions, gaps, temporal and geographic variation | a list of vendors pretending to be an analysis |
+| 8 | Report | audit note (PRISMA flow, methodology, limitations, capability matrix) **and** the synthesis document (below) | a conclusion nobody can reproduce, or a bibliography nobody can use |
+| 9 | Interrogate | depth review: six axis scores, weakest claim, what would change it, repairs made | self-graded research nobody challenged |
+
+## 1. Interpret
+
+State the question in one sentence. List the assumptions it hides: whose market, which buyer, which deployment, which geography, which decade.
+
+Write two or three framings and choose one. For a guard-management platform, "security software" could mean PSC operations, lone-worker protection, or an alarm receiving centre. They have different buyers, different competitors, and different table stakes. Record the rejected framings and why they lost.
+
+## 2. Decompose
+
+A market question decomposes into sub-questions that can each be answered or recorded as unanswered.
+
+| Sub-question | What it settles |
+|---|---|
+| Who serves this buyer today? | the candidate set |
+| Which of them serves this job end to end? | relevance |
+| What does each actually do, feature by feature? | the capability matrix |
+| What does each charge, and on what basis? | market structure |
+| Who is winning, and by what evidence? | scale and momentum |
+| What do buyers complain about? | the gap list |
+| What does regulation require? | table stakes |
+
+The capability matrix in stage 8 answers row three. A landscape with no matrix has not decomposed the question.
+
+## 3. Plan, before searching
+
+Write the plan first, because criteria chosen after the results are rationalisation.
+
+- **Source classes** per sub-question. At minimum: one analyst or review platform, one vendor primary source per candidate, one regulatory or standards body, one press or OSS source. A class that yields nothing is recorded as a negative result.
+- **Boolean queries**, one line each, with the engine named.
+- **Inclusion criteria**: serves this buyer, this job, this deployment, still sold, public evidence exists.
+- **Exclusion criteria**: wrong segment, defunct, no public evidence, vendor-authored comparison used as the only source.
+
+## 4. Execute, with credibility scoring
+
+Every finding is archived (`RESEARCH.md` 4) and scored. The score is not a vibe; it is the following sum, capped at 1.0.
+
+| Kind | Base | Adjustment |
+|---|---|---|
+| `regulator` | 0.90 | none |
+| `analyst` | 0.85 | +0.05 if the report is dated within 24 months |
+| `review` | 0.70 | +0.10 if the sample size is stated; a publisher that sells into the list scores as `vendor_blog` |
+| `review_platform` | 0.70 | +0.10 if the sample size is stated; `publisher_sells` is mandatory, and a seller is never independent |
+| `vendor_blog` | 0.35 | never independent, never used to rank |
+| `press` | 0.60 | -0.10 if the outlet is paid placement |
+| `oss` | 0.60 | +0.10 if commits are recent |
+| `vendor` | 0.50 | +0.10 if the claim is verifiable in the product, not the brochure |
+| `comparison` | 0.40 | -0.15 if the publisher sells into the list |
+| `repo` | 0.30 | never used to rank a market |
+
+Corroboration raises the ceiling: a claim confirmed by two independent kinds scores `max(kind scores) + 0.10`. A claim contradicted by an independent source is not resolved by averaging; it goes in the contradictions register.
+
+## 5. Ground
+
+The discipline's own standards decide table stakes. For physical security operations that means the private security acts and standards of the operating jurisdictions, plus ISO 18788 where it applies. For a fintech it is the licensing regime and PCI. Grounding turns "everyone has it" into "the regulator requires it", which is the difference between a preference and a table stake.
+
+Record the seminal or normative works, their boundary conditions, and what they do not cover.
+
+## 6. Quantify
+
+Numbers with units and dates, or an explicit `unknown` with the reason.
+
+| Quantity | Unit | Source | Date |
+|---|---|---|---|
+| customers | count | vendor claim, unsourced | 2026 |
+| pricing | currency per guard per month | public pricing page | 2026 |
+| market size | currency | analyst, or `unknown` | |
+
+A vendor's customer count is a claim, not a measurement. Mark it `reported` and do not let it carry a scale score above 2 without independent confirmation.
+
+## 7. Synthesize
+
+Four outputs, each required:
+
+1. **Patterns**: what the market converges on.
+2. **Contradictions**: vendor claims against independent evidence, with both sides cited.
+3. **Gaps**: capabilities the buyer needs and no selected competitor ships. This is the input to `CAPABILITY.md`.
+4. **Variation**: temporal (what changed in two years) and geographic (what differs by jurisdiction).
+
+## 8. Report
+
+`docs/research/competitive-landscape/README.md`, with these sections in order:
+
+| Section | Content |
+|---|---|
+| `## Market definition` | stage 1, including rejected framings |
+| `## Sub-questions` | stage 2 DAG, each marked answered or unanswered |
+| `## Method` | stage 3 plan: classes, queries, criteria |
+| `## PRISMA flow` | identified, screened, excluded with reasons, included, archived |
+| `## Candidate table` | scores with the sources behind them |
+| `## Capability matrix` | ten or more capabilities, one column per selected competitor, each row sourced |
+| `## Grounding` | standards and regulation, with what they do not cover |
+| `## Quantities` | stage 6 numbers or `unknown` with reason |
+| `## Contradictions` | both sides cited, or `none found after N queries` |
+| `## Gaps` | capabilities nobody ships |
+| `## Limitations` | what the method could not settle |
+| `## Depth review` | stage 9: six scores, the weakest claim, what would change it, what was not checked, what was fixed |
+
+## The synthesis document
+
+Deep research always produces two documents per topic folder. `README.md` is the audit trail: sources, searches, decisions, citation discharges, the record that the work can be re-run. `SYNTHESIS.md` beside it is the knowledge product: the integrated answer a reader (or a later lane, or an orchestrator with bounded context) consumes *without* reopening the sources. A research topic with an audit trail and no synthesis has been documented, not synthesised; the `research` gate fails it.
+
+The synthesis is designed for maximum information per context token, in layers a reader can stop at:
+
+1. **Executive synthesis** last-written, first-read: the answer in one page, with confidence per claim. A reader who reads nothing else still leaves knowing what is established, what is contested, and what it changes.
+2. **Problem framing**: the question restated in domain terms, framings considered and rejected, scope and boundary decisions, hidden assumptions, the decision this research informs, and the users/jobs it serves (ids from `00-users.yaml` where the topic touches people).
+3. **Historical context and evolution**: a timeline table (date, development, why it mattered), paradigm shifts, dead ends worth not re-proposing, and the forcing functions (regulation, incidents, cost curves) that make the current state current. History is included because SOTA claims without lineage cannot distinguish convergence from fashion.
+4. **Theoretical underpinnings**: the formal models that govern the topic, their core claims and boundary conditions, and their maturity (established, contested, emerging). Identification is not enough: the theory must be *explicated mathematically* wherever it admits formalisation, definitions, invariants stated as equations, bounds (complexity classes, probabilities, cost identities), and at least one worked numeric instance showing the theory biting on a real case. A theory that genuinely does not formalise is recorded as qualitative with the reason stated, never silently left in prose. Design sections downstream consume these statements as conformance targets: a lane can only claim conformance to a theory whose terms are written down.
+5. **SOTA synthesis**: frontier practice versus common practice versus vendor claims, in tables with quantified deltas where sources allow, each row traced to archived sources. Patterns across sources come before source-by-source summary.
+6. **Contested and open questions**: genuinely unsettled points with both sides, and the specific evidence that would settle each. Negative results belong here as knowledge, not as omissions.
+8. **Implications for design**: derived principles, per-module consequences, anti-patterns, and capability implications with taxonomy keys where the synthesis creates them. Every implication names the claim it derives from.
+9. **Gaps and next research**: unknowns, monitoring triggers (dates, events, measurements), and the re-review condition for this document.
+
+Design rules for the document itself:
+
+- **Standalone**: usable by a reader with none of the raw sources at hand; every load-bearing claim carries its status (established / contested / speculative) and a pointer to its archived source id or claims-ledger id.
+- **Tables over prose** for comparisons, timelines, and claim-evidence maps; prose for argument. One claim per row wherever a lane may later cite it.
+- **Negative knowledge is content**: dead ends, rejected framings, and null results are recorded with the same prominence as positive findings, because they prevent expensive re-derivation.
+- **Bounded**: written to be consumed in one sitting by an orchestrator deciding what to do next; depth lives behind pointers into the audit note and sources, not by inflating the synthesis.
+- **Dated and owned**: the synthesis carries its research date range and the decisions it informs, so staleness is visible and re-review is schedulable.
+
+Stage 9 interrogates the synthesis as well as the audit note: a framing that was never challenged, a history with no dead ends, or theory cited as decoration fails completeness however tidy the audit trail is.
+
+## 9. Interrogate
+
+Before the landscape is accepted, read it as a hostile reviewer would. This is the only stage that judges quality, and it cannot be automated: a gate can prove a file exists, not that the thinking is any good.
+
+The synthesis document is interrogated on the same axes: its framing must have survived a rejected alternative, its history must name dead ends, and its theory must state boundary conditions, or completeness scores 1 or less and the repair is mandatory. Score each axis 0 to 3 and write the score down. A score with no sentence behind it is a number, not a judgement.
+
+| Axis | 3 | 0 |
+|---|---|---|
+| Specificity | claims carry numbers, names, dates, and units | claims are categories and adjectives |
+| Independence | at least one source that does not sell into the list, and one that disagrees | every source agrees, because every source is a vendor |
+| Corroboration | each selection claim has two sources | each claim has one |
+| Contradiction | at least one vendor claim is contradicted by evidence | no conflict found, and no search for one |
+| Completeness | the capability matrix covers the buyer's job | the matrix covers the features the vendors advertise |
+| Actionability | a gap names what to build and how it would be measured | a gap names a theme |
+
+Then answer four questions in writing:
+
+1. **What is the weakest claim in this note, and why is it weak?**
+2. **What evidence would change the conclusion?**
+3. **What did I not check, and why?**
+4. **What did I fix after asking the first three?**
+
+A review that finds nothing is not a clean review, it is an unfinished one.
+
+**A score of 1 or less is a work order, not a note.** Go and fix it: add the independent source, collect the missing corroboration, measure the thing you called a category, and rebuild the matrix. The `## Depth review` records the score before the repair and what changed after it. Writing "independence: 1" and continuing is the failure this stage exists to prevent. Every market has a claim held together by one source and a plausible story; naming it is the work.
+
+Where the harness allows a separate reviewer pass, run it and take its objections seriously. A second model reading your note is worth more than any check I can write.
+
+Record all of it in `## Depth review` at the end of the landscape, and in the same section of every domain research note.
+
+## The floor
+
+A landscape is admissible when all of these hold:
+
+- at least three source classes, one of them independent of the vendor;
+- at least two archived sources per selected competitor;
+- every source carries `kind` and `credibility`;
+- a capability matrix of ten or more capabilities;
+- PRISMA counts that add up, with exclusion reasons;
+- a contradictions section that is either evidenced or explicitly empty after named searches.
+
+`pfct_check.py intake` enforces these. A note that fails them is a first impression, and the run says so instead of ranking a market on it.

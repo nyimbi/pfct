@@ -1,0 +1,37 @@
+# Example only. Shape per 1.md Appendix C.8. Produced by Phase 3.
+# Domain keys are strings and contiguous from 20. The Phase 3 check asserts
+# len(cross_cutting) == 10 and that the keys form range(20, 20+n).
+
+schema_version: 1
+cross_cutting: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+domain:
+  "20":
+    filename: 20-billing.md
+    domains: [billing]
+    risk_score: 85
+    sensitivity: 30
+    user_impact: 15
+    mutation_weight: 20
+    liveness_weight: 20
+    coverage: deep
+    rationale: "payment data, 7 mutating units, active daily"
+  "21":
+    filename: 21-orders.md
+    domains: [orders]
+    risk_score: 60
+    sensitivity: 10
+    user_impact: 15
+    mutation_weight: 20
+    liveness_weight: 15
+    coverage: deep
+    rationale: "11 mutating units, active monthly"
+  "22":
+    filename: 22-batch-catalog.md
+    domains: [catalog]
+    risk_score: 35
+    sensitivity: 10
+    user_impact: 10
+    mutation_weight: 5
+    liveness_weight: 10
+    coverage: standard
+    rationale: "batched: 3 mutating units, under 10"

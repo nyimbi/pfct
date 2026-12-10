@@ -1,0 +1,21 @@
+# Example only. Shape of docs/research/findings.yaml (RESEARCH.md section 4).
+# Every claim a lane makes traces to a row here, and every row traces to stored
+# sources. Contradicted claims need both sides.
+
+schema_version: 1
+findings:
+  - id: R-001
+    statement: "TrackTik publishes patrol, scheduling, and incident modules"
+    sources: [src-trackforce]
+    strength: measured
+    status: supported
+  - id: R-002
+    statement: "TrackTic claims 600000 users"
+    sources: [src-trackforce]
+    strength: reported
+    status: supported
+  - id: R-003
+    statement: "Multi-channel dissemination is a pillar requirement"
+    sources: [src-undrr-ew4all, src-owasp-asvs]
+    strength: measured
+    status: contradicted

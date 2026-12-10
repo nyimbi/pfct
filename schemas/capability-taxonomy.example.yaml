@@ -1,0 +1,18 @@
+# Example only. Shape per 1.md Appendix C.2. Produced by Phase 7 from the
+# `capability:` keys in every lane's gap analysis. Keys are sorted and unique.
+# A key with no owning lane is rejected and logged (11.2).
+
+schema_version: 1
+keys:
+  - key: audit.immutable_trail
+    owner_service: S-01
+    introduced_by: 20
+    description: "Append-only audit records with operator attribution and no update path."
+  - key: billing.idempotency
+    owner_service: S-02
+    introduced_by: 20
+    description: "Idempotency keys on every mutating payment endpoint."
+  - key: orders.index_coverage
+    owner_service: S-03
+    introduced_by: 21
+    description: "Every hot query has a supporting index confirmed by EXPLAIN."

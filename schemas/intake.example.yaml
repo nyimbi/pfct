@@ -1,0 +1,98 @@
+# Example only. Shape of docs/pfct/intake.yaml. Written by Intake before Phase 0.
+# No credential value ever appears in this file. Only the source of a credential
+# and whether it worked.
+
+schema_version: 1
+completed_at: 2026-12-10T18:40:00Z
+invocation: "do a PFCT on this repo"
+
+stack:
+  id: nextjs
+  confidence: measured
+  evidence: "package.json: next@15.0.3; apps/web/app/api present"
+  api_root: apps/web/app/api
+  ui_root: apps/web/app/(dashboard)
+
+constraints:
+  source: inferred
+  items:
+    - "tabs for indentation"
+    - "no em dash in artifacts"
+    - "no writes outside docs/pfct"
+
+git_baseline: "b3f1c2d4e5a6978877665544332211ffeeddccbbaa99887766554433221100ff"
+git_dirty:
+  - "web/src/modules/hr/WorkforceRiskDashboard.tsx"
+  - "web/probe-diff.mjs"
+
+credentials:
+  status: ok
+  source: "pass: work/example/db"
+  read_only: true
+  host: db.internal
+  database: appdb
+  # Rungs, in fallback order: pass, remote_env, env, kit, repo, platform,
+  # container, local, ci. Only the ones actually tried are listed, in order.
+  attempts:
+    - {rung: pass, entry: "work/example/db", status: ok}
+
+market:
+  category: "humanitarian early warning and disaster coordination"
+  buyer: "national disaster management agency"
+  job: "detect a hazard, decide, and warn the affected population before impact"
+  deployment: "on-prem or sovereign cloud"
+  source: "README.md paragraph 1; docs/deployment.md"
+
+competitors:
+  selection_rule: "top 5 by relevance score 0-12; ties broken by scale then alphabetically"
+  candidates:
+    - id: C-01
+      name: "Example Platform"
+      url: "https://example.com"
+      axes: {user_overlap: 3, job_overlap: 3, scale: 3, availability: 2}
+      score: 11
+      selected: true
+      on_vendor_site: true
+      sources: [src-undrr-ew4all, src-owasp-asvs]
+    - id: C-02
+      name: "Adjacent Tool"
+      url: "https://example.org"
+      axes: {user_overlap: 2, job_overlap: 2, scale: 2, availability: 2}
+      score: 8
+      selected: true
+      on_vendor_site: false
+      sources: [src-owasp-asvs, src-pg-explain]
+    - id: C-03
+      name: "Niche Vendor"
+      url: "https://example.net"
+      axes: {user_overlap: 1, job_overlap: 1, scale: 1, availability: 1}
+      score: 4
+      selected: false
+      sources: [src-undrr-ew4all]
+      rejected_because: "single-country deployment, does not serve the buyer in this repo's docs"
+  selected: [C-01, C-02]
+
+fleet_services:
+  - {service: keycloak, endpoint: "https://auth.internal/realms/app", mode: readonly, status: ok}
+  - {service: openbao, endpoint: "http://62.169.25.77:8200", mode: readonly, status: unreachable}
+  - {service: spicedb, endpoint: "grpc.spicedb.internal:50051", mode: readonly, status: absent}
+
+core_jobs:
+  - {id: J-01, name: "Create an alert from a hazard signal", entry: "/alerts/new", source: "README quickstart"}
+  - {id: J-02, name: "Review and approve a warning", entry: "/warnings/review", source: "OpenAPI tag: warnings"}
+
+research:
+  search_lanes:
+    - {lane: native, status: ok}
+    - {lane: ollama, status: failed, reason: "404 from the local endpoint"}
+    - {lane: corpus, status: ok}
+
+thresholds:
+  source: defaults
+  overrides: []
+
+unknowns:
+  - id: U-01
+    question: "which schema owns the members tables"
+    default_taken: "members"
+    provisional: [20]

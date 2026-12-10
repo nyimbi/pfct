@@ -1,0 +1,45 @@
+# Example only. Shape of docs/pfct/benchmarks.yaml. Produced by Phases 3 and 7.
+# One row per capability per axis. This is the only admissible proof of a
+# `leads` position: the platform value must be strictly greater than every
+# competitor value, and the margin must exceed the stated noise.
+
+schema_version: 1
+benchmarks:
+  - id: BM-001
+    capability: audit.immutable_trail
+    axis: "tamper-evident retention"
+    unit: months
+    direction: higher_is_better
+    method: "append-only table with per-row hash chain; retention measured from oldest surviving row"
+    noise: 0
+    measured: 2026-12-10
+    platform: {value: 24}
+    competitors:
+      - {id: C-01, value: 12}
+      - {id: C-02, value: 18}
+
+  - id: BM-002
+    capability: orders.index_coverage
+    axis: "p95 list latency at 10k rows"
+    unit: ms
+    direction: lower_is_better
+    method: "EXPLAIN ANALYZE on the list query, warm cache, 20 runs, p95"
+    noise: 10
+    measured: 2026-12-10
+    platform: {value: 42}
+    competitors:
+      - {id: C-01, value: 60}
+      - {id: C-02, value: 55}
+
+  - id: BM-003
+    capability: identity.passkeys
+    axis: "phishing-resistant factor coverage"
+    unit: percent_of_users
+    direction: higher_is_better
+    method: "share of active accounts with at least one WebAuthn credential"
+    noise: 1
+    measured: 2026-12-10
+    platform: {value: 12}
+    competitors:
+      - {id: C-01, value: 71}
+      - {id: C-02, value: 44}

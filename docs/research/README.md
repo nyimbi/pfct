@@ -1,0 +1,12 @@
+# Kit research index
+
+Deep-research notes behind PFCT protocol decisions. Each note records the question, the queries actually run, findings, a sources table scored per `DEEP-RESEARCH.md` stage 4, and limitations.
+
+| Note | Question | Protocol sections it shaped |
+|---|---|---|
+| `prompting-agents-dspy/` | What is current best practice for prompting, agent orchestration, judging, injection defense, and prompt compilation? | `AGENTS.md` (Untrusted content, Delegation/context/effort), `VERIFY.md` (judge failure modes), `dspy_spike/` |
+| `repository-dissection/` | How should a repository be cut into domains, components, and subsystems so review and improvement can proceed by parts? | `DISSECTION.md`, Phase 0/3 gates |
+| `domain-depth-ux-innovation/` | How deep should per-domain analysis go: files, UI/UX, users and pains, innovation method, reporting? | `USERS.md`, domain-lane sections (UI/UX, Theoretical underpinnings, Architecture and control flow, Innovation analysis, File-by-file), `RUNBOOK.md` Report quality |
+| `ai-native-platforms/` | How should intelligence be embedded per component: token economics, model routing, evaluation and guardrails, realm expansion? | `CAPABILITY.md` AI-native capabilities, domain-lane `### AI-native analysis` (gate-enforced) |
+
+Status: sources archived per `RESEARCH.md` section 4 on 2026-12-10 (`sources.yaml` registry, `sources/raw/`, `sources/md/`, located extracts, `sources/INDEX.md`, claims ledger in `findings.yaml`); `python3 bin/pfct_check.py --root . research` exits 0 against this folder. Research done after this date is archived at write time, not retroactively.

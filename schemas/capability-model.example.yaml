@@ -1,0 +1,74 @@
+# Example only. Shape of docs/pfct/capability-model.yaml (CAPABILITY.md).
+# `id` is a capability-taxonomy key, so the three artifacts join on one string.
+# Every critical, table_stakes and differentiating entry must reach a plan item
+# or a finding, as must any hygiene or management entry below parity; all
+# sixteen platform clusters must be present. Discovery that stops at Phase 5 is
+# a wish list. This example shows two clusters, not all sixteen.
+
+schema_version: 1
+market:
+  category: "humanitarian early warning and disaster coordination"
+  frontier_checked: 2026-12-10
+capabilities:
+  - id: audit.immutable_trail
+    domain: early_warning
+    statement: "Every state change is attributable and append-only"
+    importance: critical
+    class: partial
+    enumerations: {standards: true, competitors: true, literature: true, incidents: true}
+    frontier:
+      statement: "Append-only log with per-row hash chain, 24 month retention, tamper alerts"
+      source: src-owasp-asvs
+      tier: T1
+      archive: docs/research/sources/src-owasp-asvs.md
+
+  - id: warning.dissemination_channels
+    domain: early_warning
+    statement: "A warning reaches recipients over at least three independent channels"
+    importance: table_stakes
+    class: partial
+    enumerations: {standards: true, competitors: true, literature: true, incidents: true}
+    competitors_offering: [C-01, C-02]
+    frontier:
+      statement: "SMS, cell broadcast, and app push, with per-channel delivery receipts"
+      source: src-undrr-ew4all
+      tier: T1
+      archive: docs/research/sources/src-undrr-ew4all.md
+
+  - id: orders.index_coverage
+    domain: early_warning
+    statement: "Every hot query plans an index range scan at production cardinality"
+    importance: differentiating
+    class: absent
+    enumerations: {standards: false, competitors: true, literature: true, incidents: true}
+    frontier:
+      statement: "Query plans asserted in CI against a production-shaped dataset"
+      source: src-pg-explain
+      tier: T1
+      archive: docs/research/sources/src-pg-explain.md
+
+  - id: hygiene.session_binding
+    domain: platform
+    statement: "A session cannot be replayed from another device after privilege change"
+    importance: hygiene
+    cluster: auth_session
+    class: parity
+    enumerations: {standards: true, competitors: true, literature: true, incidents: true}
+    frontier:
+      statement: "Session ids rotated on privilege change; old ids invalidated server side"
+      source: src-owasp-asvs
+      tier: T1
+      archive: docs/research/sources/src-owasp-asvs.md
+
+  - id: management.audit_review
+    domain: platform
+    statement: "An operator can reconstruct who changed what, and export it"
+    importance: management
+    cluster: audit_review
+    class: partial
+    enumerations: {standards: true, competitors: true, literature: true, incidents: true}
+    frontier:
+      statement: "Filterable audit view with export, 12 month retention, no delete path"
+      source: src-owasp-asvs
+      tier: T1
+      archive: docs/research/sources/src-owasp-asvs.md

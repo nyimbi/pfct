@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+*.pyc
+.dspy_cache/
+dspy_spike/results/*.log

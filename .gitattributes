@@ -1,0 +1,2 @@
+# Archived raw bytes are sha256 evidence: never let git convert line endings.
+docs/research/sources/raw/** -text

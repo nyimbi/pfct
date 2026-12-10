@@ -1,0 +1,37 @@
+# Example only. Shape per 1.md Appendix C.3. Produced by Phase 2.
+# File name is the session id: evidence/<YYYY-MM-DDTHH-MM-SSZ>.yaml
+# Every measurement is recorded verbatim with its result, truncated to 20 rows
+# when longer, and the truncation is noted.
+
+session: 2026-12-10T19-23-10Z
+host: db.internal
+database: appdb
+read_only: true
+resolution:
+  - query: "SELECT table_schema, table_name FROM information_schema.tables WHERE table_name LIKE '%order%'"
+    result:
+      - {table_schema: orders, table_name: order_lines}
+      - {table_schema: orders, table_name: orders}
+  - query: "SELECT column_name, data_type FROM information_schema.columns WHERE table_schema='orders' AND table_name='orders'"
+    result:
+      - {column_name: id, data_type: uuid}
+      - {column_name: created_at, data_type: timestamp with time zone}
+      - {column_name: source, data_type: text}
+measurements:
+  - id: ev-2026-12-10T19-23-10Z-001
+    table: orders.orders
+    query: "SELECT count(*) FROM orders.orders"
+    value: 48211
+    notes: ""
+  - id: ev-2026-12-10T19-23-10Z-002
+    table: orders.orders
+    query: "SELECT max(created_at) FROM orders.orders"
+    value: 2026-12-09T04:11:52Z
+    notes: ""
+  - id: ev-2026-12-10T19-23-10Z-003
+    table: orders.orders
+    query: "SELECT source, count(*) FROM orders.orders GROUP BY 1 ORDER BY 2 DESC LIMIT 20"
+    value:
+      - {source: web_checkout, count: 47990}
+      - {source: seed, count: 221}
+    notes: "221/48211 from a seeded fixture; 47990 from the checkout path"

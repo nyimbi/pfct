@@ -1,0 +1,8 @@
+# docs-qa configuration.
+#
+# archive/1-manual.txt is provenance, not authority (AGENTS.md: the kit documents
+# are the complete process and the archive is not read during a run). It uses em
+# and en dashes as section separators and stays byte-identical as evidence of
+# where the kit came from. Excluded from the prose gate, still scanned by
+# pfct_check.py.
+exclude = ["archive/1-manual.txt"]

@@ -1,0 +1,33 @@
+# Example only. Shape of docs/plans/pfct/execution/todo.yaml (EXECUTION.md).
+# Updated before and after every item; never retroactively.
+
+schema_version: 1
+run_id: 2026-12-10T19-00-00Z
+branch: pfct/2026-12-10T19-00-00Z
+items:
+  - id: P-001
+    status: done
+    attempts: 1
+    commit: 4f2c1ab
+    exit_output: "0"
+    quality_output: "ruff check: clean; pyrefly check: 0 errors"
+    blocker: null
+  - id: P-002
+    status: pending
+    attempts: 0
+    commit: null
+    exit_output: ""
+    blocker: null
+  - id: P-003
+    status: blocked
+    attempts: 3
+    commit: null
+    exit_output: "psql: connection refused"
+    quality_output: "ruff check: clean (run before the database step blocked)"
+    blocker: "database unreachable from the CI sandbox; needs the deployed .env rung"
+  - id: P-004
+    status: pending
+    attempts: 0
+    commit: null
+    exit_output: ""
+    blocker: null

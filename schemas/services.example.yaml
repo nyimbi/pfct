@@ -1,0 +1,27 @@
+# Example only. Shape per 1.md Appendix C.9. Produced by Phase 6.
+# A service is a capability more than one lane needs with the same semantics.
+# One accountable owner lane; consumers name it and do not rebuild it.
+
+schema_version: 1
+services:
+  - id: S-01
+    name: Immutable audit trail
+    owner_lane: 10
+    consumer_lanes: [20, 21, 23]
+    provides: "Append-only audit records with actor, action, object, and timestamp."
+    excludes: "Domain-specific audit payloads; each consumer defines its own event schema."
+    capability_keys: [audit.immutable_trail]
+  - id: S-02
+    name: Idempotent mutation
+    owner_lane: 20
+    consumer_lanes: [20, 21]
+    provides: "Idempotency key storage, replay detection, and response replay."
+    excludes: "Payment provider reconciliation; that stays in the billing domain."
+    capability_keys: [billing.idempotency]
+  - id: S-03
+    name: Query index assurance
+    owner_lane: 17
+    consumer_lanes: [21]
+    provides: "A CI gate that fails when a hot query plans a sequential scan above the row threshold."
+    excludes: "Index creation itself; each owning domain ships its own migration."
+    capability_keys: [orders.index_coverage]

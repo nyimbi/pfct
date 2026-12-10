@@ -1,0 +1,40 @@
+# Example only. Shape of docs/pfct/quality.yaml. Produced by Phases 3 and 7.
+# One entry per capability the lanes proposed. `verdict` is a position, not a
+# severity. Rules enforced by pfct_check.py quality:
+#   leads    requires a benchmark id that exists and whose platform value is
+#            strictly greater than every competitor value
+#   behind   requires a finding link, so the gap is actionable
+#   parity   requires a named best competitor
+#   unproven requires a reason; it is the only verdict available with no
+#            competitors configured
+
+schema_version: 1
+axis: "core job completion"
+capabilities:
+  - key: audit.immutable_trail
+    lane: 10
+    platform: {maturity: medium-high, value: 24, unit: months}
+    best_competitor: {id: C-02, value: 18}
+    verdict: leads
+    benchmark: BM-001
+
+  - key: orders.index_coverage
+    lane: 17
+    platform: {maturity: medium, value: 42, unit: ms}
+    best_competitor: {id: C-02, value: 55}
+    verdict: leads
+    benchmark: BM-002
+
+  - key: identity.passkeys
+    lane: 20
+    platform: {maturity: low, value: 12, unit: percent_of_users}
+    best_competitor: {id: C-01, value: 71}
+    verdict: behind
+    benchmark: BM-003
+    finding: F20-3
+
+  - key: notifications.digest
+    lane: 21
+    platform: {maturity: absent}
+    verdict: unproven
+    reason: "no competitor publishes digest behaviour; no admissible measurement exists"

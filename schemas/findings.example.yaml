@@ -1,0 +1,70 @@
+# Example only. Shape per 1.md Appendix C.1. Produced by Phase 7.
+# The ledger is the single source of truth for status (1.6.1). Lane prose is a
+# snapshot and is not updated when a status changes.
+#
+# Invariants the validator enforces:
+#   - every entry has id, severity, verify_cmd, status
+#   - status is one of the closed set in 1.6.2
+#   - history is non-empty and its last status equals status
+#   - required_fix names a file path matching 1.5.4 or a schema-qualified object
+#   - every finding with verify_cmd: manual appears in manual-checks.md
+
+schema_version: 1
+generated: 2026-12-10T23:45:00Z
+findings:
+  - id: F20-1
+    lane: 20
+    title: "Billing refund endpoint skips CSRF validation"
+    severity: P0
+    evidence_strength: measured
+    axes:
+      exploitability: anonymous
+      data_class: sensitive
+      reversibility: irreversible
+      blast_radius: tenant
+    verify_cmd: "rg -L 'validateCsrfProtection' apps/web/app/api/billing/refund/route.ts | wc -l"
+    expect: "0"
+    last_verified: 2026-12-10T23:40:12Z
+    status: open
+    history:
+      - {date: 2026-12-10T23:40:12Z, status: open, note: "created; pre-verification confirmed the defect"}
+    required_fix: "apps/web/app/api/billing/refund/route.ts calls validateCsrfProtection before the handler body."
+    evidence_ids: [ev-2026-12-10T19-23-10Z-001]
+
+  - id: F20-2
+    lane: 20
+    title: "Refund audit rows written without an operator id"
+    severity: P1
+    evidence_strength: inferred
+    axes:
+      exploitability: insider
+      data_class: operational
+      reversibility: recoverable_with_effort
+      blast_radius: domain
+    verify_cmd: "manual"
+    expect: "audit row carries operator_id for every manual refund"
+    last_verified: 2026-12-10T23:40:12Z
+    status: manual
+    history:
+      - {date: 2026-12-10T23:40:12Z, status: manual, note: "no command can decide intent; see manual-checks.md"}
+    required_fix: "billing.refunds.operator_id is NOT NULL and populated by apps/web/app/api/billing/refund/route.ts."
+    evidence_ids: []
+
+  - id: F21-1
+    lane: 21
+    title: "Order list query does a sequential scan above 10k rows"
+    severity: P2
+    evidence_strength: measured
+    axes:
+      exploitability: none
+      data_class: operational
+      reversibility: trivially_reversible
+      blast_radius: domain
+    verify_cmd: "psql \"$PFCT_DB_URL\" -tAc \"EXPLAIN SELECT * FROM orders.orders ORDER BY created_at DESC LIMIT 50\" | grep -c 'Seq Scan'"
+    expect: "0"
+    last_verified: 2026-12-10T23:41:03Z
+    status: open
+    history:
+      - {date: 2026-12-10T23:41:03Z, status: open, note: "created"}
+    required_fix: "Create index orders.orders_created_at_idx on (created_at desc)."
+    evidence_ids: [ev-2026-12-10T19-23-10Z-001]

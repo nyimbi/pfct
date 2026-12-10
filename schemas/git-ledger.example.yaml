@@ -1,0 +1,19 @@
+# Example only. Shape of docs/pfct/git.yaml (GIT.md).
+# Append before committing, record the sha after. A failed commit leaves no entry.
+
+schema_version: 1
+run_id: 2026-12-10T19-00-00Z
+branch: pfct/2026-12-10T19-00-00Z
+commits:
+  - {point: intake, sha: 1a2b3c4}
+  - {point: phase-0, sha: 5d6e7f8}
+  - {point: phase-1, sha: 9a0b1c2}
+  - {point: phase-2, sha: 3d4e5f6}
+  - {point: phase-3, sha: 7a8b9c0}
+  - {point: phase-4, sha: 1d2e3f4}
+  - {point: phase-5, sha: 5a6b7c8}
+  - {point: phase-6, sha: 9d0e1f2}
+  - {point: phase-7, sha: 3a4b5c6}
+  - {point: plan, sha: 7d8e9f0}
+  - {point: rationalization, sha: 1a2b3c5}
+  - {point: item-P-001, sha: 4f2c1ab}

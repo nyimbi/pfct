@@ -1,0 +1,29 @@
+# Example only. Shape of docs/pfct/reviews.yaml (VERIFY.md).
+# One entry per phase. A verdict of fail means the phase marker must not exist.
+
+schema_version: 1
+reviews:
+  - phase: 1
+    verdict: pass_with_notes
+    checked:
+      - "read three route files per control and confirmed the idiom is the control, not the filename"
+      - "recounted mutating handlers in two domains against 01-controls.yaml"
+    found:
+      - "refresh tokens are set in one route without the session binding the matrix implies"
+    fixed:
+      - "noted in lane 11 as a lead; no finding because the read was inconclusive"
+    residual: "file-level matrix cannot see handlers that inherit the idiom from a wrapper"
+    reviewer: self
+
+  - phase: 5
+    verdict: pass
+    checked:
+      - "deepening pass on the top three findings of lanes 20, 21, and 27"
+      - "walked the evidence ledger for the ten highest severities"
+    found:
+      - "two findings cited line numbers that had moved by three lines"
+    fixed:
+      - "F20-1 and F27-3 rewritten with current line refs"
+    residual: "production counts could not be re-run after the read-only session closed"
+    reviewer: "second-opinion:qwen3.8:27b"
+    second_opinion_basis: "re-derived the two P1 severities and the mutating-handler count from session ev-1 and rg output before reading the lane conclusions; disagreed on F27-3 severity, resolved to P2 with the count" 
