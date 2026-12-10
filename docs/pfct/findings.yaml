@@ -294,11 +294,16 @@ findings:
   verify_cmd: '! rg -qi ''inventory-only'' RUNBOOK.md'
   expect: present
   last_verified: '2026-12-10T12:30:00Z'
-  status: open
+  status: fixed
   history:
   - date: '2026-12-10T12:30:00Z'
     status: open
     note: created at Phase 7 from lane evidence; verify_cmd pre-run this session
+  - date: '2026-12-10T18:05:00Z'
+    status: fixed
+    note: 'P-017: RUNBOOK.md Rendered review position records the inventory-only verdict,
+      the zero-route census, and the reopening trigger (web UI landing re-runs lane
+      19 at three viewports)'
   required_fix: 'RUNBOOK.md records the inventory-only rendered-review trigger: full
     rendered review only if a web UI is added, re-argued each run'
   evidence_ids:

@@ -144,11 +144,13 @@ items:
   baseline_output: ''
   blocker: null
 - id: P-015
-  status: in_progress
+  status: done
   attempts: 1
-  commit: null
-  exit_output: ''
-  quality_output: ''
+  commit: 5b240db
+  exit_output: exit=0 RUNBOOK Local gates section present; llocal-ci --doctor exit
+    0 findings []
+  quality_output: recheck F13-1/F14-1 fixed/absent; hook template contains no pipes
+    (exit codes unmasked); no repo lint/typecheck config defined
   baseline_output: suite 158 OK at P-012 close (unchanged since); llocal-ci doctor
     to run in item
   blocker: null
@@ -163,10 +165,10 @@ items:
   baseline_output: suite 155 OK at P-003 close
   blocker: null
 - id: P-017
-  status: pending
-  attempts: 0
+  status: in_progress
+  attempts: 1
   commit: null
   exit_output: ''
   quality_output: ''
-  baseline_output: ''
+  baseline_output: route census re-run this item before recording
   blocker: null

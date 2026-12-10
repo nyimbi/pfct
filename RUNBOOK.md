@@ -166,6 +166,10 @@ llocal-ci --tier fast || exit 1
 
 Hosted CI remains absent by the F-KIT-28 decision (account billing block made GitHub Actions jobs never start; a gate that never runs enforces nothing). Local invocation is the enforcement surface; this section is its record.
 
+## Rendered review position
+
+Rendered review (lane 19) is inventory-only while the kit ships no web UI: zero tsx/jsx routes measured 2026-12-10 (`find . -name '*.tsx'` and `*.jsx` outside venvs both print 0), and the shipped text artefacts carry zero hardcoded hex colours by the lane 19 token census. If a web UI lands, re-run lane 19 in full at 1440x900, 390x844, and 320px before the verdict rises above inventory-only; until then the degradation is re-argued at every run, not inherited silently.
+
 ## 7. Recovery
 
 | Symptom | Cause | Action |
