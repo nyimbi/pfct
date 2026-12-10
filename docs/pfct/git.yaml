@@ -57,3 +57,5 @@ runs:
     sha: 28e0b8b80f5205a9b4105019c87b9ce5db849aaa
   - point: item-P-014
     sha: 5517a08af9d8da4b0e01b9387f91b7f67f41b160
+  - point: item-P-007
+    sha: 47133a34272910a252b3b25e9144665873d09a3e

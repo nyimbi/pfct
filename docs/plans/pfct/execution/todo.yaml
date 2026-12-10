@@ -72,11 +72,14 @@ items:
     tests pre-fix; attempt-3 results in run.json
   blocker: null
 - id: P-007
-  status: in_progress
+  status: done
   attempts: 1
-  commit: null
-  exit_output: ''
-  quality_output: ''
+  commit: 47133a3
+  exit_output: exit=0 spike suite 14 OK; live preflight 3 ok lines (optuna import,
+    gepa feedback, lm probe) against local endpoint
+  quality_output: 'cd dspy_spike && .venv/bin/python -m unittest discover -s tests:
+    14 OK; live probe via make_lm+preflight printed all ok lines; recheck F16-1 fixed/absent;
+    no repo lint/typecheck config defined'
   baseline_output: spike suite 12 OK at P-014 close; local endpoint attempt-3 proven
     responsive
   blocker: null

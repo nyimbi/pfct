@@ -34,7 +34,7 @@ prompts: <prose | compiled(<model-family>) from $KIT/dspy_spike/results/compiled
 model: muse-ember-1.1-free via opencode-go (OpenCode session)
 routing: tier A orchestrator in-session; tier B/C sequential in-session (no subagent workers spawned in this run segment)
 prompts: prose (prompt.md read directly; pfct skill available but invocation was by prompt text)
-tokens: unmeasured (fill after Phase 10 validation)
+tokens: unmeasured (harness exposes no per-tier metering in this session; goal-level cumulative counter is not per-run spend)
 
 - bootstrap: ok (fingerprint e3b0c44298fc, 0 dirty paths at intake; ledger run opened on pfct/2026-12-10T12-11-01Z)
 - note: an external DSPy spike process is running concurrently and will write dspy_spike/results/run.json at completion, outside the write roots; if the plans fingerprint trips on that file alone, re-baseline via bootstrap and record it here.
@@ -46,3 +46,5 @@ tokens: unmeasured (fill after Phase 10 validation)
 - phase-8 pre-verification: all 21 finding verify_cmds re-run live. F18-1 failed pre-verification as drafted (tests/test_pfct_check.py:1632 already guards TECHNIQUES.md section headings, not its command examples), so the finding was narrowed to command coverage. F10-1, F10-2, F11-1, F15-1, F24-1 verify_cmds were re-derived to match their recorded-decision or pinning fixes (the originals could never clear after those fixes landed). Amendments recorded as history entries in findings.yaml; statuses unchanged.
 
 - dspy attempt-3 completed during Phase 8 (external process from intake): severity baseline val 0.9375, miprov2 1.000, gepa 0.9375; review baseline val 0.850, miprov2 0.850, gepa 0.850 (train 0.767/0.825/0.767). GEPA reflection failed adapter parsing on every iteration (LM returned bare scores), so no GEPA candidate was proposed. run.json and compiled_prompts.md committed as 7ba6503 and F-KIT-13 updated; bootstrap re-baselined the intake fingerprint over the committed tree (0 dirty paths), per the intake note anticipating exactly this write.
+
+- validation: all 17 exit_tests exit 0 post-fix; suite 145 baseline to 158 final OK; recheck 21/21 fixed/absent, zero refusals; llocal-ci tiers green; report in docs/plans/pfct/execution/report.md.
