@@ -11,16 +11,17 @@ for the placeholder case. Gate-based scoring of generated lane text is
 future work, named as a limitation in the spike README.
 """
 
-import importlib.util
 import pathlib
 import re
 import sys
 
-_HERE = pathlib.Path(__file__).resolve()
-_CHECKER_PATH = _HERE.parents[2] / "bin" / "pfct_check.py"
-_spec = importlib.util.spec_from_file_location("pfct_checker_for_spike", _CHECKER_PATH)
-checker = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(checker)
+# The kit root holds the pfct_gates package. Import the package rather than loading
+# the CLI file by path, so the spike depends on the gate library's API only.
+_KIT_ROOT = pathlib.Path(__file__).resolve().parents[2]
+if str(_KIT_ROOT) not in sys.path:
+	sys.path.insert(0, str(_KIT_ROOT))
+
+from pfct_gates.core import FINDING_AXES  # noqa: E402
 
 try:
 	from dspy.teleprompt.gepa.gepa import ScoreWithFeedback
@@ -37,7 +38,7 @@ VERDICTS = ("pass", "pass_with_notes", "fail")
 
 def validate_fixtures(severity_cases):
 	for case in severity_cases:
-		for axis, allowed in checker.FINDING_AXES.items():
+		for axis, allowed in FINDING_AXES.items():
 			assert case[axis] in allowed, f"fixture {case['finding_title']!r}: {axis}={case[axis]!r} not in {allowed}"
 		assert case["evidence_strength"] in ("measured", "reported", "inferred")
 		assert case["severity"] in SEVERITIES
