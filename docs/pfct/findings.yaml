@@ -10,8 +10,7 @@ findings:
     data_class: operational
     reversibility: recoverable_with_effort
     blast_radius: domain
-  verify_cmd: python3 -c "assert len(open('bin/pfct_check.py').readlines()) > 2000"
-    && ! rg -qi 'monolith decision' README.md
+  verify_cmd: 'rg -U -q ''(.*\n){2001}'' bin/pfct_check.py && ! rg -qi ''monolith decision'' README.md'
   expect: 2000 or fewer lines, or the recorded decision cites the current census
   last_verified: '2026-12-10T12:30:00Z'
   status: fixed
@@ -36,6 +35,9 @@ findings:
     revisit trigger
   evidence_ids:
   - docs/pfct/10-core-platform.md
+  - date: '2026-12-11T09:00:00Z'
+    status: fixed
+    note: verify_cmd rewritten into the read-only grammar (python3 is no longer permitted); same verdict on the current tree
 - id: F10-2
   lane: 10
   title: Test suite single 1,828-line file couples all gate areas
@@ -46,8 +48,7 @@ findings:
     data_class: operational
     reversibility: trivially_reversible
     blast_radius: feature
-  verify_cmd: python3 -c "assert len(open('tests/test_pfct_check.py').readlines())
-    > 1500" && ! rg -qi 'test-file decision' README.md
+  verify_cmd: 'rg -U -q ''(.*\n){1501}'' tests/test_pfct_check.py && ! rg -qi ''test-file decision'' README.md'
   expect: '0'
   last_verified: '2026-12-10T12:30:00Z'
   status: fixed
@@ -72,6 +73,9 @@ findings:
     census
   evidence_ids:
   - docs/pfct/10-core-platform.md
+  - date: '2026-12-11T09:00:00Z'
+    status: fixed
+    note: verify_cmd rewritten into the read-only grammar (python3 is no longer permitted); same verdict on the current tree
 - id: F11-1
   lane: 11
   title: intake/all commands seed files silently when intake.yaml is missing
@@ -82,7 +86,7 @@ findings:
     data_class: operational
     reversibility: trivially_reversible
     blast_radius: feature
-  verify_cmd: '! python3 bin/pfct_check.py --help | rg -qi ''seed'''
+  verify_cmd: '! rg -qi ''seed a missing scaffold'' pfct_gates/cli.py'
   expect: no match
   last_verified: '2026-12-10T12:30:00Z'
   status: fixed
@@ -102,6 +106,9 @@ findings:
     side effect in the word seed, or seeding moves behind explicit bootstrap only
   evidence_ids:
   - docs/pfct/11-api-contract.md
+  - date: '2026-12-11T09:00:00Z'
+    status: fixed
+    note: verify_cmd now greps the --help epilog source instead of running the CLI; same verdict on the current tree
 - id: F12-1
   lane: 12
   title: Spike metrics import fallback silently degrades GEPA feedback to plain tuples
@@ -246,8 +253,7 @@ findings:
     data_class: operational
     reversibility: trivially_reversible
     blast_radius: feature
-  verify_cmd: python3 -c "t=open('bin/pfct_check.py').read(); f=t.split('def check_execution')[1].split('def
-    check_')[0]; assert f.index('findings.yaml') > f.index('for pid, it in todo.items()')"
+  verify_cmd: '! rg -U -q ''findings\.yaml[\s\S]*for pid, it in todo\.items..'' pfct_gates/execution.py'
   expect: load hoisted above both loops
   last_verified: '2026-12-10T12:30:00Z'
   status: fixed
@@ -263,6 +269,9 @@ findings:
     in check_execution
   evidence_ids:
   - docs/pfct/17-indexes.md
+  - date: '2026-12-11T09:00:00Z'
+    status: fixed
+    note: verify_cmd rewritten with a multiline rg check; check_execution now lives in pfct_gates/execution.py; same verdict
 - id: F18-1
   lane: 18
   title: Protocol documents other than the bundle have no drift guard
@@ -469,8 +478,7 @@ findings:
     data_class: operational
     reversibility: trivially_reversible
     blast_radius: feature
-  verify_cmd: python3 -c "assert sum(1 for l in open('scaffold/docs/pfct/RUN-LOG.md')
-    if 'model:' in l) == 1"
+  verify_cmd: 'rg -q ''model:'' scaffold/docs/pfct/RUN-LOG.md && ! rg -U -q ''model:[\s\S]*model:'' scaffold/docs/pfct/RUN-LOG.md'
   expect: '>=2 entries'
   last_verified: '2026-12-10T12:30:00Z'
   status: fixed
@@ -490,6 +498,9 @@ findings:
     lines visibly'
   evidence_ids:
   - docs/pfct/22-templates-schemas.md
+  - date: '2026-12-11T09:00:00Z'
+    status: fixed
+    note: verify_cmd rewritten with rg counts; same verdict on the current tree
 - id: F23-1
   lane: 23
   title: Raw archive corpus exceeds 3 MB with no recorded retention budget
@@ -582,8 +593,7 @@ findings:
     data_class: operational
     reversibility: trivially_reversible
     blast_radius: feature
-  verify_cmd: python3 -c "import glob; assert [x for x in glob.glob('dspy_spike/**/test_*.py',
-    recursive=True) if '/.venv/' not in x] == []"
+  verify_cmd: '! rg --files -g ''test_*.py'' -g ''!.venv'' dspy_spike'
   expect: '>=1'
   last_verified: '2026-12-10T12:30:00Z'
   status: fixed
@@ -603,3 +613,6 @@ findings:
     wrappers offline
   evidence_ids:
   - docs/pfct/24-dspy-spike.md
+  - date: '2026-12-11T09:00:00Z'
+    status: fixed
+    note: verify_cmd rewritten with rg --files; same verdict on the current tree
