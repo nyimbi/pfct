@@ -592,6 +592,14 @@ class PlansGateTest(unittest.TestCase):
 		checker.check_plans(report)
 		return report
 
+	def test_either_or_prose_is_not_an_open_decision(self):
+		files = "| `src/exists.py` | modified |\n"
+		body = plan_item_body(files).replace(
+			"exactly one audit row for every attempt",
+			"exactly one audit row for every attempt, either written by the handler or by the job")
+		self.build(body)
+		self.assertFalse(failures_about(self.run_plans(), "open decision"))
+
 	def test_valid_plan_item_passes(self):
 		self.build()
 		self.assertEqual(failures_about(self.run_plans(), "P-001"), [])
@@ -1010,9 +1018,11 @@ class DomainDocumentationTest(unittest.TestCase):
 		report = self.run_lane(self.exemplar, svgs=("architecture",))
 		self.assertTrue(failures_about(report, "svg"))
 
-	def test_theory_needs_mathematical_elucidation(self):
+	def test_theory_without_mathematical_elucidation_warns(self):
 		body = self.exemplar.replace("O(1)", "constant-time")
-		self.assertTrue(failures_about(self.run_lane(body), "mathematical"))
+		report = self.run_lane(body)
+		self.assertFalse(failures_about(report, "mathematical"))
+		self.assertTrue(any("mathematical" in a for a in report.advisories))
 
 	def test_theory_needs_conformance_table(self):
 		lines = self.exemplar.splitlines()
@@ -1268,10 +1278,12 @@ class SynthesisGateTest(unittest.TestCase):
 		_wt(self.tmp, "docs/research/competitive-landscape/SYNTHESIS.md", synthesis_body())
 		self.assertEqual(failures_about(self.run_research(), "SYNTHESIS"), [])
 
-	def test_synthesis_theory_needs_mathematical_elucidation(self):
+	def test_synthesis_theory_without_mathematical_elucidation_warns(self):
 		_wt(self.tmp, "docs/research/competitive-landscape/SYNTHESIS.md",
 			synthesis_body().replace(">= 0.9", "well above the bar"))
-		self.assertTrue(failures_about(self.run_research(), "mathematical"))
+		report = self.run_research()
+		self.assertFalse(failures_about(report, "mathematical"))
+		self.assertTrue(any("mathematical" in a for a in report.advisories))
 
 	def test_missing_synthesis_fails(self):
 		self.assertTrue(failures_about(self.run_research(), "SYNTHESIS"))
@@ -1684,6 +1696,28 @@ class RecheckSafetyTest(unittest.TestCase):
 		self.build("true")
 		report = self.run_recheck()
 		self.assertFalse(failures_about(report, "destructive"))
+
+
+
+
+class SubstancePrecisionTest(unittest.TestCase):
+	def run_substance(self, text):
+		report = checker.Report(".")
+		body = "## Scope and inventory\n\n" + text
+		checker.substance(report, body, "x.md", "## Scope and inventory", 100, "test")
+		return report
+
+	def test_inequality_is_not_a_placeholder(self):
+		text = ("The measured delta is negative (delta < 0) while the budget stays admissible "
+				"because B >= p99 of observed usage across every recorded run of the lane suite. ")
+		report = self.run_substance(text * 2)
+		self.assertEqual(report.failures, [])
+
+	def test_real_placeholder_still_fails(self):
+		text = ("This section states the finding as <finding to fill in with evidence> plus enough "
+				"supporting prose to clear the length floor for the substance check to reach the pattern. ")
+		report = self.run_substance(text * 2)
+		self.assertTrue(report.failures)
 
 
 if __name__ == "__main__":

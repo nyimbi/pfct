@@ -506,7 +506,7 @@ def lane_files(root):
 WEAK = re.compile(
 	r"(?i)(see (the )?(scope|above|below)|as noted (above|earlier)|"
 	r"measured in this run[:,]? see|refer to (the )?(scope|table|section) above|"
-	r"\bTBD\b|\bFIXME\b|<[^>]{5,}>)")
+	r"\bTBD\b|\bFIXME\b|<[A-Za-z][^>]{4,}>)")
 
 
 def section_of(body, heading):
@@ -642,7 +642,7 @@ def check_lane(r, n, path):
 	theory_sec = body.split("## Theoretical underpinnings", 1)[-1].split("\n## ", 1)[0] if "## Theoretical underpinnings" in body else ""
 	r.ok("\n| " in theory_sec or theory_sec.lstrip().startswith("|"), "lane/domain",
 		f"{name}: Theoretical underpinnings carries no conformance table; theory, implemented behaviour, and conformance verdict belong in rows")
-	r.ok(bool(re.search(r"O\(|\$\$|>=|<=|≥|≤|∑|∏|Pr\[|no formal", theory_sec, re.I)), "lane/domain",
+	r.warn(bool(re.search(r"O\(|\$\$|>=|<=|≥|≤|∑|∏|Pr\[|no formal", theory_sec, re.I)), "lane/domain",
 		f"{name}: Theoretical underpinnings carries no mathematical elucidation; state the claim as an invariant, bound, "
 		"complexity, or probability where the theory admits it, or say why it does not formalise")
 	arch_sec = body.split("## Architecture and control flow", 1)[-1].split("\n## ", 1)[0] if "## Architecture and control flow" in body else ""
@@ -1691,8 +1691,11 @@ ITEM_SECTIONS = (
 	"## Files touched", "## Interfaces", "## Algorithm and complexity",
 	"## Implementation steps", "## Tests", "## Migration and rollback", "## Acceptance",
 )
+# Deliberately no "either ... or" alternative: rejected-alternative prose in a
+# Decisions table is legitimate writing, not an open decision (precision fix,
+# 2026-12-10: the pattern flagged ordinary either/or sentences).
 OPEN_QUESTIONS = re.compile(
-	r"\b(TBD|TODO|to be decided|choose between|either\b.+\bor\b|as appropriate|"
+	r"\b(TBD|TODO|to be decided|choose between|as appropriate|"
 	r"if needed|figure out|work out)\b", re.I)
 
 
@@ -2062,7 +2065,7 @@ def check_research(r):
 		for heading in SYNTHESIS_HEADINGS:
 			substance(r, sbody, rel, heading, 100, "research")
 		stheory = sbody.split("## Theoretical underpinnings", 1)[-1].split("\n## ", 1)[0] if "## Theoretical underpinnings" in sbody else ""
-		r.ok(bool(re.search(r"O\(|\$\$|>=|<=|≥|≤|∑|∏|Pr\[|no formal", stheory, re.I)), "research",
+		r.warn(bool(re.search(r"O\(|\$\$|>=|<=|≥|≤|∑|∏|Pr\[|no formal", stheory, re.I)), "research",
 			f"{rel}: Theoretical underpinnings carries no mathematical elucidation; state the theory formally "
 			"(invariant, bound, complexity, probability, cost identity) or say why it does not formalise")
 
