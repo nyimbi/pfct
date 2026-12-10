@@ -2,4 +2,6 @@ schema_version: 1
 runs:
 - run_id: 2026-12-10T12-11-01Z
   branch: pfct/2026-12-10T12-11-01Z
-  commits: []
+  commits:
+  - point: intake
+    sha: 52c6078d787bd0ac1c94f7cb981760054fd3ed44

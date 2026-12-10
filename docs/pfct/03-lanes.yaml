@@ -1,0 +1,54 @@
+schema_version: 1
+cross_cutting: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+domain:
+  "20":
+    filename: 20-gate-engine.md
+    domains: [gate-engine]
+    risk_score: 70
+    sensitivity: 30
+    user_impact: 20
+    mutation_weight: 10
+    liveness_weight: 10
+    coverage: deep
+    rationale: "sensitivity 30: checker handles credential-shaped patterns and pass-entry names (sensitive class); user_impact 20: J-2 verify job enters here; mutation 10: 2 mutating files; liveness 10: no prod DB, degraded-provisional by rule"
+  "21":
+    filename: 21-protocol-docs.md
+    domains: [protocol-docs]
+    risk_score: 50
+    sensitivity: 20
+    user_impact: 20
+    mutation_weight: 0
+    liveness_weight: 10
+    coverage: standard
+    rationale: "sensitivity 20 operational (documents only, no personal data); user_impact 20: J-1/J-2 prompt bundle entries; mutation 0: no executable files; liveness 10 provisional"
+  "22":
+    filename: 22-templates-schemas.md
+    domains: [templates-schemas]
+    risk_score: 40
+    sensitivity: 20
+    user_impact: 10
+    mutation_weight: 0
+    liveness_weight: 10
+    coverage: standard
+    rationale: "sensitivity 20 operational; user_impact 10 supporting J-2/J-3 via scaffold and shapes; mutation 0; liveness 10 provisional"
+  "23":
+    filename: 23-research-archive.md
+    domains: [research-archive]
+    risk_score: 50
+    sensitivity: 30
+    user_impact: 10
+    mutation_weight: 0
+    liveness_weight: 10
+    coverage: standard
+    rationale: "sensitivity 30: raw archives contain vendor credential-shaped strings (handled sensitive); user_impact 10 supporting; mutation 0 authored-code files; liveness 10 provisional"
+  "24":
+    filename: 24-dspy-spike.md
+    domains: [dspy-spike]
+    risk_score: 50
+    sensitivity: 20
+    user_impact: 10
+    mutation_weight: 10
+    liveness_weight: 10
+    coverage: standard
+    rationale: "sensitivity 20 operational (model endpoints, env API key names only); user_impact 10 supporting J-2 via compiled prompts; mutation 10: run_spike.py writes results; liveness 10 provisional (optimizer run in flight at intake, U-02)"
+deferred: []

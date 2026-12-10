@@ -1,0 +1,33 @@
+schema_version: 1
+domain_count: 5
+domains:
+  gate-engine:
+    mutating: 2
+    csrf: 0
+    rls: 0
+    broad: 0
+    ddl: 0
+  protocol-docs:
+    mutating: 0
+    csrf: 0
+    rls: 0
+    broad: 0
+    ddl: 0
+  templates-schemas:
+    mutating: 0
+    csrf: 0
+    rls: 0
+    broad: 0
+    ddl: 0
+  research-archive:
+    mutating: 0
+    csrf: 0
+    rls: 0
+    broad: 0
+    ddl: 0
+  dspy-spike:
+    mutating: 1
+    csrf: 0
+    rls: 0
+    broad: 0
+    ddl: 0
