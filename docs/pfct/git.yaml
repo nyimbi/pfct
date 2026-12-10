@@ -5,3 +5,5 @@ runs:
   commits:
   - point: intake
     sha: 52c6078d787bd0ac1c94f7cb981760054fd3ed44
+  - point: phase-1
+    sha: f918509968004dfd005a8fb0206b371b7737f728
