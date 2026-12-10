@@ -404,7 +404,7 @@ findings:
     len(set(re.findall(r'schemas/[a-z0-9._-]+', t))) < 28"
   expect: '28'
   last_verified: '2026-12-10T12:30:00Z'
-  status: open
+  status: fixed
   history:
   - date: '2026-12-10T12:30:00Z'
     status: open
@@ -413,6 +413,10 @@ findings:
     status: open
     note: verify_cmd rewritten substitution-free by P-001 so the allowlist executor
       can run it; assertion unchanged
+  - date: '2026-12-10T17:20:00Z'
+    status: fixed
+    note: 'P-005: SchemaSmokeTest loads every schemas/ example (28 files, parse plus
+      heading checks, count floor)'
   required_fix: tests/test_pfct_check.py gains a schema-smoke test loading every schemas/*.yaml
     and heading-checking schemas/*.md
   evidence_ids:

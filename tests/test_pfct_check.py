@@ -1575,6 +1575,25 @@ class BootstrapIdentityTest(unittest.TestCase):
 
 
 
+class SchemaSmokeTest(unittest.TestCase):
+	def test_every_schema_example_loads(self):
+		root = os.path.join(KIT, "schemas")
+		files = sorted(f for f in os.listdir(root) if os.path.isfile(os.path.join(root, f)))
+		self.assertGreaterEqual(len(files), 28)
+		for name in files:
+			path = os.path.join(root, name)
+			if name.endswith((".yaml", ".yml")):
+				with open(path) as fh:
+					first = fh.readline()
+					fh.seek(0)
+					data = yaml.safe_load(fh)
+				self.assertTrue(data is None or isinstance(data, (dict, list)), name)
+			elif name.endswith(".md"):
+				with open(path) as fh:
+					headings = [l for l in fh.read().splitlines() if l.startswith("## ")]
+				self.assertGreaterEqual(len(headings), 2, name)
+
+
 class PromptBundleTest(unittest.TestCase):
 	"""The prompt bundle (prompt.md + PROMPTS.md + AGENTS.md) must not contradict the gates."""
 

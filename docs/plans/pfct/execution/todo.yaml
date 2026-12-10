@@ -37,20 +37,22 @@ items:
   baseline_output: suite 155 OK at P-013 close; census re-run this item
   blocker: null
 - id: P-004
+  status: done
+  attempts: 1
+  commit: 482fda4
+  exit_output: 'exit=0 tokens line present and model: count 2 in scaffold RUN-LOG;
+    PromptBundleTest 15 OK'
+  quality_output: verify gate 8 checks ok; recheck F21-1/F22-2 fixed/absent; no repo
+    lint/typecheck config defined
+  baseline_output: suite 155 OK at P-016 close
+  blocker: null
+- id: P-005
   status: in_progress
   attempts: 1
   commit: null
   exit_output: ''
   quality_output: ''
-  baseline_output: suite 155 OK at P-016 close
-  blocker: null
-- id: P-005
-  status: pending
-  attempts: 0
-  commit: null
-  exit_output: ''
-  quality_output: ''
-  baseline_output: ''
+  baseline_output: suite 155 OK at P-004 close; schemas census 28 files
   blocker: null
 - id: P-006
   status: pending
