@@ -14,7 +14,7 @@ findings:
     && ! rg -qi 'monolith decision' README.md
   expect: 2000 or fewer lines, or the recorded decision cites the current census
   last_verified: '2026-12-10T12:30:00Z'
-  status: open
+  status: fixed
   history:
   - date: '2026-12-10T12:30:00Z'
     status: open
@@ -27,6 +27,10 @@ findings:
     status: open
     note: verify_cmd rewritten substitution-free by P-001 so the allowlist executor
       can run it; assertion unchanged
+  - date: '2026-12-10T16:55:00Z'
+    status: fixed
+    note: 'P-003: monolith decision recorded in README.md Decisions row 50 with 2026-12-10
+      census (2,872 lines) and numeric revisit triggers'
   required_fix: bin/pfct_check.py split into gate modules behind the same CLI, or
     a monolith decision recorded in README.md Decisions with the size census and a
     revisit trigger
