@@ -45,7 +45,7 @@ This step decides whether the run builds the right thing, so it gets real depth.
 2. what the domain requires: standards, regulation, and the failures that taught the field;
 3. what the best products do, job by job, from their own documentation and their users' reviews;
 4. what this product does today, measured by running it, not by reading its README;
-5. what should exist that no product offers yet: unaddressed pains and their workarounds, techniques from research and adjacent domains, and what new technology now makes possible.
+5. what should exist that no product offers yet, per domain, from a pool of 40 or more candidates each: unaddressed pains and their workarounds, techniques from research and adjacent domains, and what new technology now makes possible.
 
 Use `$KIT/INTAKE.md` for stack detection and credential discovery (never print a secret), and `$KIT/DISSECTION.md` to cut the repository into domains. Archive every source under `$REPO/docs/research/` (`$KIT/RESEARCH.md`). Keep what you observed apart from what you inferred, and argue against your own main conclusions before you move on.
 
@@ -55,7 +55,8 @@ First do the product work, following `$KIT/prompts/product.md`, as the best prod
 
 Then write `target.yaml`:
 
-- **Jobs.** The jobs this run will deliver, as scoped in the catalog. The catalog holds everything users need; the target holds what this run commits to, and the run is not done until every job in it is better than its benchmark, so scope it to what can be made excellent. Three kinds, and the target needs all three: jobs the product does today and must do better, jobs competitors do that this product lacks, and new capabilities that no product offers yet. The third kind is where the product becomes better than the state of the art rather than equal to it. Use `$KIT/USERS.md` for evidence about users.
+- **Domains.** The product cut into domains, components or modules (`$KIT/DISSECTION.md`).
+- **Jobs.** The jobs this run will deliver, as scoped in the catalog, each with its `kind` and `domain`. Every domain gets at least 20 brand-new, high-value capabilities that no product offers and that do not overlap one another; `score` counts them per domain, and the foundation reviewer rejects padding. The catalog holds everything users need; the target holds what this run commits to, and the run is not done until every job in it is better than its benchmark. Three kinds, and the target needs all three: jobs the product does today and must do better, jobs competitors do that this product lacks, and new capabilities that no product offers yet. The third kind is where the product becomes better than the state of the art rather than equal to it. Use `$KIT/USERS.md` for evidence about users.
 - **Benchmark.** For each job, the best existing product at it, what it does, and an archived source. For a new capability, the benchmark is how people cope today: the spreadsheet, the script, the manual process, with evidence of what it costs them.
 - **Edge.** For each job, what ours will do that the benchmark cannot.
 - **Pain.** The precise problem the product solves: who has it, the moment it bites, what it costs, and a sentence a user actually said, with an archived source.

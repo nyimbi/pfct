@@ -13,6 +13,7 @@ import yaml
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from pfct_gates.core import Report
+from pfct_gates import score as score_module
 from pfct_gates.score import check_score
 
 
@@ -32,6 +33,9 @@ class ScoreTest(unittest.TestCase):
 		self.touch("docs/benchmark.md")
 		self.touch("app.py")
 		self.proven = True
+		self.target_extra = {}
+		self.addCleanup(setattr, score_module, "MIN_NEW", score_module.MIN_NEW)
+		score_module.MIN_NEW = 1
 		self.git("init", "-q")
 		self.git("add", ".")
 		self.git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "base")
@@ -46,6 +50,8 @@ class ScoreTest(unittest.TestCase):
 			"job": "find why a batch failed",
 			"benchmark": {"product": "Rival", "does": "two clicks", "source": "docs/benchmark.md"},
 			"edge": "links the calibration in force",
+			"kind": "new",
+			"domain": "batches",
 			"checks": ["C-1"],
 		}
 		self.review = {
@@ -77,7 +83,8 @@ class ScoreTest(unittest.TestCase):
 			with open(os.path.join(self.root, "docs", "pfct", "probe-ledger.json"), "w", encoding="utf-8") as fh:
 				json.dump(ledger, fh)
 			self.proven = False
-		self.dump("target.yaml", {"product": "p", "ui": ui, "landing": landing, "jobs": [self.job]})
+		target = {"product": "p", "ui": ui, "landing": landing, "domains": [{"id": "batches", "name": "batch disposition"}], "jobs": [self.job]}
+		self.dump("target.yaml", {**target, **self.target_extra})
 		if self.review is not None:
 			self.dump("review.yaml", self.review)
 		report = Report(self.root)
@@ -186,6 +193,38 @@ class ScoreTest(unittest.TestCase):
 		report, _ = self.score()
 		self.assertEqual(report.failures, [])
 
+	def test_a_run_must_deliver_the_floor_of_new_capabilities(self):
+		self.touch("built")
+		score_module.MIN_NEW = 2
+		self.assert_fails_with("domain batches has 1 new capabilities; this run must deliver at least 2")
+		score_module.MIN_NEW = 1
+		self.job["kind"] = "improve"
+		self.assert_fails_with("has 0 new capabilities")
+
+	def test_the_floor_applies_to_every_domain(self):
+		self.touch("built")
+		self.target_extra = {"domains": [{"id": "batches", "name": "b"}, {"id": "lines", "name": "l"}]}
+		self.assert_fails_with("domain lines has 0 new capabilities")
+		self.job["domain"] = "elsewhere"
+		self.assert_fails_with("J-01 names no domain")
+		self.target_extra = {"domains": []}
+		self.assert_fails_with("lists no domains")
+
+	def test_every_job_says_what_kind_it_is(self):
+		self.touch("built")
+		self.job["kind"] = "sideways"
+		self.assert_fails_with("kind (improve, gap, new)")
+
+	def test_the_target_can_raise_the_floor_but_not_lower_it(self):
+		self.touch("built")
+		self.target_extra = {"min_new": 3}
+		self.assert_fails_with("at least 3")
+		self.target_extra = {"min_new": 0}
+		report, _ = self.score()
+		self.assertEqual(report.failures, [])
+		score_module.MIN_NEW = 2
+		self.assert_fails_with("at least 2")
+
 	def test_people_get_a_catalog_and_a_synthesis(self):
 		self.touch("built")
 		os.remove(os.path.join(self.root, "docs", "pfct", "changes.md"))
@@ -252,7 +291,7 @@ class ScoreTest(unittest.TestCase):
 		report = Report(self.root)
 		with contextlib.redirect_stdout(io.StringIO()):
 			check_score(report)
-		judged = ("not yet", "added checks", "never been seen to fail")
+		judged = ("not yet", "added checks", "never been seen to fail", "new capabilities; this run must deliver")
 		structural = [f for f in report.failures if not any(j in f for j in judged)]
 		self.assertEqual(structural, [])
 

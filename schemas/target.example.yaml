@@ -1,5 +1,10 @@
 # docs/pfct/target.yaml: what "much better" means for this product.
 product: AVIS, automated visual inspection for manufacturing lines
+min_new: 20  # optional: raise the per-domain floor of capabilities no product offers yet; it cannot go below 20
+
+domains:  # from $KIT/DISSECTION.md; every domain gets at least min_new new capabilities
+  - {id: disposition, name: batch disposition and release}
+  - {id: analytics, name: defect analytics and root cause}
 ui: true  # true when users meet the product through a screen; then the review also judges how each job looks (set screen: false on a job that has none)
 landing: true  # true when people discover, choose or buy the product through a page; then the review judges that page
 
@@ -12,6 +17,8 @@ pain:
 
 jobs:
   - id: J-01
+    domain: disposition
+    kind: improve  # improve (does it today, must do it better), gap (competitors do it, we do not), or new (no product does it)
     who: quality manager
     job: find out why a batch failed inspection, and whether to release, rework or scrap it
     benchmark:
@@ -22,6 +29,8 @@ jobs:
     checks: [C-J01]  # executed evidence that a user can do the job; how well is judged in review.yaml
 
   - id: J-02
+    domain: analytics
+    kind: new
     who: quality manager
     job: know which process change caused a rise in defects, before the next shift
     benchmark:  # no product does this; the benchmark is how people cope today

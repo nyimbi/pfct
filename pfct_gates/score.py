@@ -20,6 +20,10 @@ from pfct_gates.core import P, load_yaml, require_yaml
 from pfct_gates.probe import check_probe
 
 JOB_FIELDS = ("id", "who", "job", "edge")
+JOB_KINDS = ("improve", "gap", "new")
+# The owner's floor: in every domain, a run delivers at least this many high-value
+# capabilities no product offers yet. target.yaml may raise it with min_new; never lower it.
+MIN_NEW = 20
 BENCHMARK_FIELDS = ("product", "does", "source")
 
 
@@ -31,8 +35,8 @@ def _jobs(r, target, results):
 	"""Validate each job and return the well-formed ones."""
 	jobs = []
 	for job in (target or {}).get("jobs") or []:
-		valid = _filled(job, JOB_FIELDS) and isinstance(job.get("checks"), list)
-		if not r.ok(valid, "score", f"job needs id, who, job, edge and checks: {job!r}"):
+		valid = _filled(job, JOB_FIELDS) and isinstance(job.get("checks"), list) and job.get("kind") in JOB_KINDS
+		if not r.ok(valid, "score", f"job needs id, who, job, edge, checks and kind ({', '.join(JOB_KINDS)}): {job!r}"):
 			continue
 		jid, bench = job["id"], job.get("benchmark")
 		if r.ok(_filled(bench, BENCHMARK_FIELDS), "score", f"{jid} needs a benchmark with product, does and source"):
@@ -138,6 +142,17 @@ def check_score(r):
 	jobs = _jobs(r, target, results)
 	if not r.ok(bool(jobs), "score", "target.yaml lists no valid jobs"):
 		return
+	floor = max(MIN_NEW, int(target.get("min_new") or 0))
+	domains = [d.get("id") for d in target.get("domains") or [] if isinstance(d, dict) and _filled(d, ("id", "name"))]
+	if not r.ok(bool(domains), "score", "target.yaml lists no domains (id and name): cut the product into domains, components or modules first"):
+		return
+	for job in jobs:
+		r.ok(job.get("domain") in domains, "score", f"{job['id']} names no domain from target.yaml: {job.get('domain')!r}")
+	new = [j for j in jobs if j["kind"] == "new"]
+	for domain in domains:
+		count = sum(j.get("domain") == domain for j in new)
+		r.ok(count >= floor, "score",
+			f"domain {domain} has {count} new capabilities; this run must deliver at least {floor} that no product offers yet")
 	r.ok(any(v["dimension"] == "correctness" for v in results.values()), "score", "no correctness check exists")
 	for cid, result in sorted(results.items()):
 		if result["result"] == "pass":
@@ -147,6 +162,9 @@ def check_score(r):
 	def working(job, key):
 		return bool(job["checks"]) and all(results.get(c, {}).get(key) == "pass" for c in job["checks"])
 
+	for domain in domains:
+		mine = [j for j in new if j.get("domain") == domain]
+		print(f"new in {domain:<12} {sum(working(j, 'result') for j in mine)}/{len(mine)} working (floor {floor})")
 	now = sum(working(j, "result") for j in jobs)
 	before = sum(working(j, "baseline") for j in jobs)
 	print(f"jobs working  {now}/{len(jobs)} (baseline {before}/{len(jobs)})")

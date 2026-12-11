@@ -29,7 +29,9 @@ You do not have the builder's reasoning, and you should not ask for it. Judge wh
 
 **4. Judge the architecture.** Read the code. Would the next ten features users need be easy to add, by someone new to the codebase? Look for concepts with no owner or two owners, logic in the wrong layer, and failure handling that hides failures.
 
-**5. Look for what is missing.** Which jobs would a user of this domain need that `target.yaml` does not list? What would make a buyer choose the benchmark over us? And what could this product do that no product does yet: a pain you saw users work around while you used it, or something its own data or new technology makes possible? Add the ones with evidence behind them as checks.
+**5. Judge the new capabilities.** Use each one as its user would. Does it deliver the value its catalog entry promised, or is it a thin version that would let the count pass? A thin one is a defect: add a check for what it is missing.
+
+**6. Look for what is missing.** Which jobs would a user of this domain need that `target.yaml` does not list? What would make a buyer choose the benchmark over us? And what could this product do that no product does yet: a pain you saw users work around while you used it, or something its own data or new technology makes possible? Add the ones with evidence behind them as checks.
 
 ## What you write
 

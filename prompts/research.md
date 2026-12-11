@@ -19,7 +19,11 @@ Five questions, each answered from its own evidence:
 
    For each candidate, say whose pain it removes, what they do today instead, the evidence that they would value it, and why no one has built it (too hard until recently, outside competitors' business model, or simply unnoticed). Keep the ones with evidence of real pain; drop the ones that are only clever.
 
+   Do this for every domain, component and module in `target.yaml`'s `domains`, separately, because each must end the run with at least 20 new high-value capabilities of its own. Generate a pool of at least 40 candidates per domain before choosing, from all five sources above, so the 20 chosen are the best of many rather than the first that came to mind. Record the whole pool, including the rejected candidates and why they lost.
+
 ## How to research
+
+Research is broad as well as deep. Where your harness can run agents in parallel, give each question, and each domain's search for new capabilities, its own researcher with its own context, then synthesise their findings yourself. Each researcher gets this brief and the question; none gets your conclusions.
 
 Follow `$KIT/DEEP-RESEARCH.md` for depth and `$KIT/CAPABILITY.md` for listing what a product in this domain could do. The essentials:
 
@@ -27,6 +31,7 @@ Follow `$KIT/DEEP-RESEARCH.md` for depth and `$KIT/CAPABILITY.md` for listing wh
 - **List capabilities before reading the code.** Build the list of what this kind of product should do from standards, competitors, research literature and failure records first. Reading the code first anchors you to what exists.
 - **Prefer primary sources.** A user's own complaint beats an article about user complaints. A product's documentation beats a comparison written by its rival. A standard beats a blog summarising it. Treat vendor marketing, SEO listicles and AI-written pages as leads to verify, never as evidence.
 - **Corroborate what matters.** Any claim that would change a job, a benchmark or the pain needs at least two independent sources. Note where sources disagree, and why.
+- **Date everything.** Record when each source was published and when you read it. Market, product and pricing facts older than two years are leads to re-check, not evidence.
 - **Quantify.** Numbers with units, dates and sources wherever a number exists: how often the pain occurs, what it costs, what products charge, how many users they have.
 - **Archive everything you rely on**, per `$KIT/RESEARCH.md`, so a reviewer can check every claim without the web.
 - **Capture each benchmark doing each job.** Screenshots or a recording of the benchmark product doing the job, from a trial account, a public demo, product documentation or a vendor video. The reviewer compares ours with these, so without them there is no comparison. Where none can be had, say so, and say what the comparison will rest on instead.

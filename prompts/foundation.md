@@ -23,6 +23,10 @@ You do not have the researcher's reasoning beyond what they wrote. Judge the evi
 
 **Is the edge real?** Could the benchmark copy it quickly? Does any user evidence say they want it?
 
+**Are the new capabilities real, valuable and distinct?** Each domain must have at least 20. For each one, check that no benchmark already offers it, that the evidence shows users would value it, and that it does not overlap another capability in any domain. Name every one that is padding, a rename of an existing feature, a duplicate, or clever without evidence of pain; each one you name must be replaced or removed before the verdict can be `sound`. Then check what the pool of candidates left out: is a stronger candidate among the rejected ones?
+
+**Is the product management sound?** Is the positioning sharp, is the north star a measure of user value rather than activity, does every feature's metric move one of its inputs, and are the assumptions named with a way to test them?
+
 **Is it ambitious enough?** A target that only reaches parity with competitors produces a product nobody needs to switch to. Does it include new capabilities that no product offers, grounded in real pain? Look for ones the researcher missed: an unaddressed workaround in the sources, a technique from research or an adjacent field, something new technology makes possible. Equally, cut new capabilities that rest on cleverness rather than evidence of pain.
 
 **Is the research sound?** Are important claims corroborated by independent sources? Are vendor claims treated as claims? Are inferences labelled? What did the researcher fail to look for?

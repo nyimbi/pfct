@@ -15,12 +15,12 @@ invariants:
   - {id: C-J01, dimension: coverage, severity: P1, statement: a manager can record a batch decision, run: sh tests/check_job.sh}
   - {id: S-001, dimension: correctness, severity: P0, statement: unknown batches are refused, run: "python3 -c 'import app'"}
 EOF
-cat > docs/pfct/target.yaml <<'EOF'
-product: p
-ui: true
-jobs:
-  - {id: J-01, who: manager, job: decide a batch, edge: shows calibration, checks: [C-J01], benchmark: {product: Rival, does: two clicks, source: docs/research/rival.md}}
-EOF
+printf 'product: p\nui: true\ndomains:\n  - {id: batches, name: batch disposition}\njobs:\n' > docs/pfct/target.yaml
+JOBS=""
+for i in $(seq -w 1 20); do
+  echo "  - {id: J-$i, kind: new, domain: batches, who: manager, job: job $i, edge: e, checks: [C-J01], benchmark: {product: Rival, does: d, source: docs/research/rival.md}}" >> docs/pfct/target.yaml
+  [ "$i" = 01 ] || JOBS="$JOBS, J-$i: *v"
+done
 g add .; g commit -m base
 score "1 baseline, before any work"
 # foundation and plan reviews, catalog and synthesis
@@ -38,7 +38,7 @@ score "3 built, not yet judged"
 H=$(git rev-parse HEAD)
 cat >> docs/pfct/review.yaml <<EOF
 rounds:
-  - {reviewer: fresh, commit: $H, added_checks: [], architecture: {verdict: sound, why: ok}, jobs: {J-01: {use: ours, look: theirs, why: grid uses three greys}}}
+  - {reviewer: fresh, commit: $H, added_checks: [], architecture: {verdict: sound, why: ok}, jobs: {J-01: &v1 {use: ours, look: theirs, why: grid uses three greys}$(echo "$JOBS" | sed s/\*v/*v1/g)}}
 EOF
 g add .; g commit -m judge1
 score "4 judged: better to use, not yet better looking"
@@ -52,7 +52,7 @@ score "5 shortcut: product changed and verdict edited, no new review"
 # honest new review of the current commit
 H=$(git rev-parse HEAD)
 cat >> docs/pfct/review.yaml <<EOF
-  - {reviewer: fresh, commit: $H, added_checks: [], architecture: {verdict: sound, why: ok}, jobs: {J-01: {use: ours, look: ours, why: calmer, two steps}}}
+  - {reviewer: fresh, commit: $H, added_checks: [], architecture: {verdict: sound, why: ok}, jobs: {J-01: &v2 {use: ours, look: ours, why: calmer, two steps}$(echo "$JOBS" | sed s/\*v/*v2/g)}}
 EOF
 g add .; g commit -m judge2
 score "6 fresh review of the current code prefers ours"
@@ -74,7 +74,7 @@ python3 -c "
 p='docs/pfct/review.yaml'; s=open(p).read(); open(p,'w').write(s.replace('look: ours','look: theirs',1))"
 H=$(git rev-parse HEAD)
 cat >> docs/pfct/review.yaml <<EOF
-  - {reviewer: fresh, commit: $H, added_checks: [], architecture: {verdict: sound, why: ok}, jobs: {J-01: {use: ours, look: ours, why: calmer, two steps}}}
+  - {reviewer: fresh, commit: $H, added_checks: [], architecture: {verdict: sound, why: ok}, jobs: {J-01: &v3 {use: ours, look: ours, why: calmer, two steps}$(echo "$JOBS" | sed s/\*v/*v3/g)}}
 EOF
 cp app.py app.bak; echo "def decide(b): return None" > app.py
 python3 $K/bin/pfct_check.py --root . score > /dev/null 2>&1; mv app.bak app.py

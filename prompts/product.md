@@ -2,6 +2,15 @@
 
 Use this in step 2, after the research and before writing `target.yaml`. Research tells you what is true about users and the market. This step decides what the product should be: which jobs it serves, how well, for whom, in what order, and how anyone will know it worked. Do it as the best product manager and technical product manager in this domain would.
 
+## 0. Frame the product
+
+Before the detail, decide the frame every later choice is tested against:
+
+- **Positioning.** For whom, against what alternative, the one thing we do that it cannot, and why they should believe it.
+- **North star.** The one measure that rises only when users get more of the value the product exists for, with the few input metrics that drive it (a metric tree). Every feature's success metric should move one of the inputs.
+- **Business model.** Who pays, for what, on what basis, and how that aligns with the value users get (`prompts/landing.md` on mechanism design).
+- **Assumptions.** The beliefs this plan rests on that the evidence has not settled, each with how it will be tested and what would change if it is wrong.
+
 ## 1. Segment the users
 
 Group users by the job they are trying to get done and the circumstances they do it in, not by demographics. A plant supervisor on a night shift and a quality engineer preparing an audit may use the same screen for different jobs under different pressure. For each segment: who they are, how many there are, what they are paid to achieve, what they are blamed for, and who decides to buy.
@@ -26,19 +35,33 @@ For each underserved outcome, consider several ways to serve it, including chang
 - **Product view.** The job, outcomes and pains it serves; the segment; the user story at the step where it helps; acceptance criteria a user would recognise; the success metric and its target (adoption, time saved, errors avoided); and what it deliberately does not do.
 - **Technical view.** The interfaces and data it needs or changes; the non-functional requirements (speed, scale, availability, security, privacy, accessibility, offline behaviour); its dependencies on other features or services; how it ships safely (feature flag, migration, staged rollout); what is logged and measured so the team can see it working; and the main technical risk.
 
-## 4. Prioritise and scope
+## 4. Choose at least 20 new capabilities per domain
+
+For every domain, component and module, choose at least 20 new capabilities that no product offers yet, from the research pool of 40 or more. Each must be:
+
+- **high value:** it serves an important, poorly served outcome, with evidence that real users would value it, and moves an input of the north star;
+- **new:** no benchmark offers it, checked against the competitors' documentation, not assumed;
+- **distinct:** it does not overlap any other chosen capability, in this domain or another. Two capabilities that serve the same outcome at the same step of the same job are one capability. Merge them, and choose another;
+- **buildable in this run:** specified well enough to plan, with a check that would prove a user can do it.
+
+Twenty clever but unwanted features are worse than none, so if a domain cannot reach 20 with evidence behind each, say so in the catalog with what the research found, rather than padding. The foundation reviewer will reject padding.
+
+## 5. Prioritise and scope
 
 Rank features by opportunity (importance of the outcome times how poorly it is served), weighed against effort, risk and strategic value (does it build the edge?). Say what is in this run, what is deferred and why, and what is out of scope for good. Non-goals are decisions too, and the owner should see them.
 
-## 5. Write the catalog
+## 6. Write the catalog
 
 Write `docs/pfct/catalog.md` for people, not agents: every feature the product has or will have, one entry each, grouped by the job it serves. Start from the format in `$KIT/schemas/catalog.example.md`. Each entry says:
 
 - what it lets the user do, in their words;
+- its kind: improve (does it today, must do it better), gap (competitors do it, we do not) or new (no product does it), and its domain;
 - its status today (works, partial, broken, missing) and what this run will do to it (fix, improve, extend, add, remove, leave);
 - the jobs, outcomes and pains it serves, with the evidence;
 - its priority, the milestone that delivers it, and its success metric;
 - its acceptance criteria and the check that proves them;
 - the technical notes a reviewer needs: interfaces, data, non-functional requirements, rollout and risks.
 
-Then put the jobs, outcomes and features that matter into `target.yaml`, with the checks that will prove them. Keep the catalog current through the run: when a feature ships, record what shipped and what the check showed.
+For each new capability, the entry is a full specification: the problem with its evidence, the user and the moment, the experience step by step including edge cases and failure states, acceptance criteria, the metric and target, non-goals, the technical design, and open questions.
+
+Then put the jobs into `target.yaml`, each with its `kind` and `domain`, and the checks that will prove them. `target.yaml` lists the domains (from `$KIT/DISSECTION.md`), and every domain has at least 20 jobs of kind `new`; `score` counts them. Keep the catalog current through the run: when a feature ships, record what shipped and what the check showed.
