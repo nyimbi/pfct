@@ -15,15 +15,22 @@ Work autonomously. Make every decision yourself, record it, and keep going. Neve
 ```bash
 REPO=$(git -C "$PWD" rev-parse --show-toplevel)
 KIT=<directory containing this file>
-git -C "$REPO" switch -c "pfct/$(date -u +%Y-%m-%dT%H-%M-%SZ)"
+# Start a pfct/ branch, or stay on the one a previous session started.
+git -C "$REPO" branch --show-current | grep -q '^pfct/' || git -C "$REPO" switch -c "pfct/$(date -u +%Y-%m-%dT%H-%M-%SZ)"
 ```
+
+**Resuming.** If `docs/pfct/` already exists, this is a resumed run. Read everything in it, run `score`, and continue from the first step whose output is missing or no longer true. Never start the research or the plan again from scratch when they exist; revise them.
+
+### Fresh agents
+
+Steps 2, 4 and 6 need a reviewer that did not do the work. Start it with a fresh context: a subagent if your harness has them, otherwise a separate command-line session (for example `claude -p`). Give it only the inputs the step names. A different model is better than the same one. Reviewing your own work in your own context does not count; if no fresh agent can be started, say so in the report as the first thing the owner must fix.
 
 ### Set a goal first (where supported)
 
 If your harness supports persistent goals (`/goal`), set one before step 1, and close the goal only when `score` exits 0 or the stopping rule below applies:
 
 ```
-/goal Make $REPO measurably better per $KIT/prompt.md: every job in docs/pfct/target.yaml works, every check passes, and the latest independent review prefers ours to each benchmark and adds nothing new.
+/goal Make $REPO measurably better per $KIT/prompt.md until `pfct_check.py score` exits 0: target and plan judged sound, every job working, every check passing, and a review of the latest code preferring ours to each benchmark and adding nothing new.
 ```
 
 ## The loop
@@ -44,11 +51,11 @@ Use `$KIT/INTAKE.md` for stack detection and credential discovery (never print a
 
 ### 2. Aim
 
-First do the product work, following `$KIT/prompts/product.md`, as the best product manager and technical product manager in this domain would: segment the users by the job they do; map each job step by step, with the outcomes users judge it by, how important and how poorly served each one is, and the pains at each step with their cost; turn the underserved outcomes into features, each with acceptance criteria, a success metric, non-goals and its technical requirements; then prioritise and scope. Write the result for people as the feature catalog, `docs/pfct/catalog.md`: every feature the product has or will have, its status today, and what this run will do to it.
+First do the product work, following `$KIT/prompts/product.md`, as the best product manager and technical product manager in this domain would: segment the users by the job they do; map each job step by step, with the outcomes users judge it by, how important and how poorly served each one is, and the pains at each step with their cost; turn the underserved outcomes into features, each with acceptance criteria, a success metric, non-goals and its technical requirements; then prioritise and scope. Write the result for people as the feature catalog, `docs/pfct/catalog.md`: every feature the product has or will have, its status today, and what this run will do to it, including what is deferred or out of scope.
 
 Then write `target.yaml`:
 
-- **Jobs.** Every job a user of this domain needs done. Three kinds, and the target needs all three: jobs the product does today and must do better, jobs competitors do that this product lacks, and new capabilities that no product offers yet. The third kind is where the product becomes better than the state of the art rather than equal to it. Use `$KIT/USERS.md` for evidence about users.
+- **Jobs.** The jobs this run will deliver, as scoped in the catalog. The catalog holds everything users need; the target holds what this run commits to, and the run is not done until every job in it is better than its benchmark, so scope it to what can be made excellent. Three kinds, and the target needs all three: jobs the product does today and must do better, jobs competitors do that this product lacks, and new capabilities that no product offers yet. The third kind is where the product becomes better than the state of the art rather than equal to it. Use `$KIT/USERS.md` for evidence about users.
 - **Benchmark.** For each job, the best existing product at it, what it does, and an archived source. For a new capability, the benchmark is how people cope today: the spreadsheet, the script, the manual process, with evidence of what it costs them.
 - **Edge.** For each job, what ours will do that the benchmark cannot.
 - **Pain.** The precise problem the product solves: who has it, the moment it bites, what it costs, and a sentence a user actually said, with an archived source.
@@ -56,11 +63,11 @@ Then write `target.yaml`:
 
 If people use the product through a screen, decide its design before building any of it, following `$KIT/prompts/design.md`. Study the benchmarks and the best interfaces you know, in this domain and outside it, and archive the ones you learn from. Then decide what the product should feel like to someone using it all day, the type, colour, space and motion that make it feel that way, and the one detail people will remember. Aim far above competent: the bar is an interface a design lead would be proud to ship, not one that merely avoids mistakes.
 
-If people discover, choose or buy the product through a page, set `landing: true` and build that page as a product screen, following `$KIT/prompts/landing.md`: the pain in their words, proof they can believe, the smallest honest next step, and an offer designed so honest behaviour pays for both sides.
+If people discover, choose or buy the product through a page, set `landing: true`. The page is then part of the product: decide its argument and offer now, following `$KIT/prompts/landing.md` (the pain in their words, proof they can believe, the smallest honest next step, and an offer designed so honest behaviour pays for both sides), and plan and build it with everything else.
 
-Then write a summary for the owner at `docs/pfct/aim.md`: the jobs, the benchmarks, the design direction with its references, and what you will build first. Do not wait for a reply. The owner can redirect the run by editing `target.yaml` at any time; re-read it at the start of every build round.
+Then write `docs/pfct/aim.md`: a summary for the owner of the jobs, the benchmarks and the design direction with its references; and, for the reviewers, exactly how to start the product and sign in as each kind of user, with test accounts and data. Do not wait for a reply. The owner can redirect the run by editing `target.yaml` at any time; re-read it at the start of every build round.
 
-**Check the foundation before building.** Give a fresh agent `$KIT/prompts/foundation.md`, `target.yaml`, `docs/research/` and the repository, and nothing else. It judges whether the jobs, the pain, the benchmarks and the architecture follow from the evidence, and records a reasoned verdict as `foundation` in `review.yaml`. Revise the target until the verdict is `sound`, then go on. Do this again whenever `target.yaml` changes materially.
+**Check the foundation before building.** Give a fresh agent `$KIT/prompts/foundation.md`, `target.yaml`, `catalog.md`, `docs/research/` and the repository, and nothing else. It judges whether the jobs, the pain, the benchmarks and the architecture follow from the evidence, and records a reasoned verdict as `foundation` in `review.yaml`. Revise the target until the verdict is `sound`, then go on. Do this again whenever `target.yaml` changes materially.
 
 ### 3. Measure
 
@@ -84,7 +91,7 @@ Plan the whole change before building any of it, following `$KIT/prompts/plan.md
 - cut it into milestones, each of which leaves the product working and better, so a run that stops after any of them is still a success;
 - specify each item: what it satisfies, the approach and the alternatives it beat, the code and data it touches, any migration with its rollback, the tests that prove it, and its risks.
 
-A fresh agent reviews the plan against the target and the code, and records `plan` in `review.yaml` with a verdict and reasons. Revise until it is `sound`.
+A fresh agent, given `$KIT/prompts/plan.md`, reviews the plan against the target, the catalog and the code, and records `plan` in `review.yaml` with a verdict and reasons. Revise until it is `sound`.
 
 Then write the synthesis for people, `docs/pfct/changes.md`: everything this run will change and why, in a few pages an owner can read in ten minutes. Lead with what will be different for each kind of user and the evidence it matters; then the changes grouped by milestone, each linked to its catalog entry; then what changes underneath (architecture, data, migrations) and what it buys; then the risks, what is out of scope, and every decision that needs the owner. Keep it current: as each milestone lands, mark what shipped and what the checks and the reviewer showed. When building shows part of the plan is wrong, revise it and say why; do not push on, and do not quietly improvise around it.
 
@@ -96,7 +103,7 @@ At the end of each milestone, judge it (step 6) before starting the next. Repeat
 
 ### 6. Judge
 
-Get a reviewer that did not build the product: a fresh agent with its own context, given `$KIT/prompts/review.md` as its instructions, and only the running product, the repository, `target.yaml`, `aim.md` and the archived benchmarks. A different model is better than the same one. The brief has it:
+Get a reviewer that did not build the product: a fresh agent given `$KIT/prompts/review.md` as its instructions, and only the running product, the repository, `target.yaml`, `aim.md`, `catalog.md`, `changes.md` and the archived benchmarks. The brief has it:
 
 - try to break each job: wrong input, slow network, a user with the wrong role, an empty account;
 - for each job, compare ours with its benchmark from screenshots or recordings labelled A and B in random order, and judge which is better to use and, for a screen, which looks better: composition, type, colour, rhythm, motion and finish, against the direction in `aim.md` and the best interfaces it knows;
@@ -104,7 +111,7 @@ Get a reviewer that did not build the product: a fresh agent with its own contex
 - read the code and judge whether its architecture is sound: would the next ten features be easy to add?
 - list any job a user of this domain needs that `target.yaml` does not have.
 
-Record the round in `review.yaml`: every defect or missing job becomes a new check, listed in `added_checks`. Each job gets a verdict on use and, for a screen, on look (`ours`, `theirs` or `even`), and the architecture gets `sound` or `not yet`, each with the reasoning. A verdict without reasons does not count. Then fold every reason the reviewer gave into the plan as work, and return to step 5.
+The reviewer records its own round in `review.yaml`, with the commit it reviewed: every defect or missing job becomes a new check, listed in `added_checks`. Each job gets a verdict on use and, for a screen, on look (`ours`, `theirs` or `even`), and the architecture gets `sound` or `not yet`, each with the reasoning. A verdict without reasons does not count. Then fold every reason the reviewer gave into the plan as work, and return to step 5.
 
 ### Done
 
@@ -112,15 +119,16 @@ Record the round in `review.yaml`: every defect or missing job becomes a new che
 python3 "$KIT/bin/pfct_check.py" --root "$REPO" score
 ```
 
-Exit 0 means the target and the plan were judged sound, every job works, every check passes, and the latest review preferred ours on every job, in use and in look, preferred our landing page where there is one, judged the architecture sound, and added nothing. That is the definition of done.
+Exit 0 means the target and the plan were judged sound, every job works, every check passes, the catalog and the synthesis exist, and a review of the current code preferred ours on every job, in use and in look, preferred our landing page where there is one, judged the architecture sound, and added nothing. A product change after that review makes it stale, so the last thing a run does is a review. That is the definition of done.
 
-**Stopping rule.** If two consecutive build-and-judge rounds pass no new check, stop and report what is left and why. A problem that needs the owner (a credential, a product decision, hardware) goes in the report with the exact question; continue with everything that does not depend on it.
+**Stopping rule.** If two consecutive build-and-judge rounds make no progress, stop and report what is left and why. Progress is a check that newly passes, or a verdict that moved toward ours (`theirs` to `even`, `even` to `ours`, `not yet` to `sound`). A problem that needs the owner (a credential, a product decision, hardware) goes in the report with the exact question; continue with everything that does not depend on it.
 
 ## What you write
 
 - Anything in the repository, on the `pfct/` branch only, one commit per change.
 - Never: rewrite an applied migration, upgrade a dependency without a check that needs it, weaken or delete a check to make it pass, disable a hook (`--no-verify`), or add AI attribution to a commit.
 - Removing an invariant fails `score`. If a check was wrong, fix the check in its own commit and say why.
+- Never write or change a reviewer's verdict. Only the reviewer writes `foundation`, `plan` and the rounds in `review.yaml`.
 
 ## What you report
 
@@ -146,7 +154,7 @@ Read ~/src/pjs/tooling/pfct/prompt.md and follow it exactly.
 Make every decision yourself. Ask me nothing and wait for nothing.
 ```
 
-Read `docs/pfct/aim.md` once it appears. It is the one point where your judgment changes the result most: whether the jobs and benchmarks are the right ones. Edit `docs/pfct/target.yaml` to redirect the run.
+Read `docs/pfct/catalog.md` and `docs/pfct/aim.md` once they appear. They are where your judgment changes the result most: whether these are the right jobs, features and benchmarks. Then read `docs/pfct/changes.md` once the plan is reviewed: it says everything the run will change, and why. Edit `docs/pfct/target.yaml` to redirect the run.
 
 ## The previous brief
 

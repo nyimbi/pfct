@@ -4,7 +4,8 @@ You are checking the target a product team is about to build toward, before they
 
 ## What you have
 
-- `docs/pfct/target.yaml`: the jobs users need, the benchmark for each, the claimed edge, the pain, and the target architecture.
+- `docs/pfct/target.yaml`: the jobs this run commits to, the benchmark for each, the claimed edge, the pain, and the target architecture.
+- `docs/pfct/catalog.md`: the product analysis behind it: segments, job maps, outcomes, features, priorities and scope.
 - `docs/research/`: the research and the archived sources it cites.
 - The repository, so you can see what the product does today.
 

@@ -39,7 +39,7 @@ Spend the detail where the risk is. A copy fix needs a line; a migration of prod
 
 ## 6. Get it reviewed
 
-Give a fresh agent this brief, `docs/pfct/plan.md`, `target.yaml`, `invariants.yaml` and the repository, and nothing else. It judges:
+Give a fresh agent this brief, `docs/pfct/plan.md`, `target.yaml`, `catalog.md`, `invariants.yaml` and the repository, and nothing else. It judges:
 
 - **Would it work?** If every item is built as written, does the target follow? Which check, or which feature the catalog says this run will deliver, does no item address?
 - **Is the shape right?** Is the shared groundwork the right groundwork, designed for all its users? Would a different decomposition make later work cheaper?

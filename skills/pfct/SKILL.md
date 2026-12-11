@@ -15,11 +15,12 @@ The kit is the specification. This skill finds it and starts the run.
 
 ## The loop
 
-1. **Understand.** Read the code, run the product, research the domain.
-2. **Aim.** Write `docs/pfct/target.yaml`: every job a user needs, the best product at each, our edge, the target architecture.
-3. **Measure.** Write a failing check for each, then record the baseline.
-4. **Build.** Fix the failing check that matters most to a user, commit, repeat.
-5. **Judge.** A reviewer that did not build the product tries to break it and compares it blind with each benchmark. What it finds becomes new checks. Go back to 4.
+1. **Understand.** Deep research: users and their pain, the domain's standards, the best products, what this product does today, and what should exist that nobody offers.
+2. **Aim.** Product analysis and the feature catalog, then `docs/pfct/target.yaml` (jobs, benchmarks, edge, pain, architecture) and the design direction. A fresh agent judges the target against the evidence.
+3. **Measure.** A failing check for each job and risky path, then the baseline.
+4. **Plan.** The whole change in milestones, each leaving the product better, reviewed by a fresh agent; then the synthesis of changes for people.
+5. **Build.** Milestone by milestone, tests first.
+6. **Judge.** After each milestone, a fresh reviewer tries to break the product, compares it blind with each benchmark in use and look, and judges the architecture. Its findings become checks and plan items. Back to 5.
 
 Done is one command exiting 0:
 

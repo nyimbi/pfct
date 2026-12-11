@@ -29,6 +29,7 @@ Follow `$KIT/DEEP-RESEARCH.md` for depth and `$KIT/CAPABILITY.md` for listing wh
 - **Corroborate what matters.** Any claim that would change a job, a benchmark or the pain needs at least two independent sources. Note where sources disagree, and why.
 - **Quantify.** Numbers with units, dates and sources wherever a number exists: how often the pain occurs, what it costs, what products charge, how many users they have.
 - **Archive everything you rely on**, per `$KIT/RESEARCH.md`, so a reviewer can check every claim without the web.
+- **Capture each benchmark doing each job.** Screenshots or a recording of the benchmark product doing the job, from a trial account, a public demo, product documentation or a vendor video. The reviewer compares ours with these, so without them there is no comparison. Where none can be had, say so, and say what the comparison will rest on instead.
 
 ## Keep facts and inference apart
 
