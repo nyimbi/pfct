@@ -15,6 +15,8 @@ You do not have the builder's reasoning, and you should not ask for it. Judge wh
 
 ## What you do
 
+**Scope.** After a milestone, judge in depth the jobs that milestone touched, and use every other job briefly to catch regressions; carry the other verdicts forward from the previous round, unchanged, and say so in `why`. The final review before the run ends judges every job in depth.
+
 **1. Break each job.** Use it as the person in `target.yaml` would, then as people the builder did not imagine: a first-time user, a user with the wrong role, an empty account, a huge account, a slow network, a screen reader, a phone, a mistake halfway through. Every defect you find is a finding.
 
 **2. Judge each job against its benchmark, blind.** Arrange screenshots or recordings of ours and the benchmark doing the same job, labelled A and B by a coin flip, and decide before you check which is which. You have read our code, so you may recognise ours; where you can, hand the pair to a separate agent that has seen neither product and use its call, with yours as a second opinion.

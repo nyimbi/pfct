@@ -211,6 +211,12 @@ class ScoreTest(unittest.TestCase):
 		self.target_extra = {"domains": []}
 		self.assert_fails_with("lists no domains")
 
+	def test_many_domains_draw_a_warning(self):
+		self.touch("built")
+		self.target_extra = {"domains": [{"id": "batches", "name": "b"}] + [{"id": f"d{i}", "name": "n"} for i in range(10)]}
+		report, _ = self.score()
+		self.assertTrue(any("11 domains" in a for a in report.advisories))
+
 	def test_a_new_capability_names_its_state_of_the_art_method(self):
 		self.touch("built")
 		del self.job["sota"]

@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import time
 
 from pfct_gates.core import P, load_yaml
 
@@ -70,6 +71,7 @@ def check_probe(r):
 		r.ok(False, "probe", f"{gone} was removed from invariants.yaml; restore it, or delete its ledger entry in a reviewed commit")
 
 	scores, results = {}, {}
+	started = time.monotonic()
 	for item in sorted(entries, key=lambda e: e["severity"]):
 		key, label = item["id"], f"{item['id']} {item['severity']}: {item['statement']}"
 		first = ledger.get(key, {})
@@ -101,6 +103,7 @@ def check_probe(r):
 			r.ok(True, "probe", label)
 			r.warn(now["seen_fail"], "probe", f"{key} has never been seen to fail; break the code once to prove the check works")
 
+	print(f"ran {len(entries)} checks in {time.monotonic() - started:.0f}s")
 	for name in DIMENSIONS:
 		if name in scores:
 			passing, baseline, total = scores[name]

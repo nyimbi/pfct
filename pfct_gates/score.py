@@ -154,6 +154,8 @@ def check_score(r):
 		return
 	for job in jobs:
 		r.ok(job.get("domain") in domains, "score", f"{job['id']} names no domain from target.yaml: {job.get('domain')!r}")
+	r.warn(len(domains) <= 10, "score",
+		f"{len(domains)} domains, so at least {len(domains) * floor} new capabilities: product domains are usually 3 to 8; merge areas too small to carry {floor} without padding")
 	new = [j for j in jobs if j["kind"] == "new"]
 	for domain in domains:
 		count = sum(j.get("domain") == domain for j in new)

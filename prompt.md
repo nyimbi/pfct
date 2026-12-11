@@ -21,6 +21,15 @@ git -C "$REPO" branch --show-current | grep -q '^pfct/' || git -C "$REPO" switch
 
 **Resuming.** If `docs/pfct/` already exists, this is a resumed run. Read everything in it, run `score`, and continue from the first step whose output is missing or no longer true. Never start the research or the plan again from scratch when they exist; revise them.
 
+### Working at scale
+
+A run builds a lot: every job in the target, including at least 20 new capabilities per domain. No single context can hold that, so act as the coordinator and delegate:
+
+- **Research.** One researcher per question and per domain, in parallel where the harness allows, each with `$KIT/prompts/research.md` and its question. You synthesise.
+- **Build.** One worker per plan item, or per small group of items that touch the same code, each in its own git worktree or branch, given the item's specification from `plan.md`, the architecture in `target.yaml` and the design direction in `aim.md`. It writes the tests first, builds, runs the item's checks and the repository's suite, and reports what it did. Run workers in parallel when their items touch different code. You read each diff, merge it, and run `score`.
+- **State.** Keep the status of every plan item in `plan.md` (not started, in progress, done, with the commit), so any session, including one started after yours ran out of context, can continue from the files alone.
+- **Speed.** Inside a worker, run the tests for the code being changed; run the full suite and `score` when merging and at the end of each milestone.
+
 ### Fresh agents
 
 Steps 2, 4 and 6 need a reviewer that did not do the work. Start it with a fresh context: a subagent if your harness has them, otherwise a separate command-line session (for example `claude -p`). Give it only the inputs the step names. A different model is better than the same one. Reviewing your own work in your own context does not count; if no fresh agent can be started, say so in the report as the first thing the owner must fix.
@@ -55,7 +64,7 @@ First do the product work, following `$KIT/prompts/product.md`, as the best prod
 
 Then write `target.yaml`:
 
-- **Domains.** The product cut into domains, components or modules (`$KIT/DISSECTION.md`).
+- **Domains.** The product cut into the areas its users experience, usually 3 to 8, each large enough to carry 20 distinct new capabilities. These are product domains, not code directories: map the code domains from `$KIT/DISSECTION.md` into them, and merge any area too small to sustain 20 capabilities without padding into its neighbour. The foundation reviewer judges the cut.
 - **Jobs.** The jobs this run will deliver, as scoped in the catalog, each with its `kind` and `domain`. Every domain gets at least 20 brand-new, high-value capabilities that no product offers, that do not overlap one another, and that are built with the state-of-the-art method for each, named with its archived source; `score` counts them per domain, and the foundation reviewer rejects padding. The catalog holds everything users need; the target holds what this run commits to, and the run is not done until every job in it is better than its benchmark. Three kinds, and the target needs all three: jobs the product does today and must do better, jobs competitors do that this product lacks, and new capabilities that no product offers yet. The third kind is where the product becomes better than the state of the art rather than equal to it. Use `$KIT/USERS.md` for evidence about users.
 - **Benchmark.** For each job, the best existing product at it, what it does, and an archived source. For a new capability, the benchmark is how people cope today: the spreadsheet, the script, the manual process, with evidence of what it costs them.
 - **Edge.** For each job, what ours will do that the benchmark cannot.
@@ -104,7 +113,7 @@ At the end of each milestone, judge it (step 6) before starting the next. Repeat
 
 ### 6. Judge
 
-Get a reviewer that did not build the product: a fresh agent given `$KIT/prompts/review.md` as its instructions, and only the running product, the repository, `target.yaml`, `aim.md`, `catalog.md`, `changes.md` and the archived benchmarks. The brief has it:
+After each milestone, the review covers the jobs that milestone touched, plus a quick pass over everything else for regressions. Before finishing, one full review covers every job. Get a reviewer that did not build the product: a fresh agent given `$KIT/prompts/review.md` as its instructions, and only the running product, the repository, `target.yaml`, `aim.md`, `catalog.md`, `changes.md` and the archived benchmarks. The brief has it:
 
 - try to break each job: wrong input, slow network, a user with the wrong role, an empty account;
 - for each job, compare ours with its benchmark from screenshots or recordings labelled A and B in random order, and judge which is better to use and, for a screen, which looks better: composition, type, colour, rhythm, motion and finish, against the direction in `aim.md` and the best interfaces it knows;
