@@ -87,6 +87,8 @@ class Report:
 		self.strict = strict
 		self.failures = []
 		self.advisories = []
+		# Failures in phases past the run's frontier: seen, not yet due, never an exit status.
+		self.pending = []
 		self.passed = 0
 
 	def ok(self, cond, ref, msg):

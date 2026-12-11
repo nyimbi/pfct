@@ -46,7 +46,7 @@ The operator says "do a PFCT on this repo" and supplies nothing else. You run in
 
 Never wait for an answer. Never leave a question open. Where a value cannot be established, take the documented default, record it with its source, and mark dependent artifacts `provisional: true`. `REQUESTS.md` is a report of the decisions you took, not an inbox.
 
-No gate holds a run. Intake, every phase, and Phase 10 proceed past a failed check: you make the pragmatic decision that unblocks the work, record it with its evidence, and continue. The only place a run can end blocked is the `Run status` line of `execution/report.md`, as EXECUTION.md defines. A run that stops for input has failed the brief.
+No gate holds a run. Intake, every phase, and Phase 10 proceed past a failed check: you make the pragmatic decision that unblocks the work, record it with its evidence, and continue. The phases gate reports one frontier, the first phase with a failure: that phase's failures are the work list and set the exit status. Later phases are listed as pending and are not due yet. The only place a run can end blocked is the `Run status` line of `execution/report.md`, as EXECUTION.md defines. A run that stops for input has failed the brief.
 
 ## Autonomy contract
 

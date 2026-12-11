@@ -386,8 +386,29 @@ def check_markers(r):
 
 
 def run_phases(r):
-	"""Run every phase check. A failure is reported, never a block: the agent resolves it or discloses it."""
+	"""Run every phase check, then gate only the frontier: the first phase with a failure.
+
+	A run resumes at the first phase that is not yet passing, so that phase's failures are the work
+	list and block the gate. Failures in later phases are not due yet: they are listed as pending
+	and do not set the exit status. A failure is reported, never a block by itself: the agent
+	resolves it or discloses it, as AGENTS.md describes.
+	"""
 	checks = [(0, phase0), (1, phase1), (2, phase2), (3, phase3),
 		(4, phase4), (5, phase5), (6, phase6), (7, phase7)]
-	for _, fn in checks:
-		fn(r)
+	results = []
+	for n, fn in checks:
+		sub = type(r)(r.root, strict=r.strict)
+		fn(sub)
+		results.append((n, sub))
+	frontier = next((n for n, sub in results if sub.failures), None)
+	for n, sub in results:
+		r.passed += sub.passed
+		r.advisories.extend(sub.advisories)
+		if frontier is None or n <= frontier:
+			r.failures.extend(sub.failures)
+		else:
+			r.pending.extend(f"[phase-{n}] {item.split('] ', 1)[-1]}" for item in sub.failures)
+	if frontier is None:
+		r.advisories.append("[phases] every phase 0 to 7 passes")
+	else:
+		r.advisories.append(f"[phases] frontier is phase {frontier}: resume there")

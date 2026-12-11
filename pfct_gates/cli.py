@@ -81,6 +81,10 @@ def _print_report(report, strict):
 		print(f"\n{len(report.advisories)} advisory:")
 		for item in report.advisories:
 			print(f"  ~ {item}")
+	if report.pending:
+		print(f"\n{len(report.pending)} pending (not yet due):")
+		for item in report.pending:
+			print(f"  . {item}")
 	if report.failures:
 		print(f"\n{len(report.failures)} failure(s):")
 		for item in report.failures:

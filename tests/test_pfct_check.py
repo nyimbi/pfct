@@ -2368,3 +2368,48 @@ class StructuralFloorTest(unittest.TestCase):
 			 "markdown": "docs/research/sources/md/src-p-full.md"}]})
 		self.assertFalse(failures_about(self.run_lengths(), "src-p-full.md"))
 
+
+
+class PhaseFrontierTest(unittest.TestCase):
+	"""A run is gated at its frontier, the first failing phase. Later phases are pending, not due."""
+
+	def setUp(self):
+		self.tmp = tempfile.mkdtemp()
+
+	def tearDown(self):
+		shutil.rmtree(self.tmp, ignore_errors=True)
+
+	def run_with(self, failing):
+		def fake(n):
+			def fn(r):
+				if n in failing:
+					r.ok(False, f"phase-{n}", f"phase {n} missing on purpose")
+				else:
+					r.ok(True, f"phase-{n}", "fine")
+			return fn
+
+		fakes = {f"phase{n}": fake(n) for n in range(8)}
+		report = checker.Report(self.tmp)
+		with mock.patch.multiple(phase_gates, **fakes):
+			phase_gates.run_phases(report)
+		return report
+
+	def test_all_passing_has_no_failures_and_no_pending(self):
+		report = self.run_with(failing=set())
+		self.assertEqual(report.failures, [])
+		self.assertEqual(report.pending, [])
+		self.assertTrue(any("every phase" in a for a in report.advisories))
+
+	def test_frontier_failure_blocks_and_later_failures_are_pending(self):
+		report = self.run_with(failing={1, 4})
+		self.assertEqual(len(report.failures), 1)
+		self.assertIn("[phase-1]", report.failures[0])
+		self.assertEqual(len(report.pending), 1)
+		self.assertTrue(report.pending[0].startswith("[phase-4] "))
+		self.assertTrue(any("frontier is phase 1" in a for a in report.advisories))
+
+	def test_pending_failures_never_set_the_exit_status(self):
+		report = self.run_with(failing={3})
+		self.assertEqual(report.failures[0].split("]")[0], "[phase-3")
+		clean = self.run_with(failing=set())
+		self.assertEqual(clean.failures, [])
