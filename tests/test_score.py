@@ -1,6 +1,7 @@
 import contextlib
 import io
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -150,9 +151,9 @@ class ScoreTest(unittest.TestCase):
 				for item in data["invariants"]:
 					item["run"] = "true"
 			self.dump(f"{name}.yaml", data)
-		source = "docs/research/landscape/sources/raw/cognex-vidi-overview.md"
-		os.makedirs(os.path.join(self.root, os.path.dirname(source)))
-		self.touch(source)
+		for source in re.findall(r"source: (\S+)", open(os.path.join(kit, "schemas", "target.example.yaml"), encoding="utf-8").read()):
+			os.makedirs(os.path.join(self.root, os.path.dirname(source)), exist_ok=True)
+			self.touch(source)
 		report = Report(self.root)
 		with contextlib.redirect_stdout(io.StringIO()):
 			check_score(report)

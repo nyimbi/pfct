@@ -37,7 +37,8 @@ This step decides whether the run builds the right thing, so it gets real depth.
 1. who the users are, what they need done, and where it hurts, in their own words;
 2. what the domain requires: standards, regulation, and the failures that taught the field;
 3. what the best products do, job by job, from their own documentation and their users' reviews;
-4. what this product does today, measured by running it, not by reading its README.
+4. what this product does today, measured by running it, not by reading its README;
+5. what should exist that no product offers yet: unaddressed pains and their workarounds, techniques from research and adjacent domains, and what new technology now makes possible.
 
 Use `$KIT/INTAKE.md` for stack detection and credential discovery (never print a secret), and `$KIT/DISSECTION.md` to cut the repository into domains. Archive every source under `$REPO/docs/research/` (`$KIT/RESEARCH.md`). Keep what you observed apart from what you inferred, and argue against your own main conclusions before you move on.
 
@@ -45,8 +46,8 @@ Use `$KIT/INTAKE.md` for stack detection and credential discovery (never print a
 
 Write `target.yaml`:
 
-- **Jobs.** Every job a user of this domain needs done, including the ones the code does not support yet. A job the code lacks is the most important kind. Use `$KIT/USERS.md` for evidence about users.
-- **Benchmark.** For each job, the best existing product at it, what it does, and an archived source.
+- **Jobs.** Every job a user of this domain needs done. Three kinds, and the target needs all three: jobs the product does today and must do better, jobs competitors do that this product lacks, and new capabilities that no product offers yet. The third kind is where the product becomes better than the state of the art rather than equal to it. Use `$KIT/USERS.md` for evidence about users.
+- **Benchmark.** For each job, the best existing product at it, what it does, and an archived source. For a new capability, the benchmark is how people cope today: the spreadsheet, the script, the manual process, with evidence of what it costs them.
 - **Edge.** For each job, what ours will do that the benchmark cannot.
 - **Pain.** The precise problem the product solves: who has it, the moment it bites, what it costs, and a sentence a user actually said, with an archived source.
 - **Architecture.** The target shape: the layers, the owner of each concept, and the rules the code must keep.

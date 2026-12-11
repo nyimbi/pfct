@@ -20,6 +20,8 @@ You do not have the researcher's reasoning beyond what they wrote. Judge the evi
 
 **Is the edge real?** Could the benchmark copy it quickly? Does any user evidence say they want it?
 
+**Is it ambitious enough?** A target that only reaches parity with competitors produces a product nobody needs to switch to. Does it include new capabilities that no product offers, grounded in real pain? Look for ones the researcher missed: an unaddressed workaround in the sources, a technique from research or an adjacent field, something new technology makes possible. Equally, cut new capabilities that rest on cleverness rather than evidence of pain.
+
 **Is the research sound?** Are important claims corroborated by independent sources? Are vendor claims treated as claims? Are inferences labelled? What did the researcher fail to look for?
 
 **Is the target architecture right for these jobs?** Would it make the listed jobs, and the next ones, easy to build?

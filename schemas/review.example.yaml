@@ -23,3 +23,7 @@ rounds:
         use: theirs  # ours, theirs or even: which is better to use, from a blind A/B comparison
         look: even  # which looks better; required when target.yaml has ui true
         why: ours needs four steps to record a decision where theirs needs two, and the grid uses three greys where one would do; ours shows the calibration in force, which theirs cannot
+      J-02:
+        use: ours
+        look: even
+        why: against the spreadsheet workaround the cause appears within the hour instead of a week, and the staged change was named first; the cause panel buries the confidence figure below the fold, so a manager cannot tell a strong lead from a guess

@@ -4,12 +4,20 @@ Use this in step 1, before writing `target.yaml`. Everything the run builds rest
 
 ## What you must establish
 
-Four questions, each answered from its own evidence:
+Five questions, each answered from its own evidence:
 
 1. **The users and their pain.** Who uses products like this, what they are trying to get done, where it hurts, and what it costs them. Evidence: their own words, in forums, reviews of competing products, support tickets, issue trackers, job postings, interviews the owner has, and this repository's own issues.
 2. **What the domain requires.** The standards, regulations and professional practices that define doing this job properly, and the failures that taught the field why (incidents, recalls, regulator findings, postmortems).
 3. **What the best products do.** Who serves these users today, what each does job by job, what they charge and on what basis, what their users praise and complain about, and which one is best at each job. Evidence: product documentation, trial accounts, demos, changelogs and pricing pages, read as primary sources, plus independent reviews.
 4. **What this product does today.** Measured by running it and reading the code, not by reading its README. Which jobs work end to end, which partly, which not at all.
+5. **What should exist that no product offers yet.** The capabilities that would change how this work is done. Look where competitors are not looking:
+   - pains users describe that no product addresses, and the workarounds they built instead (spreadsheets, scripts, phone calls, a person whose whole job is the gap);
+   - research papers, standards drafts and conference talks describing techniques not yet in any product;
+   - adjacent domains that solved a similar problem: how aviation handles alarms, how finance handles audit trails, how logistics handles traceability;
+   - what new technology makes possible now: what a model that reads images, documents and code can do for these users that was impossible two years ago, and what this product's own data could reveal that nobody else has;
+   - incentives nobody has aligned: where the buyer, the user and the vendor want different things, and a product designed so they want the same thing.
+
+   For each candidate, say whose pain it removes, what they do today instead, the evidence that they would value it, and why no one has built it (too hard until recently, outside competitors' business model, or simply unnoticed). Keep the ones with evidence of real pain; drop the ones that are only clever.
 
 ## How to research
 
@@ -33,5 +41,5 @@ Before you finish, take your three most important conclusions and look for the s
 ## What you write
 
 - `docs/research/<topic>/README.md` for each question: the framing, the plan, what was found with its sources, what could not be established, and the challenge above.
-- `docs/research/SYNTHESIS.md`: what the four answers mean together for this product, in a page.
+- `docs/research/SYNTHESIS.md`: what the five answers mean together for this product, in a page.
 - Then `docs/pfct/target.yaml`, where every job, benchmark and pain statement cites the research that supports it.

@@ -7,6 +7,12 @@ invariants:
     statement: a quality manager can open a failed batch and record a release, rework or scrap decision
     run: python3 -m pytest -q tests/e2e/test_batch_disposition.py
 
+  - id: C-J02
+    dimension: coverage
+    severity: P1
+    statement: after a staged change to a machine setting raises defects, the quality manager sees that change named as the likely cause within the hour
+    run: python3 -m pytest -q tests/e2e/test_defect_root_cause.py
+
   - id: S-001
     dimension: correctness
     severity: P0

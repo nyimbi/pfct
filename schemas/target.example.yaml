@@ -21,6 +21,16 @@ jobs:
     edge: links each rejection to the calibration, model version and line state in force at that moment
     checks: [C-J01]  # executed evidence that a user can do the job; how well is judged in review.yaml
 
+  - id: J-02
+    who: quality manager
+    job: know which process change caused a rise in defects, before the next shift
+    benchmark:  # no product does this; the benchmark is how people cope today
+      product: the current workaround, a weekly spreadsheet joining MES change logs to defect counts
+      does: finds the cause days later, when the bad parts have shipped
+      source: docs/research/users/sources/raw/forum-thread-defect-root-cause.md
+    edge: correlates every defect with the machine, material, model and calibration changes in force when it happened, and names the likely cause within the hour
+    checks: [C-J02]
+
 architecture:
   layers: [api, services, models]  # outer layers may import inner ones, never the reverse
   owners:
