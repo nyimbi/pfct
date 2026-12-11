@@ -8,16 +8,17 @@ The run itself is `prompt.md`. Its definition of done is `pfct_check.py score`, 
 
 PFCT today produces analysis: lanes, headings, diagrams, plans. A repository gets better only when its code changes, so a run should spend most of its effort building, and every claim of "better" should be something a command or an independent reviewer can check.
 
-## Four scores
+## What is measured, and what is judged
 
-Each is a list of checks. The run records them before changing anything, and that baseline is what "better" is measured against.
+Facts are executed, and quality is judged. Whether a user can complete a job, or whether a failed action reports success, is settled by running it. Whether the product is beautiful, pleasant or well built is settled by intelligence: a reviewer that did not build it, giving a verdict and its reasons. Executed checks record a baseline before anything changes; the first review is the baseline for the judgements.
 
 | Dimension | The question | How a check is made |
 |---|---|---|
 | `coverage` | Can a user do everything this domain requires? | Research the domain and its best products, list every job a user needs done, and write one end-to-end test per job. A missing feature is a failing test. |
 | `correctness` | Does it do what it says, safely? | Invariants: authorization, failure handling, data integrity, safety actions. |
-| `architecture` | Can it keep improving cheaply? | Executable rules: no dependency cycles, layers respected, one owner per concept, tests run fast. |
-| `delight` | Do people enjoy using it? | Drive each journey in a real browser: it completes, in few steps, quickly, accessibly, with clear empty and error states. Then a reviewer that did not build it compares screenshots with the best competitor, without being told which is which. |
+| `architecture` | Can it keep improving cheaply? | Judged: the reviewer reads the code and says whether the next ten features would be easy to add, and why. |
+| `use` | Do people enjoy using it? | Judged: the reviewer drives each journey and compares it blind with the benchmark. |
+| `look` | Is it beautiful? | Judged: the reviewer compares each screen blind with the benchmark and the best interfaces it knows, against the design direction set before building. |
 
 ## Ten times, measured
 

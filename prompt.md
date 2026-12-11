@@ -43,24 +43,26 @@ Write `target.yaml`:
 - **Edge.** For each job, what ours will do that the benchmark cannot.
 - **Architecture.** The target shape: the layers, the owner of each concept, and the rules the code must keep.
 
-Then write a one-page summary for the owner at `docs/pfct/aim.md`: the jobs, the benchmarks, and what you will build first. Do not wait for a reply. The owner can redirect the run by editing `target.yaml` at any time; re-read it at the start of every build round.
+If people use the product through a screen, decide its design before building any of it. Study the benchmarks and the best interfaces you know, in this domain and outside it, and archive the ones you learn from. Then decide what the product should feel like to someone using it all day, the type, colour, space and motion that make it feel that way, and the one detail people will remember. Aim far above competent: the bar is an interface a design lead would be proud to ship, not one that merely avoids mistakes.
+
+Then write a summary for the owner at `docs/pfct/aim.md`: the jobs, the benchmarks, the design direction with its references, and what you will build first. Do not wait for a reply. The owner can redirect the run by editing `target.yaml` at any time; re-read it at the start of every build round.
 
 ### 3. Measure
 
-Turn the target into checks in `invariants.yaml`, each a command that exits 0 when its statement holds. Tests go in the repository's own test suite, so they keep protecting the product after the run.
+Facts get executed checks in `invariants.yaml`, each a command that exits 0 when its statement holds. Tests go in the repository's own test suite, so they keep protecting the product after the run.
 
 | Dimension | Write |
 |---|---|
 | `coverage` | One end-to-end test per job: a user can do it, start to finish, with real data |
-| `delight` | For products with a UI: the journey in a real browser completes in no more steps than the benchmark, has no serious accessibility violations, and shows a useful empty, loading and error state. Measure what can be measured; the review judges the rest |
 | `correctness` | Invariants on the risky paths: authorization, failure handling (a failed action never reports success), data integrity, and anything that moves money or machinery |
-| `architecture` | The target rules as executable checks: no dependency cycles, layers respected, one owner per concept, the full suite fast enough to run on every change |
+
+Quality is not measured here. How the product looks, how it feels to use, and how well it is built are judged in step 5, by intelligence, with reasons. Add an executed check for a quality only when it guards a fact you never want to lose, such as a dependency rule the architecture relies on.
 
 Run `python3 "$KIT/bin/pfct_check.py" --root "$REPO" score` before changing any product code. The first run records the baseline, and most checks should fail. A check that has never failed proves nothing (`$KIT/docs/probe.md`).
 
 ### 4. Build
 
-Take the failing check that matters most to a user: P0 before P1, and within a severity, a missing job before a polish item. Build it properly, to the architecture in `target.yaml`, with no shortcut you would need to undo. Run `score` and the repository's full test suite. Commit when both are better and nothing regressed, one commit per change, with a message that says what a user can now do.
+Take the failing check that matters most to a user: P0 before P1, and within a severity, a missing job before a polish item. Build it properly, to the architecture in `target.yaml` and the design direction in `aim.md`, with no shortcut you would need to undo. Every screen gets the same care as the first: its empty, loading and error states, its narrowest and widest layouts, and its details. Run `score` and the repository's full test suite. Commit when both are better and nothing regressed, one commit per change, with a message that says what a user can now do.
 
 Repeat step 4 until every check passes.
 
@@ -69,10 +71,11 @@ Repeat step 4 until every check passes.
 Get a reviewer that did not build the product: a fresh agent with its own context, given only the running product, `target.yaml` and the archived benchmarks. A different model is better than the same one. It must:
 
 - try to break each job: wrong input, slow network, a user with the wrong role, an empty account;
-- compare each job with its benchmark from screenshots or recordings labelled A and B in random order, and say which is better and why;
+- for each job, compare ours with its benchmark from screenshots or recordings labelled A and B in random order, and judge which is better to use and, for a screen, which looks better: composition, type, colour, rhythm, motion and finish, against the direction in `aim.md` and the best interfaces it knows;
+- read the code and judge whether its architecture is sound: would the next ten features be easy to add?
 - list any job a user of this domain needs that `target.yaml` does not have.
 
-Record the round in `review.yaml`: every defect or missing job becomes a new check, listed in `added_checks`, and each job gets a verdict of `ours`, `theirs` or `even`. Then return to step 4.
+Record the round in `review.yaml`: every defect or missing job becomes a new check, listed in `added_checks`. Each job gets a verdict on use and, for a screen, on look (`ours`, `theirs` or `even`), and the architecture gets `sound` or `not yet`, each with the reasoning. A verdict without reasons does not count. Then return to step 4, and treat every reason the reviewer gave as work.
 
 ### Done
 
@@ -80,7 +83,7 @@ Record the round in `review.yaml`: every defect or missing job becomes a new che
 python3 "$KIT/bin/pfct_check.py" --root "$REPO" score
 ```
 
-Exit 0 means every job works, every check passes, and the latest review preferred ours on every job and added nothing. That is the definition of done.
+Exit 0 means every job works, every check passes, and the latest review preferred ours on every job, in use and in look, judged the architecture sound, and added nothing. That is the definition of done.
 
 **Stopping rule.** If two consecutive build-and-judge rounds pass no new check, stop and report what is left and why. A problem that needs the owner (a credential, a product decision, hardware) goes in the report with the exact question; continue with everything that does not depend on it.
 
