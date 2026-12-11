@@ -26,6 +26,7 @@ from pfct_gates.plans import check_plans
 from pfct_gates.probe import check_probe
 from pfct_gates.quality import check_quality
 from pfct_gates.research import check_research
+from pfct_gates.score import check_score
 from pfct_gates.reviews import check_reviews
 from pfct_gates.secrets import check_secrets
 from pfct_gates.verify import check_recheck, check_verify
@@ -49,7 +50,7 @@ GATES = (
 	("secrets", check_secrets),
 	("disclosures", check_disclosures),
 )
-COMMANDS = tuple(name for name, _ in GATES) + ("bootstrap", "fingerprint", "preflight", "probe", "all")
+COMMANDS = tuple(name for name, _ in GATES) + ("bootstrap", "fingerprint", "preflight", "probe", "score", "all")
 
 
 def _run_intake_prelude(root, force):
@@ -127,9 +128,9 @@ def _main(argv=None):
 		return 0
 
 	report = Report(root, strict=bool(args.strict))
-	if args.command == "probe":
-		# Not in `all`: it executes the target repository's own commands.
-		check_probe(report)
+	if args.command in ("probe", "score"):
+		# Not in `all`: both execute the target repository's own commands.
+		(check_probe if args.command == "probe" else check_score)(report)
 		return _print_report(report, args.strict)
 	for name, gate in GATES:
 		if args.command not in (name, "all"):

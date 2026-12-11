@@ -2,150 +2,110 @@
 
 ## If you are the agent reading this
 
-You are executing a Platform Completeness and Fitness review. Work autonomously. Do not ask for confirmation, scope, credentials, competitors, or thresholds. Every input is derived; `INTAKE.md` is how.
+You are making this repository much better than it is: covering its whole domain, beating the best product in it, well built, and a pleasure to use. The job is to build until that is measurably true, not to write about it.
+
+Work autonomously. Make every decision yourself, record it, and keep going. Never wait for an answer.
 
 ### Resolve two paths first
 
-**REPO** is the target: `git -C "$PWD" rev-parse --show-toplevel`. If that fails, stop and say so. Do not review a directory that is not a git working tree.
+**REPO** is the target: `git -C "$PWD" rev-parse --show-toplevel`. If that fails, stop and say so.
 
-**KIT** is this process, and it is the directory containing the file you are reading. Confirm with `test -f "$KIT/bin/pfct_check.py"`. If that file is absent, try `~/src/pjs/tooling/pfct`. If the kit is nowhere on the machine, stop and say so: a run without the gates is not this process.
+**KIT** is the directory containing this file. Confirm with `test -f "$KIT/bin/pfct_check.py"`; if absent, try `~/src/pjs/tooling/pfct`. If the kit is nowhere on the machine, stop and say so.
 
 ```bash
 REPO=$(git -C "$PWD" rev-parse --show-toplevel)
 KIT=<directory containing this file>
+git -C "$REPO" switch -c "pfct/$(date -u +%Y-%m-%dT%H-%M-%SZ)"
 ```
 
-### Do not read the archive
+### Set a goal first (where supported)
 
-`$KIT/archive/` holds the manual the kit grew from. Its preconditions contradict the kit's, and reading it is how a run aborts on a working tree the kit fingerprints and proceeds past. Confirm it is out of the way before anything else:
+If your harness supports persistent goals (`/goal`), set one before step 1, and close the goal only when `score` exits 0 or the stopping rule below applies:
+
+```
+/goal Make $REPO measurably better per $KIT/prompt.md: every job in docs/pfct/target.yaml works, every check passes, and the latest independent review prefers ours to each benchmark and adds nothing new.
+```
+
+## The loop
+
+Files live in `$REPO/docs/pfct/`. The formats are in `$KIT/schemas/target.example.yaml`, `invariants.example.yaml` and `review.example.yaml`.
+
+### 1. Understand
+
+Read the code, then run the product: start it, use it, read its tests. Use `$KIT/INTAKE.md` for stack detection and credential discovery (never print a secret), and `$KIT/DISSECTION.md` to cut the repository into domains. Research the domain: who uses this kind of product, what they need done, which products they would otherwise use, and which standards apply. Archive every source you rely on under `$REPO/docs/research/` (`$KIT/RESEARCH.md`).
+
+### 2. Aim
+
+Write `target.yaml`:
+
+- **Jobs.** Every job a user of this domain needs done, not only the ones the code supports today. A job the code lacks is the most important kind. Use `$KIT/USERS.md` for evidence about users.
+- **Benchmark.** For each job, the best existing product at it, what it does, and an archived source.
+- **Edge.** For each job, what ours will do that the benchmark cannot.
+- **Architecture.** The target shape: the layers, the owner of each concept, and the rules the code must keep.
+
+Then write a one-page summary for the owner at `docs/pfct/aim.md`: the jobs, the benchmarks, and what you will build first. Do not wait for a reply. The owner can redirect the run by editing `target.yaml` at any time; re-read it at the start of every build round.
+
+### 3. Measure
+
+Turn the target into checks in `invariants.yaml`, each a command that exits 0 when its statement holds. Tests go in the repository's own test suite, so they keep protecting the product after the run.
+
+| Dimension | Write |
+|---|---|
+| `coverage` | One end-to-end test per job: a user can do it, start to finish, with real data |
+| `delight` | For products with a UI: the journey in a real browser completes in no more steps than the benchmark, has no serious accessibility violations, and shows a useful empty, loading and error state. Measure what can be measured; the review judges the rest |
+| `correctness` | Invariants on the risky paths: authorization, failure handling (a failed action never reports success), data integrity, and anything that moves money or machinery |
+| `architecture` | The target rules as executable checks: no dependency cycles, layers respected, one owner per concept, the full suite fast enough to run on every change |
+
+Run `python3 "$KIT/bin/pfct_check.py" --root "$REPO" score` before changing any product code. The first run records the baseline, and most checks should fail. A check that has never failed proves nothing (`$KIT/docs/probe.md`).
+
+### 4. Build
+
+Take the failing check that matters most to a user: P0 before P1, and within a severity, a missing job before a polish item. Build it properly, to the architecture in `target.yaml`, with no shortcut you would need to undo. Run `score` and the repository's full test suite. Commit when both are better and nothing regressed, one commit per change, with a message that says what a user can now do.
+
+Repeat step 4 until every check passes.
+
+### 5. Judge
+
+Get a reviewer that did not build the product: a fresh agent with its own context, given only the running product, `target.yaml` and the archived benchmarks. A different model is better than the same one. It must:
+
+- try to break each job: wrong input, slow network, a user with the wrong role, an empty account;
+- compare each job with its benchmark from screenshots or recordings labelled A and B in random order, and say which is better and why;
+- list any job a user of this domain needs that `target.yaml` does not have.
+
+Record the round in `review.yaml`: every defect or missing job becomes a new check, listed in `added_checks`, and each job gets a verdict of `ours`, `theirs` or `even`. Then return to step 4.
+
+### Done
 
 ```bash
-test -f "$KIT/1.md" && echo "stale kit: 1.md is still at the root" && exit 1
+python3 "$KIT/bin/pfct_check.py" --root "$REPO" score
 ```
 
-### Read, in this order
+Exit 0 means every job works, every check passes, and the latest review preferred ours on every job and added nothing. That is the definition of done.
 
-1. `$KIT/AGENTS.md`, `$KIT/TASKING.md`, `$KIT/PROMPTS.md`: the contract, the question behind each artifact, the full brief for each, and the rule to read every file you write.
-2. `$KIT/INTAKE.md`: how every input is derived without a human.
-3. `$KIT/DISSECTION.md`: how Phase 0 cuts the repository into domains, components, and subsystems, and how Phase 3 scores lanes from that cut.
-4. `$KIT/USERS.md`: segments, jobs, and pains with evidence, produced in Phase 0 before any ergonomic verdict.
-5. `$KIT/DOCUMENTS.md`: one entry per artifact, with its contract and its usual failure.
-6. `$KIT/DEEP-RESEARCH.md`: the nine stages a market or capability claim has to survive.
-7. `$KIT/QUALITY.md`: what "good" means, and how a leadership claim is earned.
-8. `$KIT/RESEARCH.md`: persist decisions, archive every source, discharge every citation.
-9. `$KIT/CAPABILITY.md`: enumerate the capability universe, record the frontier, join it to the plan.
-10. `$KIT/PLAN.md`: the depth contract a plan item must satisfy.
-11. `$KIT/EXECUTION.md`: the only phase that edits source, and its gates.
-12. `$KIT/GIT.md`: the commit checkpoints. Commit at every one.
-13. `$KIT/LANES.md` and `$KIT/TECHNIQUES.md` before writing any lane.
-14. `$KIT/VERIFY.md` before closing any phase.
+**Stopping rule.** If two consecutive build-and-judge rounds pass no new check, stop and report what is left and why. A problem that needs the owner (a credential, a product decision, hardware) goes in the report with the exact question; continue with everything that does not depend on it.
 
-### Then execute
+## What you write
 
-Three stages, in order. Each gate must pass before the next stage starts.
+- Anything in the repository, on the `pfct/` branch only, one commit per change.
+- Never: rewrite an applied migration, upgrade a dependency without a check that needs it, weaken or delete a check to make it pass, disable a hook (`--no-verify`), or add AI attribution to a commit.
+- Removing an invariant fails `score`. If a check was wrong, fix the check in its own commit and say why.
 
-### Set an OpenCode goal first (where supported)
+## What you report
 
-If your harness supports persistent goals (OpenCode `/goal`, or the `create_goal` tool), set one before Stage 1. The prompt text stays the specification; the goal is the completion contract that keeps the run going across turns until evidence closes it. Objective:
+1. Anything that needs the owner, first, each as a precise question.
+2. The headline from `score`: jobs working now against the baseline, and each dimension's score against its baseline.
+3. For each job: whether it works, the latest verdict against its benchmark, and the edge.
+4. What changed for a user, in their words, in order of impact.
+5. Defects found and fixed, by severity.
+6. What is left, and why.
 
-```
-/goal Complete a PFCT run on $REPO per $KIT/prompt.md to the Definition of done below: intake and phases 0-9 artifacts gated clean, plans --strict green, Phase 10 items done or blocked with reasons, every finding that needs development planned at every severity, _complete written, completion report complete or complete_with_degradation.
-```
-
-Persist a plan mirroring the three stages plus the Final audit, and close the goal only after the Final audit passes (below). A goal is the in-session persistence layer; `_complete`, markers, and `RUN-LOG.md` remain the cross-session record it complements, never replaces. If an environment precondition blocks completion, close the goal unmet with that blocker named (honest termination), never pause it indefinitely awaiting input: autonomy rules still apply in full.
-
-**Stage 1, review.** Answer the question each artifact exists for (`TASKING.md`), then write it. Create the branch, then run the bootstrap, then start the work. The bootstrap evaluates the preconditions, seeds the tree without clobbering it, records the git baseline, and decides. Exit 0 means proceed; any non-zero exit names the one check that failed.
-
-```bash
-git -C "$REPO" checkout -b "pfct/$(date -u +%Y-%m-%dT%H-%M-%SZ)" 2>/dev/null || git -C "$REPO" switch -c "pfct/$(date -u +%Y-%m-%dT%H-%M-%SZ)"
-python3 "$KIT/bin/pfct_check.py" --root "$REPO" bootstrap
-```
-
-Do not re-derive a cleanliness gate from any document, and do not evaluate preconditions yourself. Bootstrap is the only opinion that counts, and it accepts a dirty tree by recording it.
-
-If a document you open mentions section 2, a precondition row, or an abort on a dirty tree, you are reading the archived manual. Close it and continue.
-
-Then run intake, then phases 0 to 7. Intake writes `$REPO/docs/pfct/intake.yaml`. Execution is AI-native per `AGENTS.md`: route work by tier (local model by default, strongest available for Tier A calls), use compiled prompts where they exist for your model family, and open the `RUN-LOG.md` run header with `model:`/`routing:`/`prompts:` lines, which the `verify` gate checks.
-
-**Stage 2, plan.** Phases 8 and 9 compose the plan at `$REPO/docs/plans/pfct/` and then rationalize it: verify every path and symbol against the codebase, run every exit test, remove every open decision.
-
-**Stage 3, execute.** Phase 10 implements the plan on branch `pfct/<run-id>`, one commit per item, tracked in `$REPO/docs/plans/pfct/execution/todo.yaml`.
-
-```bash
-python3 "$KIT/bin/pfct_check.py" --root "$REPO" intake
-python3 "$KIT/bin/pfct_check.py" --root "$REPO" all
-python3 "$KIT/bin/pfct_check.py" --root "$REPO" capability
-python3 "$KIT/bin/pfct_check.py" --root "$REPO" plans --strict
-python3 "$KIT/bin/pfct_check.py" --root "$REPO" execution
-python3 "$KIT/bin/pfct_check.py" --root "$REPO" commits
-```
-
-Stage 3 is the only stage that edits source. Read `$KIT/EXECUTION.md` before it, and treat its prohibitions as absolute.
-
-### Prior state
-
-- `$REPO/docs/pfct/_complete` exists: the run is finished. Run `recheck`, update statuses, report. Do not silently re-run.
-- `$REPO/docs/pfct/_resumable` exists: resume from the first phase without a matching marker.
-- Neither: start at intake.
-
-### Definition of done
-
-- `pfct_check.py --root "$REPO" all` exits 0.
-- `$REPO/docs/pfct/_complete` exists.
-- `$REPO/docs/plans/pfct/plan.yaml` exists, and every finding that needs development has a plan item (all severities; `fixed`/`disputed`/`unverifiable` exempt by status with evidence).
-- Every plan item has `items/<id>.md` with closed decisions and an executable acceptance test.
-- `pfct_check.py capability` exits 0: every differentiating capability has a frontier with an archived source, all sixteen hygiene and management clusters are modelled, and every critical, table_stakes and differentiating capability (plus any hygiene or management capability below parity and any optional capability below frontier/beyond) reaches a plan item or a finding.
-- `pfct_check.py plans --strict` exits 0 after rationalization, with no source change in the tree.
-- Every done item's commit touches only the files that item declared.
-- `pfct_check.py execution` exits 0, and every todo entry is terminal: `done`, or `blocked`/`skipped` with a reason.
-- `pfct_check.py commits` exits 0: every checkpoint has a ledger entry, and every message follows the convention.
-- `$REPO/docs/pfct/99-completion-report.yaml` has `result: complete` or `complete_with_degradation`.
-
-Anything less is an incomplete run. Say which check failed and why; do not report success.
-
-### Final audit
-
-`all` exiting 0 is necessary but not sufficient on its own. Run the full completion sequence and require every line green before reporting success or closing any goal:
-
-```bash
-python3 "$KIT/bin/pfct_check.py" --root "$REPO" all
-python3 "$KIT/bin/pfct_check.py" --root "$REPO" plans --strict
-python3 "$KIT/bin/pfct_check.py" --root "$REPO" execution --strict
-python3 "$KIT/bin/pfct_check.py" --root "$REPO" commits
-test -f "$REPO/docs/pfct/_complete"
-```
-
-Write `_complete` only when the gate lines pass, then re-run `all`: phase 7 fails a complete result without the marker, so exit 0 afterward means the marker exists. If any line fails, the run is incomplete: record the failing check in `RUN-LOG.md`, write `_incomplete` where the failure protocol requires it, and report exactly that.
-
-### What you write
-
-Stages 1 and 2: only under `$REPO/docs/pfct/`, `$REPO/docs/research/`, and `$REPO/docs/plans/pfct/`. No source edits, no config. Commit at each checkpoint in `$KIT/GIT.md`.
-
-Stage 3: source edits are permitted, but only the files named in each item's `## Files touched`, only on branch `pfct/<run-id>`, and only through a commit per item. `$KIT/EXECUTION.md` bounds this. Nothing outside the plan gets touched.
-
-In every stage, no migrations that are already applied, no dependency upgrades not named in an item, and no AI attribution in commits.
-
-The fingerprint ignores all three roots. Changed paths outside them are compared against the intake baseline by `plans`; a non-zero count at intake is pre-existing dirt, recorded, not fatal:
-
-```bash
-git status --porcelain | grep -vE '^.. docs/(pfct|plans/pfct|research)/' | wc -l
-```
-
-### What you report
-
-1. Anything in `disclosures.md`, first.
-2. Verdict: complete, complete_with_degradation, or failed at phase N.
-3. Counts by severity and by status, from `findings.yaml`.
-4. Every P0, with ID and one line.
-5. Coverage debt, with the reason for each entry.
-6. The top three items from `99-roadmap.md`.
-7. Execution: items done, blocked, skipped, commits, and the reason for each blocked or skipped item.
+Report the numbers `score` printed. Do not claim a job works, or that ours beats a benchmark, without the check or the review verdict that shows it.
 
 ---
 
 ## If you are a human issuing this
 
-Point an agent at this file from inside the target repository, or paste the block below.
+From inside the target repository, tell an agent:
 
 ```
 Do a PFCT on this repo.
@@ -154,24 +114,8 @@ Read ~/src/pjs/tooling/pfct/prompt.md and follow it exactly.
 Make every decision yourself. Ask me nothing and wait for nothing.
 ```
 
-With the kit on PATH or in context, the file is the whole instruction. Nothing else is needed, by design: no YAML to fill, no competitors to name, no credential to paste.
+Read `docs/pfct/aim.md` once it appears. It is the one point where your judgment changes the result most: whether the jobs and benchmarks are the right ones. Edit `docs/pfct/target.yaml` to redirect the run.
 
-## Deliberate omissions
+## The previous brief
 
-| Omitted | Why |
-|---|---|
-| Competitors | Intake scores and ranks them (`INTAKE.md` Step 5). Naming one reintroduces the manual step |
-| Credentials | Intake resolves them through the `pass` ladder (`INTAKE.md` Step 3). Pasting a secret puts it in the transcript |
-| Thresholds | `QUALITY.md` defaults apply unless the repository states its own SLO |
-| Repo path | Derived from the working directory, so the same file works on any target |
-
-## Failure modes this file is written against
-
-| Failure | Guard |
-|---|---|
-| Agent asks a question and stalls | The autonomy clause, repeated in `AGENTS.md` |
-| Agent reviews the kit instead of the repo | `REPO` derived from `$PWD`, `--root "$REPO"` on every call |
-| Agent writes outside the write roots | The write clause plus the fingerprint check in `plans`, which fails when the tree moves |
-| Agent claims success on a failed check | Definition of done is a zero exit code, not a summary |
-| Agent re-runs a finished review | The `_complete` branch routes to `recheck` |
-| Agent hardcodes the kit path | `KIT` is the directory containing this file |
+The kit used to run a document pipeline: intake, phases 0 to 10, lanes, plans, then execution. It produced analysis faster than it produced improvement, and its gates checked that documents existed, not that the product worked. That brief is in `archive/prompt-v1.md`. Its gates still run (`pfct_check.py all`), and its documents remain useful as references for research, credentials and dissection.

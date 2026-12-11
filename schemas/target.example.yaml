@@ -1,0 +1,24 @@
+# docs/pfct/target.yaml: what "much better" means for this product.
+product: AVIS, automated visual inspection for manufacturing lines
+ui: true  # true when users meet the product through a screen; then every job needs a delight check
+
+jobs:
+  - id: J-01
+    who: quality manager
+    job: find out why a batch failed inspection, and whether to release, rework or scrap it
+    benchmark:
+      product: Cognex VisionPro Deep Learning
+      does: shows the defect image and class for each rejected part
+      source: docs/research/landscape/sources/raw/cognex-vidi-overview.md  # archived copy, not a URL
+    edge: links each rejection to the calibration, model version and line state in force at that moment
+    checks: [C-J01, D-J01]
+
+architecture:
+  layers: [api, services, models]  # outer layers may import inner ones, never the reverse
+  owners:
+    calibration: services/calibration
+    line control: services/actuation
+  rules:
+    - no dependency cycles between packages
+    - route handlers hold no business logic
+    - the full test suite runs in under five minutes

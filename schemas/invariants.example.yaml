@@ -1,0 +1,25 @@
+# docs/pfct/invariants.yaml: every check is a command that exits 0 when its statement holds.
+invariants:
+  - id: C-J01
+    dimension: coverage
+    severity: P1
+    statement: a quality manager can open a failed batch and record a release, rework or scrap decision
+    run: python3 -m pytest -q tests/e2e/test_batch_disposition.py
+
+  - id: D-J01
+    dimension: delight
+    severity: P2
+    statement: batch disposition takes no more steps than the benchmark and has no serious accessibility violations
+    run: npx playwright test e2e/batch-disposition.spec.ts
+
+  - id: S-001
+    dimension: correctness
+    severity: P0
+    statement: a line restart request never writes the emergency stop output
+    run: python3 -m pytest -q tests/unit/test_actuation_restart_safety.py
+
+  - id: A-001
+    dimension: architecture
+    severity: P2
+    statement: no package imports from a layer above it
+    run: lint-imports

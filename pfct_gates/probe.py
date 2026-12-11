@@ -52,6 +52,7 @@ def _entries(r, data):
 
 
 def check_probe(r):
+	"""Run every invariant; return {id: {dimension, result, baseline}}."""
 	path = P(r.root, "invariants.yaml")
 	if not r.ok(os.path.isfile(path), "probe", "docs/pfct/invariants.yaml is missing"):
 		return
@@ -68,7 +69,7 @@ def check_probe(r):
 	for gone in sorted(set(ledger) - {e["id"] for e in entries}):
 		r.ok(False, "probe", f"{gone} was removed from invariants.yaml; restore it, or delete its ledger entry in a reviewed commit")
 
-	scores = {}
+	scores, results = {}, {}
 	for item in sorted(entries, key=lambda e: e["severity"]):
 		key, label = item["id"], f"{item['id']} {item['severity']}: {item['statement']}"
 		before = ledger.get(key, {})
@@ -82,6 +83,7 @@ def check_probe(r):
 			"seen_pass": before.get("seen_pass", False) or result == "pass",
 		}
 		ledger[key] = now
+		results[key] = {"dimension": item.get("dimension", "correctness"), "result": result, "baseline": now["baseline"]}
 		score = scores.setdefault(item.get("dimension", "correctness"), [0, 0, 0])
 		score[0] += result == "pass"
 		score[1] += now["baseline"] == "pass"
@@ -104,3 +106,4 @@ def check_probe(r):
 	with open(ledger_path, "w", encoding="utf-8") as fh:
 		json.dump(ledger, fh, indent=2, sort_keys=True)
 		fh.write("\n")
+	return results

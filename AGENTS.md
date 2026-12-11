@@ -2,6 +2,8 @@
 
 Binding instructions for the agent executing a PFCT run. The kit is the specification.
 
+This contract governs the previous document pipeline, whose brief is `archive/prompt-v1.md`. A run follows `prompt.md`; this file is a reference for its research, credential and safety rules.
+
 ## Authority
 
 These documents are the complete process. There is no higher text to consult, and no clause elsewhere can override them. Where two kit documents appear to conflict, the more specific one wins and you record the conflict in `RUN-LOG.md`.

@@ -1668,21 +1668,29 @@ class PromptBundleTest(unittest.TestCase):
 		with open(os.path.join(KIT, relpath), encoding="utf-8") as fh:
 			return fh.read()
 
-	def test_prompt_write_roots_include_research(self):
-		self.assertIn("$REPO/docs/research", self.read("prompt.md"))
-
-	def test_prompt_fingerprint_excludes_research(self):
-		self.assertIn("docs/(pfct|plans/pfct|research)/", self.read("prompt.md"))
-
-	def test_definition_of_done_covers_every_needed_finding(self):
+	def test_prompt_defines_done_by_score(self):
 		body = self.read("prompt.md")
-		self.assertNotIn("every P0 and P1 finding has a plan item", body)
-		self.assertIn("every finding that needs development", body)
+		self.assertIn('pfct_check.py" --root "$REPO" score', body)
+		self.assertIn("definition of done", body)
 
-	def test_report_list_is_sequential_with_disclosures_first(self):
+	def test_prompt_measures_before_building(self):
 		body = self.read("prompt.md")
-		self.assertIn("1. Anything in `disclosures.md`", body)
-		self.assertNotIn("\n5. Every P0", body)
+		self.assertLess(body.index("### 3. Measure"), body.index("### 4. Build"))
+		self.assertIn("before changing any product code", body)
+
+	def test_prompt_requires_an_independent_reviewer(self):
+		body = self.read("prompt.md")
+		self.assertIn("did not build the product", body)
+		self.assertIn("random order", body)
+
+	def test_prompt_forbids_weakening_checks(self):
+		self.assertIn("weaken or delete a check", self.read("prompt.md"))
+
+	def test_report_list_puts_owner_questions_first(self):
+		self.assertIn("1. Anything that needs the owner", self.read("prompt.md"))
+
+	def test_previous_brief_is_archived(self):
+		self.assertIn("Final audit", self.read("archive/prompt-v1.md"))
 
 	def test_branch_creation_permitted_in_agents(self):
 		self.assertIn("checkout -b", self.read("AGENTS.md"))
@@ -1693,15 +1701,10 @@ class PromptBundleTest(unittest.TestCase):
 	def test_deepening_selection_matches_verify(self):
 		self.assertIn("drawn at random", self.read("PROMPTS.md"))
 
-	def test_prompt_sets_goal_before_stage_one(self):
+	def test_prompt_sets_goal_before_the_loop(self):
 		body = self.read("prompt.md")
-		self.assertIn("Set an OpenCode goal", body)
+		self.assertIn("Set a goal first", body)
 		self.assertIn("close the goal only", body)
-
-	def test_prompt_has_final_audit_sequence(self):
-		body = self.read("prompt.md")
-		self.assertIn("Final audit", body)
-		self.assertIn("execution --strict", body)
 
 	def test_skill_packaging_exists(self):
 		body = self.read("skills/pfct/SKILL.md")

@@ -1,0 +1,8 @@
+# docs/pfct/review.yaml: one entry per independent review, newest last.
+rounds:
+  - reviewer: fresh agent, different model family, given only the running product, target.yaml and the benchmarks
+    date: 2026-12-11
+    added_checks: [C-J01-EMPTY]  # defects and missing jobs found; each is now a check in invariants.yaml
+    verdicts:
+      J-01: theirs  # ours, theirs or even, from a blind A/B comparison
+    notes: the disposition page shows no state for a batch with zero rejections

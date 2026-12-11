@@ -2,7 +2,7 @@
 
 After a run, the repository is at least ten times better. It covers its whole domain, beats the best products in it, is well architected, works, and is a pleasure to use.
 
-This is the design target. Only the measuring tool (`probe`, see `probe.md`) exists so far.
+The run itself is `prompt.md`. Its definition of done is `pfct_check.py score`, which runs every check (`probe.md`), compares it with the baseline, and requires the latest independent review to prefer ours on every job.
 
 ## The shift
 
