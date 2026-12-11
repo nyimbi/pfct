@@ -1,0 +1,436 @@
+# Q3 register rows for docs/research/sources.yaml, merged by the synthesis step.
+# Reused without refetch: src-judge-bias (sha256 54ac265b... verified 2026-12-11), not repeated here.
+# Credibility: kind review, base 0.70, +0.10 where the sample size is stated (DEEP-RESEARCH.md stage 4).
+# NN/G: publisher_sells false because NN/G sells UX training, not the prototyping tools it reviews; no sample size, so 0.70.
+sources:
+- id: src-uiux-q3-mllm-ui-judge
+  stale: false
+  title: 'MLLM as a UI Judge: Benchmarking Multimodal LLMs for Predicting Human Perception of User Interfaces'
+  publisher: arXiv:2510.08783 (UC Berkeley, Adobe Research)
+  url: https://arxiv.org/html/2510.08783v1
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q3-mllm-ui-judge.md
+  raw: docs/research/sources/raw/src-uiux-q3-mllm-ui-judge.html
+  markdown: docs/research/sources/md/src-uiux-q3-mllm-ui-judge.md
+  sha256: 27da4a515f646963b5f1e814d8a459f74c251a96e079722eb2bc830452d3d51c
+  used_in: []
+  claims:
+  - On static screenshots, 2024 frontier MLLMs pick the human-preferred UI about 60% of the time overall,
+    about 69 to 78% for aesthetics and interest, at chance (about 47 to 51%) for perceived ease of use,
+    and near chance whenever humans rate the two designs similarly.
+- id: src-uiux-q3-wiserui
+  stale: false
+  title: Do MLLMs Capture How Interfaces Guide User Behavior? A Benchmark for Multimodal UI/UX Design
+    Understanding (WiserUI-Bench)
+  publisher: arXiv:2505.05026; ACL 2026
+  url: https://arxiv.org/html/2505.05026v4
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q3-wiserui.md
+  raw: docs/research/sources/raw/src-uiux-q3-wiserui.html
+  markdown: docs/research/sources/md/src-uiux-q3-wiserui.md
+  sha256: 876b56020352923f1676976ade2ca31efa58bf30c8b640a0bff2b3ff4441b290
+  used_in: []
+  claims:
+  - Asked which of two real UI variants won its A/B test, frontier MLLMs are near chance once order is
+    controlled (order-consistent accuracy 15 to 35% against a 25% random baseline), and their apparent
+    56 to 60% accuracy is inflated by a strong preference for the second image.
+- id: src-uiux-q3-ui-bench
+  stale: false
+  title: 'UI-Bench: A Benchmark for Evaluating Design Capabilities of AI Text-to-App Tools'
+  publisher: arXiv:2508.20410
+  url: https://arxiv.org/html/2508.20410v3
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q3-ui-bench.md
+  raw: docs/research/sources/raw/src-uiux-q3-ui-bench.html
+  markdown: docs/research/sources/md/src-uiux-q3-ui-bench.md
+  sha256: 37eb5bd6aae5f7c9db40ea926494f28275f47582a2f96406167c57202f75839a
+  used_in: []
+  claims:
+  - For judging visual design quality, blinded expert pairwise comparison aggregated with a rating model
+    is used as the primary endpoint because automated image proxies mis-rank human aesthetic preference
+    and rater agreement on aesthetics is only moderate.
+- id: src-uiux-q3-uicrit
+  stale: false
+  title: 'UICrit: Enhancing Automated Design Evaluation with a UI Critique Dataset'
+  publisher: arXiv:2407.08850; UIST 2024
+  url: https://arxiv.org/html/2407.08850v3
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q3-uicrit.md
+  raw: docs/research/sources/raw/src-uiux-q3-uicrit.html
+  markdown: docs/research/sources/md/src-uiux-q3-uicrit.md
+  sha256: 5a4c7bbd43befb99804f1404e5d3c826b4741e432d3fd11a4d5e6c7ca67acc7c
+  used_in: []
+  claims:
+  - Few-shot examples chosen by task and visual similarity from an expert critique set, plus coordinate
+    markers on the screenshot, improved LLM UI critique quality by 55% over zero-shot; and expert screen
+    ratings themselves showed essentially zero correlation (0.007 to 0.023) with the apps' store ratings.
+- id: src-uiux-q3-gpt4-feedback
+  stale: false
+  title: Generating Automatic Feedback on UI Mockups with Large Language Models
+  publisher: arXiv:2403.13139; CHI 2024
+  url: https://arxiv.org/html/2403.13139v1
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q3-gpt4-feedback.md
+  raw: docs/research/sources/raw/src-uiux-q3-gpt4-feedback.html
+  markdown: docs/research/sources/md/src-uiux-q3-gpt4-feedback.md
+  sha256: 479b0e94b5a96249e4ba7c49aec59b7391d943690010be6013532ce6fb8914b6
+  used_in: []
+  claims:
+  - GPT-4 heuristic evaluation was rated accurate for about half its suggestions, found 29% of violations
+    that experts also found while experts alone found 62%, missed most global violations, and got worse
+    after designs were improved; expert raters agreed with each other only slightly (Fleiss kappa about
+    0.1).
+- id: src-uiux-q3-gpt4o-heuristic
+  stale: false
+  title: Can GPT-4o Evaluate Usability Like Human Experts? A Comparative Study on Issue Identification
+    in Heuristic Evaluation
+  publisher: arXiv:2506.16345
+  url: https://arxiv.org/html/2506.16345v1
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q3-gpt4o-heuristic.md
+  raw: docs/research/sources/raw/src-uiux-q3-gpt4o-heuristic.html
+  markdown: docs/research/sources/md/src-uiux-q3-gpt4o-heuristic.md
+  sha256: 3605555678d504cc8a0c5612e4e478c3e6ab01a7bd50c274ed5e2ad8dd550db4
+  used_in: []
+  claims:
+  - Given screenshots and Nielsen's heuristics, GPT-4o recovered only 21.2% of the issues human experts
+    found, did better on aesthetic and minimalist design and real-world match, worse on flexibility, control
+    and efficiency, and produced false positives from hallucination.
+- id: src-uiux-q3-synthetic-heuristic
+  stale: false
+  title: 'Synthetic Heuristic Evaluation: A Comparison between AI- and Human-Powered Usability Evaluation'
+  publisher: arXiv:2507.02306
+  url: https://arxiv.org/html/2507.02306v1
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q3-synthetic-heuristic.md
+  raw: docs/research/sources/raw/src-uiux-q3-synthetic-heuristic.html
+  markdown: docs/research/sources/md/src-uiux-q3-synthetic-heuristic.md
+  sha256: 79170977f92928591a4077f96e504c9f99630386724ebf577cd6362a2a5e7b0b
+  used_in: []
+  claims:
+  - An iterated, scenario-framed GPT-4 heuristic evaluation covered 73% and 77% of a master issue set
+    versus 57% and 63% for five pooled experts, was strongest on layout consistency, but found only 43%
+    and 50% of cross-screen violations against experts' 86% and 83%; Gemini 1.5 and Claude 3.5 Sonnet
+    covered 57 to 59%.
+- id: src-uiux-q3-synthetic-cw
+  stale: false
+  title: 'Synthetic Cognitive Walkthrough: Aligning Large Language Model’s Performance with Human Cognitive
+    Walkthrough'
+  publisher: arXiv:2512.03568
+  url: https://arxiv.org/html/2512.03568v1
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q3-synthetic-cw.md
+  raw: docs/research/sources/raw/src-uiux-q3-synthetic-cw.html
+  markdown: docs/research/sources/md/src-uiux-q3-synthetic-cw.md
+  sha256: 698bd897426be954f3cf7f0787e202d209d06f72e090275773121dada35c6f73
+  used_in: []
+  claims:
+  - LLM agents walking through apps completed tasks more often and more directly than people (15 of 16
+    runs completed every task; 6 of 10 people struggled) and surfaced far fewer failure points (0.5 to
+    0.6 per run against 7.5 per person); explicit prompting for failure points with full journey context
+    brought them closer to human findings.
+- id: src-uiux-q3-shopping-sim
+  stale: false
+  title: Can LLM Agents Simulate Multi-Turn Human Behavior? Evidence from Real Online Customer Behavior
+    Data
+  publisher: arXiv:2503.20749; ACL 2026
+  url: https://arxiv.org/html/2503.20749v8
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q3-shopping-sim.md
+  raw: docs/research/sources/raw/src-uiux-q3-shopping-sim.html
+  markdown: docs/research/sources/md/src-uiux-q3-shopping-sim.md
+  sha256: ff9e87a7e87fc148c719dfa92ab0ec0746aeb8e6bb996cb3382af6ad8e1bff7c
+  used_in: []
+  claims:
+  - 'Prompted LLM agents reproduce a real shopper''s next action about 12% of the time at best (Claude
+    3.5 Sonnet v2: 11.69%), and fine-tuning on real click data with synthesized reasoning raises a 7B
+    model only to 17.26%.'
+- id: src-uiux-q3-uxagent
+  stale: false
+  title: 'UXAgent: A System for Simulating Usability Testing of Web Design with LLM Agents'
+  publisher: arXiv:2504.09407 (also 2502.12561, CHI EA 2025)
+  url: https://arxiv.org/html/2504.09407v2
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q3-uxagent.md
+  raw: docs/research/sources/raw/src-uiux-q3-uxagent.html
+  markdown: docs/research/sources/md/src-uiux-q3-uxagent.md
+  sha256: 95a3a409d95f4f7a811ddac8a0da86d3119e3945109800bf79ee60a9104ec468
+  used_in: []
+  claims:
+  - Persona-driven browser agents produce usability-study data that UX researchers found helpful for piloting
+    a study design but described as not like real humans, and the system is positioned for testing study
+    designs before human studies, not for replacing them.
+- id: src-uiux-q3-uxbench
+  stale: false
+  title: 'UXBench: Measuring the Actionability of LLM-Generated UX Critiques'
+  publisher: arXiv:2606.16262
+  url: https://arxiv.org/html/2606.16262
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q3-uxbench.md
+  raw: docs/research/sources/raw/src-uiux-q3-uxbench.html
+  markdown: docs/research/sources/md/src-uiux-q3-uxbench.md
+  sha256: c6e31dd69ec2ccde4c29f03df49e5e982b8a4d0bc487d33583e15fdd0596b26a
+  used_in: []
+  claims:
+  - With 2026 frontier models, UX judging that must explore the running interface under a coverage gate
+    and tie each finding to an observed interaction produces reports that measurably improve interfaces
+    when repaired, and blind expert ratings broadly confirm the ranking, while automated scores alone
+    overstate close differences.
+- id: src-uiux-q3-figmaeval
+  stale: false
+  title: 'FigmaEval: A Benchmark for Evaluating AI Agents in Professional UI Design'
+  publisher: arXiv:2611.32321
+  url: https://arxiv.org/html/2611.32321
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q3-figmaeval.md
+  raw: docs/research/sources/raw/src-uiux-q3-figmaeval.html
+  markdown: docs/research/sources/md/src-uiux-q3-figmaeval.md
+  sha256: d49edaad8f03fc941bbd97988def9f27a77e9375b1e9ae42db6e7dc98de420d3
+  used_in: []
+  claims:
+  - With late-2026 judges, agreement between model scores and blinded professional designer preference
+    rose from 65.6% with holistic scoring to 71.2% with six dimensions and 76.58% with a 22-criterion
+    anchored rubric averaged over three judges and three passes.
+- id: src-uiux-q3-mtbench
+  stale: false
+  title: Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena
+  publisher: arXiv:2306.05685; NeurIPS 2023
+  url: https://arxiv.org/html/2306.05685v4
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q3-mtbench.md
+  raw: docs/research/sources/raw/src-uiux-q3-mtbench.html
+  markdown: docs/research/sources/md/src-uiux-q3-mtbench.md
+  sha256: 358acd1c14f10a279ebe9f1d8bae5948fd0a43807b39f2a956dfa78eb4a3c391
+  used_in: []
+  claims:
+  - 'On text answers, a strong judge reached 85% agreement with experts (humans with each other: 81%)
+    once position bias was handled by swapping order and counting inconsistent verdicts as ties; few-shot
+    examples raised GPT-4''s order consistency from 65.0% to 77.5%; agreement rose from about 70% to nearly
+    100% as the quality gap widened.'
+- id: src-uiux-q3-position-bias
+  stale: false
+  title: 'Judging the Judges: A Systematic Study of Position Bias in LLM-as-a-Judge'
+  publisher: arXiv:2406.07791
+  url: https://arxiv.org/html/2406.07791v9
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q3-position-bias.md
+  raw: docs/research/sources/raw/src-uiux-q3-position-bias.html
+  markdown: docs/research/sources/md/src-uiux-q3-position-bias.md
+  sha256: d7182afe2026c0c122b789b8411a6d74e0968f4d7f89e8ab2c5e568bd30297a3
+  used_in: []
+  claims:
+  - Position bias is systematic, differs by judge and task, and is driven mostly by how close the two
+    candidates are in quality, not by prompt length.
+- id: src-uiux-q3-uiclip
+  stale: false
+  title: 'UIClip: A Data-driven Model for Assessing User Interface Design'
+  publisher: arXiv:2404.12500; UIST 2024
+  url: https://arxiv.org/html/2404.12500v1
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q3-uiclip.md
+  raw: docs/research/sources/raw/src-uiux-q3-uiclip.html
+  markdown: docs/research/sources/md/src-uiux-q3-uiclip.md
+  sha256: cc2ee8bbce3d6fc5a8425241b34608cab2c20818d6fbcb78cda766f33e5b4c46
+  used_in: []
+  claims:
+  - On designer-rated pairs of real app screens, 2023 to 2024 general vision-language models chose the
+    better design at about chance (GPT-4V 51.58%), while a small model trained on paired good and degraded
+    UIs reached 75.12%.
+- id: src-uiux-q3-nng-ai-prototyping
+  stale: false
+  title: 'Good from Afar, But Far from Good: AI Prototyping in Real Design Contexts (NN/G)'
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/ai-prototyping/
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q3-nng-ai-prototyping.md
+  raw: docs/research/sources/raw/src-uiux-q3-nng-ai-prototyping.html
+  markdown: docs/research/sources/md/src-uiux-q3-nng-ai-prototyping.md
+  sha256: 64c0f8eab50f80ea4c5d9c0b53e38e15e1c03b0bf8af12f5020f1f82f0cd324d
+  used_in: []
+  claims:
+  - AI prototyping tools in 2025 produced polished but generic designs (sans-serif, minimal, Shadcn and
+    Tailwind defaults) that looked right at a glance yet missed contextual nuance, which NN/G summarises
+    as good from afar, but far from good.
+- id: src-uiux-q3-design-theater
+  stale: false
+  title: 'Design Theater: Evaluating the Gap Between User-Facing Design Reasoning and Implementation in
+    Generative UI Tools'
+  publisher: arXiv:2607.22928; AIES 2026
+  url: https://arxiv.org/html/2607.22928
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q3-design-theater.md
+  raw: docs/research/sources/raw/src-uiux-q3-design-theater.html
+  markdown: docs/research/sources/md/src-uiux-q3-design-theater.md
+  sha256: f6cbb8ea42ecbe790ea72d7551492cb447ca4e76e2fb4cb7719b321131af2398
+  used_in: []
+  claims:
+  - 'Generative UI tools'' own design rationales overstate what they built: about 25% of stated rationales,
+    and 34% of functional ones, are not implemented, and tools converge on similar visual appearance and
+    layout.'
+- id: src-uiux-q3-auv-bench
+  stale: false
+  title: 'AUV-Bench: Aesthetic Understanding and Generation EValuation for User Interfaces'
+  publisher: arXiv:2609.34854
+  url: https://arxiv.org/html/2609.34854
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q3-auv-bench.md
+  raw: docs/research/sources/raw/src-uiux-q3-auv-bench.html
+  markdown: docs/research/sources/md/src-uiux-q3-auv-bench.md
+  sha256: 2f90683baebc3d8f263c14792843c36af73b6faab5c3c9a93a01b7523d55e675
+  used_in: []
+  claims:
+  - With 2026 models, holistic aesthetic scores rank UIs with moderate agreement with designers (SRCC
+    about 0.55 to 0.57, against single-designer ICC of 0.33 to 0.43), but absolute scores are systematically
+    lenient until calibrated on designer ratings, scores often do not move when a specific defect is injected,
+    and exact principle-level diagnosis succeeds at most 24.7% of the time.
+- id: src-uiux-q3-nng-synthetic-users
+  stale: false
+  title: 'Synthetic Users vs. Human Respondents: Same Conclusion, Less Variation'
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/synthetic-users-vs-human-respondents/
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q3-nng-synthetic-users.md
+  raw: docs/research/sources/raw/src-uiux-q3-nng-synthetic-users.html
+  markdown: docs/research/sources/md/src-uiux-q3-nng-synthetic-users.md
+  sha256: 827f15aaeae3a8b5f0168014ecce41d4cd2342712a24c2448910f8f118ec2ecc
+  used_in: []
+  claims:
+  - Synthetic respondents reproduced the headline conclusion of a 604-person survey but collapsed its
+    variation (93% of synthetic product managers used UX terminology against 44% of real ones), so they
+    can check broad patterns but understate subgroup differences and the tail.
+- id: src-uiux-q3-vlm-self-pref
+  stale: false
+  title: MLLM-as-a-Judge Exhibits Model Preference Bias
+  publisher: arXiv:2604.11589
+  url: https://arxiv.org/html/2604.11589
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q3-vlm-self-pref.md
+  raw: docs/research/sources/raw/src-uiux-q3-vlm-self-pref.html
+  markdown: docs/research/sources/md/src-uiux-q3-vlm-self-pref.md
+  sha256: 8b1522e3865348f95f80cf8b908ed5db00bf862533fcb77450b2b52c1ae0c349
+  used_in: []
+  claims:
+  - Multimodal judges favour their own outputs and those of models in the same family; a small ensemble
+    of judges from different models reduces this bias while keeping agreement with humans.
+- id: src-uiux-q3-designpref
+  stale: false
+  title: 'DesignPref: Capturing Personal Preferences in Visual Design Generation'
+  publisher: arXiv:2511.20513
+  url: https://arxiv.org/html/2511.20513v1
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q3-designpref.md
+  raw: docs/research/sources/raw/src-uiux-q3-designpref.html
+  markdown: docs/research/sources/md/src-uiux-q3-designpref.md
+  sha256: 47babded53002bb1178a9cfefc0e57c5903cd500a56487cc300a846071f53614
+  used_in: []
+  claims:
+  - Professional designers disagree substantially on which of two generated UIs is better (Krippendorff's
+    alpha 0.25), 2025 frontier judges predict an individual designer's choice only 55 to 59% of the time,
+    and a few of that person's own labelled examples help more than 20 times as many pooled ones.
+
+# INDEX.md rows for docs/research/sources/INDEX.md (uncomment when merging):
+# | src-uiux-q3-mllm-ui-judge | 27da4a515f64 | 409240 | T2 | review | 0.8 | src-uiux-q3-mllm-ui-judge.html | src-uiux-q3-mllm-ui-judge.md | ui-ux q3 |
+# | src-uiux-q3-wiserui | 876b56020352 | 308593 | T2 | review | 0.8 | src-uiux-q3-wiserui.html | src-uiux-q3-wiserui.md | ui-ux q3 |
+# | src-uiux-q3-ui-bench | 37eb5bd6aae5 | 144683 | T2 | review | 0.8 | src-uiux-q3-ui-bench.html | src-uiux-q3-ui-bench.md | ui-ux q3 |
+# | src-uiux-q3-uicrit | 5a4c7bbd43be | 260226 | T2 | review | 0.8 | src-uiux-q3-uicrit.html | src-uiux-q3-uicrit.md | ui-ux q3 |
+# | src-uiux-q3-gpt4-feedback | 479b0e94b5a9 | 236907 | T2 | review | 0.8 | src-uiux-q3-gpt4-feedback.html | src-uiux-q3-gpt4-feedback.md | ui-ux q3 |
+# | src-uiux-q3-gpt4o-heuristic | 3605555678d5 | 208821 | T2 | review | 0.8 | src-uiux-q3-gpt4o-heuristic.html | src-uiux-q3-gpt4o-heuristic.md | ui-ux q3 |
+# | src-uiux-q3-synthetic-heuristic | 79170977f929 | 230794 | T2 | review | 0.8 | src-uiux-q3-synthetic-heuristic.html | src-uiux-q3-synthetic-heuristic.md | ui-ux q3 |
+# | src-uiux-q3-synthetic-cw | 698bd897426b | 205741 | T2 | review | 0.8 | src-uiux-q3-synthetic-cw.html | src-uiux-q3-synthetic-cw.md | ui-ux q3 |
+# | src-uiux-q3-shopping-sim | ff9e87a7e87f | 398978 | T2 | review | 0.8 | src-uiux-q3-shopping-sim.html | src-uiux-q3-shopping-sim.md | ui-ux q3 |
+# | src-uiux-q3-uxagent | 95a3a409d95f | 965206 | T2 | review | 0.8 | src-uiux-q3-uxagent.html | src-uiux-q3-uxagent.md | ui-ux q3 |
+# | src-uiux-q3-uxbench | c6e31dd69ec2 | 550087 | T2 | review | 0.8 | src-uiux-q3-uxbench.html | src-uiux-q3-uxbench.md | ui-ux q3 |
+# | src-uiux-q3-figmaeval | d49edaad8f03 | 423076 | T2 | review | 0.8 | src-uiux-q3-figmaeval.html | src-uiux-q3-figmaeval.md | ui-ux q3 |
+# | src-uiux-q3-mtbench | 358acd1c14f1 | 248491 | T2 | review | 0.8 | src-uiux-q3-mtbench.html | src-uiux-q3-mtbench.md | ui-ux q3 |
+# | src-uiux-q3-position-bias | d7182afe2026 | 311790 | T2 | review | 0.8 | src-uiux-q3-position-bias.html | src-uiux-q3-position-bias.md | ui-ux q3 |
+# | src-uiux-q3-uiclip | cc2ee8bbce3d | 318599 | T2 | review | 0.8 | src-uiux-q3-uiclip.html | src-uiux-q3-uiclip.md | ui-ux q3 |
+# | src-uiux-q3-nng-ai-prototyping | 64c0f8eab50f | 213203 | T2 | review | 0.7 | src-uiux-q3-nng-ai-prototyping.html | src-uiux-q3-nng-ai-prototyping.md | ui-ux q3 |
+# | src-uiux-q3-design-theater | f6cbb8ea42ec | 247060 | T2 | review | 0.8 | src-uiux-q3-design-theater.html | src-uiux-q3-design-theater.md | ui-ux q3 |
+# | src-uiux-q3-auv-bench | 2f90683baebc | 538257 | T2 | review | 0.8 | src-uiux-q3-auv-bench.html | src-uiux-q3-auv-bench.md | ui-ux q3 |
+# | src-uiux-q3-nng-synthetic-users | 827f15aaeae3 | 205809 | T2 | review | 0.8 | src-uiux-q3-nng-synthetic-users.html | src-uiux-q3-nng-synthetic-users.md | ui-ux q3 |
+# | src-uiux-q3-vlm-self-pref | 8b1522e38653 | 274483 | T2 | review | 0.8 | src-uiux-q3-vlm-self-pref.html | src-uiux-q3-vlm-self-pref.md | ui-ux q3 |
+# | src-uiux-q3-designpref | 47babded5300 | 251216 | T2 | review | 0.8 | src-uiux-q3-designpref.html | src-uiux-q3-designpref.md | ui-ux q3 |

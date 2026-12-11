@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<meta name="theme-color" content="#0b0c0c">
+		<link rel="icon" sizes="48x48" href="https://accessibility.blog.gov.uk/wp-content/themes/gds-blogs/build/govuk-assets/images/favicon.ico" type="image/x-icon">
+		<link rel="icon" sizes="any" href="https://accessibility.blog.gov.uk/wp-content/themes/gds-blogs/build/govuk-assets/images/favicon.svg" type="image/svg+xml">
+		<link rel="mask-icon" href="https://accessibility.blog.gov.uk/wp-content/themes/gds-blogs/build/govuk-assets/images/govuk-icon-mask.svg" type="image/svg+xml" color="#0b0c0c">
+		<link rel="apple-touch-icon" href="https://accessibility.blog.gov.uk/wp-content/themes/gds-blogs/build/govuk-assets/images/govuk-icon-180.png" type="image/png">
+		<link rel="manifest" href="https://accessibility.blog.gov.uk/wp-content/themes/gds-blogs/build/govuk-assets/manifest.json">
+
+		<!--||  JM Twitter Cards by jmau111 v14.1.0  ||-->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="What we found when we tested tools on the world’s least-accessible webpage">
+<meta name="twitter:description" content="We built a webpage full of accessibility fails so that we could audit automated testing tools. Here&#039;s what we found.">
+<meta name="twitter:image" content="https://accessibility.blog.gov.uk/wp-content/uploads/sites/52/2017/02/Screen-Shot-2017-02-23-at-13.30.18.png">
+<!--||  /JM Twitter Cards by jmau111 v14.1.0  ||-->
+<title>What we found when we tested tools on the world’s least-accessible webpage &#8211; Accessibility in government</title>
+<meta name='robots' content='max-image-preview:large' />
+<link rel='dns-prefetch' href='//cc.cdn.civiccomputing.com' />
+<link rel='dns-prefetch' href='//accessibility.blog.gov.uk' />
+<link rel="alternate" type="application/atom+xml" title="Accessibility in government &raquo; Feed" href="https://accessibility.blog.gov.uk/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://accessibility.blog.gov.uk/wp-json/oembed/1.0/embed?url=https%3A%2F%2Faccessibility.blog.gov.uk%2F2017%2F02%2F24%2Fwhat-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://accessibility.blog.gov.uk/wp-json/oembed/1.0/embed?url=https%3A%2F%2Faccessibility.blog.gov.uk%2F2017%2F02%2F24%2Fwhat-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: var(--wp--custom--govuk-color--black);--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: var(--wp--custom--govuk-color--white);--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--dark-grey: var(--wp--custom--govuk-color--dark-grey);--wp--preset--color--mid-grey: var(--wp--custom--govuk-color--mid-grey);--wp--preset--color--light-grey: var(--wp--custom--govuk-color--light-grey);--wp--preset--color--blue: var(--wp--custom--govuk-color--blue);--wp--preset--color--green: var(--wp--custom--govuk-color--green);--wp--preset--color--turquoise: var(--wp--custom--govuk-color--turquoise);--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--spacing--1: 0.3125rem;--wp--preset--spacing--2: 0.625rem;--wp--preset--spacing--3: 0.9375rem;--wp--preset--spacing--4: clamp(0.9375rem, (100vw - 40rem) * 1000, 1.25rem);--wp--preset--spacing--5: clamp(0.9375rem, (100vw - 40rem) * 1000, 1.5625rem);--wp--preset--spacing--6: clamp(1.25rem, (100vw - 40rem) * 1000, 1.875rem);--wp--preset--spacing--7: clamp(1.5625rem, (100vw - 40rem) * 1000, 2.5rem);--wp--preset--spacing--8: clamp(1.875rem, (100vw - 40rem) * 1000, 3.125rem);--wp--preset--spacing--9: clamp(2.5rem, (100vw - 40rem) * 1000, 3.75rem);--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);--wp--custom--govuk-color--black: #0b0c0c;--wp--custom--govuk-color--dark-grey: #505a5f;--wp--custom--govuk-color--mid-grey: #b1b4b6;--wp--custom--govuk-color--light-grey: #f3f2f1;--wp--custom--govuk-color--white: #ffffff;--wp--custom--govuk-color--blue: #1d70b8;--wp--custom--govuk-color--green: #00703c;--wp--custom--govuk-color--turquoise: #28a197;}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:root { --wp--style--global--content-size: 630px;--wp--style--global--wide-size: 960px; }:where(body) { margin: 0; }.wp-site-blocks > .alignleft { float: left; margin-right: 2em; }.wp-site-blocks > .alignright { float: right; margin-left: 2em; }.wp-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}.is-layout-flow > .alignleft{float: left;margin-left: 0;margin-right: 2em;}.is-layout-flow > .alignright{float: right;margin-left: 2em;margin-right: 0;}.is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignleft{float: left;margin-left: 0;margin-right: 2em;}.is-layout-constrained > .alignright{float: right;margin-left: 2em;margin-right: 0;}.is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-dark-grey-color{color: var(--wp--preset--color--dark-grey) !important;}.has-mid-grey-color{color: var(--wp--preset--color--mid-grey) !important;}.has-light-grey-color{color: var(--wp--preset--color--light-grey) !important;}.has-blue-color{color: var(--wp--preset--color--blue) !important;}.has-green-color{color: var(--wp--preset--color--green) !important;}.has-turquoise-color{color: var(--wp--preset--color--turquoise) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-dark-grey-background-color{background-color: var(--wp--preset--color--dark-grey) !important;}.has-mid-grey-background-color{background-color: var(--wp--preset--color--mid-grey) !important;}.has-light-grey-background-color{background-color: var(--wp--preset--color--light-grey) !important;}.has-blue-background-color{background-color: var(--wp--preset--color--blue) !important;}.has-green-background-color{background-color: var(--wp--preset--color--green) !important;}.has-turquoise-background-color{background-color: var(--wp--preset--color--turquoise) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-dark-grey-border-color{border-color: var(--wp--preset--color--dark-grey) !important;}.has-mid-grey-border-color{border-color: var(--wp--preset--color--mid-grey) !important;}.has-light-grey-border-color{border-color: var(--wp--preset--color--light-grey) !important;}.has-blue-border-color{border-color: var(--wp--preset--color--blue) !important;}.has-green-border-color{border-color: var(--wp--preset--color--green) !important;}.has-turquoise-border-color{border-color: var(--wp--preset--color--turquoise) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='dxw-digest-css' href='https://accessibility.blog.gov.uk/wp-content/plugins/dxw-digest/assets/css/dxw-digest.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='main-css' href='https://accessibility.blog.gov.uk/wp-content/themes/gds-blogs/build/main-5548fee29e9bd345159070adb41e6f1fa36f075c.min.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='aurora-heatmap-css' href='https://accessibility.blog.gov.uk/wp-content/plugins/aurora-heatmap/style.css?ver=1.7.3' media='all' />
+<script id="jquery-core-js" src="https://accessibility.blog.gov.uk/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://accessibility.blog.gov.uk/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.6.0"></script>
+<script id="main-js" src="https://accessibility.blog.gov.uk/wp-content/themes/gds-blogs/build/main-1a574665cb89c6954a0fc51bba2076ee798236b6.min.js?ver=7.2"></script>
+<script id="cookieControl-js" src="https://cc.cdn.civiccomputing.com/9/cookieControl-9.x.min.js?ver=7.2"></script>
+<script id="cookieControlConfig-js-extra">
+var cookieControlSettings = {"apiKey":"c8b1d37ba682b6d122f1360da011322b3b755539","product":"PRO","domain":"accessibility.blog.gov.uk","googleId":"GTM-PBM37WCQ"};
+//# sourceURL=cookieControlConfig-js-extra
+</script>
+<script id="cookieControlConfig-js" src="https://accessibility.blog.gov.uk/wp-content/plugins/gds-cookies-and-analytics/assets/cookieControlConfig.js?ver=7.2"></script>
+<script id="dxw-digest-js" src="https://accessibility.blog.gov.uk/wp-content/plugins/dxw-digest/assets/js/dxw-digest.js?ver=7.2"></script>
+<script id="govuk-frontend-js" src="https://accessibility.blog.gov.uk/wp-content/themes/gds-blogs/build/govuk-frontend-load.js?ver=7.2" type="module"></script>
+<script id="aurora-heatmap-js-extra">
+var aurora_heatmap = {"_mode":"reporter","ajax_url":"https://accessibility.blog.gov.uk/wp-admin/admin-ajax.php","action":"aurora_heatmap","reports":"click_pc,click_mobile","debug":"0","ajax_delay_time":"3000","ajax_interval":"10","ajax_bulk":null};
+//# sourceURL=aurora-heatmap-js-extra
+</script>
+<script id="aurora-heatmap-js" src="https://accessibility.blog.gov.uk/wp-content/plugins/aurora-heatmap/js/aurora-heatmap.min.js?ver=1.7.3"></script>
+<link rel="canonical" href="https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/" />
+<meta property="og:image" content="https://accessibility.blog.gov.uk/wp-content/uploads/sites/52/2017/02/Screen-Shot-2017-02-23-at-13.30.18.png">
+	<meta name="description" content="We built a webpage full of accessibility fails so that we could audit automated testing tools. Here's what we found.">
+
+		<meta name="google-site-verification" content="ItOAFjXGR_4i9JAle39Jk30xJa-FOVuAyMV0hHme3k4">
+	</head>
+	<body class="wp-singular post-template-default single single-post postid-706 single-format-standard wp-theme-gds-blogs govuk-template__body">
+		<script>
+document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');
+</script>
+
+		<a href="#content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+		<header class="govuk-template__header">
+			<div class="govuk-header" data-module="govuk-header">
+				<div class="govuk-header__container govuk-width-container">
+					<div class="govuk-header__logo">
+						<a href="https://www.gov.uk/" title="Go to the GOV.UK homepage" id="logo" class="govuk-header__homepage-link">
+							<svg
+								focusable="false"
+								role="img"
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 324 60"
+								height="30"
+								width="162"
+								fill="currentcolor" class="govuk-header__logotype" aria-label="GOV.UK">
+								<title>GOV.UK</title>
+								<g>
+									<circle cx="20" cy="17.6" r="3.7" />
+									<circle cx="10.2" cy="23.5" r="3.7" />
+									<circle cx="3.7" cy="33.2" r="3.7" />
+									<circle cx="31.7" cy="30.6" r="3.7" />
+									<circle cx="43.3" cy="17.6" r="3.7" />
+									<circle cx="53.2" cy="23.5" r="3.7" />
+									<circle cx="59.7" cy="33.2" r="3.7" />
+									<circle cx="31.7" cy="30.6" r="3.7" />
+									<path d="M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z" />
+								</g>
+								<circle class="govuk-logo-dot" cx="226" cy="36" r="7.3" />
+								<path d="M93.94 41.25c.4 1.81 1.2 3.21 2.21 4.62 1 1.4 2.21 2.41 3.61 3.21s3.21 1.2 5.22 1.2 3.61-.4 4.82-1c1.4-.6 2.41-1.4 3.21-2.41.8-1 1.4-2.01 1.61-3.01s.4-2.01.4-3.01v.14h-10.86v-7.02h20.07v24.08h-8.03v-5.56c-.6.8-1.38 1.61-2.19 2.41-.8.8-1.81 1.2-2.81 1.81-1 .4-2.21.8-3.41 1.2s-2.41.4-3.81.4a18.56 18.56 0 0 1-14.65-6.63c-1.6-2.01-3.01-4.41-3.81-7.02s-1.4-5.62-1.4-8.83.4-6.02 1.4-8.83a20.45 20.45 0 0 1 19.46-13.65c3.21 0 4.01.2 5.82.8 1.81.4 3.61 1.2 5.02 2.01 1.61.8 2.81 2.01 4.01 3.21s2.21 2.61 2.81 4.21l-7.63 4.41c-.4-1-1-1.81-1.61-2.61-.6-.8-1.4-1.4-2.21-2.01-.8-.6-1.81-1-2.81-1.4-1-.4-2.21-.4-3.61-.4-2.01 0-3.81.4-5.22 1.2-1.4.8-2.61 1.81-3.61 3.21s-1.61 2.81-2.21 4.62c-.4 1.81-.6 3.71-.6 5.42s.8 5.22.8 5.22Zm57.8-27.9c3.21 0 6.22.6 8.63 1.81 2.41 1.2 4.82 2.81 6.62 4.82S170.2 24.39 171 27s1.4 5.62 1.4 8.83-.4 6.02-1.4 8.83-2.41 5.02-4.01 7.02-4.01 3.61-6.62 4.82-5.42 1.81-8.63 1.81-6.22-.6-8.63-1.81-4.82-2.81-6.42-4.82-3.21-4.41-4.01-7.02-1.4-5.62-1.4-8.83.4-6.02 1.4-8.83 2.41-5.02 4.01-7.02 4.01-3.61 6.42-4.82 5.42-1.81 8.63-1.81Zm0 36.73c1.81 0 3.61-.4 5.02-1s2.61-1.81 3.61-3.01 1.81-2.81 2.21-4.41c.4-1.81.8-3.61.8-5.62 0-2.21-.2-4.21-.8-6.02s-1.2-3.21-2.21-4.62c-1-1.2-2.21-2.21-3.61-3.01s-3.21-1-5.02-1-3.61.4-5.02 1c-1.4.8-2.61 1.81-3.61 3.01s-1.81 2.81-2.21 4.62c-.4 1.81-.8 3.61-.8 5.62 0 2.41.2 4.21.8 6.02.4 1.81 1.2 3.21 2.21 4.41s2.21 2.21 3.61 3.01c1.4.8 3.21 1 5.02 1Zm36.32 7.96-12.24-44.15h9.83l8.43 32.77h.4l8.23-32.77h9.83L200.3 58.04h-12.24Zm74.14-7.96c2.18 0 3.51-.6 3.51-.6 1.2-.6 2.01-1 2.81-1.81s1.4-1.81 1.81-2.81a13 13 0 0 0 .8-4.01V13.9h8.63v28.15c0 2.41-.4 4.62-1.4 6.62-.8 2.01-2.21 3.61-3.61 5.02s-3.41 2.41-5.62 3.21-4.62 1.2-7.02 1.2-5.02-.4-7.02-1.2c-2.21-.8-4.01-1.81-5.62-3.21s-2.81-3.01-3.61-5.02-1.4-4.21-1.4-6.62V13.9h8.63v26.95c0 1.61.2 3.01.8 4.01.4 1.2 1.2 2.21 2.01 2.81.8.8 1.81 1.4 2.81 1.81 0 0 1.34.6 3.51.6Zm34.22-36.18v18.92l15.65-18.92h10.82l-15.03 17.32 16.03 26.83h-10.21l-11.44-20.21-5.62 6.22v13.99h-8.83V13.9" />
+							</svg>
+						</a>
+					</div>
+				</div>
+			</div>
+		</header>
+
+				<div class="govuk-width-container">
+    <header class="header" aria-label="blog name">
+    <div class="govuk-grid-row">
+
+        
+        <div class="govuk-grid-column-two-thirds">
+            <div class="blog-title govuk-heading-xl">
+                <span class="blog"><a href="https://www.blog.gov.uk/">Blog</a></span><span class="govuk-visually-hidden">:</span>
+                <a href="https://accessibility.blog.gov.uk">Accessibility in government</a>
+            </div>
+
+                            <div class="bottom blog-meta">
+                                                    <dl>
+                                <dt>Organisations:</dt>
+                                <dd><a href="https://www.gov.uk/government/organisations/civil-service">Civil Service</a></dd>
+                            </dl>
+                                                                </div>
+                    </div>
+
+        <div class="govuk-grid-column-one-third">
+                                    <div class="bottom search-container">
+                <form role="search" method="get" id="searchform" class="form-search" action="https://accessibility.blog.gov.uk/">
+    <label class="govuk-label govuk-label--m" for="s">Search blog</label>
+    <div class="search-input-wrapper">
+        <input enterkeyhint="search" title="Search" type="search" value="" name="s" id="s" class="search-query">
+        <input type="submit" id="searchsubmit" value="Search" class="btn">
+    </div>
+</form>
+            </div>
+        </div>
+
+    </div>
+
+    
+</header>
+      <main id="content" class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds main-content">
+		    <article class="govuk-clearfix post-706 post type-post status-publish format-standard has-post-thumbnail hentry category-access-needs category-accessibility category-code category-content category-design category-testing">
+        <div class="visible-print">
+            <p>https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/</p>
+        </div>
+        <header>
+            <h1 class="govuk-heading-xl">What we found when we tested tools on the world’s least-accessible webpage</h1>
+			<div class="govuk-body-s">
+		<span class="govuk-visually-hidden">Posted by: </span>
+	<a href="https://accessibility.blog.gov.uk/author/mehmet-duran/" title="Posts by Mehmet Duran" class="author url fn" rel="author">Mehmet Duran</a>, 	<span class="govuk-visually-hidden">Posted on:</span>
+	<time class="updated" datetime="2017-02-24T15:27:59+00:00">24 February 2017</time>
+	-
+	<span class="govuk-visually-hidden">Categories:</span>
+	<a href="https://accessibility.blog.gov.uk/category/access-needs/" rel="category tag">Access needs</a>, <a href="https://accessibility.blog.gov.uk/category/accessibility/" rel="category tag">Accessibility</a>, <a href="https://accessibility.blog.gov.uk/category/code/" rel="category tag">Code</a>, <a href="https://accessibility.blog.gov.uk/category/content/" rel="category tag">Content</a>, <a href="https://accessibility.blog.gov.uk/category/design/" rel="category tag">Design</a>, <a href="https://accessibility.blog.gov.uk/category/testing/" rel="category tag">Testing</a>	</div>
+        </header>
+        <div class="entry-content">
+			<p>We recently conducted an audit of automated accessibility testing tools. We built a website full of accessibility failures to test them on. <a href="https://alphagov.github.io/accessibility-tool-audit/">We've published our findings here</a>.</p>
+<p>In this blog post we talk about what we did and what we discovered.</p>
+<h2>The pros and cons of automated tools</h2>
+<p>Automated accessibility testing tools can be used to identify accessibility issues on websites. As the name suggests, they are automated tools that can be run on websites and can identify a number of issues.</p>
+<p>There are several available, such as <a href="http://wave.webaim.org/extension/">Wave</a> and <a href="https://tenon.io/">Tenon</a>. Many of them are free and can be accessed online.</p>
+<p>Automated tools can be a useful and cheap way of helping you make a service more accessible. They are quick to run and provide immediate feedback. They can be run across lots of pages. Some can be integrated into the build process, so they can identify issues almost as soon as they are created.</p>
+<p>But while it can certainly be helpful to run an automated testing tool on a service, it’s important that teams don’t rely on them too heavily. No tool will be able to pick up every accessibility barrier on a website. So just because a tool hasn’t picked up any accessibility issues on a website, doesn’t mean those issues don’t exist.</p>
+<p>And even if they do detect a barrier, sometimes the results they give will be inconclusive or require further investigation. Or even just wrong.</p>
+<p>A good analogy is to think of a testing tool as like using a spellchecker. It can certainly help you pick up issues, but it should never be used in isolation. To be most useful, automated tools should be combined with manual inspection and user research.</p>
+<p>To help people understand the usefulness – and the limitations – of automated tools, and to help people pick a suitable tool, we carried out an audit of some of the most common tools available.</p>
+<h2>Choosing the tools to test with</h2>
+<p>We chose 10 automated testing tools for our audit. We wanted to test the tools that are most commonly used by developers and quality assurance testers. And we wanted to test a large enough number of tools that we would get a variety of results.</p>
+<p>We picked all the free tools we were aware of. We also sought suggestions through the cross-government <a href="https://groups.google.com/a/digital.cabinet-office.gov.uk/forum/?hl=en-GB#!forum/accessibility-community">Accessibility Google Group</a>. Here are the tools we tested:</p>
+<ul>
+<li><a href="https://tenon.io">Tenon</a></li>
+<li><a href="http://wave.webaim.org/extension/">Wave</a></li>
+<li><a href="http://squizlabs.github.io/HTML_CodeSniffer/">HTML Codesniffer</a></li>
+<li><a href="https://www.deque.com/products/axe/">aXe</a></li>
+<li><a href="http://achecker.ca/checker/index.php">AChecker</a></li>
+<li><a href="https://www.powermapper.com/products/sortsite/">Sort Site</a></li>
+<li><a href="https://chrome.google.com/webstore/detail/accessibility-developer-t/fpkknkljclfencbdbgkenhalefipecmb?hl=en">Google Accessibility Developer Tools</a></li>
+<li><a href="http://checkers.eiii.eu/">The European Internet Inclusion Initiative’s page checker</a></li>
+<li><a href="http://asqatasun.org/">Asqatasun</a></li>
+<li><a href="https://validator.w3.org/nu/">Nu HTML Checker</a> (this is an HTML validator – we were interested in seeing what accessibility issues it might pick up)</li>
+</ul>
+<p>All of these tools are free to use, apart from Sort Site, which has a free trial. Tenon and Wave also have paid versions if you don’t want to run them in your browser.</p>
+<h2>Testing on the world’s least accessible web page</h2>
+<p>Once we had decided which tools to work with, we needed a web page to test them on.</p>
+<p>We needed a page that was riddled with accessibility problems. One that broke all the accessibility rules. One that featured all kinds of accessibility barriers.</p>
+<p>So we built one.</p>
+<figure id="attachment_707" class="thumbnail wp-caption alignnone" style="width: 1440px"><img fetchpriority="high" decoding="async" class="wp-image-707 size-full" src="https://accessibility.blog.gov.uk/wp-content/uploads/sites/52/2017/02/Screen-Shot-2017-02-23-at-13.30.18.png" alt="A screenshot of 'the world's least accessible website', which we built to test automated tools on" width="1440" height="802" srcset="https://accessibility.blog.gov.uk/wp-content/uploads/sites/52/2017/02/Screen-Shot-2017-02-23-at-13.30.18.png 1440w, https://accessibility.blog.gov.uk/wp-content/uploads/sites/52/2017/02/Screen-Shot-2017-02-23-at-13.30.18-310x173.png 310w, https://accessibility.blog.gov.uk/wp-content/uploads/sites/52/2017/02/Screen-Shot-2017-02-23-at-13.30.18-768x428.png 768w, https://accessibility.blog.gov.uk/wp-content/uploads/sites/52/2017/02/Screen-Shot-2017-02-23-at-13.30.18-620x345.png 620w" sizes="(max-width: 1440px) 100vw, 1440px" /><figcaption class="caption wp-caption-text">A screenshot of 'the world's least accessible website', which we built to test automated tools on</figcaption></figure>
+<p>I worked with <a href="https://twitter.com/dugboticus?lang=en">Alistair</a> and <a href="https://twitter.com/accessibleweb">Richard</a>, my colleagues on the GDS Accessibility team, to create <a href="https://alphagov.github.io/accessibility-tool-audit/test-cases.html">a web-page full of accessibility failures</a>. We refer to it as the world’s least accessible web page.</p>
+<p>We filled it with accessibility barriers. At the moment it contains a total of 143 failures grouped into 19 categories.</p>
+<p>The failures include things like images without alt attributes, or with the wrong alt attributes, and blank link text. We also put in a number of things that we thought testing tools probably wouldn’t be able to detect, but are also accessibility issues. Things like flashing content that didn’t carry a warning, or plain language not being used in content.</p>
+<p>We knew there was no way we could put in every potential accessibility barrier, but we wanted to have enough on the page so that we could adequately test how useful the tools were.</p>
+<p>We then ran the tools against the page, to find out how many of the failures they would pick up and how many they would miss.</p>
+<p><a href="https://alphagov.github.io/accessibility-tool-audit/index.html">You can see our findings in detail here</a>. Here are the main things we discovered:</p>
+<h2>Lots of the barriers weren’t found by any of the tools</h2>
+<p>We found that a large proportion of the barriers we created weren’t picked up by any of the 10 tools we tested – 29% in fact.</p>
+<p>Of the 143 barriers we created, a total of 42 were missed by all of the tools we tested. The ones that were missed included barriers such as italics used on long sections of text, tables with empty cells and links identified by colour alone.</p>
+<p>Even when barriers were found, the error reporting process wasn’t always clear-cut. Sometimes the tools would show a warning or call for manual inspection, without explicitly saying there was an error.</p>
+<h2>There is a huge range in the effectiveness of the tools</h2>
+<p>We also found that some of the tools picked up more errors than others.</p>
+<p>If we only count error messages and warnings, then Tenon picked up the most barriers – it found 37% of them. If we also count manual inspection prompts, then Asqatasun was the most effective – it found 41% of the barriers.</p>
+<p>At the other end of the range, Google Developer Tools, which is quite a popular tool, only picked up 17% of the barriers.</p>
+<p>We found that using tools in combination could help you pick up more barriers, but doing this can be harder and less cost-effective for teams.</p>
+<h2>The effectiveness of the tools is just one of the things teams need to consider</h2>
+<p>We found a big range in terms of the effectiveness of the tools. But, as well as effectiveness, we also know that there are other considerations teams will take into account when deciding whether or not to use a tool, and which tool to use.</p>
+<p>We know that the tools have to be easy to set up and run. And the results they give have to be clear and easy to act on. As well as being used by developers they may be used by non-technical people in teams.</p>
+<p>There are other technical considerations to take into account too. For example, some tools might not work on password-protected pages. And some might not test on mobile pages.</p>
+<p>As part of our work, <a href="https://alphagov.github.io/accessibility-tool-audit/">we gathered contextual information about the tools</a> to help teams make a decision on which ones suited them best.</p>
+<h2>How best to use automated tools</h2>
+<p>Our opinion of automated testing tools is the same after the audit as it was before. We think they are very useful and should definitely be used by teams to pick up issues. But also that they cannot be relied on, by themselves, to check the accessibility of a website. They are most effective when combined with manual testing.</p>
+<p>Our research backs this up. While the tools picked up the majority of the accessibility barriers we created – 71% – there was a large minority that would only have been picked up by manual checking.</p>
+<p>For the most effective accessibility testing, we advise teams to combine automated tool testing with manual checking, an accessibility audit and user testing.</p>
+<p>We hope that our result pages will help teams pick a tool that best meets their needs. And will also encourage tool creators to better document what the tools can and can't do.</p>
+<p><em><a href="https://twitter.com/cfq?lang=en">Follow Mehmet on Twitter</a> and don't forget to <a href="/subscribe/">sign up for email alerts</a>.</em></p>
+        </div>
+        <div class="footer single">
+									        </div>
+    </article>
+
+    <nav class="page-numbers-container page-navigation" aria-label="Pagination">
+        <div class="previous">
+			<a href="https://accessibility.blog.gov.uk/2017/02/08/advice-for-creating-content-that-works-well-with-screen-readers/" rel="prev">How to create content that works well with screen readers</a>        </div>
+        <div class="next">
+			<a href="https://accessibility.blog.gov.uk/2017/03/27/how-users-change-colours-on-websites/" rel="next">How users change colours on websites</a>        </div>
+    </nav>
+
+    <h2 class="govuk-visually-hidden">Sharing and comments</h2>
+	
+  <div class="icons-buttons">
+    <h3>Share this page</h3>
+    <ul>
+      <li>
+        <a target="_blank" href="https://twitter.com/intent/tweet?original_referer&amp;url=https%3A%2F%2Faccessibility.blog.gov.uk%2F2017%2F02%2F24%2Fwhat-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage%2F&amp;text=What+we+found+when+we+tested+tools+on+the+world%E2%80%99s+least-accessible+webpage" class="twitter">X (formerly Twitter)</a>
+      </li>
+      <li>
+        <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faccessibility.blog.gov.uk%2F2017%2F02%2F24%2Fwhat-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage%2F" class="facebook">Facebook</a>
+      </li>
+      <li>
+        <a target="_blank" href="https://www.linkedin.com/shareArticle?url=https%3A%2F%2Faccessibility.blog.gov.uk%2F2017%2F02%2F24%2Fwhat-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage%2F" class="linkedin">LinkedIn</a>
+      </li>
+      <li>
+        <a href="mailto:?subject=I%20wanted%20to%20share%20this%20post%20with%20you%20from%20Accessibility%20in%20government&amp;body=What%20we%20found%20when%20we%20tested%20tools%20on%20the%20world%E2%80%99s%20least-accessible%20webpage%20https%3A%2F%2Faccessibility.blog.gov.uk%2F2017%2F02%2F24%2Fwhat-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage%2F" class="email">Email</a>
+      </li>
+    </ul>
+    <div class="govuk-clearfix"></div>
+  </div>
+
+  	  <section id="comments" class="comments">
+    <h3 class="govuk-heading-m">17 comments</h3>
+
+    <ol class="media-list">
+      
+  <li id="comment-2838" class="comment even thread-even depth-1 media comment-2838">
+    
+<div class="media-body">
+  <p class="govuk-body media-heading">
+    <span class="govuk-visually-hidden">Comment by</span>
+    <span class="author">lucy greco</span>
+    <span class="govuk-visually-hidden">posted on </span>
+    <time datetime="2017-02-24T19:26:16+00:00">24 February 2017</time>
+  </p>
+  <div class="comment-body">
+    
+    <p>is your test page one we can use to help in picking a tool or tools can you share the link</p>
+
+    <div class="comment-links">
+               <a href="https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/#comment-2838" rel="external nofollow">Link to this comment</a>
+    </div>
+      </div>
+    </div></li>
+
+  <li id="comment-2845" class="comment odd alt thread-odd thread-alt depth-1 media comment-2845">
+    
+<div class="media-body">
+  <p class="govuk-body media-heading">
+    <span class="govuk-visually-hidden">Comment by</span>
+    <span class="author">Caesar Wong</span>
+    <span class="govuk-visually-hidden">posted on </span>
+    <time datetime="2017-02-27T03:22:04+00:00">27 February 2017</time>
+  </p>
+  <div class="comment-body">
+    
+    <p>The 71% figure is surprisingly large, given conventional thinking that the majority of WCAG 2.0 success critieria can&#039;t be tested automatically because it requires human evaluation and judgement.</p>
+<p>I too, would be curious to see the &quot;world&#039;s least-accessible webpage&quot; and see what it includes - maybe if it could be open-sourced so that it can be improved upon, to make a benchmark test of sorts by which we can compare all automated accessibility tools? That would be ace.</p>
+
+    <div class="comment-links">
+               <a href="https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/#comment-2845" rel="external nofollow">Link to this comment</a>
+    </div>
+      </div>
+        <ul class="comment even thread-even depth-1 media unstyled comment-2845">
+    
+  <li id="comment-2846" class="comment odd alt depth-2 media comment-2846">
+      <span class="govuk-visually-hidden">Replies to Caesar Wong></span>
+
+<div class="media-body">
+  <p class="govuk-body media-heading">
+    <span class="govuk-visually-hidden">Comment by</span>
+    <span class="author">Caesar Wong</span>
+    <span class="govuk-visually-hidden">posted on </span>
+    <time datetime="2017-02-27T03:23:15+00:00">27 February 2017</time>
+  </p>
+  <div class="comment-body">
+    
+    <p>Ah my bad. It already is open sourced here:<br />
+<a href="https://alphagov.github.io/accessibility-tool-audit/test-cases.html" rel="nofollow ugc">https://alphagov.github.io/accessibility-tool-audit/test-cases.html</a></p>
+
+    <div class="comment-links">
+               <a href="https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/#comment-2846" rel="external nofollow">Link to this comment</a>
+    </div>
+      </div>
+    </div></li>
+</ul></div></li>
+
+  <li id="comment-2848" class="comment even thread-odd thread-alt depth-1 media comment-2848">
+    
+<div class="media-body">
+  <p class="govuk-body media-heading">
+    <span class="govuk-visually-hidden">Comment by</span>
+    <span class="author">Jules</span>
+    <span class="govuk-visually-hidden">posted on </span>
+    <time datetime="2017-02-27T10:41:55+00:00">27 February 2017</time>
+  </p>
+  <div class="comment-body">
+    
+    <p>Could you also add a column with false negatives? Some tools also show errors where they shouldn&#039;t.</p>
+
+    <div class="comment-links">
+               <a href="https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/#comment-2848" rel="external nofollow">Link to this comment</a>
+    </div>
+      </div>
+    </div></li>
+
+  <li id="comment-2851" class="comment odd alt thread-even depth-1 media comment-2851">
+    
+<div class="media-body">
+  <p class="govuk-body media-heading">
+    <span class="govuk-visually-hidden">Comment by</span>
+    <span class="author">Sambhavi and Pina D'intino</span>
+    <span class="govuk-visually-hidden">posted on </span>
+    <time datetime="2017-02-27T12:37:18+00:00">27 February 2017</time>
+  </p>
+  <div class="comment-body">
+    
+    <p>Great work! Your examples are a useful resource for learning accessible coding. Are you planning on doing a similar study with paid automatic<br />
+test tools such as Deque&#039;s, SSB Bart, Paciello, MS Inspector, etc.?</p>
+
+    <div class="comment-links">
+               <a href="https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/#comment-2851" rel="external nofollow">Link to this comment</a>
+    </div>
+      </div>
+        <ul class="comment even thread-odd thread-alt depth-1 media unstyled comment-2851">
+    
+  <li id="comment-3253" class="comment byuser comment-author-anikahenke odd alt depth-2 media comment-3253">
+      <span class="govuk-visually-hidden">Replies to Sambhavi and Pina D&#039;intino></span>
+
+<div class="media-body">
+  <p class="govuk-body media-heading">
+    <span class="govuk-visually-hidden">Comment by</span>
+    <span class="author"><a href="https://accessibility.blog.gov.uk/author/anikahenke/">Anika Henke</a></span>
+    <span class="govuk-visually-hidden">posted on </span>
+    <time datetime="2018-04-23T13:20:06+01:00">23 April 2018</time>
+  </p>
+  <div class="comment-body">
+    
+    <p>We&#039;ve been asked this a few times. That&#039;s why we&#039;ve updated our repository to specify:<br />
+&quot;We currently only accept tools which are either free or free to try and which are not based on any tool we have already covered. When it&#039;s a paid for tool, it should have a pricing option which is affordable by a small team. It must have a web presence with all important information.&quot;</p>
+
+    <div class="comment-links">
+               <a href="https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/#comment-3253" rel="external nofollow">Link to this comment</a>
+    </div>
+      </div>
+    </div></li>
+</ul></div></li>
+
+  <li id="comment-2852" class="comment even thread-even depth-1 media comment-2852">
+    
+<div class="media-body">
+  <p class="govuk-body media-heading">
+    <span class="govuk-visually-hidden">Comment by</span>
+    <span class="author">Jon Gunderson</span>
+    <span class="govuk-visually-hidden">posted on </span>
+    <time datetime="2017-02-27T18:07:54+00:00">27 February 2017</time>
+  </p>
+  <div class="comment-body">
+    
+    <p>Other open source (free) web accessibility evaluation tools are:</p>
+<p> AInspector Sidebar 1.0<br />
+<a href="https://addons.mozilla.org/en-US/firefox/addon/ainspector-sidebar/" rel="nofollow ugc">https://addons.mozilla.org/en-US/firefox/addon/ainspector-sidebar/</a></p>
+<p>Functional Accessibility Evaluator 2.0<br />
+<a href="http://fae.disability.illinois.edu" rel="nofollow ugc">http://fae.disability.illinois.edu</a>  </p>
+<p>I would be interested in how they compare to the other tools on your test pages.</p>
+
+    <div class="comment-links">
+               <a href="https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/#comment-2852" rel="external nofollow">Link to this comment</a>
+    </div>
+      </div>
+        <ul class="comment odd alt thread-odd thread-alt depth-1 media unstyled comment-2852">
+    
+  <li id="comment-3250" class="comment byuser comment-author-anikahenke even depth-2 media comment-3250">
+      <span class="govuk-visually-hidden">Replies to Jon Gunderson></span>
+
+<div class="media-body">
+  <p class="govuk-body media-heading">
+    <span class="govuk-visually-hidden">Comment by</span>
+    <span class="author"><a href="https://accessibility.blog.gov.uk/author/anikahenke/">Anika Henke</a></span>
+    <span class="govuk-visually-hidden">posted on </span>
+    <time datetime="2018-04-23T13:01:59+01:00">23 April 2018</time>
+  </p>
+  <div class="comment-body">
+    
+    <p>We&#039;ve tested everything in FAE/AInspector and updated the results on 19 December last year. It finds 28% of all barriers, which means it is in an okay medium position.</p>
+
+    <div class="comment-links">
+               <a href="https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/#comment-3250" rel="external nofollow">Link to this comment</a>
+    </div>
+      </div>
+    </div></li>
+</ul></div></li>
+
+  <li id="comment-2854" class="comment odd alt thread-even depth-1 media comment-2854">
+    
+<div class="media-body">
+  <p class="govuk-body media-heading">
+    <span class="govuk-visually-hidden">Comment by</span>
+    <span class="author">Wilco Fiers</span>
+    <span class="govuk-visually-hidden">posted on </span>
+    <time datetime="2017-02-28T17:24:11+00:00">28 February 2017</time>
+  </p>
+  <div class="comment-body">
+    
+    <p>I love how this article has brought attention to the strength of accessibility test tools (ATTs). There are however a few points that I think are worth adding to this discussion.</p>
+<p>- There are some major limitations to an approach like this, where a completely unrealistic page is taken and tested for accessibility violations. This isn&#039;t the sort of page ATTs are designed to test, so results will skewed because of it. The only real test that I know of for ATTs is to test it on with the technologies you wish to validate. There is a big difference when you are testing a PHP templated HTML 4 site, as compared to an Angular 2 with HTML 5 site. These are the sorts of differences that can significantly change how well an ATT works in any particular situation.</p>
+<p>- This article briefly touches on the idea of false positives, where tools indicate violations that end up not being true violations. Some tools do this a lot more then others. This depends greatly on who is using them. Tools build for automated testing should steer far away from false positives, which will naturally reduce their overall failure count. But tools developed for accessibility experts who can easily spot false positives and reject them, can allow for more false positives. There is a trade off to be made here. The fewer false positives a tool allows, the more false negatives it will get (i.e. violations it will overlook). </p>
+<p>- For any user interested in this sort of thing. The W3C currently has a taskforce dedicated to harmonising and building standards around how accessibility testing is to be done. The Accessibility Conformance Testing Taskforce (which I am co-facilitator of), is looking to make accessibility testing more transparent and develop a common set of rules that can be implemented by any ATT or QA team. You can learn more about this work here: <a href="https://www.w3.org/WAI/GL/task-forces/conformance-testing/" rel="nofollow ugc">https://www.w3.org/WAI/GL/task-forces/conformance-testing/</a></p>
+
+    <div class="comment-links">
+               <a href="https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/#comment-2854" rel="external nofollow">Link to this comment</a>
+    </div>
+      </div>
+        <ul class="comment even thread-odd thread-alt depth-1 media unstyled comment-2854">
+    
+  <li id="comment-3254" class="comment byuser comment-author-anikahenke odd alt depth-2 media comment-3254">
+      <span class="govuk-visually-hidden">Replies to Wilco Fiers></span>
+
+<div class="media-body">
+  <p class="govuk-body media-heading">
+    <span class="govuk-visually-hidden">Comment by</span>
+    <span class="author"><a href="https://accessibility.blog.gov.uk/author/anikahenke/">Anika Henke</a></span>
+    <span class="govuk-visually-hidden">posted on </span>
+    <time datetime="2018-04-23T13:49:46+01:00">23 April 2018</time>
+  </p>
+  <div class="comment-body">
+    
+    <p>When you say &quot;There are some major limitations to an approach like this, where a completely unrealistic page is taken and tested for accessibility violations&quot;, on the one hand you are right. Whole complex pages make more realistic test cases.<br />
+But on the other hand having a page with one specific issue is easier and more reliable to test for. When examples are as isolated as possible, you can get more granular results which you can then compare against each other. That is not easily possible with more complex pages.</p>
+<p>The main issue I see with our current approach is that most pages are lacking context. That can lead to some tools behaving differently to what you would expect.<br />
+I wonder if the ideal example page to be tested should be a page with proper content and structure that is 100% accessible apart from the specific snippet we want to test for.</p>
+
+    <div class="comment-links">
+               <a href="https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/#comment-3254" rel="external nofollow">Link to this comment</a>
+    </div>
+      </div>
+    </div></li>
+</ul></div></li>
+
+  <li id="comment-2864" class="comment even thread-even depth-1 media comment-2864">
+    
+<div class="media-body">
+  <p class="govuk-body media-heading">
+    <span class="govuk-visually-hidden">Comment by</span>
+    <span class="author">Bryn Anderson</span>
+    <span class="govuk-visually-hidden">posted on </span>
+    <time datetime="2017-03-07T14:30:06+00:00">07 March 2017</time>
+  </p>
+  <div class="comment-body">
+    
+    <p>At Siteimprove we have developed a free Chrome Extension that we would love to get your feedback on <a href="https://chrome.google.com/webstore/detail/siteimprove-accessibility/efcfolpjihicnikpmhnmphjhhpiclljc" rel="nofollow ugc">https://chrome.google.com/webstore/detail/siteimprove-accessibility/efcfolpjihicnikpmhnmphjhhpiclljc</a></p>
+<p>False positives are a massive challenge for ATTs and companies like Siteimprove that provide them. In this regard until full automation can be achieved technically, a key responsibility for vendors is to provide a level of understanding and the resources in order to spot and bridge the gap between automated and manual testing.</p>
+<p>Some things are clear cut and can be automated - so why not automate them. </p>
+<p>For the rest, their are tips, tricks and elbow grease 🙂</p>
+
+    <div class="comment-links">
+               <a href="https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/#comment-2864" rel="external nofollow">Link to this comment</a>
+    </div>
+      </div>
+        <ul class="comment odd alt thread-odd thread-alt depth-1 media unstyled comment-2864">
+    
+  <li id="comment-3251" class="comment byuser comment-author-anikahenke even depth-2 media comment-3251">
+      <span class="govuk-visually-hidden">Replies to Bryn Anderson></span>
+
+<div class="media-body">
+  <p class="govuk-body media-heading">
+    <span class="govuk-visually-hidden">Comment by</span>
+    <span class="author"><a href="https://accessibility.blog.gov.uk/author/anikahenke/">Anika Henke</a></span>
+    <span class="govuk-visually-hidden">posted on </span>
+    <time datetime="2018-04-23T13:05:06+01:00">23 April 2018</time>
+  </p>
+  <div class="comment-body">
+    
+    <p>We&#039;ve tested everything in the Siteimprove Chrome extension and updated the results on 13 December last year. It finds 29% of all barriers, which means it is currently sharing the same 5th spot as aXe (which was tested before aXe 3.0 came out).</p>
+
+    <div class="comment-links">
+               <a href="https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/#comment-3251" rel="external nofollow">Link to this comment</a>
+    </div>
+      </div>
+    </div></li>
+</ul></div></li>
+
+  <li id="comment-2974" class="comment odd alt thread-even depth-1 media comment-2974">
+    
+<div class="media-body">
+  <p class="govuk-body media-heading">
+    <span class="govuk-visually-hidden">Comment by</span>
+    <span class="author">Cezary Tomczyk</span>
+    <span class="govuk-visually-hidden">posted on </span>
+    <time datetime="2017-06-28T16:34:02+01:00">28 June 2017</time>
+  </p>
+  <div class="comment-body">
+    
+    <p>I have been working on <a href="https://www.aslint.org/" rel="nofollow ugc">https://www.aslint.org/</a> and based on that I can only write that writing automated tests is difficult and sometimes even not possible. The world seen from the code perspective is not the same as from our eyes.</p>
+<p>Also, as I can see the same rule is tested in a very different ways by every tool. Sometimes the test is very general, sometimes the test is digging a bit more into details. That&#039;s why the results are a bit different from every tool.</p>
+<p>There is an interesting group <a href="https://auto-wcag.github.io/auto-wcag/pages/rules.html" rel="nofollow ugc">https://auto-wcag.github.io/auto-wcag/pages/rules.html</a> that collects WCAG points and trying to describe tests step by step from the code testing perspective. I think this is something that it&#039;s worth to work on to find the most optimised way to test a particular scenario.</p>
+
+    <div class="comment-links">
+               <a href="https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/#comment-2974" rel="external nofollow">Link to this comment</a>
+    </div>
+      </div>
+        <ul class="comment even thread-odd thread-alt depth-1 media unstyled comment-2974">
+    
+  <li id="comment-3255" class="comment byuser comment-author-anikahenke odd alt depth-2 media comment-3255">
+      <span class="govuk-visually-hidden">Replies to Cezary Tomczyk></span>
+
+<div class="media-body">
+  <p class="govuk-body media-heading">
+    <span class="govuk-visually-hidden">Comment by</span>
+    <span class="author"><a href="https://accessibility.blog.gov.uk/author/anikahenke/">Anika Henke</a></span>
+    <span class="govuk-visually-hidden">posted on </span>
+    <time datetime="2018-04-23T14:21:05+01:00">23 April 2018</time>
+  </p>
+  <div class="comment-body">
+    
+    <p>Because the tools are so very different, it can sometimes be really difficult to interpret the results in a comparable way. Having some kind of framework around WCAG fails (that tools then adhere to) would help a lot with that. The one you and Wilco linked to looks promising.</p>
+<p>By the way, ASLint was the 13th and last tool we&#039;ve added so far. The results were added on 13 February. It finds 28% of all barriers, which means it is in the same medium position as FAE.</p>
+
+    <div class="comment-links">
+               <a href="https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/#comment-3255" rel="external nofollow">Link to this comment</a>
+    </div>
+      </div>
+    </div></li>
+</ul></div></li>
+
+  <li id="comment-3121" class="comment even thread-even depth-1 media comment-3121">
+    
+<div class="media-body">
+  <p class="govuk-body media-heading">
+    <span class="govuk-visually-hidden">Comment by</span>
+    <span class="author">Joy</span>
+    <span class="govuk-visually-hidden">posted on </span>
+    <time datetime="2017-11-14T16:20:14+00:00">14 November 2017</time>
+  </p>
+  <div class="comment-body">
+    
+    <p>Just wondering if you tested any applications that run a reports on websites to determine PDF errors and make suggestions on remediating them?</p>
+
+    <div class="comment-links">
+               <a href="https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/#comment-3121" rel="external nofollow">Link to this comment</a>
+    </div>
+      </div>
+    </div></li>
+
+  <li id="comment-3145" class="comment odd alt thread-odd thread-alt depth-1 media comment-3145">
+    
+<div class="media-body">
+  <p class="govuk-body media-heading">
+    <span class="govuk-visually-hidden">Comment by</span>
+    <span class="author">Steve Green</span>
+    <span class="govuk-visually-hidden">posted on </span>
+    <time datetime="2017-12-08T12:24:11+00:00">08 December 2017</time>
+  </p>
+  <div class="comment-body">
+    
+    <p>I like the principle of having access to a page that can be used to compare the performance of different tools, but a lot of tests are missing from it at the moment. In particular, most of the serious non-compliances we encounter relate to JavaScript replacements for native form controls, and the page does not contain any examples of these.</p>
+<p>Complex components such as date pickers, tabbed interfaces, carousels etc. are another major source of non-compliances but there are no examples of those either.</p>
+<p>These are all issues that tools handle poorly, which is why the results are so much better than our experience would suggest. I fear that those figures may give some people an unjustified level of confidence in the tools they are using.</p>
+
+    <div class="comment-links">
+               <a href="https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/#comment-3145" rel="external nofollow">Link to this comment</a>
+    </div>
+      </div>
+    </div></li>
+
+  <li id="comment-3626" class="comment even thread-even depth-1 media comment-3626">
+    
+<div class="media-body">
+  <p class="govuk-body media-heading">
+    <span class="govuk-visually-hidden">Comment by</span>
+    <span class="author">Chris Houston</span>
+    <span class="govuk-visually-hidden">posted on </span>
+    <time datetime="2018-06-29T19:31:43+01:00">29 June 2018</time>
+  </p>
+  <div class="comment-body">
+    
+    <p>I have used the following tool for HTML &amp; automated accessibility testing, I would be interested to see how it ranks in your test. It&#039;s been around for a long time, there is a free version and the paid for license is very reasonable.</p>
+<p><a href="https://www.totalvalidator.com" rel="nofollow ugc">https://www.totalvalidator.com</a></p>
+<p>( I have no link to the above company, I just use their product. )</p>
+
+    <div class="comment-links">
+               <a href="https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/#comment-3626" rel="external nofollow">Link to this comment</a>
+    </div>
+      </div>
+    </div></li>
+    </ol>
+
+    
+  </section><!-- /#comments -->
+
+          </div>
+    <div class="govuk-grid-column-one-third sidebar-contain">
+      <div class="sidebar">
+  <h2 class="govuk-heading-m govuk-visually-hidden">Related content and links</h2>
+  <section class="widget about_widget"><h3>Accessibility in government</h3><p>This is for everyone: documenting how we're rebuilding inclusive digital services across the UK Government.<br />
+<a href="https://accessibility.blog.gov.uk/about/">Find out more</a></p>
+</section><section class="widget text-5 widget_text"><div class="widget-inner">			<div class="textwidget"><p><img loading="lazy" decoding="async" class="alignnone size-full wp-image-1617" src="https://accessibility.blog.gov.uk/wp-content/uploads/sites/52/2019/09/Accessibility_Blog.png" alt="showing accessible and inaccessible text" width="300" height="201" /></p>
+<p><b>How accessible is your website?</b></p>
+<p><span style="font-weight: 400">Public sector organisations have a legal duty to make websites accessible. Find out how your organisation is impacted at <a href="https://accessibility.campaign.gov.uk/?utm_source=Blogs&amp;utm_medium=GDS&amp;utm_campaign=access_regs">GOV.UK/accessibility-regulations</a> </span></p>
+<p dir="ltr">GOV.UK service and product owners need to upload an<span> </span><a href="https://www.gov.uk/service-manual/helping-people-to-use-your-service/publishing-information-about-your-services-accessibility?utm_source=Insidegov&amp;utm_medium=banner&amp;utm_campaign=access_regs"><span>accessibility page</span></a> <span>and publishers need to upload an </span><a href="https://www.gov.uk/government/publications/sample-accessible-document-policy?utm_source=Insidegov&amp;utm_medium=banner&amp;utm_campaign=access_regs"><span>accessible documents policy</span></a><span>.</span></p>
+</div>
+		</div></section><section class="widget text-7 widget_text"><div class="widget-inner"><h3>Subscribe to Open Notes</h3>			<div class="textwidget"><p><img loading="lazy" decoding="async" class="alignnone size-medium wp-image-1980" src="https://accessibility.blog.gov.uk/wp-content/uploads/sites/52/2022/10/P1011937-310x207.jpg" alt="Man smiles at camera whilst working on his laptop." width="310" height="207" srcset="https://accessibility.blog.gov.uk/wp-content/uploads/sites/52/2022/10/P1011937-310x207.jpg 310w, https://accessibility.blog.gov.uk/wp-content/uploads/sites/52/2022/10/P1011937-620x413.jpg 620w, https://accessibility.blog.gov.uk/wp-content/uploads/sites/52/2022/10/P1011937-768x512.jpg 768w, https://accessibility.blog.gov.uk/wp-content/uploads/sites/52/2022/10/P1011937.jpg 1500w" sizes="auto, (max-width: 310px) 100vw, 310px" /></p>
+<p><a href="http://eepurl.com/h9n83j"><span style="font-weight: 400">Sign up to get updates direct to your inbox</span></a><span style="font-weight: 400"> and stay informed about improvements to digital products and services in government.</span></p>
+</div>
+		</div></section><section class="widget categories-2 widget_categories"><div class="widget-inner"><h3>Categories</h3><form action="https://accessibility.blog.gov.uk" method="get"><label class="screen-reader-text" for="cat">Categories</label><select  name='cat' id='cat' class='postform'>
+	<option value='-1'>Select Category</option>
+	<option class="level-0" value="32">Access needs&nbsp;&nbsp;(23)</option>
+	<option class="level-0" value="10">Accessibility&nbsp;&nbsp;(80)</option>
+	<option class="level-0" value="42">Accessibility and Me&nbsp;&nbsp;(9)</option>
+	<option class="level-0" value="89">Accessibility Monitoring&nbsp;&nbsp;(7)</option>
+	<option class="level-0" value="68">Accessibility Regulations&nbsp;&nbsp;(18)</option>
+	<option class="level-0" value="138">Accessibility tips&nbsp;&nbsp;(3)</option>
+	<option class="level-0" value="33">Assistive technology&nbsp;&nbsp;(19)</option>
+	<option class="level-0" value="5">BSL&nbsp;&nbsp;(3)</option>
+	<option class="level-0" value="29">Code&nbsp;&nbsp;(7)</option>
+	<option class="level-0" value="34">Community&nbsp;&nbsp;(14)</option>
+	<option class="level-0" value="8">Conferences&nbsp;&nbsp;(5)</option>
+	<option class="level-0" value="30">Content&nbsp;&nbsp;(12)</option>
+	<option class="level-0" value="7">CSUN&nbsp;&nbsp;(1)</option>
+	<option class="level-0" value="22">Design&nbsp;&nbsp;(21)</option>
+	<option class="level-0" value="63">Easy Read&nbsp;&nbsp;(1)</option>
+	<option class="level-0" value="88">Events&nbsp;&nbsp;(4)</option>
+	<option class="level-0" value="132">Quiz&nbsp;&nbsp;(1)</option>
+	<option class="level-0" value="6">Testing&nbsp;&nbsp;(17)</option>
+	<option class="level-0" value="1">Uncategorized&nbsp;&nbsp;(1)</option>
+	<option class="level-0" value="130">Unlocking Accessibility&nbsp;&nbsp;(5)</option>
+	<option class="level-0" value="31">User research&nbsp;&nbsp;(13)</option>
+</select>
+</form><script>
+( ( dropdownId ) => {
+	const dropdown = document.getElementById( dropdownId );
+	function onSelectChange() {
+		setTimeout( () => {
+			if ( 'escape' === dropdown.dataset.lastkey ) {
+				return;
+			}
+			if ( dropdown.value && parseInt( dropdown.value ) > 0 && dropdown instanceof HTMLSelectElement ) {
+				dropdown.parentElement.submit();
+			}
+		}, 250 );
+	}
+	function onKeyUp( event ) {
+		if ( 'Escape' === event.key ) {
+			dropdown.dataset.lastkey = 'escape';
+		} else {
+			delete dropdown.dataset.lastkey;
+		}
+	}
+	function onClick() {
+		delete dropdown.dataset.lastkey;
+	}
+	dropdown.addEventListener( 'keyup', onKeyUp );
+	dropdown.addEventListener( 'click', onClick );
+	dropdown.addEventListener( 'change', onSelectChange );
+})( "cat" );
+
+//# sourceURL=WP_Widget_Categories%3A%3Awidget
+</script>
+</div></section><section class="widget nav_menu-2 widget_nav_menu"><div class="widget-inner"><h3>Blogs and resources from GDS</h3><nav class="menu-blogs-and-resources-container" aria-label="Blogs and resources from GDS"><ul id="menu-blogs-and-resources" class="menu"><li id="menu-item-4" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-4"><a href="http://digital.cabinetoffice.gov.uk">Government Digital Service blog</a></li>
+<li id="menu-item-5" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5"><a href="https://www.gov.uk/service-manual">Government Service Design Manual</a></li>
+<li id="menu-item-9" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-9"><a href="https://www.gov.uk/designprinciples/styleguide">GDS Content Style Guide</a></li>
+<li id="menu-item-7" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-7"><a href="https://www.gov.uk/service-manual/digital-by-default">Digital by Default Service Standard</a></li>
+<li id="menu-item-8" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-8"><a href="https://www.gov.uk/designprinciples">GDS Design Principles</a></li>
+<li id="menu-item-12" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12"><a href="https://designnotes.blog.gov.uk/">GDS Design Notes blog</a></li>
+</ul></nav></div></section><section class="widget feed_email_widget-2 feed_email_widget"><div class="widget-inner">    <h3>Sign up and manage updates</h3>
+    <div class="subscribe icons-buttons">
+      <ul>
+        <li>
+          <a aria-label="Sign up and manage updates by email" href="/subscribe/" class="email">Email</a>
+        </li>
+        <li>
+          <a aria-label="Use this with a feed reader to subscribe" href="https://accessibility.blog.gov.uk/feed/" class="feed">Atom</a>
+        </li>
+      </ul>
+      <div class="govuk-clearfix"></div>
+    </div>
+  </div></section>  <section class="widget text-4 widget_text"><div class="widget-inner"><h3>Comments and moderation</h3>			<div class="textwidget"><a href="https://accessibility.blog.gov.uk/blog-comment-and-moderation-guidelines/">Read our guidelines</a></div>
+		</div></section></div>
+    </div>
+</main>
+</div>
+		<footer class="govuk-template__footer">
+			<div class="govuk-footer js-footer">
+
+				<div class="govuk-width-container">
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+							   focusable="false"
+							   role="presentation"
+							   viewBox="0 0 64 60"
+							   height="30"
+							   width="32"
+							   fill="currentcolor"
+							   class="govuk-footer__crown">
+						<g>
+							<circle cx="20" cy="17.6" r="3.7"></circle>
+							<circle cx="10.2" cy="23.5" r="3.7"></circle>
+							<circle cx="3.7" cy="33.2" r="3.7"></circle>
+							<circle cx="31.7" cy="30.6" r="3.7"></circle>
+							<circle cx="43.3" cy="17.6" r="3.7"></circle>
+							<circle cx="53.2" cy="23.5" r="3.7"></circle>
+							<circle cx="59.7" cy="33.2" r="3.7"></circle>
+							<circle cx="31.7" cy="30.6" r="3.7"></circle>
+							<path d="M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z"></path>
+						</g>
+					</svg>
+
+					<div class="govuk-footer__meta">
+						<div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+							<h2 class="govuk-visually-hidden">Useful links</h2>
+							
+		<ul id="menu-footer" class="govuk-footer__inline-list">
+			<li class="govuk-footer__inline-list-item menu-all-government-blogs">
+				<a class="govuk-footer__link" href="https://www.blog.gov.uk">All GOV.UK blogs</a>
+			</li>
+			<li class="govuk-footer__inline-list-item menu-all-government-blog-posts">
+				<a class="govuk-footer__link" href="https://www.blog.gov.uk/all-posts/">All GOV.UK blog posts</a>
+			</li>
+			<li class="govuk-footer__inline-list-item menu-gov-uk">
+				<a class="govuk-footer__link" href="https://www.gov.uk">GOV.UK</a>
+			</li>
+			<li class="govuk-footer__inline-list-item menu-all-departments">
+				<a class="govuk-footer__link" href="https://www.gov.uk/government/organisations">All departments</a>
+			</li>
+			<li class="govuk-footer__inline-list-item menu-a11y">
+				<a class="govuk-footer__link" href="https://www.blog.gov.uk/accessibility-statement/">Accessibility statement</a>
+			</li>
+			<li class="govuk-footer__inline-list-item menu-cookies">
+				<a class="govuk-footer__link" href="https://www.blog.gov.uk/cookies/">Cookies</a>
+			</li>
+		</ul>
+
+							<svg aria-hidden="true" focusable="false" class="govuk-footer__licence-logo" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 483.2 195.7" height="17" width="41">
+								<path fill="currentColor" d="M421.5 142.8V.1l-50.7 32.3v161.1h112.4v-50.7zm-122.3-9.6A47.12 47.12 0 0 1 221 97.8c0-26 21.1-47.1 47.1-47.1 16.7 0 31.4 8.7 39.7 21.8l42.7-27.2A97.63 97.63 0 0 0 268.1 0c-36.5 0-68.3 20.1-85.1 49.7A98 98 0 0 0 97.8 0C43.9 0 0 43.9 0 97.8s43.9 97.8 97.8 97.8c36.5 0 68.3-20.1 85.1-49.7a97.76 97.76 0 0 0 149.6 25.4l19.4 22.2h3v-87.8h-80l24.3 27.5zM97.8 145c-26 0-47.1-21.1-47.1-47.1s21.1-47.1 47.1-47.1 47.2 21 47.2 47S123.8 145 97.8 145" />
+							</svg>
+
+							<span class="govuk-footer__licence-description">
+								<span class="govuk-footer__licence-description">All content is available under the <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated</span>							</span>
+						</div>
+
+						<div class="govuk-footer__meta-item">
+							<a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">© Crown copyright</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</footer>
+
+		<div id="global-app-error" class="app-error hidden"></div>
+
+		<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/sites/52/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/gds-blogs/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+	</body>
+</html>

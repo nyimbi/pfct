@@ -1,0 +1,107 @@
+# Q5 findings (delight, curation, content, AI-native UX). Merge into docs/research/findings.yaml.
+findings:
+  - id: F-UIUX-Q5-01
+    statement: "Retrospective judgements of an experience weight its most intense moment and its end strongly (meta-analytic r = 0.581 over 174 effect sizes), about as strongly as the mean of all moments, while duration has essentially no effect"
+    sources: [src-uiux-q5-alaybek-2022, src-uiux-q5-harrison-2007]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q5-02
+    statement: "During waits, people prefer a progress indicator to none, and progress that accelerates toward the end is perceived as faster than linear, while pauses near the end are perceived as slower"
+    sources: [src-uiux-q5-myers-1985, src-uiux-q5-harrison-2007, src-uiux-q5-google-expressive]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q5-03
+    statement: "Choice overload has a near-zero average effect across experiments (N = 5,036) and appears reliably only under moderators: complex option sets, hard tasks, uncertain preferences and an effort-minimising goal"
+    sources: [src-uiux-q5-scheibehenne-2010, src-uiux-q5-chernev-2015]
+    strength: reported
+    status: unresolved
+  - id: F-UIUX-Q5-04
+    statement: "Fewer options reliably raise conversion and satisfaction (the jam-study rule of thumb)"
+    sources: [src-uiux-q5-scheibehenne-2010, src-uiux-q5-chernev-2015]
+    strength: reported
+    status: contradicted
+  - id: F-UIUX-Q5-05
+    statement: "Defaults shift choices with a medium pooled effect (d = 0.68, 58 datasets, n = 73,675), strongest in consumer decisions, but bias-corrected reanalysis of the wider nudge literature finds no average effect and leaves structural nudges such as defaults undecided"
+    sources: [src-uiux-q5-jachimowicz-2019, src-uiux-q5-maier-2022]
+    strength: reported
+    status: unresolved
+  - id: F-UIUX-Q5-06
+    statement: "Delight is layered: surface delight (animation, witty microcopy, imagery) does not compensate for weak function, reliability or usability, and expressive styling that breaks familiar interaction patterns lowered usability in Google's own tests"
+    sources: [src-uiux-q5-nng-delight, src-uiux-q5-google-expressive, src-uiux-q5-norman-emotional]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q5-07
+    statement: "Expressive design (colour, shape, size, containment used to mark the primary action) was preferred and let participants locate key elements up to four times faster across 46 studies and 18,000+ participants, by the vendor's own unpublished measurement"
+    sources: [src-uiux-q5-google-expressive]
+    strength: reported
+    status: unresolved
+  - id: F-UIUX-Q5-08
+    statement: "What looks appealing differs by group: peak-appeal colourfulness and complexity vary by gender, education, age and country (2.4 million ratings, about 40,000 people), and a strong minority preferred calmer versions of Google's expressive designs"
+    sources: [src-uiux-q5-reinecke-2014, src-uiux-q5-google-expressive]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q5-09
+    statement: "Interface aesthetics has a small positive effect on objective task performance (g = 0.12, 25 studies, 3,025 participants) with high heterogeneity"
+    sources: [src-uiux-q5-thielsch-2019]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q5-10
+    statement: "Norman's visceral, behavioural and reflective levels have been validated as distinct, measurable levels of product response"
+    sources: [src-uiux-q5-norman-emotional, src-uiux-q5-nng-delight]
+    strength: reported
+    status: unresolved
+  - id: F-UIUX-Q5-11
+    statement: "Kano attributes decay over time from attractive (delighter) toward must-be (basic); this trajectory is only partially confirmed empirically"
+    sources: [src-uiux-q5-kano-dynamic]
+    strength: reported
+    status: unresolved
+  - id: F-UIUX-Q5-12
+    statement: "AI explanations raise acceptance of AI advice regardless of whether the advice is correct, and add no team accuracy over simply showing confidence, when human and AI are comparably accurate"
+    sources: [src-uiux-q5-bansal-2021, src-uiux-q5-bucinca-2021, src-uiux-q5-zhang-2020]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q5-13
+    statement: "Per-case confidence displays calibrate trust in AI output, but calibration alone does not raise joint accuracy; the human must hold knowledge the AI lacks"
+    sources: [src-uiux-q5-zhang-2020, src-uiux-q5-pair-trust]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q5-14
+    statement: "Cognitive forcing (making the user commit or think before seeing AI advice) reduces overreliance, but users rate those designs least favourably and the benefit concentrates in high need-for-cognition users"
+    sources: [src-uiux-q5-bucinca-2021]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q5-15
+    statement: "System-driven adaptive interfaces help only when accurate; accuracy drives performance and predictability drives satisfaction, static menus beat adaptive ones for speed, and users prefer user-controlled personalisation"
+    sources: [src-uiux-q5-gajos-2008, src-uiux-q5-findlater-2004]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q5-16
+    statement: "Users rate sycophantic AI responses as higher quality and trust them more even when the responses worsen their judgement, so satisfaction and preference ratings can reward harmful AI behaviour"
+    sources: [src-uiux-q5-cheng-2025, src-uiux-q5-sun-wang-2025]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q5-17
+    statement: "Faster LLM time-to-first-token always improves perceived answer quality"
+    sources: [src-uiux-q5-latency-2026, src-uiux-q5-apple-genai]
+    strength: reported
+    status: unresolved
+  - id: F-UIUX-Q5-18
+    statement: "Plain language is mandated by GOV.UK for all audiences including specialists, on evidence that readers, and more so expert readers, prefer it; controlled comprehension evidence for interface copy was not found"
+    sources: [src-uiux-q5-govuk-clear, src-uiux-q5-mailchimp-voice]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q5-19
+    statement: "Published human-AI interaction guidance (Microsoft's 18 guidelines, Google PAIR, Apple HIG) converges on: set expectations of capability and error, show confidence, support correction, undo and dismissal, disclose AI use, and give specific progress during generation; the Microsoft set was validated for applicability by 49 practitioners on 20 products, not for user outcomes"
+    sources: [src-uiux-q5-amershi-2019, src-uiux-q5-pair-errors, src-uiux-q5-apple-genai, src-uiux-q5-pair-trust]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q5-20
+    statement: "Delight, as distinct from satisfaction and low effort, causally raises retention, trust or willingness to pay in digital products"
+    sources: [src-uiux-q5-mittal-2023, src-uiux-q5-nng-delight]
+    strength: reported
+    status: unresolved
+  - id: F-UIUX-Q5-21
+    statement: "Customer satisfaction correlates strongly with retention (r = 0.60) and word of mouth (r = 0.68) and moderately with spending (r = 0.28), across 535 correlations"
+    sources: [src-uiux-q5-mittal-2023]
+    strength: reported
+    status: supported

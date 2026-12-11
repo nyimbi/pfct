@@ -1,0 +1,496 @@
+# Q4 source register rows, same schema as docs/research/sources.yaml. Merge into that file's sources list.
+# src-wcag22 is reused by id (sha256 verified 2026-12-11: 6e3c5fe3...f7057) and is not repeated here.
+sources:
+- id: src-uiux-q4-dtcg-announce
+  stale: false
+  title: 'Design Tokens specification reaches first stable version'
+  publisher: 'W3C Design Tokens Community Group'
+  url: https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/
+  fetched: '2026-12-11'
+  tier: T1
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q4-dtcg-announce.md
+  raw: docs/research/sources/raw/src-uiux-q4-dtcg-announce.html
+  markdown: docs/research/sources/md/src-uiux-q4-dtcg-announce.md
+  sha256: 3ed6a7922b6fc19e9b7fe3a796c0b8b164417fba13e3f9193b7c8546647b4991
+  used_in: []
+  claims:
+  - 'The DTCG format reached its first stable version, 2025.10, on 2025-10-28, with theming (light, dark, accessibility variants), CSS Color 4 colour spaces and aliases, implemented by Style Dictionary, Tokens Studio and Terrazzo.'
+- id: src-uiux-q4-dtcg-format
+  stale: false
+  title: 'Design Tokens Format Module 2025.10'
+  publisher: 'W3C Design Tokens Community Group'
+  url: https://www.designtokens.org/tr/2025.10/format/
+  fetched: '2026-12-11'
+  tier: T1
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q4-dtcg-format.md
+  raw: docs/research/sources/raw/src-uiux-q4-dtcg-format.html
+  markdown: docs/research/sources/md/src-uiux-q4-dtcg-format.md
+  sha256: f6fd3708336e7d0c0aa840bee9313b47ca335d04521cb032393a37597894a6e6
+  used_in: []
+  claims:
+  - 'The 2025.10 format is a Community Group Final Report, not a W3C Standard; a token is a JSON object with $value (and optional inherited $type), and a value may alias another token.'
+- id: src-uiux-q4-dtcg-resolver
+  stale: false
+  title: 'Design Tokens Resolver Module 2025.10'
+  publisher: 'W3C Design Tokens Community Group'
+  url: https://www.designtokens.org/tr/2025.10/resolver/
+  fetched: '2026-12-11'
+  tier: T1
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q4-dtcg-resolver.md
+  raw: docs/research/sources/raw/src-uiux-q4-dtcg-resolver.html
+  markdown: docs/research/sources/md/src-uiux-q4-dtcg-resolver.md
+  sha256: add0f88ccbf5d7f972aa5ed111b17c5038783487bd99a34f34e4bc1ccdf29328
+  used_in: []
+  claims:
+  - 'Theming (light and dark, brands, contrast variants) is standardised as resolver modifiers whose contexts multiply; resolution order is significant, later sets override earlier ones.'
+- id: src-uiux-q4-apg-readme
+  stale: false
+  title: 'ARIA Authoring Practices Guide: Read Me First'
+  publisher: 'W3C Web Accessibility Initiative'
+  url: https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/
+  fetched: '2026-12-11'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-uiux-q4-apg-readme.md
+  raw: docs/research/sources/raw/src-uiux-q4-apg-readme.html
+  markdown: docs/research/sources/md/src-uiux-q4-apg-readme.md
+  sha256: 8c43765e84d88765432c9fd2bb00237a84fc0381665e3b773345e373d15c75a6
+  used_in: []
+  claims:
+  - 'An ARIA role promises keyboard behaviour the author must implement; APG patterns are not workarounds for AT gaps, so implementations must be tested with each relevant browser and assistive technology, and touch support is not covered.'
+- id: src-uiux-q4-deque-coverage
+  stale: false
+  title: 'The Automated Accessibility Coverage Report'
+  publisher: 'Deque Systems'
+  url: https://www.deque.com/automated-accessibility-coverage-report/
+  fetched: '2026-12-11'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.5
+  archive: docs/research/sources/src-uiux-q4-deque-coverage.md
+  raw: docs/research/sources/raw/src-uiux-q4-deque-coverage.html
+  markdown: docs/research/sources/md/src-uiux-q4-deque-coverage.md
+  sha256: 0a842cb4ef02c89c8abadfe616cb1941f8c61f1abef13ed3370cdc0604abf223
+  used_in: []
+  claims:
+  - 'Counting issues (not criteria) across 13,000+ first-time audit pages, axe-core found 57.38% of issues; automation found issues in only 16 of 50 WCAG 2.1 AA criteria, and found 0% of Focus Order and Focus Visible issues.'
+- id: src-uiux-q4-gds-tools
+  stale: false
+  title: 'What we found when we tested tools on the world''s least-accessible webpage'
+  publisher: 'UK Government Digital Service, Accessibility blog'
+  url: https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/
+  fetched: '2026-12-11'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q4-gds-tools.md
+  raw: docs/research/sources/raw/src-uiux-q4-gds-tools.html
+  markdown: docs/research/sources/md/src-uiux-q4-gds-tools.md
+  sha256: b197194bc3ddb9ac7d1412a219298886f843831da22f5c08caa6178dc5b95e34
+  used_in: []
+  claims:
+  - 'On a page seeded with 143 known barriers, the best single tool found 37 to 41% and 29% were missed by all ten tools combined; aXe (pre 3.0) found about 29%.'
+- id: src-uiux-q4-axe-readme
+  stale: false
+  title: 'axe-core README'
+  publisher: 'Deque Systems (dequelabs/axe-core on GitHub)'
+  url: https://raw.githubusercontent.com/dequelabs/axe-core/develop/README.md
+  fetched: '2026-12-11'
+  tier: T2
+  kind: repo
+  publisher_sells: false
+  credibility: 0.3
+  archive: docs/research/sources/src-uiux-q4-axe-readme.md
+  raw: docs/research/sources/raw/src-uiux-q4-axe-readme.md
+  markdown: docs/research/sources/md/src-uiux-q4-axe-readme.md
+  sha256: ac624f3b92a539dafa4752ee42052078e2498975f8cbfaffcec614c7840c101b
+  used_in: []
+  claims:
+  - 'axe-core covers WCAG 2.0 to 2.2 A, AA and AAA rules plus best practices, reports uncertain results as incomplete for manual review, and claims 57% average issue coverage with zero false positives by design.'
+- id: src-uiux-q4-cwv
+  stale: false
+  title: 'Web Vitals'
+  publisher: 'Google, web.dev'
+  url: https://web.dev/articles/vitals
+  fetched: '2026-12-11'
+  tier: T1
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-uiux-q4-cwv.md
+  raw: docs/research/sources/raw/src-uiux-q4-cwv.html
+  markdown: docs/research/sources/md/src-uiux-q4-cwv.md
+  sha256: edeeb950be6c21b28a4e6a21afb82c2ef92da74985838576b8ce1302c4b14ab7
+  used_in: []
+  claims:
+  - 'Good Core Web Vitals are LCP at most 2.5 s, INP at most 200 ms and CLS at most 0.1, judged at the 75th percentile of page loads split by mobile and desktop; stable metrics change at most once a year.'
+- id: src-uiux-q4-mdc-motion
+  stale: false
+  title: 'Material Components for Android: Motion'
+  publisher: 'Google, material-components-android'
+  url: https://raw.githubusercontent.com/material-components/material-components-android/master/docs/theming/Motion.md
+  fetched: '2026-12-11'
+  tier: T1
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q4-mdc-motion.md
+  raw: docs/research/sources/raw/src-uiux-q4-mdc-motion.md
+  markdown: docs/research/sources/md/src-uiux-q4-mdc-motion.md
+  sha256: 3d83de78e05e32abbc678692a9ad563c8a9cb7ba8355ca3374a699da6313b59f
+  used_in: []
+  claims:
+  - 'Material 3''s physics motion is six spring tokens (fast, default, slow by spatial or effects): spatial springs damping 0.9 at stiffness 1400, 700, 300; effects springs damping 1 (no overshoot) at 3800, 1600, 800; easing and duration tokens remain alongside.'
+- id: src-uiux-q4-apple-liquid-glass
+  stale: false
+  title: 'Apple introduces a delightful and elegant new software design'
+  publisher: 'Apple Newsroom'
+  url: https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/
+  fetched: '2026-12-11'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.5
+  archive: docs/research/sources/src-uiux-q4-apple-liquid-glass.md
+  raw: docs/research/sources/raw/src-uiux-q4-apple-liquid-glass.html
+  markdown: docs/research/sources/md/src-uiux-q4-apple-liquid-glass.md
+  sha256: 006ec55d8cd1dd5048b6c5385f8c0396c3d661bc7b8909334a8e405d05b2b544
+  used_in: []
+  claims:
+  - 'Apple''s 2025 design language makes controls a translucent Liquid Glass layer above content across iOS, iPadOS, macOS, watchOS and tvOS 26, adopted through SwiftUI, UIKit and AppKit APIs.'
+- id: src-uiux-q4-nng-liquid-glass
+  stale: false
+  title: 'Liquid Glass Is Cracked, and Usability Suffers in iOS 26'
+  publisher: 'Nielsen Norman Group'
+  url: https://www.nngroup.com/articles/liquid-glass/
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q4-nng-liquid-glass.md
+  raw: docs/research/sources/raw/src-uiux-q4-nng-liquid-glass.html
+  markdown: docs/research/sources/md/src-uiux-q4-nng-liquid-glass.md
+  sha256: 62b2d23588278ce622686045166ea32fdb5c08f98deb94183d969598055f7160
+  used_in: []
+  claims:
+  - 'An independent expert review judges iOS 26 Liquid Glass less legible and less predictable: translucent controls over busy content lower contrast and compete with content.'
+- id: src-uiux-q4-react-aria
+  stale: false
+  title: 'React Aria: Accessibility'
+  publisher: 'Adobe, React Spectrum'
+  url: https://react-spectrum.adobe.com/react-aria/accessibility.html
+  fetched: '2026-12-11'
+  tier: T1
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q4-react-aria.md
+  raw: docs/research/sources/raw/src-uiux-q4-react-aria.html
+  markdown: docs/research/sources/md/src-uiux-q4-react-aria.md
+  sha256: ef6253bb1d03e92a91f20b783d6c300850a11c66257dea484176fcfbd23947b7
+  used_in: []
+  claims:
+  - 'React Aria implements APG semantics, keyboard, pointer, focus management and announcements, tested on VoiceOver, JAWS, NVDA and TalkBack; labels, contrast, target size, focus rings and motion preferences remain the author''s job.'
+- id: src-uiux-q4-radix-a11y
+  stale: false
+  title: 'Radix Primitives: Accessibility'
+  publisher: 'Radix (WorkOS)'
+  url: https://www.radix-ui.com/primitives/docs/overview/accessibility
+  fetched: '2026-12-11'
+  tier: T1
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q4-radix-a11y.md
+  raw: docs/research/sources/raw/src-uiux-q4-radix-a11y.html
+  markdown: docs/research/sources/md/src-uiux-q4-radix-a11y.md
+  sha256: 189514696306d47e458ea5bfbea8b9c082358c58444c5e5b5ba1f84c63332b3b
+  used_in: []
+  claims:
+  - 'Radix primitives handle roles, focus management and basic APG keyboard support, but leave labelling to the developer.'
+- id: src-uiux-q4-ark-readme
+  stale: false
+  title: 'Ark UI README'
+  publisher: 'Chakra UI (chakra-ui/ark on GitHub)'
+  url: https://raw.githubusercontent.com/chakra-ui/ark/main/README.md
+  fetched: '2026-12-11'
+  tier: T2
+  kind: repo
+  publisher_sells: false
+  credibility: 0.3
+  archive: docs/research/sources/src-uiux-q4-ark-readme.md
+  raw: docs/research/sources/raw/src-uiux-q4-ark-readme.md
+  markdown: docs/research/sources/md/src-uiux-q4-ark-readme.md
+  sha256: b93a7c23aa58bd830e3b643e355e7fce206c121afb97886f7458460a6bd00363
+  used_in: []
+  claims:
+  - 'Ark UI is a headless library on Zag.js finite state machines with one API across React, Solid, Vue and Svelte, claiming components tested with real assistive technologies.'
+- id: src-uiux-q4-playwright-snapshots
+  stale: false
+  title: 'Playwright: Visual comparisons'
+  publisher: 'Microsoft, Playwright'
+  url: https://playwright.dev/docs/test-snapshots
+  fetched: '2026-12-11'
+  tier: T1
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q4-playwright-snapshots.md
+  raw: docs/research/sources/raw/src-uiux-q4-playwright-snapshots.html
+  markdown: docs/research/sources/md/src-uiux-q4-playwright-snapshots.md
+  sha256: 32e95ed75d3e746f90a0e253770c2cb726bd30183365be9262bd8df0fd23423c
+  used_in: []
+  claims:
+  - 'Playwright''s toHaveScreenshot compares against stored baselines with pixelmatch (threshold default 0.2, maxDiffPixels unset); baselines are per browser and platform and must be generated in the same environment as the run.'
+- id: src-uiux-q4-storybook-visual
+  stale: false
+  title: 'Storybook: Visual tests'
+  publisher: 'Storybook (Chromatic)'
+  url: https://storybook.js.org/docs/writing-tests/visual-testing
+  fetched: '2026-12-11'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.6
+  archive: docs/research/sources/src-uiux-q4-storybook-visual.md
+  raw: docs/research/sources/raw/src-uiux-q4-storybook-visual.html
+  markdown: docs/research/sources/md/src-uiux-q4-storybook-visual.md
+  sha256: 1c0811f6eecc6a1a021fd7e495590266f20a3488aae6acfaefc159a6831bfb7f
+  used_in: []
+  claims:
+  - 'Storybook turns every story into a visual test against accepted baselines; changes are reviewed and accepted by a person.'
+- id: src-uiux-q4-chromatic-threshold
+  stale: false
+  title: 'Chromatic: Threshold for changes'
+  publisher: 'Chromatic'
+  url: https://www.chromatic.com/docs/threshold/
+  fetched: '2026-12-11'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.6
+  archive: docs/research/sources/src-uiux-q4-chromatic-threshold.md
+  raw: docs/research/sources/raw/src-uiux-q4-chromatic-threshold.html
+  markdown: docs/research/sources/md/src-uiux-q4-chromatic-threshold.md
+  sha256: bbb1bac4b593ec2e70dc978deeb180e75033e94749e98529c078f819dc543b46
+  used_in: []
+  claims:
+  - 'Chromatic flags a visual change when per-pixel YIQ colour distance exceeds diffThreshold (default 0.063); the default suppresses anti-aliasing noise but can miss subtle shade changes.'
+- id: src-uiux-q4-nng-skeleton
+  stale: false
+  title: 'Skeleton Screens 101'
+  publisher: 'Nielsen Norman Group'
+  url: https://www.nngroup.com/articles/skeleton-screens/
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q4-nng-skeleton.md
+  raw: docs/research/sources/raw/src-uiux-q4-nng-skeleton.html
+  markdown: docs/research/sources/md/src-uiux-q4-nng-skeleton.md
+  sha256: 2d80111c102f8b57ee8a1ff7e9c089ba8901734721dfd46620312c15c96f6981
+  used_in: []
+  claims:
+  - 'Use no indicator under 1 s, skeletons (full page) or spinners (one module) from about 1 to 10 s, and a progress bar beyond 10 s or for processes; frame-only skeletons are not recommended.'
+- id: src-uiux-q4-react-useoptimistic
+  stale: false
+  title: 'React: useOptimistic'
+  publisher: 'React (Meta), react.dev'
+  url: https://react.dev/reference/react/useOptimistic
+  fetched: '2026-12-11'
+  tier: T1
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q4-react-useoptimistic.md
+  raw: docs/research/sources/raw/src-uiux-q4-react-useoptimistic.html
+  markdown: docs/research/sources/md/src-uiux-q4-react-useoptimistic.md
+  sha256: bf76ff2033a58c617ec0f810a1ddb8eb952a745d8f6dddb19c1195dad30fe936
+  used_in: []
+  claims:
+  - 'React''s useOptimistic shows the expected result immediately during an Action and falls back to the real value if the Action fails, so the failure must be surfaced to the user.'
+- id: src-uiux-q4-mdn-reduced-motion
+  stale: false
+  title: 'MDN: prefers-reduced-motion'
+  publisher: 'MDN Web Docs (Mozilla)'
+  url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+  fetched: '2026-12-11'
+  tier: T1
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q4-mdn-reduced-motion.md
+  raw: docs/research/sources/raw/src-uiux-q4-mdn-reduced-motion.html
+  markdown: docs/research/sources/md/src-uiux-q4-mdn-reduced-motion.md
+  sha256: 1430f46e2a320f28f3778d83e5646b913c836aa380042e16664d3057f742b692
+  used_in: []
+  claims:
+  - 'prefers-reduced-motion: reduce signals that the user wants non-essential motion removed, reduced or replaced; scaling and panning large objects are vestibular triggers.'
+- id: src-uiux-q4-android-wsc
+  stale: false
+  title: 'Use window size classes'
+  publisher: 'Android Developers (Google)'
+  url: https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes
+  fetched: '2026-12-11'
+  tier: T1
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-uiux-q4-android-wsc.md
+  raw: docs/research/sources/raw/src-uiux-q4-android-wsc.html
+  markdown: docs/research/sources/md/src-uiux-q4-android-wsc.md
+  sha256: 0eb41f853e5fa9a881c7736a56ecfb5b0dca57a73c2644916bd909987e46a1a0
+  used_in: []
+  claims:
+  - 'Android adaptive layout uses window size classes by available window width: compact under 600dp, medium 600 to 840dp, expanded 840 to 1200dp, large 1200 to 1600dp, extra large 1600dp and up.'
+- id: src-uiux-q4-webaim-million
+  stale: false
+  title: 'The WebAIM Million: 2026 report'
+  publisher: 'WebAIM, Utah State University'
+  url: https://webaim.org/projects/million/
+  fetched: '2026-12-11'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q4-webaim-million.md
+  raw: docs/research/sources/raw/src-uiux-q4-webaim-million.html
+  markdown: docs/research/sources/md/src-uiux-q4-webaim-million.md
+  sha256: e4586b32e8643d1c4b1a854b78ab182a9fd218d5ecb9f21ebeb782ba6511a88c
+  used_in: []
+  claims:
+  - 'In February 2026, 95.9% of the top million home pages had automatically detected WCAG 2 failures (56.1 errors per page, low contrast on 83.9%); pages using ARIA averaged 59.1 errors against 42 without.'
+- id: src-uiux-q4-web-features
+  stale: false
+  title: 'web-features data.json (Baseline status), web-features@3.50.0'
+  publisher: 'W3C WebDX Community Group, web-platform-dx/web-features'
+  url: https://unpkg.com/web-features/data.json
+  fetched: '2026-12-11'
+  tier: T1
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q4-web-features.md
+  raw: docs/research/sources/raw/src-uiux-q4-web-features.json
+  markdown: docs/research/sources/md/src-uiux-q4-web-features.md
+  sha256: 30a225ca5c16869da09aacee590dbb322c50c75b4d0243e8572a7023254dc265
+  used_in: []
+  claims:
+  - 'As of web-features 3.50.0 (fetched 2026-12-11): container size queries, :has(), light-dark(), Oklch and color-mix are Baseline widely available; popover, view transitions, invoker commands, field-sizing, scroll-driven animations and (since 2026-12-08) anchor positioning and cross-document view transitions are newly available; popover=hint, interest invokers, scroll-state queries and prefers-reduced-transparency are not Baseline.'
+- id: src-uiux-q4-apple-hig-motion
+  stale: false
+  title: 'Human Interface Guidelines: Motion'
+  publisher: 'Apple Developer'
+  url: https://developer.apple.com/design/human-interface-guidelines/motion
+  fetched: '2026-12-11'
+  tier: T1
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-uiux-q4-apple-hig-motion.md
+  raw: docs/research/sources/raw/src-uiux-q4-apple-hig-motion.json
+  markdown: docs/research/sources/md/src-uiux-q4-apple-hig-motion.md
+  sha256: 957268c323af4617dabb6c0449d0920248c995159d54f76c691aa180ceb72a61
+  used_in: []
+  claims:
+  - 'Apple requires motion to be purposeful, optional (never the only carrier of information), brief, cancellable and rare on frequent interactions; system components adapt motion to accessibility settings.'
+- id: src-uiux-q4-apple-hig-dark-mode
+  stale: false
+  title: 'Human Interface Guidelines: Dark Mode'
+  publisher: 'Apple Developer'
+  url: https://developer.apple.com/design/human-interface-guidelines/dark-mode
+  fetched: '2026-12-11'
+  tier: T1
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-uiux-q4-apple-hig-dark-mode.md
+  raw: docs/research/sources/raw/src-uiux-q4-apple-hig-dark-mode.json
+  markdown: docs/research/sources/md/src-uiux-q4-apple-hig-dark-mode.md
+  sha256: cf352a73655e616568441efefb295802ade3e7f34980f33c35f0ee778cf4f3e7
+  used_in: []
+  claims:
+  - 'Dark Mode colours are not inversions of light ones; use semantic adaptive colours, at least 4.5:1 contrast and 7:1 for custom small text, base and elevated backgrounds for depth, and test with Increase Contrast and Reduce Transparency.'
+- id: src-uiux-q4-material-web-tokens
+  stale: false
+  title: 'Material Web: Theming (tokens)'
+  publisher: 'Google, material-components/material-web'
+  url: https://raw.githubusercontent.com/material-components/material-web/main/docs/theming/README.md
+  fetched: '2026-12-11'
+  tier: T1
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q4-material-web-tokens.md
+  raw: docs/research/sources/raw/src-uiux-q4-material-web-tokens.md
+  markdown: docs/research/sources/md/src-uiux-q4-material-web-tokens.md
+  sha256: 31a63ecb6a337910adcdc8b7e464b78b5a8f0b51dbbc720471b591a48b86c126
+  used_in: []
+  claims:
+  - 'Material layers tokens as reference (raw values), system (roles and decisions) and component (element attributes mapped to system tokens), exposed on the web as scoped CSS custom properties.'
+- id: src-uiux-q4-google-expressive-research
+  stale: false
+  title: 'Expressive Design: Google''s UX Research'
+  publisher: 'Google Design'
+  url: https://design.google/library/expressive-material-design-google-research
+  fetched: '2026-12-11'
+  tier: T2
+  kind: vendor_blog
+  publisher_sells: false
+  credibility: 0.35
+  archive: docs/research/sources/src-uiux-q4-google-expressive-research.md
+  raw: docs/research/sources/raw/src-uiux-q4-google-expressive-research.html
+  markdown: docs/research/sources/md/src-uiux-q4-google-expressive-research.md
+  sha256: 78e7e4fa7615ee81dd72dec607e3a30a2d990d99163ddbc8dcd3a4d3e61103c3
+  used_in: []
+  claims:
+  - 'Google reports 46 studies with over 18,000 participants behind M3 Expressive, with key elements spotted up to four times faster in eye tracking, while a strong minority preferred calmer designs.'
+- id: src-uiux-q4-nng-empty-states
+  stale: false
+  title: 'Designing Empty States in Complex Applications: 3 Guidelines'
+  publisher: 'Nielsen Norman Group'
+  url: https://www.nngroup.com/articles/empty-state-interface-design/
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q4-nng-empty-states.md
+  raw: docs/research/sources/raw/src-uiux-q4-nng-empty-states.html
+  markdown: docs/research/sources/md/src-uiux-q4-nng-empty-states.md
+  sha256: ef525fbeafe22980f03401f0855aa37e17549dea60cb6dfbfe9d01fa723811d6
+  used_in: []
+  claims:
+  - 'Empty states must say whether the system is loading, finished, failed or filtered; a ''No records'' message shown while loading is a defect.'
+- id: src-uiux-q4-mozilla-use-tokens
+  stale: false
+  title: 'stylelint-plugin-mozilla: use-design-tokens'
+  publisher: 'Mozilla, Firefox source docs'
+  url: https://firefox-source-docs.mozilla.org/code-quality/lint/linters/stylelint-plugin-mozilla/rules/use-design-tokens.html
+  fetched: '2026-12-11'
+  tier: T1
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q4-mozilla-use-tokens.md
+  raw: docs/research/sources/raw/src-uiux-q4-mozilla-use-tokens.html
+  markdown: docs/research/sources/md/src-uiux-q4-mozilla-use-tokens.md
+  sha256: f4192e8ee838b148d3077622b6b0a4750b1a4b0036832a900f0da40798725ccd
+  used_in: []
+  claims:
+  - 'Token use can be enforced mechanically: a stylelint rule fails CSS declarations that use hard-coded values or a token of the wrong category for the property.'

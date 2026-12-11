@@ -1,0 +1,102 @@
+# Q3 rows for docs/research/findings.yaml, merged by the synthesis step. Same schema as that file.
+findings:
+  - id: F-UIUX-Q3-01
+    statement: "Judging static screenshots in pairs, 2024 frontier MLLMs agree with human preference about 60% of the time overall: about 64 to 69% on aesthetics, 75 to 78% on interest, and chance (47 to 51%) on perceived ease of use; general vision models picked the designer-preferred screen at chance (GPT-4V 51.6%)"
+    sources: [src-uiux-q3-mllm-ui-judge, src-uiux-q3-uiclip]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q3-02
+    statement: "Model judge agreement with humans depends on the size of the quality gap: near chance when humans rate two options as close, rising to 70 to 100% as the gap widens; position bias is also driven mainly by the quality gap"
+    sources: [src-uiux-q3-mllm-ui-judge, src-uiux-q3-mtbench, src-uiux-q3-position-bias]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q3-03
+    statement: "Models cannot predict which UI variant wins a real A/B test from screenshots: order-consistent accuracy is 15 to 35% against a 25% chance baseline for o1, GPT-4o, Claude 3.5 Sonnet and open models"
+    sources: [src-uiux-q3-wiserui]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q3-04
+    statement: "Pairwise image judging carries severe position bias (Claude 3.5 Sonnet picks the winner 87% of the time when it is shown second and 26% when shown first); judging both orders and counting a disagreement as a tie is required, and order-consistent accuracy is the honest metric"
+    sources: [src-uiux-q3-wiserui, src-uiux-q3-mtbench, src-uiux-q3-position-bias, src-judge-bias]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q3-05
+    statement: "An anchored fine-grained rubric scored by several judges over several passes raised agreement with blinded professional designers from 65.6% (holistic) to 71.2% (six dimensions) to 76.6% (22 criteria) with late-2026 judges; few-shot examples raised text-judge order consistency from 65.0% to 77.5%"
+    sources: [src-uiux-q3-figmaeval, src-uiux-q3-mtbench]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q3-06
+    statement: "Reasoning strategies (contrastive chain of thought, self-refine, multi-agent debate) did not raise average accuracy at predicting A/B winners; one debate round improved order consistency only by reducing position bias, and three rounds made it worse"
+    sources: [src-uiux-q3-wiserui]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q3-07
+    statement: "Model heuristic evaluation reliably finds single-screen layout, consistency and text issues and reliably misses cross-screen, global, flexibility and efficiency issues and design conventions, with hallucinated false positives"
+    sources: [src-uiux-q3-gpt4o-heuristic, src-uiux-q3-gpt4-feedback, src-uiux-q3-synthetic-heuristic]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q3-08
+    statement: "Model heuristic evaluation matches or exceeds expert issue coverage"
+    sources: [src-uiux-q3-synthetic-heuristic, src-uiux-q3-gpt4o-heuristic, src-uiux-q3-gpt4-feedback]
+    strength: reported
+    status: contradicted
+  - id: F-UIUX-Q3-09
+    statement: "LLM agents are more competent users than people: they complete tasks more often and more directly, report far fewer failure points (0.5 to 0.6 per run against 7.5 per person), and reproduce a real shopper's next action only about 12% of the time; an agent completing a task does not show that a person can"
+    sources: [src-uiux-q3-synthetic-cw, src-uiux-q3-shopping-sim, src-uiux-q3-uxagent]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q3-10
+    statement: "Prompting a walkthrough agent to name likely failure points at each step, with the whole journey in context, brings its findings closer to the failure points people hit; single screens without journey context do not"
+    sources: [src-uiux-q3-synthetic-cw]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q3-11
+    statement: "Interaction-grounded judging (explore the running interface under a coverage gate, tie each finding to an observed interaction) yields critiques that measurably improve interfaces with 2026 models, confirmed coarsely by blind experts, while screenshot-only review misses interactional and cross-screen failures"
+    sources: [src-uiux-q3-uxbench, src-uiux-q3-synthetic-heuristic, src-uiux-q3-gpt4-feedback]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q3-12
+    statement: "The human ground truth for interface judgement is itself noisy: experts agreed only slightly on heuristic suggestions (Fleiss kappa about 0.1), aesthetic ratings show moderate inter-rater agreement, expert taste correlates only moderately with lay users, and expert screen ratings showed no correlation with app store ratings"
+    sources: [src-uiux-q3-gpt4-feedback, src-uiux-q3-ui-bench, src-uiux-q3-uicrit, src-uiux-q3-uiclip, src-uiux-q3-auv-bench]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q3-13
+    statement: "AI-generated interfaces look polished at a glance but are generic and miss context, and generators' stated design rationales are about 25% unimplemented (34% for functional requirements), so a reviewer must check implemented behaviour, not the builder's account or the first view"
+    sources: [src-uiux-q3-nng-ai-prototyping, src-uiux-q3-design-theater]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q3-14
+    statement: "A small model trained on designer-rated and synthetically degraded UI pairs (UIClip, 75.1%) beat general vision-language models (about 52 to 55%) at picking the better design"
+    sources: [src-uiux-q3-uiclip]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q3-15
+    statement: "2026 judges (Claude Opus 5.5, GPT-5.4, Claude Sonnet 4.6) are better interface judges than the 2024 models in the factor-level studies, but no 2026 replication of the ease-of-use or A/B-outcome tasks was found, so their weakness on those factors is assumed to persist until measured"
+    sources: [src-uiux-q3-figmaeval, src-uiux-q3-uxbench, src-uiux-q3-auv-bench, src-uiux-q3-mllm-ui-judge, src-uiux-q3-wiserui]
+    strength: inferred
+    status: unresolved
+  - id: F-UIUX-Q3-16
+    statement: "2026 frontier models rank UIs on holistic aesthetics about as well as one professional designer does (SRCC 0.55 to 0.57 against single-designer ICC 0.33 to 0.43, three-designer ICC 0.64), but their absolute scores are systematically lenient (GPT-5.4 MAE 0.95 on a 1 to 5 scale, all dimensions positive) until calibrated against designer ratings"
+    sources: [src-uiux-q3-auv-bench]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q3-17
+    statement: "With 2026 models, telling a clean UI from a copy with one injected aesthetic defect is easy (balanced accuracy up to 91%), but naming the violated principle exactly succeeds at most 24.7% of the time, and holistic scores often do not change after a defect is injected"
+    sources: [src-uiux-q3-auv-bench]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q3-19
+    statement: "Multimodal judges favour their own outputs and those of sibling models in the same family; an ensemble of judges from different models reduces the bias while keeping human agreement"
+    sources: [src-uiux-q3-vlm-self-pref, src-judge-bias, src-uiux-q3-mtbench]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q3-20
+    statement: "On close pairs of generated UIs, professional designers agree with each other only weakly (Krippendorff's alpha 0.25) and GPT-5 predicts an individual designer's choice 57.7% of the time zero-shot; a few of that designer's own labelled examples help more than 20 times as many pooled ones"
+    sources: [src-uiux-q3-designpref]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q3-18
+    statement: "Synthetic respondents reproduce headline conclusions but collapse variation toward the most common answer (93% against 44% on one subgroup measure), so they understate subgroup differences and the tail of real behaviour"
+    sources: [src-uiux-q3-nng-synthetic-users, src-uiux-q3-shopping-sim]
+    strength: reported
+    status: supported

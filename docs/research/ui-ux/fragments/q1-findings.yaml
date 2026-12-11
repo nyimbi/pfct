@@ -1,0 +1,84 @@
+# Q1 finding rows for docs/research/findings.yaml, merged by the synthesis step.
+# `local_refs` names local skill files read for the finding (kind repo, not archived, cited by path);
+# drop the field at merge time if the findings schema does not allow it.
+schema_version: 1
+findings:
+  - id: F-UIUX-Q1-01
+    statement: "No published UI/UX agent skill reports an evaluation of its own judgements (critique scores, heuristic scores, verdicts) against human raters, usability outcomes or repeat runs; the only effect measurements found are third-party and automated (Tessl, 3 scenarios; OpenSkillEval, VLM judge)"
+    sources: [src-uiux-q1-openskilleval, src-uiux-q1-tessl-uiuxpromax, src-uiux-q1-frontend-design-upstream, src-uiux-q1-uiuxpromax-skill]
+    local_refs: [skills/impeccable/reference/critique.md, skills/ux-excellence/SKILL.md, skills/ai-design-check/RESEARCH.md]
+    strength: inferred
+    status: supported
+  - id: F-UIUX-Q1-02
+    statement: "Across 600+ generated tasks and 30 open skills, design skills raised VLM-judged visual-design scores in roughly half of front-end web design settings, cost about 3 to 5 times the tokens, and could lower content completeness"
+    sources: [src-uiux-q1-openskilleval]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q1-03
+    statement: "Anti-slop guidance is a moving target: Anthropic's frontend-design skill prescribed a staggered page-load reveal in 2025 and lists fade-and-slide entrances as a generated-page tell in 2026"
+    sources: [src-uiux-q1-frontend-design-2025, src-uiux-q1-frontend-design-upstream, src-uiux-q1-anthropic-frontend-blog]
+    strength: measured
+    status: supported
+  - id: F-UIUX-Q1-04
+    statement: "ux-excellence lists a 44x44px minimum target (2.5.5) under WCAG 2.2 AA; in WCAG 2.2, 44x44 CSS px is Level AAA (2.5.5) and the AA minimum is 24x24 CSS px (2.5.8)"
+    sources: [src-wcag22, src-uiux-q1-vercel-agents]
+    local_refs: [skills/ux-excellence/SKILL.md]
+    strength: measured
+    status: contradicted
+  - id: F-UIUX-Q1-05
+    statement: "ux-excellence's interaction depth budget (core task at most 3 clicks, navigation at most 3 levels) has no published support; Porter's study found no drop-off or satisfaction change past three clicks"
+    sources: [src-uiux-q1-nng-3click, src-uiux-q1-wiki-3click]
+    local_refs: [skills/ux-excellence/SKILL.md]
+    strength: reported
+    status: contradicted
+  - id: F-UIUX-Q1-06
+    statement: "ux-excellence attributes the 0.1/1/10 second feedback tiers to the Doherty threshold; they are the Miller (1968) and Card et al. response-time limits summarised by Nielsen, who also warns a percent-done bar is overkill for 2 to 10 second waits, contrary to the skill's 3 to 10 second progress-bar rule"
+    sources: [src-uiux-q1-nng-response-times]
+    local_refs: [skills/ux-excellence/SKILL.md]
+    strength: reported
+    status: contradicted
+  - id: F-UIUX-Q1-07
+    statement: "Choice-count limits conflict across skills (impeccable at most 4 visible options citing working memory, ux-excellence more than 7 ungrouped options via Hick's law, ui-ux-pro-max bottom nav at most 5) and NN/g describes such count limits as unsupported by research"
+    sources: [src-uiux-q1-nng-3click, src-uiux-q1-uiuxpromax-skill]
+    local_refs: [skills/impeccable/reference/critique.md, skills/ux-excellence/SKILL.md]
+    strength: reported
+    status: unresolved
+  - id: F-UIUX-Q1-08
+    statement: "Vercel's guidelines tell agents to prefer APCA over WCAG 2 for contrast, but WCAG 2.2 AA (4.5:1) is the conformance standard; an APCA-only check can pass text that fails AA"
+    sources: [src-uiux-q1-vercel-agents, src-uiux-q1-vercel-guidelines, src-wcag22]
+    strength: inferred
+    status: contradicted
+  - id: F-UIUX-Q1-09
+    statement: "Retrieval-based design generation (ui-ux-pro-max) produces self-contradictory and surface-mismatched output (dark style with light palette, landing pattern for an ops dashboard) and has a reported regression of an existing design"
+    sources: [src-uiux-q1-uupm-issue-428, src-uiux-q1-uupm-issue-613, src-uiux-q1-uupm-issue-446, src-uiux-q1-claudeskills-compare]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q1-10
+    statement: "Executed floor checks exist only in impeccable's detector and ai-design-check; ai-design-check proves 49 of 75 rules mechanically, keeps contrast as a review rule, and derives its newer rules from one reading of 16 popular Dribbble and Behance dashboard shots"
+    sources: [src-uiux-q1-claudeskills-compare]
+    local_refs: [skills/ai-design-check/RULES.md, skills/ai-design-check/RESEARCH.md, skills/impeccable/reference/critique.md]
+    strength: measured
+    status: supported
+  - id: F-UIUX-Q1-11
+    statement: "Skills disagree on delight and motion: ux-excellence prescribes confetti, mascots, spring bounce and sound on success; impeccable forbids manufactured celebration on ordinary actions; ai-design-check bans bounce easing on interface; frontend-design allows one orchestrated moment"
+    sources: [src-uiux-q1-frontend-design-upstream]
+    local_refs: [skills/ux-excellence/SKILL.md, skills/impeccable/reference/delight.md, skills/ai-design-check/RULES.md]
+    strength: measured
+    status: unresolved
+  - id: F-UIUX-Q1-12
+    statement: "No skill runs task-based usability testing with success, time or error measures; the closest are persona walkthroughs by the same model (impeccable), a cognitive walkthrough plus telemetry that is deferred when absent (ux-excellence), and a scripted live-browser review (OneRedOak)"
+    sources: [src-uiux-q1-oneredoak-design-review, src-uiux-q1-openskilleval]
+    local_refs: [skills/impeccable/reference/critique.md, skills/ux-excellence/SKILL.md]
+    strength: inferred
+    status: supported
+  - id: F-UIUX-Q1-13
+    statement: "Bundled sibling skills in the ui-ux-pro-max repository shipped wrong WCAG large-text thresholds and starter colours that fail AA while claiming AA, so skill numbers propagate unverified into user design systems"
+    sources: [src-uiux-q1-uupm-issue-611, src-wcag22]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q1-14
+    statement: "impeccable's critique isolates the model's design review from deterministic detector output until both finish, to prevent anchoring, and scales ambition by surface mode (Persuade, Operate, Read, Experience); no other skill found separates judge from evidence this way"
+    sources: [src-uiux-q1-claudeskills-compare]
+    local_refs: [skills/impeccable/reference/critique.md, skills/impeccable/SKILL.md]
+    strength: measured
+    status: supported

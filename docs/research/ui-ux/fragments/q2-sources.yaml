@@ -1,0 +1,420 @@
+# Q2 register rows for docs/research/sources.yaml (merge under sources:). Fetched 2026-12-11.
+# Reused from prior corpus, sha256 re-verified 2026-12-11 against raw bytes, not refetched:
+#   src-wcag22 6e3c5fe397257cae509a2fb4752b73062cf8cbeb92c2cec618989b17e4cf7057 (match)
+#   src-nng-heuristics 279b813f32a0f4f6ab2602d380d83f98f45a6676d19f4ec4ee06947f2fee91d2 (match)
+sources:
+- id: src-uiux-q2-m3e-pub
+  stale: false
+  title: 'Usability Hasn''t Peaked: Exploring How Expressive Design Overcomes the Usability Plateau (CHI 2026, abstract page)'
+  publisher: 'Google Research (Bentley, Schmidt, Sheehan, Gallardo, Wang); ACM CHI 2026, doi 10.1145/3772318.3790373'
+  url: https://research.google/pubs/usability-hasnt-peaked-exploring-how-expressive-design-overcomes-the-usability-plateau/
+  fetched: '2026-12-11'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q2-m3e-pub.md
+  raw: docs/research/sources/raw/src-uiux-q2-m3e-pub.html
+  markdown: docs/research/sources/md/src-uiux-q2-m3e-pub.md
+  sha256: 6e489d9beff8de27b04159ab663cf81d2dea2cc03525afa881885d0537cc4486
+  bytes: 146086
+  notes: 'Peer-reviewed CHI 2026 paper, but authored by the team that owns Material Design and evaluating its own system; scored 0.70 (review, no independence bump). Full text on ACM DL refused automated fetch (403); only abstract archived.'
+  used_in: []
+- id: src-uiux-q2-m3e-design
+  stale: false
+  title: 'Better, Easier, Emotional UX: the research behind Material 3 Expressive'
+  publisher: 'Google Design'
+  url: https://design.google/library/expressive-material-design-google-research
+  fetched: '2026-12-11'
+  tier: T2
+  kind: vendor_blog
+  publisher_sells: true
+  credibility: 0.35
+  archive: docs/research/sources/src-uiux-q2-m3e-design.md
+  raw: docs/research/sources/raw/src-uiux-q2-m3e-design.html
+  markdown: docs/research/sources/md/src-uiux-q2-m3e-design.md
+  sha256: 78e7e4fa7615ee81dd72dec607e3a30a2d990d99163ddbc8dcd3a4d3e61103c3
+  bytes: 151040
+  notes: 'Vendor research summary; Google promotes its own design system. Never independent.'
+  used_in: []
+- id: src-uiux-q2-tractinsky1997
+  stale: false
+  title: 'Aesthetics and Apparent Usability: Empirically Assessing Cultural and Methodological Issues (CHI 97)'
+  publisher: 'Noam Tractinsky, Ben-Gurion University; ACM CHI 97'
+  url: https://chi1997.acm.org/proceedings/paper/nt.html
+  fetched: '2026-12-11'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q2-tractinsky1997.md
+  raw: docs/research/sources/raw/src-uiux-q2-tractinsky1997.html
+  markdown: docs/research/sources/md/src-uiux-q2-tractinsky1997.md
+  sha256: 68e95c1bfd7b335797b2f7812b353ce9694f21992d410502b69c9832648e4aa0
+  bytes: 38443
+  notes: 'Foundational, peer-reviewed; replicates Kurosu and Kashimura 1995 in Israel.'
+  used_in: []
+- id: src-uiux-q2-tuch2012-chb
+  stale: false
+  title: 'Is beautiful usable? What is the influence of beauty and usability on reactions to a product? (author summary of Tuch et al. 2012, Computers in Human Behavior 28(5))'
+  publisher: 'Google Research blog (Javier Bargas-Avila)'
+  url: https://research.google/blog/is-beautiful-usable-what-is-the-influence-of-beauty-and-usability-on-reactions-to-a-product/
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q2-tuch2012-chb.md
+  raw: docs/research/sources/raw/src-uiux-q2-tuch2012-chb.html
+  markdown: docs/research/sources/md/src-uiux-q2-tuch2012-chb.md
+  sha256: 5eafe871cdecefbc445e26b7054565c1937f4023a42cd6c7907c3c224345b19f
+  bytes: 160336
+  notes: 'Author''s own summary of a peer-reviewed 2x2 experiment (N = 80). Full paper (doi 10.1016/j.chb.2012.03.024) is paywalled and not archived.'
+  used_in: []
+- id: src-uiux-q2-thielsch2019
+  stale: false
+  title: 'Visual Aesthetics and Performance: A First Meta-Analysis (Mensch und Computer 2019)'
+  publisher: 'Thielsch, Scharfen, Masoudi, Reuter; University of Munster; ACM MuC 2019, doi 10.1145/3340764.3340794'
+  url: https://www.uni-muenster.de/imperia/md/content/owms/2019_thielsch_et_al.pdf
+  fetched: '2026-12-11'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q2-thielsch2019.md
+  raw: docs/research/sources/raw/src-uiux-q2-thielsch2019.pdf
+  markdown: docs/research/sources/md/src-uiux-q2-thielsch2019.md
+  sha256: 179f1027605730c1a12a3e94994c1d919d2e8ef41374460df80aeb653798befb
+  bytes: 410740
+  used_in: []
+- id: src-uiux-q2-schlamann-zenodo
+  stale: false
+  title: 'Attractive Things Do Work Better: A Meta-Analysis on Visual Aesthetics and User Performance, Online Supplementary Materials'
+  publisher: 'Schlamann, Nestler, Thielsch; Zenodo record 18777943 (2026-02-25); article in International Journal of Human-Computer Interaction'
+  url: https://zenodo.org/records/18777943
+  fetched: '2026-12-11'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q2-schlamann-zenodo.md
+  raw: docs/research/sources/raw/src-uiux-q2-schlamann-zenodo.html
+  markdown: docs/research/sources/md/src-uiux-q2-schlamann-zenodo.md
+  sha256: 626e4a3669dcd6a7ce1f756aad9e7e51d9a75e6c7227fe1fa61a6f70d618d78e
+  bytes: 137543
+  notes: 'Preregistered meta-analysis; article itself not archived (publisher page not fetched), abstract carried in the supplement record.'
+  used_in: []
+- id: src-uiux-q2-schlamann-news
+  stale: false
+  title: 'Aesthetics as a performance booster: new meta-analysis (University of Wuppertal news)'
+  publisher: 'University of Wuppertal'
+  url: https://www.uni-wuppertal.de/en/news/detail/aesthetik-als-leistungsbooster-neue-metaanalyse-zeigt-schoenes-design-kann-mehr-als-nur-gut-aussehen/
+  fetched: '2026-12-11'
+  tier: T2
+  kind: press
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-uiux-q2-schlamann-news.md
+  raw: docs/research/sources/raw/src-uiux-q2-schlamann-news.html
+  markdown: docs/research/sources/md/src-uiux-q2-schlamann-news.md
+  sha256: 282480422bc115080a30719440133a8ac9c717e5b199f4426e9451dd5b424587
+  bytes: 86855
+  notes: 'University press release on the same study; not independent of src-uiux-q2-schlamann-zenodo.'
+  used_in: []
+- id: src-uiux-q2-reinecke2013
+  stale: false
+  title: 'Predicting Users'' First Impressions of Website Aesthetics With a Quantification of Perceived Visual Complexity and Colorfulness (CHI 2013)'
+  publisher: 'Reinecke, Yeh, Miratrix, Mardiko, Zhao, Liu, Gajos; Harvard; ACM CHI 2013'
+  url: https://kgajos.seas.harvard.edu/papers/reinecke13aesthetics.pdf
+  fetched: '2026-12-11'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q2-reinecke2013.md
+  raw: docs/research/sources/raw/src-uiux-q2-reinecke2013.pdf
+  markdown: docs/research/sources/md/src-uiux-q2-reinecke2013.md
+  sha256: 6b22393daff3f2b0fb9e5477e11b041a338853f3ceecdf920ab0a4c7a4d1057c
+  bytes: 2981331
+  used_in: []
+- id: src-uiux-q2-tuch2012-ijhcs
+  stale: false
+  title: 'The role of visual complexity and prototypicality regarding first impression of websites (IJHCS 70(11), 2012)'
+  publisher: 'Tuch, Presslaber, Stocklin, Opwis, Bargas-Avila; Google Research archive copy'
+  url: https://research.google.com/pubs/archive/38315.pdf
+  fetched: '2026-12-11'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q2-tuch2012-ijhcs.md
+  raw: docs/research/sources/raw/src-uiux-q2-tuch2012-ijhcs.pdf
+  markdown: docs/research/sources/md/src-uiux-q2-tuch2012-ijhcs.md
+  sha256: f20538a73f0bc2cbec4569cdf39a63e3e5c966de9ea0bc33dc281c58626859f3
+  bytes: 4374904
+  used_in: []
+- id: src-uiux-q2-lindgaard2006
+  stale: false
+  title: 'Web users judge sites in the blink of an eye (Nature news on Lindgaard et al. 2006)'
+  publisher: 'Nature News'
+  url: https://www.nature.com/news/2006/060109/full/news060109-13.html
+  fetched: '2026-12-11'
+  tier: T2
+  kind: press
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-uiux-q2-lindgaard2006.md
+  raw: docs/research/sources/raw/src-uiux-q2-lindgaard2006.html
+  markdown: docs/research/sources/md/src-uiux-q2-lindgaard2006.md
+  sha256: 552b82cb5fa0762b2bc19e064dad8791409a1e4f216be7d5db47be2b973d4df0
+  bytes: 36426
+  notes: 'Primary paper (Behaviour and IT 25(2):115-126, doi 10.1080/01449290500330448) refused automated fetch (403); press account used, corroborated by src-uiux-q2-tuch2012-ijhcs.'
+  used_in: []
+- id: src-uiux-q2-nng-response
+  stale: false
+  title: 'Response Times: The 3 Important Limits'
+  publisher: 'Nielsen Norman Group (Jakob Nielsen, 1993, updated)'
+  url: https://www.nngroup.com/articles/response-times-3-important-limits/
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q2-nng-response.md
+  raw: docs/research/sources/raw/src-uiux-q2-nng-response.html
+  markdown: docs/research/sources/md/src-uiux-q2-nng-response.md
+  sha256: 486c28ca12712b95843647f3ac79ab07d9f5ee697574332b60af11e17c1ec49b
+  bytes: 199674
+  notes: 'Practitioner synthesis of Miller 1968 and Card et al. 1991; no new sample.'
+  used_in: []
+- id: src-uiux-q2-mackenzie1992
+  stale: false
+  title: 'Fitts'' Law as a Research and Design Tool in Human-Computer Interaction (HCI 7, 1992)'
+  publisher: 'I. Scott MacKenzie, York University'
+  url: https://www.yorku.ca/mack/hci1992.html
+  fetched: '2026-12-11'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q2-mackenzie1992.md
+  raw: docs/research/sources/raw/src-uiux-q2-mackenzie1992.html
+  markdown: docs/research/sources/md/src-uiux-q2-mackenzie1992.md
+  sha256: 33ce82697826ec00403a3e9b52dbd9a1e17fec3171ac451b5ab1341ecb088dfe
+  bytes: 150598
+  notes: 'Foundational review, peer-reviewed.'
+  used_in: []
+- id: src-uiux-q2-cowan2001
+  stale: false
+  title: 'The magical number 4 in short-term memory: A reconsideration of mental storage capacity (Behavioral and Brain Sciences 24, 2001)'
+  publisher: 'Nelson Cowan, University of Missouri'
+  url: https://memory.psych.missouri.edu/assets/doc/articles/2001/cowan-bbs-2001.pdf
+  fetched: '2026-12-11'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q2-cowan2001.md
+  raw: docs/research/sources/raw/src-uiux-q2-cowan2001.pdf
+  markdown: docs/research/sources/md/src-uiux-q2-cowan2001.md
+  sha256: c8aa97780cd00ad100f55f6fcc1ad1bb22e65dcd63bcd91bf4ceeb379dc84c0c
+  bytes: 981323
+  notes: 'Foundational target article with open peer commentary.'
+  used_in: []
+- id: src-uiux-q2-hick-wiki
+  stale: false
+  title: 'Hick''s law (Wikipedia)'
+  publisher: 'Wikipedia'
+  url: https://en.wikipedia.org/wiki/Hick%27s_law
+  fetched: '2026-12-11'
+  tier: T3
+  kind: comparison
+  publisher_sells: false
+  credibility: 0.4
+  archive: docs/research/sources/src-uiux-q2-hick-wiki.md
+  raw: docs/research/sources/raw/src-uiux-q2-hick-wiki.html
+  markdown: docs/research/sources/md/src-uiux-q2-hick-wiki.md
+  sha256: 85c028901fef920544360dceaa0924b1a6cc45b10b8095e7b813670a943e6f0c
+  bytes: 153275
+  notes: 'Secondary encyclopaedia entry; used only for the formula and the scope limit, which the primary critique (Liu et al. CHI 2020, HAL hal-02867301) also makes but could not be fetched (bot check).'
+  used_in: []
+- id: src-uiux-q2-sus-interpret
+  stale: false
+  title: '5 Ways to Interpret a SUS Score'
+  publisher: 'MeasuringU (Jeff Sauro), 2018-09-19'
+  url: https://measuringu.com/interpret-sus-score/
+  fetched: '2026-12-11'
+  tier: T2
+  kind: vendor_blog
+  publisher_sells: true
+  credibility: 0.35
+  archive: docs/research/sources/src-uiux-q2-sus-interpret.md
+  raw: docs/research/sources/raw/src-uiux-q2-sus-interpret.md
+  markdown: docs/research/sources/md/src-uiux-q2-sus-interpret.md
+  sha256: 20953b05fde70a982dff3ee878f03ca271d2bd482bd19f57126b698840ef5f3a
+  bytes: 6303
+  archive_exception: scrape_markdown
+  notes: 'MeasuringU sells SUS analysis packages and a research platform, so scored as vendor_blog under the strict rule; the norms rest on 10,000+ responses and Bangor et al. 2008/2009.'
+  used_in: []
+- id: src-uiux-q2-seq
+  stale: false
+  title: 'The Evolution of the Single Ease Question (SEQ)'
+  publisher: 'MeasuringU (Sauro and Lewis), 2024-08-06'
+  url: https://measuringu.com/evolution-of-seq
+  fetched: '2026-12-11'
+  tier: T2
+  kind: vendor_blog
+  publisher_sells: true
+  credibility: 0.35
+  archive: docs/research/sources/src-uiux-q2-seq.md
+  raw: docs/research/sources/raw/src-uiux-q2-seq.md
+  markdown: docs/research/sources/md/src-uiux-q2-seq.md
+  sha256: 705f45f25012c7ca286324d3611c7e283d24cdcc6fbbbdd9eb26203c5050ee15
+  bytes: 8495
+  archive_exception: scrape_markdown
+  notes: 'MeasuringU holds the SEQ trademark and sells MUiQ; strict rule applied.'
+  used_in: []
+- id: src-uiux-q2-ueq-handbook
+  stale: false
+  title: 'User Experience Questionnaire Handbook, version 11 (2023-09-12)'
+  publisher: 'Martin Schrepp, ueq-online.org'
+  url: https://www.ueq-online.org/Material/Handbook.pdf
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q2-ueq-handbook.md
+  raw: docs/research/sources/raw/src-uiux-q2-ueq-handbook.pdf
+  markdown: docs/research/sources/md/src-uiux-q2-ueq-handbook.md
+  sha256: dec2f15c16b8501558ba420d6dc32dbe89ec3f670c954b3c014d067a5e8dde87
+  bytes: 522894
+  notes: 'Instrument author''s handbook; UEQ is free; benchmark method published in IJIMAI 4(4), 2017.'
+  used_in: []
+- id: src-uiux-q2-iso9241-11-sample
+  stale: false
+  title: 'ISO 9241-11:2018 Ergonomics of human-system interaction, Part 11: Usability: Definitions and concepts (sample pages)'
+  publisher: 'ISO, via iTeh Standards sample'
+  url: https://cdn.standards.iteh.ai/samples/63500/33c267a5a7564f298f02bbd65721a181/ISO-9241-11-2018.pdf
+  fetched: '2026-12-11'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-uiux-q2-iso9241-11-sample.md
+  raw: docs/research/sources/raw/src-uiux-q2-iso9241-11-sample.pdf
+  markdown: docs/research/sources/md/src-uiux-q2-iso9241-11-sample.md
+  sha256: a3f580c296082b1ad2eb68b4779346a76ca499e10a8f48d24557c9d843f8dba1
+  bytes: 448538
+  notes: 'Official sample pages; ISO catalogue (iso.org/standard/63500.html) shows the 2018 edition confirmed in 2023 and current.'
+  used_in: []
+- id: src-uiux-q2-iso9241-110
+  stale: false
+  title: 'ISO 9241-110:2020 Interaction principles (catalogue page)'
+  publisher: 'ISO'
+  url: https://www.iso.org/standard/75258.html
+  fetched: '2026-12-11'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-uiux-q2-iso9241-110.md
+  raw: docs/research/sources/raw/src-uiux-q2-iso9241-110.md
+  markdown: docs/research/sources/md/src-uiux-q2-iso9241-110.md
+  sha256: 06d2c031dad1b4c7e0ddd866320778a36f40246e3abf909597ecbfb3d8f5dda9
+  bytes: 2170
+  archive_exception: scrape_markdown
+  notes: 'Standard text is paywalled (CHF 159); only the abstract and status archived.'
+  used_in: []
+- id: src-uiux-q2-wcag3-wd
+  stale: false
+  title: 'W3C Accessibility Guidelines (WCAG) 3.0, Working Draft 10 September 2026'
+  publisher: 'W3C Accessibility Guidelines Working Group'
+  url: https://www.w3.org/TR/2026/WD-wcag-3.0-20260910/
+  fetched: '2026-12-11'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-uiux-q2-wcag3-wd.md
+  raw: docs/research/sources/raw/src-uiux-q2-wcag3-wd.html
+  markdown: docs/research/sources/md/src-uiux-q2-wcag3-wd.md
+  sha256: 0c7ac945adee7c83d9a767a8ead742985d79d16d3f98f9694297628584b2c99e
+  bytes: 814864
+  used_in: []
+- id: src-uiux-q2-roselli-apca
+  stale: false
+  title: 'WCAG3 Contrast as of April 2026'
+  publisher: 'Adrian Roselli (independent accessibility consultant)'
+  url: https://adrianroselli.com/2026/04/wcag3-contrast-as-of-april-2026.html
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q2-roselli-apca.md
+  raw: docs/research/sources/raw/src-uiux-q2-roselli-apca.html
+  markdown: docs/research/sources/md/src-uiux-q2-roselli-apca.md
+  sha256: 4c0300834c72f73cbca34ef065d56ea6bc539137d0bfe47f1b1c6773a3f167ee
+  bytes: 36299
+  notes: 'Independent expert commentary; corroborated by src-uiux-q2-wcag3-wd.'
+  used_in: []
+- id: src-uiux-q2-baymard-method
+  stale: false
+  title: 'Baymard''s UX Research Methodology'
+  publisher: 'Baymard Institute'
+  url: https://baymard.com/research/methodology
+  fetched: '2026-12-11'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.5
+  archive: docs/research/sources/src-uiux-q2-baymard-method.md
+  raw: docs/research/sources/raw/src-uiux-q2-baymard-method.html
+  markdown: docs/research/sources/md/src-uiux-q2-baymard-method.md
+  sha256: 9c89ef8d62834cb6946ed96fa038fb8268500772115da528da0b7a562f321238
+  bytes: 470548
+  notes: 'Baymard sells its research; method page is verifiable in its published guidelines.'
+  used_in: []
+- id: src-uiux-q2-uxtigers-m3e
+  stale: false
+  title: 'UX Roundup 2026-08-31: commentary on ''Usability Hasn''t Peaked'' (Material 3 Expressive study)'
+  publisher: 'Jakob Nielsen, UX Tigers'
+  url: https://www.uxtigers.com/post/ux-roundup-20260831
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q2-uxtigers-m3e.md
+  raw: docs/research/sources/raw/src-uiux-q2-uxtigers-m3e.html
+  markdown: docs/research/sources/md/src-uiux-q2-uxtigers-m3e.md
+  sha256: faf60ae00af51ac647239342ec9f5dd844b007b9b459fe9e7d5b1433d231577b
+  bytes: 1023580
+  notes: 'Independent of Google; author had argued for the usability plateau the paper rebuts, so a motivated critic. Gives paper details absent from the abstract (Ipsos fieldwork, 1.17 s faster correct tap, 0.8 s fixation gain, Setup app 66% preference for old design).'
+  used_in: []
+
+# INDEX.md rows (merge into docs/research/sources/INDEX.md table):
+# | src-uiux-q2-m3e-pub | 6e489d9beff8 | 146086 | T1 | review | 0.7 | src-uiux-q2-m3e-pub.html | src-uiux-q2-m3e-pub.md | ui-ux q2 |
+# | src-uiux-q2-m3e-design | 78e7e4fa7615 | 151040 | T2 | vendor_blog | 0.35 | src-uiux-q2-m3e-design.html | src-uiux-q2-m3e-design.md | ui-ux q2 |
+# | src-uiux-q2-tractinsky1997 | 68e95c1bfd7b | 38443 | T1 | review | 0.8 | src-uiux-q2-tractinsky1997.html | src-uiux-q2-tractinsky1997.md | ui-ux q2 |
+# | src-uiux-q2-tuch2012-chb | 5eafe871cdec | 160336 | T2 | review | 0.8 | src-uiux-q2-tuch2012-chb.html | src-uiux-q2-tuch2012-chb.md | ui-ux q2 |
+# | src-uiux-q2-thielsch2019 | 179f10276057 | 410740 | T1 | review | 0.8 | src-uiux-q2-thielsch2019.pdf | src-uiux-q2-thielsch2019.md | ui-ux q2 |
+# | src-uiux-q2-schlamann-zenodo | 626e4a3669dc | 137543 | T1 | review | 0.8 | src-uiux-q2-schlamann-zenodo.html | src-uiux-q2-schlamann-zenodo.md | ui-ux q2 |
+# | src-uiux-q2-schlamann-news | 282480422bc1 | 86855 | T2 | press | 0.6 | src-uiux-q2-schlamann-news.html | src-uiux-q2-schlamann-news.md | ui-ux q2 |
+# | src-uiux-q2-reinecke2013 | 6b22393daff3 | 2981331 | T1 | review | 0.8 | src-uiux-q2-reinecke2013.pdf | src-uiux-q2-reinecke2013.md | ui-ux q2 |
+# | src-uiux-q2-tuch2012-ijhcs | f20538a73f0b | 4374904 | T1 | review | 0.8 | src-uiux-q2-tuch2012-ijhcs.pdf | src-uiux-q2-tuch2012-ijhcs.md | ui-ux q2 |
+# | src-uiux-q2-lindgaard2006 | 552b82cb5fa0 | 36426 | T2 | press | 0.6 | src-uiux-q2-lindgaard2006.html | src-uiux-q2-lindgaard2006.md | ui-ux q2 |
+# | src-uiux-q2-nng-response | 486c28ca1271 | 199674 | T2 | review | 0.7 | src-uiux-q2-nng-response.html | src-uiux-q2-nng-response.md | ui-ux q2 |
+# | src-uiux-q2-mackenzie1992 | 33ce82697826 | 150598 | T1 | review | 0.8 | src-uiux-q2-mackenzie1992.html | src-uiux-q2-mackenzie1992.md | ui-ux q2 |
+# | src-uiux-q2-cowan2001 | c8aa97780cd0 | 981323 | T1 | review | 0.8 | src-uiux-q2-cowan2001.pdf | src-uiux-q2-cowan2001.md | ui-ux q2 |
+# | src-uiux-q2-hick-wiki | 85c028901fef | 153275 | T3 | comparison | 0.4 | src-uiux-q2-hick-wiki.html | src-uiux-q2-hick-wiki.md | ui-ux q2 |
+# | src-uiux-q2-sus-interpret | 20953b05fde7 | 6303 | T2 | vendor_blog | 0.35 | src-uiux-q2-sus-interpret.md | src-uiux-q2-sus-interpret.md | ui-ux q2 |
+# | src-uiux-q2-seq | 705f45f25012 | 8495 | T2 | vendor_blog | 0.35 | src-uiux-q2-seq.md | src-uiux-q2-seq.md | ui-ux q2 |
+# | src-uiux-q2-ueq-handbook | dec2f15c16b8 | 522894 | T2 | review | 0.8 | src-uiux-q2-ueq-handbook.pdf | src-uiux-q2-ueq-handbook.md | ui-ux q2 |
+# | src-uiux-q2-iso9241-11-sample | a3f580c29608 | 448538 | T1 | regulator | 0.9 | src-uiux-q2-iso9241-11-sample.pdf | src-uiux-q2-iso9241-11-sample.md | ui-ux q2 |
+# | src-uiux-q2-iso9241-110 | 06d2c031dad1 | 2170 | T1 | regulator | 0.9 | src-uiux-q2-iso9241-110.md | src-uiux-q2-iso9241-110.md | ui-ux q2 |
+# | src-uiux-q2-wcag3-wd | 0c7ac945adee | 814864 | T1 | regulator | 0.9 | src-uiux-q2-wcag3-wd.html | src-uiux-q2-wcag3-wd.md | ui-ux q2 |
+# | src-uiux-q2-roselli-apca | 4c0300834c72 | 36299 | T2 | review | 0.7 | src-uiux-q2-roselli-apca.html | src-uiux-q2-roselli-apca.md | ui-ux q2 |
+# | src-uiux-q2-baymard-method | 9c89ef8d6283 | 470548 | T2 | vendor | 0.5 | src-uiux-q2-baymard-method.html | src-uiux-q2-baymard-method.md | ui-ux q2 |
+# | src-uiux-q2-uxtigers-m3e | faf60ae00af5 | 1023580 | T2 | review | 0.7 | src-uiux-q2-uxtigers-m3e.html | src-uiux-q2-uxtigers-m3e.md | ui-ux q2 |

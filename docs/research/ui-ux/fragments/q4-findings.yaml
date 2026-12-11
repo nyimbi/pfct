@@ -1,0 +1,107 @@
+# Q4 finding rows, same schema as docs/research/findings.yaml. Merge into that file's findings list.
+findings:
+  - id: F-UIUX-Q4-01
+    statement: "The W3C Design Tokens Community Group format reached its first stable version, 2025.10, on 2025-10-28 (Format, Resolver and Color modules); it is a Community Group Final Report, not a W3C Standard, and is implemented by Style Dictionary, Tokens Studio and Terrazzo"
+    sources: [src-uiux-q4-dtcg-announce, src-uiux-q4-dtcg-format, src-uiux-q4-dtcg-resolver]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q4-02
+    statement: "Token architecture converges on three tiers: raw reference (primitive) values, system (semantic role) tokens that alias them, and component tokens that alias system tokens; DTCG aliases express this and the Resolver module expresses themes as modifiers whose contexts multiply"
+    sources: [src-uiux-q4-material-web-tokens, src-uiux-q4-dtcg-format, src-uiux-q4-dtcg-resolver]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q4-03
+    statement: "Dark themes are designed, not inverted: Apple states dark colours are not necessarily inversions, requires adaptive semantic colours, base and elevated backgrounds, contrast of at least 4.5:1 (7:1 for custom small text), and testing with Increase Contrast and Reduce Transparency"
+    sources: [src-uiux-q4-apple-hig-dark-mode, src-wcag22]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q4-04
+    statement: "Token discipline is executable: a lint rule can fail any CSS declaration that uses a hard-coded value or a token of the wrong category for the property"
+    sources: [src-uiux-q4-mozilla-use-tokens]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q4-05
+    statement: "An ARIA role promises keyboard behaviour the author must build; misused ARIA harms screen reader users, and in 2026 home pages using ARIA averaged 59.1 detected errors against 42 without (correlation, not causation)"
+    sources: [src-uiux-q4-apg-readme, src-uiux-q4-webaim-million]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q4-06
+    statement: "Headless libraries (React Aria, Radix, Ark UI) supply roles, keyboard interaction and focus management per the APG, but leave labels, contrast, target size, focus ring styling and motion preferences to the author; only React Aria publishes the screen reader and browser matrix it tests against"
+    sources: [src-uiux-q4-react-aria, src-uiux-q4-radix-a11y, src-uiux-q4-ark-readme]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q4-07
+    statement: "Automated accessibility testing finds the majority of accessibility problems"
+    sources: [src-uiux-q4-deque-coverage, src-uiux-q4-axe-readme, src-uiux-q4-gds-tools]
+    strength: reported
+    status: contradicted
+  - id: F-UIUX-Q4-08
+    statement: "Automation is blind to keyboard and focus quality: in Deque's 294,958-issue data, Focus Order, Focus Visible, Non-text Contrast and Meaningful Sequence issues were found 100% manually and Keyboard 97.5% manually; automated issues appeared in only 16 of 50 WCAG 2.1 AA criteria"
+    sources: [src-uiux-q4-deque-coverage, src-uiux-q4-gds-tools]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q4-09
+    statement: "The web's accessibility floor is low and falling: in February 2026, 95.9% of the top million home pages had automatically detected WCAG 2 failures, averaging 56.1 errors per page, with low-contrast text on 83.9%"
+    sources: [src-uiux-q4-webaim-million]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q4-10
+    statement: "Good Core Web Vitals are LCP at most 2.5 s, INP at most 200 ms and CLS at most 0.1, assessed at the 75th percentile of page loads split by mobile and desktop; thresholds change at most yearly"
+    sources: [src-uiux-q4-cwv]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q4-11
+    statement: "Loading feedback should scale with wait: none under 1 s, a content-shaped skeleton (full page) or spinner (one module) for about 1 to 10 s, a progress bar beyond 10 s or for processes; frame-only skeletons are not recommended"
+    sources: [src-uiux-q4-nng-skeleton]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q4-12
+    statement: "Optimistic UI is a framework primitive (React useOptimistic): the expected result renders at once and falls back to the real state if the action fails, so every optimistic write needs a visible failure path"
+    sources: [src-uiux-q4-react-useoptimistic]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q4-13
+    statement: "As of web-features 3.50.0 (2026-12-11): container size queries, :has(), light-dark(), Oklch and color-mix() are Baseline widely available; popover, view transitions, invoker commands, field-sizing, scroll-driven animations, anchor positioning and cross-document view transitions are Baseline newly available; popover=hint, interest invokers, container scroll-state queries and prefers-reduced-transparency are not Baseline"
+    sources: [src-uiux-q4-web-features]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q4-14
+    statement: "Material 3 motion is now spring based: six spring tokens, spatial (damping 0.9, stiffness 1400, 700, 300 for fast, default, slow) and effects (damping 1, no overshoot, stiffness 3800, 1600, 800), alongside the older easing and duration tokens"
+    sources: [src-uiux-q4-mdc-motion]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q4-15
+    statement: "Motion must be purposeful, optional, brief and cancellable, never the only carrier of information, and must honour prefers-reduced-motion; WCAG 2.3.3 (AAA) requires interaction-triggered motion to be disableable"
+    sources: [src-uiux-q4-apple-hig-motion, src-uiux-q4-mdn-reduced-motion, src-wcag22]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q4-16
+    statement: "Apple's 2025 Liquid Glass translucent control layer improves focus on content"
+    sources: [src-uiux-q4-apple-liquid-glass, src-uiux-q4-nng-liquid-glass]
+    strength: reported
+    status: contradicted
+  - id: F-UIUX-Q4-17
+    statement: "Material 3 Expressive (2025) makes key elements up to four times faster to find, per Google's own 46 studies with over 18,000 participants; no method or data is public and a strong minority preferred calmer designs"
+    sources: [src-uiux-q4-google-expressive-research]
+    strength: reported
+    status: unresolved
+  - id: F-UIUX-Q4-18
+    statement: "Adaptive layout is defined by available window or container size, not device: Android window size classes break at 600, 840, 1200 and 1600 dp, and CSS container size queries are Baseline widely available since 2025-08-14"
+    sources: [src-uiux-q4-android-wsc, src-uiux-q4-web-features]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q4-19
+    statement: "Visual regression tools detect pixel change against accepted baselines, not quality: Playwright uses pixelmatch (threshold 0.2 default) with per-browser, per-platform baselines generated in the same environment; Chromatic uses YIQ distance (diffThreshold 0.063 default) that can miss subtle shade changes; a person accepts each change"
+    sources: [src-uiux-q4-playwright-snapshots, src-uiux-q4-storybook-visual, src-uiux-q4-chromatic-threshold]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q4-20
+    statement: "A blank region is never a valid state: empty states must say whether the system is loading, done, failed or filtered, and a 'no records' message shown while loading is a defect"
+    sources: [src-uiux-q4-nng-empty-states]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q4-21
+    statement: "WCAG 2.2 AA gives executable floors: text contrast 4.5:1 (3:1 large), non-text contrast 3:1, target size at least 24 by 24 CSS px with exceptions, reflow at 320 CSS px width"
+    sources: [src-wcag22]
+    strength: reported
+    status: supported

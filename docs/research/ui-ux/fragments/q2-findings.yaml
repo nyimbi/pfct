@@ -1,0 +1,117 @@
+# Q2 findings rows for docs/research/findings.yaml (merge under findings:). Researched 2026-12-11.
+findings:
+  - id: F-UIUX-Q2-01
+    statement: "Visual aesthetics improve objective task performance by a small to medium amount (g = 0.29, 31 studies, 234 effects, 18,794 participants, preregistered 2026; earlier g = 0.12 across 25 studies, 3,025 participants), with high unexplained heterogeneity and no evidence that attractive design impairs performance"
+    sources: [src-uiux-q2-schlamann-zenodo, src-uiux-q2-thielsch2019, src-uiux-q2-schlamann-news]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q2-02
+    statement: "Before use, perceived beauty and apparent usability of interface layouts correlate strongly (r = 0.59 in Japan for 26 ATM layouts, higher in an Israeli replication), while apparent usability barely tracks inherent usability factors"
+    sources: [src-uiux-q2-tractinsky1997]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q2-03
+    statement: "After real use, beauty raises perceived usability (the strong form of the aesthetic-usability effect)"
+    sources: [src-uiux-q2-tuch2012-chb, src-uiux-q2-tractinsky1997, src-uiux-q2-schlamann-zenodo]
+    strength: reported
+    status: contradicted
+  - id: F-UIUX-Q2-04
+    statement: "After real use, poor usability lowers perceived beauty through frustration, while manipulated beauty does not change perceived usability (2x2 experiment, N = 80)"
+    sources: [src-uiux-q2-tuch2012-chb, src-uiux-q2-schlamann-zenodo]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q2-05
+    statement: "Aesthetic first impressions form within 17 to 50 ms and agree with longer-exposure judgements; low visual complexity and high prototypicality are judged most appealing, and complexity matters more than colourfulness"
+    sources: [src-uiux-q2-tuch2012-ijhcs, src-uiux-q2-reinecke2013, src-uiux-q2-lindgaard2006]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q2-06
+    statement: "Computational measures of visual complexity and colourfulness plus age and education explain about half the variance in 500 ms appeal ratings (450 sites, 548 raters), so screenshot complexity is a measurable proxy for first-impression appeal"
+    sources: [src-uiux-q2-reinecke2013]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q2-07
+    statement: "Aesthetic preference is not universal: it varies with age, gender and education, and a strong minority prefers calmer, less intense designs even when the majority prefers expressive ones"
+    sources: [src-uiux-q2-reinecke2013, src-uiux-q2-m3e-design]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q2-08
+    statement: "Expressive emphasis of the key action (size, colour, shape, containment, placement near the thumb) made users fixate the correct element 33% faster and finish tasks 20% faster than prior Material 3 versions (48 participants, 10 apps, CHI 2026)"
+    sources: [src-uiux-q2-m3e-pub, src-uiux-q2-m3e-design, src-uiux-q2-uxtigers-m3e]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q2-09
+    statement: "Breaking familiar interaction patterns (an unstructured album-art grid instead of a list, icon-only actions without labels) reduces usability even when users rate the design modern and exciting"
+    sources: [src-uiux-q2-m3e-design, src-uiux-q2-tuch2012-ijhcs]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q2-10
+    statement: "Pointing time follows MT = a + b log2(D/W + 1) for target distance D and width W; larger, nearer targets are faster by a predictable amount"
+    sources: [src-uiux-q2-mackenzie1992]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q2-11
+    statement: "Hick-Hyman logarithmic decision time applies only when users can subdivide choices; scanning an unordered list is linear, so the law does not by itself justify 'fewer options' rules"
+    sources: [src-uiux-q2-hick-wiki]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q2-12
+    statement: "Adult short-term memory holds about three to five chunks (range two to six) when chunking is blocked; the popular 7 plus or minus 2 limit for menu length has no basis in this literature"
+    sources: [src-uiux-q2-cowan2001]
+    strength: inferred
+    status: supported
+  - id: F-UIUX-Q2-13
+    statement: "Response-time limits: 0.1 s feels instantaneous, 1 s keeps flow of thought, 10 s is the limit of attention and needs a percent-done indicator and a way to interrupt"
+    sources: [src-uiux-q2-nng-response]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q2-14
+    statement: "A 400 ms 'Doherty threshold' is an evidenced productivity threshold for interactive systems"
+    sources: [src-uiux-q2-nng-response]
+    strength: reported
+    status: unresolved
+  - id: F-UIUX-Q2-15
+    statement: "SUS benchmark: mean 68 (50th percentile) across 10,000+ responses; about 70 or more is acceptable, below about 50 unacceptable, 80.8 or more is an A (90th percentile)"
+    sources: [src-uiux-q2-sus-interpret]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q2-16
+    statement: "SEQ benchmark: mean about 5.5 on a 7-point scale, corresponding to about 71% task completion; the item correlates with completion, time and errors"
+    sources: [src-uiux-q2-seq]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q2-17
+    statement: "UEQ general benchmark (468 product evaluations): Excellent floors are attractiveness 1.84, perspicuity 2.00, efficiency 1.88, dependability 1.70, stimulation 1.70, novelty 1.60 on a -3 to +3 scale"
+    sources: [src-uiux-q2-ueq-handbook]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q2-18
+    statement: "ISO 9241-11:2018 (confirmed 2023) defines usability as effectiveness, efficiency and satisfaction for specified users, goals and context; ISO 9241-110:2020 (confirmed 2025) sets interaction principles but excludes aesthetics"
+    sources: [src-uiux-q2-iso9241-11-sample, src-uiux-q2-iso9241-110]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q2-19
+    statement: "As of December 2026 WCAG 2.2 remains the normative accessibility floor; WCAG 3 is a Working Draft (10 September 2026) that does not replace WCAG 2 and has no settled contrast algorithm"
+    sources: [src-uiux-q2-wcag3-wd, src-wcag22, src-uiux-q2-roselli-apca]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q2-20
+    statement: "APCA is the WCAG 3 contrast method and can replace WCAG 2 contrast ratios"
+    sources: [src-uiux-q2-roselli-apca, src-uiux-q2-wcag3-wd]
+    strength: reported
+    status: contradicted
+  - id: F-UIUX-Q2-21
+    statement: "Large method-backed guideline sets exist for commerce flows (Baymard: 4,400+ moderated think-aloud sessions, 34,000+ issues); with 20 participants a think-aloud study finds on average 95% of problems that affect at least 14% of users"
+    sources: [src-uiux-q2-baymard-method]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q2-22
+    statement: "Emphasis is a budget: expressive gains come from making one or two actions salient; in the Material 3 Expressive study the one app judged to have too many colours (Setup) was the only one where most users (66%) preferred the old design"
+    sources: [src-uiux-q2-uxtigers-m3e, src-uiux-q2-m3e-design]
+    strength: reported
+    status: supported
+  - id: F-UIUX-Q2-23
+    statement: "The Material 3 Expressive gains were measured on first exposure, with redesigns made by product designers from a kit without user testing; no long-term, business-outcome or independent replication exists as of 2026-12-11"
+    sources: [src-uiux-q2-uxtigers-m3e, src-uiux-q2-m3e-pub]
+    strength: reported
+    status: supported

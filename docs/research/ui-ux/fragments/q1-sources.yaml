@@ -1,0 +1,367 @@
+# Q1 register rows for docs/research/sources.yaml, merged by the synthesis step.
+# Reused, not refetched: src-wcag22 (sha256 6e3c5fe3... verified 2026-12-11).
+sources:
+- id: src-uiux-q1-frontend-design-upstream
+  stale: false
+  title: frontend-design SKILL.md (current, commit 41bbe19d, 2026-09-03)
+  publisher: Anthropic (anthropics/skills)
+  url: https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md
+  fetched: '2026-12-11'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q1-frontend-design-upstream.md
+  raw: docs/research/sources/raw/src-uiux-q1-frontend-design-upstream.md
+  markdown: docs/research/sources/md/src-uiux-q1-frontend-design-upstream.md
+  sha256: d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3
+  bytes: 9390
+  used_in:
+  - docs/research/ui-ux/q1-skills.md
+  claims:
+  - The current Anthropic skill steers direction by naming the clusters AI-generated design falls into,
+    requires a written token plan reviewed against the brief before code, and leaves the quality floor
+    (responsive, focus, reduced motion, contrast) as an unverified one-line instruction.
+- id: src-uiux-q1-frontend-design-2025
+  stale: false
+  title: frontend-design SKILL.md as of commit 00756142 (2025-12-04)
+  publisher: Anthropic (anthropics/skills)
+  url: https://raw.githubusercontent.com/anthropics/skills/00756142/skills/frontend-design/SKILL.md
+  fetched: '2026-12-11'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q1-frontend-design-2025.md
+  raw: docs/research/sources/raw/src-uiux-q1-frontend-design-2025.md
+  markdown: docs/research/sources/md/src-uiux-q1-frontend-design-2025.md
+  sha256: b81e2ff87ed8fa4d6c377ccb127a7254c9e6a77e3ae94f21e6b514f7bb2945a0
+  bytes: 4440
+  used_in:
+  - docs/research/ui-ux/q1-skills.md
+  claims:
+  - The 2025 version of the same skill prescribed a staggered page-load reveal and scroll-triggered surprises,
+    which the 2026 version lists as a generated-page tell, so anti-slop rules in this lineage are moving
+    targets rather than settled findings.
+- id: src-uiux-q1-anthropic-frontend-blog
+  stale: false
+  title: Improving frontend design through Skills
+  publisher: Anthropic
+  url: https://claude.com/blog/improving-frontend-design-through-skills
+  fetched: '2026-12-11'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.5
+  archive: docs/research/sources/src-uiux-q1-anthropic-frontend-blog.md
+  raw: docs/research/sources/raw/src-uiux-q1-anthropic-frontend-blog.html
+  markdown: docs/research/sources/md/src-uiux-q1-anthropic-frontend-blog.md
+  sha256: ba775e50af6a4d874c08bc3286023ac0104ffe6cb62b0789b6d32b6f5a96af9d
+  bytes: 587442
+  used_in:
+  - docs/research/ui-ux/q1-skills.md
+  claims:
+  - Anthropic attributes generic AI interfaces to distributional convergence and offers a roughly 400-token
+    steering prompt, supported only by before and after example screenshots, with no measured evaluation.
+- id: src-uiux-q1-uiuxpromax-skill
+  stale: false
+  title: ui-ux-pro-max SKILL.md
+  publisher: nextlevelbuilder (GitHub)
+  url: https://raw.githubusercontent.com/nextlevelbuilder/ui-ux-pro-max-skill/main/.claude/skills/ui-ux-pro-max/SKILL.md
+  fetched: '2026-12-11'
+  tier: T3
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q1-uiuxpromax-skill.md
+  raw: docs/research/sources/raw/src-uiux-q1-uiuxpromax-skill.md
+  markdown: docs/research/sources/md/src-uiux-q1-uiuxpromax-skill.md
+  sha256: e395a1377174ffd6e2aa00a63e7e16df6afe6fcb32c2210bbac2b60117e4e0fd
+  bytes: 18653
+  used_in:
+  - docs/research/ui-ux/q1-skills.md
+  claims:
+  - 'ui-ux-pro-max is a retrieval skill: a Python BM25-style search over CSV databases of styles, palettes,
+    font pairings and 141 UX rules, with a priority table and a refusal-to-fabricate rule for empty searches.'
+- id: src-uiux-q1-uupm-issue-428
+  stale: false
+  title: 'ui-ux-pro-max issue #428: --design-system returns a light palette for a dark style, plus a contradictory
+    anti-pattern'
+  publisher: GitHub issue tracker
+  url: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/issues/428
+  fetched: '2026-12-11'
+  tier: T3
+  kind: repo
+  publisher_sells: false
+  credibility: 0.3
+  archive: docs/research/sources/src-uiux-q1-uupm-issue-428.md
+  raw: docs/research/sources/raw/src-uiux-q1-uupm-issue-428.json
+  markdown: docs/research/sources/md/src-uiux-q1-uupm-issue-428.md
+  sha256: b89f81f32aa291f05ca9a4efc279a68dcf90b46aad1ddc4f7945a35bd426fce5
+  bytes: 7375
+  used_in:
+  - docs/research/ui-ux/q1-skills.md
+  claims:
+  - The retrieval design of ui-ux-pro-max resolves style, palette and anti-patterns independently, so
+    one output can contradict itself.
+- id: src-uiux-q1-uupm-issue-613
+  stale: false
+  title: 'ui-ux-pro-max issue #613: landing-page pattern and Glassmorphism for a dense admin dashboard'
+  publisher: GitHub issue tracker
+  url: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/issues/613
+  fetched: '2026-12-11'
+  tier: T3
+  kind: repo
+  publisher_sells: false
+  credibility: 0.3
+  archive: docs/research/sources/src-uiux-q1-uupm-issue-613.md
+  raw: docs/research/sources/raw/src-uiux-q1-uupm-issue-613.json
+  markdown: docs/research/sources/md/src-uiux-q1-uupm-issue-613.md
+  sha256: 7b084473011bd2cd932e771fc77ddf77189ef33811c482a64ca87b7fa0fa3b7e
+  bytes: 6858
+  used_in:
+  - docs/research/ui-ux/q1-skills.md
+  claims:
+  - 'Keyword retrieval mismatched surface type: an operations dashboard query received a marketing landing
+    pattern and a blur-heavy style.'
+- id: src-uiux-q1-uupm-issue-446
+  stale: false
+  title: 'ui-ux-pro-max issue #446: UI/UX Skill Degrades Website Design Instead of Improving It'
+  publisher: GitHub issue tracker
+  url: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/issues/446
+  fetched: '2026-12-11'
+  tier: T3
+  kind: repo
+  publisher_sells: false
+  credibility: 0.3
+  archive: docs/research/sources/src-uiux-q1-uupm-issue-446.md
+  raw: docs/research/sources/raw/src-uiux-q1-uupm-issue-446.json
+  markdown: docs/research/sources/md/src-uiux-q1-uupm-issue-446.md
+  sha256: 6a790717dcc934b818a8a4680cf449753e53881129cd3d45557d562fee956b85
+  bytes: 5189
+  used_in:
+  - docs/research/ui-ux/q1-skills.md
+  claims:
+  - A user reports that applying the skill to an existing site regressed its design; nothing in the skill
+    checks a redesign against the incumbent before shipping.
+- id: src-uiux-q1-uupm-issue-611
+  stale: false
+  title: 'ui-ux-pro-max issue #611: wrong WCAG large-text and contrast claims in brand and design-system
+    skills'
+  publisher: GitHub issue tracker
+  url: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/issues/611
+  fetched: '2026-12-11'
+  tier: T3
+  kind: repo
+  publisher_sells: false
+  credibility: 0.3
+  archive: docs/research/sources/src-uiux-q1-uupm-issue-611.md
+  raw: docs/research/sources/raw/src-uiux-q1-uupm-issue-611.json
+  markdown: docs/research/sources/md/src-uiux-q1-uupm-issue-611.md
+  sha256: 874a6f2125d3b79a42220c0b505b163c9e1ec7110f845b110506d34a0202bc06
+  bytes: 6050
+  used_in:
+  - docs/research/ui-ux/q1-skills.md
+  claims:
+  - Bundled sibling skills in the ui-ux-pro-max repository shipped wrong WCAG thresholds and starter colours
+    that fail AA while claiming AA.
+- id: src-uiux-q1-vercel-agents
+  stale: false
+  title: Web Interface Guidelines, AGENTS.md
+  publisher: Vercel Labs
+  url: https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/refs/heads/main/AGENTS.md
+  fetched: '2026-12-11'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q1-vercel-agents.md
+  raw: docs/research/sources/raw/src-uiux-q1-vercel-agents.md
+  markdown: docs/research/sources/md/src-uiux-q1-vercel-agents.md
+  sha256: 35411b4a2dcfa651fd33706a92cc860947364b521643107fbf3116abe3826d44
+  bytes: 7995
+  used_in:
+  - docs/research/ui-ux/q1-skills.md
+  claims:
+  - Vercel publishes about 100 terse MUST/SHOULD/NEVER implementation rules for agents, strongest on forms,
+    focus, URL state, content resilience and performance, and it tells agents to prefer APCA over WCAG
+    2 for contrast.
+- id: src-uiux-q1-vercel-guidelines
+  stale: false
+  title: Web Interface Guidelines
+  publisher: Vercel
+  url: https://vercel.com/design/guidelines
+  fetched: '2026-12-11'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.5
+  archive: docs/research/sources/src-uiux-q1-vercel-guidelines.md
+  raw: docs/research/sources/raw/src-uiux-q1-vercel-guidelines.html
+  markdown: docs/research/sources/md/src-uiux-q1-vercel-guidelines.md
+  sha256: 9885b42f69c782b5795a49187559029b8d850f0457314745846feffd0588a6ee
+  bytes: 559499
+  used_in:
+  - docs/research/ui-ux/q1-skills.md
+  claims:
+  - The human-facing version carries the same rules with one-line reasons, including the APCA preference.
+- id: src-uiux-q1-oneredoak-design-review
+  stale: false
+  title: design-review agent (claude-code-workflows)
+  publisher: OneRedOak (GitHub)
+  url: https://raw.githubusercontent.com/OneRedOak/claude-code-workflows/main/design-review/design-review-agent.md
+  fetched: '2026-12-11'
+  tier: T3
+  kind: repo
+  publisher_sells: false
+  credibility: 0.3
+  archive: docs/research/sources/src-uiux-q1-oneredoak-design-review.md
+  raw: docs/research/sources/raw/src-uiux-q1-oneredoak-design-review.md
+  markdown: docs/research/sources/md/src-uiux-q1-oneredoak-design-review.md
+  sha256: 0b6341103b9c57c44e17d1e4e20cc3d219abc39a3606f2a71aacbaf067ea5bd9
+  bytes: 6019
+  used_in:
+  - docs/research/ui-ux/q1-skills.md
+  claims:
+  - The OneRedOak design-review agent is a seven-phase live-browser review (Playwright, three viewports,
+    states, keyboard, console) with a four-level triage, written against WCAG 2.1 rather than 2.2.
+- id: src-uiux-q1-shadcn-skills
+  stale: false
+  title: shadcn/ui Skills documentation
+  publisher: shadcn/ui
+  url: https://ui.shadcn.com/docs/skills.md
+  fetched: '2026-12-11'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q1-shadcn-skills.md
+  raw: docs/research/sources/raw/src-uiux-q1-shadcn-skills.md
+  markdown: docs/research/sources/md/src-uiux-q1-shadcn-skills.md
+  sha256: 8ad2b7746b8e8be30d0a04f287643cc93f1c43fe4ed33624225c79dc9191ff1c
+  bytes: 3204
+  used_in:
+  - docs/research/ui-ux/q1-skills.md
+  claims:
+  - 'The official shadcn skill is a context injector for a component library: it reads project configuration
+    and enforces composition rules, with no design judgement.'
+- id: src-uiux-q1-nng-3click
+  stale: false
+  title: The 3-Click Rule
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/3-click-rule/
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q1-nng-3click.md
+  raw: docs/research/sources/raw/src-uiux-q1-nng-3click.html
+  markdown: docs/research/sources/md/src-uiux-q1-nng-3click.md
+  sha256: bf3c5b8be85a48446bc5e56f892811cd263632755aa3b2650f11001cdabb7f56
+  bytes: 203222
+  used_in:
+  - docs/research/ui-ux/q1-skills.md
+  claims:
+  - No published study supports a three-click limit; Porter found drop-off and satisfaction did not change
+    past three clicks, and the seven-category navigation limit is likewise unsupported.
+- id: src-uiux-q1-wiki-3click
+  stale: false
+  title: Three-click rule
+  publisher: Wikipedia
+  url: https://en.wikipedia.org/wiki/Three-click_rule
+  fetched: '2026-12-11'
+  tier: T3
+  kind: repo
+  publisher_sells: false
+  credibility: 0.3
+  archive: docs/research/sources/src-uiux-q1-wiki-3click.md
+  raw: docs/research/sources/raw/src-uiux-q1-wiki-3click.html
+  markdown: docs/research/sources/md/src-uiux-q1-wiki-3click.md
+  sha256: 9e855c3ce4c71d20400e11ed026eedce63ceb208008a7fceecd189f3d86ee368
+  bytes: 87346
+  used_in:
+  - docs/research/ui-ux/q1-skills.md
+  claims:
+  - The three-click rule originates in a 2001 practitioner assertion and has been challenged by usability
+    tests showing click count affects neither satisfaction nor success.
+- id: src-uiux-q1-nng-response-times
+  stale: false
+  title: 'Response Times: The 3 Important Limits'
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/response-times-3-important-limits/
+  fetched: '2026-12-11'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiux-q1-nng-response-times.md
+  raw: docs/research/sources/raw/src-uiux-q1-nng-response-times.html
+  markdown: docs/research/sources/md/src-uiux-q1-nng-response-times.md
+  sha256: c7f5411ab0e6c400d147b2b094d3196708da89f7cd158dd81447df3990b323c1
+  bytes: 199674
+  used_in:
+  - docs/research/ui-ux/q1-skills.md
+  claims:
+  - The 0.1, 1 and 10 second response-time limits come from Miller (1968) and Card et al. as summarised
+    by Nielsen, not from the Doherty threshold, which ux-excellence misattributes.
+- id: src-uiux-q1-claudeskills-compare
+  stale: false
+  title: frontend-design vs Impeccable vs UI/UX Pro Max
+  publisher: claudeskills.info
+  url: https://claudeskills.info/blog/frontend-design-vs-impeccable-vs-ui-ux-pro-max/
+  fetched: '2026-12-11'
+  tier: T3
+  kind: comparison
+  publisher_sells: false
+  credibility: 0.4
+  archive: docs/research/sources/src-uiux-q1-claudeskills-compare.md
+  raw: docs/research/sources/raw/src-uiux-q1-claudeskills-compare.html
+  markdown: docs/research/sources/md/src-uiux-q1-claudeskills-compare.md
+  sha256: 54e1d72c06465c1adb0c479ef17aa90df221a81fdc7039c9cb980eef84c9aaa9
+  bytes: 230172
+  used_in:
+  - docs/research/ui-ux/q1-skills.md
+  claims:
+  - A third-party comparison built from the three repositories and their issue trackers finds Impeccable
+    strongest for ongoing quality control and UI/UX Pro Max a candidate generator whose outputs need resolving.
+- id: src-uiux-q1-tessl-uiuxpromax
+  stale: false
+  title: 'Tessl registry: ui-ux-pro-max evaluation'
+  publisher: Tessl
+  url: https://tessl.io/registry/skills/github/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max
+  fetched: '2026-12-11'
+  tier: T3
+  kind: review_platform
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q1-tessl-uiuxpromax.md
+  raw: docs/research/sources/raw/src-uiux-q1-tessl-uiuxpromax.html
+  markdown: docs/research/sources/md/src-uiux-q1-tessl-uiuxpromax.md
+  sha256: 7004bca91983beec726c7d0b2fb34ae4f56cd748bfbc670036c22c5fd1f45ee0
+  bytes: 339203
+  used_in:
+  - docs/research/ui-ux/q1-skills.md
+  claims:
+  - The only published effect measurement found for ui-ux-pro-max is a registry score of 1.86x over baseline
+    across three automated scenarios.
+- id: src-uiux-q1-openskilleval
+  stale: false
+  title: 'OpenSkillEval: Automatically Auditing the Open Skill Ecosystem for LLM Agents (arXiv 2605.23657v2)'
+  publisher: arXiv (Ying et al.)
+  url: https://arxiv.org/html/2605.23657v2
+  fetched: '2026-12-11'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiux-q1-openskilleval.md
+  raw: docs/research/sources/raw/src-uiux-q1-openskilleval.html
+  markdown: docs/research/sources/md/src-uiux-q1-openskilleval.md
+  sha256: 6b2e50b2387eb92afe6cfd1ad561b5038a59bc4267c9b40dd679e9324dc38be2
+  bytes: 1369476
+  used_in:
+  - docs/research/ui-ux/q1-skills.md
+  claims:
+  - Across 600+ generated tasks and 30 skills, design skills raised VLM-judged visual scores in only about
+    half of front-end web design settings, cost 3 to 5 times the tokens, and could lower content completeness.

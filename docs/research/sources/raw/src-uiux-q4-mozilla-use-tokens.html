@@ -1,0 +1,437 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>use-design-tokens &mdash; Firefox Source Docs  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx_js.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
+      <link media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css" href="../../../../../_static/pygments_dark.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/custom_theme.css?v=c27c899f" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/dark_mode.css" />
+
+  
+    <link rel="shortcut icon" href="../../../../../_static/firefox.ico"/>
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../../../_static/copybutton.js?v=30646c52"></script>
+      <script src="../../../../../_static/scrollable_regions.js?v=017340cf"></script>
+      <script src="../../../../../_static/mermaid_fixups.js?v=7ea642b1"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+    <link rel="next" title="Checked properties" href="use-design-tokens/checked-properties.html" />
+    <link rel="prev" title="use-boolean-forced-colors-query (stylelint)" href="use-boolean-forced-colors-query.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            Firefox Source Docs
+              <img src="../../../../../_static/kit-sit-look-up.svg" class="logo" alt="Logo"/>
+          </a><! -- This code is governed by the BSD license -->
+
+<div>
+  <h3>Quick search</h3>
+  <script>
+    (function () {
+      var cx = "dd12886298f75dbef";
+      var gcse = document.createElement("script");
+      gcse.async = true;
+      gcse.src = "https://cse.google.com/cse.js?cx=" + cx;
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(gcse, s);
+    })();
+  </script>
+  <gcse:search></gcse:search>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Overview</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../glossary/index.html">A Glossary of Common Terms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../overview/index.html">A Quick Guide to Mozilla Applications</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../setup/index.html">Getting Set Up To Work On The Firefox Codebase</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Working On Firefox</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../contributing/index.html">Working on Firefox</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../bug-mgmt/index.html">Bug Handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../crash-reporting/index.html">Firefox Crash Reporting</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Firefox User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/3d_view/index.html">3D view</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/about_colon_debugging/index.html">about:debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/accessibility_inspector/index.html">Accessibility Inspector</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/application/index.html">Application</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/browser_console/index.html">Browser Console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/browser_toolbox/index.html">Browser Toolbox</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/custom_formatters/index.html">Custom Formatters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/debugger/index.html">The Firefox JavaScript Debugger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/debugger-api/index.html">Debugger-API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/deprecated_tools/index.html">Deprecated tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/devtoolsapi/index.html">DevTools API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/devtoolscolors/index.html">DevToolsColors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/dom_property_viewer/index.html">DOM Property Viewer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/eyedropper/index.html">Eyedropper</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/index/index.html">Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/javascript_tracer/index.html">JavaScript Tracer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/json_viewer/index.html">JSON viewer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/keyboard_shortcuts/index.html">All keyboard shortcuts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/local_mode/index.html">Local Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/measure_a_portion_of_the_page/index.html">Measure a portion of the page</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/memory/index.html">Memory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/migrating_from_firebug/index.html">Migrating from Firebug</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/network_monitor/index.html">Network Monitor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/page_inspector/index.html">Page Inspector</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/performance/index.html">Performance Tool</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/responsive_design_mode/index.html">Responsive Design Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/rulers/index.html">Rulers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/settings/index.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/shader_editor/index.html">Shader Editor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/storage_inspector/index.html">Storage Inspector</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/style_editor/index.html">Style Editor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/taking_screenshots/index.html">Taking screenshots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/tips/index.html">Tips</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/tools_toolbox/index.html">Toolbox</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/validators/index.html">Validators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/view_source/index.html">View Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/web_audio_editor/index.html">Web Audio Editor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/web_console/index.html">Web Console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/working_with_iframes/index.html">Working with iframes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools-user/index.html">Firefox DevTools User Docs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Source Code Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../mots/index.html">Governance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../browser/index.html">Firefox Front-end</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../dom/index.html">DOM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../editor/index.html">Editor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../layout/index.html">Style system (CSS) &amp; Layout</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../gfx/index.html">Graphics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../ipc/index.html">Processes, Threads and IPC</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools/README.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools/architecture-overview.html">Architecture overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools/contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools/bugs-issues.html">Bugs and issues</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../devtools/index.html">Firefox DevTools Contributor Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../toolkit/index.html">Toolkit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../js/index.html">SpiderMonkey</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../jsloader/index.html">JS Loader</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../mobile/android/geckoview/index.html">GeckoView</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../mobile/android/fenix/index.html">Fenix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../mobile/android/focus-android/index.html">Focus for Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../dom/bindings/webidl/index.html">WebIDL</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../modules/libpref/index.html">libpref</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../networking/index.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../remote/index.html">Remote Protocols</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../services/index.html">Services</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../permissions/index.html">Permissions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../uriloader/index.html">File Handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../widget/index.html">Widget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../widget/cocoa/index.html">Firefox on macOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../widget/windows/index.html">Firefox on Windows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../toolkit/components/ml/index.html">Firefox AI Runtime</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../toolkit/components/pageextractor/index.html">Page Extractor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../accessible/index.html">Accessibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../media/index.html">Media Playback</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../index.html">Code quality</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../static-analysis/index.html">Static Analysis</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../index.html">Linting</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../../../index.html#getting-help">Getting Help</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../../usage.html">Running Linters Locally</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android-format.html">Spotless</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../black.html">Black</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../cargo-audit.html">cargo-audit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../clang-format.html">clang-format</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../clippy.html">clippy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../codespell.html">Codespell</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../condprof-addons.html">CondProf Addons</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../dot-mozilla-reference.html">Dot Mozilla Reference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../eslint.html">ESLint</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../eslint-plugin-mozilla.html">Mozilla ESLint Plugin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../eslint-plugin-spidermonkey-js.html">Mozilla ESLint SpiderMonkey JS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../extra-js-modules.html">EXTRA_JS_MODULES</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../ffvpx-symbols.html">ffvpx symbols</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../file-perm.html">File permission</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../file-whitespace.html">Trailing whitespaces</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../fluent-lint.html">Fluent Lint</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../gecko-trace.html">Gecko Trace</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../glean-parser.html">Glean Parser</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../header-guards.html">Header Guards</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../ignorefile.html">Ignorefile Lint</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../includes.html">Includes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../l10n.html">L10n</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../license.html">License</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../lintpref.html">Lintpref</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../md.html">md</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../mingw-capitalization.html">MinGW capitalization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../node-licenses.html">Node Licenses</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../node-package-names.html">Node Package Names</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../perfdocs.html">PerfDocs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../pnpm-audit.html">pnpm-audit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../python-sites.html">Python Sites</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../rejected-words.html">Rejected words</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../ruff.html">Ruff</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../rustfmt.html">Rustfmt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../source-headers.html">Source Headers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../spidermonkey.html">SpiderMonkey source checks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../stylelint.html">Stylelint</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../../stylelint-plugin-mozilla.html">Mozilla Stylelint Plugin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../test-manifest-toml.html">Test Manifest TOML</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../toolchain-parity.html">Toolchain Parity</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../trojan-source.html">Trojan Source</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../typescript.html">TypeScript linter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../yamllint.html">yamllint</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../mozlint.html">MozLint</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../create.html">Adding a New Linter to the Tree</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../coding-style/index.html">Coding style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../typescript/index.html">TypeScript</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../writing-rust-code/index.html">Writing Rust Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rust-components/index.html">Rust Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../tools/profiler/index.html">Gecko Profiler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../performance/index.html">Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../storage/index.html">Database bindings (SQLite, KV, …)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../xpcom/index.html">XPCOM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../nspr/index.html">NSPR</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../security/nss/index.html">Network Security Services (NSS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../content-security/index.html">Web Security Checks in Gecko</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../rlbox/index.html">RLBox sandboxing</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">The Firefox Build System</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../mach/index.html">Mach</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../tools/try/index.html">Pushing to Try</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../build/buildsystem/index.html">Build System</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../taskcluster/index.html">Firefox CI and Taskgraph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../tools/moztreedocs/index.html">Managing Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../mozbuild/vendor/index.html">Vendoring Third Party Components</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Testing &amp; Test Infrastructure</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../testing/automated-testing/index.html">Automated Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../testing/treeherder-try/index.html">Understanding Treeherder Results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../testing/sheriffed-intermittents/index.html">Sheriffed intermittent failures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../testing/tests-for-new-config/index.html">Turning on Firefox tests for a new configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../testing/intermittent/index.html">Avoiding intermittent tests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../testing/debugging-intermittents/index.html">Debugging Intermittent Test Failures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../testing/testing-policy/index.html">Testing Policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../testing/ci-configs/index.html">Configuration Changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../testing/browser-chrome/index.html">Browser chrome mochitests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../testing/chrome-tests/index.html">Chrome Tests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../testing/geckodriver/index.html">geckodriver</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../testing/test-verification/index.html">Test Verification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../testing/webrender/index.html">WebRender Tests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../testing/mochitest-plain/index.html">Mochitest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../testing/xpcshell/index.html">XPCShell tests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../testing/tps/index.html">TPS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../web-platform/index.html">web-platform-tests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../gtest/index.html">GTest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../tools/fuzzing/index.html">Fuzzing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../tools/sanitizer/index.html">Sanitizer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../testing/perfdocs/index.html">Performance Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../tools/code-coverage/index.html">Code coverage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../testing-rust-code/index.html">Testing &amp; Debugging Rust Code</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">AI Agent Tools</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../ai-agent-tools/index.html">AI Agent Tools for Firefox Development</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Releases &amp; Updates</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../release-mgmt/index.html">Release Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../update-infrastructure/index.html">Mozilla Update Infrastructure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../update-infrastructure/index.html#watershed-updates">Watershed Updates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../update-infrastructure/index.html#desupport-updates">Desupport Updates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../tools/update-verify/index.html">Update Verify</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Localization &amp; Internationalization</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../intl/index.html">Internationalization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../l10n/index.html">Localization</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Firefox and Python</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../mozbase/index.html">mozbase</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../python/index.html">Using third-party Python packages</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Metrics Collected in Firefox</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../metrics/index.html">Firefox metrics</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">Firefox Source Docs</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this file,
+   - You can obtain one at http://mozilla.org/MPL/2.0/.  --><div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../../index.html">Code quality</a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Linting</a></li>
+          <li class="breadcrumb-item"><a href="../../stylelint-plugin-mozilla.html">Mozilla Stylelint Plugin</a></li>
+      <li class="breadcrumb-item active">use-design-tokens</li>
+<li class="wy-breadcrumbs-aside">
+  <a
+    href="https://bugzilla.mozilla.org/enter_bug.cgi?product=Developer+Infrastructure&component=Firefox+Source+Docs%3A+Content&short_desc=Documentation+issue+on+code-quality/lint/linters/stylelint-plugin-mozilla/rules/use-design-tokens&comment=URL+=+https://source.firefox.dev/docs/code-quality/lint/linters/stylelint-plugin-mozilla/rules/use-design-tokens.html&bug_file_loc=https://source.firefox.dev/docs/code-quality/lint/linters/stylelint-plugin-mozilla/rules/use-design-tokens.html"
+    rel="nofollow"
+    >Report an issue</a
+  >
+  /
+  <a
+    href="https://github.com/mozilla-firefox/firefox/blob/main/docs/code-quality/lint/linters/stylelint-plugin-mozilla/rules/use-design-tokens.md"
+    rel="nofollow"
+    >View page source</a
+  >
+</li>
+
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="use-design-tokens">
+<h1>use-design-tokens<a class="headerlink" href="#use-design-tokens" title="Link to this heading"></a></h1>
+<p>This rule checks that CSS declarations use design token variables instead of
+hardcoded values. This ensures consistent design system usage across the
+application and makes it easier to maintain design system consistency.</p>
+<section id="configuration">
+<h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h2>
+<p>The rule accepts <code class="docutils literal notranslate"><span class="pre">true</span></code>, which checks every supported property, or <code class="docutils literal notranslate"><span class="pre">null</span></code>,
+which disables it:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;stylelint-plugin-mozilla/use-design-tokens&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span>
+</pre></div>
+</div>
+</section>
+<section id="token-categories">
+<h2>Token categories<a class="headerlink" href="#token-categories" title="Link to this heading"></a></h2>
+<p>Each property maps to one or more property types in the plugin’s
+<a class="reference external" href="https://searchfox.org/firefox-main/source/tools/lint/stylelint/stylelint-plugin-mozilla/config.mjs">config.mjs</a>, and each type
+lists the token categories it accepts. A token in one of the type’s
+<code class="docutils literal notranslate"><span class="pre">tokenTypes</span></code> categories, or named in its <code class="docutils literal notranslate"><span class="pre">allowedTokens</span></code>, can be used
+directly. A token in one of its <code class="docutils literal notranslate"><span class="pre">aliasTokenTypes</span></code> categories passes only
+through a custom property declared in the same stylesheet.</p>
+<div class="highlight-css notranslate"><div class="highlight"><pre><span></span><span class="c">/* Incorrect: --text-color is a text-color token, which fill doesn&#39;t accept directly */</span>
+<span class="p">.</span><span class="nc">icon</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">fill</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--text-color</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c">/* Correct: --icon-color is an icon-color token */</span>
+<span class="p">.</span><span class="nc">icon</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">fill</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--icon-color</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c">/* Correct: text-color is one of fill&#39;s aliasTokenTypes */</span>
+<span class="p">:</span><span class="nd">root</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nv">--my-icon-color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--text-color</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="p">.</span><span class="nc">icon</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">fill</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--my-icon-color</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Where a property should paint the value of a token from another category, a
+token of an accepted category can reference it in its <code class="docutils literal notranslate"><span class="pre">*.tokens.json</span></code>.</p>
+</section>
+<section id="autofix">
+<h2>Autofix<a class="headerlink" href="#autofix" title="Link to this heading"></a></h2>
+<p>With <code class="docutils literal notranslate"><span class="pre">--fix</span></code>, the rule replaces a raw value with the token that the property
+type’s <code class="docutils literal notranslate"><span class="pre">customFixes</span></code> in <code class="docutils literal notranslate"><span class="pre">config.mjs</span></code> maps it to, and reports a value with no
+entry without fixing it. A mapping can cross units: <code class="docutils literal notranslate"><span class="pre">Size</span></code> maps both <code class="docutils literal notranslate"><span class="pre">0.75rem</span></code>
+and <code class="docutils literal notranslate"><span class="pre">12px</span></code> to <code class="docutils literal notranslate"><span class="pre">--size-item-xsmall</span></code>, which is <code class="docutils literal notranslate"><span class="pre">12px</span></code>.</p>
+</section>
+<section id="checked-properties">
+<h2>Checked properties<a class="headerlink" href="#checked-properties" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="use-design-tokens/checked-properties.html"><span class="std std-doc">Checked properties</span></a> lists every
+property the rule checks, grouped by property type, with the token categories
+and other values each type accepts and the values it fixes. It is generated
+from <code class="docutils literal notranslate"><span class="pre">config.mjs</span></code>.</p>
+<p>The other pages below give examples of correct and incorrect usage for some of
+the properties:</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="use-design-tokens/checked-properties.html">Checked properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="use-design-tokens/background-color.html">background-color</a></li>
+<li class="toctree-l1"><a class="reference internal" href="use-design-tokens/border-color.html">border-color</a></li>
+<li class="toctree-l1"><a class="reference internal" href="use-design-tokens/border-radius.html">border-radius</a></li>
+<li class="toctree-l1"><a class="reference internal" href="use-design-tokens/box-shadow.html">box-shadow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="use-design-tokens/color.html">color</a></li>
+<li class="toctree-l1"><a class="reference internal" href="use-design-tokens/font-size.html">font-size</a></li>
+<li class="toctree-l1"><a class="reference internal" href="use-design-tokens/font-weight.html">font-weight</a></li>
+<li class="toctree-l1"><a class="reference internal" href="use-design-tokens/size.html">size</a></li>
+<li class="toctree-l1"><a class="reference internal" href="use-design-tokens/space.html">space</a></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="use-boolean-forced-colors-query.html" class="btn btn-neutral float-left" title="use-boolean-forced-colors-query (stylelint)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="use-design-tokens/checked-properties.html" class="btn btn-neutral float-right" title="Checked properties" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
