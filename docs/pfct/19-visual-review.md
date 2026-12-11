@@ -30,7 +30,9 @@ No routes exist to render at any viewport:
 |---|---|---|
 | 1440x900 | 0 | not applicable: no web surface (`find . -name '*.tsx'` printed 0) |
 | 390x844 | 0 | not applicable: no web surface |
-| 320px | 0 | not applicable: no web surface | The surfaces a reader actually meets are Markdown files rendered by GitHub and by agent harnesses, neither of which this lane controls or can screenshot-replay in this environment. Recorded verdict: inventory-only degradation per `LANES.md` (browser-verifiable surface absent), with the census below as the substitute evidence and the gap named rather than dressed as coverage. If any web UI is ever added to this repository, this lane re-runs in full at the two standard viewports plus 320px before its verdict can rise above inventory-only.
+| 320px | 0 | not applicable: no web surface |
+
+The surfaces a reader actually meets are Markdown files rendered by GitHub and by agent harnesses, neither of which this lane controls or can screenshot-replay in this environment. Recorded verdict: inventory-only degradation per `LANES.md` (browser-verifiable surface absent), with the census below as the substitute evidence and the gap named rather than dressed as coverage. If any web UI is ever added to this repository, this lane re-runs in full at the two standard viewports plus 320px before its verdict can rise above inventory-only.
 
 ## Design token census
 

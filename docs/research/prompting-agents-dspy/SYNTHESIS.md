@@ -2,7 +2,7 @@
 
 ## Executive synthesis
 
-Four conclusions carry the design weight. (1) Context is a finite attention budget: curate the smallest high-signal token set, externalize detail to files, retrieve just-in-time. (2) Multi-agent decomposition pays only under context pollution, parallelizable subtasks, or specialization, and costs 3–10x tokens otherwise. (3) LLM judges are biased measurably (self-preference, position, verbosity), so self-review is the weakest verification form and blind re-derivation is required for load-bearing claims. (4) Prompts should be compiled artifacts: declare typed signatures, score with a metric, and let an optimizer (MIPROv2, GEPA) tune instructions and examples per model family, exporting plain text for whatever harness consumes it. Confidence is high on (1) and (4)'s mechanism, medium on (2)'s multiplier, and medium on (3)'s effect sizes outside dialogue evaluation.
+Four conclusions carry the design weight. (1) Context is a finite attention budget: curate the smallest high-signal token set, externalize detail to files, retrieve just-in-time. (2) Multi-agent decomposition pays only under context pollution, parallelizable subtasks, or specialization, and costs 3-10x tokens otherwise. (3) LLM judges are biased measurably (self-preference, position, verbosity), so self-review is the weakest verification form and blind re-derivation is required for load-bearing claims. (4) Prompts should be compiled artifacts: declare typed signatures, score with a metric, and let an optimizer (MIPROv2, GEPA) tune instructions and examples per model family, exporting plain text for whatever harness consumes it. Confidence is high on (1) and (4)'s mechanism, medium on (2)'s multiplier, and medium on (3)'s effect sizes outside dialogue evaluation.
 
 ## Problem framing
 
@@ -10,7 +10,7 @@ The decision this research informs: how PFCT prompts, delegates, and verifies ac
 
 ## Historical context and evolution
 
-Prompting began as single-turn instruction craft. The agentic turn (2024–2025) moved the problem to long-horizon loops where accumulated tool output pollutes context, giving rise to context engineering as the successor discipline: curation, retrieval, compaction, and filesystem externalization. In parallel, evaluation moved from human rating to LLM-as-judge at scale, and the bias literature followed (2024: self-preference formalized). Prompt optimization matured from manual iteration to DSPy-style compilation, culminating in GEPA (ICLR 2026) applying reflective evolution to instructions with natural-language feedback. The forcing function throughout is cost: tokens are the meter, and every paradigm shift above is partly a token-economics story.
+Prompting began as single-turn instruction craft. The agentic turn (2024-2025) moved the problem to long-horizon loops where accumulated tool output pollutes context, giving rise to context engineering as the successor discipline: curation, retrieval, compaction, and filesystem externalization. In parallel, evaluation moved from human rating to LLM-as-judge at scale, and the bias literature followed (2024: self-preference formalized). Prompt optimization matured from manual iteration to DSPy-style compilation, culminating in GEPA (ICLR 2026) applying reflective evolution to instructions with natural-language feedback. The forcing function throughout is cost: tokens are the meter, and every paradigm shift above is partly a token-economics story.
 
 ## Theoretical underpinnings
 

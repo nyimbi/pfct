@@ -10,7 +10,7 @@ The decision this research informs: how a domain lane decides, per component and
 
 ## Historical context and evolution
 
-LLM application architecture moved through three eras. The prompt-chat era (2023) put a model behind a text box. The agentic era (2024–2025) added tools, loops, and orchestration, and immediately hit context pollution and runaway token spend, producing context engineering and the harness literature. The current era (2026) treats token economics as a design discipline: routing frameworks with formal cost-quality optimization, black-box cost controllers for coding agents, and evaluation systems that split measurement (offline tests, online scoring, automated judging) from action (guardrails, human review). PFCT's AI-native analysis is written for this third era: it assumes models are commodities, harnesses are the product, and unmeasured intelligence is undebuggable intelligence.
+LLM application architecture moved through three eras. The prompt-chat era (2023) put a model behind a text box. The agentic era (2024-2025) added tools, loops, and orchestration, and immediately hit context pollution and runaway token spend, producing context engineering and the harness literature. The current era (2026) treats token economics as a design discipline: routing frameworks with formal cost-quality optimization, black-box cost controllers for coding agents, and evaluation systems that split measurement (offline tests, online scoring, automated judging) from action (guardrails, human review). PFCT's AI-native analysis is written for this third era: it assumes models are commodities, harnesses are the product, and unmeasured intelligence is undebuggable intelligence.
 
 ## Theoretical underpinnings
 

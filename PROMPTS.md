@@ -381,7 +381,7 @@ These are the asks. `TASKING.md` explains why they are shaped this way, `DOCUMEN
 
 **Question:** did the work actually fix the defect, and did it break anything else?
 
-**Read first:** `EXECUTION.md` (Quality gates per item, AI slop) — validation is that table executed.
+**Read first:** `EXECUTION.md` (Quality gates per item, AI slop), validation is that table executed.
 
 **Do:**
 
