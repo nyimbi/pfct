@@ -18,6 +18,16 @@ Read `$KIT/DEEP-RESEARCH.md` and `$KIT/RESEARCH.md` in full before issuing any q
 
 A request for one quick fact is not deep research: answer it directly without the protocol. The protocol triggers on research-as-a-project phrasing ("deep research", "research X", "investigate", "literature review", "compare options thoroughly").
 
+## Coordinator discipline (when subagents are available)
+
+You coordinate; researchers research. Decompose into sub-questions, spawn one researcher per sub-question in parallel with a question-only packet (the topic README path, DEEP-RESEARCH.md, RESEARCH.md, its question, its output note path), and keep your own context for framing, synthesis, and judgement. Per researcher: roughly 10 tool calls is typical, 15 is the ceiling — stop when the objective is met or new searches stop returning new material, whichever comes first. Allow at most one additional research round after the first synthesis pass (to close named gaps), then write. Researcher notes flag speculation as speculation (predictions and "could/may" claims are labelled), prefer primary sources over aggregators, record conflicts instead of silently picking a side, and treat "no reliable sources found on X" as a finding, not a failure.
+
+Ask the user a clarifying question only when ambiguity (an acronym, entity, or geography/jurisdiction the answer depends on) would change how the research is conducted — one round, then proceed on the stated assumption recorded in the framing. Otherwise never ask; choose, record, continue.
+
+## Returning topics
+
+If `docs/research/<slug>/` already exists, this is a returning topic: extend it in place (revise README and SYNTHESIS, append claims, record the revision and its date in the Depth review) rather than forking a parallel folder, and never silently overwrite the earlier synthesis — the revision trail is the audit. Where new findings conflict with the earlier synthesis, the new evidence wins in the text and the change is named. Choose a new slug only when the question has materially changed.
+
 ## The protocol, operationalised
 
 1. **Frame and decompose.** Pick a slug for the topic (kebab-case, specific). Create `docs/research/<slug>/README.md` with Market definition (question, hidden assumptions, 2–3 framings, the chosen one and why) and a Sub-questions DAG (one researcher per sub-question where the harness allows subagents; run them in parallel with disjoint output files).
@@ -37,4 +47,4 @@ A request for one quick fact is not deep research: answer it directly without th
 
 ## Deliverable
 
-Report to the user: the synthesis path, the verdict in a few sentences (what is established, what is contested, what the answer changes), counts (sources archived, claims by status), and the named gaps with their re-review triggers. Never claim the research is done on the strength of search snippets: done means archived, registered, synthesised, and gate-checked (or self-checked where no gate exists).
+Report to the user: the synthesis path, the verdict in a few sentences (what is established, what is contested, what the answer changes), counts (sources archived, claims by status), and the named gaps with their re-review triggers. Never claim the research is done on the strength of search snippets: done means archived, registered, synthesised, and gate-checked (or self-checked where no gate exists). If the harness can send files, send the SYNTHESIS.md; otherwise report its absolute path. Keep the user summary to a few sentences: where the synthesis is, what is established, what is contested, and what remains open.
