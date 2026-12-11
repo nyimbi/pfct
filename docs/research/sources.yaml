@@ -1,5 +1,5 @@
 schema_version: 1
-freshness_sweep: '2026-12-10'
+freshness_sweep: '2026-12-12'
 sources:
 - id: src-anthropic-context
   stale: false
@@ -561,9 +561,10 @@ sources:
   bytes: 9390
   used_in: []
   claims:
-  - The current Anthropic skill steers direction by naming the clusters AI-generated design falls into,
-    requires a written token plan reviewed against the brief before code, and leaves the quality floor
-    (responsive, focus, reduced motion, contrast) as an unverified one-line instruction.
+  - The current Anthropic skill steers direction by naming the clusters AI-generated
+    design falls into, requires a written token plan reviewed against the brief before
+    code, and leaves the quality floor (responsive, focus, reduced motion, contrast)
+    as an unverified one-line instruction.
 - id: src-uiux-q1-frontend-design-2025
   stale: false
   title: frontend-design SKILL.md as of commit 00756142 (2025-12-04)
@@ -581,9 +582,9 @@ sources:
   bytes: 4440
   used_in: []
   claims:
-  - The 2025 version of the same skill prescribed a staggered page-load reveal and scroll-triggered surprises,
-    which the 2026 version lists as a generated-page tell, so anti-slop rules in this lineage are moving
-    targets rather than settled findings.
+  - The 2025 version of the same skill prescribed a staggered page-load reveal and
+    scroll-triggered surprises, which the 2026 version lists as a generated-page tell,
+    so anti-slop rules in this lineage are moving targets rather than settled findings.
 - id: src-uiux-q1-anthropic-frontend-blog
   stale: false
   title: Improving frontend design through Skills
@@ -601,8 +602,9 @@ sources:
   bytes: 587442
   used_in: []
   claims:
-  - Anthropic attributes generic AI interfaces to distributional convergence and offers a roughly 400-token
-    steering prompt, supported only by before and after example screenshots, with no measured evaluation.
+  - Anthropic attributes generic AI interfaces to distributional convergence and offers
+    a roughly 400-token steering prompt, supported only by before and after example
+    screenshots, with no measured evaluation.
 - id: src-uiux-q1-uiuxpromax-skill
   stale: false
   title: ui-ux-pro-max SKILL.md
@@ -620,12 +622,13 @@ sources:
   bytes: 18653
   used_in: []
   claims:
-  - 'ui-ux-pro-max is a retrieval skill: a Python BM25-style search over CSV databases of styles, palettes,
-    font pairings and 141 UX rules, with a priority table and a refusal-to-fabricate rule for empty searches.'
+  - 'ui-ux-pro-max is a retrieval skill: a Python BM25-style search over CSV databases
+    of styles, palettes, font pairings and 141 UX rules, with a priority table and
+    a refusal-to-fabricate rule for empty searches.'
 - id: src-uiux-q1-uupm-issue-428
   stale: false
-  title: 'ui-ux-pro-max issue #428: --design-system returns a light palette for a dark style, plus a contradictory
-    anti-pattern'
+  title: 'ui-ux-pro-max issue #428: --design-system returns a light palette for a
+    dark style, plus a contradictory anti-pattern'
   publisher: GitHub issue tracker
   url: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/issues/428
   fetched: '2026-12-11'
@@ -640,11 +643,12 @@ sources:
   bytes: 7375
   used_in: []
   claims:
-  - The retrieval design of ui-ux-pro-max resolves style, palette and anti-patterns independently, so
-    one output can contradict itself.
+  - The retrieval design of ui-ux-pro-max resolves style, palette and anti-patterns
+    independently, so one output can contradict itself.
 - id: src-uiux-q1-uupm-issue-613
   stale: false
-  title: 'ui-ux-pro-max issue #613: landing-page pattern and Glassmorphism for a dense admin dashboard'
+  title: 'ui-ux-pro-max issue #613: landing-page pattern and Glassmorphism for a dense
+    admin dashboard'
   publisher: GitHub issue tracker
   url: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/issues/613
   fetched: '2026-12-11'
@@ -659,11 +663,12 @@ sources:
   bytes: 6858
   used_in: []
   claims:
-  - 'Keyword retrieval mismatched surface type: an operations dashboard query received a marketing landing
-    pattern and a blur-heavy style.'
+  - 'Keyword retrieval mismatched surface type: an operations dashboard query received
+    a marketing landing pattern and a blur-heavy style.'
 - id: src-uiux-q1-uupm-issue-446
   stale: false
-  title: 'ui-ux-pro-max issue #446: UI/UX Skill Degrades Website Design Instead of Improving It'
+  title: 'ui-ux-pro-max issue #446: UI/UX Skill Degrades Website Design Instead of
+    Improving It'
   publisher: GitHub issue tracker
   url: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/issues/446
   fetched: '2026-12-11'
@@ -678,12 +683,12 @@ sources:
   bytes: 5189
   used_in: []
   claims:
-  - A user reports that applying the skill to an existing site regressed its design; nothing in the skill
-    checks a redesign against the incumbent before shipping.
+  - A user reports that applying the skill to an existing site regressed its design;
+    nothing in the skill checks a redesign against the incumbent before shipping.
 - id: src-uiux-q1-uupm-issue-611
   stale: false
-  title: 'ui-ux-pro-max issue #611: wrong WCAG large-text and contrast claims in brand and design-system
-    skills'
+  title: 'ui-ux-pro-max issue #611: wrong WCAG large-text and contrast claims in brand
+    and design-system skills'
   publisher: GitHub issue tracker
   url: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/issues/611
   fetched: '2026-12-11'
@@ -698,8 +703,8 @@ sources:
   bytes: 6050
   used_in: []
   claims:
-  - Bundled sibling skills in the ui-ux-pro-max repository shipped wrong WCAG thresholds and starter colours
-    that fail AA while claiming AA.
+  - Bundled sibling skills in the ui-ux-pro-max repository shipped wrong WCAG thresholds
+    and starter colours that fail AA while claiming AA.
 - id: src-uiux-q1-vercel-agents
   stale: false
   title: Web Interface Guidelines, AGENTS.md
@@ -717,9 +722,9 @@ sources:
   bytes: 7995
   used_in: []
   claims:
-  - Vercel publishes about 100 terse MUST/SHOULD/NEVER implementation rules for agents, strongest on forms,
-    focus, URL state, content resilience and performance, and it tells agents to prefer APCA over WCAG
-    2 for contrast.
+  - Vercel publishes about 100 terse MUST/SHOULD/NEVER implementation rules for agents,
+    strongest on forms, focus, URL state, content resilience and performance, and
+    it tells agents to prefer APCA over WCAG 2 for contrast.
 - id: src-uiux-q1-vercel-guidelines
   stale: false
   title: Web Interface Guidelines
@@ -737,7 +742,8 @@ sources:
   bytes: 559499
   used_in: []
   claims:
-  - The human-facing version carries the same rules with one-line reasons, including the APCA preference.
+  - The human-facing version carries the same rules with one-line reasons, including
+    the APCA preference.
 - id: src-uiux-q1-oneredoak-design-review
   stale: false
   title: design-review agent (claude-code-workflows)
@@ -755,8 +761,9 @@ sources:
   bytes: 6019
   used_in: []
   claims:
-  - The OneRedOak design-review agent is a seven-phase live-browser review (Playwright, three viewports,
-    states, keyboard, console) with a four-level triage, written against WCAG 2.1 rather than 2.2.
+  - The OneRedOak design-review agent is a seven-phase live-browser review (Playwright,
+    three viewports, states, keyboard, console) with a four-level triage, written
+    against WCAG 2.1 rather than 2.2.
 - id: src-uiux-q1-shadcn-skills
   stale: false
   title: shadcn/ui Skills documentation
@@ -774,8 +781,8 @@ sources:
   bytes: 3204
   used_in: []
   claims:
-  - 'The official shadcn skill is a context injector for a component library: it reads project configuration
-    and enforces composition rules, with no design judgement.'
+  - 'The official shadcn skill is a context injector for a component library: it reads
+    project configuration and enforces composition rules, with no design judgement.'
 - id: src-uiux-q1-nng-3click
   stale: false
   title: The 3-Click Rule
@@ -793,8 +800,9 @@ sources:
   bytes: 203222
   used_in: []
   claims:
-  - No published study supports a three-click limit; Porter found drop-off and satisfaction did not change
-    past three clicks, and the seven-category navigation limit is likewise unsupported.
+  - No published study supports a three-click limit; Porter found drop-off and satisfaction
+    did not change past three clicks, and the seven-category navigation limit is likewise
+    unsupported.
 - id: src-uiux-q1-wiki-3click
   stale: false
   title: Three-click rule
@@ -812,8 +820,9 @@ sources:
   bytes: 87346
   used_in: []
   claims:
-  - The three-click rule originates in a 2001 practitioner assertion and has been challenged by usability
-    tests showing click count affects neither satisfaction nor success.
+  - The three-click rule originates in a 2001 practitioner assertion and has been
+    challenged by usability tests showing click count affects neither satisfaction
+    nor success.
 - id: src-uiux-q1-nng-response-times
   stale: false
   title: 'Response Times: The 3 Important Limits'
@@ -831,8 +840,9 @@ sources:
   bytes: 199674
   used_in: []
   claims:
-  - The 0.1, 1 and 10 second response-time limits come from Miller (1968) and Card et al. as summarised
-    by Nielsen, not from the Doherty threshold, which ux-excellence misattributes.
+  - The 0.1, 1 and 10 second response-time limits come from Miller (1968) and Card
+    et al. as summarised by Nielsen, not from the Doherty threshold, which ux-excellence
+    misattributes.
 - id: src-uiux-q1-claudeskills-compare
   stale: false
   title: frontend-design vs Impeccable vs UI/UX Pro Max
@@ -850,8 +860,9 @@ sources:
   bytes: 230172
   used_in: []
   claims:
-  - A third-party comparison built from the three repositories and their issue trackers finds Impeccable
-    strongest for ongoing quality control and UI/UX Pro Max a candidate generator whose outputs need resolving.
+  - A third-party comparison built from the three repositories and their issue trackers
+    finds Impeccable strongest for ongoing quality control and UI/UX Pro Max a candidate
+    generator whose outputs need resolving.
 - id: src-uiux-q1-tessl-uiuxpromax
   stale: false
   title: 'Tessl registry: ui-ux-pro-max evaluation'
@@ -869,11 +880,12 @@ sources:
   bytes: 339203
   used_in: []
   claims:
-  - The only published effect measurement found for ui-ux-pro-max is a registry score of 1.86x over baseline
-    across three automated scenarios.
+  - The only published effect measurement found for ui-ux-pro-max is a registry score
+    of 1.86x over baseline across three automated scenarios.
 - id: src-uiux-q1-openskilleval
   stale: false
-  title: 'OpenSkillEval: Automatically Auditing the Open Skill Ecosystem for LLM Agents (arXiv 2605.23657v2)'
+  title: 'OpenSkillEval: Automatically Auditing the Open Skill Ecosystem for LLM Agents
+    (arXiv 2605.23657v2)'
   publisher: arXiv (Ying et al.)
   url: https://arxiv.org/html/2605.23657v2
   fetched: '2026-12-11'
@@ -888,13 +900,15 @@ sources:
   bytes: 1369476
   used_in: []
   claims:
-  - Across 600+ generated tasks and 30 skills, design skills raised VLM-judged visual scores in only about
-    half of front-end web design settings, cost 3 to 5 times the tokens, and could lower content completeness.
+  - Across 600+ generated tasks and 30 skills, design skills raised VLM-judged visual
+    scores in only about half of front-end web design settings, cost 3 to 5 times
+    the tokens, and could lower content completeness.
 - id: src-uiux-q2-m3e-pub
   stale: false
-  title: 'Usability Hasn''t Peaked: Exploring How Expressive Design Overcomes the Usability Plateau (CHI
-    2026, abstract page)'
-  publisher: Google Research (Bentley, Schmidt, Sheehan, Gallardo, Wang); ACM CHI 2026, doi 10.1145/3772318.3790373
+  title: 'Usability Hasn''t Peaked: Exploring How Expressive Design Overcomes the
+    Usability Plateau (CHI 2026, abstract page)'
+  publisher: Google Research (Bentley, Schmidt, Sheehan, Gallardo, Wang); ACM CHI
+    2026, doi 10.1145/3772318.3790373
   url: https://research.google/pubs/usability-hasnt-peaked-exploring-how-expressive-design-overcomes-the-usability-plateau/
   fetched: '2026-12-11'
   tier: T1
@@ -906,9 +920,9 @@ sources:
   markdown: docs/research/sources/md/src-uiux-q2-m3e-pub.md
   sha256: 6e489d9beff8de27b04159ab663cf81d2dea2cc03525afa881885d0537cc4486
   bytes: 146086
-  notes: Peer-reviewed CHI 2026 paper, but authored by the team that owns Material Design and evaluating
-    its own system; scored 0.70 (review, no independence bump). Full text on ACM DL refused automated
-    fetch (403); only abstract archived.
+  notes: Peer-reviewed CHI 2026 paper, but authored by the team that owns Material
+    Design and evaluating its own system; scored 0.70 (review, no independence bump).
+    Full text on ACM DL refused automated fetch (403); only abstract archived.
   used_in: []
 - id: src-uiux-q2-m3e-design
   stale: false
@@ -929,8 +943,8 @@ sources:
   used_in: []
 - id: src-uiux-q2-tractinsky1997
   stale: false
-  title: 'Aesthetics and Apparent Usability: Empirically Assessing Cultural and Methodological Issues
-    (CHI 97)'
+  title: 'Aesthetics and Apparent Usability: Empirically Assessing Cultural and Methodological
+    Issues (CHI 97)'
   publisher: Noam Tractinsky, Ben-Gurion University; ACM CHI 97
   url: https://chi1997.acm.org/proceedings/paper/nt.html
   fetched: '2026-12-11'
@@ -947,8 +961,9 @@ sources:
   used_in: []
 - id: src-uiux-q2-tuch2012-chb
   stale: false
-  title: Is beautiful usable? What is the influence of beauty and usability on reactions to a product?
-    (author summary of Tuch et al. 2012, Computers in Human Behavior 28(5))
+  title: Is beautiful usable? What is the influence of beauty and usability on reactions
+    to a product? (author summary of Tuch et al. 2012, Computers in Human Behavior
+    28(5))
   publisher: Google Research blog (Javier Bargas-Avila)
   url: https://research.google/blog/is-beautiful-usable-what-is-the-influence-of-beauty-and-usability-on-reactions-to-a-product/
   fetched: '2026-12-11'
@@ -961,13 +976,15 @@ sources:
   markdown: docs/research/sources/md/src-uiux-q2-tuch2012-chb.md
   sha256: 5eafe871cdecefbc445e26b7054565c1937f4023a42cd6c7907c3c224345b19f
   bytes: 160336
-  notes: Author's own summary of a peer-reviewed 2x2 experiment (N = 80). Full paper (doi 10.1016/j.chb.2012.03.024)
-    is paywalled and not archived.
+  notes: Author's own summary of a peer-reviewed 2x2 experiment (N = 80). Full paper
+    (doi 10.1016/j.chb.2012.03.024) is paywalled and not archived.
   used_in: []
 - id: src-uiux-q2-thielsch2019
   stale: false
-  title: 'Visual Aesthetics and Performance: A First Meta-Analysis (Mensch und Computer 2019)'
-  publisher: Thielsch, Scharfen, Masoudi, Reuter; University of Munster; ACM MuC 2019, doi 10.1145/3340764.3340794
+  title: 'Visual Aesthetics and Performance: A First Meta-Analysis (Mensch und Computer
+    2019)'
+  publisher: Thielsch, Scharfen, Masoudi, Reuter; University of Munster; ACM MuC 2019,
+    doi 10.1145/3340764.3340794
   url: https://www.uni-muenster.de/imperia/md/content/owms/2019_thielsch_et_al.pdf
   fetched: '2026-12-11'
   tier: T1
@@ -982,10 +999,10 @@ sources:
   used_in: []
 - id: src-uiux-q2-schlamann-zenodo
   stale: false
-  title: 'Attractive Things Do Work Better: A Meta-Analysis on Visual Aesthetics and User Performance,
-    Online Supplementary Materials'
-  publisher: Schlamann, Nestler, Thielsch; Zenodo record 18777943 (2026-02-25); article in International
-    Journal of Human-Computer Interaction
+  title: 'Attractive Things Do Work Better: A Meta-Analysis on Visual Aesthetics and
+    User Performance, Online Supplementary Materials'
+  publisher: Schlamann, Nestler, Thielsch; Zenodo record 18777943 (2026-02-25); article
+    in International Journal of Human-Computer Interaction
   url: https://zenodo.org/records/18777943
   fetched: '2026-12-11'
   tier: T1
@@ -997,12 +1014,13 @@ sources:
   markdown: docs/research/sources/md/src-uiux-q2-schlamann-zenodo.md
   sha256: 626e4a3669dcd6a7ce1f756aad9e7e51d9a75e6c7227fe1fa61a6f70d618d78e
   bytes: 137543
-  notes: Preregistered meta-analysis; article itself not archived (publisher page not fetched), abstract
-    carried in the supplement record.
+  notes: Preregistered meta-analysis; article itself not archived (publisher page
+    not fetched), abstract carried in the supplement record.
   used_in: []
 - id: src-uiux-q2-schlamann-news
   stale: false
-  title: 'Aesthetics as a performance booster: new meta-analysis (University of Wuppertal news)'
+  title: 'Aesthetics as a performance booster: new meta-analysis (University of Wuppertal
+    news)'
   publisher: University of Wuppertal
   url: https://www.uni-wuppertal.de/en/news/detail/aesthetik-als-leistungsbooster-neue-metaanalyse-zeigt-schoenes-design-kann-mehr-als-nur-gut-aussehen/
   fetched: '2026-12-11'
@@ -1019,9 +1037,10 @@ sources:
   used_in: []
 - id: src-uiux-q2-reinecke2013
   stale: false
-  title: Predicting Users' First Impressions of Website Aesthetics With a Quantification of Perceived
-    Visual Complexity and Colorfulness (CHI 2013)
-  publisher: Reinecke, Yeh, Miratrix, Mardiko, Zhao, Liu, Gajos; Harvard; ACM CHI 2013
+  title: Predicting Users' First Impressions of Website Aesthetics With a Quantification
+    of Perceived Visual Complexity and Colorfulness (CHI 2013)
+  publisher: Reinecke, Yeh, Miratrix, Mardiko, Zhao, Liu, Gajos; Harvard; ACM CHI
+    2013
   url: https://kgajos.seas.harvard.edu/papers/reinecke13aesthetics.pdf
   fetched: '2026-12-11'
   tier: T1
@@ -1036,9 +1055,10 @@ sources:
   used_in: []
 - id: src-uiux-q2-tuch2012-ijhcs
   stale: false
-  title: The role of visual complexity and prototypicality regarding first impression of websites (IJHCS
-    70(11), 2012)
-  publisher: Tuch, Presslaber, Stocklin, Opwis, Bargas-Avila; Google Research archive copy
+  title: The role of visual complexity and prototypicality regarding first impression
+    of websites (IJHCS 70(11), 2012)
+  publisher: Tuch, Presslaber, Stocklin, Opwis, Bargas-Avila; Google Research archive
+    copy
   url: https://research.google.com/pubs/archive/38315.pdf
   fetched: '2026-12-11'
   tier: T1
@@ -1053,7 +1073,8 @@ sources:
   used_in: []
 - id: src-uiux-q2-lindgaard2006
   stale: false
-  title: Web users judge sites in the blink of an eye (Nature news on Lindgaard et al. 2006)
+  title: Web users judge sites in the blink of an eye (Nature news on Lindgaard et
+    al. 2006)
   publisher: Nature News
   url: https://www.nature.com/news/2006/060109/full/news060109-13.html
   fetched: '2026-12-11'
@@ -1066,8 +1087,8 @@ sources:
   markdown: docs/research/sources/md/src-uiux-q2-lindgaard2006.md
   sha256: 552b82cb5fa0762b2bc19e064dad8791409a1e4f216be7d5db47be2b973d4df0
   bytes: 36426
-  notes: Primary paper (Behaviour and IT 25(2):115-126, doi 10.1080/01449290500330448) refused automated
-    fetch (403); press account used, corroborated by src-uiux-q2-tuch2012-ijhcs.
+  notes: Primary paper (Behaviour and IT 25(2):115-126, doi 10.1080/01449290500330448)
+    refused automated fetch (403); press account used, corroborated by src-uiux-q2-tuch2012-ijhcs.
   used_in: []
 - id: src-uiux-q2-nng-response
   stale: false
@@ -1088,7 +1109,8 @@ sources:
   used_in: []
 - id: src-uiux-q2-mackenzie1992
   stale: false
-  title: Fitts' Law as a Research and Design Tool in Human-Computer Interaction (HCI 7, 1992)
+  title: Fitts' Law as a Research and Design Tool in Human-Computer Interaction (HCI
+    7, 1992)
   publisher: I. Scott MacKenzie, York University
   url: https://www.yorku.ca/mack/hci1992.html
   fetched: '2026-12-11'
@@ -1105,8 +1127,8 @@ sources:
   used_in: []
 - id: src-uiux-q2-cowan2001
   stale: false
-  title: 'The magical number 4 in short-term memory: A reconsideration of mental storage capacity (Behavioral
-    and Brain Sciences 24, 2001)'
+  title: 'The magical number 4 in short-term memory: A reconsideration of mental storage
+    capacity (Behavioral and Brain Sciences 24, 2001)'
   publisher: Nelson Cowan, University of Missouri
   url: https://memory.psych.missouri.edu/assets/doc/articles/2001/cowan-bbs-2001.pdf
   fetched: '2026-12-11'
@@ -1136,8 +1158,9 @@ sources:
   markdown: docs/research/sources/md/src-uiux-q2-hick-wiki.md
   sha256: 85c028901fef920544360dceaa0924b1a6cc45b10b8095e7b813670a943e6f0c
   bytes: 153275
-  notes: Secondary encyclopaedia entry; used only for the formula and the scope limit, which the primary
-    critique (Liu et al. CHI 2020, HAL hal-02867301) also makes but could not be fetched (bot check).
+  notes: Secondary encyclopaedia entry; used only for the formula and the scope limit,
+    which the primary critique (Liu et al. CHI 2020, HAL hal-02867301) also makes
+    but could not be fetched (bot check).
   used_in: []
 - id: src-uiux-q2-sus-interpret
   stale: false
@@ -1155,8 +1178,9 @@ sources:
   sha256: 20953b05fde70a982dff3ee878f03ca271d2bd482bd19f57126b698840ef5f3a
   bytes: 6303
   archive_exception: scrape_markdown
-  notes: MeasuringU sells SUS analysis packages and a research platform, so scored as vendor_blog under
-    the strict rule; the norms rest on 10,000+ responses and Bangor et al. 2008/2009.
+  notes: MeasuringU sells SUS analysis packages and a research platform, so scored
+    as vendor_blog under the strict rule; the norms rest on 10,000+ responses and
+    Bangor et al. 2008/2009.
   used_in: []
 - id: src-uiux-q2-seq
   stale: false
@@ -1191,12 +1215,13 @@ sources:
   markdown: docs/research/sources/md/src-uiux-q2-ueq-handbook.md
   sha256: dec2f15c16b8501558ba420d6dc32dbe89ec3f670c954b3c014d067a5e8dde87
   bytes: 522894
-  notes: Instrument author's handbook; UEQ is free; benchmark method published in IJIMAI 4(4), 2017.
+  notes: Instrument author's handbook; UEQ is free; benchmark method published in
+    IJIMAI 4(4), 2017.
   used_in: []
 - id: src-uiux-q2-iso9241-11-sample
   stale: false
-  title: 'ISO 9241-11:2018 Ergonomics of human-system interaction, Part 11: Usability: Definitions and
-    concepts (sample pages)'
+  title: 'ISO 9241-11:2018 Ergonomics of human-system interaction, Part 11: Usability:
+    Definitions and concepts (sample pages)'
   publisher: ISO, via iTeh Standards sample
   url: https://cdn.standards.iteh.ai/samples/63500/33c267a5a7564f298f02bbd65721a181/ISO-9241-11-2018.pdf
   fetched: '2026-12-11'
@@ -1209,8 +1234,8 @@ sources:
   markdown: docs/research/sources/md/src-uiux-q2-iso9241-11-sample.md
   sha256: a3f580c296082b1ad2eb68b4779346a76ca499e10a8f48d24557c9d843f8dba1
   bytes: 448538
-  notes: Official sample pages; ISO catalogue (iso.org/standard/63500.html) shows the 2018 edition confirmed
-    in 2023 and current.
+  notes: Official sample pages; ISO catalogue (iso.org/standard/63500.html) shows
+    the 2018 edition confirmed in 2023 and current.
   used_in: []
 - id: src-uiux-q2-iso9241-110
   stale: false
@@ -1282,7 +1307,8 @@ sources:
   used_in: []
 - id: src-uiux-q2-uxtigers-m3e
   stale: false
-  title: 'UX Roundup 2026-08-31: commentary on ''Usability Hasn''t Peaked'' (Material 3 Expressive study)'
+  title: 'UX Roundup 2026-08-31: commentary on ''Usability Hasn''t Peaked'' (Material
+    3 Expressive study)'
   publisher: Jakob Nielsen, UX Tigers
   url: https://www.uxtigers.com/post/ux-roundup-20260831
   fetched: '2026-12-11'
@@ -1295,13 +1321,15 @@ sources:
   markdown: docs/research/sources/md/src-uiux-q2-uxtigers-m3e.md
   sha256: faf60ae00af51ac647239342ec9f5dd844b007b9b459fe9e7d5b1433d231577b
   bytes: 1023580
-  notes: Independent of Google; author had argued for the usability plateau the paper rebuts, so a motivated
-    critic. Gives paper details absent from the abstract (Ipsos fieldwork, 1.17 s faster correct tap,
-    0.8 s fixation gain, Setup app 66% preference for old design).
+  notes: Independent of Google; author had argued for the usability plateau the paper
+    rebuts, so a motivated critic. Gives paper details absent from the abstract (Ipsos
+    fieldwork, 1.17 s faster correct tap, 0.8 s fixation gain, Setup app 66% preference
+    for old design).
   used_in: []
 - id: src-uiux-q3-mllm-ui-judge
   stale: false
-  title: 'MLLM as a UI Judge: Benchmarking Multimodal LLMs for Predicting Human Perception of User Interfaces'
+  title: 'MLLM as a UI Judge: Benchmarking Multimodal LLMs for Predicting Human Perception
+    of User Interfaces'
   publisher: arXiv:2510.08783 (UC Berkeley, Adobe Research)
   url: https://arxiv.org/html/2510.08783v1
   fetched: '2026-12-11'
@@ -1315,13 +1343,14 @@ sources:
   sha256: 27da4a515f646963b5f1e814d8a459f74c251a96e079722eb2bc830452d3d51c
   used_in: []
   claims:
-  - On static screenshots, 2024 frontier MLLMs pick the human-preferred UI about 60% of the time overall,
-    about 69 to 78% for aesthetics and interest, at chance (about 47 to 51%) for perceived ease of use,
-    and near chance whenever humans rate the two designs similarly.
+  - On static screenshots, 2024 frontier MLLMs pick the human-preferred UI about 60%
+    of the time overall, about 69 to 78% for aesthetics and interest, at chance (about
+    47 to 51%) for perceived ease of use, and near chance whenever humans rate the
+    two designs similarly.
 - id: src-uiux-q3-wiserui
   stale: false
-  title: Do MLLMs Capture How Interfaces Guide User Behavior? A Benchmark for Multimodal UI/UX Design
-    Understanding (WiserUI-Bench)
+  title: Do MLLMs Capture How Interfaces Guide User Behavior? A Benchmark for Multimodal
+    UI/UX Design Understanding (WiserUI-Bench)
   publisher: arXiv:2505.05026; ACL 2026
   url: https://arxiv.org/html/2505.05026v4
   fetched: '2026-12-11'
@@ -1335,12 +1364,14 @@ sources:
   sha256: 876b56020352923f1676976ade2ca31efa58bf30c8b640a0bff2b3ff4441b290
   used_in: []
   claims:
-  - Asked which of two real UI variants won its A/B test, frontier MLLMs are near chance once order is
-    controlled (order-consistent accuracy 15 to 35% against a 25% random baseline), and their apparent
-    56 to 60% accuracy is inflated by a strong preference for the second image.
+  - Asked which of two real UI variants won its A/B test, frontier MLLMs are near
+    chance once order is controlled (order-consistent accuracy 15 to 35% against a
+    25% random baseline), and their apparent 56 to 60% accuracy is inflated by a strong
+    preference for the second image.
 - id: src-uiux-q3-ui-bench
   stale: false
-  title: 'UI-Bench: A Benchmark for Evaluating Design Capabilities of AI Text-to-App Tools'
+  title: 'UI-Bench: A Benchmark for Evaluating Design Capabilities of AI Text-to-App
+    Tools'
   publisher: arXiv:2508.20410
   url: https://arxiv.org/html/2508.20410v3
   fetched: '2026-12-11'
@@ -1354,9 +1385,10 @@ sources:
   sha256: 37eb5bd6aae5f7c9db40ea926494f28275f47582a2f96406167c57202f75839a
   used_in: []
   claims:
-  - For judging visual design quality, blinded expert pairwise comparison aggregated with a rating model
-    is used as the primary endpoint because automated image proxies mis-rank human aesthetic preference
-    and rater agreement on aesthetics is only moderate.
+  - For judging visual design quality, blinded expert pairwise comparison aggregated
+    with a rating model is used as the primary endpoint because automated image proxies
+    mis-rank human aesthetic preference and rater agreement on aesthetics is only
+    moderate.
 - id: src-uiux-q3-uicrit
   stale: false
   title: 'UICrit: Enhancing Automated Design Evaluation with a UI Critique Dataset'
@@ -1373,9 +1405,10 @@ sources:
   sha256: 5a4c7bbd43befb99804f1404e5d3c826b4741e432d3fd11a4d5e6c7ca67acc7c
   used_in: []
   claims:
-  - Few-shot examples chosen by task and visual similarity from an expert critique set, plus coordinate
-    markers on the screenshot, improved LLM UI critique quality by 55% over zero-shot; and expert screen
-    ratings themselves showed essentially zero correlation (0.007 to 0.023) with the apps' store ratings.
+  - Few-shot examples chosen by task and visual similarity from an expert critique
+    set, plus coordinate markers on the screenshot, improved LLM UI critique quality
+    by 55% over zero-shot; and expert screen ratings themselves showed essentially
+    zero correlation (0.007 to 0.023) with the apps' store ratings.
 - id: src-uiux-q3-gpt4-feedback
   stale: false
   title: Generating Automatic Feedback on UI Mockups with Large Language Models
@@ -1392,14 +1425,14 @@ sources:
   sha256: 479b0e94b5a96249e4ba7c49aec59b7391d943690010be6013532ce6fb8914b6
   used_in: []
   claims:
-  - GPT-4 heuristic evaluation was rated accurate for about half its suggestions, found 29% of violations
-    that experts also found while experts alone found 62%, missed most global violations, and got worse
-    after designs were improved; expert raters agreed with each other only slightly (Fleiss kappa about
-    0.1).
+  - GPT-4 heuristic evaluation was rated accurate for about half its suggestions,
+    found 29% of violations that experts also found while experts alone found 62%,
+    missed most global violations, and got worse after designs were improved; expert
+    raters agreed with each other only slightly (Fleiss kappa about 0.1).
 - id: src-uiux-q3-gpt4o-heuristic
   stale: false
-  title: Can GPT-4o Evaluate Usability Like Human Experts? A Comparative Study on Issue Identification
-    in Heuristic Evaluation
+  title: Can GPT-4o Evaluate Usability Like Human Experts? A Comparative Study on
+    Issue Identification in Heuristic Evaluation
   publisher: arXiv:2506.16345
   url: https://arxiv.org/html/2506.16345v1
   fetched: '2026-12-11'
@@ -1413,12 +1446,14 @@ sources:
   sha256: 3605555678d504cc8a0c5612e4e478c3e6ab01a7bd50c274ed5e2ad8dd550db4
   used_in: []
   claims:
-  - Given screenshots and Nielsen's heuristics, GPT-4o recovered only 21.2% of the issues human experts
-    found, did better on aesthetic and minimalist design and real-world match, worse on flexibility, control
-    and efficiency, and produced false positives from hallucination.
+  - Given screenshots and Nielsen's heuristics, GPT-4o recovered only 21.2% of the
+    issues human experts found, did better on aesthetic and minimalist design and
+    real-world match, worse on flexibility, control and efficiency, and produced false
+    positives from hallucination.
 - id: src-uiux-q3-synthetic-heuristic
   stale: false
-  title: 'Synthetic Heuristic Evaluation: A Comparison between AI- and Human-Powered Usability Evaluation'
+  title: 'Synthetic Heuristic Evaluation: A Comparison between AI- and Human-Powered
+    Usability Evaluation'
   publisher: arXiv:2507.02306
   url: https://arxiv.org/html/2507.02306v1
   fetched: '2026-12-11'
@@ -1432,14 +1467,14 @@ sources:
   sha256: 79170977f92928591a4077f96e504c9f99630386724ebf577cd6362a2a5e7b0b
   used_in: []
   claims:
-  - An iterated, scenario-framed GPT-4 heuristic evaluation covered 73% and 77% of a master issue set
-    versus 57% and 63% for five pooled experts, was strongest on layout consistency, but found only 43%
-    and 50% of cross-screen violations against experts' 86% and 83%; Gemini 1.5 and Claude 3.5 Sonnet
-    covered 57 to 59%.
+  - An iterated, scenario-framed GPT-4 heuristic evaluation covered 73% and 77% of
+    a master issue set versus 57% and 63% for five pooled experts, was strongest on
+    layout consistency, but found only 43% and 50% of cross-screen violations against
+    experts' 86% and 83%; Gemini 1.5 and Claude 3.5 Sonnet covered 57 to 59%.
 - id: src-uiux-q3-synthetic-cw
   stale: false
-  title: 'Synthetic Cognitive Walkthrough: Aligning Large Language Model’s Performance with Human Cognitive
-    Walkthrough'
+  title: 'Synthetic Cognitive Walkthrough: Aligning Large Language Model’s Performance
+    with Human Cognitive Walkthrough'
   publisher: arXiv:2512.03568
   url: https://arxiv.org/html/2512.03568v1
   fetched: '2026-12-11'
@@ -1453,14 +1488,15 @@ sources:
   sha256: 698bd897426be954f3cf7f0787e202d209d06f72e090275773121dada35c6f73
   used_in: []
   claims:
-  - LLM agents walking through apps completed tasks more often and more directly than people (15 of 16
-    runs completed every task; 6 of 10 people struggled) and surfaced far fewer failure points (0.5 to
-    0.6 per run against 7.5 per person); explicit prompting for failure points with full journey context
-    brought them closer to human findings.
+  - LLM agents walking through apps completed tasks more often and more directly than
+    people (15 of 16 runs completed every task; 6 of 10 people struggled) and surfaced
+    far fewer failure points (0.5 to 0.6 per run against 7.5 per person); explicit
+    prompting for failure points with full journey context brought them closer to
+    human findings.
 - id: src-uiux-q3-shopping-sim
   stale: false
-  title: Can LLM Agents Simulate Multi-Turn Human Behavior? Evidence from Real Online Customer Behavior
-    Data
+  title: Can LLM Agents Simulate Multi-Turn Human Behavior? Evidence from Real Online
+    Customer Behavior Data
   publisher: arXiv:2503.20749; ACL 2026
   url: https://arxiv.org/html/2503.20749v8
   fetched: '2026-12-11'
@@ -1474,12 +1510,13 @@ sources:
   sha256: ff9e87a7e87fc148c719dfa92ab0ec0746aeb8e6bb996cb3382af6ad8e1bff7c
   used_in: []
   claims:
-  - 'Prompted LLM agents reproduce a real shopper''s next action about 12% of the time at best (Claude
-    3.5 Sonnet v2: 11.69%), and fine-tuning on real click data with synthesized reasoning raises a 7B
-    model only to 17.26%.'
+  - 'Prompted LLM agents reproduce a real shopper''s next action about 12% of the
+    time at best (Claude 3.5 Sonnet v2: 11.69%), and fine-tuning on real click data
+    with synthesized reasoning raises a 7B model only to 17.26%.'
 - id: src-uiux-q3-uxagent
   stale: false
-  title: 'UXAgent: A System for Simulating Usability Testing of Web Design with LLM Agents'
+  title: 'UXAgent: A System for Simulating Usability Testing of Web Design with LLM
+    Agents'
   publisher: arXiv:2504.09407 (also 2502.12561, CHI EA 2025)
   url: https://arxiv.org/html/2504.09407v2
   fetched: '2026-12-11'
@@ -1493,9 +1530,10 @@ sources:
   sha256: 95a3a409d95f4f7a811ddac8a0da86d3119e3945109800bf79ee60a9104ec468
   used_in: []
   claims:
-  - Persona-driven browser agents produce usability-study data that UX researchers found helpful for piloting
-    a study design but described as not like real humans, and the system is positioned for testing study
-    designs before human studies, not for replacing them.
+  - Persona-driven browser agents produce usability-study data that UX researchers
+    found helpful for piloting a study design but described as not like real humans,
+    and the system is positioned for testing study designs before human studies, not
+    for replacing them.
 - id: src-uiux-q3-uxbench
   stale: false
   title: 'UXBench: Measuring the Actionability of LLM-Generated UX Critiques'
@@ -1512,10 +1550,10 @@ sources:
   sha256: c6e31dd69ec2ccde4c29f03df49e5e982b8a4d0bc487d33583e15fdd0596b26a
   used_in: []
   claims:
-  - With 2026 frontier models, UX judging that must explore the running interface under a coverage gate
-    and tie each finding to an observed interaction produces reports that measurably improve interfaces
-    when repaired, and blind expert ratings broadly confirm the ranking, while automated scores alone
-    overstate close differences.
+  - With 2026 frontier models, UX judging that must explore the running interface
+    under a coverage gate and tie each finding to an observed interaction produces
+    reports that measurably improve interfaces when repaired, and blind expert ratings
+    broadly confirm the ranking, while automated scores alone overstate close differences.
 - id: src-uiux-q3-figmaeval
   stale: false
   title: 'FigmaEval: A Benchmark for Evaluating AI Agents in Professional UI Design'
@@ -1532,9 +1570,10 @@ sources:
   sha256: d49edaad8f03fc941bbd97988def9f27a77e9375b1e9ae42db6e7dc98de420d3
   used_in: []
   claims:
-  - With late-2026 judges, agreement between model scores and blinded professional designer preference
-    rose from 65.6% with holistic scoring to 71.2% with six dimensions and 76.58% with a 22-criterion
-    anchored rubric averaged over three judges and three passes.
+  - With late-2026 judges, agreement between model scores and blinded professional
+    designer preference rose from 65.6% with holistic scoring to 71.2% with six dimensions
+    and 76.58% with a 22-criterion anchored rubric averaged over three judges and
+    three passes.
 - id: src-uiux-q3-mtbench
   stale: false
   title: Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena
@@ -1551,10 +1590,11 @@ sources:
   sha256: 358acd1c14f10a279ebe9f1d8bae5948fd0a43807b39f2a956dfa78eb4a3c391
   used_in: []
   claims:
-  - 'On text answers, a strong judge reached 85% agreement with experts (humans with each other: 81%)
-    once position bias was handled by swapping order and counting inconsistent verdicts as ties; few-shot
-    examples raised GPT-4''s order consistency from 65.0% to 77.5%; agreement rose from about 70% to nearly
-    100% as the quality gap widened.'
+  - 'On text answers, a strong judge reached 85% agreement with experts (humans with
+    each other: 81%) once position bias was handled by swapping order and counting
+    inconsistent verdicts as ties; few-shot examples raised GPT-4''s order consistency
+    from 65.0% to 77.5%; agreement rose from about 70% to nearly 100% as the quality
+    gap widened.'
 - id: src-uiux-q3-position-bias
   stale: false
   title: 'Judging the Judges: A Systematic Study of Position Bias in LLM-as-a-Judge'
@@ -1571,8 +1611,8 @@ sources:
   sha256: d7182afe2026c0c122b789b8411a6d74e0968f4d7f89e8ab2c5e568bd30297a3
   used_in: []
   claims:
-  - Position bias is systematic, differs by judge and task, and is driven mostly by how close the two
-    candidates are in quality, not by prompt length.
+  - Position bias is systematic, differs by judge and task, and is driven mostly by
+    how close the two candidates are in quality, not by prompt length.
 - id: src-uiux-q3-uiclip
   stale: false
   title: 'UIClip: A Data-driven Model for Assessing User Interface Design'
@@ -1589,12 +1629,13 @@ sources:
   sha256: cc2ee8bbce3d6fc5a8425241b34608cab2c20818d6fbcb78cda766f33e5b4c46
   used_in: []
   claims:
-  - On designer-rated pairs of real app screens, 2023 to 2024 general vision-language models chose the
-    better design at about chance (GPT-4V 51.58%), while a small model trained on paired good and degraded
-    UIs reached 75.12%.
+  - On designer-rated pairs of real app screens, 2023 to 2024 general vision-language
+    models chose the better design at about chance (GPT-4V 51.58%), while a small
+    model trained on paired good and degraded UIs reached 75.12%.
 - id: src-uiux-q3-nng-ai-prototyping
   stale: false
-  title: 'Good from Afar, But Far from Good: AI Prototyping in Real Design Contexts (NN/G)'
+  title: 'Good from Afar, But Far from Good: AI Prototyping in Real Design Contexts
+    (NN/G)'
   publisher: Nielsen Norman Group
   url: https://www.nngroup.com/articles/ai-prototyping/
   fetched: '2026-12-11'
@@ -1608,13 +1649,13 @@ sources:
   sha256: 64c0f8eab50f80ea4c5d9c0b53e38e15e1c03b0bf8af12f5020f1f82f0cd324d
   used_in: []
   claims:
-  - AI prototyping tools in 2025 produced polished but generic designs (sans-serif, minimal, Shadcn and
-    Tailwind defaults) that looked right at a glance yet missed contextual nuance, which NN/G summarises
-    as good from afar, but far from good.
+  - AI prototyping tools in 2025 produced polished but generic designs (sans-serif,
+    minimal, Shadcn and Tailwind defaults) that looked right at a glance yet missed
+    contextual nuance, which NN/G summarises as good from afar, but far from good.
 - id: src-uiux-q3-design-theater
   stale: false
-  title: 'Design Theater: Evaluating the Gap Between User-Facing Design Reasoning and Implementation in
-    Generative UI Tools'
+  title: 'Design Theater: Evaluating the Gap Between User-Facing Design Reasoning
+    and Implementation in Generative UI Tools'
   publisher: arXiv:2607.22928; AIES 2026
   url: https://arxiv.org/html/2607.22928
   fetched: '2026-12-11'
@@ -1628,9 +1669,9 @@ sources:
   sha256: f6cbb8ea42ecbe790ea72d7551492cb447ca4e76e2fb4cb7719b321131af2398
   used_in: []
   claims:
-  - 'Generative UI tools'' own design rationales overstate what they built: about 25% of stated rationales,
-    and 34% of functional ones, are not implemented, and tools converge on similar visual appearance and
-    layout.'
+  - 'Generative UI tools'' own design rationales overstate what they built: about
+    25% of stated rationales, and 34% of functional ones, are not implemented, and
+    tools converge on similar visual appearance and layout.'
 - id: src-uiux-q3-auv-bench
   stale: false
   title: 'AUV-Bench: Aesthetic Understanding and Generation EValuation for User Interfaces'
@@ -1647,10 +1688,11 @@ sources:
   sha256: 2f90683baebc3d8f263c14792843c36af73b6faab5c3c9a93a01b7523d55e675
   used_in: []
   claims:
-  - With 2026 models, holistic aesthetic scores rank UIs with moderate agreement with designers (SRCC
-    about 0.55 to 0.57, against single-designer ICC of 0.33 to 0.43), but absolute scores are systematically
-    lenient until calibrated on designer ratings, scores often do not move when a specific defect is injected,
-    and exact principle-level diagnosis succeeds at most 24.7% of the time.
+  - With 2026 models, holistic aesthetic scores rank UIs with moderate agreement with
+    designers (SRCC about 0.55 to 0.57, against single-designer ICC of 0.33 to 0.43),
+    but absolute scores are systematically lenient until calibrated on designer ratings,
+    scores often do not move when a specific defect is injected, and exact principle-level
+    diagnosis succeeds at most 24.7% of the time.
 - id: src-uiux-q3-nng-synthetic-users
   stale: false
   title: 'Synthetic Users vs. Human Respondents: Same Conclusion, Less Variation'
@@ -1667,9 +1709,10 @@ sources:
   sha256: 827f15aaeae3a8b5f0168014ecce41d4cd2342712a24c2448910f8f118ec2ecc
   used_in: []
   claims:
-  - Synthetic respondents reproduced the headline conclusion of a 604-person survey but collapsed its
-    variation (93% of synthetic product managers used UX terminology against 44% of real ones), so they
-    can check broad patterns but understate subgroup differences and the tail.
+  - Synthetic respondents reproduced the headline conclusion of a 604-person survey
+    but collapsed its variation (93% of synthetic product managers used UX terminology
+    against 44% of real ones), so they can check broad patterns but understate subgroup
+    differences and the tail.
 - id: src-uiux-q3-vlm-self-pref
   stale: false
   title: MLLM-as-a-Judge Exhibits Model Preference Bias
@@ -1686,8 +1729,9 @@ sources:
   sha256: 8b1522e3865348f95f80cf8b908ed5db00bf862533fcb77450b2b52c1ae0c349
   used_in: []
   claims:
-  - Multimodal judges favour their own outputs and those of models in the same family; a small ensemble
-    of judges from different models reduces this bias while keeping agreement with humans.
+  - Multimodal judges favour their own outputs and those of models in the same family;
+    a small ensemble of judges from different models reduces this bias while keeping
+    agreement with humans.
 - id: src-uiux-q3-designpref
   stale: false
   title: 'DesignPref: Capturing Personal Preferences in Visual Design Generation'
@@ -1704,9 +1748,10 @@ sources:
   sha256: 47babded53002bb1178a9cfefc0e57c5903cd500a56487cc300a846071f53614
   used_in: []
   claims:
-  - Professional designers disagree substantially on which of two generated UIs is better (Krippendorff's
-    alpha 0.25), 2025 frontier judges predict an individual designer's choice only 55 to 59% of the time,
-    and a few of that person's own labelled examples help more than 20 times as many pooled ones.
+  - Professional designers disagree substantially on which of two generated UIs is
+    better (Krippendorff's alpha 0.25), 2025 frontier judges predict an individual
+    designer's choice only 55 to 59% of the time, and a few of that person's own labelled
+    examples help more than 20 times as many pooled ones.
 - id: src-uiux-q4-dtcg-announce
   stale: false
   title: Design Tokens specification reaches first stable version
@@ -1723,9 +1768,9 @@ sources:
   sha256: 3ed6a7922b6fc19e9b7fe3a796c0b8b164417fba13e3f9193b7c8546647b4991
   used_in: []
   claims:
-  - The DTCG format reached its first stable version, 2025.10, on 2025-10-28, with theming (light, dark,
-    accessibility variants), CSS Color 4 colour spaces and aliases, implemented by Style Dictionary, Tokens
-    Studio and Terrazzo.
+  - The DTCG format reached its first stable version, 2025.10, on 2025-10-28, with
+    theming (light, dark, accessibility variants), CSS Color 4 colour spaces and aliases,
+    implemented by Style Dictionary, Tokens Studio and Terrazzo.
 - id: src-uiux-q4-dtcg-format
   stale: false
   title: Design Tokens Format Module 2025.10
@@ -1742,8 +1787,9 @@ sources:
   sha256: f6fd3708336e7d0c0aa840bee9313b47ca335d04521cb032393a37597894a6e6
   used_in: []
   claims:
-  - The 2025.10 format is a Community Group Final Report, not a W3C Standard; a token is a JSON object
-    with $value (and optional inherited $type), and a value may alias another token.
+  - The 2025.10 format is a Community Group Final Report, not a W3C Standard; a token
+    is a JSON object with $value (and optional inherited $type), and a value may alias
+    another token.
 - id: src-uiux-q4-dtcg-resolver
   stale: false
   title: Design Tokens Resolver Module 2025.10
@@ -1760,8 +1806,9 @@ sources:
   sha256: add0f88ccbf5d7f972aa5ed111b17c5038783487bd99a34f34e4bc1ccdf29328
   used_in: []
   claims:
-  - Theming (light and dark, brands, contrast variants) is standardised as resolver modifiers whose contexts
-    multiply; resolution order is significant, later sets override earlier ones.
+  - Theming (light and dark, brands, contrast variants) is standardised as resolver
+    modifiers whose contexts multiply; resolution order is significant, later sets
+    override earlier ones.
 - id: src-uiux-q4-apg-readme
   stale: false
   title: 'ARIA Authoring Practices Guide: Read Me First'
@@ -1778,9 +1825,9 @@ sources:
   sha256: 8c43765e84d88765432c9fd2bb00237a84fc0381665e3b773345e373d15c75a6
   used_in: []
   claims:
-  - An ARIA role promises keyboard behaviour the author must implement; APG patterns are not workarounds
-    for AT gaps, so implementations must be tested with each relevant browser and assistive technology,
-    and touch support is not covered.
+  - An ARIA role promises keyboard behaviour the author must implement; APG patterns
+    are not workarounds for AT gaps, so implementations must be tested with each relevant
+    browser and assistive technology, and touch support is not covered.
 - id: src-uiux-q4-deque-coverage
   stale: false
   title: The Automated Accessibility Coverage Report
@@ -1797,9 +1844,9 @@ sources:
   sha256: 0a842cb4ef02c89c8abadfe616cb1941f8c61f1abef13ed3370cdc0604abf223
   used_in: []
   claims:
-  - Counting issues (not criteria) across 13,000+ first-time audit pages, axe-core found 57.38% of issues;
-    automation found issues in only 16 of 50 WCAG 2.1 AA criteria, and found 0% of Focus Order and Focus
-    Visible issues.
+  - Counting issues (not criteria) across 13,000+ first-time audit pages, axe-core
+    found 57.38% of issues; automation found issues in only 16 of 50 WCAG 2.1 AA criteria,
+    and found 0% of Focus Order and Focus Visible issues.
 - id: src-uiux-q4-gds-tools
   stale: false
   title: What we found when we tested tools on the world's least-accessible webpage
@@ -1816,8 +1863,8 @@ sources:
   sha256: b197194bc3ddb9ac7d1412a219298886f843831da22f5c08caa6178dc5b95e34
   used_in: []
   claims:
-  - On a page seeded with 143 known barriers, the best single tool found 37 to 41% and 29% were missed
-    by all ten tools combined; aXe (pre 3.0) found about 29%.
+  - On a page seeded with 143 known barriers, the best single tool found 37 to 41%
+    and 29% were missed by all ten tools combined; aXe (pre 3.0) found about 29%.
 - id: src-uiux-q4-axe-readme
   stale: false
   title: axe-core README
@@ -1834,9 +1881,9 @@ sources:
   sha256: ac624f3b92a539dafa4752ee42052078e2498975f8cbfaffcec614c7840c101b
   used_in: []
   claims:
-  - axe-core covers WCAG 2.0 to 2.2 A, AA and AAA rules plus best practices, reports uncertain results
-    as incomplete for manual review, and claims 57% average issue coverage with zero false positives by
-    design.
+  - axe-core covers WCAG 2.0 to 2.2 A, AA and AAA rules plus best practices, reports
+    uncertain results as incomplete for manual review, and claims 57% average issue
+    coverage with zero false positives by design.
 - id: src-uiux-q4-cwv
   stale: false
   title: Web Vitals
@@ -1853,8 +1900,9 @@ sources:
   sha256: edeeb950be6c21b28a4e6a21afb82c2ef92da74985838576b8ce1302c4b14ab7
   used_in: []
   claims:
-  - Good Core Web Vitals are LCP at most 2.5 s, INP at most 200 ms and CLS at most 0.1, judged at the
-    75th percentile of page loads split by mobile and desktop; stable metrics change at most once a year.
+  - Good Core Web Vitals are LCP at most 2.5 s, INP at most 200 ms and CLS at most
+    0.1, judged at the 75th percentile of page loads split by mobile and desktop;
+    stable metrics change at most once a year.
 - id: src-uiux-q4-mdc-motion
   stale: false
   title: 'Material Components for Android: Motion'
@@ -1871,9 +1919,10 @@ sources:
   sha256: 3d83de78e05e32abbc678692a9ad563c8a9cb7ba8355ca3374a699da6313b59f
   used_in: []
   claims:
-  - 'Material 3''s physics motion is six spring tokens (fast, default, slow by spatial or effects): spatial
-    springs damping 0.9 at stiffness 1400, 700, 300; effects springs damping 1 (no overshoot) at 3800,
-    1600, 800; easing and duration tokens remain alongside.'
+  - 'Material 3''s physics motion is six spring tokens (fast, default, slow by spatial
+    or effects): spatial springs damping 0.9 at stiffness 1400, 700, 300; effects
+    springs damping 1 (no overshoot) at 3800, 1600, 800; easing and duration tokens
+    remain alongside.'
 - id: src-uiux-q4-apple-liquid-glass
   stale: false
   title: Apple introduces a delightful and elegant new software design
@@ -1890,8 +1939,9 @@ sources:
   sha256: 006ec55d8cd1dd5048b6c5385f8c0396c3d661bc7b8909334a8e405d05b2b544
   used_in: []
   claims:
-  - Apple's 2025 design language makes controls a translucent Liquid Glass layer above content across
-    iOS, iPadOS, macOS, watchOS and tvOS 26, adopted through SwiftUI, UIKit and AppKit APIs.
+  - Apple's 2025 design language makes controls a translucent Liquid Glass layer above
+    content across iOS, iPadOS, macOS, watchOS and tvOS 26, adopted through SwiftUI,
+    UIKit and AppKit APIs.
 - id: src-uiux-q4-nng-liquid-glass
   stale: false
   title: Liquid Glass Is Cracked, and Usability Suffers in iOS 26
@@ -1908,8 +1958,9 @@ sources:
   sha256: 62b2d23588278ce622686045166ea32fdb5c08f98deb94183d969598055f7160
   used_in: []
   claims:
-  - 'An independent expert review judges iOS 26 Liquid Glass less legible and less predictable: translucent
-    controls over busy content lower contrast and compete with content.'
+  - 'An independent expert review judges iOS 26 Liquid Glass less legible and less
+    predictable: translucent controls over busy content lower contrast and compete
+    with content.'
 - id: src-uiux-q4-react-aria
   stale: false
   title: 'React Aria: Accessibility'
@@ -1926,9 +1977,9 @@ sources:
   sha256: ef6253bb1d03e92a91f20b783d6c300850a11c66257dea484176fcfbd23947b7
   used_in: []
   claims:
-  - React Aria implements APG semantics, keyboard, pointer, focus management and announcements, tested
-    on VoiceOver, JAWS, NVDA and TalkBack; labels, contrast, target size, focus rings and motion preferences
-    remain the author's job.
+  - React Aria implements APG semantics, keyboard, pointer, focus management and announcements,
+    tested on VoiceOver, JAWS, NVDA and TalkBack; labels, contrast, target size, focus
+    rings and motion preferences remain the author's job.
 - id: src-uiux-q4-radix-a11y
   stale: false
   title: 'Radix Primitives: Accessibility'
@@ -1945,8 +1996,8 @@ sources:
   sha256: 189514696306d47e458ea5bfbea8b9c082358c58444c5e5b5ba1f84c63332b3b
   used_in: []
   claims:
-  - Radix primitives handle roles, focus management and basic APG keyboard support, but leave labelling
-    to the developer.
+  - Radix primitives handle roles, focus management and basic APG keyboard support,
+    but leave labelling to the developer.
 - id: src-uiux-q4-ark-readme
   stale: false
   title: Ark UI README
@@ -1963,8 +2014,8 @@ sources:
   sha256: b93a7c23aa58bd830e3b643e355e7fce206c121afb97886f7458460a6bd00363
   used_in: []
   claims:
-  - Ark UI is a headless library on Zag.js finite state machines with one API across React, Solid, Vue
-    and Svelte, claiming components tested with real assistive technologies.
+  - Ark UI is a headless library on Zag.js finite state machines with one API across
+    React, Solid, Vue and Svelte, claiming components tested with real assistive technologies.
 - id: src-uiux-q4-playwright-snapshots
   stale: false
   title: 'Playwright: Visual comparisons'
@@ -1981,9 +2032,9 @@ sources:
   sha256: 32e95ed75d3e746f90a0e253770c2cb726bd30183365be9262bd8df0fd23423c
   used_in: []
   claims:
-  - Playwright's toHaveScreenshot compares against stored baselines with pixelmatch (threshold default
-    0.2, maxDiffPixels unset); baselines are per browser and platform and must be generated in the same
-    environment as the run.
+  - Playwright's toHaveScreenshot compares against stored baselines with pixelmatch
+    (threshold default 0.2, maxDiffPixels unset); baselines are per browser and platform
+    and must be generated in the same environment as the run.
 - id: src-uiux-q4-storybook-visual
   stale: false
   title: 'Storybook: Visual tests'
@@ -2000,8 +2051,8 @@ sources:
   sha256: 1c0811f6eecc6a1a021fd7e495590266f20a3488aae6acfaefc159a6831bfb7f
   used_in: []
   claims:
-  - Storybook turns every story into a visual test against accepted baselines; changes are reviewed and
-    accepted by a person.
+  - Storybook turns every story into a visual test against accepted baselines; changes
+    are reviewed and accepted by a person.
 - id: src-uiux-q4-chromatic-threshold
   stale: false
   title: 'Chromatic: Threshold for changes'
@@ -2018,8 +2069,9 @@ sources:
   sha256: bbb1bac4b593ec2e70dc978deeb180e75033e94749e98529c078f819dc543b46
   used_in: []
   claims:
-  - Chromatic flags a visual change when per-pixel YIQ colour distance exceeds diffThreshold (default
-    0.063); the default suppresses anti-aliasing noise but can miss subtle shade changes.
+  - Chromatic flags a visual change when per-pixel YIQ colour distance exceeds diffThreshold
+    (default 0.063); the default suppresses anti-aliasing noise but can miss subtle
+    shade changes.
 - id: src-uiux-q4-nng-skeleton
   stale: false
   title: Skeleton Screens 101
@@ -2036,8 +2088,9 @@ sources:
   sha256: 2d80111c102f8b57ee8a1ff7e9c089ba8901734721dfd46620312c15c96f6981
   used_in: []
   claims:
-  - Use no indicator under 1 s, skeletons (full page) or spinners (one module) from about 1 to 10 s, and
-    a progress bar beyond 10 s or for processes; frame-only skeletons are not recommended.
+  - Use no indicator under 1 s, skeletons (full page) or spinners (one module) from
+    about 1 to 10 s, and a progress bar beyond 10 s or for processes; frame-only skeletons
+    are not recommended.
 - id: src-uiux-q4-react-useoptimistic
   stale: false
   title: 'React: useOptimistic'
@@ -2054,8 +2107,9 @@ sources:
   sha256: bf76ff2033a58c617ec0f810a1ddb8eb952a745d8f6dddb19c1195dad30fe936
   used_in: []
   claims:
-  - React's useOptimistic shows the expected result immediately during an Action and falls back to the
-    real value if the Action fails, so the failure must be surfaced to the user.
+  - React's useOptimistic shows the expected result immediately during an Action and
+    falls back to the real value if the Action fails, so the failure must be surfaced
+    to the user.
 - id: src-uiux-q4-mdn-reduced-motion
   stale: false
   title: 'MDN: prefers-reduced-motion'
@@ -2072,8 +2126,9 @@ sources:
   sha256: 1430f46e2a320f28f3778d83e5646b913c836aa380042e16664d3057f742b692
   used_in: []
   claims:
-  - 'prefers-reduced-motion: reduce signals that the user wants non-essential motion removed, reduced
-    or replaced; scaling and panning large objects are vestibular triggers.'
+  - 'prefers-reduced-motion: reduce signals that the user wants non-essential motion
+    removed, reduced or replaced; scaling and panning large objects are vestibular
+    triggers.'
 - id: src-uiux-q4-android-wsc
   stale: false
   title: Use window size classes
@@ -2090,8 +2145,9 @@ sources:
   sha256: 0eb41f853e5fa9a881c7736a56ecfb5b0dca57a73c2644916bd909987e46a1a0
   used_in: []
   claims:
-  - 'Android adaptive layout uses window size classes by available window width: compact under 600dp,
-    medium 600 to 840dp, expanded 840 to 1200dp, large 1200 to 1600dp, extra large 1600dp and up.'
+  - 'Android adaptive layout uses window size classes by available window width: compact
+    under 600dp, medium 600 to 840dp, expanded 840 to 1200dp, large 1200 to 1600dp,
+    extra large 1600dp and up.'
 - id: src-uiux-q4-webaim-million
   stale: false
   title: 'The WebAIM Million: 2026 report'
@@ -2108,8 +2164,9 @@ sources:
   sha256: e4586b32e8643d1c4b1a854b78ab182a9fd218d5ecb9f21ebeb782ba6511a88c
   used_in: []
   claims:
-  - In February 2026, 95.9% of the top million home pages had automatically detected WCAG 2 failures (56.1
-    errors per page, low contrast on 83.9%); pages using ARIA averaged 59.1 errors against 42 without.
+  - In February 2026, 95.9% of the top million home pages had automatically detected
+    WCAG 2 failures (56.1 errors per page, low contrast on 83.9%); pages using ARIA
+    averaged 59.1 errors against 42 without.
 - id: src-uiux-q4-web-features
   stale: false
   title: web-features data.json (Baseline status), web-features@3.50.0
@@ -2126,10 +2183,11 @@ sources:
   sha256: 30a225ca5c16869da09aacee590dbb322c50c75b4d0243e8572a7023254dc265
   used_in: []
   claims:
-  - 'As of web-features 3.50.0 (fetched 2026-12-11): container size queries, :has(), light-dark(), Oklch
-    and color-mix are Baseline widely available; popover, view transitions, invoker commands, field-sizing,
-    scroll-driven animations and (since 2026-12-08) anchor positioning and cross-document view transitions
-    are newly available; popover=hint, interest invokers, scroll-state queries and prefers-reduced-transparency
+  - 'As of web-features 3.50.0 (fetched 2026-12-11): container size queries, :has(),
+    light-dark(), Oklch and color-mix are Baseline widely available; popover, view
+    transitions, invoker commands, field-sizing, scroll-driven animations and (since
+    2026-12-08) anchor positioning and cross-document view transitions are newly available;
+    popover=hint, interest invokers, scroll-state queries and prefers-reduced-transparency
     are not Baseline.'
 - id: src-uiux-q4-apple-hig-motion
   stale: false
@@ -2147,8 +2205,9 @@ sources:
   sha256: 957268c323af4617dabb6c0449d0920248c995159d54f76c691aa180ceb72a61
   used_in: []
   claims:
-  - Apple requires motion to be purposeful, optional (never the only carrier of information), brief, cancellable
-    and rare on frequent interactions; system components adapt motion to accessibility settings.
+  - Apple requires motion to be purposeful, optional (never the only carrier of information),
+    brief, cancellable and rare on frequent interactions; system components adapt
+    motion to accessibility settings.
 - id: src-uiux-q4-apple-hig-dark-mode
   stale: false
   title: 'Human Interface Guidelines: Dark Mode'
@@ -2165,9 +2224,9 @@ sources:
   sha256: cf352a73655e616568441efefb295802ade3e7f34980f33c35f0ee778cf4f3e7
   used_in: []
   claims:
-  - Dark Mode colours are not inversions of light ones; use semantic adaptive colours, at least 4.5:1
-    contrast and 7:1 for custom small text, base and elevated backgrounds for depth, and test with Increase
-    Contrast and Reduce Transparency.
+  - Dark Mode colours are not inversions of light ones; use semantic adaptive colours,
+    at least 4.5:1 contrast and 7:1 for custom small text, base and elevated backgrounds
+    for depth, and test with Increase Contrast and Reduce Transparency.
 - id: src-uiux-q4-material-web-tokens
   stale: false
   title: 'Material Web: Theming (tokens)'
@@ -2184,8 +2243,9 @@ sources:
   sha256: 31a63ecb6a337910adcdc8b7e464b78b5a8f0b51dbbc720471b591a48b86c126
   used_in: []
   claims:
-  - Material layers tokens as reference (raw values), system (roles and decisions) and component (element
-    attributes mapped to system tokens), exposed on the web as scoped CSS custom properties.
+  - Material layers tokens as reference (raw values), system (roles and decisions)
+    and component (element attributes mapped to system tokens), exposed on the web
+    as scoped CSS custom properties.
 - id: src-uiux-q4-google-expressive-research
   stale: false
   title: 'Expressive Design: Google''s UX Research'
@@ -2202,8 +2262,9 @@ sources:
   sha256: 78e7e4fa7615ee81dd72dec607e3a30a2d990d99163ddbc8dcd3a4d3e61103c3
   used_in: []
   claims:
-  - Google reports 46 studies with over 18,000 participants behind M3 Expressive, with key elements spotted
-    up to four times faster in eye tracking, while a strong minority preferred calmer designs.
+  - Google reports 46 studies with over 18,000 participants behind M3 Expressive,
+    with key elements spotted up to four times faster in eye tracking, while a strong
+    minority preferred calmer designs.
 - id: src-uiux-q4-nng-empty-states
   stale: false
   title: 'Designing Empty States in Complex Applications: 3 Guidelines'
@@ -2220,8 +2281,8 @@ sources:
   sha256: ef525fbeafe22980f03401f0855aa37e17549dea60cb6dfbfe9d01fa723811d6
   used_in: []
   claims:
-  - Empty states must say whether the system is loading, finished, failed or filtered; a 'No records'
-    message shown while loading is a defect.
+  - Empty states must say whether the system is loading, finished, failed or filtered;
+    a 'No records' message shown while loading is a defect.
 - id: src-uiux-q4-mozilla-use-tokens
   stale: false
   title: 'stylelint-plugin-mozilla: use-design-tokens'
@@ -2238,12 +2299,12 @@ sources:
   sha256: f4192e8ee838b148d3077622b6b0a4750b1a4b0036832a900f0da40798725ccd
   used_in: []
   claims:
-  - 'Token use can be enforced mechanically: a stylelint rule fails CSS declarations that use hard-coded
-    values or a token of the wrong category for the property.'
+  - 'Token use can be enforced mechanically: a stylelint rule fails CSS declarations
+    that use hard-coded values or a token of the wrong category for the property.'
 - id: src-uiux-q5-scheibehenne-2010
   stale: false
-  title: Can There Ever Be Too Many Options? A Meta-Analytic Review of Choice Overload (Journal of Consumer
-    Research 37(3), 2010; abstract record)
+  title: Can There Ever Be Too Many Options? A Meta-Analytic Review of Choice Overload
+    (Journal of Consumer Research 37(3), 2010; abstract record)
   publisher: RePEc/IDEAS (Scheibehenne, Greifeneder, Todd)
   url: https://ideas.repec.org/a/oup/jconrs/v37y2010i3p409-425.html
   fetched: '2026-12-11'
@@ -2258,12 +2319,12 @@ sources:
   bytes: 32958
   used_in: []
   claims:
-  - Across 50 experiments (N = 5,036) the mean choice overload effect is virtually zero, with large between-study
-    variance and no sufficient condition identified.
+  - Across 50 experiments (N = 5,036) the mean choice overload effect is virtually
+    zero, with large between-study variance and no sufficient condition identified.
 - id: src-uiux-q5-chernev-2015
   stale: false
-  title: 'When Product Assortment Leads to Choice Overload: A Conceptual Review and Meta-Analysis (Journal
-    of Consumer Psychology 25(2), 2015; abstract record)'
+  title: 'When Product Assortment Leads to Choice Overload: A Conceptual Review and
+    Meta-Analysis (Journal of Consumer Psychology 25(2), 2015; abstract record)'
   publisher: Kellogg School of Management (Chernev, Böckenholt, Goodman)
   url: https://www.kellogg.northwestern.edu/academics-research/research/detail/2015/when-product-assortment-leads-to-choice-overload-a-conceptual/
   fetched: '2026-12-11'
@@ -2278,12 +2339,12 @@ sources:
   bytes: 116700
   used_in: []
   claims:
-  - 'Choice overload appears reliably only under moderators: complex sets, hard tasks, uncertain preferences
-    and an effort-minimising goal.'
+  - 'Choice overload appears reliably only under moderators: complex sets, hard tasks,
+    uncertain preferences and an effort-minimising goal.'
 - id: src-uiux-q5-alaybek-2022
   stale: false
-  title: All’s well that ends (and peaks) well? A meta-analysis of the peak-end rule and duration neglect
-    (OBHDP 170, 2022; abstract record)
+  title: All’s well that ends (and peaks) well? A meta-analysis of the peak-end rule
+    and duration neglect (OBHDP 170, 2022; abstract record)
   publisher: RePEc/IDEAS (Alaybek et al.)
   url: https://ideas.repec.org/a/eee/jobhdp/v170y2022ics0749597822000334.html
   fetched: '2026-12-11'
@@ -2298,11 +2359,13 @@ sources:
   bytes: 50849
   used_in: []
   claims:
-  - Peak and end episodes strongly predict retrospective evaluations (r = 0.581), about as strongly as
-    the mean of all episodes, while duration has essentially no effect.
+  - Peak and end episodes strongly predict retrospective evaluations (r = 0.581),
+    about as strongly as the mean of all episodes, while duration has essentially
+    no effect.
 - id: src-uiux-q5-nng-delight
   stale: false
-  title: 'A Theory of User Delight: Why Usability Is the Foundation for Delightful Experiences'
+  title: 'A Theory of User Delight: Why Usability Is the Foundation for Delightful
+    Experiences'
   publisher: Nielsen Norman Group
   url: https://www.nngroup.com/articles/theory-user-delight/
   fetched: '2026-12-11'
@@ -2317,8 +2380,8 @@ sources:
   bytes: 205316
   used_in: []
   claims:
-  - 'Delight is layered: surface delight (animation, witty microcopy) is cheap and risky; deep delight
-    requires function, reliability and usability first.'
+  - 'Delight is layered: surface delight (animation, witty microcopy) is cheap and
+    risky; deep delight requires function, reliability and usability first.'
 - id: src-uiux-q5-norman-emotional
   stale: false
   title: 'Emotional Design: People and Things'
@@ -2336,8 +2399,8 @@ sources:
   bytes: 75374
   used_in: []
   claims:
-  - Norman’s visceral, behavioural and reflective levels are a descriptive framework; its author’s own
-    test was a preliminary, informal study of three alarm clocks.
+  - Norman’s visceral, behavioural and reflective levels are a descriptive framework;
+    its author’s own test was a preliminary, informal study of three alarm clocks.
 - id: src-uiux-q5-google-expressive
   stale: false
   title: 'Better, Easier, Emotional UX: the research behind Material 3 Expressive'
@@ -2355,9 +2418,9 @@ sources:
   bytes: 151040
   used_in: []
   claims:
-  - Expressive design (colour, shape, size, containment) was preferred and found faster in Google’s own
-    studies, but broke usability when it abandoned familiar patterns, and a strong minority preferred
-    calmer versions.
+  - Expressive design (colour, shape, size, containment) was preferred and found faster
+    in Google’s own studies, but broke usability when it abandoned familiar patterns,
+    and a strong minority preferred calmer versions.
 - id: src-uiux-q5-amershi-2019
   stale: false
   title: Guidelines for Human-AI Interaction (CHI 2019)
@@ -2375,8 +2438,8 @@ sources:
   bytes: 1405242
   used_in: []
   claims:
-  - Eighteen human-AI guidelines (G1 to G18) were validated for relevance and clarity by 49 practitioners
-    against 20 products, a heuristic-evaluation style test.
+  - Eighteen human-AI guidelines (G1 to G18) were validated for relevance and clarity
+    by 49 practitioners against 20 products, a heuristic-evaluation style test.
 - id: src-uiux-q5-pair-trust
   stale: false
   title: 'People + AI Guidebook: Explainability + Trust'
@@ -2394,8 +2457,8 @@ sources:
   bytes: 941372
   used_in: []
   claims:
-  - Google PAIR frames the goal of AI explanation as calibrated, not maximal, trust, and treats confidence
-    display as a design decision.
+  - Google PAIR frames the goal of AI explanation as calibrated, not maximal, trust,
+    and treats confidence display as a design decision.
 - id: src-uiux-q5-pair-errors
   stale: false
   title: 'People + AI Guidebook: Errors + Graceful Failure'
@@ -2413,8 +2476,8 @@ sources:
   bytes: 680711
   used_in: []
   claims:
-  - Whether an AI output is an error depends on the user’s expectations, so error design starts from the
-    expectation the product sets.
+  - Whether an AI output is an error depends on the user’s expectations, so error
+    design starts from the expectation the product sets.
 - id: src-uiux-q5-apple-genai
   stale: false
   title: 'Human Interface Guidelines: Generative AI'
@@ -2432,12 +2495,12 @@ sources:
   bytes: 19363
   used_in: []
   claims:
-  - Apple’s generative AI guidance requires disclosure, refine and revert controls near output, specific
-    progress messages, and hallucination awareness.
+  - Apple’s generative AI guidance requires disclosure, refine and revert controls
+    near output, specific progress messages, and hallucination awareness.
 - id: src-uiux-q5-bansal-2021
   stale: false
-  title: Does the Whole Exceed its Parts? The Effect of AI Explanations on Complementary Team Performance
-    (CHI 2021)
+  title: Does the Whole Exceed its Parts? The Effect of AI Explanations on Complementary
+    Team Performance (CHI 2021)
   publisher: arXiv (Bansal et al.)
   url: https://arxiv.org/pdf/2006.14779
   fetched: '2026-12-11'
@@ -2452,12 +2515,12 @@ sources:
   bytes: 3420209
   used_in: []
   claims:
-  - When humans and AI are comparably accurate, explanations raise acceptance of AI advice whether or
-    not it is right, and add nothing over showing confidence.
+  - When humans and AI are comparably accurate, explanations raise acceptance of AI
+    advice whether or not it is right, and add nothing over showing confidence.
 - id: src-uiux-q5-bucinca-2021
   stale: false
-  title: 'To Trust or to Think: Cognitive Forcing Functions Can Reduce Overreliance on AI in AI-assisted
-    Decision-making (CSCW 2021)'
+  title: 'To Trust or to Think: Cognitive Forcing Functions Can Reduce Overreliance
+    on AI in AI-assisted Decision-making (CSCW 2021)'
   publisher: arXiv (Buçinca, Malaya, Gajos)
   url: https://arxiv.org/pdf/2102.09692
   fetched: '2026-12-11'
@@ -2472,12 +2535,13 @@ sources:
   bytes: 1910784
   used_in: []
   claims:
-  - Friction that makes people think before accepting AI output reduces overreliance, but users like those
-    designs least, and the benefit goes mostly to high need-for-cognition users.
+  - Friction that makes people think before accepting AI output reduces overreliance,
+    but users like those designs least, and the benefit goes mostly to high need-for-cognition
+    users.
 - id: src-uiux-q5-zhang-2020
   stale: false
-  title: Effect of Confidence and Explanation on Accuracy and Trust Calibration in AI-Assisted Decision
-    Making (FAT* 2020)
+  title: Effect of Confidence and Explanation on Accuracy and Trust Calibration in
+    AI-Assisted Decision Making (FAT* 2020)
   publisher: arXiv (Zhang, Liao, Bellamy)
   url: https://arxiv.org/pdf/2001.02114
   fetched: '2026-12-11'
@@ -2492,8 +2556,8 @@ sources:
   bytes: 671555
   used_in: []
   claims:
-  - Per-case confidence scores calibrate trust; local explanations did not; calibration alone did not
-    raise joint accuracy.
+  - Per-case confidence scores calibrate trust; local explanations did not; calibration
+    alone did not raise joint accuracy.
 - id: src-uiux-q5-gajos-2008
   stale: false
   title: Predictability and Accuracy in Adaptive User Interfaces (CHI 2008)
@@ -2511,7 +2575,8 @@ sources:
   bytes: 568273
   used_in: []
   claims:
-  - Adaptive UI only pays when it is accurate; predictability improves satisfaction; accuracy drives performance.
+  - Adaptive UI only pays when it is accurate; predictability improves satisfaction;
+    accuracy drives performance.
 - id: src-uiux-q5-findlater-2004
   stale: false
   title: A Comparison of Static, Adaptive, and Adaptable Menus (CHI 2004)
@@ -2529,7 +2594,8 @@ sources:
   bytes: 330436
   used_in: []
   claims:
-  - Static menus beat adaptive ones for speed; users preferred user-controlled (adaptable) personalisation.
+  - Static menus beat adaptive ones for speed; users preferred user-controlled (adaptable)
+    personalisation.
 - id: src-uiux-q5-reinecke-2014
   stale: false
   title: Quantifying Visual Preferences Around the World (CHI 2014)
@@ -2547,7 +2613,8 @@ sources:
   bytes: 9271701
   used_in: []
   claims:
-  - Peak visual appeal (colourfulness and complexity) differs by gender, education, age and country.
+  - Peak visual appeal (colourfulness and complexity) differs by gender, education,
+    age and country.
 - id: src-uiux-q5-thielsch-2019
   stale: false
   title: 'Visual Aesthetics and Performance: A First Meta-Analysis (CHI 2019)'
@@ -2565,10 +2632,12 @@ sources:
   bytes: 410740
   used_in: []
   claims:
-  - Interface aesthetics has a small positive effect on objective performance (g = 0.12) with high heterogeneity.
+  - Interface aesthetics has a small positive effect on objective performance (g =
+    0.12) with high heterogeneity.
 - id: src-uiux-q5-myers-1985
   stale: false
-  title: The Importance of Percent-Done Progress Indicators for Computer-Human Interfaces (CHI 1985)
+  title: The Importance of Percent-Done Progress Indicators for Computer-Human Interfaces
+    (CHI 1985)
   publisher: Carnegie Mellon (Myers)
   url: https://www.cs.cmu.edu/~bam/papers/percentdoneCHI85.pdf
   fetched: '2026-12-11'
@@ -2583,8 +2652,8 @@ sources:
   bytes: 565310
   used_in: []
   claims:
-  - People prefer percent-done progress indicators during waits; the hypothesised response-time effects
-    did not reach significance.
+  - People prefer percent-done progress indicators during waits; the hypothesised
+    response-time effects did not reach significance.
 - id: src-uiux-q5-harrison-2007
   stale: false
   title: Rethinking the Progress Bar (UIST 2007)
@@ -2602,12 +2671,12 @@ sources:
   bytes: 727662
   used_in: []
   claims:
-  - Progress that accelerates toward the end feels faster; pauses near the end feel slower, a peak-end
-    effect on waiting.
+  - Progress that accelerates toward the end feels faster; pauses near the end feel
+    slower, a peak-end effect on waiting.
 - id: src-uiux-q5-jachimowicz-2019
   stale: false
-  title: 'When and why defaults influence decisions: a meta-analysis of default effects (Behavioural Public
-    Policy 3(2), 2019)'
+  title: 'When and why defaults influence decisions: a meta-analysis of default effects
+    (Behavioural Public Policy 3(2), 2019)'
   publisher: Cambridge University Press (Jachimowicz, Duncan, Weber, Johnson)
   url: https://www.cambridge.org/core/journals/behavioural-public-policy/article/when-and-why-defaults-influence-decisions-a-metaanalysis-of-default-effects/67AF6972CFB52698A60B6BD94B70C2C0
   fetched: '2026-12-11'
@@ -2622,8 +2691,8 @@ sources:
   bytes: 1553010
   used_in: []
   claims:
-  - Defaults have a medium effect on choice (d = 0.68), strongest when they act through endorsement and
-    endowment, with wide variation.
+  - Defaults have a medium effect on choice (d = 0.68), strongest when they act through
+    endorsement and endowment, with wide variation.
 - id: src-uiux-q5-maier-2022
   stale: false
   title: No evidence for nudging after adjusting for publication bias (PNAS 2022 letter)
@@ -2641,12 +2710,12 @@ sources:
   bytes: 118076
   used_in: []
   claims:
-  - After bias correction the average nudge effect is indistinguishable from zero; structural nudges such
-    as defaults are undecided, not refuted.
+  - After bias correction the average nudge effect is indistinguishable from zero;
+    structural nudges such as defaults are undecided, not refuted.
 - id: src-uiux-q5-kano-dynamic
   stale: false
-  title: Verifying dynamic Kano’s model to support new product/service development (JIEM 2018; abstract
-    record)
+  title: Verifying dynamic Kano’s model to support new product/service development
+    (JIEM 2018; abstract record)
   publisher: Journal of Industrial Engineering and Management (Borgianni)
   url: https://doi.org/10.3926/jiem.2591
   fetched: '2026-12-11'
@@ -2661,7 +2730,8 @@ sources:
   bytes: 24322
   used_in: []
   claims:
-  - The Kano life cycle (attractive to one-dimensional to must-be) is only partially confirmed empirically.
+  - The Kano life cycle (attractive to one-dimensional to must-be) is only partially
+    confirmed empirically.
 - id: src-uiux-q5-govuk-clear
   stale: false
   title: 'Writing to GOV.UK standards: Clear language'
@@ -2679,8 +2749,8 @@ sources:
   bytes: 32321
   used_in: []
   claims:
-  - GOV.UK mandates plain English for all readers including specialists, citing preference research on
-    legal language.
+  - GOV.UK mandates plain English for all readers including specialists, citing preference
+    research on legal language.
 - id: src-uiux-q5-mailchimp-voice
   stale: false
   title: 'Mailchimp Content Style Guide: Voice and Tone'
@@ -2698,7 +2768,8 @@ sources:
   bytes: 13667
   used_in: []
   claims:
-  - Voice is constant; tone adapts to the reader’s emotional state; clarity outranks wit.
+  - Voice is constant; tone adapts to the reader’s emotional state; clarity outranks
+    wit.
 - id: src-uiux-q5-latency-2026
   stale: false
   title: Latency and perceived output quality in human-LLM interaction (arXiv 2604.06183)
@@ -2716,11 +2787,12 @@ sources:
   bytes: 361668
   used_in: []
   claims:
-  - In one 240-person experiment, faster first tokens made answers seem less thoughtful; latency is a
-    perceived-quality variable, not only a cost.
+  - In one 240-person experiment, faster first tokens made answers seem less thoughtful;
+    latency is a perceived-quality variable, not only a cost.
 - id: src-uiux-q5-cheng-2025
   stale: false
-  title: Sycophantic AI decreases prosocial intentions and promotes dependence (arXiv 2510.01395)
+  title: Sycophantic AI decreases prosocial intentions and promotes dependence (arXiv
+    2510.01395)
   publisher: arXiv (Cheng et al., Stanford)
   url: https://arxiv.org/pdf/2510.01395v1
   fetched: '2026-12-11'
@@ -2735,11 +2807,12 @@ sources:
   bytes: 5416796
   used_in: []
   claims:
-  - Users rate flattering AI higher and trust it more even as it harms their judgement, so satisfaction
-    ratings can reward harmful design.
+  - Users rate flattering AI higher and trust it more even as it harms their judgement,
+    so satisfaction ratings can reward harmful design.
 - id: src-uiux-q5-sun-wang-2025
   stale: false
-  title: 'Be Friendly, Not Friends: How LLM Sycophancy Shapes User Trust (arXiv 2502.10844, CHI 2026)'
+  title: 'Be Friendly, Not Friends: How LLM Sycophancy Shapes User Trust (arXiv 2502.10844,
+    CHI 2026)'
   publisher: arXiv (Sun, Wang)
   url: https://arxiv.org/pdf/2502.10844v3
   fetched: '2026-12-11'
@@ -2754,12 +2827,12 @@ sources:
   bytes: 1417602
   used_in: []
   claims:
-  - 'Warmth and agreement interact: a friendly assistant that also agrees loses trust; a neutral one that
-    agrees gains it, which can inflate trust beyond capability.'
+  - 'Warmth and agreement interact: a friendly assistant that also agrees loses trust;
+    a neutral one that agrees gains it, which can inflate trust beyond capability.'
 - id: src-uiux-q5-mittal-2023
   stale: false
-  title: 'Customer satisfaction, loyalty behaviors, and firm financial performance: what 40 years of research
-    tells us (Marketing Letters 2023)'
+  title: 'Customer satisfaction, loyalty behaviors, and firm financial performance:
+    what 40 years of research tells us (Marketing Letters 2023)'
   publisher: Springer (Mittal, Han, Frennea, Westbrook)
   url: https://link.springer.com/article/10.1007/s11002-023-09671-w
   fetched: '2026-12-11'
@@ -2774,5 +2847,646 @@ sources:
   bytes: 73668
   used_in: []
   claims:
-  - Satisfaction correlates strongly with retention (r = 0.60) and word of mouth, and only moderately
-    with spending and price; delight as such is not separated out.
+  - Satisfaction correlates strongly with retention (r = 0.60) and word of mouth,
+    and only moderately with spending and price; delight as such is not separated
+    out.
+- id: src-uiviz-q1-heer-bostock-2010
+  stale: false
+  title: 'Crowdsourcing graphical perception: using Mechanical Turk to assess visualization
+    design (CHI 2010)'
+  publisher: Heer and Bostock, Stanford
+  url: https://vis.stanford.edu/files/2010-MTurk-CHI.pdf
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiviz-q1-heer-bostock-2010.md
+  raw: docs/research/sources/raw/src-uiviz-q1-heer-bostock-2010.pdf
+  markdown: docs/research/sources/md/src-uiviz-q1-heer-bostock-2010.md
+  sha256: afb3134793b87e1a6bb869eee2f64498f32717a384d732d293a7e9b5a1ac52a5
+  bytes: 621961
+  used_in: []
+  claims:
+  - Heer and Bostock replicate Cleveland and McGill's position-length experiment on
+    Mechanical Turk and find crowdsourced perception experiments viable.
+  - Position along a common scale and length are the most accurately judged encodings;
+    angle and area are judged less accurately (experiment types 1-7 follow the Cleveland
+    and McGill ranking).
+- id: src-uiviz-q2-data-to-viz-barplot
+  stale: false
+  title: Barplot (Data to Viz chart catalogue page)
+  publisher: Data to Viz (Yan Holtz)
+  url: https://www.data-to-viz.com/graph/barplot.html
+  fetched: '2026-12-12'
+  tier: T3
+  kind: review
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-uiviz-q2-data-to-viz-barplot.md
+  raw: docs/research/sources/raw/src-uiviz-q2-data-to-viz-barplot.html
+  markdown: docs/research/sources/md/src-uiviz-q2-data-to-viz-barplot.md
+  sha256: 1d4658352cef71b22cc4bf2491e7117fa35e0957b86e47cee80139e1d2e4cc4a
+  bytes: 155623
+  used_in: []
+  claims:
+  - 'Barplot page: an ordered barplot displays both ranking and specific values, making
+    position/length encodings do double duty.'
+  - 'Common mistakes per the catalogue: confounding bar chart with histogram, and
+    using barplots for several values per group where boxplot/violin show distributions.'
+- id: src-uiviz-q5-nng-dashboards
+  stale: false
+  title: 'Dashboards: preattentive processing and quantitative representation (Nielsen
+    Norman Group)'
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/dashboards-preattentive/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiviz-q5-nng-dashboards.md
+  raw: docs/research/sources/raw/src-uiviz-q5-nng-dashboards.html
+  markdown: docs/research/sources/md/src-uiviz-q5-nng-dashboards.md
+  sha256: 8cc07f003811ee378f64840cf7e0a13dc0487e618a430ef33bf016a9451b6548
+  bytes: 209295
+  used_in: []
+  claims:
+  - Operational vs analytical dashboards differ in time sensitivity and consequence,
+    and the distinction should drive chart choice and update cadence.
+  - Circular and area-based graphs are difficult to interpret quickly or accurately;
+    linear position/length graphs are preferred for operational display.
+- id: src-uiviz-q3-ibm-color
+  stale: false
+  title: 'IBM Design Language: Color (contrast ratios and color families)'
+  publisher: IBM
+  url: https://www.ibm.com/design/language/color/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-uiviz-q3-ibm-color.md
+  raw: docs/research/sources/raw/src-uiviz-q3-ibm-color.html
+  markdown: docs/research/sources/md/src-uiviz-q3-ibm-color.md
+  sha256: 51bdb8f834ced7b4cbb0e71fdd40c09038e9deef679a8f27e154383bffb4d008
+  bytes: 3688395
+  used_in: []
+  claims:
+  - WCAG sets 4.5:1 for small text, 3:1 for large text, and 3:1 for graphical elements
+    such as chart components (per IBM's restatement).
+  - IBM eliminates specific color combinations from its acceptable families, with
+    data visualization as the named exception class.
+- id: src-uiviz-q3-mdn-img-role
+  stale: false
+  title: 'ARIA: img role (MDN Web Docs)'
+  publisher: MDN Web Docs (Mozilla)
+  url: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/img_role
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-uiviz-q3-mdn-img-role.md
+  raw: docs/research/sources/raw/src-uiviz-q3-mdn-img-role.html
+  markdown: docs/research/sources/md/src-uiviz-q3-mdn-img-role.md
+  sha256: 030559f7b75bc874e559eec38a9bd19453ccf1188e844f4a597f805359f46a22
+  bytes: 173463
+  used_in: []
+  claims:
+  - With role=img, assistive technology considers the element a black box and does
+    not access individual elements inside it.
+  - A comprehensive overall descriptive alternative (aria-label or referencedby description)
+    must carry the chart's meaning.
+- id: src-uiviz-q3-highcharts-a11y
+  stale: false
+  title: Highcharts accessibility module documentation
+  publisher: Highcharts
+  url: https://www.highcharts.com/docs/accessibility/accessibility-module
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-uiviz-q3-highcharts-a11y.md
+  raw: docs/research/sources/raw/src-uiviz-q3-highcharts-a11y.html
+  markdown: docs/research/sources/md/src-uiviz-q3-highcharts-a11y.md
+  sha256: 9967114d422f294e4d6dec6ed12fdbfe0b130e959a09f35bbb67fed329381a7b
+  bytes: 171738
+  used_in: []
+  claims:
+  - Highcharts recommends a text description of the chart as the most important accessibility
+    option, ideally visible text linked to the chart.
+  - Without the accessibility module a chart is interpreted as an image with its title
+    in aria-label; the module adds description, keyboard navigation, and ARIA roles.
+- id: src-uiviz-q4-vega-lite-encoding
+  stale: false
+  title: Vega-Lite encoding documentation (channels and field definitions)
+  publisher: Vega-Lite project (U Washington Interactive Data Lab lineage)
+  url: https://vega.github.io/vega-lite/docs/encoding.html
+  fetched: '2026-12-12'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiviz-q4-vega-lite-encoding.md
+  raw: docs/research/sources/raw/src-uiviz-q4-vega-lite-encoding.html
+  markdown: docs/research/sources/md/src-uiviz-q4-vega-lite-encoding.md
+  sha256: 70248c07869d195ac6c7446a55f3206d52502ca196ba9f4e6d669bd19a79395f
+  bytes: 90516
+  used_in: []
+  claims:
+  - Encoding channels in Vega-Lite include position, polar position, geographic position,
+    and mark-property channels such as color, opacity, size, angle, and shape.
+  - A field definition describes the data field encoded by a channel, distinct from
+    constant value definitions and datum definitions.
+- id: src-uiforms-q1-nng-form-design
+  stale: false
+  title: 'Web form design (Nielsen Norman Group): keep forms short, single-purpose,
+    forgiving'
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/web-form-design/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiforms-q1-nng-form-design.md
+  raw: docs/research/sources/raw/src-uiforms-q1-nng-form-design.html
+  markdown: docs/research/sources/md/src-uiforms-q1-nng-form-design.md
+  sha256: df7498d8c11f96d42130cdbb1df114da04cd46fa3f6d0f0d259dc9b4e40c1b6c
+  bytes: 200904
+  used_in: []
+  claims:
+  - 'Keep forms short: removing fields that can be derived, deferred, or omitted reduces
+    effort and increases completion.'
+  - Form design depends on length, context of use, and data being collected; guidelines
+    are starting points to deviate from only with reason.
+- id: src-uiforms-q1-nng-placeholder
+  stale: false
+  title: Placeholders in form fields are harmful (Nielsen Norman Group)
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/form-design-placeholders/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiforms-q1-nng-placeholder.md
+  raw: docs/research/sources/raw/src-uiforms-q1-nng-placeholder.html
+  markdown: docs/research/sources/md/src-uiforms-q1-nng-placeholder.md
+  sha256: 2b395fac21df8f0e7aac66ce271b2782f232d871f89ebaeb817f3e10890f02dd
+  bytes: 204272
+  used_in: []
+  claims:
+  - Placeholders that replace labels strain short-term memory because the label text
+    disappears on input.
+  - Without visible labels users cannot check their work before submitting and cannot
+    tell which field an error message refers to.
+- id: src-uiforms-q1-nng-eas-forms
+  stale: false
+  title: 'EAS framework for forms: Eliminate, Automate, Simplify (Nielsen Norman Group)'
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/eas-framework-simplify-forms/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiforms-q1-nng-eas-forms.md
+  raw: docs/research/sources/raw/src-uiforms-q1-nng-eas-forms.html
+  markdown: docs/research/sources/md/src-uiforms-q1-nng-eas-forms.md
+  sha256: adf8a5bb84586cb2d68078dab137f369105582faa810fa36b215ec3340154346
+  bytes: 205018
+  used_in: []
+  claims:
+  - EAS orders form reduction as eliminate, then automate, then simplify, targeting
+    effort and completion rates.
+  - Automation means reusing existing data and inferring values instead of asking;
+    simplification means defaults, alternative input, and flexible formatting.
+- id: src-uiforms-q2-nng-errors-guidelines
+  stale: false
+  title: 'Error correction flows: 10 principles for form error design (Nielsen Norman
+    Group)'
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/errors-forms-design-guidelines/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiforms-q2-nng-errors-guidelines.md
+  raw: docs/research/sources/raw/src-uiforms-q2-nng-errors-guidelines.html
+  markdown: docs/research/sources/md/src-uiforms-q2-nng-errors-guidelines.md
+  sha256: 7709f0948207a8b2394fc2229735856a45fade999693468557df85e4667b8dcc
+  bytes: 204135
+  used_in: []
+  claims:
+  - Aim for inline validation whenever possible; when server round-trips are required,
+    messages must be clear, actionable, and easy to relocate after reload.
+  - Do not validate fields before input is complete, do not use validation summaries
+    as the only error indication, and do not use tooltips to report errors.
+- id: src-uiforms-q2-nng-passwords
+  stale: false
+  title: 'Password creation usability: show rules, show input, show strength (Nielsen
+    Norman Group)'
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/password-creation/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiforms-q2-nng-passwords.md
+  raw: docs/research/sources/raw/src-uiforms-q2-nng-passwords.html
+  markdown: docs/research/sources/md/src-uiforms-q2-nng-passwords.md
+  sha256: 3163502a27b6f2d4d0520e0cc848eeced246e1173a4b713dbd1cbbc2fea984f0
+  bytes: 201651
+  used_in: []
+  claims:
+  - Users cannot satisfy unstated password rules; requirements must be visible while
+    the password field is selected.
+  - Reducing technical restrictions reduces rules to display and speeds creation.
+- id: src-uiforms-q2-govuk-error-summary
+  stale: false
+  title: 'GOV.UK Design System: error summary component'
+  publisher: UK Government Digital Service
+  url: https://raw.githubusercontent.com/alphagov/govuk-design-system/main/src/components/error-summary/index.md
+  fetched: '2026-12-12'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-uiforms-q2-govuk-error-summary.md
+  raw: docs/research/sources/raw/src-uiforms-q2-govuk-error-summary.md
+  markdown: docs/research/sources/md/src-uiforms-q2-govuk-error-summary.md
+  sha256: 09407b66217e3be8349225ad18fd67d606e0f0860589a69f26baf0b41aa496b1
+  bytes: 3265
+  used_in: []
+  claims:
+  - GOV.UK requires both an error summary and per-answer error messages on validation
+    failure.
+  - Error summary links connect directly to each faulty answer, and the summary is
+    positioned so screen readers read it out as soon as possible.
+- id: src-uiforms-q2-govuk-error-messages
+  stale: false
+  title: 'GOV.UK Design System: error message component (clear and concise rules)'
+  publisher: UK Government Digital Service
+  url: https://raw.githubusercontent.com/alphagov/govuk-design-system/main/src/components/error-message/index.md
+  fetched: '2026-12-12'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-uiforms-q2-govuk-error-messages.md
+  raw: docs/research/sources/raw/src-uiforms-q2-govuk-error-messages.md
+  markdown: docs/research/sources/md/src-uiforms-q2-govuk-error-messages.md
+  sha256: 804b865276c1f9309b3e3d47685fb427885c4fd499ff0ef2bdcb67022fe89ff7
+  bytes: 7804
+  used_in: []
+  claims:
+  - Error messages describe the problem and tell the user how to fix it, in plain
+    English and positive language.
+  - 'Banned in GOV.UK error messages: technical jargon, words like forbidden/illegal/you
+    forgot, please (implies choice), and sorry (does not help fix the problem).'
+- id: src-uiforms-q3-webaim-forms
+  stale: false
+  title: 'WebAIM: creating accessible forms'
+  publisher: WebAIM (Utah State University)
+  url: https://webaim.org/techniques/forms/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiforms-q3-webaim-forms.md
+  raw: docs/research/sources/raw/src-uiforms-q3-webaim-forms.html
+  markdown: docs/research/sources/md/src-uiforms-q3-webaim-forms.md
+  sha256: 9beae48b1c5fed9856b4a8d3ac30a29195f3709df06680623f8dd59eb9fd0cea
+  bytes: 8793
+  used_in: []
+  claims:
+  - Instructions, cues, required fields, and formatting requirements must be clearly
+    identified, with intuitive descriptive error recovery.
+  - A label describes the function of a form control; sighted users connect label
+    and control visually, others cannot.
+- id: src-uiforms-q4-mdn-form-validation
+  stale: false
+  title: 'MDN: form validation (native HTML validation and JavaScript enhancement)'
+  publisher: MDN Web Docs (Mozilla)
+  url: https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-uiforms-q4-mdn-form-validation.md
+  raw: docs/research/sources/raw/src-uiforms-q4-mdn-form-validation.html
+  markdown: docs/research/sources/md/src-uiforms-q4-mdn-form-validation.md
+  sha256: a90c46195a9871d6697029410b4136b911604ed1316e4514afa2704a2cf8baa4
+  bytes: 248327
+  used_in: []
+  claims:
+  - Begin with robust HTML validation features, then enhance with JavaScript as needed;
+    HTML validation is faster but less customizable.
+  - setCustomValidity(message) adds a custom error message; with one set, the element
+    is considered invalid and the error is displayed.
+- id: src-uiforms-q4-mdn-validity
+  stale: false
+  title: 'MDN: ValidityState (constraint validation states)'
+  publisher: MDN Web Docs (Mozilla)
+  url: https://developer.mozilla.org/en-US/docs/Web/API/ValidityState
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-uiforms-q4-mdn-validity.md
+  raw: docs/research/sources/raw/src-uiforms-q4-mdn-validity.html
+  markdown: docs/research/sources/md/src-uiforms-q4-mdn-validity.md
+  sha256: 6bc50322cf4225ed5074814c9d88af7331a91b571b4dbe285e5e5834df996a8f
+  bytes: 164606
+  used_in: []
+  claims:
+  - ValidityState describes validity states with respect to constraint validation,
+    explaining why an element's value fails to validate.
+  - Individual validity flags indicate that specific constraints have failed (except
+    the valid flag itself).
+- id: src-uiforms-q4-uswds-forms
+  stale: false
+  title: USWDS form patterns (label, hint, error, and disabled-state guidance)
+  publisher: U.S. Web Design System (US government)
+  url: https://designsystem.digital.gov/components/form/
+  fetched: '2026-12-12'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-uiforms-q4-uswds-forms.md
+  raw: docs/research/sources/raw/src-uiforms-q4-uswds-forms.html
+  markdown: docs/research/sources/md/src-uiforms-q4-uswds-forms.md
+  sha256: d48b887fdedd7f0ae89bcf5f1a649d999d9bc900396b5fdbc9c31ada6e2ef12d
+  bytes: 67141
+  used_in: []
+  claims:
+  - 'Do not control element order with CSS: screen readers narrate form elements in
+    HTML order, so visual and DOM order must match.'
+  - 'Avoid disabled states especially for text inputs: low contrast, no focusability
+    for keyboard navigators, no meaningful screen-reader feedback; keep elements enabled
+    with helpful inline guidance instead.'
+- id: src-uiforms-q5-nng-content-behind-forms
+  stale: false
+  title: Content behind forms / lead-generation gates (Nielsen Norman Group)
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/content-behind-forms/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiforms-q5-nng-content-behind-forms.md
+  raw: docs/research/sources/raw/src-uiforms-q5-nng-content-behind-forms.html
+  markdown: docs/research/sources/md/src-uiforms-q5-nng-content-behind-forms.md
+  sha256: e060b4fc75f8b14bfe3cf6142d9037fe4532125c42070a6d304402b2f8de4c63
+  bytes: 196721
+  used_in: []
+  claims:
+  - Most people detest lead-generation forms that ask nosey questions irrelevant to
+    the task; long forms scare people away.
+  - Progressive profiling collects information over time with situation-customized
+    questions instead of one long profile form.
+- id: src-uiforms-q5-nng-forms-vs-apps
+  stale: false
+  title: When to use a form vs an application (Nielsen Norman Group)
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/forms-vs-applications/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiforms-q5-nng-forms-vs-apps.md
+  raw: docs/research/sources/raw/src-uiforms-q5-nng-forms-vs-apps.html
+  markdown: docs/research/sources/md/src-uiforms-q5-nng-forms-vs-apps.md
+  sha256: ed41186f5d0c8ab5ee57a403fced13d383841fbe1f08d964cb7c0e0c3b90a8fb
+  bytes: 199309
+  used_in: []
+  claims:
+  - Forms work when there is not much to do beyond plain data entry, with at most
+    a few decision points.
+  - Needs better served by real applications with dialogue flow are routinely forced
+    into intranet forms inherited from paper processes.
+- id: src-uidensity-q1-aao-computers
+  stale: false
+  title: 'American Academy of Ophthalmology: computers, digital devices and eye strain
+    tips'
+  publisher: American Academy of Ophthalmology
+  url: https://www.aao.org/eye-health/tips-prevention/computer-usage
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-uidensity-q1-aao-computers.md
+  raw: docs/research/sources/raw/src-uidensity-q1-aao-computers.html
+  markdown: docs/research/sources/md/src-uidensity-q1-aao-computers.md
+  sha256: c5dbc465b9b2bd533b674524de95421dfd15aa002afffc69ad7b112067ff928f
+  bytes: 107301
+  used_in: []
+  claims:
+  - Digital eye strain from hours of device use produces blur, aching, dryness, tearing
+    and stinging, likened to other long close work.
+  - The fetched AAO tips advise looking up at a distance periodically but do not state
+    the 20-20-20 rule's numbers on this page.
+- id: src-uidensity-q1-nng-whitespace
+  stale: false
+  title: 'White space in forms: proximity and grouping (Nielsen Norman Group)'
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/form-design-white-space/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uidensity-q1-nng-whitespace.md
+  raw: docs/research/sources/raw/src-uidensity-q1-nng-whitespace.html
+  markdown: docs/research/sources/md/src-uidensity-q1-nng-whitespace.md
+  sha256: 5c591e3712ac45ffe2a6c4a1c5e8456b03a7755e9d7089010b0211d0c0ae808b
+  bytes: 195894
+  used_in: []
+  claims:
+  - The label should sit closer to its associated field than to other text fields
+    (Gestalt Law of Proximity), reducing response time and grouping confusion.
+  - Related fields should be grouped together, using white space as the grouping signal.
+- id: src-uidensity-q1-nng-overload
+  stale: false
+  title: Coping with information overload (Nielsen Norman Group, classic article)
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/coping-information-overload/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uidensity-q1-nng-overload.md
+  raw: docs/research/sources/raw/src-uidensity-q1-nng-overload.html
+  markdown: docs/research/sources/md/src-uidensity-q1-nng-overload.md
+  sha256: 60c829c1365c012b908eee3f51970c614eb64f1340f0f4082490bdf61db0ad49
+  bytes: 241763
+  used_in: []
+  claims:
+  - Unedited publications grow much faster than edited ones and quickly reach overload
+    where many people stop reading.
+  - Coping with overload relies on human editing and filtering rather than increased
+    reading capacity.
+- id: src-uidensity-q2-nng-f-pattern
+  stale: false
+  title: 'F-shaped reading pattern revisited: scanning patterns are plural (Nielsen
+    Norman Group)'
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uidensity-q2-nng-f-pattern.md
+  raw: docs/research/sources/raw/src-uidensity-q2-nng-f-pattern.html
+  markdown: docs/research/sources/md/src-uidensity-q2-nng-f-pattern.md
+  sha256: aaf163bcb3fa981df8a3ec7a44607fe35b2f9aaeb2604ad8cc109c04fd60aefe
+  bytes: 210573
+  used_in: []
+  claims:
+  - Scanning on the web does not always take the shape of an F; there are other common
+    scanning patterns (layer-cake, spotted, marking, bypassing, devotion).
+  - The F-pattern is negative for users and businesses, and good design can prevent
+    F-shape scanning.
+- id: src-uidensity-q2-nng-testing-experts
+  stale: false
+  title: 'Expert user testing: recruiting, training, and smaller expected gains (Nielsen
+    Norman Group)'
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/testing-expert-users/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uidensity-q2-nng-testing-experts.md
+  raw: docs/research/sources/raw/src-uidensity-q2-nng-testing-experts.html
+  markdown: docs/research/sources/md/src-uidensity-q2-nng-testing-experts.md
+  sha256: 4f91a65fe4c48e65af71662f075b6d1b84f5e11b329cc05227717570eac9f673
+  bytes: 205133
+  used_in: []
+  claims:
+  - Expert-user testing is impeded because test participants are by definition initially
+    novice at the studied application.
+  - First-test website gains can double a desired metric; for expert users improvements
+    are smaller and expectations must be set accordingly.
+- id: src-uidensity-q3-nng-novice-expert
+  stale: false
+  title: 'Novice vs expert users on the web (Nielsen Norman Group): design for learning
+    first'
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/novice-vs-expert-users/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uidensity-q3-nng-novice-expert.md
+  raw: docs/research/sources/raw/src-uidensity-q3-nng-novice-expert.html
+  markdown: docs/research/sources/md/src-uidensity-q3-nng-novice-expert.md
+  sha256: 57521cd754e046a881fbb9a751e18f0e0caac6c3f6a604821b913de46568d595
+  bytes: 195009
+  used_in: []
+  claims:
+  - Web usability traditionally optimizes ease of learning for novices, correctly
+    for public sites where users rarely become true experts of any one site.
+  - The paradox of the active user (users skip manuals and muddle through) shaped
+    novice-focused design historically.
+- id: src-uidensity-q3-nng-progressive-disclosure
+  stale: false
+  title: 'Progressive disclosure (Nielsen Norman Group): few options first, specialized
+    on request'
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/progressive-disclosure/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uidensity-q3-nng-progressive-disclosure.md
+  raw: docs/research/sources/raw/src-uidensity-q3-nng-progressive-disclosure.html
+  markdown: docs/research/sources/md/src-uidensity-q3-nng-progressive-disclosure.md
+  sha256: 1d0438bca8a81804bd78fcc54fcb986032aaaa1fe885ccc2131844e5937898a5
+  bytes: 206282
+  used_in: []
+  claims:
+  - Initially show only a few of the most important options; offer the larger specialized
+    set upon request.
+  - Most users can then proceed without worrying about added complexity, while experts
+    retain access to the full set.
+- id: src-uidensity-q4-carbon-data-table
+  stale: false
+  title: 'Carbon Design System: data table usage and density sizes'
+  publisher: IBM Carbon Design System
+  url: https://carbondesignsystem.com/components/data-table/usage/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-uidensity-q4-carbon-data-table.md
+  raw: docs/research/sources/raw/src-uidensity-q4-carbon-data-table.html
+  markdown: docs/research/sources/md/src-uidensity-q4-carbon-data-table.md
+  sha256: 29a62c270e515de3da51ca53d8fd33a1609f428eef783798bd39959ef2ba48bc
+  bytes: 435967
+  used_in: []
+  claims:
+  - 'Carbon data-table sizes: xs 24px for highly dense layouts, sm 32px compact, md
+    40px default, lg 48px spacious.'
+  - Toolbar/action sizing should match the table row size; extra-large rows only for
+    two-line row content.
+- id: src-uidensity-q4-nng-data-tables
+  stale: false
+  title: 'Data tables: comparison, scanning, and action tasks (Nielsen Norman Group)'
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/data-tables/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uidensity-q4-nng-data-tables.md
+  raw: docs/research/sources/raw/src-uidensity-q4-nng-data-tables.html
+  markdown: docs/research/sources/md/src-uidensity-q4-nng-data-tables.md
+  sha256: b56818a72c66d9b227f7190365842b1ffe68a7fbe7f914d4fe6e212e21aeed4c
+  bytes: 203543
+  used_in: []
+  claims:
+  - In a table, two adjacent data points are easy to compare because both can be seen
+    at once without moving eyes or storing information in working memory.
+  - Related columns should be adjacent and first-column identifiers human-readable,
+    so users are not forced to scan between column 1 and column 20 for related data.
+- id: src-uidensity-q4-tanstack-virtual
+  stale: false
+  title: 'TanStack Virtual documentation: windowing long lists'
+  publisher: TanStack
+  url: https://tanstack.com/virtual/latest
+  fetched: '2026-12-12'
+  tier: T3
+  kind: oss
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-uidensity-q4-tanstack-virtual.md
+  raw: docs/research/sources/raw/src-uidensity-q4-tanstack-virtual.html
+  markdown: docs/research/sources/md/src-uidensity-q4-tanstack-virtual.md
+  sha256: 4a9ff5971408455bd5b5c02c8678273b18f5185ea8322688980e73906e1b8a1c
+  bytes: 218587
+  used_in: []
+  claims:
+  - TanStack Virtual calculates what belongs in the viewport and measures what cannot
+    be predicted, keeping the scroll contract stable.
+  - Size estimates make the full scroll range available immediately while real measurements
+    refine the model as content enters the window.
