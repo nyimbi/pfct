@@ -36,7 +36,7 @@ class ScoreTest(unittest.TestCase):
 			"edge": "links the calibration in force",
 			"checks": ["C-1"],
 		}
-		self.review = {"rounds": [{
+		self.review = {"foundation": {"verdict": "sound", "reviewer": "fresh agent", "why": "jobs trace to interviews"}, "rounds": [{
 			"reviewer": "fresh agent",
 			"added_checks": [],
 			"architecture": {"verdict": "sound", "why": "one owner per concept"},
@@ -96,6 +96,13 @@ class ScoreTest(unittest.TestCase):
 		self.review["rounds"][-1]["landing"]["verdict"] = "ours"
 		report, _ = self.score(landing=True)
 		self.assertEqual(report.failures, [])
+
+	def test_not_done_until_the_target_is_judged_sound(self):
+		self.touch("built")
+		del self.review["foundation"]
+		self.assert_fails_with("foundation review of target.yaml: no verdict")
+		self.review["foundation"] = {"verdict": "not yet", "why": "the benchmark is a listicle, not a product"}
+		self.assert_fails_with("benchmark is a listicle")
 
 	def test_a_verdict_without_a_reason_does_not_count(self):
 		self.touch("built")

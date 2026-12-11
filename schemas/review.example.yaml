@@ -1,5 +1,13 @@
 # docs/pfct/review.yaml: one entry per independent review, newest last.
 # Verdicts are judgements, so each carries its reasoning.
+
+# Written once before building starts, by a reviewer given only the archived evidence
+# (prompts/foundation.md), and again whenever target.yaml changes.
+foundation:
+  reviewer: fresh agent given docs/research and target.yaml, nothing else
+  date: 2026-12-11
+  verdict: sound  # sound or not yet
+  why: every job traces to at least two user sources; J-04 rests on one vendor blog, so it is marked provisional; Cognex is the right benchmark for J-01 by installed base, but J-03 should be benchmarked against Landing AI, not Keyence
 rounds:
   - reviewer: fresh agent, different model family, given only the running product, target.yaml, aim.md and the benchmarks
     date: 2026-12-11
