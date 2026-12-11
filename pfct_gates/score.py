@@ -98,8 +98,12 @@ def _review(r, jobs, ui, landing):
 	path = P(r.root, "review.yaml")
 	if not r.ok(os.path.isfile(path), "score", "docs/pfct/review.yaml is missing: no independent review yet"):
 		return
-	for name, what in (("catalog.md", "the feature catalog"), ("changes.md", "the synthesis of changes")):
-		r.ok(os.path.isfile(P(r.root, name)), "score", f"docs/pfct/{name} is missing: people have no {what} to read")
+	for name, what in (("catalog.md", "the jobs table and feature catalog"), ("changes.md", "the synthesis of changes")):
+		if not r.ok(os.path.isfile(P(r.root, name)), "score", f"docs/pfct/{name} is missing: people have no {what} to read"):
+			continue
+		last = _git(r.root, "log", "-1", "--format=%H", "--", f"docs/pfct/{name}").stdout.strip()
+		r.ok(bool(last) and _product_changed_since(r.root, last) is False, "score",
+			f"docs/pfct/{name} predates the latest product change; refresh {what} from the finished product, then review")
 	review = load_yaml(r, path, "score") or {}
 	_rounds_only_appended(r, path)
 	foundation = review.get("foundation")

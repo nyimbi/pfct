@@ -36,6 +36,8 @@ class ScoreTest(unittest.TestCase):
 		self.target_extra = {}
 		self.addCleanup(setattr, score_module, "MIN_NEW", score_module.MIN_NEW)
 		score_module.MIN_NEW = 1
+		with open(os.path.join(self.root, ".gitignore"), "w", encoding="utf-8") as fh:
+			fh.write("built\n")
 		self.git("init", "-q")
 		self.git("add", ".")
 		self.git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "base")
@@ -245,6 +247,22 @@ class ScoreTest(unittest.TestCase):
 		self.assertEqual(report.failures, [])
 		score_module.MIN_NEW = 2
 		self.assert_fails_with("at least 2")
+
+	def test_the_jobs_table_is_refreshed_after_the_last_product_change(self):
+		self.touch("built")
+		with open(os.path.join(self.root, "app.py"), "w", encoding="utf-8") as fh:
+			fh.write("new feature")
+		self.git("add", "app.py")
+		self.git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "feature")
+		self.review["rounds"][-1]["commit"] = self.git("rev-parse", "HEAD")
+		self.assert_fails_with("docs/pfct/catalog.md predates the latest product change")
+		for name in ("catalog.md", "changes.md"):
+			with open(os.path.join(self.root, "docs", "pfct", name), "w", encoding="utf-8") as fh:
+				fh.write("refreshed")
+		self.git("add", "docs")
+		self.git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "refresh")
+		report, _ = self.score()
+		self.assertEqual(report.failures, [])
 
 	def test_people_get_a_catalog_and_a_synthesis(self):
 		self.touch("built")

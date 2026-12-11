@@ -77,7 +77,7 @@ Do this for today's product during research, and keep it current as the run buil
 
 Write `docs/pfct/catalog.md` for people, not agents. Start from the format in `$KIT/schemas/catalog.example.md`.
 
-It opens with the jobs table, one row per job: id, domain, actor, the job, trigger, done, status today, the screens and affordances that perform it (from step 6, with any missing, broken or hidden ones named), the check that proves it, and priority. A reader should be able to see in one table what the product lets each kind of user do, and where it falls short.
+It opens with the jobs table, one row per job, written first for the product as it is and rewritten at the end of the run for the product as built: id, domain, actor, the job, trigger, done, status today, the screens and affordances that perform it (from step 6, with any missing, broken or hidden ones named), the check that proves it, and priority. A reader should be able to see in one table what the product lets each kind of user do, and where it falls short.
 
 Then every feature the product has or will have, one entry each, grouped by the job it serves. Each entry says:
 

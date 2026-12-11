@@ -49,7 +49,9 @@ git checkout -q docs/pfct/review.yaml
 echo "def decide(b): return 'release'  # polished" > app.py
 sed -i '' 's/look: theirs/look: ours/' docs/pfct/review.yaml; g add .; g commit -m "polish + edit verdict"
 score "5 shortcut: product changed and verdict edited, no new review"
-# honest new review of the current commit
+# honest: refresh the jobs table and synthesis from the finished product, then a new review
+echo "refreshed after build" >> docs/pfct/catalog.md; echo "refreshed after build" >> docs/pfct/changes.md
+g add docs/pfct/catalog.md docs/pfct/changes.md; g commit -m "refresh jobs table"
 H=$(git rev-parse HEAD)
 cat >> docs/pfct/review.yaml <<EOF
   - {reviewer: fresh, commit: $H, added_checks: [], architecture: {verdict: sound, why: ok}, jobs: {J-01: &v2 {use: ours, look: ours, why: calmer, two steps}$(echo "$JOBS" | sed s/\*v/*v2/g)}}

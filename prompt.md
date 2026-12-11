@@ -114,7 +114,9 @@ At the end of each milestone, judge it (step 6) before starting the next. Repeat
 
 ### 6. Judge
 
-After each milestone, the review covers the jobs that milestone touched, plus a quick pass over everything else for regressions. Before finishing, one full review covers every job. Get a reviewer that did not build the product: a fresh agent given `$KIT/prompts/review.md` as its instructions, and only the running product, the repository, `target.yaml`, `aim.md`, `catalog.md`, `changes.md` and the archived benchmarks. The brief has it:
+After each milestone, the review covers the jobs that milestone touched, plus a quick pass over everything else for regressions.
+
+**Finishing.** When the last milestone is built, refresh the documents people read from the finished product, not from the plan: walk every job again as its actor, including every new one, and rewrite the jobs table in `catalog.md` with today's status, screens, affordances and checks; update the feature entries; and mark in `changes.md` what shipped and what the checks and reviews showed. Then run one full review of every job, which also checks the refreshed table against the product. `score` fails while either document predates the latest product change. Get a reviewer that did not build the product: a fresh agent given `$KIT/prompts/review.md` as its instructions, and only the running product, the repository, `target.yaml`, `aim.md`, `catalog.md`, `changes.md` and the archived benchmarks. The brief has it:
 
 - try to break each job: wrong input, slow network, a user with the wrong role, an empty account;
 - for each job, compare ours with its benchmark from screenshots or recordings labelled A and B in random order, and judge which is better to use and, for a screen, which looks better: composition, type, colour, rhythm, motion and finish, against the direction in `aim.md` and the best interfaces it knows;
@@ -130,7 +132,7 @@ The reviewer records its own round in `review.yaml`, with the commit it reviewed
 python3 "$KIT/bin/pfct_check.py" --root "$REPO" score
 ```
 
-Exit 0 means the target and the plan were judged sound, every job works, every check passes, the catalog and the synthesis exist, and a review of the current code preferred ours on every job, in use and in look, preferred our landing page where there is one, judged the architecture sound, and added nothing. A product change after that review makes it stale, so the last thing a run does is a review. That is the definition of done.
+Exit 0 means the target and the plan were judged sound, every job works, every check passes, the jobs table, catalog and synthesis were refreshed after the last product change, and a review of the current code preferred ours on every job, in use and in look, preferred our landing page where there is one, judged the architecture sound, and added nothing. A product change after that review makes it stale, so the last thing a run does is a review. That is the definition of done.
 
 **Stopping rule.** If two consecutive build-and-judge rounds make no progress, stop and report what is left and why. Progress is a check that newly passes, or a verdict that moved toward ours (`theirs` to `even`, `even` to `ours`, `not yet` to `sound`). A problem that needs the owner (a credential, a product decision, hardware) goes in the report with the exact question; continue with everything that does not depend on it.
 
