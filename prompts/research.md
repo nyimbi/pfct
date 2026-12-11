@@ -43,6 +43,10 @@ Follow `$KIT/DEEP-RESEARCH.md` for depth and `$KIT/CAPABILITY.md` for listing wh
 - **Date everything.** Record when each source was published and when you read it. Market, product and pricing facts older than two years are leads to re-check, not evidence.
 - **Quantify.** Numbers with units, dates and sources wherever a number exists: how often the pain occurs, what it costs, what products charge, how many users they have.
 - **Archive everything you rely on**, per `$KIT/RESEARCH.md`, so a reviewer can check every claim without the web.
+- **Specify delegation packets.** Each researcher gets objective, required output format, tool guidance, and explicit non-overlapping boundaries — vague packets duplicate searches (F-DEEPRES-Q7-02).
+- **Search iteratively.** Condition each next query on what prior results actually returned; treat reformulation as budgeted selection; spend reranking before more reasoning; coordinate parallel researchers against a shared missing-evidence partition (F-DEEPRES-Q3-01 to Q3-04).
+- **Verify claims before writing the target.** Decompose each load-bearing conclusion and check it against its archived extract; support, correctness, and completeness are separate measurements (F-DEEPRES-Q2-02, F-DEEPRES-Q4-01). Revision by the same model alone degrades factual claims — use extract checks or a fresh-context reviewer (F-DEEPRES-Q4-04).
+- **Record research cost.** Tokens and estimated dollars per question go in the Quantities; model tier dominates token count in the one measured table, so buy tier or verification before buying volume — and label percentages relative (F-DEEPRES-Q6-01/02).
 - **Capture each benchmark doing each job.** Screenshots or a recording of the benchmark product doing the job, from a trial account, a public demo, product documentation or a vendor video. The reviewer compares ours with these, so without them there is no comparison. Where none can be had, say so, and say what the comparison will rest on instead.
 
 ## Keep facts and inference apart

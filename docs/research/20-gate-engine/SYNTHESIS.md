@@ -24,7 +24,7 @@ Formal statement applied to this kernel: with k = 19 commands and per-command fa
 
 ## SOTA synthesis
 
-Frontier: plugin kernels with staged tool pipelines (archived src-deepseek-harness-analysis). Common: single-file scripts with text output. PFCT sits between: staged guards and JSON, monolithic file.
+Frontier: plugin kernels with staged tool pipelines (archived [src-deepseek-harness-analysis](https://torchtree.com/en/post/deepseek-harness-architecture-analysis)). Common: single-file scripts with text output. PFCT sits between: staged guards and JSON, monolithic file.
 
 
 Frontier practice pairs the deterministic kernel with plugin registries and machine-readable results; this kernel already ships the machine-readable half (`--json` parity, structured `passed_checks`/`failures`/`advisories`) and refuses the plugin half by recorded decision rather than by drift. The F10-1 split-or-record item exists because the divergence is now the largest single maintainability fact in the repository: two files total 4,600 lines and every other domain's correctness evidence flows through them. Common practice (single-file lint scripts) is what the structure still resembles, and the lane records that honestly instead of describing the kernel as modular.

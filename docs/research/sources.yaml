@@ -3616,3 +3616,1586 @@ sources:
     and blurred) or attempted submit.
   - Validation feedback is provided only after the user has finished interacting with
     the field.
+- id: src-dr-openai-launch
+  stale: false
+  title: src-dr-openai-launch
+  publisher: OpenAI
+  url: https://openai.com/index/introducing-deep-research/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.5
+  archive: docs/research/sources/src-dr-openai-launch.md
+  raw: docs/research/sources/raw/src-dr-openai-launch.html
+  markdown: docs/research/sources/md/src-dr-openai-launch.md
+  sha256: e7d685f69f70b59fcaaff6627b0f552cb7e14e535fca5c03617c938714b5498f
+  bytes: 1501285
+  used_in: []
+  claims:
+  - For **multi-faceted, domain-specific** inquiries where depth and detail are critical,
+    deep research’s ability to conduct extensive exploration and cite each claim is
+    the difference between a quick summary and a well-docu
+  - '##### Pass Rate vs Max Tool Calls ##### Expert-level task examples ##### Pass
+    Rate on Expert-Level Tasks by Estimated Economic Value ##### Pass Rate on Expert-Level
+    Tasks by Estimated Hours Deep research unlocks signific'
+- id: src-dr-openai-system-card
+  stale: false
+  title: Deep research System Card
+  publisher: OpenAI
+  url: https://openai.com/index/deep-research-system-card/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.5
+  archive: docs/research/sources/src-dr-openai-system-card.md
+  raw: docs/research/sources/raw/src-dr-openai-system-card.html
+  markdown: docs/research/sources/md/src-dr-openai-system-card.md
+  sha256: 71f5b0e2361b158d70652d14b3b6a3eb2ad067a9ee36944094a2705a04333c93
+  bytes: 299839
+  used_in: []
+  claims:
+  - '## Deep research system card Specific areas of risk - Prompt injections - Disallowed
+    content - Privacy - Ability to run code - Bias - Hallucinations Preparedness Scorecard
+    - CBRNMedium - CybersecurityMedium - PersuasionM'
+  - 'frontier risk evaluations according to our Preparedness Framework, and an overview
+    of the mitigations we built in to address key risk areas. ## Deep research system
+    card Specific areas of risk - Prompt injections - Disal'
+- id: src-dr-google-launch
+  stale: false
+  title: Try Deep Research and our new experimental model in Gemini, your AI assistant
+  publisher: Google
+  url: https://blog.google/products-and-platforms/products/gemini/google-gemini-deep-research/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.5
+  archive: docs/research/sources/src-dr-google-launch.md
+  raw: docs/research/sources/raw/src-dr-google-launch.html
+  markdown: docs/research/sources/md/src-dr-google-launch.md
+  sha256: ec5d552ec99f499b8f5140cdd6e6f04b4b41f7ce97ee96cb6b7fb0e7c17e9d81
+  bytes: 444229
+  used_in: []
+  claims:
+  - A project like this might take hours of research and cross-referencing a sea of
+    open tabs, that is if you can even find that link you *know* you put somewhere…
+    Under your supervision, Deep Research does the hard work for
+  - 'Once you approve, it begins deeply analyzing relevant information from across
+    the web on your behalf. Over the course of a few minutes, Gemini continuously
+    refines its analysis, browsing the web the way you do: searching'
+- id: src-dr-gemini-overview
+  stale: false
+  title: Gemini Deep Research
+  publisher: Google
+  url: https://gemini.google/overview/deep-research/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.5
+  archive: docs/research/sources/src-dr-gemini-overview.md
+  raw: docs/research/sources/raw/src-dr-gemini-overview.html
+  markdown: docs/research/sources/md/src-dr-gemini-overview.md
+  sha256: bc3e9bc101fa39cd0da594a72748ef345976a219e975a968dea9de21a6f926b0
+  bytes: 158733
+  used_in: []
+  claims:
+  - 'You''re in control of the plan: Gemini presents it to you, and you can refine
+    it to make sure that it''s focused on the right areas. - **Research**: The model
+    oversees the execution of this plan, and intelligently determin'
+  - In building the report, Gemini critically evaluates the information, identifies
+    key themes and inconsistencies, and structures the report in a logical and informative
+    way, even performing multiple passes of self-critique
+- id: src-dr-perplexity-launch
+  stale: false
+  title: Introducing Perplexity Deep Research
+  publisher: Perplexity
+  url: https://www.perplexity.ai/hub/blog/introducing-perplexity-deep-research
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.5
+  archive: docs/research/sources/src-dr-perplexity-launch.md
+  raw: docs/research/sources/raw/src-dr-perplexity-launch.html
+  markdown: docs/research/sources/md/src-dr-perplexity-launch.md
+  sha256: d247c6499f0c244a1c39cfe08ac3b0ca753542ed4a6319821ec1510fe49d776e
+  bytes: 136680
+  used_in: []
+  claims:
+  - many hours. **Today we’re launching Deep Research** to save you hours of time
+    by conducting in-depth research and analysis on your behalf. When you ask a Deep
+    Research question, Perplexity performs dozens of searches, re
+  - '# Introducing Perplexity Deep Research Deep Research accelerates question answering
+    by completing in 2-4 minutes what would take a human expert many hours. **Today
+    we’re launching Deep Research** to save you hours of tim'
+- id: src-dr-perplexity-computer
+  stale: false
+  title: Deep Research, now in Computer
+  publisher: Perplexity
+  url: https://www.perplexity.ai/hub/blog/deep-research-now-in-computer
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.5
+  archive: docs/research/sources/src-dr-perplexity-computer.md
+  raw: docs/research/sources/raw/src-dr-perplexity-computer.html
+  markdown: docs/research/sources/md/src-dr-perplexity-computer.md
+  sha256: 58b14b224cf9438de56fd4831da5bfa0b9c46a8a35a24e7562c9963359b0bfb6
+  bytes: 115493
+  used_in: []
+  claims:
+  - '## A new architecture for AI search Deep Research in Computer is built on an
+    architecture we call Search as Code. AI systems usually treat search as a single
+    step: ask a question, find results. Computer treats search as '
+  - '## High quality, cited data Three AI evaluation benchmarks found that moving
+    Perplexity’s Deep Research inside Computer improves its performance. After the
+    move, factual accuracy, depth of analysis, and citation quality '
+- id: src-dr-browsecomp
+  stale: false
+  title: 'BrowseComp: A Simple Yet Challenging'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2504.12516
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-browsecomp.md
+  raw: docs/research/sources/raw/src-dr-browsecomp.html
+  markdown: docs/research/sources/md/src-dr-browsecomp.md
+  sha256: 48b353bfedc1fb03504b22f1e3cb929671f9627d5fee7d3eb28d0477bd32a141
+  bytes: 233758
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:We present BrowseComp, a simple yet challenging
+    benchmark for measuring the ability for agents to browse the web. BrowseComp comprises
+    1,266 questions that require persistently naviga
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-deepbench
+  stale: false
+  title: 'DeepResearch Bench: A Comprehensive Benchmark for'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2506.11763
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-deepbench.md
+  raw: docs/research/sources/raw/src-dr-deepbench.html
+  markdown: docs/research/sources/md/src-dr-deepbench.md
+  sha256: d8779427016ab2911520ff8b63f7f2d904782c37bff1d534133f5bb6c518f55c
+  bytes: 352581
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Deep Research Agents are a prominent category
+    of LLM-based agents. By autonomously orchestrating multistep web exploration,
+    targeted retrieval, and higher-order synthesis, they transf
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-deepbench2
+  stale: false
+  title: 'DeepResearch Bench II: Diagnosing Deep Research Agents via Rubrics from
+    Expert Reports'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2601.08536
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-deepbench2.md
+  raw: docs/research/sources/raw/src-dr-deepbench2.html
+  markdown: docs/research/sources/md/src-dr-deepbench2.md
+  sha256: 0618e708c9bda829dc22602141a2343227d0c6a2831cdb2fdad28ee660937b21
+  bytes: 1324273
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Deep Research Agents (DRA) aim to help users
+    search the web, synthesize information, and deliver comprehensive investigative
+    reports. Prior benchmarks often either under-evaluate a sy
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-gaia
+  stale: false
+  title: Computer Science > Computation and Language
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2311.12983
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-gaia.md
+  raw: docs/research/sources/raw/src-dr-gaia.html
+  markdown: docs/research/sources/md/src-dr-gaia.md
+  sha256: 7e2d7748ef3b282835fcc6093c0f190cae79c2350985f990d6f8e33496f56bdd
+  bytes: 40665
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:We introduce GAIA, a benchmark for General
+    AI Assistants that, if solved, would represent a milestone in AI research. GAIA
+    proposes real-world questions that require a set of fundamen
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-facts
+  stale: false
+  title: 'The FACTS Grounding Leaderboard:'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2501.03200
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-facts.md
+  raw: docs/research/sources/raw/src-dr-facts.pdf
+  markdown: docs/research/sources/md/src-dr-facts.md
+  sha256: 1636cb1321095c9020c39c8e789d498662037b10604fcae13e2e2258a3fbd1bf
+  bytes: 613731
+  used_in: []
+  claims:
+  - 'View PDF HTML (experimental)Abstract:We introduce FACTS Grounding, an online
+    leaderboard and associated benchmark that evaluates language models'' ability
+    to generate text that is factually accurate with respect to given '
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-alce
+  stale: false
+  title: Enabling Large Language Models to Generate Text with Citations
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2305.14627
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-alce.md
+  raw: docs/research/sources/raw/src-dr-alce.pdf
+  markdown: docs/research/sources/md/src-dr-alce.md
+  sha256: ac8809fe3ca1d52a413f41ef97afd71c43924944d512c90477ec0c28f2ea3a4d
+  bytes: 611779
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Large language models (LLMs) have emerged
+    as a widely-used tool for information seeking, but their generated outputs are
+    prone to hallucination. In this work, our aim is to allow LLMs
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-factscore
+  stale: false
+  title: Fine-grained Atomic Evaluation of
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2305.14251
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-factscore.md
+  raw: docs/research/sources/raw/src-dr-factscore.html
+  markdown: docs/research/sources/md/src-dr-factscore.md
+  sha256: c5affb1b9df2ebeb2b68fc550ccf4e07fb0070c76afa2d8aff3445f909373e35
+  bytes: 483249
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Evaluating the factuality of long-form text
+    generated by large language models (LMs) is non-trivial because (1) generations
+    often contain a mixture of supported and unsupported pieces
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-safe
+  stale: false
+  title: Long-form factuality in large language models
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2403.18802
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-safe.md
+  raw: docs/research/sources/raw/src-dr-safe.html
+  markdown: docs/research/sources/md/src-dr-safe.md
+  sha256: 596b7d2965840a26bfb1d715c6e97d20ac93034d804cc53590cb52c3a9b1cfbe
+  bytes: 1034181
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Large language models (LLMs) often generate
+    content that contains factual errors when responding to fact-seeking prompts on
+    open-ended topics. To benchmark a model's long-form factual
+  - 'Empirically, we demonstrate that LLM agents can outperform crowdsourced human
+    annotators - on a set of ~16k individual facts, SAFE agrees with crowdsourced
+    human annotators 72% of the time, and on a random subset of 100 '
+- id: src-dr-veriscore
+  stale: false
+  title: 'V ERI S CORE: Evaluating the factuality of'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2406.19276
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-veriscore.md
+  raw: docs/research/sources/raw/src-dr-veriscore.pdf
+  markdown: docs/research/sources/md/src-dr-veriscore.md
+  sha256: e8824334ff6978a306c9cb54c3425691c51693c5abc4a8fa5deb03f3052d0eb6
+  bytes: 974474
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Existing metrics for evaluating the factuality
+    of long-form text, such as FACTSCORE (Min et al., 2023) and SAFE (Wei et al.,
+    2024), decompose an input text into "atomic claims" and ve
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-reasons
+  stale: false
+  title: Computer Science > Computation and Language
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2405.02228
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-reasons.md
+  raw: docs/research/sources/raw/src-dr-reasons.html
+  markdown: docs/research/sources/md/src-dr-reasons.md
+  sha256: a08efe83ae15451b198d283f4b2b25d4152972403d1356c7a212b202b74cd016
+  bytes: 43364
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Large language models (LLMs) increasingly
+    generate citation-backed responses, yet citation hallucination remains a major
+    challenge for trustworthy scientific information access. We in
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-walters
+  stale: false
+  title: src-dr-walters
+  publisher: arXiv authors
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10484980/
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-walters.md
+  raw: docs/research/sources/raw/src-dr-walters.html
+  markdown: docs/research/sources/md/src-dr-walters.md
+  sha256: d5d0dea137823da61e51f29d9c6c525722aa301ce6e6ddd99d6fa5d9c663452f
+  bytes: 175719
+  used_in: []
+  claims:
+  - 'as ChatGPT can facilitate cost-effective text generation and editing, factually
+    incorrect responses (hallucinations) limit their utility. This study evaluates
+    one particular type of hallucination: fabricated bibliographi'
+  - We then searched multiple databases and websites to determine the prevalence of
+    fabricated citations, to identify errors in the citations to non-fabricated papers,
+    and to evaluate adherence to APA citation format. Within
+- id: src-dr-mtbench
+  stale: false
+  title: Judging LLM-as-a-judge
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2306.05685
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-mtbench.md
+  raw: docs/research/sources/raw/src-dr-mtbench.html
+  markdown: docs/research/sources/md/src-dr-mtbench.md
+  sha256: 1bdd247d26956f3cba12e92934dfd60dcf67e5a357c4ff1e1f3db63e9a4a5590
+  bytes: 247152
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Evaluating large language model (LLM) based
+    chat assistants is challenging due to their broad capabilities and the inadequacy
+    of existing benchmarks in measuring human preferences. To
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-position-bias
+  stale: false
+  title: 'Judging the Judges: A Systematic Investigation of Position Bias in Pairwise
+    Comparative Assessments by LLMs'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2406.07791
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-position-bias.md
+  raw: docs/research/sources/raw/src-dr-position-bias.html
+  markdown: docs/research/sources/md/src-dr-position-bias.md
+  sha256: 3046ca921fd7c7ff91f001c631b2fb4d6c7b83e9b6f09c297b776be7afa66c72
+  bytes: 582971
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:LLM-as-a-Judge has emerged as a promising
+    alternative to human evaluators across various tasks, yet inherent biases - particularly
+    position bias, the tendency to favor solutions based
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-assistantbench
+  stale: false
+  title: Computer Science > Computation and Language
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2407.15711
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-assistantbench.md
+  raw: docs/research/sources/raw/src-dr-assistantbench.html
+  markdown: docs/research/sources/md/src-dr-assistantbench.md
+  sha256: ffab5652bf815c2826c09adc8d94317e460fb4ef63608c76aee7e45a79a0eba8
+  bytes: 41266
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Language agents, built on top of language
+    models (LMs), are systems that can interact with complex environments, such as
+    the open web. In this work, we examine whether such agents can
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-hle
+  stale: false
+  title: Computer Science > Machine Learning
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2501.14249
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-hle.md
+  raw: docs/research/sources/raw/src-dr-hle.html
+  markdown: docs/research/sources/md/src-dr-hle.md
+  sha256: 8f677bd9f5790a18ea53e1bf8517eff738025d2ca2b51eeff086f5a1ed40ad45
+  bytes: 242607
+  used_in: []
+  claims:
+  - 'View PDF HTML (experimental)Abstract:Benchmarks are important tools for tracking
+    the rapid advancements in large language model (LLM) capabilities. However, benchmarks
+    are not keeping pace in difficulty: LLMs now achieve'
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-react
+  stale: false
+  title: Computer Science > Computation and Language
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2210.03629
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-react.md
+  raw: docs/research/sources/raw/src-dr-react.html
+  markdown: docs/research/sources/md/src-dr-react.md
+  sha256: 3ff741a07ecb128c0258ee656a47da1be5e37d35c89011c1d4b35a50aaddb6bc
+  bytes: 44817
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:While large language models (LLMs) have demonstrated
+    impressive capabilities across tasks in language understanding and interactive
+    decision making, their abilities for reasoning (e.g
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-ircot
+  stale: false
+  title: Computer Science > Computation and Language
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2212.10509
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-ircot.md
+  raw: docs/research/sources/raw/src-dr-ircot.html
+  markdown: docs/research/sources/md/src-dr-ircot.md
+  sha256: ef36702a4b7bfe2802870f62e1d7875fceb2906f80080529f5f9637b95d61dd9
+  bytes: 42301
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Prompting-based large language models (LLMs)
+    are surprisingly powerful at generating natural language reasoning steps or Chains-of-Thoughts
+    (CoT) for multi-step question answering (QA
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-flare
+  stale: false
+  title: Computer Science > Computation and Language
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2305.06983
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-flare.md
+  raw: docs/research/sources/raw/src-dr-flare.html
+  markdown: docs/research/sources/md/src-dr-flare.md
+  sha256: 8dac2ca2463dcc6f48134270cbd5c6c5cde79f97d3248ab5acfa772f529dc2e0
+  bytes: 42018
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Despite the remarkable ability of large language
+    models (LMs) to comprehend and generate language, they have a tendency to hallucinate
+    and create factually inaccurate output. Augmenti
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-self-rag
+  stale: false
+  title: Computer Science > Computation and Language
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2310.11511
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-self-rag.md
+  raw: docs/research/sources/raw/src-dr-self-rag.html
+  markdown: docs/research/sources/md/src-dr-self-rag.md
+  sha256: 6d3054cb5738cb8373d8b757eca3a5fba3f142304c8727e68476a5487272ca1c
+  bytes: 42906
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Despite their remarkable capabilities, large
+    language models (LLMs) often produce responses containing factual inaccuracies
+    due to their sole reliance on the parametric knowledge they
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-adaptive-rag
+  stale: false
+  title: Computer Science > Computation and Language
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2403.14403
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-adaptive-rag.md
+  raw: docs/research/sources/raw/src-dr-adaptive-rag.html
+  markdown: docs/research/sources/md/src-dr-adaptive-rag.md
+  sha256: 9e45f7bd7807084901a8691dc2c731298b2da5f6d1b7f2236e4496c519286aee
+  bytes: 42931
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Retrieval-Augmented Large Language Models
+    (LLMs), which incorporate the non-parametric knowledge from external knowledge
+    bases into LLMs, have emerged as a promising approach to enhan
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-search-r1
+  stale: false
+  title: Computer Science > Computation and Language
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2503.09516
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-search-r1.md
+  raw: docs/research/sources/raw/src-dr-search-r1.html
+  markdown: docs/research/sources/md/src-dr-search-r1.md
+  sha256: ba6cdab75c89d4134722d3d3c7428bed1b6990e6e537de17c74440a72c961a47
+  bytes: 42508
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Efficiently acquiring external knowledge
+    and up-to-date information is essential for effective reasoning and text generation
+    in large language models (LLMs). Prompting advanced LLMs w
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-hybrid-deep-searcher
+  stale: false
+  title: Computer Science > Artificial Intelligence
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2508.19113
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-hybrid-deep-searcher.md
+  raw: docs/research/sources/raw/src-dr-hybrid-deep-searcher.html
+  markdown: docs/research/sources/md/src-dr-hybrid-deep-searcher.md
+  sha256: 3cedb3b11f47959ec7247ea8fbbfb8d02646097a4f2d949127e9fd77f5070929
+  bytes: 42357
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Large reasoning models (LRMs) combined with
+    retrieval-augmented generation (RAG) have enabled deep research agents capable
+    of multi-step reasoning with external knowledge retrieval. H
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-argus
+  stale: false
+  title: Computer Science > Computation and Language
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2605.16217
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-argus.md
+  raw: docs/research/sources/raw/src-dr-argus.html
+  markdown: docs/research/sources/md/src-dr-argus.md
+  sha256: b6af588e0629839ac39f4241c4e7ff72c321d815c8fd73b349324f89459537bd
+  bytes: 43841
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Deep research agents have achieved remarkable
+    progress on complex information seeking tasks. Even long ReAct style rollouts
+    explore only a single trajectory, while recent state of the
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-reform-repro
+  stale: false
+  title: Computer Science > Information Retrieval
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2604.27421
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-reform-repro.md
+  raw: docs/research/sources/raw/src-dr-reform-repro.html
+  markdown: docs/research/sources/md/src-dr-reform-repro.md
+  sha256: 108e61dd32e17fa8533d73c7c20488a9f0bdb12f8001f97fdea491a5830804c4
+  bytes: 44404
+  used_in: []
+  claims:
+  - 'View PDF HTML (experimental)Abstract:Large Language Models (LLMs) are now widely
+    used for query reformulation and expansion in Information Retrieval, with many
+    studies reporting substantial effectiveness gains. However, '
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-reformir
+  stale: false
+  title: Computer Science > Information Retrieval
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2605.00560
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-reformir.md
+  raw: docs/research/sources/raw/src-dr-reformir.html
+  markdown: docs/research/sources/md/src-dr-reformir.md
+  sha256: aaf82f0433bb831eb80fa5be391ddcd91be868f3b0a03deebadcbd74d42f5217
+  bytes: 43656
+  used_in: []
+  claims:
+  - 'View PDF HTML (experimental)Abstract:Modern retrieval pipelines increasingly
+    rely on query reformulation and neural reranking to improve effectiveness, but
+    this comes at a significant computational cost and introduces a '
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-qpp-utility
+  stale: false
+  title: Computer Science > Information Retrieval
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2604.22661
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-qpp-utility.md
+  raw: docs/research/sources/raw/src-dr-qpp-utility.html
+  markdown: docs/research/sources/md/src-dr-qpp-utility.md
+  sha256: 478708b447667c796b9efab966eb961b8043531ee98b5cb3c163f42eb5289d8c
+  bytes: 44096
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Large Language Models (LLMs) have made query
+    reformulation ubiquitous in modern retrieval and Retrieval-Augmented Generation
+    (RAG) pipelines, enabling the generation of multiple seman
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-rerank-before-reason
+  stale: false
+  title: Computer Science > Information Retrieval
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2601.14224
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-rerank-before-reason.md
+  raw: docs/research/sources/raw/src-dr-rerank-before-reason.html
+  markdown: docs/research/sources/md/src-dr-rerank-before-reason.md
+  sha256: 251b0762e3e03ae4cf8c4110b6c8b3bf538128bdeee27dc74ea583f642bca6cf
+  bytes: 39876
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Deep research agents rely on iterative retrieval
+    and reasoning to answer complex queries, but scaling test-time computation raises
+    significant efficiency concerns. We study how to all
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-soars
+  stale: false
+  title: Computer Science > Information Retrieval
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2611.32917
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-soars.md
+  raw: docs/research/sources/raw/src-dr-soars.html
+  markdown: docs/research/sources/md/src-dr-soars.md
+  sha256: 0f3ac799172f967671d31e9fd59a4eb90d54ad965f33f85d14e24cfba164d6fd
+  bytes: 40343
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Deep search agents address complex information
+    needs through iterative retrieval and reasoning, where the relevance of retrieved
+    evidence influences downstream performance. Existing r
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-questions-gambit
+  stale: false
+  title: Computer Science > Artificial Intelligence
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2609.14412
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-questions-gambit.md
+  raw: docs/research/sources/raw/src-dr-questions-gambit.html
+  markdown: docs/research/sources/md/src-dr-questions-gambit.md
+  sha256: 5bb7b9e18c373b1840340c896853e2f9360641ba2c96b644d44aef30b83e19d4
+  bytes: 42538
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Deep research agents answer complex questions
+    through iterative loops of searching, reading, and reasoning. Recent work on reasoning-intensive
+    benchmarks such as BrowseComp-Plus shows
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-tavily-search
+  stale: false
+  title: Tavily Search
+  publisher: Tavily
+  url: https://docs.tavily.com/documentation/api-reference/endpoint/search.md
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-dr-tavily-search.md
+  raw: docs/research/sources/raw/src-dr-tavily-search.md
+  markdown: docs/research/sources/md/src-dr-tavily-search.md
+  sha256: 162b299e4dd8ea2401815a7e246ca6f8d6ab968410a97d0d55c15a3f0f6d7229
+  bytes: 34185
+  used_in: []
+  claims:
+  - 'operationId: search requestBody: description: Parameters for the Tavily Search
+    request. required: true content: application/json: schema: type: object properties:
+    query: type: string description: The search query to exec'
+  - 'default: false include_image_descriptions: type: boolean description: >- When
+    `include_images` is `true`, also add a descriptive text for each image. default:
+    false include_favicon: type: boolean description: Whether to '
+- id: src-dr-tavily-extract
+  stale: false
+  title: Tavily Extract
+  publisher: Tavily
+  url: https://docs.tavily.com/documentation/api-reference/endpoint/extract.md
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-dr-tavily-extract.md
+  raw: docs/research/sources/raw/src-dr-tavily-extract.md
+  markdown: docs/research/sources/md/src-dr-tavily-extract.md
+  sha256: 1c37f3f532cf25d85a75679bbb7da2966c030eefc895b592124ccfce4ab85f5f
+  bytes: 19098
+  used_in: []
+  claims:
+  - 'example: - https://en.wikipedia.org/wiki/Artificial_intelligence - https://en.wikipedia.org/wiki/Machine_learning
+    - https://en.wikipedia.org/wiki/Data_science minItems: 1 maxItems: 20 query: type:
+    string description: >- '
+  - 'example: - https://en.wikipedia.org/wiki/Artificial_intelligence - https://en.wikipedia.org/wiki/Machine_learning
+    - https://en.wikipedia.org/wiki/Data_science minItems: 1 maxItems: 20 query: type:
+    string description: >- '
+- id: src-dr-exa-deep
+  stale: false
+  title: src-dr-exa-deep
+  publisher: Exa
+  url: https://exa.ai/docs/search/deep-search.md
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-dr-exa-deep.md
+  raw: docs/research/sources/raw/src-dr-exa-deep.md
+  markdown: docs/research/sources/md/src-dr-exa-deep.md
+  sha256: aeee842b3c9efe57f95537a49ad6cca38889a13bf6bdea0491fdfdad770b135d
+  bytes: 14688
+  used_in: []
+  claims:
+  - 'Each requested item may require a different search, and Deep can gather and check
+    those results before producing the final structure. \## Choose a Deep mode \|
+    Type \| Use it when \| \| - \| - \| \| \`deep-lite\` \| You '
+  - '\## How Deep Search works Deep Search adds a research loop before the final response:
+    \*\*1. Plan the search\*\* Exa starts with your \`query\` and may expand it into
+    searches that cover different parts of the request. Y'
+- id: src-dr-exa-search
+  stale: false
+  title: Search
+  publisher: Exa
+  url: https://exa.ai/docs/reference/search.md
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-dr-exa-search.md
+  raw: docs/research/sources/raw/src-dr-exa-search.md
+  markdown: docs/research/sources/md/src-dr-exa-search.md
+  sha256: 4f6b83255cca73fd7598f464c6f3928f6e3f3c0534413e7df2a60d3418b4bb40
+  bytes: 115077
+  used_in: []
+  claims:
+  - '- type: ''null'' query: type: string minLength: 1 description: The query string
+    for the search. additionalQueries: anyOf: - minItems: 1 maxItems: 10 type: array
+    items: type: string description: >- Additional query variatio'
+  - 'headers: x-request-id: $ref: ''#/components/headers/XRequestId'' content: application/json:
+    schema: oneOf: - $ref: ''#/components/schemas/ErrorResponse'' - $ref: ''#/components/schemas/X402PaymentChallenge''
+    ''403'': $ref: ''#/co'
+- id: src-dr-brave-docs
+  stale: false
+  title: src-dr-brave-docs
+  publisher: Brave
+  url: https://api-dashboard.search.brave.com/app/documentation/Web-Search-API
+  fetched: '2026-12-12'
+  tier: T3
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.5
+  archive: docs/research/sources/src-dr-brave-docs.md
+  raw: docs/research/sources/raw/src-dr-brave-docs.html
+  markdown: docs/research/sources/md/src-dr-brave-docs.md
+  sha256: f1dbddc1a23d88f518db0a0727b9a969e9e119ca717d49620aa86272ec520617
+  bytes: 57341
+  used_in: []
+  claims:
+  - '## Place search Find geographic places — businesses, landmarks, POIs, cities,
+    addresses, and more. Autosuggest and Spellcheck complete and correct queries as
+    users type; see Autosuggest and Spellcheck. ## Why Brave Searc'
+  - 'Building with an agent? Start from llms.txt, the OpenAPI spec, the CLI or the
+    MCP server. Export usage and list your keys from code with the Admin API. ## Which
+    search? Pick the API that matches who consumes the results.'
+- id: src-dr-longcite
+  stale: false
+  title: 'LongCite: Enabling LLMs to Generate Fine-grained Citations in Long-Context
+    QA'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2409.02897
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-longcite.md
+  raw: docs/research/sources/raw/src-dr-longcite.html
+  markdown: docs/research/sources/md/src-dr-longcite.md
+  sha256: 99171ebc005196c2dc2bfe7a2ef582cf4b03c1e3c1695094f94e1432163375ea
+  bytes: 346693
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Though current long-context large language
+    models (LLMs) have demonstrated impressive capacities in answering user questions
+    based on extensive text, the lack of citations in their re
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-verifastscore
+  stale: false
+  title: 'VeriFastScore: Speeding up long-form factuality evaluation'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2505.16973
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-verifastscore.md
+  raw: docs/research/sources/raw/src-dr-verifastscore.html
+  markdown: docs/research/sources/md/src-dr-verifastscore.md
+  sha256: 71988cf1e5e31a0147c7adef9079e561cb3f5fd2569dc366ee1b7bb267ff94cd
+  bytes: 311534
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Metrics like FactScore and VeriScore that
+    evaluate long-form factuality operate by decomposing an input response into atomic
+    claims and then individually verifying each claim. While e
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-ewe
+  stale: false
+  title: Computer Science > Computation and Language
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2412.18069
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-ewe.md
+  raw: docs/research/sources/raw/src-dr-ewe.html
+  markdown: docs/research/sources/md/src-dr-ewe.md
+  sha256: 1d68b562cfa3db677c59fcb4ab08026b9b3a666518d7fb89202a48e439ed7718
+  bytes: 41374
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Large language models can generate factually
+    inaccurate content, a problem known as hallucination. Recent works have built
+    upon retrieved-augmented generation to improve factuality th
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-self-refine
+  stale: false
+  title: Computer Science > Computation and Language
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2303.17651
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-self-refine.md
+  raw: docs/research/sources/raw/src-dr-self-refine.html
+  markdown: docs/research/sources/md/src-dr-self-refine.md
+  sha256: c34cbd3ef22ea0b9c95a8f3ddb430648b2513c21db3e71fd0ad79e54129025a4
+  bytes: 43537
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Like humans, large language models (LLMs)
+    do not always generate the best output on their first try. Motivated by how humans
+    refine their written text, we introduce Self-Refine, an ap
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-self-correct
+  stale: false
+  title: Large Language Models Cannot Self-Correct Reasoning Yet
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2310.01798
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-self-correct.md
+  raw: docs/research/sources/raw/src-dr-self-correct.html
+  markdown: docs/research/sources/md/src-dr-self-correct.md
+  sha256: 81ad2fb57e31ca34fdeb103ba74baa00c1091ffa06ab6a649103a7065f45155d
+  bytes: 397542
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Large Language Models (LLMs) have emerged
+    as a groundbreaking technology with their unparalleled text generation capabilities
+    across various applications. Nevertheless, concerns persi
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-storm-readme
+  stale: false
+  title: 'STORM: Synthesis of Topic Outlines through Retrieval and Multi-perspective
+    Question Asking'
+  publisher: Stanford OVAL (STORM project)
+  url: https://raw.githubusercontent.com/stanford-oval/storm/main/README.md
+  fetched: '2026-12-12'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.65
+  archive: docs/research/sources/src-dr-storm-readme.md
+  raw: docs/research/sources/raw/src-dr-storm-readme.md
+  markdown: docs/research/sources/md/src-dr-storm-readme.md
+  sha256: 711016d02ae72a43ae96198ede47ee0b36ab10029b323a76eb2d3cd87413e2a2
+  bytes: 20091
+  used_in: []
+  claims:
+  - '# STORM: Synthesis of Topic Outlines through Retrieval and Multi-perspective
+    Question Asking | **Research preview** | **STORM Paper**| **Co-STORM Paper** |
+    **Website** | STORM is a LLM system that writes Wikipedia-like a'
+  - Co-STORM further enhanced its feature by enabling human to collaborative LLM system
+    to support more aligned and preferred information seeking and knowledge curation.
+    While the system cannot produce publication-ready arti
+- id: src-dr-storm-paper
+  stale: false
+  title: Computer Science > Computation and Language
+  publisher: Stanford OVAL (STORM project)
+  url: https://arxiv.org/abs/2402.14207
+  fetched: '2026-12-12'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.65
+  archive: docs/research/sources/src-dr-storm-paper.md
+  raw: docs/research/sources/raw/src-dr-storm-paper.html
+  markdown: docs/research/sources/md/src-dr-storm-paper.md
+  sha256: fcacd595877fbf3098eff1569d9fd78f2be159906d27666fb8a79f7699519899
+  bytes: 41926
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:We study how to apply large language models
+    to write grounded and organized long-form articles from scratch, with comparable
+    breadth and depth to Wikipedia pages. This underexplored p
+  - For evaluation, we curate FreshWiki, a dataset of recent high-quality Wikipedia
+    articles, and formulate outline assessments to evaluate the pre-writing stage.
+    We further gather feedback from experienced Wikipedia editors
+- id: src-dr-gptr-readme
+  stale: false
+  title: 🔎 GPT Researcher
+  publisher: GPT-Researcher project (Assaf Elovic)
+  url: https://raw.githubusercontent.com/assafelovic/gpt-researcher/master/README.md
+  fetched: '2026-12-12'
+  tier: T3
+  kind: oss
+  publisher_sells: false
+  credibility: 0.5
+  archive: docs/research/sources/src-dr-gptr-readme.md
+  raw: docs/research/sources/raw/src-dr-gptr-readme.md
+  markdown: docs/research/sources/md/src-dr-gptr-readme.md
+  sha256: 9f8cb53ece3fd00740c3a5cf759406547fe49c8b5d2813201ded8bd3db05e1d1
+  bytes: 16874
+  used_in: []
+  claims:
+  - '[English](README.md) | [中文](README-zh_CN.md) | [日本語](README-ja_JP.md) | [한국어](README-ko_KR.md)
+    </div> # 🔎 GPT Researcher **GPT Researcher the first open deep research agent
+    designed for both web and local research on any'
+  - '- 🖼️ Smart image scraping and filtering for reports. - 🍌 **AI-generated inline
+    images** using Google Gemini (Nano Banana) for visual illustrations. - 📜 Generate
+    detailed reports exceeding 2,000 words. - 🌐 Aggregate over '
+- id: src-dr-gptr-deep-docs
+  stale: false
+  title: Deep Research ✨ NEW ✨
+  publisher: GPT-Researcher project (Assaf Elovic)
+  url: https://raw.githubusercontent.com/assafelovic/gpt-researcher/master/docs/docs/gpt-researcher/gptr/deep_research.md
+  fetched: '2026-12-12'
+  tier: T3
+  kind: oss
+  publisher_sells: false
+  credibility: 0.5
+  archive: docs/research/sources/src-dr-gptr-deep-docs.md
+  raw: docs/research/sources/raw/src-dr-gptr-deep-docs.md
+  markdown: docs/research/sources/md/src-dr-gptr-deep-docs.md
+  sha256: b11c888006bad33770427d415dcd55ac876d409756101820c23f0aff4253c7eb
+  bytes: 4338
+  used_in: []
+  claims:
+  - excited to implement our own Open source deep research capability! Introducing
+    GPT Researcher's Deep Research - an advanced recursive research system that explores
+    topics with unprecedented depth and breadth. Each deep r
+  - '## Process Flow ## Quick Start ```python from gpt_researcher import GPTResearcher
+    from gpt_researcher.utils.enum import ReportType, Tone import asyncio async def
+    main(): # Initialize researcher with deep research type re'
+- id: src-dr-langchain-readme
+  stale: false
+  title: 🔬 Open Deep Research
+  publisher: LangChain AI (open_deep_research)
+  url: https://raw.githubusercontent.com/langchain-ai/open_deep_research/main/README.md
+  fetched: '2026-12-12'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-dr-langchain-readme.md
+  raw: docs/research/sources/raw/src-dr-langchain-readme.md
+  markdown: docs/research/sources/md/src-dr-langchain-readme.md
+  sha256: 0fc75629079c025b0200e6032a038edf9c91c332d4ce925cbc6165910008267f
+  bytes: 10265
+  used_in: []
+  claims:
+  - '#### Results | Name | Commit | Summarization | Research | Compression | Total
+    Cost | Total Tokens | RACE Score | Experiment | |------|--------|---------------|----------|-------------|------------|--------------|--------'
+  - '### 🔥 Recent Updates **August 14, 2025**: See our free course [here](https://academy.langchain.com/courses/deep-research-with-langgraph)
+    (and course repo [here](https://github.com/langchain-ai/deep_research_from_scratch)'
+- id: src-dr-langchain-config
+  stale: false
+  title: src-dr-langchain-config
+  publisher: LangChain AI (open_deep_research)
+  url: https://raw.githubusercontent.com/langchain-ai/open_deep_research/main/src/open_deep_research/configuration.py
+  fetched: '2026-12-12'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-dr-langchain-config.md
+  raw: docs/research/sources/raw/src-dr-langchain-config.py
+  markdown: docs/research/sources/md/src-dr-langchain-config.md
+  sha256: 61e1a62ada20d16cb7b876c10b15a3ddb71f61248a53a05d7511ca6930af98da
+  bytes: 8234
+  used_in: []
+  claims:
+  - 'metadata={ \"x_oap_ui_config\": { \"type\": \"boolean\", \"default\": True, \"description\":
+    \"Whether to allow the researcher to ask the user clarifying questions before
+    starting research\" } } ) max_concurrent_research'
+  - 'NOTE: Make sure your Researcher Model supports the selected search API.\", \"options\":
+    \[ {\"label\": \"Tavily\", \"value\": SearchAPI.TAVILY.value}, {\"label\": \"OpenAI
+    Native Web Search\", \"value\": SearchAPI.OPENAI'
+- id: src-dr-langchain-deep-researcher
+  stale: false
+  title: src-dr-langchain-deep-researcher
+  publisher: LangChain AI (open_deep_research)
+  url: https://raw.githubusercontent.com/langchain-ai/open_deep_research/main/src/open_deep_research/deep_researcher.py
+  fetched: '2026-12-12'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-dr-langchain-deep-researcher.md
+  raw: docs/research/sources/raw/src-dr-langchain-deep-researcher.py
+  markdown: docs/research/sources/md/src-dr-langchain-deep-researcher.md
+  sha256: af128d5d8773008d021b6ef7562e9fb90a45f7eb5e886483d1e6e835223275e0
+  bytes: 30117
+  used_in: []
+  claims:
+  - lead_researcher_prompt, research_system_prompt, transform_messages_into_research_topic_prompt,
+    ) from open_deep_research.state import ( AgentInputState, AgentState, ClarifyWithUser,
+    ConductResearch, ResearchComplete, Res
+  - 'Args: state: Current agent state containing user messages config: Runtime configuration
+    with model settings and preferences Returns: Command to either end with a clarifying
+    question or proceed to research brief \"\"\" \#'
+- id: src-dr-langchain-prompts
+  stale: false
+  title: src-dr-langchain-prompts
+  publisher: LangChain AI (open_deep_research)
+  url: https://raw.githubusercontent.com/langchain-ai/open_deep_research/main/src/open_deep_research/prompts.py
+  fetched: '2026-12-12'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-dr-langchain-prompts.md
+  raw: docs/research/sources/raw/src-dr-langchain-prompts.py
+  markdown: docs/research/sources/md/src-dr-langchain-prompts.md
+  sha256: 239774f8444860deab0ac0d86067002ef360068ad4c1f0b698373335e6b59579
+  bytes: 21213
+  used_in: []
+  claims:
+  - 'Your job is now to clean up the findings, but preserve all of the relevant statements
+    and information that the researcher has gathered. For context, today''s date is
+    {date}. You need to clean up information gathered from '
+  - It is expected that you repeat key information verbatim. 2. This report can be
+    as long as necessary to return ALL of the information that the researcher has
+    gathered. 3. In your report, you should return inline citations
+- id: src-dr-smolagents-run
+  stale: false
+  title: src-dr-smolagents-run
+  publisher: Hugging Face (SmolAgents)
+  url: https://raw.githubusercontent.com/huggingface/smolagents/main/examples/open_deep_research/run.py
+  fetched: '2026-12-12'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-dr-smolagents-run.md
+  raw: docs/research/sources/raw/src-dr-smolagents-run.py
+  markdown: docs/research/sources/md/src-dr-smolagents-run.md
+  sha256: dbcbb3eed0eb6aa1551bfea08bad2b858826771a660d7a501b00e45fa9756cb4
+  bytes: 3874
+  used_in: []
+  claims:
+  - import ( ArchiveSearchTool, FinderTool, FindNextTool, PageDownTool, PageUpTool,
+    SimpleTextBrowser, VisitTool, ) from scripts.visual_qa import visualizer from
+    smolagents import ( CodeAgent, GoogleSearchTool, \# InferenceC
+  - PageDownTool, PageUpTool, SimpleTextBrowser, VisitTool, ) from scripts.visual_qa
+    import visualizer from smolagents import ( CodeAgent, GoogleSearchTool, \# InferenceClientModel,
+    LiteLLMModel, ToolCallingAgent, ) load_dot
+- id: src-dr-hf-blog
+  stale: false
+  title: Open-source DeepResearch – Freeing our search agents
+  publisher: Hugging Face
+  url: https://huggingface.co/blog/open-deep-research
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-dr-hf-blog.md
+  raw: docs/research/sources/raw/src-dr-hf-blog.html
+  markdown: docs/research/sources/md/src-dr-hf-blog.md
+  sha256: ad66ec69ea77435f968e21cd52eba566d5176f970320b84f594385c022e7e91d
+  bytes: 595216
+  used_in: []
+  claims:
+  - '## Results 🏅 In our 24h+ reproduction sprint, we’ve already seen steady improvements
+    in the performance of our agent on GAIA! We’ve quickly gone up from the previous
+    SoTA with an open framework, around 46% for Magentic-O'
+  - '(2024), letting the agent express its actions in code has several advantages,
+    but most notably that **code is specifically designed to express complex sequences
+    of actions**. Consider this example given by Wang et al.: T'
+- id: src-dr-openai-pro-tiers
+  stale: false
+  title: Overview
+  publisher: OpenAI
+  url: https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.5
+  archive: docs/research/sources/src-dr-openai-pro-tiers.md
+  raw: docs/research/sources/raw/src-dr-openai-pro-tiers.html
+  markdown: docs/research/sources/md/src-dr-openai-pro-tiers.md
+  sha256: ef2e3721ca07dac6bbf55869d500a2b743c479cc0efefcdfad9877a432aef8de
+  bytes: 85271
+  used_in: []
+  claims:
+  - Pro 200 is available again for new subscriptions and includes Ultrafast only for
+    GPT-6.2 Sol in Work and Codex. Pro 100 and Pro 500 now include more Work and Codex
+    usage. All Pro 200 subscriptions now include the same Wo
+  - 'Pro 100 and Pro 500 now include more Work and Codex usage. All Pro 200 subscriptions
+    now include the same Work and Codex allowance. # Overview ChatGPT Pro includes
+    Pro models, Codex, deep research, image creation, memory'
+- id: src-dr-o3-deep-research-pricing
+  stale: false
+  title: src-dr-o3-deep-research-pricing
+  publisher: arXiv authors
+  url: https://developers.openai.com/api/docs/models/o3-deep-research.md
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-o3-deep-research-pricing.md
+  raw: docs/research/sources/raw/src-dr-o3-deep-research-pricing.md
+  markdown: docs/research/sources/md/src-dr-o3-deep-research-pricing.md
+  sha256: d8a605152144822175b1c9dd8c6741e12f133d3f72165f899d0d867572e8678d
+  bytes: 3440
+  used_in: []
+  claims:
+  - 'For tool-specific models, like search and computer use, there''s a fee per tool
+    call. See details in the \[pricing page\](/api/docs/pricing). \### Text tokens
+    \| Metric \| Price \| Unit \| \| \-\-- \| \-\--: \| \-\-- \| \'
+  - 'For current research workflows, see \[Run longer web research\](/api/docs/guides/tools-web-search?api-mode=responses#run-longer-web-research).
+    \## Model details - Default snapshot: \`o3-deep-research-2025-06-26\` - Input'
+- id: src-dr-o4mini-deep-research-pricing
+  stale: false
+  title: src-dr-o4mini-deep-research-pricing
+  publisher: arXiv authors
+  url: https://developers.openai.com/api/docs/models/o4-mini-deep-research.md
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-o4mini-deep-research-pricing.md
+  raw: docs/research/sources/raw/src-dr-o4mini-deep-research-pricing.md
+  markdown: docs/research/sources/md/src-dr-o4mini-deep-research-pricing.md
+  sha256: b3755a47eba76590bb63de34adea619d440575f33f99cec9c746f694fc64de4c
+  bytes: 3472
+  used_in: []
+  claims:
+  - 'For tool-specific models, like search and computer use, there''s a fee per tool
+    call. See details in the \[pricing page\](/api/docs/pricing). \### Text tokens
+    \| Metric \| Price \| Unit \| \| \-\-- \| \-\--: \| \-\-- \| \'
+  - 'For current research workflows, see \[Run longer web research\](/api/docs/guides/tools-web-search?api-mode=responses#run-longer-web-research).
+    \## Model details - Default snapshot: \`o4-mini-deep-research-2025-06-26\` - '
+- id: src-dr-gemini-subscriptions
+  stale: false
+  title: Get more out of **Gemini**
+  publisher: Google
+  url: https://gemini.google/subscriptions/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.5
+  archive: docs/research/sources/src-dr-gemini-subscriptions.md
+  raw: docs/research/sources/raw/src-dr-gemini-subscriptions.html
+  markdown: docs/research/sources/md/src-dr-gemini-subscriptions.md
+  sha256: 44d1beb947100f9e674f10f25bd0b115e05b726f4ce2eea1832d4d3835a929f5
+  bytes: 302080
+  used_in: []
+  claims:
+  - 'By subscribing, you agree to terms for Google One, YouTube and offers. See how
+    Google handles data. Get **everyday help** from Google AI to tackle tasks at work,
+    school or home. - Auto model selection - Image generation '
+  - '- Access to Gemini 4 Neon - Access to Gemini 4 Hydrogen - Get four times higher
+    usage limits 1than Free of charge and access to more features like video generation.
+    2 3 7 Unlock the **highest level of access** to the bes'
+- id: src-dr-costorm
+  stale: false
+  title: Computer Science > Computation and Language
+  publisher: Stanford OVAL (STORM project)
+  url: https://arxiv.org/abs/2408.15232
+  fetched: '2026-12-12'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.65
+  archive: docs/research/sources/src-dr-costorm.md
+  raw: docs/research/sources/raw/src-dr-costorm.html
+  markdown: docs/research/sources/md/src-dr-costorm.md
+  sha256: 8e265bbf45b97bf7120714915d75da894e2f21a7c671ca8f8c477cc5f120ceab
+  bytes: 41931
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:While language model (LM)-powered chatbots
+    and generative search engines excel at answering concrete queries, discovering
+    information in the terrain of unknown unknowns remains challe
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-mast
+  stale: false
+  title: Why Do Multi-Agent LLM Systems Fail?
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2503.13657
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-mast.md
+  raw: docs/research/sources/raw/src-dr-mast.html
+  markdown: docs/research/sources/md/src-dr-mast.md
+  sha256: 252e1c7721675e902c6ebd8f757134830ff99ef4258898935923e6164fb80183
+  bytes: 1780114
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Despite enthusiasm for Multi-Agent LLM Systems
+    (MAS), their performance gains on popular benchmarks are often minimal. This gap
+    highlights a critical need for a principled understandi
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-rag-2020
+  stale: false
+  title: Computer Science > Computation and Language
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2005.11401
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-rag-2020.md
+  raw: docs/research/sources/raw/src-dr-rag-2020.html
+  markdown: docs/research/sources/md/src-dr-rag-2020.md
+  sha256: 8fe67b6e6cba908511e7a7bb688a6306cd15309ae9096b4e57970469dce23e55
+  bytes: 45835
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Large pre-trained language models have been
+    shown to store factual knowledge in their parameters, and achieve state-of-the-art
+    results when fine-tuned on downstream NLP tasks. However
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-r1-searcher-plus
+  stale: false
+  title: Computer Science > Computation and Language
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2505.17005
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-r1-searcher-plus.md
+  raw: docs/research/sources/raw/src-dr-r1-searcher-plus.html
+  markdown: docs/research/sources/md/src-dr-r1-searcher-plus.md
+  sha256: 83ef7b4c5f964261cf6f0cfc105779330f73b6b08cb2ff80dadcb0e9f6bdbfa3
+  bytes: 42197
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Large Language Models (LLMs) are powerful
+    but prone to hallucinations due to static knowledge. Retrieval-Augmented Generation
+    (RAG) helps by injecting external information, but curren
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-browsecomp-plus
+  stale: false
+  title: Computer Science > Computation and Language
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2508.06600
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-browsecomp-plus.md
+  raw: docs/research/sources/raw/src-dr-browsecomp-plus.html
+  markdown: docs/research/sources/md/src-dr-browsecomp-plus.md
+  sha256: cbb45b7172c67504e0ea878f9036ebd4fc541bc4900e60294467af6d353b1428
+  bytes: 46160
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Deep-Research agents, which integrate large
+    language models (LLMs) with search tools, have shown success in improving the
+    effectiveness of handling complex queries that require iterat
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-deer
+  stale: false
+  title: Computer Science > Computation and Language
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2512.17776
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-deer.md
+  raw: docs/research/sources/raw/src-dr-deer.html
+  markdown: docs/research/sources/md/src-dr-deer.md
+  sha256: ee1cdcd9166df367bb61d11d6fd9b547066bf1c4bf1c10c5ec30a9cffbf8d879
+  bytes: 42681
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Recent advances in large language models
+    have enabled deep research systems that generate expert-level reports through
+    multi-step reasoning and evidence-based synthesis. However, eval
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-step-deepresearch
+  stale: false
+  title: Computer Science > Computation and Language
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2512.20491
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-step-deepresearch.md
+  raw: docs/research/sources/raw/src-dr-step-deepresearch.html
+  markdown: docs/research/sources/md/src-dr-step-deepresearch.md
+  sha256: 7315bd0b6e4c8195b51133938e613c43ed66de2f98c43a4d1489101f96f64690
+  bytes: 50404
+  used_in: []
+  claims:
+  - 'View PDF HTML (experimental)Abstract:As LLMs shift toward autonomous agents,
+    Deep Research has emerged as a pivotal metric. However, existing academic benchmarks
+    like BrowseComp often fail to meet real-world demands for '
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-browsecomp-v3
+  stale: false
+  title: Computer Science > Artificial Intelligence
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2602.12876
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-browsecomp-v3.md
+  raw: docs/research/sources/raw/src-dr-browsecomp-v3.html
+  markdown: docs/research/sources/md/src-dr-browsecomp-v3.md
+  sha256: 552b418b99d6acb770d508372574f77e7083d6abd50dfa64b5f5a027dcff61f7
+  bytes: 45609
+  used_in: []
+  claims:
+  - 'View PDF HTML (experimental)Abstract:Multimodal large language models (MLLMs),
+    equipped with increasingly advanced planning and tool-use capabilities, are evolving
+    into autonomous agents capable of performing multimodal '
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-dr-anthropic-multi-agent
+  stale: false
+  title: src-dr-anthropic-multi-agent
+  publisher: Anthropic
+  url: https://www.anthropic.com/research/multi-agent-research-system
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.5
+  archive: docs/research/sources/src-dr-anthropic-multi-agent.md
+  raw: docs/research/sources/raw/src-dr-anthropic-multi-agent.html
+  markdown: docs/research/sources/md/src-dr-anthropic-multi-agent.md
+  sha256: 08976f2d116f46f73adbfaa548314dc4227a3403f00f1bacca02f71810d21ff5
+  bytes: 213826
+  used_in: []
+  claims:
+  - 'We’ve found that multi-agent systems excel at valuable tasks that involve heavy
+    parallelization, information that exceeds single context windows, and interfacing
+    with numerous complex tools. ## Architecture overview for '
+  - '**LLM-as-judge evaluation scales when done well.** Research outputs are difficult
+    to evaluate programmatically, since they are free-form text and rarely have a
+    single correct answer. LLMs are a natural fit for grading ou'
+- id: src-dr-perplexity-product
+  stale: false
+  title: Perplexity Deep Research product page (benchmark table)
+  publisher: Perplexity
+  url: https://www.perplexity.ai/hub/products/deep-research
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.5
+  archive: docs/research/sources/src-dr-perplexity-product.md
+  raw: docs/research/sources/raw/src-dr-perplexity-product.html
+  markdown: docs/research/sources/md/src-dr-perplexity-product.md
+  sha256: 7b992239bb6fc3b0c2275e2aaea80a6ab4b6bfc878efb10f77cb52b291389f9a
+  bytes: 12167
+  used_in: []
+  claims:
+  - Current product page reports legacy DR HLE 36.4% vs Computer DR 50.5% (vendor
+    table).

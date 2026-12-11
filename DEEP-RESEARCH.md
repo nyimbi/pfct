@@ -28,7 +28,7 @@ Write two or three framings and choose one. For a guard-management platform, "se
 
 ## 2. Decompose
 
-A market question decomposes into sub-questions that can each be answered or recorded as unanswered. A deep-research topic decomposes into at least eight such sub-questions; fewer is a framing failure unless the note records why the question genuinely has fewer unknowns (split by facet, entity, source class, method, perspective, or time period rather than padding).
+A market question decomposes into sub-questions that can each be answered or recorded as unanswered. A deep-research topic decomposes into at least eight such sub-questions (editorial protocol choice to prevent thin decompositions, not evidence-derived; the market-landscape table below is the genre minimum, deep-research topics go deeper). A deep-research topic decomposes into at least eight such sub-questions (editorial protocol choice to prevent thin decompositions, not evidence-derived; the market-landscape table below is the genre minimum, deep-research topics go deeper). A deep-research topic decomposes into at least eight such sub-questions; fewer is a framing failure unless the note records why the question genuinely has fewer unknowns (split by facet, entity, source class, method, perspective, or time period rather than padding).
 
 | Sub-question | What it settles |
 |---|---|
@@ -39,6 +39,8 @@ A market question decomposes into sub-questions that can each be answered or rec
 | Who is winning, and by what evidence? | scale and momentum |
 | What do buyers complain about? | the gap list |
 | What does regulation require? | table stakes |
+| What does it cost, and when is deep research worth it over plain search? | economics and the worth-it threshold |
+| What does it cost, and when is deep research worth it over plain search? | economics and the worth-it threshold |
 
 The capability matrix in stage 8 answers row three. A landscape with no matrix has not decomposed the question.
 
@@ -49,12 +51,15 @@ Write the plan first, because criteria chosen after the results are rationalisat
 - **Prior corpus first.** Read `intake.yaml` `prior_research.topics` mapped to these sub-questions before issuing any query. Reuse archived sources by id after sha256 verification; refresh only stale or dead ones, recording each reuse/refresh decision in the note's Decisions. A prior landscape is a starting hypothesis to re-verify, never a conclusion to copy.
 - **Source classes** per sub-question. At minimum: one analyst or review platform, one vendor primary source per candidate, one regulatory or standards body, one press or OSS source. A class that yields nothing is recorded as a negative result.
 - **Boolean queries**, one line each, with the engine named.
+- **Delegation packets.** When sub-agents or parallel researchers are used, each packet carries objective, required output format, tool guidance, and explicit task boundaries (non-overlapping subtopics). Vague packets measurably duplicate work: two subagents given short instructions performed the exact same searches (Anthropic, F-DEEPRES-Q7-02); coordination failure modes are quantified in MAST on general multi-agent traces (F-DEEPRES-Q7-04; transfer to research delegation is inference, and duplication from vague partitioning is kept distinct from sequential step repetition). The coordinator re-checks overlap at synthesis.
 - **Inclusion criteria**: serves this buyer, this job, this deployment, still sold, public evidence exists.
 - **Exclusion criteria**: wrong segment, defunct, no public evidence, vendor-authored comparison used as the only source.
 
 ## 4. Execute, with credibility scoring
 
 Every finding is archived (`RESEARCH.md` 4) and scored. The score is not a vibe; it is the following sum, capped at 1.0.
+
+Retrieval discipline (reported, F-DEEPRES-Q3-01 to Q3-04; Q3-03/Q3-04 rest partly on 2026 single-study preprints): iterate — the next query is conditioned on prior findings, because one-shot retrieval caps recall whenever hop-2 entities appear only in hop-1 evidence (up to +21 retrieval / +15 QA points IRCoT across four datasets; Search-R1 +41% Qwen2.5-7B / +20% 3B relative over RAG baselines). Treat reformulation as budgeted selection under a fixed rerank budget, not generation volume (drift grows with variants; nDCG-optimal is not answer-optimal). Spend on reranking before additional reasoning tokens. Coordinate parallel search against a missing-evidence partition, or parallel workers duplicate evidence and returns diminish.
 
 <!-- vocab: SOURCE_KINDS regulator analyst review review_platform vendor_blog press oss vendor comparison repo -->
 | Kind | Base | Adjustment |
@@ -92,14 +97,17 @@ Numbers with units and dates, or an explicit `unknown` with the reason.
 
 A vendor's customer count is a claim, not a measurement. Mark it `reported` and do not let it carry a scale score above 2 without independent confirmation.
 
+Research cost is a quantity too: record tokens and estimated dollars per research task here (`C_task = Σ_s (T_in,s·p_in,s + T_out,s·p_out,s) + N_search·p_search`, F-DEEPRES-Q6-02). Returns diminish in the one measured open system — one config change bought +0.8% relative RACE for 3.57× tokens while another config in the same table bought +14.7% relative, so model tier, not token count, is the supported lever; never fit a log law to two uncontrolled points (F-DEEPRES-Q6-01/02). Route expensive tokens to cheaper tiers before buying volume, label percentages relative, and never let a count (turns, searches, tokens) substitute for information sufficiency as the stopping rule.
+
 ## 7. Synthesize
 
-Four outputs, each required:
+Five outputs, each required:
 
 1. **Patterns**: what the market converges on.
 2. **Contradictions**: vendor claims against independent evidence, with both sides cited.
 3. **Gaps**: capabilities the buyer needs and no selected competitor ships. This is the input to `CAPABILITY.md`.
 4. **Variation**: temporal (what changed in two years) and geographic (what differs by jurisdiction).
+5. **Verification**: decompose the synthesis's load-bearing claims and entailment-check each against its archived extracts (support precision/recall in the ALCE sense, F-DEEPRES-Q4-01). Keep three quantities separate — support, correctness, completeness/rubric recall never substitute for one another (F-DEEPRES-Q2-01, F-DEEPRES-Q2-02). Revision requires external feedback (entailment checks, judge ensembles, or a fresh-context reviewer): intrinsic self-correction without external feedback measurably degrades verifiable claims (F-DEEPRES-Q4-04), and single-judge scores carry position/self-preference bias (F-DEEPRES-Q2-04).
 
 ## 8. Report
 
@@ -169,6 +177,10 @@ Then answer four questions in writing:
 4. **What did I fix after asking the first three?**
 
 A review that finds nothing is not a clean review, it is an unfinished one.
+
+Judge-based scores are checker-relative: name the judge, its agreement evidence, and its known biases (position, self-preference) beside any score that rests on one (MT-Bench vs FACTS spread, F-DEEPRES-Q2-04).
+
+Judge-based scores are checker-relative: name the judge, its agreement evidence, and its known biases (position, self-preference) beside any score that rests on one (MT-Bench vs FACTS spread, F-DEEPRES-Q2-04).
 
 **A score of 1 or less is a work order, not a note.** Go and fix it: add the independent source, collect the missing corroboration, measure the thing you called a category, and rebuild the matrix. The `## Depth review` records the score before the repair and what changed after it. Writing "independence: 1" and continuing is the failure this stage exists to prevent. Every market has a claim held together by one source and a plausible story; naming it is the work.
 

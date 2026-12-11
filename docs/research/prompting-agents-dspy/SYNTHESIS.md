@@ -24,7 +24,7 @@ Current best practice converges across vendors despite different vocabularies. A
 
 ## Contested and open questions
 
-Whether context rot is a transient artifact of current architectures or a durable law; how large judge biases are in code-review (vs dialogue) settings specifically; whether GEPA's reported margins over MIPROv2 (KC-05, unresolved) survive on PFCT-shaped tasks, which the local spike measures directly; and whether compiled prompts transfer across model generations well enough to amortize optimization cost. Evidence that would settle the local instance: the spike's held-out scores per optimizer on the 35B-A3B target.
+Whether context rot is a transient artifact of current architectures or a durable law; how large judge biases are in code-review (vs dialogue) settings specifically; whether GEPA's reported margins over MIPROv2 (KC-05 [[src-gepa-compare](https://particula.tech/blog/dspy-gepa-vs-miprov2-automatic-prompt-optimization), [src-dspy-gepa](https://raw.githubusercontent.com/stanfordnlp/dspy/main/docs/docs/api/optimizers/GEPA/overview.md)], unresolved) survive on PFCT-shaped tasks, which the local spike measures directly; and whether compiled prompts transfer across model generations well enough to amortize optimization cost. Evidence that would settle the local instance: the spike's held-out scores per optimizer on the 35B-A3B target.
 
 ## Implications for design
 

@@ -27,7 +27,7 @@ Dead end not re-proposed: hand-rolled modal focus traps and media-query-only res
 1. **Task-slicing bound** (guide heuristic, stated as invariant): if every synchronous task is sliced to <= 50ms with yields between slices, worst-case input delay from long tasks is bounded by one slice quantum plus queueing — the mechanism by which INP <= 200ms (p75, F-MWG-07) is achievable; the 50-250ms band yields, >250ms goes to a worker (F-MWG-04). Worked instance: a 900ms filter operation sliced at 50ms yields <= ~50ms blocking per slice, so the next input event waits at most one slice instead of 900ms.
 2. **Layout-thrashing cost**: interleaved read/write forces synchronous layout per pair — O(k) layouts for k elements — versus O(1) batched layouts when reads precede writes. The DO/DON'T is a complexity statement, hence an executed lint/accessibility-scan-adjacent check, not taste.
 3. **Baseline policy as a decidability rule**: a feature is fallback-free iff Baseline-since <= target year (default policy: Widely Available). This converts "support old browsers?" from argument into a date comparison against compat data (F-MWG-06).
-4. **Contrast and target floors** (unchanged, reused): CR = (L1+0.05)/(L2+0.05) >= 3:1 non-text; targets >= 24px AA (src-wcag22). Modern-web rules compose with, and never relax, these floors.
+4. **Contrast and target floors** (unchanged, reused): CR = (L1+0.05)/(L2+0.05) >= 3:1 non-text; targets >= 24px AA ([src-wcag22](https://www.w3.org/TR/WCAG22/)). Modern-web rules compose with, and never relax, these floors.
 
 ## SOTA synthesis
 

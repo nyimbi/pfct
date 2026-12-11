@@ -1576,3 +1576,378 @@ findings:
   - src-mwg-dark-mode
   strength: reported
   status: supported
+- id: F-DEEPRES-Q1-01
+  statement: 'Four control topologies are described by publishers: RL-learned single-model
+    trajectory (OpenAI), explicit user-approved plan plus scheduler (Google), orchestrator-worker
+    with separate context windows and a CitationAgent (Anthropic), and search-as-code
+    parallel retrieval (Perplexity Computer); planning is implicit in OpenAI''s description
+    and a first-class artefact in Google''s'
+  sources:
+  - src-dr-openai-launch
+  - src-dr-gemini-overview
+  - src-dr-anthropic-multi-agent
+  - src-dr-perplexity-computer
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q1-02
+  statement: Anthropic reports token usage by itself explains 80% of the variance
+    in its internal BrowseComp analysis (three factors jointly 95%; vendor-internal
+    analysis, method undisclosed in fetched primary), multi-agent systems use ~15x
+    chat tokens, and parallelism makes complex queries up to 90% faster
+  sources:
+  - src-dr-anthropic-multi-agent
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q1-03
+  statement: 'Vendor citation mechanisms are incommensurable: during-generation passage
+    citation (OpenAI), post-hoc CitationAgent location (Anthropic), source links (Google
+    launch), per-claim inline citation (Perplexity Computer) — ''cited'' does not
+    denote one mechanism'
+  sources:
+  - src-dr-openai-launch
+  - src-dr-anthropic-multi-agent
+  - src-dr-google-launch
+  - src-dr-perplexity-computer
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q1-04
+  statement: Perplexity's own pages report different legacy Humanity's Last Exam scores
+    (21.1% Feb 2025 launch vs 36.4% current product page table); vendor benchmark
+    figures are unstable across pages and dates
+  sources:
+  - src-dr-perplexity-launch
+  - src-dr-perplexity-computer
+  - src-dr-perplexity-product
+  strength: reported
+  status: contradicted
+- id: F-DEEPRES-Q2-01
+  statement: 'DeepResearch Bench II: the strongest agent passes only 45.40% of 9,430
+    expert binary rubrics, with information recall 39.98% against presentation 89.16%
+    (132 tasks, v3 2026-09-10 Table 3, agents as of Nov 2025)'
+  sources:
+  - src-dr-deepbench2
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q2-02
+  statement: 'Citation support does not certify correctness or completeness: Perplexity
+    DR leads Bench I citation accuracy (90.24%) while Perplexity Research reaches
+    33.05% Bench II information recall; support checks cannot confirm information
+    is correct (Bench II)'
+  sources:
+  - src-dr-deepbench
+  - src-dr-deepbench2
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q2-03
+  statement: 'Browsing improves accuracy and worsens calibration: BrowseComp Deep
+    Research 51.5% accuracy with the worst calibration error (91) of tested models;
+    GPT-4o browsing 0.6% to 1.9% with calibration error 69 to 82'
+  sources:
+  - src-dr-browsecomp
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q2-04
+  statement: 'LLM judge reliability is task-specific and biased: MT-Bench GPT-4 judge-human
+    agreement 85% coexists with FACTS judges scoring identical outputs 8-15 points
+    apart and self-rating +3.23 points higher, and systematic position bias across
+    15 judges'
+  sources:
+  - src-dr-facts
+  - src-dr-mtbench
+  - src-dr-position-bias
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q2-05
+  statement: 'Without retrieval, frontier models fabricate bibliography entries at
+    scale: Walters and Wilder found 55% (GPT-3.5) and 18% (GPT-4) of generated citations
+    fabricated, with a further 43%/24% containing substantive errors'
+  sources:
+  - src-dr-walters
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q3-01
+  statement: Iterative retrieval conditioned on intermediate derivations beats one-shot
+    retrieval (+21 retrieval / +15 QA points IRCoT; Search-R1 +41%/+20% over RAG baselines)
+    because hop-2 entities are revealed by hop-1 evidence
+  sources:
+  - src-dr-ircot
+  - src-dr-search-r1
+  - src-dr-react
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q3-02
+  statement: 'Query reformulation is budgeted selection, not generation: gains do
+    not reliably transfer across retriever paradigms (reproducibility study), additional
+    reformulations can drift under a fixed rerank budget (ReformIR framing), and nDCG-optimal
+    variants are not answer-optimal (QPP utility gap) — all 2026 preprints, unreplicated'
+  sources:
+  - src-dr-reform-repro
+  - src-dr-reformir
+  - src-dr-qpp-utility
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q3-03
+  statement: 'Moderate reranking spend beats additional reasoning spend: Rerank Before
+    You Reason on BrowseComp-Plus, and SOARS per-step reranking raising accuracy 73.9%
+    to 84.7% while cutting search calls 23 to 14'
+  sources:
+  - src-dr-rerank-before-reason
+  - src-dr-soars
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q3-04
+  statement: Parallel search without coordination duplicates evidence and plateaus;
+    explicit aggregation (Hybrid Deep Searcher, +15.9 FanOutQA F1) or a missing-evidence
+    graph (Argus, +12.7 points at 8 searchers) restores scaling
+  sources:
+  - src-dr-hybrid-deep-searcher
+  - src-dr-argus
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q3-05
+  statement: Search API surface has converged (depth dials/deep modes, chunk extraction,
+    domain and date filters across Tavily, Exa, Brave); no independent provider-quality
+    benchmark was found, so no provider ranking is supportable
+  sources:
+  - src-dr-tavily-search
+  - src-dr-exa-deep
+  - src-dr-brave-docs
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q4-01
+  statement: Claim-level citation checking decomposes text into statements/atomic
+    claims and tests entailment against cited passages only (ALCE recall/precision
+    definitions; automatic metrics agree with human judgement at 85.1% recall and
+    77.6% precision)
+  sources:
+  - src-dr-alce
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q4-02
+  statement: Even best systems lacked complete citation support in ~50% of ELI5 generations
+    (ALCE), and post-hoc citation insertion reduced ASQA recall by 47% as reported
+    (basis as stated in the paper) — verification and writing interact, citation is
+    not a free overlay
+  sources:
+  - src-dr-alce
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q4-03
+  statement: 'VeriScore-style human verification is bounded by retrievability: 55%
+    of sampled claims supported, 42.2% inconclusive given top search results; full
+    verification costs upwards of 100s/response, with a fine-tuned single-pass verifier
+    reaching r=0.80 example-level at 6.6x speedup'
+  sources:
+  - src-dr-veriscore
+  - src-dr-verifastscore
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q4-04
+  statement: 'Revision gains depend on feedback source and task type: Self-Refine
+    gains ~20% absolute across seven judged tasks, while intrinsic self-correction
+    without external feedback degrades verifiable reasoning (75.8 to 38.1 CommonSenseQA)
+    — revision is not uniformly beneficial'
+  sources:
+  - src-dr-self-refine
+  - src-dr-self-correct
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q4-05
+  statement: Verifier-in-the-loop during generation (explicit working memory with
+    fact-check feedback) improves VeriScore by +2 to +6 points over post-hoc checking
+    in EWE's evaluation
+  sources:
+  - src-dr-ewe
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q4-06
+  statement: Fine-grained LLM-judge citation scoring (LongCite GPT-4o judge) agrees
+    with humans far better than NLI checkers (precision kappa 0.655 vs 0.146), but
+    judge choice changes measured quality rankings — citation quality claims are checker-relative
+  sources:
+  - src-dr-longcite
+  - src-dr-alce
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q5-01
+  statement: 'All four open implementations separate planning, searching, and writing
+    differently: STORM (perspectives to simulated conversations to outline to article),
+    GPT-Researcher (search-informed planner to parallel crawlers to publisher), LangChain
+    (clarify to brief to supervisor with bounded subagents to verbatim compression
+    to final report), SmolAgents (code-writing manager delegating to a JSON tool-calling
+    browsing agent)'
+  sources:
+  - src-dr-storm-readme
+  - src-dr-gptr-readme
+  - src-dr-langchain-deep-researcher
+  - src-dr-smolagents-run
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q5-02
+  statement: STORM's documented failures are bias-shaped (source-bias transfer, over-association)
+    and its README concedes output is not publication-ready, despite +25% organised
+    / +10% breadth vs an outline-RAG baseline
+  sources:
+  - src-dr-storm-readme
+  - src-dr-storm-paper
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q5-03
+  statement: LangChain Open Deep Research encodes hard budgets in code and prompts
+    (<=5 concurrent researchers, <=6 supervisor iterations, <=10 researcher rounds,
+    mandatory think_tool reflection) and reports measured cost of $46-$187 per 100
+    benchmark tasks at 58M-207M tokens
+  sources:
+  - src-dr-langchain-config
+  - src-dr-langchain-readme
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q5-04
+  statement: 'No fetched open implementation has a code-level claim-verification stage:
+    citation handling is writer/compression prompt instructions plus source tracking,
+    with quality self-graded by editor judgement (STORM), assertion (GPT-Researcher),
+    or LLM-judge RACE (LangChain) — scoped to the fetched set'
+  sources:
+  - src-dr-langchain-prompts
+  - src-dr-langchain-deep-researcher
+  - src-dr-gptr-deep-docs
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q5-05
+  statement: SmolAgents reports code actions beat JSON tool-calling (GAIA 55.15% vs
+    33% ablation) yet its shipped deep-research example uses a JSON ToolCallingAgent
+    for browsing, and identifies the browser itself as the bottleneck
+  sources:
+  - src-dr-hf-blog
+  - src-dr-smolagents-run
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q6-01
+  statement: 'Measured open-system cost on DeepResearch Bench (LangChain table, per-100-task
+    totals): defaults 58.0M tokens / $45.98 (derived $0.46/task, RACE 0.4309); Claude-research
+    138.9M tokens / $187.09 (derived $1.87/task, RACE 0.4401); DRB submission 207.0M
+    tokens / $87.83 (derived $0.88/task, RACE 0.4344) — 3.57x tokens bought +0.8%
+    relative RACE in one config change'
+  sources:
+  - src-dr-langchain-readme
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q6-02
+  statement: 'Cost identity is dominated by token tier, not token count: the highest-token
+    configuration (2.07M/task) costs less per task ($0.88) than the Claude-research
+    configuration (1.39M/task, $1.87) because its tokens are cheaper'
+  sources:
+  - src-dr-langchain-readme
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q6-03
+  statement: Deep research is worth it on hard-search tasks (BrowseComp 51.5% vs 1.9%
+    browse-only baseline) and contestable on report tasks (RACE +19% over best search-tool
+    LLM while citation accuracy is lower, 81.44 vs 93.68, at 3.4x citation volume)
+  sources:
+  - src-dr-browsecomp
+  - src-dr-deepbench
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q6-04
+  statement: 'Vendor pricing and latency claims are not cross-comparable: API prices
+    $10/$40 vs $2/$8 per 1M tokens by model tier, subscription quotas ration queries/month
+    (5/25/250), and runtimes span 2-4 minutes to 5-30 minutes over incomparable task
+    mixes'
+  sources:
+  - src-dr-o3-deep-research-pricing
+  - src-dr-o4mini-deep-research-pricing
+  - src-dr-openai-pro-tiers
+  - src-dr-perplexity-launch
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q7-01
+  statement: Frontier systems place the human incompatibly — Gemini gates before research
+    (revise-or-approve plan), OpenAI launched fully autonomous (mid-run steering only
+    added 2026-02-10), Anthropic describes no user gate — and no fetched source measures
+    these placements against each other
+  sources:
+  - src-dr-google-launch
+  - src-dr-openai-launch
+  - src-dr-anthropic-multi-agent
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q7-02
+  statement: 'Vague delegation causes duplicated searches (Anthropic: subagents with
+    short instructions performed the exact same searches); requiring objective, output
+    format, tool guidance, and task boundaries per subagent is the documented fix,
+    mirrored in LangChain''s non-overlapping-subtopics partition rules'
+  sources:
+  - src-dr-anthropic-multi-agent
+  - src-dr-langchain-prompts
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q7-03
+  statement: 'Stopping is enforced in code because prompts are unreliable: LangChain''s
+    prompt stop rule (stop after ~5 searches) disagrees 2x with its binding code cap
+    (10 researcher rounds), and MAST measures both failure directions (premature termination
+    6.2% of traces, unaware-of-termination 12.4%)'
+  sources:
+  - src-dr-langchain-config
+  - src-dr-langchain-prompts
+  - src-dr-mast
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q7-04
+  statement: 'MAST (1,642 traces, 7 frameworks): step repetition 15.7%, reasoning-action
+    mismatch 13.2%, fail-to-ask-for-clarification 6.8%, premature termination 6.2%,
+    unaware-of-termination 12.4%; role-spec fixes +9.4% success on ChatDev and high-level
+    verification +15.6% on ProgramDev (general multi-agent traces; transfer to deep-research
+    systems is inference, labelled as such)'
+  sources:
+  - src-dr-mast
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q8-01
+  statement: 'The control variable migrated: fixed one-shot retrieval (RAG 2020-05-22)
+    to reasoning-trace-decided search (ReAct 2022-10-06, IRCoT 2022-12-20) to planner
+    architectures (GPT-Researcher repo 2023-05-12, STORM 2024-02-22) to user-approved
+    plans and RL-trained search policies (Google 2024-12-11, OpenAI 2025-02-02, Search-R1
+    2025-03-12)'
+  sources:
+  - src-dr-rag-2020
+  - src-dr-react
+  - src-dr-ircot
+  - src-dr-storm-paper
+  - src-dr-google-launch
+  - src-dr-openai-launch
+  - src-dr-search-r1
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q8-02
+  statement: 'Convergence across independent lineages: retrieval conditioned on prior
+    findings, plan or outline before searching, long cited report as the artefact,
+    and citation groundedness as a measured quantity (DeepResearch Bench 2025-06-13)'
+  sources:
+  - src-dr-ircot
+  - src-dr-storm-paper
+  - src-dr-deepbench
+  - src-dr-search-r1
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q8-03
+  statement: 'The corpus pendulum swung fixed-index to live-web back to fixed curated
+    corpus for evaluation fairness (BrowseComp-Plus 2025-08-08: live-API evaluation
+    called unfair and unreproducible); no defensible cross-year score trend exists
+    across live and fixed benchmarks'
+  sources:
+  - src-dr-browsecomp
+  - src-dr-browsecomp-plus
+  strength: reported
+  status: supported
+- id: F-DEEPRES-Q8-04
+  statement: 'Launch claims met their rubric bar late: Dec 2024/Feb 2025 launch quality
+    language vs DeepResearch Bench II (2026-01-13) finding even the strongest agents
+    satisfy fewer than 50% of expert rubrics — the deep-research label postdates its
+    mechanisms by 1-2 years'
+  sources:
+  - src-dr-google-launch
+  - src-dr-openai-launch
+  - src-dr-deepbench2
+  strength: reported
+  status: supported
