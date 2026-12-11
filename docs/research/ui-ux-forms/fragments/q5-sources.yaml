@@ -1,0 +1,44 @@
+# Q5 sources rows for docs/research/sources.yaml (merged 2026-12-12).
+sources:
+- id: src-uiforms-q5-nng-content-behind-forms
+  stale: false
+  title: Content behind forms / lead-generation gates (Nielsen Norman Group)
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/content-behind-forms/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiforms-q5-nng-content-behind-forms.md
+  raw: docs/research/sources/raw/src-uiforms-q5-nng-content-behind-forms.html
+  markdown: docs/research/sources/md/src-uiforms-q5-nng-content-behind-forms.md
+  sha256: e060b4fc75f8b14bfe3cf6142d9037fe4532125c42070a6d304402b2f8de4c63
+  bytes: 196721
+  used_in: []
+  claims:
+  - Most people detest lead-generation forms that ask nosey questions irrelevant to
+    the task; long forms scare people away.
+  - Progressive profiling collects information over time with situation-customized
+    questions instead of one long profile form.
+- id: src-uiforms-q5-nng-forms-vs-apps
+  stale: false
+  title: When to use a form vs an application (Nielsen Norman Group)
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/forms-vs-applications/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiforms-q5-nng-forms-vs-apps.md
+  raw: docs/research/sources/raw/src-uiforms-q5-nng-forms-vs-apps.html
+  markdown: docs/research/sources/md/src-uiforms-q5-nng-forms-vs-apps.md
+  sha256: ed41186f5d0c8ab5ee57a403fced13d383841fbe1f08d964cb7c0e0c3b90a8fb
+  bytes: 199309
+  used_in: []
+  claims:
+  - Forms work when there is not much to do beyond plain data entry, with at most
+    a few decision points.
+  - Needs better served by real applications with dialogue flow are routinely forced
+    into intranet forms inherited from paper processes.

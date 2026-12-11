@@ -1,0 +1,66 @@
+# Q4 sources rows for docs/research/sources.yaml (merged 2026-12-12).
+sources:
+- id: src-uiforms-q4-mdn-form-validation
+  stale: false
+  title: 'MDN: form validation (native HTML validation and JavaScript enhancement)'
+  publisher: MDN Web Docs (Mozilla)
+  url: https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-uiforms-q4-mdn-form-validation.md
+  raw: docs/research/sources/raw/src-uiforms-q4-mdn-form-validation.html
+  markdown: docs/research/sources/md/src-uiforms-q4-mdn-form-validation.md
+  sha256: a90c46195a9871d6697029410b4136b911604ed1316e4514afa2704a2cf8baa4
+  bytes: 248327
+  used_in: []
+  claims:
+  - Begin with robust HTML validation features, then enhance with JavaScript as needed;
+    HTML validation is faster but less customizable.
+  - setCustomValidity(message) adds a custom error message; with one set, the element
+    is considered invalid and the error is displayed.
+- id: src-uiforms-q4-mdn-validity
+  stale: false
+  title: 'MDN: ValidityState (constraint validation states)'
+  publisher: MDN Web Docs (Mozilla)
+  url: https://developer.mozilla.org/en-US/docs/Web/API/ValidityState
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-uiforms-q4-mdn-validity.md
+  raw: docs/research/sources/raw/src-uiforms-q4-mdn-validity.html
+  markdown: docs/research/sources/md/src-uiforms-q4-mdn-validity.md
+  sha256: 6bc50322cf4225ed5074814c9d88af7331a91b571b4dbe285e5e5834df996a8f
+  bytes: 164606
+  used_in: []
+  claims:
+  - ValidityState describes validity states with respect to constraint validation,
+    explaining why an element's value fails to validate.
+  - Individual validity flags indicate that specific constraints have failed (except
+    the valid flag itself).
+- id: src-uiforms-q4-uswds-forms
+  stale: false
+  title: USWDS form patterns (label, hint, error, and disabled-state guidance)
+  publisher: U.S. Web Design System (US government)
+  url: https://designsystem.digital.gov/components/form/
+  fetched: '2026-12-12'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-uiforms-q4-uswds-forms.md
+  raw: docs/research/sources/raw/src-uiforms-q4-uswds-forms.html
+  markdown: docs/research/sources/md/src-uiforms-q4-uswds-forms.md
+  sha256: d48b887fdedd7f0ae89bcf5f1a649d999d9bc900396b5fdbc9c31ada6e2ef12d
+  bytes: 67141
+  used_in: []
+  claims:
+  - 'Do not control element order with CSS: screen readers narrate form elements in
+    HTML order, so visual and DOM order must match.'
+  - 'Avoid disabled states especially for text inputs: low contrast, no focusability
+    for keyboard navigators, no meaningful screen-reader feedback; keep elements enabled
+    with helpful inline guidance instead.'

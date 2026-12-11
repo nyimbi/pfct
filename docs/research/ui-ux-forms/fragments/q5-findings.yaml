@@ -1,0 +1,17 @@
+# Q5 findings rows for docs/research/findings.yaml (merge under findings:). Researched 2026-12-12; regenerated after independent-review repairs.
+findings:
+- id: F-FORMS-Q5-01
+  statement: Forms fit plain data entry with few decision points; complex dialogue
+    belongs in applications, not intranet forms inherited from paper
+  sources:
+  - src-uiforms-q5-nng-forms-vs-apps
+  strength: reported
+  status: supported
+- id: F-FORMS-Q5-02
+  statement: For gated/progressive capture, short targeted questions and progressive
+    profiling over time beat one long form; every cut question increases responses
+    to the rest
+  sources:
+  - src-uiforms-q5-nng-content-behind-forms
+  strength: reported
+  status: supported

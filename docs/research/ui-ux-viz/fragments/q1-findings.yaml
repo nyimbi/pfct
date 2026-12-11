@@ -1,0 +1,36 @@
+# Q1 findings rows for docs/research/findings.yaml (merge under findings:). Researched 2026-12-12; regenerated after independent-review repairs.
+findings:
+- id: F-VIZ-Q1-01
+  statement: Position along a common scale and length are judged most accurately (experiment
+    types T1-T5 ranking preserved from Cleveland and McGill through the Heer and Bostock
+    replication); angle (T6) and circular area (T7) were replication-added conditions
+    judged less accurately
+  sources:
+  - src-uiviz-q1-heer-bostock-2010
+  strength: reported
+  status: supported
+- id: F-VIZ-Q1-02
+  statement: Crowdsourced graphical-perception experiments replicate laboratory rankings
+    and are viable at low cost, with display-control and ecological-validity caveats
+  sources:
+  - src-uiviz-q1-heer-bostock-2010
+  strength: reported
+  status: supported
+- id: F-VIZ-Q1-03
+  statement: The full Cleveland-McGill/Mackinlay encoding ranking was not re-fetched
+    as a primary in this corpus (ACM 403 on 2026-12-12); the ranking used by this
+    guidance rests on the Heer and Bostock replication plus catalogue secondary statements
+  sources:
+  - src-uiviz-q1-heer-bostock-2010
+  - src-uiviz-q2-data-to-viz-barplot
+  strength: reported
+  status: unresolved
+- id: F-VIZ-Q1-04
+  statement: Angle encoding (pie charts) was a replication-added condition (T6) judged
+    below position and length; the original Cleveland and McGill comparison for angle
+    used a different task format the replication itself calls difficult to compare,
+    so pie-as-default for precision reading is unsupported by the fetched evidence
+  sources:
+  - src-uiviz-q1-heer-bostock-2010
+  strength: reported
+  status: supported

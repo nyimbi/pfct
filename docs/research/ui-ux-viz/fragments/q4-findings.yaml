@@ -1,0 +1,18 @@
+# Q4 findings rows for docs/research/findings.yaml (merge under findings:). Researched 2026-12-12; regenerated after independent-review repairs.
+findings:
+- id: F-VIZ-Q4-01
+  statement: Declarative grammars (Vega-Lite) bind marks to encoding channels (position,
+    polar, color, size, angle, shape, text, tooltip) via field, value, or datum definitions
+    over scales
+  sources:
+  - src-uiviz-q4-vega-lite-encoding
+  strength: reported
+  status: supported
+- id: F-VIZ-Q4-02
+  statement: Chart accessibility modules (description, keyboard navigation, ARIA semantics,
+    data-table export) are features a bare chart image lacks; without them the chart
+    is interpreted as an image with its title
+  sources:
+  - src-uiviz-q3-highcharts-a11y
+  strength: reported
+  status: supported

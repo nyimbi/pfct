@@ -1,0 +1,34 @@
+# Q3 findings rows for docs/research/findings.yaml (merge under findings:). Researched 2026-12-12; regenerated after independent-review repairs.
+findings:
+- id: F-VIZ-Q3-01
+  statement: Screen readers treat a role=img chart as a black box and do not access
+    its descendants, so every chart needs a comprehensive overall text alternative
+    (aria-label or referencedby description)
+  sources:
+  - src-uiviz-q3-mdn-img-role
+  strength: reported
+  status: supported
+- id: F-VIZ-Q3-02
+  statement: Graphical elements in data visualization require 3:1 contrast (WCAG as
+    restated by IBM); text requires 4.5:1 small and 3:1 large
+  sources:
+  - src-uiviz-q3-ibm-color
+  - src-wcag22
+  strength: reported
+  status: supported
+- id: F-VIZ-Q3-03
+  statement: 'A visible linked text description of the chart is the highest-value
+    accessibility feature: it serves screen-reader users (fast main takeaway), SEO,
+    and all readers'
+  sources:
+  - src-uiviz-q3-highcharts-a11y
+  strength: reported
+  status: supported
+- id: F-VIZ-Q3-04
+  statement: Color must not be used as the only visual means of conveying information
+    (WCAG 1.4.1 Use of Color); graphical objects and user interface components need
+    at least 3:1 non-text contrast (WCAG 1.4.11)
+  sources:
+  - src-wcag22
+  strength: reported
+  status: supported

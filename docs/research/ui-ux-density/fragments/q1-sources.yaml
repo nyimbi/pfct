@@ -1,0 +1,65 @@
+# Q1 sources rows for docs/research/sources.yaml (merged 2026-12-12).
+sources:
+- id: src-uidensity-q1-aao-computers
+  stale: false
+  title: 'American Academy of Ophthalmology: computers, digital devices and eye strain
+    tips'
+  publisher: American Academy of Ophthalmology
+  url: https://www.aao.org/eye-health/tips-prevention/computer-usage
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-uidensity-q1-aao-computers.md
+  raw: docs/research/sources/raw/src-uidensity-q1-aao-computers.html
+  markdown: docs/research/sources/md/src-uidensity-q1-aao-computers.md
+  sha256: c5dbc465b9b2bd533b674524de95421dfd15aa002afffc69ad7b112067ff928f
+  bytes: 107301
+  used_in: []
+  claims:
+  - Digital eye strain from hours of device use produces blur, aching, dryness, tearing
+    and stinging, likened to other long close work.
+  - The fetched AAO tips advise looking up at a distance periodically but do not state
+    the 20-20-20 rule's numbers on this page.
+- id: src-uidensity-q1-nng-whitespace
+  stale: false
+  title: 'White space in forms: proximity and grouping (Nielsen Norman Group)'
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/form-design-white-space/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uidensity-q1-nng-whitespace.md
+  raw: docs/research/sources/raw/src-uidensity-q1-nng-whitespace.html
+  markdown: docs/research/sources/md/src-uidensity-q1-nng-whitespace.md
+  sha256: 5c591e3712ac45ffe2a6c4a1c5e8456b03a7755e9d7089010b0211d0c0ae808b
+  bytes: 195894
+  used_in: []
+  claims:
+  - The label should sit closer to its associated field than to other text fields
+    (Gestalt Law of Proximity), reducing response time and grouping confusion.
+  - Related fields should be grouped together, using white space as the grouping signal.
+- id: src-uidensity-q1-nng-overload
+  stale: false
+  title: Coping with information overload (Nielsen Norman Group, classic article)
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/coping-information-overload/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uidensity-q1-nng-overload.md
+  raw: docs/research/sources/raw/src-uidensity-q1-nng-overload.html
+  markdown: docs/research/sources/md/src-uidensity-q1-nng-overload.md
+  sha256: 60c829c1365c012b908eee3f51970c614eb64f1340f0f4082490bdf61db0ad49
+  bytes: 241763
+  used_in: []
+  claims:
+  - Unedited publications grow much faster than edited ones and quickly reach overload
+    where many people stop reading.
+  - Coping with overload relies on human editing and filtering rather than increased
+    reading capacity.

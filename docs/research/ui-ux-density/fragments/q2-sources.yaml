@@ -1,0 +1,46 @@
+# Q2 sources rows for docs/research/sources.yaml (merged 2026-12-12).
+sources:
+- id: src-uidensity-q2-nng-f-pattern
+  stale: false
+  title: 'F-shaped reading pattern revisited: scanning patterns are plural (Nielsen
+    Norman Group)'
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uidensity-q2-nng-f-pattern.md
+  raw: docs/research/sources/raw/src-uidensity-q2-nng-f-pattern.html
+  markdown: docs/research/sources/md/src-uidensity-q2-nng-f-pattern.md
+  sha256: aaf163bcb3fa981df8a3ec7a44607fe35b2f9aaeb2604ad8cc109c04fd60aefe
+  bytes: 210573
+  used_in: []
+  claims:
+  - Scanning on the web does not always take the shape of an F; there are other common
+    scanning patterns (layer-cake, spotted, marking, bypassing, devotion).
+  - The F-pattern is negative for users and businesses, and good design can prevent
+    F-shape scanning.
+- id: src-uidensity-q2-nng-testing-experts
+  stale: false
+  title: 'Expert user testing: recruiting, training, and smaller expected gains (Nielsen
+    Norman Group)'
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/testing-expert-users/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uidensity-q2-nng-testing-experts.md
+  raw: docs/research/sources/raw/src-uidensity-q2-nng-testing-experts.html
+  markdown: docs/research/sources/md/src-uidensity-q2-nng-testing-experts.md
+  sha256: 4f91a65fe4c48e65af71662f075b6d1b84f5e11b329cc05227717570eac9f673
+  bytes: 205133
+  used_in: []
+  claims:
+  - Expert-user testing is impeded because test participants are by definition initially
+    novice at the studied application.
+  - First-test website gains can double a desired metric; for expert users improvements
+    are smaller and expectations must be set accordingly.

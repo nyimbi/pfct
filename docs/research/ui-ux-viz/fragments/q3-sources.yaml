@@ -1,0 +1,65 @@
+# Q3 sources rows for docs/research/sources.yaml (merged 2026-12-12).
+sources:
+- id: src-uiviz-q3-ibm-color
+  stale: false
+  title: 'IBM Design Language: Color (contrast ratios and color families)'
+  publisher: IBM
+  url: https://www.ibm.com/design/language/color/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-uiviz-q3-ibm-color.md
+  raw: docs/research/sources/raw/src-uiviz-q3-ibm-color.html
+  markdown: docs/research/sources/md/src-uiviz-q3-ibm-color.md
+  sha256: 51bdb8f834ced7b4cbb0e71fdd40c09038e9deef679a8f27e154383bffb4d008
+  bytes: 3688395
+  used_in: []
+  claims:
+  - WCAG sets 4.5:1 for small text, 3:1 for large text, and 3:1 for graphical elements
+    such as chart components (per IBM's restatement).
+  - IBM eliminates specific color combinations from its acceptable families, with
+    data visualization as the named exception class.
+- id: src-uiviz-q3-mdn-img-role
+  stale: false
+  title: 'ARIA: img role (MDN Web Docs)'
+  publisher: MDN Web Docs (Mozilla)
+  url: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/img_role
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-uiviz-q3-mdn-img-role.md
+  raw: docs/research/sources/raw/src-uiviz-q3-mdn-img-role.html
+  markdown: docs/research/sources/md/src-uiviz-q3-mdn-img-role.md
+  sha256: 030559f7b75bc874e559eec38a9bd19453ccf1188e844f4a597f805359f46a22
+  bytes: 173463
+  used_in: []
+  claims:
+  - With role=img, assistive technology considers the element a black box and does
+    not access individual elements inside it.
+  - A comprehensive overall descriptive alternative (aria-label or referencedby description)
+    must carry the chart's meaning.
+- id: src-uiviz-q3-highcharts-a11y
+  stale: false
+  title: Highcharts accessibility module documentation
+  publisher: Highcharts
+  url: https://www.highcharts.com/docs/accessibility/accessibility-module
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-uiviz-q3-highcharts-a11y.md
+  raw: docs/research/sources/raw/src-uiviz-q3-highcharts-a11y.html
+  markdown: docs/research/sources/md/src-uiviz-q3-highcharts-a11y.md
+  sha256: 9967114d422f294e4d6dec6ed12fdbfe0b130e959a09f35bbb67fed329381a7b
+  bytes: 171738
+  used_in: []
+  claims:
+  - Highcharts recommends a text description of the chart as the most important accessibility
+    option, ideally visible text linked to the chart.
+  - Without the accessibility module a chart is interpreted as an image with its title
+    in aria-label; the module adds description, keyboard navigation, and ARIA roles.

@@ -1,1006 +1,1507 @@
 schema_version: 1
 findings:
-  - id: KC-01
-    statement: "Context is a finite attention budget; the smallest high-signal token set, externalized to files and retrieved just-in-time, outperforms maximal context"
-    sources: [src-anthropic-context]
-    strength: reported
-    status: supported
-  - id: KC-02
-    statement: "Multi-agent architectures pay off only under context pollution, parallelizable subtasks, or specialization, and otherwise cost 3-10x the tokens of a single agent"
-    sources: [src-anthropic-multiagent]
-    strength: reported
-    status: supported
-  - id: KC-03
-    statement: "LLM judges exhibit self-preference, position, and verbosity biases"
-    sources: [src-judge-bias]
-    strength: reported
-    status: supported
-  - id: KC-04
-    statement: "LLMs make no architectural distinction between instructions and data, so prompt-injection defense must be architectural rather than interceptive"
-    sources: [src-owasp-llm01]
-    strength: reported
-    status: supported
-  - id: KC-05
-    statement: "GEPA outperforms MIPROv2 by over 10% using up to 35x fewer rollouts on prompt-optimization benchmarks"
-    sources: [src-gepa-compare, src-dspy-gepa]
-    strength: reported
-    status: unresolved
-  - id: KC-06
-    statement: "Multi-agent systems are generally superior to single agents for the same task"
-    sources: [src-anthropic-multiagent, src-anthropic-context]
-    strength: reported
-    status: contradicted
-  - id: KC-07
-    statement: "Software architecture can be recovered from source by clustering over dependency and context models (module view)"
-    sources: [src-arch-recovery-wiki]
-    strength: reported
-    status: supported
-  - id: KC-08
-    statement: "Files that are both large and frequently changed attract a disproportionate share of later bug-fix touches"
-    sources: [src-hotspots-kmaxat]
-    strength: reported
-    status: supported
-  - id: KC-09
-    statement: "The SIG maintainability model rates eight largely independent source properties against benchmarks of real systems"
-    sources: [src-sqrbok-maintainability, src-sig-maintainability]
-    tier_note: "benchmark distributions themselves are proprietary and not reproduced"
-    strength: reported
-    status: supported
-  - id: KC-10
-    statement: "Mermaid source committed as .mmd plus a rendered SVG artifact regenerated on change keeps architecture diagrams reviewable and current"
-    sources: [src-mermaid-svg]
-    strength: reported
-    status: supported
-  - id: KC-11
-    statement: "TRIZ resolves design problems by formulating contradictions and applying generic inventive principles toward an Ideal Final Result"
-    sources: [src-triz-umbrex]
-    strength: reported
-    status: supported
-  - id: KC-12
-    statement: "Jobs-to-be-done frames research around the progress users hire a product for, stated as outcomes"
-    sources: [src-jtbd]
-    strength: reported
-    status: supported
-  - id: KC-13
-    statement: "WCAG 2.2 AA defines testable success criteria and Nielsen's ten heuristics remain the evaluative vocabulary for expert usability review"
-    sources: [src-wcag22, src-nng-heuristics, src-ux-audit]
-    strength: reported
-    status: supported
-  - id: KC-14
-    statement: "Reporting systems separate composition, editing, scheduling, and distribution into distinct subsystems with distinct failure modes"
-    sources: [src-reporting-system]
-    strength: reported
-    status: supported
-  - id: KC-15
-    statement: "Token maxing (longer traces, more turns, wider payloads, replayed contexts) grows spend faster than task value; the harness layer assembling context and sequencing work is the decisive lever on token economics"
-    sources: [src-harness-effect]
-    strength: reported
-    status: supported
-  - id: KC-16
-    statement: "Routing each request to the cheapest model expected to answer adequately, escalating on low confidence, addresses the order-of-magnitude price gap between frontier and task-adequate smaller models"
-    sources: [src-model-routing]
-    strength: reported
-    status: supported
-  - id: KC-17
-    statement: "Production LLM evaluation combines offline regression tests, online scoring, and automated judging (measurement) with validation, guardrails, and human review (action)"
-    sources: [src-eval-framework]
-    strength: reported
-    status: supported
-  - id: KC-18
-    statement: "Over long-horizon iterative tasks, coding agents degrade as structural erosion (concentrated complexity) and verbosity (redundant code); no evaluated agent fully solves any benchmark problem end-to-end"
-    sources: [src-slopcodebench, src-ai-code-study]
-    strength: reported
-    status: supported
-  - id: KC-19
-    statement: "Agent Skills are loaded by three-stage progressive disclosure (discovery of name/description, activation on match, execution), with SKILL.md frontmatter name and description as the required minimum"
-    sources: [src-agentskills-spec]
-    strength: reported
-    status: supported
-  - id: KC-20
-    statement: "Workflows (predefined code paths through LLMs) and agents (LLMs directing their own process and tool use) are distinct patterns; effective systems start with the simplest composition that works"
-    sources: [src-anthropic-effective-agents]
-    strength: reported
-    status: supported
-  - id: KC-21
-    statement: "Agent reliability comes from engineering the harness around the model (guardrails, context control, evaluation and failure classification), not from the model alone"
-    sources: [src-deepset-harness, src-harness-effect]
-    strength: reported
-    status: supported
-  - id: KC-22
-    statement: "DeepSeek Harness stipulates that anything the model sees must be reconstructable from an append-only session log, making replay, resume, and audit derivations of one event stream"
-    sources: [src-deepseek-harness-analysis]
-    strength: reported
-    status: supported
-  - id: KC-23
-    statement: "DeepSeek Harness composes models, tools, skills, sessions, storage, and sandboxes as plugins on a microkernel, with fail-closed tool pipelines whose safety guards cannot be re-allowed by later plugins"
-    sources: [src-deepseek-harness-analysis, src-deepseek-harness-repo]
-    strength: reported
-    status: supported
-  - id: KC-24
-    statement: "Retaining safeguards written for older models on frontier models raised cost per completed task by 11% to 89% in Anthropic's self-reported benchmark with no accuracy gain, while an undersized unenforced token countdown cut late-shift completion from 100% to 41%"
-    sources: [src-unhobbling]
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q1-01
-    statement: No published UI/UX agent skill reports an evaluation of its own judgements (critique scores,
-      heuristic scores, verdicts) against human raters, usability outcomes or repeat runs; the only effect
-      measurements found are third-party and automated (Tessl, 3 scenarios; OpenSkillEval, VLM judge)
-    sources:
-    - src-uiux-q1-openskilleval
-    - src-uiux-q1-tessl-uiuxpromax
-    - src-uiux-q1-frontend-design-upstream
-    - src-uiux-q1-uiuxpromax-skill
-    local_refs:
-    - skills/impeccable/reference/critique.md
-    - skills/ux-excellence/SKILL.md
-    - skills/ai-design-check/RESEARCH.md
-    strength: inferred
-    status: supported
-  - id: F-UIUX-Q1-02
-    statement: Across 600+ generated tasks and 30 open skills, design skills raised VLM-judged visual-design
-      scores in roughly half of front-end web design settings, cost about 3 to 5 times the tokens, and could
-      lower content completeness
-    sources:
-    - src-uiux-q1-openskilleval
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q1-03
-    statement: 'Anti-slop guidance is a moving target: Anthropic''s frontend-design skill prescribed a staggered
-      page-load reveal in 2025 and lists fade-and-slide entrances as a generated-page tell in 2026'
-    sources:
-    - src-uiux-q1-frontend-design-2025
-    - src-uiux-q1-frontend-design-upstream
-    - src-uiux-q1-anthropic-frontend-blog
-    strength: measured
-    status: supported
-  - id: F-UIUX-Q1-04
-    statement: ux-excellence lists a 44x44px minimum target (2.5.5) under WCAG 2.2 AA; in WCAG 2.2, 44x44
-      CSS px is Level AAA (2.5.5) and the AA minimum is 24x24 CSS px (2.5.8)
-    sources:
-    - src-wcag22
-    - src-uiux-q1-vercel-agents
-    local_refs:
-    - skills/ux-excellence/SKILL.md
-    strength: measured
-    status: contradicted
-  - id: F-UIUX-Q1-05
-    statement: ux-excellence's interaction depth budget (core task at most 3 clicks, navigation at most
-      3 levels) has no published support; Porter's study found no drop-off or satisfaction change past three
-      clicks
-    sources:
-    - src-uiux-q1-nng-3click
-    - src-uiux-q1-wiki-3click
-    local_refs:
-    - skills/ux-excellence/SKILL.md
-    strength: reported
-    status: contradicted
-  - id: F-UIUX-Q1-06
-    statement: ux-excellence attributes the 0.1/1/10 second feedback tiers to the Doherty threshold; they
-      are the Miller (1968) and Card et al. response-time limits summarised by Nielsen, who also warns a
-      percent-done bar is overkill for 2 to 10 second waits, contrary to the skill's 3 to 10 second progress-bar
-      rule
-    sources:
-    - src-uiux-q1-nng-response-times
-    local_refs:
-    - skills/ux-excellence/SKILL.md
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q1-07
-    statement: Choice-count limits conflict across skills (impeccable at most 4 visible options citing working
-      memory, ux-excellence more than 7 ungrouped options via Hick's law, ui-ux-pro-max bottom nav at most
-      5) and NN/g describes such count limits as unsupported by research
-    sources:
-    - src-uiux-q1-nng-3click
-    - src-uiux-q1-uiuxpromax-skill
-    local_refs:
-    - skills/impeccable/reference/critique.md
-    - skills/ux-excellence/SKILL.md
-    strength: reported
-    status: unresolved
-  - id: F-UIUX-Q1-08
-    statement: Vercel's guidelines tell agents to prefer APCA over WCAG 2 for contrast, but WCAG 2.2 AA
-      (4.5:1) is the conformance standard; an APCA-only check can pass text that fails AA
-    sources:
-    - src-uiux-q1-vercel-agents
-    - src-uiux-q1-vercel-guidelines
-    - src-wcag22
-    strength: inferred
-    status: contradicted
-  - id: F-UIUX-Q1-09
-    statement: Retrieval-based design generation (ui-ux-pro-max) produces self-contradictory and surface-mismatched
-      output (dark style with light palette, landing pattern for an ops dashboard) and has a reported regression
-      of an existing design
-    sources:
-    - src-uiux-q1-uupm-issue-428
-    - src-uiux-q1-uupm-issue-613
-    - src-uiux-q1-uupm-issue-446
-    - src-uiux-q1-claudeskills-compare
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q1-10
-    statement: Executed floor checks exist only in impeccable's detector and ai-design-check; ai-design-check
-      proves 49 of 75 rules mechanically, keeps contrast as a review rule, and derives its newer rules from
-      one reading of 16 popular Dribbble and Behance dashboard shots
-    sources:
-    - src-uiux-q1-claudeskills-compare
-    local_refs:
-    - skills/ai-design-check/RULES.md
-    - skills/ai-design-check/RESEARCH.md
-    - skills/impeccable/reference/critique.md
-    strength: measured
-    status: supported
-  - id: F-UIUX-Q1-11
-    statement: 'Skills disagree on delight and motion: ux-excellence prescribes confetti, mascots, spring
-      bounce and sound on success; impeccable forbids manufactured celebration on ordinary actions; ai-design-check
-      bans bounce easing on interface; frontend-design allows one orchestrated moment'
-    sources:
-    - src-uiux-q1-frontend-design-upstream
-    local_refs:
-    - skills/ux-excellence/SKILL.md
-    - skills/impeccable/reference/delight.md
-    - skills/ai-design-check/RULES.md
-    strength: measured
-    status: unresolved
-  - id: F-UIUX-Q1-12
-    statement: No skill runs task-based usability testing with success, time or error measures; the closest
-      are persona walkthroughs by the same model (impeccable), a cognitive walkthrough plus telemetry that
-      is deferred when absent (ux-excellence), and a scripted live-browser review (OneRedOak)
-    sources:
-    - src-uiux-q1-oneredoak-design-review
-    - src-uiux-q1-openskilleval
-    local_refs:
-    - skills/impeccable/reference/critique.md
-    - skills/ux-excellence/SKILL.md
-    strength: inferred
-    status: supported
-  - id: F-UIUX-Q1-13
-    statement: Bundled sibling skills in the ui-ux-pro-max repository shipped wrong WCAG large-text thresholds
-      and starter colours that fail AA while claiming AA, so skill numbers propagate unverified into user
-      design systems
-    sources:
-    - src-uiux-q1-uupm-issue-611
-    - src-wcag22
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q1-14
-    statement: impeccable's critique isolates the model's design review from deterministic detector output
-      until both finish, to prevent anchoring, and scales ambition by surface mode (Persuade, Operate, Read,
-      Experience); no other skill found separates judge from evidence this way
-    sources:
-    - src-uiux-q1-claudeskills-compare
-    local_refs:
-    - skills/impeccable/reference/critique.md
-    - skills/impeccable/SKILL.md
-    strength: measured
-    status: supported
-  - id: F-UIUX-Q2-01
-    statement: Visual aesthetics improve objective task performance by a small to medium amount (g = 0.29,
-      31 studies, 234 effects, 18,794 participants, preregistered 2026; earlier g = 0.12 across 25 studies,
-      3,025 participants), with high unexplained heterogeneity and no evidence that attractive design impairs
-      performance
-    sources:
-    - src-uiux-q2-schlamann-zenodo
-    - src-uiux-q2-thielsch2019
-    - src-uiux-q2-schlamann-news
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q2-02
-    statement: Before use, perceived beauty and apparent usability of interface layouts correlate strongly
-      (r = 0.59 in Japan for 26 ATM layouts, higher in an Israeli replication), while apparent usability
-      barely tracks inherent usability factors
-    sources:
-    - src-uiux-q2-tractinsky1997
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q2-03
-    statement: After real use, beauty raises perceived usability (the strong form of the aesthetic-usability
-      effect)
-    sources:
-    - src-uiux-q2-tuch2012-chb
-    - src-uiux-q2-tractinsky1997
-    - src-uiux-q2-schlamann-zenodo
-    strength: reported
-    status: contradicted
-  - id: F-UIUX-Q2-04
-    statement: After real use, poor usability lowers perceived beauty through frustration, while manipulated
-      beauty does not change perceived usability (2x2 experiment, N = 80)
-    sources:
-    - src-uiux-q2-tuch2012-chb
-    - src-uiux-q2-schlamann-zenodo
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q2-05
-    statement: Aesthetic first impressions form within 17 to 50 ms and agree with longer-exposure judgements;
-      low visual complexity and high prototypicality are judged most appealing, and complexity matters more
-      than colourfulness
-    sources:
-    - src-uiux-q2-tuch2012-ijhcs
-    - src-uiux-q2-reinecke2013
-    - src-uiux-q2-lindgaard2006
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q2-06
-    statement: Computational measures of visual complexity and colourfulness plus age and education explain
-      about half the variance in 500 ms appeal ratings (450 sites, 548 raters), so screenshot complexity
-      is a measurable proxy for first-impression appeal
-    sources:
-    - src-uiux-q2-reinecke2013
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q2-07
-    statement: 'Aesthetic preference is not universal: it varies with age, gender and education, and a strong
-      minority prefers calmer, less intense designs even when the majority prefers expressive ones'
-    sources:
-    - src-uiux-q2-reinecke2013
-    - src-uiux-q2-m3e-design
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q2-08
-    statement: Expressive emphasis of the key action (size, colour, shape, containment, placement near the
-      thumb) made users fixate the correct element 33% faster and finish tasks 20% faster than prior Material
-      3 versions (48 participants, 10 apps, CHI 2026)
-    sources:
-    - src-uiux-q2-m3e-pub
-    - src-uiux-q2-m3e-design
-    - src-uiux-q2-uxtigers-m3e
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q2-09
-    statement: Breaking familiar interaction patterns (an unstructured album-art grid instead of a list,
-      icon-only actions without labels) reduces usability even when users rate the design modern and exciting
-    sources:
-    - src-uiux-q2-m3e-design
-    - src-uiux-q2-tuch2012-ijhcs
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q2-10
-    statement: Pointing time follows MT = a + b log2(D/W + 1) for target distance D and width W; larger,
-      nearer targets are faster by a predictable amount
-    sources:
-    - src-uiux-q2-mackenzie1992
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q2-11
-    statement: Hick-Hyman logarithmic decision time applies only when users can subdivide choices; scanning
-      an unordered list is linear, so the law does not by itself justify 'fewer options' rules
-    sources:
-    - src-uiux-q2-hick-wiki
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q2-12
-    statement: Adult short-term memory holds about three to five chunks (range two to six) when chunking
-      is blocked; the popular 7 plus or minus 2 limit for menu length has no basis in this literature
-    sources:
-    - src-uiux-q2-cowan2001
-    strength: inferred
-    status: supported
-  - id: F-UIUX-Q2-13
-    statement: 'Response-time limits: 0.1 s feels instantaneous, 1 s keeps flow of thought, 10 s is the
-      limit of attention and needs a percent-done indicator and a way to interrupt'
-    sources:
-    - src-uiux-q2-nng-response
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q2-14
-    statement: A 400 ms 'Doherty threshold' is an evidenced productivity threshold for interactive systems
-    sources:
-    - src-uiux-q2-nng-response
-    strength: reported
-    status: unresolved
-  - id: F-UIUX-Q2-15
-    statement: 'SUS benchmark: mean 68 (50th percentile) across 10,000+ responses; about 70 or more is acceptable,
-      below about 50 unacceptable, 80.8 or more is an A (90th percentile)'
-    sources:
-    - src-uiux-q2-sus-interpret
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q2-16
-    statement: 'SEQ benchmark: mean about 5.5 on a 7-point scale, corresponding to about 71% task completion;
-      the item correlates with completion, time and errors'
-    sources:
-    - src-uiux-q2-seq
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q2-17
-    statement: 'UEQ general benchmark (468 product evaluations): Excellent floors are attractiveness 1.84,
-      perspicuity 2.00, efficiency 1.88, dependability 1.70, stimulation 1.70, novelty 1.60 on a -3 to +3
-      scale'
-    sources:
-    - src-uiux-q2-ueq-handbook
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q2-18
-    statement: ISO 9241-11:2018 (confirmed 2023) defines usability as effectiveness, efficiency and satisfaction
-      for specified users, goals and context; ISO 9241-110:2020 (confirmed 2025) sets interaction principles
-      but excludes aesthetics
-    sources:
-    - src-uiux-q2-iso9241-11-sample
-    - src-uiux-q2-iso9241-110
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q2-19
-    statement: As of December 2026 WCAG 2.2 remains the normative accessibility floor; WCAG 3 is a Working
-      Draft (10 September 2026) that does not replace WCAG 2 and has no settled contrast algorithm
-    sources:
-    - src-uiux-q2-wcag3-wd
-    - src-wcag22
-    - src-uiux-q2-roselli-apca
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q2-20
-    statement: APCA is the WCAG 3 contrast method and can replace WCAG 2 contrast ratios
-    sources:
-    - src-uiux-q2-roselli-apca
-    - src-uiux-q2-wcag3-wd
-    strength: reported
-    status: contradicted
-  - id: F-UIUX-Q2-21
-    statement: 'Large method-backed guideline sets exist for commerce flows (Baymard: 4,400+ moderated think-aloud
-      sessions, 34,000+ issues); with 20 participants a think-aloud study finds on average 95% of problems
-      that affect at least 14% of users'
-    sources:
-    - src-uiux-q2-baymard-method
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q2-22
-    statement: 'Emphasis is a budget: expressive gains come from making one or two actions salient; in the
-      Material 3 Expressive study the one app judged to have too many colours (Setup) was the only one where
-      most users (66%) preferred the old design'
-    sources:
-    - src-uiux-q2-uxtigers-m3e
-    - src-uiux-q2-m3e-design
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q2-23
-    statement: The Material 3 Expressive gains were measured on first exposure, with redesigns made by product
-      designers from a kit without user testing; no long-term, business-outcome or independent replication
-      exists as of 2026-12-11
-    sources:
-    - src-uiux-q2-uxtigers-m3e
-    - src-uiux-q2-m3e-pub
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q3-01
-    statement: 'Judging static screenshots in pairs, 2024 frontier MLLMs agree with human preference about
-      60% of the time overall: about 64 to 69% on aesthetics, 75 to 78% on interest, and chance (47 to 51%)
-      on perceived ease of use; general vision models picked the designer-preferred screen at chance (GPT-4V
-      51.6%)'
-    sources:
-    - src-uiux-q3-mllm-ui-judge
-    - src-uiux-q3-uiclip
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q3-02
-    statement: 'Model judge agreement with humans depends on the size of the quality gap: near chance when
-      humans rate two options as close, rising to 70 to 100% as the gap widens; position bias is also driven
-      mainly by the quality gap'
-    sources:
-    - src-uiux-q3-mllm-ui-judge
-    - src-uiux-q3-mtbench
-    - src-uiux-q3-position-bias
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q3-03
-    statement: 'Models cannot predict which UI variant wins a real A/B test from screenshots: order-consistent
-      accuracy is 15 to 35% against a 25% chance baseline for o1, GPT-4o, Claude 3.5 Sonnet and open models'
-    sources:
-    - src-uiux-q3-wiserui
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q3-04
-    statement: Pairwise image judging carries severe position bias (Claude 3.5 Sonnet picks the winner 87%
-      of the time when it is shown second and 26% when shown first); judging both orders and counting a
-      disagreement as a tie is required, and order-consistent accuracy is the honest metric
-    sources:
-    - src-uiux-q3-wiserui
-    - src-uiux-q3-mtbench
-    - src-uiux-q3-position-bias
-    - src-judge-bias
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q3-05
-    statement: An anchored fine-grained rubric scored by several judges over several passes raised agreement
-      with blinded professional designers from 65.6% (holistic) to 71.2% (six dimensions) to 76.6% (22 criteria)
-      with late-2026 judges; few-shot examples raised text-judge order consistency from 65.0% to 77.5%
-    sources:
-    - src-uiux-q3-figmaeval
-    - src-uiux-q3-mtbench
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q3-06
-    statement: Reasoning strategies (contrastive chain of thought, self-refine, multi-agent debate) did
-      not raise average accuracy at predicting A/B winners; one debate round improved order consistency
-      only by reducing position bias, and three rounds made it worse
-    sources:
-    - src-uiux-q3-wiserui
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q3-07
-    statement: Model heuristic evaluation reliably finds single-screen layout, consistency and text issues
-      and reliably misses cross-screen, global, flexibility and efficiency issues and design conventions,
-      with hallucinated false positives
-    sources:
-    - src-uiux-q3-gpt4o-heuristic
-    - src-uiux-q3-gpt4-feedback
-    - src-uiux-q3-synthetic-heuristic
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q3-08
-    statement: Model heuristic evaluation matches or exceeds expert issue coverage
-    sources:
-    - src-uiux-q3-synthetic-heuristic
-    - src-uiux-q3-gpt4o-heuristic
-    - src-uiux-q3-gpt4-feedback
-    strength: reported
-    status: contradicted
-  - id: F-UIUX-Q3-09
-    statement: 'LLM agents are more competent users than people: they complete tasks more often and more
-      directly, report far fewer failure points (0.5 to 0.6 per run against 7.5 per person), and reproduce
-      a real shopper''s next action only about 12% of the time; an agent completing a task does not show
-      that a person can'
-    sources:
-    - src-uiux-q3-synthetic-cw
-    - src-uiux-q3-shopping-sim
-    - src-uiux-q3-uxagent
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q3-10
-    statement: Prompting a walkthrough agent to name likely failure points at each step, with the whole
-      journey in context, brings its findings closer to the failure points people hit; single screens without
-      journey context do not
-    sources:
-    - src-uiux-q3-synthetic-cw
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q3-11
-    statement: Interaction-grounded judging (explore the running interface under a coverage gate, tie each
-      finding to an observed interaction) yields critiques that measurably improve interfaces with 2026
-      models, confirmed coarsely by blind experts, while screenshot-only review misses interactional and
-      cross-screen failures
-    sources:
-    - src-uiux-q3-uxbench
-    - src-uiux-q3-synthetic-heuristic
-    - src-uiux-q3-gpt4-feedback
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q3-12
-    statement: 'The human ground truth for interface judgement is itself noisy: experts agreed only slightly
-      on heuristic suggestions (Fleiss kappa about 0.1), aesthetic ratings show moderate inter-rater agreement,
-      expert taste correlates only moderately with lay users, and expert screen ratings showed no correlation
-      with app store ratings'
-    sources:
-    - src-uiux-q3-gpt4-feedback
-    - src-uiux-q3-ui-bench
-    - src-uiux-q3-uicrit
-    - src-uiux-q3-uiclip
-    - src-uiux-q3-auv-bench
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q3-13
-    statement: AI-generated interfaces look polished at a glance but are generic and miss context, and generators'
-      stated design rationales are about 25% unimplemented (34% for functional requirements), so a reviewer
-      must check implemented behaviour, not the builder's account or the first view
-    sources:
-    - src-uiux-q3-nng-ai-prototyping
-    - src-uiux-q3-design-theater
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q3-14
-    statement: A small model trained on designer-rated and synthetically degraded UI pairs (UIClip, 75.1%)
-      beat general vision-language models (about 52 to 55%) at picking the better design
-    sources:
-    - src-uiux-q3-uiclip
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q3-15
-    statement: 2026 judges (Claude Opus 5.5, GPT-5.4, Claude Sonnet 4.6) are better interface judges than
-      the 2024 models in the factor-level studies, but no 2026 replication of the ease-of-use or A/B-outcome
-      tasks was found, so their weakness on those factors is assumed to persist until measured
-    sources:
-    - src-uiux-q3-figmaeval
-    - src-uiux-q3-uxbench
-    - src-uiux-q3-auv-bench
-    - src-uiux-q3-mllm-ui-judge
-    - src-uiux-q3-wiserui
-    strength: inferred
-    status: unresolved
-  - id: F-UIUX-Q3-16
-    statement: 2026 frontier models rank UIs on holistic aesthetics about as well as one professional designer
-      does (SRCC 0.55 to 0.57 against single-designer ICC 0.33 to 0.43, three-designer ICC 0.64), but their
-      absolute scores are systematically lenient (GPT-5.4 MAE 0.95 on a 1 to 5 scale, all dimensions positive)
-      until calibrated against designer ratings
-    sources:
-    - src-uiux-q3-auv-bench
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q3-17
-    statement: With 2026 models, telling a clean UI from a copy with one injected aesthetic defect is easy
-      (balanced accuracy up to 91%), but naming the violated principle exactly succeeds at most 24.7% of
-      the time, and holistic scores often do not change after a defect is injected
-    sources:
-    - src-uiux-q3-auv-bench
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q3-19
-    statement: Multimodal judges favour their own outputs and those of sibling models in the same family;
-      an ensemble of judges from different models reduces the bias while keeping human agreement
-    sources:
-    - src-uiux-q3-vlm-self-pref
-    - src-judge-bias
-    - src-uiux-q3-mtbench
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q3-20
-    statement: On close pairs of generated UIs, professional designers agree with each other only weakly
-      (Krippendorff's alpha 0.25) and GPT-5 predicts an individual designer's choice 57.7% of the time zero-shot;
-      a few of that designer's own labelled examples help more than 20 times as many pooled ones
-    sources:
-    - src-uiux-q3-designpref
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q3-18
-    statement: Synthetic respondents reproduce headline conclusions but collapse variation toward the most
-      common answer (93% against 44% on one subgroup measure), so they understate subgroup differences and
-      the tail of real behaviour
-    sources:
-    - src-uiux-q3-nng-synthetic-users
-    - src-uiux-q3-shopping-sim
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q4-01
-    statement: The W3C Design Tokens Community Group format reached its first stable version, 2025.10, on
-      2025-10-28 (Format, Resolver and Color modules); it is a Community Group Final Report, not a W3C Standard,
-      and is implemented by Style Dictionary, Tokens Studio and Terrazzo
-    sources:
-    - src-uiux-q4-dtcg-announce
-    - src-uiux-q4-dtcg-format
-    - src-uiux-q4-dtcg-resolver
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q4-02
-    statement: 'Token architecture converges on three tiers: raw reference (primitive) values, system (semantic
-      role) tokens that alias them, and component tokens that alias system tokens; DTCG aliases express
-      this and the Resolver module expresses themes as modifiers whose contexts multiply'
-    sources:
-    - src-uiux-q4-material-web-tokens
-    - src-uiux-q4-dtcg-format
-    - src-uiux-q4-dtcg-resolver
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q4-03
-    statement: 'Dark themes are designed, not inverted: Apple states dark colours are not necessarily inversions,
-      requires adaptive semantic colours, base and elevated backgrounds, contrast of at least 4.5:1 (7:1
-      for custom small text), and testing with Increase Contrast and Reduce Transparency'
-    sources:
-    - src-uiux-q4-apple-hig-dark-mode
-    - src-wcag22
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q4-04
-    statement: 'Token discipline is executable: a lint rule can fail any CSS declaration that uses a hard-coded
-      value or a token of the wrong category for the property'
-    sources:
-    - src-uiux-q4-mozilla-use-tokens
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q4-05
-    statement: An ARIA role promises keyboard behaviour the author must build; misused ARIA harms screen
-      reader users, and in 2026 home pages using ARIA averaged 59.1 detected errors against 42 without (correlation,
-      not causation)
-    sources:
-    - src-uiux-q4-apg-readme
-    - src-uiux-q4-webaim-million
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q4-06
-    statement: Headless libraries (React Aria, Radix, Ark UI) supply roles, keyboard interaction and focus
-      management per the APG, but leave labels, contrast, target size, focus ring styling and motion preferences
-      to the author; only React Aria publishes the screen reader and browser matrix it tests against
-    sources:
-    - src-uiux-q4-react-aria
-    - src-uiux-q4-radix-a11y
-    - src-uiux-q4-ark-readme
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q4-07
-    statement: Automated accessibility testing finds the majority of accessibility problems
-    sources:
-    - src-uiux-q4-deque-coverage
-    - src-uiux-q4-axe-readme
-    - src-uiux-q4-gds-tools
-    strength: reported
-    status: contradicted
-  - id: F-UIUX-Q4-08
-    statement: 'Automation is blind to keyboard and focus quality: in Deque''s 294,958-issue data, Focus
-      Order, Focus Visible, Non-text Contrast and Meaningful Sequence issues were found 100% manually and
-      Keyboard 97.5% manually; automated issues appeared in only 16 of 50 WCAG 2.1 AA criteria'
-    sources:
-    - src-uiux-q4-deque-coverage
-    - src-uiux-q4-gds-tools
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q4-09
-    statement: 'The web''s accessibility floor is low and falling: in February 2026, 95.9% of the top million
-      home pages had automatically detected WCAG 2 failures, averaging 56.1 errors per page, with low-contrast
-      text on 83.9%'
-    sources:
-    - src-uiux-q4-webaim-million
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q4-10
-    statement: Good Core Web Vitals are LCP at most 2.5 s, INP at most 200 ms and CLS at most 0.1, assessed
-      at the 75th percentile of page loads split by mobile and desktop; thresholds change at most yearly
-    sources:
-    - src-uiux-q4-cwv
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q4-11
-    statement: 'Loading feedback should scale with wait: none under 1 s, a content-shaped skeleton (full
-      page) or spinner (one module) for about 1 to 10 s, a progress bar beyond 10 s or for processes; frame-only
-      skeletons are not recommended'
-    sources:
-    - src-uiux-q4-nng-skeleton
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q4-12
-    statement: 'Optimistic UI is a framework primitive (React useOptimistic): the expected result renders
-      at once and falls back to the real state if the action fails, so every optimistic write needs a visible
-      failure path'
-    sources:
-    - src-uiux-q4-react-useoptimistic
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q4-13
-    statement: 'As of web-features 3.50.0 (2026-12-11): container size queries, :has(), light-dark(), Oklch
-      and color-mix() are Baseline widely available; popover, view transitions, invoker commands, field-sizing,
-      scroll-driven animations, anchor positioning and cross-document view transitions are Baseline newly
-      available; popover=hint, interest invokers, container scroll-state queries and prefers-reduced-transparency
-      are not Baseline'
-    sources:
-    - src-uiux-q4-web-features
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q4-14
-    statement: 'Material 3 motion is now spring based: six spring tokens, spatial (damping 0.9, stiffness
-      1400, 700, 300 for fast, default, slow) and effects (damping 1, no overshoot, stiffness 3800, 1600,
-      800), alongside the older easing and duration tokens'
-    sources:
-    - src-uiux-q4-mdc-motion
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q4-15
-    statement: Motion must be purposeful, optional, brief and cancellable, never the only carrier of information,
-      and must honour prefers-reduced-motion; WCAG 2.3.3 (AAA) requires interaction-triggered motion to
-      be disableable
-    sources:
-    - src-uiux-q4-apple-hig-motion
-    - src-uiux-q4-mdn-reduced-motion
-    - src-wcag22
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q4-16
-    statement: Apple's 2025 Liquid Glass translucent control layer improves focus on content
-    sources:
-    - src-uiux-q4-apple-liquid-glass
-    - src-uiux-q4-nng-liquid-glass
-    strength: reported
-    status: contradicted
-  - id: F-UIUX-Q4-17
-    statement: Material 3 Expressive (2025) makes key elements up to four times faster to find, per Google's
-      own 46 studies with over 18,000 participants; no method or data is public and a strong minority preferred
-      calmer designs
-    sources:
-    - src-uiux-q4-google-expressive-research
-    strength: reported
-    status: unresolved
-  - id: F-UIUX-Q4-18
-    statement: 'Adaptive layout is defined by available window or container size, not device: Android window
-      size classes break at 600, 840, 1200 and 1600 dp, and CSS container size queries are Baseline widely
-      available since 2025-08-14'
-    sources:
-    - src-uiux-q4-android-wsc
-    - src-uiux-q4-web-features
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q4-19
-    statement: 'Visual regression tools detect pixel change against accepted baselines, not quality: Playwright
-      uses pixelmatch (threshold 0.2 default) with per-browser, per-platform baselines generated in the
-      same environment; Chromatic uses YIQ distance (diffThreshold 0.063 default) that can miss subtle shade
-      changes; a person accepts each change'
-    sources:
-    - src-uiux-q4-playwright-snapshots
-    - src-uiux-q4-storybook-visual
-    - src-uiux-q4-chromatic-threshold
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q4-20
-    statement: 'A blank region is never a valid state: empty states must say whether the system is loading,
-      done, failed or filtered, and a ''no records'' message shown while loading is a defect'
-    sources:
-    - src-uiux-q4-nng-empty-states
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q4-21
-    statement: 'WCAG 2.2 AA gives executable floors: text contrast 4.5:1 (3:1 large), non-text contrast
-      3:1, target size at least 24 by 24 CSS px with exceptions, reflow at 320 CSS px width'
-    sources:
-    - src-wcag22
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q5-01
-    statement: Retrospective judgements of an experience weight its most intense moment and its end strongly
-      (meta-analytic r = 0.581 over 174 effect sizes), about as strongly as the mean of all moments, while
-      duration has essentially no effect
-    sources:
-    - src-uiux-q5-alaybek-2022
-    - src-uiux-q5-harrison-2007
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q5-02
-    statement: During waits, people prefer a progress indicator to none, and progress that accelerates toward
-      the end is perceived as faster than linear, while pauses near the end are perceived as slower
-    sources:
-    - src-uiux-q5-myers-1985
-    - src-uiux-q5-harrison-2007
-    - src-uiux-q5-google-expressive
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q5-03
-    statement: 'Choice overload has a near-zero average effect across experiments (N = 5,036) and appears
-      reliably only under moderators: complex option sets, hard tasks, uncertain preferences and an effort-minimising
-      goal'
-    sources:
-    - src-uiux-q5-scheibehenne-2010
-    - src-uiux-q5-chernev-2015
-    strength: reported
-    status: unresolved
-  - id: F-UIUX-Q5-04
-    statement: Fewer options reliably raise conversion and satisfaction (the jam-study rule of thumb)
-    sources:
-    - src-uiux-q5-scheibehenne-2010
-    - src-uiux-q5-chernev-2015
-    strength: reported
-    status: contradicted
-  - id: F-UIUX-Q5-05
-    statement: Defaults shift choices with a medium pooled effect (d = 0.68, 58 datasets, n = 73,675), strongest
-      in consumer decisions, but bias-corrected reanalysis of the wider nudge literature finds no average
-      effect and leaves structural nudges such as defaults undecided
-    sources:
-    - src-uiux-q5-jachimowicz-2019
-    - src-uiux-q5-maier-2022
-    strength: reported
-    status: unresolved
-  - id: F-UIUX-Q5-06
-    statement: 'Delight is layered: surface delight (animation, witty microcopy, imagery) does not compensate
-      for weak function, reliability or usability, and expressive styling that breaks familiar interaction
-      patterns lowered usability in Google''s own tests'
-    sources:
-    - src-uiux-q5-nng-delight
-    - src-uiux-q5-google-expressive
-    - src-uiux-q5-norman-emotional
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q5-07
-    statement: Expressive design (colour, shape, size, containment used to mark the primary action) was
-      preferred and let participants locate key elements up to four times faster across 46 studies and 18,000+
-      participants, by the vendor's own unpublished measurement
-    sources:
-    - src-uiux-q5-google-expressive
-    strength: reported
-    status: unresolved
-  - id: F-UIUX-Q5-08
-    statement: 'What looks appealing differs by group: peak-appeal colourfulness and complexity vary by
-      gender, education, age and country (2.4 million ratings, about 40,000 people), and a strong minority
-      preferred calmer versions of Google''s expressive designs'
-    sources:
-    - src-uiux-q5-reinecke-2014
-    - src-uiux-q5-google-expressive
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q5-09
-    statement: Interface aesthetics has a small positive effect on objective task performance (g = 0.12,
-      25 studies, 3,025 participants) with high heterogeneity
-    sources:
-    - src-uiux-q5-thielsch-2019
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q5-10
-    statement: Norman's visceral, behavioural and reflective levels have been validated as distinct, measurable
-      levels of product response
-    sources:
-    - src-uiux-q5-norman-emotional
-    - src-uiux-q5-nng-delight
-    strength: reported
-    status: unresolved
-  - id: F-UIUX-Q5-11
-    statement: Kano attributes decay over time from attractive (delighter) toward must-be (basic); this
-      trajectory is only partially confirmed empirically
-    sources:
-    - src-uiux-q5-kano-dynamic
-    strength: reported
-    status: unresolved
-  - id: F-UIUX-Q5-12
-    statement: AI explanations raise acceptance of AI advice regardless of whether the advice is correct,
-      and add no team accuracy over simply showing confidence, when human and AI are comparably accurate
-    sources:
-    - src-uiux-q5-bansal-2021
-    - src-uiux-q5-bucinca-2021
-    - src-uiux-q5-zhang-2020
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q5-13
-    statement: Per-case confidence displays calibrate trust in AI output, but calibration alone does not
-      raise joint accuracy; the human must hold knowledge the AI lacks
-    sources:
-    - src-uiux-q5-zhang-2020
-    - src-uiux-q5-pair-trust
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q5-14
-    statement: Cognitive forcing (making the user commit or think before seeing AI advice) reduces overreliance,
-      but users rate those designs least favourably and the benefit concentrates in high need-for-cognition
-      users
-    sources:
-    - src-uiux-q5-bucinca-2021
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q5-15
-    statement: System-driven adaptive interfaces help only when accurate; accuracy drives performance and
-      predictability drives satisfaction, static menus beat adaptive ones for speed, and users prefer user-controlled
-      personalisation
-    sources:
-    - src-uiux-q5-gajos-2008
-    - src-uiux-q5-findlater-2004
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q5-16
-    statement: Users rate sycophantic AI responses as higher quality and trust them more even when the responses
-      worsen their judgement, so satisfaction and preference ratings can reward harmful AI behaviour
-    sources:
-    - src-uiux-q5-cheng-2025
-    - src-uiux-q5-sun-wang-2025
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q5-17
-    statement: Faster LLM time-to-first-token always improves perceived answer quality
-    sources:
-    - src-uiux-q5-latency-2026
-    - src-uiux-q5-apple-genai
-    strength: reported
-    status: unresolved
-  - id: F-UIUX-Q5-18
-    statement: Plain language is mandated by GOV.UK for all audiences including specialists, on evidence
-      that readers, and more so expert readers, prefer it; controlled comprehension evidence for interface
-      copy was not found
-    sources:
-    - src-uiux-q5-govuk-clear
-    - src-uiux-q5-mailchimp-voice
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q5-19
-    statement: 'Published human-AI interaction guidance (Microsoft''s 18 guidelines, Google PAIR, Apple
-      HIG) converges on: set expectations of capability and error, show confidence, support correction,
-      undo and dismissal, disclose AI use, and give specific progress during generation; the Microsoft set
-      was validated for applicability by 49 practitioners on 20 products, not for user outcomes'
-    sources:
-    - src-uiux-q5-amershi-2019
-    - src-uiux-q5-pair-errors
-    - src-uiux-q5-apple-genai
-    - src-uiux-q5-pair-trust
-    strength: reported
-    status: supported
-  - id: F-UIUX-Q5-20
-    statement: Delight, as distinct from satisfaction and low effort, causally raises retention, trust or
-      willingness to pay in digital products
-    sources:
-    - src-uiux-q5-mittal-2023
-    - src-uiux-q5-nng-delight
-    strength: reported
-    status: unresolved
-  - id: F-UIUX-Q5-21
-    statement: Customer satisfaction correlates strongly with retention (r = 0.60) and word of mouth (r
-      = 0.68) and moderately with spending (r = 0.28), across 535 correlations
-    sources:
-    - src-uiux-q5-mittal-2023
-    strength: reported
-    status: supported
+- id: KC-01
+  statement: Context is a finite attention budget; the smallest high-signal token
+    set, externalized to files and retrieved just-in-time, outperforms maximal context
+  sources:
+  - src-anthropic-context
+  strength: reported
+  status: supported
+- id: KC-02
+  statement: Multi-agent architectures pay off only under context pollution, parallelizable
+    subtasks, or specialization, and otherwise cost 3-10x the tokens of a single agent
+  sources:
+  - src-anthropic-multiagent
+  strength: reported
+  status: supported
+- id: KC-03
+  statement: LLM judges exhibit self-preference, position, and verbosity biases
+  sources:
+  - src-judge-bias
+  strength: reported
+  status: supported
+- id: KC-04
+  statement: LLMs make no architectural distinction between instructions and data,
+    so prompt-injection defense must be architectural rather than interceptive
+  sources:
+  - src-owasp-llm01
+  strength: reported
+  status: supported
+- id: KC-05
+  statement: GEPA outperforms MIPROv2 by over 10% using up to 35x fewer rollouts on
+    prompt-optimization benchmarks
+  sources:
+  - src-gepa-compare
+  - src-dspy-gepa
+  strength: reported
+  status: unresolved
+- id: KC-06
+  statement: Multi-agent systems are generally superior to single agents for the same
+    task
+  sources:
+  - src-anthropic-multiagent
+  - src-anthropic-context
+  strength: reported
+  status: contradicted
+- id: KC-07
+  statement: Software architecture can be recovered from source by clustering over
+    dependency and context models (module view)
+  sources:
+  - src-arch-recovery-wiki
+  strength: reported
+  status: supported
+- id: KC-08
+  statement: Files that are both large and frequently changed attract a disproportionate
+    share of later bug-fix touches
+  sources:
+  - src-hotspots-kmaxat
+  strength: reported
+  status: supported
+- id: KC-09
+  statement: The SIG maintainability model rates eight largely independent source
+    properties against benchmarks of real systems
+  sources:
+  - src-sqrbok-maintainability
+  - src-sig-maintainability
+  tier_note: benchmark distributions themselves are proprietary and not reproduced
+  strength: reported
+  status: supported
+- id: KC-10
+  statement: Mermaid source committed as .mmd plus a rendered SVG artifact regenerated
+    on change keeps architecture diagrams reviewable and current
+  sources:
+  - src-mermaid-svg
+  strength: reported
+  status: supported
+- id: KC-11
+  statement: TRIZ resolves design problems by formulating contradictions and applying
+    generic inventive principles toward an Ideal Final Result
+  sources:
+  - src-triz-umbrex
+  strength: reported
+  status: supported
+- id: KC-12
+  statement: Jobs-to-be-done frames research around the progress users hire a product
+    for, stated as outcomes
+  sources:
+  - src-jtbd
+  strength: reported
+  status: supported
+- id: KC-13
+  statement: WCAG 2.2 AA defines testable success criteria and Nielsen's ten heuristics
+    remain the evaluative vocabulary for expert usability review
+  sources:
+  - src-wcag22
+  - src-nng-heuristics
+  - src-ux-audit
+  strength: reported
+  status: supported
+- id: KC-14
+  statement: Reporting systems separate composition, editing, scheduling, and distribution
+    into distinct subsystems with distinct failure modes
+  sources:
+  - src-reporting-system
+  strength: reported
+  status: supported
+- id: KC-15
+  statement: Token maxing (longer traces, more turns, wider payloads, replayed contexts)
+    grows spend faster than task value; the harness layer assembling context and sequencing
+    work is the decisive lever on token economics
+  sources:
+  - src-harness-effect
+  strength: reported
+  status: supported
+- id: KC-16
+  statement: Routing each request to the cheapest model expected to answer adequately,
+    escalating on low confidence, addresses the order-of-magnitude price gap between
+    frontier and task-adequate smaller models
+  sources:
+  - src-model-routing
+  strength: reported
+  status: supported
+- id: KC-17
+  statement: Production LLM evaluation combines offline regression tests, online scoring,
+    and automated judging (measurement) with validation, guardrails, and human review
+    (action)
+  sources:
+  - src-eval-framework
+  strength: reported
+  status: supported
+- id: KC-18
+  statement: Over long-horizon iterative tasks, coding agents degrade as structural
+    erosion (concentrated complexity) and verbosity (redundant code); no evaluated
+    agent fully solves any benchmark problem end-to-end
+  sources:
+  - src-slopcodebench
+  - src-ai-code-study
+  strength: reported
+  status: supported
+- id: KC-19
+  statement: Agent Skills are loaded by three-stage progressive disclosure (discovery
+    of name/description, activation on match, execution), with SKILL.md frontmatter
+    name and description as the required minimum
+  sources:
+  - src-agentskills-spec
+  strength: reported
+  status: supported
+- id: KC-20
+  statement: Workflows (predefined code paths through LLMs) and agents (LLMs directing
+    their own process and tool use) are distinct patterns; effective systems start
+    with the simplest composition that works
+  sources:
+  - src-anthropic-effective-agents
+  strength: reported
+  status: supported
+- id: KC-21
+  statement: Agent reliability comes from engineering the harness around the model
+    (guardrails, context control, evaluation and failure classification), not from
+    the model alone
+  sources:
+  - src-deepset-harness
+  - src-harness-effect
+  strength: reported
+  status: supported
+- id: KC-22
+  statement: DeepSeek Harness stipulates that anything the model sees must be reconstructable
+    from an append-only session log, making replay, resume, and audit derivations
+    of one event stream
+  sources:
+  - src-deepseek-harness-analysis
+  strength: reported
+  status: supported
+- id: KC-23
+  statement: DeepSeek Harness composes models, tools, skills, sessions, storage, and
+    sandboxes as plugins on a microkernel, with fail-closed tool pipelines whose safety
+    guards cannot be re-allowed by later plugins
+  sources:
+  - src-deepseek-harness-analysis
+  - src-deepseek-harness-repo
+  strength: reported
+  status: supported
+- id: KC-24
+  statement: Retaining safeguards written for older models on frontier models raised
+    cost per completed task by 11% to 89% in Anthropic's self-reported benchmark with
+    no accuracy gain, while an undersized unenforced token countdown cut late-shift
+    completion from 100% to 41%
+  sources:
+  - src-unhobbling
+  strength: reported
+  status: supported
+- id: F-UIUX-Q1-01
+  statement: No published UI/UX agent skill reports an evaluation of its own judgements
+    (critique scores, heuristic scores, verdicts) against human raters, usability
+    outcomes or repeat runs; the only effect measurements found are third-party and
+    automated (Tessl, 3 scenarios; OpenSkillEval, VLM judge)
+  sources:
+  - src-uiux-q1-openskilleval
+  - src-uiux-q1-tessl-uiuxpromax
+  - src-uiux-q1-frontend-design-upstream
+  - src-uiux-q1-uiuxpromax-skill
+  local_refs:
+  - skills/impeccable/reference/critique.md
+  - skills/ux-excellence/SKILL.md
+  - skills/ai-design-check/RESEARCH.md
+  strength: inferred
+  status: supported
+- id: F-UIUX-Q1-02
+  statement: Across 600+ generated tasks and 30 open skills, design skills raised
+    VLM-judged visual-design scores in roughly half of front-end web design settings,
+    cost about 3 to 5 times the tokens, and could lower content completeness
+  sources:
+  - src-uiux-q1-openskilleval
+  strength: reported
+  status: supported
+- id: F-UIUX-Q1-03
+  statement: 'Anti-slop guidance is a moving target: Anthropic''s frontend-design
+    skill prescribed a staggered page-load reveal in 2025 and lists fade-and-slide
+    entrances as a generated-page tell in 2026'
+  sources:
+  - src-uiux-q1-frontend-design-2025
+  - src-uiux-q1-frontend-design-upstream
+  - src-uiux-q1-anthropic-frontend-blog
+  strength: measured
+  status: supported
+- id: F-UIUX-Q1-04
+  statement: ux-excellence lists a 44x44px minimum target (2.5.5) under WCAG 2.2 AA;
+    in WCAG 2.2, 44x44 CSS px is Level AAA (2.5.5) and the AA minimum is 24x24 CSS
+    px (2.5.8)
+  sources:
+  - src-wcag22
+  - src-uiux-q1-vercel-agents
+  local_refs:
+  - skills/ux-excellence/SKILL.md
+  strength: measured
+  status: contradicted
+- id: F-UIUX-Q1-05
+  statement: ux-excellence's interaction depth budget (core task at most 3 clicks,
+    navigation at most 3 levels) has no published support; Porter's study found no
+    drop-off or satisfaction change past three clicks
+  sources:
+  - src-uiux-q1-nng-3click
+  - src-uiux-q1-wiki-3click
+  local_refs:
+  - skills/ux-excellence/SKILL.md
+  strength: reported
+  status: contradicted
+- id: F-UIUX-Q1-06
+  statement: ux-excellence attributes the 0.1/1/10 second feedback tiers to the Doherty
+    threshold; they are the Miller (1968) and Card et al. response-time limits summarised
+    by Nielsen, who also warns a percent-done bar is overkill for 2 to 10 second waits,
+    contrary to the skill's 3 to 10 second progress-bar rule
+  sources:
+  - src-uiux-q1-nng-response-times
+  local_refs:
+  - skills/ux-excellence/SKILL.md
+  strength: reported
+  status: supported
+- id: F-UIUX-Q1-07
+  statement: Choice-count limits conflict across skills (impeccable at most 4 visible
+    options citing working memory, ux-excellence more than 7 ungrouped options via
+    Hick's law, ui-ux-pro-max bottom nav at most 5) and NN/g describes such count
+    limits as unsupported by research
+  sources:
+  - src-uiux-q1-nng-3click
+  - src-uiux-q1-uiuxpromax-skill
+  local_refs:
+  - skills/impeccable/reference/critique.md
+  - skills/ux-excellence/SKILL.md
+  strength: reported
+  status: unresolved
+- id: F-UIUX-Q1-08
+  statement: Vercel's guidelines tell agents to prefer APCA over WCAG 2 for contrast,
+    but WCAG 2.2 AA (4.5:1) is the conformance standard; an APCA-only check can pass
+    text that fails AA
+  sources:
+  - src-uiux-q1-vercel-agents
+  - src-uiux-q1-vercel-guidelines
+  - src-wcag22
+  strength: inferred
+  status: contradicted
+- id: F-UIUX-Q1-09
+  statement: Retrieval-based design generation (ui-ux-pro-max) produces self-contradictory
+    and surface-mismatched output (dark style with light palette, landing pattern
+    for an ops dashboard) and has a reported regression of an existing design
+  sources:
+  - src-uiux-q1-uupm-issue-428
+  - src-uiux-q1-uupm-issue-613
+  - src-uiux-q1-uupm-issue-446
+  - src-uiux-q1-claudeskills-compare
+  strength: reported
+  status: supported
+- id: F-UIUX-Q1-10
+  statement: Executed floor checks exist only in impeccable's detector and ai-design-check;
+    ai-design-check proves 49 of 75 rules mechanically, keeps contrast as a review
+    rule, and derives its newer rules from one reading of 16 popular Dribbble and
+    Behance dashboard shots
+  sources:
+  - src-uiux-q1-claudeskills-compare
+  local_refs:
+  - skills/ai-design-check/RULES.md
+  - skills/ai-design-check/RESEARCH.md
+  - skills/impeccable/reference/critique.md
+  strength: measured
+  status: supported
+- id: F-UIUX-Q1-11
+  statement: 'Skills disagree on delight and motion: ux-excellence prescribes confetti,
+    mascots, spring bounce and sound on success; impeccable forbids manufactured celebration
+    on ordinary actions; ai-design-check bans bounce easing on interface; frontend-design
+    allows one orchestrated moment'
+  sources:
+  - src-uiux-q1-frontend-design-upstream
+  local_refs:
+  - skills/ux-excellence/SKILL.md
+  - skills/impeccable/reference/delight.md
+  - skills/ai-design-check/RULES.md
+  strength: measured
+  status: unresolved
+- id: F-UIUX-Q1-12
+  statement: No skill runs task-based usability testing with success, time or error
+    measures; the closest are persona walkthroughs by the same model (impeccable),
+    a cognitive walkthrough plus telemetry that is deferred when absent (ux-excellence),
+    and a scripted live-browser review (OneRedOak)
+  sources:
+  - src-uiux-q1-oneredoak-design-review
+  - src-uiux-q1-openskilleval
+  local_refs:
+  - skills/impeccable/reference/critique.md
+  - skills/ux-excellence/SKILL.md
+  strength: inferred
+  status: supported
+- id: F-UIUX-Q1-13
+  statement: Bundled sibling skills in the ui-ux-pro-max repository shipped wrong
+    WCAG large-text thresholds and starter colours that fail AA while claiming AA,
+    so skill numbers propagate unverified into user design systems
+  sources:
+  - src-uiux-q1-uupm-issue-611
+  - src-wcag22
+  strength: reported
+  status: supported
+- id: F-UIUX-Q1-14
+  statement: impeccable's critique isolates the model's design review from deterministic
+    detector output until both finish, to prevent anchoring, and scales ambition by
+    surface mode (Persuade, Operate, Read, Experience); no other skill found separates
+    judge from evidence this way
+  sources:
+  - src-uiux-q1-claudeskills-compare
+  local_refs:
+  - skills/impeccable/reference/critique.md
+  - skills/impeccable/SKILL.md
+  strength: measured
+  status: supported
+- id: F-UIUX-Q2-01
+  statement: Visual aesthetics improve objective task performance by a small to medium
+    amount (g = 0.29, 31 studies, 234 effects, 18,794 participants, preregistered
+    2026; earlier g = 0.12 across 25 studies, 3,025 participants), with high unexplained
+    heterogeneity and no evidence that attractive design impairs performance
+  sources:
+  - src-uiux-q2-schlamann-zenodo
+  - src-uiux-q2-thielsch2019
+  - src-uiux-q2-schlamann-news
+  strength: reported
+  status: supported
+- id: F-UIUX-Q2-02
+  statement: Before use, perceived beauty and apparent usability of interface layouts
+    correlate strongly (r = 0.59 in Japan for 26 ATM layouts, higher in an Israeli
+    replication), while apparent usability barely tracks inherent usability factors
+  sources:
+  - src-uiux-q2-tractinsky1997
+  strength: reported
+  status: supported
+- id: F-UIUX-Q2-03
+  statement: After real use, beauty raises perceived usability (the strong form of
+    the aesthetic-usability effect)
+  sources:
+  - src-uiux-q2-tuch2012-chb
+  - src-uiux-q2-tractinsky1997
+  - src-uiux-q2-schlamann-zenodo
+  strength: reported
+  status: contradicted
+- id: F-UIUX-Q2-04
+  statement: After real use, poor usability lowers perceived beauty through frustration,
+    while manipulated beauty does not change perceived usability (2x2 experiment,
+    N = 80)
+  sources:
+  - src-uiux-q2-tuch2012-chb
+  - src-uiux-q2-schlamann-zenodo
+  strength: reported
+  status: supported
+- id: F-UIUX-Q2-05
+  statement: Aesthetic first impressions form within 17 to 50 ms and agree with longer-exposure
+    judgements; low visual complexity and high prototypicality are judged most appealing,
+    and complexity matters more than colourfulness
+  sources:
+  - src-uiux-q2-tuch2012-ijhcs
+  - src-uiux-q2-reinecke2013
+  - src-uiux-q2-lindgaard2006
+  strength: reported
+  status: supported
+- id: F-UIUX-Q2-06
+  statement: Computational measures of visual complexity and colourfulness plus age
+    and education explain about half the variance in 500 ms appeal ratings (450 sites,
+    548 raters), so screenshot complexity is a measurable proxy for first-impression
+    appeal
+  sources:
+  - src-uiux-q2-reinecke2013
+  strength: reported
+  status: supported
+- id: F-UIUX-Q2-07
+  statement: 'Aesthetic preference is not universal: it varies with age, gender and
+    education, and a strong minority prefers calmer, less intense designs even when
+    the majority prefers expressive ones'
+  sources:
+  - src-uiux-q2-reinecke2013
+  - src-uiux-q2-m3e-design
+  strength: reported
+  status: supported
+- id: F-UIUX-Q2-08
+  statement: Expressive emphasis of the key action (size, colour, shape, containment,
+    placement near the thumb) made users fixate the correct element 33% faster and
+    finish tasks 20% faster than prior Material 3 versions (48 participants, 10 apps,
+    CHI 2026)
+  sources:
+  - src-uiux-q2-m3e-pub
+  - src-uiux-q2-m3e-design
+  - src-uiux-q2-uxtigers-m3e
+  strength: reported
+  status: supported
+- id: F-UIUX-Q2-09
+  statement: Breaking familiar interaction patterns (an unstructured album-art grid
+    instead of a list, icon-only actions without labels) reduces usability even when
+    users rate the design modern and exciting
+  sources:
+  - src-uiux-q2-m3e-design
+  - src-uiux-q2-tuch2012-ijhcs
+  strength: reported
+  status: supported
+- id: F-UIUX-Q2-10
+  statement: Pointing time follows MT = a + b log2(D/W + 1) for target distance D
+    and width W; larger, nearer targets are faster by a predictable amount
+  sources:
+  - src-uiux-q2-mackenzie1992
+  strength: reported
+  status: supported
+- id: F-UIUX-Q2-11
+  statement: Hick-Hyman logarithmic decision time applies only when users can subdivide
+    choices; scanning an unordered list is linear, so the law does not by itself justify
+    'fewer options' rules
+  sources:
+  - src-uiux-q2-hick-wiki
+  strength: reported
+  status: supported
+- id: F-UIUX-Q2-12
+  statement: Adult short-term memory holds about three to five chunks (range two to
+    six) when chunking is blocked; the popular 7 plus or minus 2 limit for menu length
+    has no basis in this literature
+  sources:
+  - src-uiux-q2-cowan2001
+  strength: inferred
+  status: supported
+- id: F-UIUX-Q2-13
+  statement: 'Response-time limits: 0.1 s feels instantaneous, 1 s keeps flow of thought,
+    10 s is the limit of attention and needs a percent-done indicator and a way to
+    interrupt'
+  sources:
+  - src-uiux-q2-nng-response
+  strength: reported
+  status: supported
+- id: F-UIUX-Q2-14
+  statement: A 400 ms 'Doherty threshold' is an evidenced productivity threshold for
+    interactive systems
+  sources:
+  - src-uiux-q2-nng-response
+  strength: reported
+  status: unresolved
+- id: F-UIUX-Q2-15
+  statement: 'SUS benchmark: mean 68 (50th percentile) across 10,000+ responses; about
+    70 or more is acceptable, below about 50 unacceptable, 80.8 or more is an A (90th
+    percentile)'
+  sources:
+  - src-uiux-q2-sus-interpret
+  strength: reported
+  status: supported
+- id: F-UIUX-Q2-16
+  statement: 'SEQ benchmark: mean about 5.5 on a 7-point scale, corresponding to about
+    71% task completion; the item correlates with completion, time and errors'
+  sources:
+  - src-uiux-q2-seq
+  strength: reported
+  status: supported
+- id: F-UIUX-Q2-17
+  statement: 'UEQ general benchmark (468 product evaluations): Excellent floors are
+    attractiveness 1.84, perspicuity 2.00, efficiency 1.88, dependability 1.70, stimulation
+    1.70, novelty 1.60 on a -3 to +3 scale'
+  sources:
+  - src-uiux-q2-ueq-handbook
+  strength: reported
+  status: supported
+- id: F-UIUX-Q2-18
+  statement: ISO 9241-11:2018 (confirmed 2023) defines usability as effectiveness,
+    efficiency and satisfaction for specified users, goals and context; ISO 9241-110:2020
+    (confirmed 2025) sets interaction principles but excludes aesthetics
+  sources:
+  - src-uiux-q2-iso9241-11-sample
+  - src-uiux-q2-iso9241-110
+  strength: reported
+  status: supported
+- id: F-UIUX-Q2-19
+  statement: As of December 2026 WCAG 2.2 remains the normative accessibility floor;
+    WCAG 3 is a Working Draft (10 September 2026) that does not replace WCAG 2 and
+    has no settled contrast algorithm
+  sources:
+  - src-uiux-q2-wcag3-wd
+  - src-wcag22
+  - src-uiux-q2-roselli-apca
+  strength: reported
+  status: supported
+- id: F-UIUX-Q2-20
+  statement: APCA is the WCAG 3 contrast method and can replace WCAG 2 contrast ratios
+  sources:
+  - src-uiux-q2-roselli-apca
+  - src-uiux-q2-wcag3-wd
+  strength: reported
+  status: contradicted
+- id: F-UIUX-Q2-21
+  statement: 'Large method-backed guideline sets exist for commerce flows (Baymard:
+    4,400+ moderated think-aloud sessions, 34,000+ issues); with 20 participants a
+    think-aloud study finds on average 95% of problems that affect at least 14% of
+    users'
+  sources:
+  - src-uiux-q2-baymard-method
+  strength: reported
+  status: supported
+- id: F-UIUX-Q2-22
+  statement: 'Emphasis is a budget: expressive gains come from making one or two actions
+    salient; in the Material 3 Expressive study the one app judged to have too many
+    colours (Setup) was the only one where most users (66%) preferred the old design'
+  sources:
+  - src-uiux-q2-uxtigers-m3e
+  - src-uiux-q2-m3e-design
+  strength: reported
+  status: supported
+- id: F-UIUX-Q2-23
+  statement: The Material 3 Expressive gains were measured on first exposure, with
+    redesigns made by product designers from a kit without user testing; no long-term,
+    business-outcome or independent replication exists as of 2026-12-11
+  sources:
+  - src-uiux-q2-uxtigers-m3e
+  - src-uiux-q2-m3e-pub
+  strength: reported
+  status: supported
+- id: F-UIUX-Q3-01
+  statement: 'Judging static screenshots in pairs, 2024 frontier MLLMs agree with
+    human preference about 60% of the time overall: about 64 to 69% on aesthetics,
+    75 to 78% on interest, and chance (47 to 51%) on perceived ease of use; general
+    vision models picked the designer-preferred screen at chance (GPT-4V 51.6%)'
+  sources:
+  - src-uiux-q3-mllm-ui-judge
+  - src-uiux-q3-uiclip
+  strength: reported
+  status: supported
+- id: F-UIUX-Q3-02
+  statement: 'Model judge agreement with humans depends on the size of the quality
+    gap: near chance when humans rate two options as close, rising to 70 to 100% as
+    the gap widens; position bias is also driven mainly by the quality gap'
+  sources:
+  - src-uiux-q3-mllm-ui-judge
+  - src-uiux-q3-mtbench
+  - src-uiux-q3-position-bias
+  strength: reported
+  status: supported
+- id: F-UIUX-Q3-03
+  statement: 'Models cannot predict which UI variant wins a real A/B test from screenshots:
+    order-consistent accuracy is 15 to 35% against a 25% chance baseline for o1, GPT-4o,
+    Claude 3.5 Sonnet and open models'
+  sources:
+  - src-uiux-q3-wiserui
+  strength: reported
+  status: supported
+- id: F-UIUX-Q3-04
+  statement: Pairwise image judging carries severe position bias (Claude 3.5 Sonnet
+    picks the winner 87% of the time when it is shown second and 26% when shown first);
+    judging both orders and counting a disagreement as a tie is required, and order-consistent
+    accuracy is the honest metric
+  sources:
+  - src-uiux-q3-wiserui
+  - src-uiux-q3-mtbench
+  - src-uiux-q3-position-bias
+  - src-judge-bias
+  strength: reported
+  status: supported
+- id: F-UIUX-Q3-05
+  statement: An anchored fine-grained rubric scored by several judges over several
+    passes raised agreement with blinded professional designers from 65.6% (holistic)
+    to 71.2% (six dimensions) to 76.6% (22 criteria) with late-2026 judges; few-shot
+    examples raised text-judge order consistency from 65.0% to 77.5%
+  sources:
+  - src-uiux-q3-figmaeval
+  - src-uiux-q3-mtbench
+  strength: reported
+  status: supported
+- id: F-UIUX-Q3-06
+  statement: Reasoning strategies (contrastive chain of thought, self-refine, multi-agent
+    debate) did not raise average accuracy at predicting A/B winners; one debate round
+    improved order consistency only by reducing position bias, and three rounds made
+    it worse
+  sources:
+  - src-uiux-q3-wiserui
+  strength: reported
+  status: supported
+- id: F-UIUX-Q3-07
+  statement: Model heuristic evaluation reliably finds single-screen layout, consistency
+    and text issues and reliably misses cross-screen, global, flexibility and efficiency
+    issues and design conventions, with hallucinated false positives
+  sources:
+  - src-uiux-q3-gpt4o-heuristic
+  - src-uiux-q3-gpt4-feedback
+  - src-uiux-q3-synthetic-heuristic
+  strength: reported
+  status: supported
+- id: F-UIUX-Q3-08
+  statement: Model heuristic evaluation matches or exceeds expert issue coverage
+  sources:
+  - src-uiux-q3-synthetic-heuristic
+  - src-uiux-q3-gpt4o-heuristic
+  - src-uiux-q3-gpt4-feedback
+  strength: reported
+  status: contradicted
+- id: F-UIUX-Q3-09
+  statement: 'LLM agents are more competent users than people: they complete tasks
+    more often and more directly, report far fewer failure points (0.5 to 0.6 per
+    run against 7.5 per person), and reproduce a real shopper''s next action only
+    about 12% of the time; an agent completing a task does not show that a person
+    can'
+  sources:
+  - src-uiux-q3-synthetic-cw
+  - src-uiux-q3-shopping-sim
+  - src-uiux-q3-uxagent
+  strength: reported
+  status: supported
+- id: F-UIUX-Q3-10
+  statement: Prompting a walkthrough agent to name likely failure points at each step,
+    with the whole journey in context, brings its findings closer to the failure points
+    people hit; single screens without journey context do not
+  sources:
+  - src-uiux-q3-synthetic-cw
+  strength: reported
+  status: supported
+- id: F-UIUX-Q3-11
+  statement: Interaction-grounded judging (explore the running interface under a coverage
+    gate, tie each finding to an observed interaction) yields critiques that measurably
+    improve interfaces with 2026 models, confirmed coarsely by blind experts, while
+    screenshot-only review misses interactional and cross-screen failures
+  sources:
+  - src-uiux-q3-uxbench
+  - src-uiux-q3-synthetic-heuristic
+  - src-uiux-q3-gpt4-feedback
+  strength: reported
+  status: supported
+- id: F-UIUX-Q3-12
+  statement: 'The human ground truth for interface judgement is itself noisy: experts
+    agreed only slightly on heuristic suggestions (Fleiss kappa about 0.1), aesthetic
+    ratings show moderate inter-rater agreement, expert taste correlates only moderately
+    with lay users, and expert screen ratings showed no correlation with app store
+    ratings'
+  sources:
+  - src-uiux-q3-gpt4-feedback
+  - src-uiux-q3-ui-bench
+  - src-uiux-q3-uicrit
+  - src-uiux-q3-uiclip
+  - src-uiux-q3-auv-bench
+  strength: reported
+  status: supported
+- id: F-UIUX-Q3-13
+  statement: AI-generated interfaces look polished at a glance but are generic and
+    miss context, and generators' stated design rationales are about 25% unimplemented
+    (34% for functional requirements), so a reviewer must check implemented behaviour,
+    not the builder's account or the first view
+  sources:
+  - src-uiux-q3-nng-ai-prototyping
+  - src-uiux-q3-design-theater
+  strength: reported
+  status: supported
+- id: F-UIUX-Q3-14
+  statement: A small model trained on designer-rated and synthetically degraded UI
+    pairs (UIClip, 75.1%) beat general vision-language models (about 52 to 55%) at
+    picking the better design
+  sources:
+  - src-uiux-q3-uiclip
+  strength: reported
+  status: supported
+- id: F-UIUX-Q3-15
+  statement: 2026 judges (Claude Opus 5.5, GPT-5.4, Claude Sonnet 4.6) are better
+    interface judges than the 2024 models in the factor-level studies, but no 2026
+    replication of the ease-of-use or A/B-outcome tasks was found, so their weakness
+    on those factors is assumed to persist until measured
+  sources:
+  - src-uiux-q3-figmaeval
+  - src-uiux-q3-uxbench
+  - src-uiux-q3-auv-bench
+  - src-uiux-q3-mllm-ui-judge
+  - src-uiux-q3-wiserui
+  strength: inferred
+  status: unresolved
+- id: F-UIUX-Q3-16
+  statement: 2026 frontier models rank UIs on holistic aesthetics about as well as
+    one professional designer does (SRCC 0.55 to 0.57 against single-designer ICC
+    0.33 to 0.43, three-designer ICC 0.64), but their absolute scores are systematically
+    lenient (GPT-5.4 MAE 0.95 on a 1 to 5 scale, all dimensions positive) until calibrated
+    against designer ratings
+  sources:
+  - src-uiux-q3-auv-bench
+  strength: reported
+  status: supported
+- id: F-UIUX-Q3-17
+  statement: With 2026 models, telling a clean UI from a copy with one injected aesthetic
+    defect is easy (balanced accuracy up to 91%), but naming the violated principle
+    exactly succeeds at most 24.7% of the time, and holistic scores often do not change
+    after a defect is injected
+  sources:
+  - src-uiux-q3-auv-bench
+  strength: reported
+  status: supported
+- id: F-UIUX-Q3-19
+  statement: Multimodal judges favour their own outputs and those of sibling models
+    in the same family; an ensemble of judges from different models reduces the bias
+    while keeping human agreement
+  sources:
+  - src-uiux-q3-vlm-self-pref
+  - src-judge-bias
+  - src-uiux-q3-mtbench
+  strength: reported
+  status: supported
+- id: F-UIUX-Q3-20
+  statement: On close pairs of generated UIs, professional designers agree with each
+    other only weakly (Krippendorff's alpha 0.25) and GPT-5 predicts an individual
+    designer's choice 57.7% of the time zero-shot; a few of that designer's own labelled
+    examples help more than 20 times as many pooled ones
+  sources:
+  - src-uiux-q3-designpref
+  strength: reported
+  status: supported
+- id: F-UIUX-Q3-18
+  statement: Synthetic respondents reproduce headline conclusions but collapse variation
+    toward the most common answer (93% against 44% on one subgroup measure), so they
+    understate subgroup differences and the tail of real behaviour
+  sources:
+  - src-uiux-q3-nng-synthetic-users
+  - src-uiux-q3-shopping-sim
+  strength: reported
+  status: supported
+- id: F-UIUX-Q4-01
+  statement: The W3C Design Tokens Community Group format reached its first stable
+    version, 2025.10, on 2025-10-28 (Format, Resolver and Color modules); it is a
+    Community Group Final Report, not a W3C Standard, and is implemented by Style
+    Dictionary, Tokens Studio and Terrazzo
+  sources:
+  - src-uiux-q4-dtcg-announce
+  - src-uiux-q4-dtcg-format
+  - src-uiux-q4-dtcg-resolver
+  strength: reported
+  status: supported
+- id: F-UIUX-Q4-02
+  statement: 'Token architecture converges on three tiers: raw reference (primitive)
+    values, system (semantic role) tokens that alias them, and component tokens that
+    alias system tokens; DTCG aliases express this and the Resolver module expresses
+    themes as modifiers whose contexts multiply'
+  sources:
+  - src-uiux-q4-material-web-tokens
+  - src-uiux-q4-dtcg-format
+  - src-uiux-q4-dtcg-resolver
+  strength: reported
+  status: supported
+- id: F-UIUX-Q4-03
+  statement: 'Dark themes are designed, not inverted: Apple states dark colours are
+    not necessarily inversions, requires adaptive semantic colours, base and elevated
+    backgrounds, contrast of at least 4.5:1 (7:1 for custom small text), and testing
+    with Increase Contrast and Reduce Transparency'
+  sources:
+  - src-uiux-q4-apple-hig-dark-mode
+  - src-wcag22
+  strength: reported
+  status: supported
+- id: F-UIUX-Q4-04
+  statement: 'Token discipline is executable: a lint rule can fail any CSS declaration
+    that uses a hard-coded value or a token of the wrong category for the property'
+  sources:
+  - src-uiux-q4-mozilla-use-tokens
+  strength: reported
+  status: supported
+- id: F-UIUX-Q4-05
+  statement: An ARIA role promises keyboard behaviour the author must build; misused
+    ARIA harms screen reader users, and in 2026 home pages using ARIA averaged 59.1
+    detected errors against 42 without (correlation, not causation)
+  sources:
+  - src-uiux-q4-apg-readme
+  - src-uiux-q4-webaim-million
+  strength: reported
+  status: supported
+- id: F-UIUX-Q4-06
+  statement: Headless libraries (React Aria, Radix, Ark UI) supply roles, keyboard
+    interaction and focus management per the APG, but leave labels, contrast, target
+    size, focus ring styling and motion preferences to the author; only React Aria
+    publishes the screen reader and browser matrix it tests against
+  sources:
+  - src-uiux-q4-react-aria
+  - src-uiux-q4-radix-a11y
+  - src-uiux-q4-ark-readme
+  strength: reported
+  status: supported
+- id: F-UIUX-Q4-07
+  statement: Automated accessibility testing finds the majority of accessibility problems
+  sources:
+  - src-uiux-q4-deque-coverage
+  - src-uiux-q4-axe-readme
+  - src-uiux-q4-gds-tools
+  strength: reported
+  status: contradicted
+- id: F-UIUX-Q4-08
+  statement: 'Automation is blind to keyboard and focus quality: in Deque''s 294,958-issue
+    data, Focus Order, Focus Visible, Non-text Contrast and Meaningful Sequence issues
+    were found 100% manually and Keyboard 97.5% manually; automated issues appeared
+    in only 16 of 50 WCAG 2.1 AA criteria'
+  sources:
+  - src-uiux-q4-deque-coverage
+  - src-uiux-q4-gds-tools
+  strength: reported
+  status: supported
+- id: F-UIUX-Q4-09
+  statement: 'The web''s accessibility floor is low and falling: in February 2026,
+    95.9% of the top million home pages had automatically detected WCAG 2 failures,
+    averaging 56.1 errors per page, with low-contrast text on 83.9%'
+  sources:
+  - src-uiux-q4-webaim-million
+  strength: reported
+  status: supported
+- id: F-UIUX-Q4-10
+  statement: Good Core Web Vitals are LCP at most 2.5 s, INP at most 200 ms and CLS
+    at most 0.1, assessed at the 75th percentile of page loads split by mobile and
+    desktop; thresholds change at most yearly
+  sources:
+  - src-uiux-q4-cwv
+  strength: reported
+  status: supported
+- id: F-UIUX-Q4-11
+  statement: 'Loading feedback should scale with wait: none under 1 s, a content-shaped
+    skeleton (full page) or spinner (one module) for about 1 to 10 s, a progress bar
+    beyond 10 s or for processes; frame-only skeletons are not recommended'
+  sources:
+  - src-uiux-q4-nng-skeleton
+  strength: reported
+  status: supported
+- id: F-UIUX-Q4-12
+  statement: 'Optimistic UI is a framework primitive (React useOptimistic): the expected
+    result renders at once and falls back to the real state if the action fails, so
+    every optimistic write needs a visible failure path'
+  sources:
+  - src-uiux-q4-react-useoptimistic
+  strength: reported
+  status: supported
+- id: F-UIUX-Q4-13
+  statement: 'As of web-features 3.50.0 (2026-12-11): container size queries, :has(),
+    light-dark(), Oklch and color-mix() are Baseline widely available; popover, view
+    transitions, invoker commands, field-sizing, scroll-driven animations, anchor
+    positioning and cross-document view transitions are Baseline newly available;
+    popover=hint, interest invokers, container scroll-state queries and prefers-reduced-transparency
+    are not Baseline'
+  sources:
+  - src-uiux-q4-web-features
+  strength: reported
+  status: supported
+- id: F-UIUX-Q4-14
+  statement: 'Material 3 motion is now spring based: six spring tokens, spatial (damping
+    0.9, stiffness 1400, 700, 300 for fast, default, slow) and effects (damping 1,
+    no overshoot, stiffness 3800, 1600, 800), alongside the older easing and duration
+    tokens'
+  sources:
+  - src-uiux-q4-mdc-motion
+  strength: reported
+  status: supported
+- id: F-UIUX-Q4-15
+  statement: Motion must be purposeful, optional, brief and cancellable, never the
+    only carrier of information, and must honour prefers-reduced-motion; WCAG 2.3.3
+    (AAA) requires interaction-triggered motion to be disableable
+  sources:
+  - src-uiux-q4-apple-hig-motion
+  - src-uiux-q4-mdn-reduced-motion
+  - src-wcag22
+  strength: reported
+  status: supported
+- id: F-UIUX-Q4-16
+  statement: Apple's 2025 Liquid Glass translucent control layer improves focus on
+    content
+  sources:
+  - src-uiux-q4-apple-liquid-glass
+  - src-uiux-q4-nng-liquid-glass
+  strength: reported
+  status: contradicted
+- id: F-UIUX-Q4-17
+  statement: Material 3 Expressive (2025) makes key elements up to four times faster
+    to find, per Google's own 46 studies with over 18,000 participants; no method
+    or data is public and a strong minority preferred calmer designs
+  sources:
+  - src-uiux-q4-google-expressive-research
+  strength: reported
+  status: unresolved
+- id: F-UIUX-Q4-18
+  statement: 'Adaptive layout is defined by available window or container size, not
+    device: Android window size classes break at 600, 840, 1200 and 1600 dp, and CSS
+    container size queries are Baseline widely available since 2025-08-14'
+  sources:
+  - src-uiux-q4-android-wsc
+  - src-uiux-q4-web-features
+  strength: reported
+  status: supported
+- id: F-UIUX-Q4-19
+  statement: 'Visual regression tools detect pixel change against accepted baselines,
+    not quality: Playwright uses pixelmatch (threshold 0.2 default) with per-browser,
+    per-platform baselines generated in the same environment; Chromatic uses YIQ distance
+    (diffThreshold 0.063 default) that can miss subtle shade changes; a person accepts
+    each change'
+  sources:
+  - src-uiux-q4-playwright-snapshots
+  - src-uiux-q4-storybook-visual
+  - src-uiux-q4-chromatic-threshold
+  strength: reported
+  status: supported
+- id: F-UIUX-Q4-20
+  statement: 'A blank region is never a valid state: empty states must say whether
+    the system is loading, done, failed or filtered, and a ''no records'' message
+    shown while loading is a defect'
+  sources:
+  - src-uiux-q4-nng-empty-states
+  strength: reported
+  status: supported
+- id: F-UIUX-Q4-21
+  statement: 'WCAG 2.2 AA gives executable floors: text contrast 4.5:1 (3:1 large),
+    non-text contrast 3:1, target size at least 24 by 24 CSS px with exceptions, reflow
+    at 320 CSS px width'
+  sources:
+  - src-wcag22
+  strength: reported
+  status: supported
+- id: F-UIUX-Q5-01
+  statement: Retrospective judgements of an experience weight its most intense moment
+    and its end strongly (meta-analytic r = 0.581 over 174 effect sizes), about as
+    strongly as the mean of all moments, while duration has essentially no effect
+  sources:
+  - src-uiux-q5-alaybek-2022
+  - src-uiux-q5-harrison-2007
+  strength: reported
+  status: supported
+- id: F-UIUX-Q5-02
+  statement: During waits, people prefer a progress indicator to none, and progress
+    that accelerates toward the end is perceived as faster than linear, while pauses
+    near the end are perceived as slower
+  sources:
+  - src-uiux-q5-myers-1985
+  - src-uiux-q5-harrison-2007
+  - src-uiux-q5-google-expressive
+  strength: reported
+  status: supported
+- id: F-UIUX-Q5-03
+  statement: 'Choice overload has a near-zero average effect across experiments (N
+    = 5,036) and appears reliably only under moderators: complex option sets, hard
+    tasks, uncertain preferences and an effort-minimising goal'
+  sources:
+  - src-uiux-q5-scheibehenne-2010
+  - src-uiux-q5-chernev-2015
+  strength: reported
+  status: unresolved
+- id: F-UIUX-Q5-04
+  statement: Fewer options reliably raise conversion and satisfaction (the jam-study
+    rule of thumb)
+  sources:
+  - src-uiux-q5-scheibehenne-2010
+  - src-uiux-q5-chernev-2015
+  strength: reported
+  status: contradicted
+- id: F-UIUX-Q5-05
+  statement: Defaults shift choices with a medium pooled effect (d = 0.68, 58 datasets,
+    n = 73,675), strongest in consumer decisions, but bias-corrected reanalysis of
+    the wider nudge literature finds no average effect and leaves structural nudges
+    such as defaults undecided
+  sources:
+  - src-uiux-q5-jachimowicz-2019
+  - src-uiux-q5-maier-2022
+  strength: reported
+  status: unresolved
+- id: F-UIUX-Q5-06
+  statement: 'Delight is layered: surface delight (animation, witty microcopy, imagery)
+    does not compensate for weak function, reliability or usability, and expressive
+    styling that breaks familiar interaction patterns lowered usability in Google''s
+    own tests'
+  sources:
+  - src-uiux-q5-nng-delight
+  - src-uiux-q5-google-expressive
+  - src-uiux-q5-norman-emotional
+  strength: reported
+  status: supported
+- id: F-UIUX-Q5-07
+  statement: Expressive design (colour, shape, size, containment used to mark the
+    primary action) was preferred and let participants locate key elements up to four
+    times faster across 46 studies and 18,000+ participants, by the vendor's own unpublished
+    measurement
+  sources:
+  - src-uiux-q5-google-expressive
+  strength: reported
+  status: unresolved
+- id: F-UIUX-Q5-08
+  statement: 'What looks appealing differs by group: peak-appeal colourfulness and
+    complexity vary by gender, education, age and country (2.4 million ratings, about
+    40,000 people), and a strong minority preferred calmer versions of Google''s expressive
+    designs'
+  sources:
+  - src-uiux-q5-reinecke-2014
+  - src-uiux-q5-google-expressive
+  strength: reported
+  status: supported
+- id: F-UIUX-Q5-09
+  statement: Interface aesthetics has a small positive effect on objective task performance
+    (g = 0.12, 25 studies, 3,025 participants) with high heterogeneity
+  sources:
+  - src-uiux-q5-thielsch-2019
+  strength: reported
+  status: supported
+- id: F-UIUX-Q5-10
+  statement: Norman's visceral, behavioural and reflective levels have been validated
+    as distinct, measurable levels of product response
+  sources:
+  - src-uiux-q5-norman-emotional
+  - src-uiux-q5-nng-delight
+  strength: reported
+  status: unresolved
+- id: F-UIUX-Q5-11
+  statement: Kano attributes decay over time from attractive (delighter) toward must-be
+    (basic); this trajectory is only partially confirmed empirically
+  sources:
+  - src-uiux-q5-kano-dynamic
+  strength: reported
+  status: unresolved
+- id: F-UIUX-Q5-12
+  statement: AI explanations raise acceptance of AI advice regardless of whether the
+    advice is correct, and add no team accuracy over simply showing confidence, when
+    human and AI are comparably accurate
+  sources:
+  - src-uiux-q5-bansal-2021
+  - src-uiux-q5-bucinca-2021
+  - src-uiux-q5-zhang-2020
+  strength: reported
+  status: supported
+- id: F-UIUX-Q5-13
+  statement: Per-case confidence displays calibrate trust in AI output, but calibration
+    alone does not raise joint accuracy; the human must hold knowledge the AI lacks
+  sources:
+  - src-uiux-q5-zhang-2020
+  - src-uiux-q5-pair-trust
+  strength: reported
+  status: supported
+- id: F-UIUX-Q5-14
+  statement: Cognitive forcing (making the user commit or think before seeing AI advice)
+    reduces overreliance, but users rate those designs least favourably and the benefit
+    concentrates in high need-for-cognition users
+  sources:
+  - src-uiux-q5-bucinca-2021
+  strength: reported
+  status: supported
+- id: F-UIUX-Q5-15
+  statement: System-driven adaptive interfaces help only when accurate; accuracy drives
+    performance and predictability drives satisfaction, static menus beat adaptive
+    ones for speed, and users prefer user-controlled personalisation
+  sources:
+  - src-uiux-q5-gajos-2008
+  - src-uiux-q5-findlater-2004
+  strength: reported
+  status: supported
+- id: F-UIUX-Q5-16
+  statement: Users rate sycophantic AI responses as higher quality and trust them
+    more even when the responses worsen their judgement, so satisfaction and preference
+    ratings can reward harmful AI behaviour
+  sources:
+  - src-uiux-q5-cheng-2025
+  - src-uiux-q5-sun-wang-2025
+  strength: reported
+  status: supported
+- id: F-UIUX-Q5-17
+  statement: Faster LLM time-to-first-token always improves perceived answer quality
+  sources:
+  - src-uiux-q5-latency-2026
+  - src-uiux-q5-apple-genai
+  strength: reported
+  status: unresolved
+- id: F-UIUX-Q5-18
+  statement: Plain language is mandated by GOV.UK for all audiences including specialists,
+    on evidence that readers, and more so expert readers, prefer it; controlled comprehension
+    evidence for interface copy was not found
+  sources:
+  - src-uiux-q5-govuk-clear
+  - src-uiux-q5-mailchimp-voice
+  strength: reported
+  status: supported
+- id: F-UIUX-Q5-19
+  statement: 'Published human-AI interaction guidance (Microsoft''s 18 guidelines,
+    Google PAIR, Apple HIG) converges on: set expectations of capability and error,
+    show confidence, support correction, undo and dismissal, disclose AI use, and
+    give specific progress during generation; the Microsoft set was validated for
+    applicability by 49 practitioners on 20 products, not for user outcomes'
+  sources:
+  - src-uiux-q5-amershi-2019
+  - src-uiux-q5-pair-errors
+  - src-uiux-q5-apple-genai
+  - src-uiux-q5-pair-trust
+  strength: reported
+  status: supported
+- id: F-UIUX-Q5-20
+  statement: Delight, as distinct from satisfaction and low effort, causally raises
+    retention, trust or willingness to pay in digital products
+  sources:
+  - src-uiux-q5-mittal-2023
+  - src-uiux-q5-nng-delight
+  strength: reported
+  status: unresolved
+- id: F-UIUX-Q5-21
+  statement: Customer satisfaction correlates strongly with retention (r = 0.60) and
+    word of mouth (r = 0.68) and moderately with spending (r = 0.28), across 535 correlations
+  sources:
+  - src-uiux-q5-mittal-2023
+  strength: reported
+  status: supported
+- id: F-VIZ-Q1-01
+  statement: Position along a common scale and length are judged most accurately (experiment
+    types T1-T5 ranking preserved from Cleveland and McGill through the Heer and Bostock
+    replication); angle (T6) and circular area (T7) were replication-added conditions
+    judged less accurately
+  sources:
+  - src-uiviz-q1-heer-bostock-2010
+  strength: reported
+  status: supported
+- id: F-VIZ-Q1-02
+  statement: Crowdsourced graphical-perception experiments replicate laboratory rankings
+    and are viable at low cost, with display-control and ecological-validity caveats
+  sources:
+  - src-uiviz-q1-heer-bostock-2010
+  strength: reported
+  status: supported
+- id: F-VIZ-Q1-03
+  statement: The full Cleveland-McGill/Mackinlay encoding ranking was not re-fetched
+    as a primary in this corpus (ACM 403 on 2026-12-12); the ranking used by this
+    guidance rests on the Heer and Bostock replication plus catalogue secondary statements
+  sources:
+  - src-uiviz-q1-heer-bostock-2010
+  - src-uiviz-q2-data-to-viz-barplot
+  strength: reported
+  status: unresolved
+- id: F-VIZ-Q2-01
+  statement: 'Ordered barplots display both ranking and specific value through length
+    from a baseline. The zero-baseline requirement itself is the proportionality invariant
+    derived in ui-ux-viz q2-honesty.md Theory (author mathematics: perceived ratio
+    must equal data ratio), not a statement on the catalogue page'
+  sources:
+  - src-uiviz-q2-data-to-viz-barplot
+  strength: reported
+  status: supported
+- id: F-VIZ-Q2-02
+  statement: Do not confound a bar chart with a histogram, and avoid bar forms for
+    several values per group where distributions (box/violin) are the question
+  sources:
+  - src-uiviz-q2-data-to-viz-barplot
+  strength: reported
+  status: supported
+- id: F-VIZ-Q2-03
+  statement: Circular and area-based graphs, including most 3-D treatment, are difficult
+    to interpret quickly or accurately for operational display
+  sources:
+  - src-uiviz-q5-nng-dashboards
+  strength: reported
+  status: supported
+- id: F-VIZ-Q2-04
+  statement: Dual-axis and truncated-axis refusal rules were not evidenced by a fetched
+    primary in this corpus (Pandey et al. 2015 not located at three attempted hosts);
+    the guidance refuses them by default pending primary evidence
+  sources:
+  - src-uiviz-q5-nng-dashboards
+  - src-uiviz-q1-heer-bostock-2010
+  strength: reported
+  status: unresolved
+- id: F-VIZ-Q3-01
+  statement: Screen readers treat a role=img chart as a black box and do not access
+    its descendants, so every chart needs a comprehensive overall text alternative
+    (aria-label or referencedby description)
+  sources:
+  - src-uiviz-q3-mdn-img-role
+  strength: reported
+  status: supported
+- id: F-VIZ-Q3-02
+  statement: Graphical elements in data visualization require 3:1 contrast (WCAG as
+    restated by IBM); text requires 4.5:1 small and 3:1 large
+  sources:
+  - src-uiviz-q3-ibm-color
+  - src-wcag22
+  strength: reported
+  status: supported
+- id: F-VIZ-Q3-03
+  statement: 'A visible linked text description of the chart is the highest-value
+    accessibility feature: it serves screen-reader users (fast main takeaway), SEO,
+    and all readers'
+  sources:
+  - src-uiviz-q3-highcharts-a11y
+  strength: reported
+  status: supported
+- id: F-VIZ-Q4-01
+  statement: Declarative grammars (Vega-Lite) bind marks to encoding channels (position,
+    polar, color, size, angle, shape, text, tooltip) via field, value, or datum definitions
+    over scales
+  sources:
+  - src-uiviz-q4-vega-lite-encoding
+  strength: reported
+  status: supported
+- id: F-VIZ-Q4-02
+  statement: Chart accessibility modules (description, keyboard navigation, ARIA semantics,
+    data-table export) are features a bare chart image lacks; without them the chart
+    is interpreted as an image with its title
+  sources:
+  - src-uiviz-q3-highcharts-a11y
+  strength: reported
+  status: supported
+- id: F-VIZ-Q5-01
+  statement: Operational dashboards (time-sensitive, continuously updating, deviation-spotting)
+    and analytical dashboards (at-a-glance analysis) are different surfaces requiring
+    different chart and cadence choices
+  sources:
+  - src-uiviz-q5-nng-dashboards
+  strength: reported
+  status: supported
+- id: F-VIZ-Q5-02
+  statement: Category distinction in operational displays should use color, shape,
+    and grouping channels rather than position-critical encodings alone
+  sources:
+  - src-uiviz-q5-nng-dashboards
+  strength: reported
+  status: supported
+- id: F-VIZ-Q1-04
+  statement: Angle encoding (pie charts) was a replication-added condition (T6) judged
+    below position and length; the original Cleveland and McGill comparison for angle
+    used a different task format the replication itself calls difficult to compare,
+    so pie-as-default for precision reading is unsupported by the fetched evidence
+  sources:
+  - src-uiviz-q1-heer-bostock-2010
+  strength: reported
+  status: supported
+- id: F-FORMS-Q1-01
+  statement: 'Keep forms short: eliminating fields that can be derived, deferred,
+    or omitted reduces user effort and increases completion rates. Magnitude anchor
+    in corpus: Seckler et al. CHI 2014 via NN/g — guideline-compliant forms reached
+    78% one-try submissions vs 42% for violating forms (guideline compliance overall,
+    not field deletion alone)'
+  sources:
+  - src-uiforms-q1-nng-form-design
+  - src-uiforms-q1-nng-eas-forms
+  strength: reported
+  status: supported
+- id: F-FORMS-Q1-02
+  statement: EAS orders form reduction as eliminate first, automate (existing/inferred
+    data) second, simplify (defaults, alternative input, flexible formatting) third
+  sources:
+  - src-uiforms-q1-nng-eas-forms
+  strength: reported
+  status: supported
+- id: F-FORMS-Q1-03
+  statement: Placeholders that replace labels strain short-term memory, block pre-submit
+    checking, obstruct error recovery, and are mistaken for filled data
+  sources:
+  - src-uiforms-q1-nng-placeholder
+  - src-uiux-q2-cowan2001
+  strength: reported
+  status: supported
+- id: F-FORMS-Q1-04
+  statement: Form design depends on length, context of use, and data collected; defaults,
+    inference, and reuse of existing data reduce manual input
+  sources:
+  - src-uiforms-q1-nng-form-design
+  - src-uiforms-q1-nng-eas-forms
+  strength: reported
+  status: supported
+- id: F-FORMS-Q2-01
+  statement: Aim for inline validation whenever possible; when server verification
+    is required, messages must be clear, actionable, and easy to relocate after reload
+  sources:
+  - src-uiforms-q2-nng-errors-guidelines
+  strength: reported
+  status: supported
+- id: F-FORMS-Q2-02
+  statement: Never validate before input is complete, never use a validation summary
+    as the only error indication, and never report errors in tooltips
+  sources:
+  - src-uiforms-q2-nng-errors-guidelines
+  strength: reported
+  status: supported
+- id: F-FORMS-Q2-03
+  statement: On validation error show both a top-of-page error summary (linked to
+    each faulty answer, read first by screen readers) and an error message next to
+    the answer
+  sources:
+  - src-uiforms-q2-govuk-error-summary
+  strength: reported
+  status: supported
+- id: F-FORMS-Q2-04
+  statement: Error messages describe what happened and how to fix it in plain English,
+    positive language, without jargon, blame words, please, or sorry
+  sources:
+  - src-uiforms-q2-govuk-error-messages
+  strength: reported
+  status: supported
+- id: F-FORMS-Q2-05
+  statement: Password rules must be visible for the entire time the field is selected,
+    and reducing technical restrictions speeds creation
+  sources:
+  - src-uiforms-q2-nng-passwords
+  strength: reported
+  status: supported
+- id: F-FORMS-Q3-01
+  statement: Accessible forms identify instructions, cues, required fields and formatting
+    requirements clearly, with intuitive descriptive error recovery; every control
+    has a programmatically tied label
+  sources:
+  - src-uiforms-q3-webaim-forms
+  strength: reported
+  status: supported
+- id: F-FORMS-Q3-02
+  statement: DOM order must match visual order (screen readers narrate in HTML order);
+    group related controls in fieldset/legend and align validation messages with inputs
+  sources:
+  - src-uiforms-q4-uswds-forms
+  strength: reported
+  status: supported
+- id: F-FORMS-Q3-03
+  statement: Avoid disabled states especially for text inputs (low contrast, unfocusable,
+    no screen-reader feedback); keep elements enabled with contextual guidance and
+    inline validation
+  sources:
+  - src-uiforms-q4-uswds-forms
+  strength: reported
+  status: supported
+- id: F-FORMS-Q4-01
+  statement: 'Start with native HTML validation (faster, less customizable), then
+    enhance with JavaScript as needed. Server-side re-validation is required regardless:
+    client state is user-controlled, so the server must re-derive the same constraint
+    set (MDN md discussion)'
+  sources:
+  - src-uiforms-q4-mdn-form-validation
+  strength: reported
+  status: supported
+- id: F-FORMS-Q4-02
+  statement: The Constraint Validation API (ValidityState flags, setCustomValidity)
+    is the programmatic surface for custom validation failures beyond built-in constraints;
+    custom rules must be mirrored server-side
+  sources:
+  - src-uiforms-q4-mdn-validity
+  - src-uiforms-q4-mdn-form-validation
+  strength: reported
+  status: supported
+- id: F-FORMS-Q5-01
+  statement: Forms fit plain data entry with few decision points; complex dialogue
+    belongs in applications, not intranet forms inherited from paper
+  sources:
+  - src-uiforms-q5-nng-forms-vs-apps
+  strength: reported
+  status: supported
+- id: F-FORMS-Q5-02
+  statement: For gated/progressive capture, short targeted questions and progressive
+    profiling over time beat one long form; every cut question increases responses
+    to the rest
+  sources:
+  - src-uiforms-q5-nng-content-behind-forms
+  strength: reported
+  status: supported
+- id: F-DENSITY-Q1-01
+  statement: Hours of close screen work produce eye-strain symptoms (blur, ache, dryness,
+    tearing, stinging); periodic distance looks are the AAO-advised mitigation on
+    the fetched page
+  sources:
+  - src-uidensity-q1-aao-computers
+  strength: reported
+  status: supported
+- id: F-DENSITY-Q1-02
+  statement: The popular 20-20-20 rule's numbers do not appear on the fetched AAO
+    tips page (2026-12-12), which advises distance looks without numbers; the rule
+    is treated as unverified folklore in this corpus
+  sources:
+  - src-uidensity-q1-aao-computers
+  strength: reported
+  status: unresolved
+- id: F-DENSITY-Q1-03
+  statement: Label-to-field proximity and grouping of related items (Gestalt Law of
+    Proximity) reduce response time and grouping confusion in dense forms
+  sources:
+  - src-uidensity-q1-nng-whitespace
+  strength: reported
+  status: supported
+- id: F-DENSITY-Q1-04
+  statement: Unedited information streams grow far faster than edited ones and reach
+    an overload point where many stop reading; editing and filtering, not capacity,
+    are the coping mechanism
+  sources:
+  - src-uidensity-q1-nng-overload
+  strength: reported
+  status: supported
+- id: F-DENSITY-Q2-01
+  statement: Web scanning takes multiple patterns, not only the F; the F-pattern is
+    a failure signal (content not worth reading) that good design prevents rather
+    than accommodates
+  sources:
+  - src-uidensity-q2-nng-f-pattern
+  strength: reported
+  status: supported
+- id: F-DENSITY-Q2-02
+  statement: Expert-performance testing is impeded because participants begin as novices
+    at the studied application; expected improvement magnitudes for expert surfaces
+    are smaller than first-test website gains
+  sources:
+  - src-uidensity-q2-nng-testing-experts
+  strength: reported
+  status: supported
+- id: F-DENSITY-Q3-01
+  statement: 'Web usability traditionally optimizes ease of learning for novices,
+    correctly for public sites where users rarely become true experts of one site.
+    Author extension scoped by captivity: that conclusion does not transfer unchanged
+    to captive daily-use tools (source supports daily-use and mission-critical exceptions,
+    shortcuts, and training-wheels allowances)'
+  sources:
+  - src-uidensity-q3-nng-novice-expert
+  strength: reported
+  status: supported
+- id: F-DENSITY-Q3-02
+  statement: Progressive disclosure shows only the few most important options first
+    and reveals the specialized set on request, so most users proceed without added
+    complexity
+  sources:
+  - src-uidensity-q3-nng-progressive-disclosure
+  strength: reported
+  status: supported
+- id: F-DENSITY-Q4-01
+  statement: Tables beat cards for comparison tasks because adjacent data points are
+    seen simultaneously without eye travel or working-memory storage
+  sources:
+  - src-uidensity-q4-nng-data-tables
+  - src-uiux-q2-cowan2001
+  strength: reported
+  status: supported
+- id: F-DENSITY-Q4-02
+  statement: Related columns should be adjacent and first-column identifiers human-readable,
+    so users need not scan between column 1 and column 20 for related data
+  sources:
+  - src-uidensity-q4-nng-data-tables
+  strength: reported
+  status: supported
+- id: F-DENSITY-Q4-03
+  statement: 'Density belongs in design tokens: Carbon data-table rows run 24px xs
+    (highly dense), 32px sm, 40px md default, 48px lg, and 64px xl for multi-line
+    rows, with toolbar sizing matched to row size'
+  sources:
+  - src-uidensity-q4-carbon-data-table
+  strength: reported
+  status: supported
+- id: F-DENSITY-Q4-04
+  statement: Virtualizing long lists renders only the viewport window, estimates offscreen
+    sizes so scroll range exists immediately, and refines with real measurements
+  sources:
+  - src-uidensity-q4-tanstack-virtual
+  strength: reported
+  status: supported
+- id: F-DENSITY-Q5-01
+  statement: Operational dashboards present continuously updating data for immediate
+    deviation-spotting and action, unlike analytical dashboards built for later reflection
+  sources:
+  - src-uiviz-q5-nng-dashboards
+  strength: reported
+  status: supported
+- id: F-DENSITY-Q5-02
+  statement: Domain-specific fatigue evidence for night-shift consoles and comparable
+    high-stakes operate surfaces was not located in the fetched corpus; density guidance
+    for those surfaces rests on the general evidence above
+  sources:
+  - src-uidensity-q1-aao-computers
+  - src-uidensity-q1-nng-overload
+  strength: reported
+  status: unresolved
+- id: F-DENSITY-Q1-05
+  statement: The overload article's growth quantities are 1990s examples (email-list
+    traffic); the editing/filtering mechanism claim is current, the numbers are dated
+  sources:
+  - src-uidensity-q1-nng-overload
+  strength: reported
+  status: supported
+- id: F-VIZ-Q3-04
+  statement: Color must not be used as the only visual means of conveying information
+    (WCAG 1.4.1 Use of Color); graphical objects and user interface components need
+    at least 3:1 non-text contrast (WCAG 1.4.11)
+  sources:
+  - src-wcag22
+  strength: reported
+  status: supported
+- id: F-FORMS-Q3-04
+  statement: Interactive form elements meet the 24 by 24 CSS px target-size minimum
+    at WCAG AA (2.5.8 Target Size Minimum)
+  sources:
+  - src-wcag22
+  strength: reported
+  status: supported

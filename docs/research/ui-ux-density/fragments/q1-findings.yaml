@@ -1,0 +1,40 @@
+# Q1 findings rows for docs/research/findings.yaml (merge under findings:). Researched 2026-12-12; regenerated after independent-review repairs.
+findings:
+- id: F-DENSITY-Q1-01
+  statement: Hours of close screen work produce eye-strain symptoms (blur, ache, dryness,
+    tearing, stinging); periodic distance looks are the AAO-advised mitigation on
+    the fetched page
+  sources:
+  - src-uidensity-q1-aao-computers
+  strength: reported
+  status: supported
+- id: F-DENSITY-Q1-02
+  statement: The popular 20-20-20 rule's numbers do not appear on the fetched AAO
+    tips page (2026-12-12), which advises distance looks without numbers; the rule
+    is treated as unverified folklore in this corpus
+  sources:
+  - src-uidensity-q1-aao-computers
+  strength: reported
+  status: unresolved
+- id: F-DENSITY-Q1-03
+  statement: Label-to-field proximity and grouping of related items (Gestalt Law of
+    Proximity) reduce response time and grouping confusion in dense forms
+  sources:
+  - src-uidensity-q1-nng-whitespace
+  strength: reported
+  status: supported
+- id: F-DENSITY-Q1-04
+  statement: Unedited information streams grow far faster than edited ones and reach
+    an overload point where many stop reading; editing and filtering, not capacity,
+    are the coping mechanism
+  sources:
+  - src-uidensity-q1-nng-overload
+  strength: reported
+  status: supported
+- id: F-DENSITY-Q1-05
+  statement: The overload article's growth quantities are 1990s examples (email-list
+    traffic); the editing/filtering mechanism claim is current, the numbers are dated
+  sources:
+  - src-uidensity-q1-nng-overload
+  strength: reported
+  status: supported

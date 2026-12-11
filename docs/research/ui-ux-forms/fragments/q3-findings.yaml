@@ -1,0 +1,32 @@
+# Q3 findings rows for docs/research/findings.yaml (merge under findings:). Researched 2026-12-12; regenerated after independent-review repairs.
+findings:
+- id: F-FORMS-Q3-01
+  statement: Accessible forms identify instructions, cues, required fields and formatting
+    requirements clearly, with intuitive descriptive error recovery; every control
+    has a programmatically tied label
+  sources:
+  - src-uiforms-q3-webaim-forms
+  strength: reported
+  status: supported
+- id: F-FORMS-Q3-02
+  statement: DOM order must match visual order (screen readers narrate in HTML order);
+    group related controls in fieldset/legend and align validation messages with inputs
+  sources:
+  - src-uiforms-q4-uswds-forms
+  strength: reported
+  status: supported
+- id: F-FORMS-Q3-03
+  statement: Avoid disabled states especially for text inputs (low contrast, unfocusable,
+    no screen-reader feedback); keep elements enabled with contextual guidance and
+    inline validation
+  sources:
+  - src-uiforms-q4-uswds-forms
+  strength: reported
+  status: supported
+- id: F-FORMS-Q3-04
+  statement: Interactive form elements meet the 24 by 24 CSS px target-size minimum
+    at WCAG AA (2.5.8 Target Size Minimum)
+  sources:
+  - src-wcag22
+  strength: reported
+  status: supported

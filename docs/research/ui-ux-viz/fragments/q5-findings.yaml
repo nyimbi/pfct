@@ -1,0 +1,17 @@
+# Q5 findings rows for docs/research/findings.yaml (merge under findings:). Researched 2026-12-12; regenerated after independent-review repairs.
+findings:
+- id: F-VIZ-Q5-01
+  statement: Operational dashboards (time-sensitive, continuously updating, deviation-spotting)
+    and analytical dashboards (at-a-glance analysis) are different surfaces requiring
+    different chart and cadence choices
+  sources:
+  - src-uiviz-q5-nng-dashboards
+  strength: reported
+  status: supported
+- id: F-VIZ-Q5-02
+  statement: Category distinction in operational displays should use color, shape,
+    and grouping channels rather than position-critical encodings alone
+  sources:
+  - src-uiviz-q5-nng-dashboards
+  strength: reported
+  status: supported

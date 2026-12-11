@@ -1,0 +1,23 @@
+# Q2 sources rows for docs/research/sources.yaml (merged 2026-12-12).
+sources:
+- id: src-uiviz-q2-data-to-viz-barplot
+  stale: false
+  title: Barplot (Data to Viz chart catalogue page)
+  publisher: Data to Viz (Yan Holtz)
+  url: https://www.data-to-viz.com/graph/barplot.html
+  fetched: '2026-12-12'
+  tier: T3
+  kind: review
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-uiviz-q2-data-to-viz-barplot.md
+  raw: docs/research/sources/raw/src-uiviz-q2-data-to-viz-barplot.html
+  markdown: docs/research/sources/md/src-uiviz-q2-data-to-viz-barplot.md
+  sha256: 1d4658352cef71b22cc4bf2491e7117fa35e0957b86e47cee80139e1d2e4cc4a
+  bytes: 155623
+  used_in: []
+  claims:
+  - 'Barplot page: an ordered barplot displays both ranking and specific values, making
+    position/length encodings do double duty.'
+  - 'Common mistakes per the catalogue: confounding bar chart with histogram, and
+    using barplots for several values per group where boxplot/violin show distributions.'

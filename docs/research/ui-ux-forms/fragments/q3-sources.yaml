@@ -1,0 +1,23 @@
+# Q3 sources rows for docs/research/sources.yaml (merged 2026-12-12).
+sources:
+- id: src-uiforms-q3-webaim-forms
+  stale: false
+  title: 'WebAIM: creating accessible forms'
+  publisher: WebAIM (Utah State University)
+  url: https://webaim.org/techniques/forms/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiforms-q3-webaim-forms.md
+  raw: docs/research/sources/raw/src-uiforms-q3-webaim-forms.html
+  markdown: docs/research/sources/md/src-uiforms-q3-webaim-forms.md
+  sha256: 9beae48b1c5fed9856b4a8d3ac30a29195f3709df06680623f8dd59eb9fd0cea
+  bytes: 8793
+  used_in: []
+  claims:
+  - Instructions, cues, required fields, and formatting requirements must be clearly
+    identified, with intuitive descriptive error recovery.
+  - A label describes the function of a form control; sighted users connect label
+    and control visually, others cannot.

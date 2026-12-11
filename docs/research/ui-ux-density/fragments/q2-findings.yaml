@@ -1,0 +1,18 @@
+# Q2 findings rows for docs/research/findings.yaml (merge under findings:). Researched 2026-12-12; regenerated after independent-review repairs.
+findings:
+- id: F-DENSITY-Q2-01
+  statement: Web scanning takes multiple patterns, not only the F; the F-pattern is
+    a failure signal (content not worth reading) that good design prevents rather
+    than accommodates
+  sources:
+  - src-uidensity-q2-nng-f-pattern
+  strength: reported
+  status: supported
+- id: F-DENSITY-Q2-02
+  statement: Expert-performance testing is impeded because participants begin as novices
+    at the studied application; expected improvement magnitudes for expert surfaces
+    are smaller than first-test website gains
+  sources:
+  - src-uidensity-q2-nng-testing-experts
+  strength: reported
+  status: supported

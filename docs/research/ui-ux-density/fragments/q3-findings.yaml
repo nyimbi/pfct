@@ -1,0 +1,20 @@
+# Q3 findings rows for docs/research/findings.yaml (merge under findings:). Researched 2026-12-12; regenerated after independent-review repairs.
+findings:
+- id: F-DENSITY-Q3-01
+  statement: 'Web usability traditionally optimizes ease of learning for novices,
+    correctly for public sites where users rarely become true experts of one site.
+    Author extension scoped by captivity: that conclusion does not transfer unchanged
+    to captive daily-use tools (source supports daily-use and mission-critical exceptions,
+    shortcuts, and training-wheels allowances)'
+  sources:
+  - src-uidensity-q3-nng-novice-expert
+  strength: reported
+  status: supported
+- id: F-DENSITY-Q3-02
+  statement: Progressive disclosure shows only the few most important options first
+    and reveals the specialized set on request, so most users proceed without added
+    complexity
+  sources:
+  - src-uidensity-q3-nng-progressive-disclosure
+  strength: reported
+  status: supported

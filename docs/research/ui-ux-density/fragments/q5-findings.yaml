@@ -1,0 +1,18 @@
+# Q5 findings rows for docs/research/findings.yaml (merge under findings:). Researched 2026-12-12; regenerated after independent-review repairs.
+findings:
+- id: F-DENSITY-Q5-01
+  statement: Operational dashboards present continuously updating data for immediate
+    deviation-spotting and action, unlike analytical dashboards built for later reflection
+  sources:
+  - src-uiviz-q5-nng-dashboards
+  strength: reported
+  status: supported
+- id: F-DENSITY-Q5-02
+  statement: Domain-specific fatigue evidence for night-shift consoles and comparable
+    high-stakes operate surfaces was not located in the fetched corpus; density guidance
+    for those surfaces rests on the general evidence above
+  sources:
+  - src-uidensity-q1-aao-computers
+  - src-uidensity-q1-nng-overload
+  strength: reported
+  status: unresolved

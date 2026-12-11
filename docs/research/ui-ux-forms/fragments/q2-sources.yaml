@@ -1,0 +1,87 @@
+# Q2 sources rows for docs/research/sources.yaml (merged 2026-12-12).
+sources:
+- id: src-uiforms-q2-nng-errors-guidelines
+  stale: false
+  title: 'Error correction flows: 10 principles for form error design (Nielsen Norman
+    Group)'
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/errors-forms-design-guidelines/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiforms-q2-nng-errors-guidelines.md
+  raw: docs/research/sources/raw/src-uiforms-q2-nng-errors-guidelines.html
+  markdown: docs/research/sources/md/src-uiforms-q2-nng-errors-guidelines.md
+  sha256: 7709f0948207a8b2394fc2229735856a45fade999693468557df85e4667b8dcc
+  bytes: 204135
+  used_in: []
+  claims:
+  - Aim for inline validation whenever possible; when server round-trips are required,
+    messages must be clear, actionable, and easy to relocate after reload.
+  - Do not validate fields before input is complete, do not use validation summaries
+    as the only error indication, and do not use tooltips to report errors.
+- id: src-uiforms-q2-nng-passwords
+  stale: false
+  title: 'Password creation usability: show rules, show input, show strength (Nielsen
+    Norman Group)'
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/password-creation/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiforms-q2-nng-passwords.md
+  raw: docs/research/sources/raw/src-uiforms-q2-nng-passwords.html
+  markdown: docs/research/sources/md/src-uiforms-q2-nng-passwords.md
+  sha256: 3163502a27b6f2d4d0520e0cc848eeced246e1173a4b713dbd1cbbc2fea984f0
+  bytes: 201651
+  used_in: []
+  claims:
+  - Users cannot satisfy unstated password rules; requirements must be visible while
+    the password field is selected.
+  - Reducing technical restrictions reduces rules to display and speeds creation.
+- id: src-uiforms-q2-govuk-error-summary
+  stale: false
+  title: 'GOV.UK Design System: error summary component'
+  publisher: UK Government Digital Service
+  url: https://raw.githubusercontent.com/alphagov/govuk-design-system/main/src/components/error-summary/index.md
+  fetched: '2026-12-12'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-uiforms-q2-govuk-error-summary.md
+  raw: docs/research/sources/raw/src-uiforms-q2-govuk-error-summary.md
+  markdown: docs/research/sources/md/src-uiforms-q2-govuk-error-summary.md
+  sha256: 09407b66217e3be8349225ad18fd67d606e0f0860589a69f26baf0b41aa496b1
+  bytes: 3265
+  used_in: []
+  claims:
+  - GOV.UK requires both an error summary and per-answer error messages on validation
+    failure.
+  - Error summary links connect directly to each faulty answer, and the summary is
+    positioned so screen readers read it out as soon as possible.
+- id: src-uiforms-q2-govuk-error-messages
+  stale: false
+  title: 'GOV.UK Design System: error message component (clear and concise rules)'
+  publisher: UK Government Digital Service
+  url: https://raw.githubusercontent.com/alphagov/govuk-design-system/main/src/components/error-message/index.md
+  fetched: '2026-12-12'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-uiforms-q2-govuk-error-messages.md
+  raw: docs/research/sources/raw/src-uiforms-q2-govuk-error-messages.md
+  markdown: docs/research/sources/md/src-uiforms-q2-govuk-error-messages.md
+  sha256: 804b865276c1f9309b3e3d47685fb427885c4fd499ff0ef2bdcb67022fe89ff7
+  bytes: 7804
+  used_in: []
+  claims:
+  - Error messages describe the problem and tell the user how to fix it, in plain
+    English and positive language.
+  - 'Banned in GOV.UK error messages: technical jargon, words like forbidden/illegal/you
+    forgot, please (implies choice), and sorry (does not help fix the problem).'

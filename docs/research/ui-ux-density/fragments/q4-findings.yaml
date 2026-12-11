@@ -1,0 +1,32 @@
+# Q4 findings rows for docs/research/findings.yaml (merge under findings:). Researched 2026-12-12; regenerated after independent-review repairs.
+findings:
+- id: F-DENSITY-Q4-01
+  statement: Tables beat cards for comparison tasks because adjacent data points are
+    seen simultaneously without eye travel or working-memory storage
+  sources:
+  - src-uidensity-q4-nng-data-tables
+  - src-uiux-q2-cowan2001
+  strength: reported
+  status: supported
+- id: F-DENSITY-Q4-02
+  statement: Related columns should be adjacent and first-column identifiers human-readable,
+    so users need not scan between column 1 and column 20 for related data
+  sources:
+  - src-uidensity-q4-nng-data-tables
+  strength: reported
+  status: supported
+- id: F-DENSITY-Q4-03
+  statement: 'Density belongs in design tokens: Carbon data-table rows run 24px xs
+    (highly dense), 32px sm, 40px md default, 48px lg, and 64px xl for multi-line
+    rows, with toolbar sizing matched to row size'
+  sources:
+  - src-uidensity-q4-carbon-data-table
+  strength: reported
+  status: supported
+- id: F-DENSITY-Q4-04
+  statement: Virtualizing long lists renders only the viewport window, estimates offscreen
+    sizes so scroll range exists immediately, and refines with real measurements
+  sources:
+  - src-uidensity-q4-tanstack-virtual
+  strength: reported
+  status: supported

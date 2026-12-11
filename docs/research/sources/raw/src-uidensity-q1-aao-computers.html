@@ -1,0 +1,1263 @@
+
+
+<!DOCTYPE html>
+<html class="responsive">
+    <head class="skiptranslate">
+                            <script>
+                              window.dataLayer = window.dataLayer || [];
+                              function gtag(){ dataLayer.push(arguments); }
+                              gtag('set', 'developer_id.dYWJhMj', true);
+                              gtag('consent', 'default', {
+                                ad_storage: "denied",
+                                analytics_storage: "denied",
+                                functionality_storage: "denied",
+                                personalization_storage: "denied",
+                                security_storage: "denied",
+                                ad_user_data: "denied",
+                                ad_personalization: "denied",
+                                wait_for_update: 1000
+                              });
+                            </script>
+
+                            <!-- OneTrust Cookies Consent Notice start for aao.org -->
+                            <script type="text/javascript" src="https://cdn.cookielaw.org/consent/fa21b246-1f25-4ebf-869d-a82bcacbacf3/OtAutoBlock.js"></script>
+                            <script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" 
+                                    type="text/javascript" charset="UTF-8" 
+                                    data-domain-script="fa21b246-1f25-4ebf-869d-a82bcacbacf3"></script>
+                            <!-- OneTrust Cookies Consent Notice end for aao.org -->
+
+                            <!-- Google Tag Manager -->
+                            <script>
+                              (function(w,d,s,l,i){
+                                w[l]=w[l]||[];
+                                w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
+                                var f=d.getElementsByTagName(s)[0],
+                                    j=d.createElement(s),
+                                    dl=l!='dataLayer'?'&l='+l:'';
+                                j.async=true;
+                                j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+                                f.parentNode.insertBefore(j,f);
+                              })(window,document,'script','dataLayer','GTM-T94L8X6');
+                            </script>
+                            <!-- End Google Tag Manager -->
+
+                            <script>
+                              function OptanonWrapper() {
+                                var ANALYTICS_COOKIES = [/^_ga$/, /^_ga_/, /^_gid$/, /^_gat/, /^_hj/];
+                                var MARKETING_COOKIES = [/^_gcl_/, /^_fbp$/, /^_fbc$/, /^_uet/, /^li_/, /^_tt/, /^__gads$/, /^__gpi$/, /^__eoi$/];
+
+                                // Expire cookies on the host and every parent domain (www.aao.org, aao.org, .aao.org).
+                                function deleteCookies(patterns) {
+                                var parts = location.hostname.split('.');
+                                  var domains = [''];
+                                  for (var i = 0; i < parts.length - 1; i++) {
+                                    var d = parts.slice(i).join('.');
+                                    domains.push(d, '.' + d);
+                                  }
+                                  document.cookie.split('; ').forEach(function (c) {
+                                    var name = c.split('=')[0];
+                                    if (!patterns.some(function (p) { return p.test(name); })) return;
+                                    domains.forEach(function (d) {
+                                      document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' +
+                                        (d ? '; domain=' + d : '');
+                                    });
+                                  });
+                                }
+
+                                var groups = window.OnetrustActiveGroups || '';
+                                function has(id) {
+                                  return (typeof groups === 'string')
+                                    ? groups.indexOf(id) > -1
+                                    : (Array.isArray(groups) && groups.indexOf(id) > -1);
+                                }
+
+                                var marketing = has('C0004');
+                                var analytics = has('C0002');
+
+                                // Meta Pixel does not follow Google Consent Mode so signal it directly.
+                                if (typeof window.fbq === 'function') {
+                                  window.fbq('consent', marketing ? 'grant' : 'revoke');
+                                }
+
+                                // Remove identifiers for any category that is off.
+                                if (!analytics) deleteCookies(ANALYTICS_COOKIES);
+                                if (!marketing) deleteCookies(MARKETING_COOKIES);
+
+                                // Broadstreet Ads
+                                if (has('C0004') && !window.__broadstreetLoaded) {
+                                  if (document.getElementById('hdnBanManAds') || document.querySelector('[data-ad-slot], .broadstreet-zone')) {
+                                    var bs = document.createElement('script');
+                                    bs.src = 'https://cdn.broadstreetads.com/init-2.min.js';
+                                    bs.async = true;
+                                    bs.onload = function () {
+                                      window.__broadstreetLoaded = true;
+                                      if (window.broadstreet && typeof broadstreet.watch === 'function') {
+                                        broadstreet.watch();
+                                      }
+                                    };
+                                    document.head.appendChild(bs);
+                                  }
+                                }
+
+                                // Disqus
+                                if (has('C0003') && !window.__disqusInitLoaded) {
+                                  var dq = document.createElement('script');
+                                  dq.src = '/Scripts/jquery.aao.onetrust-disqus.js';
+                                  dq.async = true;
+                                  dq.onload = function () { window.__disqusInitLoaded = true; };
+                                  document.head.appendChild(dq);
+                                }
+
+                                    (function refreshGptOnceWhenAdsAllowed() {
+                                        var groupsRaw = (window.OnetrustActiveGroups ||
+                                        window.OptanonActiveGroups || '');
+                                        var groups = (',' + String(groupsRaw).replace(/\s+/g,'') + ',');
+                                        var hasC0004 = groups.indexOf(',C0004,') > -1;
+                                        if (!hasC0004) return; 
+                                        if (window.__AAO_GPT_REFRESH_PENDING || window.__AAO_GPT_CONSENT_REFRESHED) return;
+                                        window.__AAO_GPT_REFRESH_PENDING = true;
+                                        window.googletag = window.googletag || { cmd: [] };
+                                        googletag.cmd.push(function tryRefresh(){
+                                        if (window.googletag && googletag.apiReady && googletag.pubadsReady
+                                        && googletag.pubads && typeof googletag.pubads === 'function' &&
+                                        googletag.pubads().getSlots &&
+                                        googletag.pubads().getSlots().length) {
+                                        try { window.__AAO_GPT_CONSENT_REFRESHED = true; googletag.pubads().refresh(); } catch(e) {}
+                                        } else if ((tryRefresh._tries||0) < 100) {
+                                        tryRefresh._tries = (tryRefresh._tries||0) + 1;
+                                        setTimeout(function () { googletag.cmd.push(tryRefresh); }, 100);
+                                        }
+                                        });
+                                        })();
+
+                              }
+                            </script><meta http-equiv="content-language" content="en"></meta><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" /><link href="/favicon.ico" rel="shortcut icon" type="image/x-icon" /><link href="/favicon.ico" rel="icon" type="image/x-icon" /><title>
+	Computers, Digital Devices, and Eye Strain - American Academy of Ophthalmology
+</title>
+<!-- Start: CSS Manager -->
+<link rel="stylesheet" type="text/css" title="Dynamic Style Sheet" href="/Styles/B7C4468712798A0D5F2D86A201AE6618/639325447015085958/combined.css" /><link rel="stylesheet" type="text/css" title="Dynamic Style Sheet" href="/Styles/E8FEBAF4588916AA4833BB36EFBAFEB8/639325447077315535/combined.css" /><link rel="stylesheet" type="text/css" title="Dynamic Style Sheet" href="/Styles/6196E5EE6B97C554FA2443A247B3BB14/639325447077555512/combined.css" /><!-- End: CSS Manager -->
+
+        <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+        <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+        <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+        <![endif]-->             
+    <meta name="generator" content="Gosuite - www.gocelerate.com" /><meta name="twitter:creator" /><meta name="fb:admins" /><meta charset="utf-8" /><meta name="description" content="Staring at your computer screen, smartphone or other digital devices for long periods won’t cause permanent eye damage, but your eyes may feel dry, red and unco" /><meta name="smContentType" content="Tips &amp; Prevention" /><meta name="contentArea" content="Tips &amp; Prevention" /><meta name="siteadmin" content="false" /><meta name="google-translate-customization" content="b1024bee7c7ac93-74fd085770141115-g874b551b53e8e178-b"></meta><meta name="legal_notice" content="This website and all content on it is protected by copyright law and usage policies, and it is expressly forbidden for such content to be ingested, analyzed, copied, reproduced, maintained, or in any way used by artificial intelligence technologies, including but not limited to large language models, without express written consent."></meta><link href="/apple-touch-icon-180x180.png" rel="apple-touch-icon" /><link href="/touch-icon-192x192.png" rel="icon" sizes="192x192" /><link href="/touch-icon-32x32.png" rel="icon" sizes="32x32" /><meta name="google-site-verification" content="U36SruFPYGaWtZvntkH5XvYYbm-DkKqxYdlPEqme2Q8" /><meta name="Audience" content="Public &amp; Patients" />
+<!-- be_ixf, sdk, gho-->
+<meta name="be:sdk" content="dotnet_sdk_1.4.17" />
+<meta name="be:timer" content="46ms" />
+<meta name="be:orig_url" content="https://www.aao.org/eye-health/tips-prevention/computer-usage" />
+<meta name="be:capsule_url" content="https://ixfd-api.bc0a.com/api/ixf/1.0.0/get_capsule/f00000000038905/0375560832" />
+<meta name="be:norm_url" content="https://www.aao.org/eye-health/tips-prevention/computer-usage" />
+<meta name="be:api_dt" content="py_2023; pm_09; pd_29; ph_09; pmh_06; p_epoch:1696003561063" />
+<meta name="be:mod_dt" content="py_2023; pm_09; pd_29; ph_09; pmh_06; p_epoch:1696003561063" />
+<meta name="be:messages" content="0" />
+<style>
+.be-ix-link-block{clear:both}
+.be-ix-link-block .be-related-link-container{padding:0px 30px 30px}
+.be-ix-link-block .be-related-link-container .be-label,.be-ix-link-block .be-related-link-container .be-list{font-family:"HCo Gotham SSm";font-size:15px}
+.be-ix-link-block .be-related-link-container .be-label{margin:0;font-weight:700;color:#000;text-transform:uppercase}
+.be-ix-link-block .be-related-link-container .be-list{list-style:none;margin:0;padding:0}
+.be-ix-link-block .be-related-link-container .be-list .be-list-item{margin:0;padding:0;font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;}
+@media (max-width: 992px) {
+.be-ix-link-block .be-related-link-container{text-align:center}
+.be-ix-link-block .be-related-link-container .be-label{width:100%;margin-bottom:20px;line-height:1.1}
+.be-ix-link-block .be-related-link-container .be-list{display:block;width:100%}
+.be-ix-link-block .be-related-link-container .be-list .be-list-item{display:block;margin-bottom:5px}
+.be-ix-link-block .be-related-link-container .be-list .be-list-item:last-child{margin-bottom:0}
+}
+@media (min-width: 993px) {
+.be-ix-link-block .be-related-link-container{display:flex}
+.be-ix-link-block .be-related-link-container .be-label{display:inline-block;margin-right:20px;flex-basis:165px;flex-grow:0;flex-shrink:0}
+.be-ix-link-block .be-related-link-container .be-list{display:inline-block;width:auto}
+.be-ix-link-block .be-related-link-container .be-list .be-list-item{display:inline-block;margin-right:20px}
+.be-ix-link-block .be-related-link-container .be-list .be-list-item:last-child{margin-right:0}
+}
+</style>
+
+ 
+<script type="text/plain" data-cfasync="false" data-testmode="true" id="marvel" data-customerid="f00000000038905" src="https://marvel-b2-cdn.bc0a.com/marvel.js" class="optanon-category-C0002"></script>
+<meta name='news_keywords' content='digital eye strain, computer vision syndrome, computer eye strain' /><meta name="contentAuthor" content="Kierstan Boyd" /><meta name="siteSection" content="For Public &amp; Patients" /><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"Computers, Digital Devices, and Eye Strain","thumbnailUrl":"https://d31g6oeq0bzej7.cloudfront.net/Assets/image/webp/dd0f88a4-4672-4de3-b4bd-ea7da772dc92.webp","datePublished":"2024-06-27","editor":"856726","keywords":"digital eye strain, computer vision syndrome, computer eye strain","articleBody":"<p>You may have heard that looking at a computer, smartphone, or other digital screen for long periods of time will <a href=\"/eye-health/tips-prevention/tips-to-keep-perfect-vision-2020\">permanently damage your eyes</a>. Thankfully, this is not true. Neither are the old adages about &ldquo;ruining your eyes&rdquo; from watching too much television or <a href=\"/eye-health/tips-prevention/apple-time-daylight-screen-distance-myopia-strain\">sitting too close to the TV</a>. However, it is true that your eyes may feel uncomfortable if you stare at your screen too long.</p>\r\n<p>Digital<a href=\"/eye-health/diseases/what-is-eye-strain\"> eye strain</a> affects people of all ages. If you spend hours a day using digital devices, you might notice your vision <a href=\"/eye-health/symptoms/blurriness-2\">blurs</a>, and your eyes feel achy and uncomfortable. You may also find your eyes become <a href=\"/eye-health/diseases/what-is-dry-eye\">dry</a>, and will tear or sting. This eye strain is no different from the symptoms you may have when reading, writing, or doing &ldquo;close work&rdquo; like sewing for long stretches of time.</p>\r\n<p>We are not likely to cut back on cell phone and computer use any time soon. So what can we do about the related eye strain? Here are some tips to relieve your eyes.</p>\r\n<h3>1. Blink!</h3>\r\n<p>Humans normally blink about 15 times in one minute. However, studies show that we only blink about 5 to 7 times in a minute while using computers and other digital screen devices. Blinking is the eye&rsquo;s way of getting the moisture it needs on its surface.</p>\r\n<p>Make a conscious effort to blink as often as possible. This keeps the surface of your eyes from drying out. You might even want to put a sticky note on your computer screen reminding you to blink often!</p>\r\n<h3>2. Lube &lsquo;Em Up</h3>\r\n<p>Use&nbsp;<a href=\"/eye-health/treatments/lubricating-eye-drops\">artificial tears</a> to refresh your eyes when they feel dry. If you are often in a dry, warm room, consider using a humidifier to add moisture to the air.</p>\r\n<h3>3. Look Up and Away</h3>\r\n<p>Remember to give your eyes a break occasionally. Make it a habit to look up from the screen and look at an object in the distance for a bit.</p>\r\n<h3>4. Use Computer Eyeglasses</h3>\r\n<p>If you work on a computer for many hours at a time, might find that using computer eyeglasses reduces eye strain. These&nbsp;<a href=\"/eye-health/glasses-contacts/glasses\">prescription glasses</a> allow you to focus your eyes specifically at computer screen distance (intermediate distance, which is about 20-26 inches away from your face). Some of these glasses have multifocal lenses to help you quickly shift your focus between close, intermediate and far distances. Be aware that&nbsp;computer glasses for reducing <a href=\"/eye-health/diseases/what-is-eye-strain\">eye strain</a> are not the same as <a href=\"/eye-health/tips-prevention/are-computer-glasses-worth-it\">&ldquo;blue light blocking&rdquo; glasses</a>.</p>\r\n<h3>5. Adjust Brightness and Contrast</h3>\r\n<p>If your screen glows brighter than your surroundings, your eyes have to work harder to see. Adjust your screen brightness to match the level of light around you. Also, try increasing the contrast on your screen to reduce eye strain.</p>\r\n<h3>6. Reduce the Glare</h3>\r\n<p>The screens on today&rsquo;s digital devices often have a lot of glare. Try using a matte screen filter to cut glare. Check with your computer store or cell phone store to see what they can provide.</p>\r\n<h3>7. Adjust Your Position at the Computer</h3>\r\n<p>When using a computer, you should be sitting about 25 inches (right about at arm's length) from the screen. Also, position the screen so your eye gazes slightly downward, not straight ahead or up.</p>\r\n<h2>Contact Lens Users and Digital Devices</h2>\r\n<p>People who wear&nbsp;<a href=\"/eye-health/glasses-contacts/contact-lens-102\">contact lenses</a> and use digital devices for long periods of time may find dry eye to be an ongoing problem. Some tips:&nbsp;</p>\r\n<ul>\r\n<li>Give your eyes a break by wearing your glasses instead.</li>\r\n<li>Don&rsquo;t sleep in your contact lenses, even if they are labeled &ldquo;extended wear.&rdquo;</li>\r\n<li>Always use <a href=\"/eye-health/glasses-contacts/contact-lens-care\">good contact lens cleaning practices</a>.</li>\r\n</ul>\r\n<p>If your eyes are consistently red, blurry or watery, or they become sensitive to light or painful, see your ophthalmologist.</p>\r\n<h2>Is Virtual Reality (VR) Bad for Your Eyes?</h2>\r\n<p>Do you find watching 3-D movies makes your eyes uncomfortable? Or do you experience headaches or feel dizzy when gaming using a <a href=\"https://www.aao.org/eye-health/tips-prevention/are-virtual-reality-headsets-safe-eyes\">virtual reality (VR) headset</a>? You may have a problem with focusing or <a href=\"/eye-health/anatomy/depth-perception\">depth perception</a>.</p>\r\n<p>Augmented reality (AR) and VR headsets work the same way 3-D eyeglasses and movie screens do&mdash;by showing different images to each eye to create the illusion of depth. This works because this is how we see objects at different distances in real life. Those objects appear in slightly different places in each eye&rsquo;s field of vision.</p>\r\n<p>In real life or when using these technologies, our eyes track an object that&rsquo;s coming closer to us by turning inward toward the nose. Our eyes naturally focus closer as an object moves closer. However, with a VR headset or 3-D movie, the screen itself isn&rsquo;t moving any closer, so our eyes have to focus back out to see clearly. That back-and-forth focusing effort strains your eyes. People who find these devices very hard to watch probably have some trouble getting their eyes to <a href=\"/eye-health/tips-prevention/vision-training-not-proven-to-make-vision-sharper\">converge</a> properly in real life.</p>","author":"619673"}</script><meta itemprop="name" content="Computers, Digital Devices, and Eye Strain" /><meta itemprop="description" content="Staring at your computer screen, smartphone or other digital devices for long periods won’t cause permanent eye damage, but your eyes may feel dry, red and uncomfortable. Learn how to prevent digital " /><meta itemprop="image" content="https://d31g6oeq0bzej7.cloudfront.net/Assets/image/webp/dd0f88a4-4672-4de3-b4bd-ea7da772dc92.webp" /><meta name="twitter:title" content="Computers, Digital Devices, and Eye Strain" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://d31g6oeq0bzej7.cloudfront.net/Assets/image/webp/dd0f88a4-4672-4de3-b4bd-ea7da772dc92.webp" /><meta name="twitter:site" content="American Academy of Ophthalmology" /><meta name="twitter:description" content="Staring at your computer screen, smartphone or other digital devices for long periods won’t cause permanent eye damage, but your eyes may feel dry, red and uncomfortable. Learn how to prevent digital " /><meta property="og:title" content="Computers, Digital Devices, and Eye Strain" /><meta property="og:type" content="article" /><meta property="og:url" content="https://www.aao.org/eye-health/tips-prevention/computer-usage" /><meta property="og:image" content="https://d31g6oeq0bzej7.cloudfront.net/Assets/image/jpeg/dd0f88a4-4672-4de3-b4bd-ea7da772dc92.jpg" /><meta property="og:description" content="Staring at your computer screen, smartphone or other digital devices for long periods won’t cause permanent eye damage, but your eyes may feel dry, red and uncomfortable. Learn how to prevent digital " /><meta property="og:site_name" content="American Academy of Ophthalmology" /><meta property="article:published_time" content="6/27/2024 12:15:00 PM" /><meta property="article:modified_time" content="3/5/2025 12:01:16 PM" /><meta property="fb:admins" content="" /><meta name="ContentId" content="36f2181c-468a-4198-8d95-e37b05c35ecd" /><meta name="ContentTitle" content="Computers, Digital Devices, and Eye Strain" /><meta name="ContentPostDate" content="Thu, 27 Jun 2024 12:15:00 GMT" /><meta name="ContentPostDateISO" content="2024-06-27" /><meta name="ContentDisplayName" content="Eye Health Content" /><meta name="ContentFolder" content="Content\AAO.org\Eye Health\EN\Tips-Prevention" /><meta name="ContentThumbnailUrl" content="https://d31g6oeq0bzej7.cloudfront.net/Assets/ResizeImages/image/webp/__thumbnail/dd0f88a4-4672-4de3-b4bd-ea7da772dc92.webp" /><meta name="taxonomy" content="Technology,Tips &amp; Prevention" /><meta name="taxonomyIds" content="8f5abdef-bdac-4cd1-bddf-a69fdf4b04fe,e57fc0f5-a49e-4017-af2a-f1fcf1644d78" /><!-- googleoff: index--><!-- googleoff: snippet--><meta name="ONESectionTitle" content="Tips &amp; Prevention" /><meta name="WT.cg_n" content="For Public &amp; Patients" /><meta name="WT.cg_s" content="Tips &amp; Prevention" /><meta name="WT.cg_n2" content="Tips &amp; Prevention" /><!-- googleon: snippet--><!-- googleon: index--><style type="text/css">
+	.ContentHeaderZone_0 { border-color:Black;border-width:1px;border-style:Solid; }
+	.NavZone_0 { border-color:Black;border-width:1px;border-style:Solid; }
+	.ContentZone_0 { border-color:Black;border-width:1px;border-style:Solid; }
+	.AdZone_0 { border-color:Black;border-width:1px;border-style:Solid; }
+	.ContentZoneBottomLeft_0 { border-color:Black;border-width:1px;border-style:Solid; }
+	.ContentZoneBottomRight_0 { border-color:Black;border-width:1px;border-style:Solid; }
+	.ContentFooterZone_0 { border-color:Black;border-width:1px;border-style:Solid; }
+	.TopAdZone_0 { border-color:Black;border-width:1px;border-style:Solid; }
+
+</style></head>
+    
+    <body id="htmlBody">
+                                <!-- Google Tag Manager (noscript) -->
+                                <noscript>
+                                    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T94L8X6"
+                                        height="0" width="0" style="display:none;visibility:hidden">
+                                    </iframe>
+                                </noscript>
+                                <!-- End Google Tag Manager (noscript) --> <!-- This must be the first element of the body tag, to render the GTM Tag-->
+        <a href="#contentZone" class="sr-only sr-only-focusable">
+            Skip to main content
+        </a>
+        <form method="post" action="./computer-usage" id="aspnetForm">
+<div class="aspNetHidden">
+<input type="hidden" name="__WPPS" id="__WPPS" value="s" />
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['aspnetForm'];
+if (!theForm) {
+    theForm = document.aspnetForm;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="https://ajax.aspnetcdn.com/ajax/4.6/1/WebForms.js" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+window.WebForm_PostBackOptions||document.write('<script type="text/javascript" src="/WebResource.axd?d=yIbOHQsqtFbGrsl1QnhwbyvC3TQHjOed6dwhnWmlOnqvrBGMGnqw2u0N8yF-kKNBvxehMoaNIS0hzZB4CdY327agtQU1&amp;t=639319387518729781"><\/script>');//]]>
+</script>
+
+
+<script type="text/javascript">
+//<![CDATA[
+document.addEventListener("DOMContentLoaded", function(event) { var xhr = new XMLHttpRequest();
+xhr.open("GET", "https://sisensesso.enforme.com/api/SSO/Logout", true);
+xhr.withCredentials = true;
+xhr.send();
+})//]]>
+</script>
+
+<script src="/ScriptResource.axd?d=5MWi-Bxb77IpQpm0CMeNjCc-qfpqj8BTYKKeZzn82dDLMsq8blu6hM6bkA1rhLQ4oHUEVpieGQbs-qbAmwop1QTV76OgaGEKLU3ZTjjbHH0SI4s00&amp;t=ffffffffdd783992" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+(window.Sys && Sys._Application && Sys.Observer)||document.write('<script type="text/javascript" src="/ScriptResource.axd?d=5MWi-Bxb77IpQpm0CMeNjCc-qfpqj8BTYKKeZzn82dDLMsq8blu6hM6bkA1rhLQ4oHUEVpieGQbs-qbAmwop1QTV76OgaGEKLU3ZTjjbHH0SI4s00&t=ffffffffdd783992"><\/script>');//]]>
+</script>
+
+<script src="/ScriptResource.axd?d=FOUElFqAmbQaaToU0dLcOKkG_tB61kndvH6yNKMa9uxhawMxP3CH8urS5C2sCGONbmVfSREztNd7fX7ErnENaMi8lyG15PfRkAqwqtlz1rQ6pUFO8o2anZVef8NFN_UDEWgEiA2&amp;t=ffffffffdd783992" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+(window.Sys && Sys.WebForms)||document.write('<script type="text/javascript" src="/ScriptResource.axd?d=FOUElFqAmbQaaToU0dLcOKkG_tB61kndvH6yNKMa9uxhawMxP3CH8urS5C2sCGONbmVfSREztNd7fX7ErnENaMi8lyG15PfRkAqwqtlz1rQ6pUFO8o2anZVef8NFN_UDEWgEiA2&t=ffffffffdd783992"><\/script>');//]]>
+</script>
+
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="F3031A1B" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+</div><!-- Cms Manager -->
+            
+
+            <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$ctl00$ctl00$ScriptManager', 'aspnetForm', [], [], [], 90, 'ctl00$ctl00$ctl00');
+//]]>
+</script>
+
+
+			
+            
+            
+
+            
+    
+    
+    
+
+
+
+            
+    <div id="page">
+	<div class="container" id="siteWideMessage">
+		<div class="n4m-layout-pageSpan">
+			<div id="fusion-exclude">
+            
+        </div>
+		</div>
+	</div><div class="container" id="n4m-topAdZone">
+		<div class="n4m-layout-pageSpan">
+			<div id="fusion-exclude">
+		    <div class="row">
+                <div class="col-lg-12">
+		            
+    <div id="TopAdZone" class="webPartZone empty">
+				<ul class="drop-zone" id="ctl00$ctl00$ctl00$ContentPlaceHolder$PortalLayout1$TopAdzonePlaceholder$TopAdZone">
+
+				</ul>
+			</div>
+
+                </div>
+            </div>
+		</div>
+		</div>
+	</div><div class="container" id="pageHeader">
+		<div class="n4m-layout-pageSpan">
+			
+            
+
+<link rel="preload" as="font" href="/Fonts/woff2/GothamSSm-Book_Web.woff2" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" as="font" href="/Fonts/woff2/GothamSSm-Bold_Web.woff2" type="font/woff2" crossorigin="anonymous">
+
+
+<script type='text/javascript'>
+    document.addEventListener('DOMContentLoaded', function () {
+        $(document).ready(function() {
+            var $findEyeMdDivs = $('.uber-findeyemd');
+
+            $findEyeMdDivs.each(function(i, element) {
+                var $div = $(element);
+
+                var $oldzip = $div.find('input.form-control');
+                var $zip = $oldzip.clone();
+                $oldzip.replaceWith( $zip);
+                
+                var $oldbtn = $div.find('button.btn-eyemd');
+                var $btn = $oldbtn.clone();
+                $oldbtn.replaceWith($btn);
+
+                var newClick = function() {
+                    window.zip = $zip[0];
+                    goFindAnEyeMd();
+                };
+
+                $btn.click(newClick);
+                $zip.keydown(function(event) {
+                    if (event.which == 13) {
+                        event.preventDefault();
+                        $btn.click();
+                    }
+                });
+            });
+            
+            
+        });
+    }, false);
+    
+</script>
+<div class="main-header container">
+
+    <div id="uberNav"><div id="divUberNavbarBody" class="uber-nav-body" style="display: none;">
+
+        <a href="#menu" id="ToggleMenu"><span></span>
+            <span id="spnError" style="display: none;"></span>
+        </a>
+        <nav id="menu"><ul>
+            <li>
+<li class="dashboard-wrapper"><a href="/dashboard" class="dashboard-menu-item my-dashboard"><img src="/image.axd?id=7470ffe3-8928-41fb-8437-f099dcaadeb9" /><span class="menu-item-label">My Dashboard</span> </a><a href="/my-education" class="dashboard-menu-item my-education"> <img src="/image.axd?id=4b1548f7-e914-423c-b13a-40a3d0535705" /> <span class="menu-item-label">My Education</span> </a><a href="https://secure.aao.org/aao/find-ophthalmologist" class="dashboard-menu-item my-education"> <img src="/image.axd?id=e80c87e8-3250-47c9-9c83-09a226bacccb" /> <span class="menu-item-label">Find an Ophthalmologist</span> </a></li>
+<li><a href="/">Home</a></li>
+<li><a href="/ophthalmologists">For Ophthalmologists</a></li>
+<li><a href="/practice-management">For Practice Management</a></li>
+<li><a href="/clinical-teams">For Clinical Teams</a></li>
+<li><a href="/eye-health">For Public &amp; Patients</a>
+<ul>
+<li><a href="/eye-health/a-z">Eye Health A-Z</a></li>
+<li><a href="/eye-health/symptoms-list">Symptoms</a></li>
+<li><a href="/eye-health/glasses-contacts-list">Glasses &amp; Contacts</a></li>
+<li><a href="/eye-health/tips-prevention-list">Tips &amp; Prevention</a></li>
+<li><a href="/eye-health/news-list">News</a></li>
+<li><a href="/eye-health/ask-ophthalmologist">Ask an Ophthalmologist</a></li>
+<li><a href="/eye-health/patient-stories">Patient Stories</a></li>
+<li><a href="/no-cost-eye-exams">No Cost Eye Exams</a></li>
+<li><a href="/eye-health/espanol">Espa&ntilde;ol</a>
+<ul>
+<li><a href="/salud-ocular/a-z">A - Z de Salud Ocular</a></li>
+<li><a href="/salud-ocular/sintomas-lista">S&iacute;ntomas</a></li>
+<li><a href="/salud-ocular/anteojos-lentes-de-contacto-lista">Anteojos y Lentes de Contacto</a></li>
+<li><a href="/salud-ocular/consejos-lista">Consejos y Prevenci&oacute;n</a></li>
+<li><a href="/salud-ocular/noticias-lista">Noticias</a></li>
+<li><a href="/salud-ocular/relatos-de-pacientes">Relatos de Pacientes</a></li>
+<li><a href="/salud-ocular/ex-menes-de-la-vista-sin-costo">Ex&aacute;menes de la vista sin costo</a></li>
+<li><a href="/salud-ocular/english">English</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</li>
+            </ul>
+            <div class="navbar-close-button" style="display: none;" aria-hidden="true">&times;</div>
+        </nav>
+ 
+</div>
+ </div>
+    <a id="ctl00_ctl00_ctl00_ContentPlaceHolder_PortalLayout1_ctl15_shoppingcart" class="view-cart" href="https://store.aao.org">
+        <div class="div-cart-label">Shop</div>
+        <div class="div-cart-badge"><span class="span-cart-badge-count">
+                  </span>
+            
+            </div>
+        <div class="div-svg-container"><img src="/Images/UI/cart_icn.png" /> </div>
+    </a>
+    <!--googleoff: index-->
+    <div id="headerLogo" class="n4m-loggedOut">
+        <a id="ctl00_ctl00_ctl00_ContentPlaceHolder_PortalLayout1_ctl15_HeaderLink" href="/"></a>
+    </div>
+
+    <div class="header-subbrand">
+        <a href="/about/who-we-are/overview" class="header-subbrand-link subbrand-about"></a>
+        <a href="/academy-forum" class="header-subbrand-link subbrand-academy-forum"></a>
+        <a href="/advocacy-overview" class="header-subbrand-link subbrand-advocacy"></a>
+        <a href="/annual-meeting" class="header-subbrand-link subbrand-annual-meeting"></a>
+        <a href="/clinical-education" class="header-subbrand-link subbrand-clinical-education"><span></span></a>
+        <a href="/eyecare-america" class="header-subbrand-link subbrand-eyecare-america"></a>
+        <a href="/eyenet" class="header-subbrand-link subbrand-eyenet"></a>
+        <a href="/eye-health" class="header-subbrand-link subbrand-eye-health"></a>
+        <a href="/salud-ocular" class="header-subbrand-link subbrand-salud-ocular"></a>
+        <a href="/foundation" class="header-subbrand-link subbrand-foundation"></a>
+        <a href="/membership" class="header-subbrand-link subbrand-membership"></a>
+        <a href="/museum-of-the-eye" class="header-subbrand-link subbrand-museum-of-the-eye"></a>
+        <a href="/practice-management" class="header-subbrand-link subbrand-practice-management"></a>
+        <a href="/senior-ophthalmologists" class="header-subbrand-link subbrand-senior-ophthalmologists"></a>
+        <a href="/young-ophthalmologists" class="header-subbrand-link subbrand-young-ophthalmologists"></a>
+        <a href="/international" class="header-subbrand-link subbrand-international-ophthalmologists"></a>
+        <a href="/iris-registry" class="header-subbrand-link subbrand-iris-registry"></a>
+        <a href="/test-page" class="header-subbrand-link subbrand-volunteer-registry"></a>
+        <a href="/clinical-team" class="header-subbrand-link subbrand-aaop-clinical"></a>
+    </div>
+
+    <div id="ctl00_ctl00_ctl00_ContentPlaceHolder_PortalLayout1_ctl15_loginStatus" style="float:right">
+        
+   	    
+	    
+
+<link rel="preload" as="font" href="/Fonts/woff2/GothamSSm-Book_Web.woff2" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" as="font" href="/Fonts/woff2/GothamSSm-Bold_Web.woff2" type="font/woff2" crossorigin="anonymous">
+
+<div class="login-status">
+    
+</div>
+<a href="https://secure.aao.org/aao/Login?returnUrl=https%3a%2f%2fwww.aao.org%2feye-health%2ftips-prevention%2fcomputer-usage" id="loginLink" class="icon_login">Log In</a>
+
+
+
+<a id="hlProfileLink" class="profileLink" href="https://secure.aao.org/aao/CreateAccount?TabId=191?ReturnUrl=%2feye-health%2ftips-prevention%2fcomputer-usage">Create an Account</a>
+        
+    </div>
+
+    <div class="header-memeberdirectory"><a class="header-btn-memeberdirectory" href="https://secure.aao.org/aao/find-ophthalmologist">
+        <span class="header-icn-memeberdirectory"></span><span class="memeberdirectory-text"></span></a></div>
+    
+    
+<style type="text/css">
+
+/* Autocomplete
+----------------------------------*/
+.ui-autocomplete {
+    position: absolute;
+    cursor: default;
+    z-index: 999999;
+}
+
+/* workarounds */
+* html .ui-autocomplete {
+    width: 1px;
+}
+/* without this, the menu expands to 100% in IE6 */
+
+/* Menu
+----------------------------------*/
+.ui-menu {
+    list-style: none;
+    padding: 2px;
+    margin: 0;
+    display: block;
+    outline: none;
+    background-color: #ffffff;
+    border: solid 1px black;
+}
+
+.ui-menu .ui-menu {
+    margin-top: -3px;
+    position: absolute;
+}
+
+.ui-menu .ui-menu-item {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.ui-menu .ui-menu-item .ui-state-hover {
+    background-color: #e6e6e6;
+}
+
+.ui-menu .ui-menu-item .ui-state-focus {
+    background-color: #e6e6e6;
+}
+
+.ui-menu .ui-menu-divider {
+    margin: 5px -2px 5px -2px;
+    height: 0;
+    font-size: 0;
+    line-height: 0;
+    border-width: 1px 0 0 0;
+}
+
+.ui-menu .ui-menu-item a {
+    text-decoration: none;
+    display: block;
+    padding: 2px .4em;
+    line-height: 1.5;
+    min-height: 0; /* support: IE7 */
+    font-weight: normal;
+    /*z-index: 300000;*/ /* Disabling to help touchscreen response */
+}
+
+.ui-menu .ui-menu-item a.ui-state-focus,
+.ui-menu .ui-menu-item a.ui-state-active {
+    font-weight: normal;
+    margin: -1px;
+}
+
+.onTop {
+    z-index: 970000;
+}
+</style>
+
+<div id="ctl00_ctl00_ctl00_ContentPlaceHolder_PortalLayout1_ctl15_SearchBox1_searchBoxContainer" class="header-search ">
+				
+    
+    <span id="ctl00_ctl00_ctl00_ContentPlaceHolder_PortalLayout1_ctl15_SearchBox1_lblTop"></span>
+    <div class="input-group">
+        <input id="searchQuery" type="text" search="searchbox" class="form-control span3" placeholder="Search">
+        <span class="input-group-btn">
+            <a id="searchButton" class="btn btn-primary" search="searchbutton" href="javascript:void(0);"><span class="icn-search"></span></a>
+        </span>
+    </div>
+    
+    <span id="ctl00_ctl00_ctl00_ContentPlaceHolder_PortalLayout1_ctl15_SearchBox1_lblBottom"></span>
+
+			</div>
+
+   
+    <!--googleon: index-->
+
+</div>
+    
+<div id="uberNavigation">
+    <div class="container">
+  
+        <ul class="ubernav-list ubernav-lg">
+            <li class="opthalmologistsNav">
+                <a href="/ophthalmologists">For Ophthalmologists</a>	
+            </li>
+             <li class="practiveManagementNav">
+                <a href="/practice-management">For Practice Management</a>
+            </li>
+            <li class="clinicalteamsNav">
+                <a href="/clinical-teams">For Clinical Teams</a>
+            </li>
+            <li class="publicpatientsNav">
+                <a href="/public-patients">For Public &amp; Patients</a>
+            </li>
+            <li class="advocacyNav">
+                <a href="/advocacy">Advocacy</a>
+            </li>
+        </ul>      
+
+    </div>
+</div>
+
+<div class="static-menu">
+    <ul>
+        <li><a href="/about">About</a></li>
+        <li><a href="/foundation">Foundation</a></li>
+        <li><a href="/museum-of-the-eye">Museum of the Eye&reg;</a></li>
+    </ul>
+</div>
+
+        
+		</div>
+	</div><div class="container" id="topNav">
+		<div class="n4m-layout-pageSpan">
+			
+            <div id="fusion-exclude"><div class="nocontent">
+				<div class="navbar navbar-expand-lg navbar-light mega-menu">
+					
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#n4m-mega-menu-top-nav">
+                <span class="navbar-toggler-icon"></span>
+              </button><div id="n4m-mega-menu-top-nav" class="navbar-collapse collapse custom-responsive-header-tabs">
+						<div role="navigation" class="navbar-nav-wrapper">
+							<ul class="navbar-nav">
+								<li class="first"><a href="/eye-health/a-z">Eye Health A-Z</a></li><li><a href="/eye-health/symptoms-list">Symptoms</a></li><li><a href="/eye-health/glasses-contacts-list">Glasses & Contacts</a></li><li class="active"><a href="/eye-health/tips-prevention-list">Tips & Prevention</a></li><li><a href="/eye-health/news-list">News</a></li><li><a href="/eye-health/ask-ophthalmologist">Ask an Ophthalmologist</a></li><li><a href="/eye-health/patient-stories">Patient Stories</a></li><li><a href="/no-cost-eye-exams">No-Cost Eye Exams</a></li><li class="last"><a href="/eye-health/espanol">Español</a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div></div>
+        
+		</div>
+	</div><div class="container" id="pageContent">
+		<div class="n4m-layout-pageSpan">
+			<div class="container" id="topZone">
+				
+            <div class="row">
+                <div class="col-lg-12">
+                    
+    <div id="ContentHeaderZone" class="webPartZone">
+					<ul class="drop-zone" id="ctl00$ctl00$ctl00$ContentPlaceHolder$PortalLayout1$ContentHeader$ContentHeaderZone">
+						<li id="wp536746760" zoneIndex="0" class="webPart"><div id="fusion-exclude"><div class="webPart_chrome_body nocontent">
+							<div class="webPart_content">
+								<div class="webpart_content_body">
+									
+
+<div class="breadcrumb-container" >
+
+        <ul class="breadcrumb">        
+    
+        <li id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp536746760_wp1014704383_breadcrumbRepeater_ctl01_breadcrumbItem" class="breadcrumbItem-0 ">
+            <a id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp536746760_wp1014704383_breadcrumbRepeater_ctl01_breadcrumbLink" href="/public-patients">For Public & Patients</a>
+            
+            <span id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp536746760_wp1014704383_breadcrumbRepeater_ctl01_dividerLabel" class="divider">/</span>
+        </li>    
+    
+        <li id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp536746760_wp1014704383_breadcrumbRepeater_ctl02_breadcrumbItem" class="breadcrumbItem-1 ">
+            <a id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp536746760_wp1014704383_breadcrumbRepeater_ctl02_breadcrumbLink" href="/eye-health/tips-prevention-list">Tips & Prevention</a>
+            
+            
+        </li>    
+    
+        </ul>        
+    
+
+
+ </div>
+								</div>
+							</div>
+						</div></div></li>
+					</ul>
+				</div>
+
+                </div>
+            </div>
+        
+			</div><div class="threeColumnWrapper">
+				<div class="container" id="bannerZone">
+					
+            
+        
+				</div><div class="container" id="navZone">
+
+				</div><div class="contentZone" id="contentZone">
+					
+             <div class="row">
+                <div class="col-lg-9 col-md-9">
+                    <div class="row">
+                        <div class="col-lg-3 col-md-3">
+                            
+    
+    <div id="NavZone" class="webPartZone">
+						<ul class="drop-zone" id="ctl00$ctl00$ctl00$ContentPlaceHolder$PortalLayout1$LeftNavZone$NavZone">
+							<li id="wp1807694808" zoneIndex="0" class="webPart"><div id="fusion-exclude"><div class="webPart_chrome_body nocontent">
+								<div class="webPart_content">
+									<div class="webpart_content_body">
+										
+<div id="MultiPageNavigation">
+    <div id="divTitle" class="title">
+            Young Adults
+    </div>
+
+    <a href="javascript:void(0)" id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp1807694808_wp21452085_toggleButton" data-target=".contentNav" data-toggle="collapse" class="btn btn-secondary btn-block btn-multi-toggle">Sections</a>
+     
+    
+            <ul class="nav contentNav collapse">
+        
+            <li id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp1807694808_wp21452085_repSmartDocListing_ctl01_liLink">
+                <a id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp1807694808_wp21452085_repSmartDocListing_ctl01_hlsmartDoc" href="/eye-health/tips-prevention/young-adults">Eye Health Information for Adults Under 40</a>
+            </li>
+        
+            <li id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp1807694808_wp21452085_repSmartDocListing_ctl02_liLink">
+                <a id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp1807694808_wp21452085_repSmartDocListing_ctl02_hlsmartDoc" href="/eye-health/tips-prevention/healthy-lifestyle-now-good-vision-later">11 Things Gen-Z and Millennials Can Do Now to Avoid Blindness Later</a>
+            </li>
+        
+            <li id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp1807694808_wp21452085_repSmartDocListing_ctl03_liLink">
+                <a id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp1807694808_wp21452085_repSmartDocListing_ctl03_hlsmartDoc" href="/eye-health/tips-prevention/say-bye-to-dry-eye">How to Say Bye to Dry Eye</a>
+            </li>
+        
+            <li id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp1807694808_wp21452085_repSmartDocListing_ctl04_liLink" class="selected">
+                <a id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp1807694808_wp21452085_repSmartDocListing_ctl04_hlsmartDoc" href="/eye-health/tips-prevention/computer-usage">Computers, Digital Devices, and Eye Strain</a>
+            </li>
+        
+            <li id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp1807694808_wp21452085_repSmartDocListing_ctl05_liLink">
+                <a id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp1807694808_wp21452085_repSmartDocListing_ctl05_hlsmartDoc" href="/eye-health/tips-prevention/eye-makeup">How To Use Cosmetics Safely Around Your Eyes</a>
+            </li>
+        
+            <li id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp1807694808_wp21452085_repSmartDocListing_ctl06_liLink">
+                <a id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp1807694808_wp21452085_repSmartDocListing_ctl06_hlsmartDoc" href="/eye-health/tips-prevention/5-facts-about-diabetes-your-eyes">Surprising Facts About Diabetes and Your Eyes</a>
+            </li>
+        
+            <li id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp1807694808_wp21452085_repSmartDocListing_ctl07_liLink">
+                <a id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp1807694808_wp21452085_repSmartDocListing_ctl07_hlsmartDoc" href="/eye-health/tips-prevention/eye-health-tips-college-students">Eye Health Tips for College Students</a>
+            </li>
+        
+            <li id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp1807694808_wp21452085_repSmartDocListing_ctl08_liLink">
+                <a id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp1807694808_wp21452085_repSmartDocListing_ctl08_hlsmartDoc" href="/eye-health/tips-prevention/first-aid-eye-scratches">First Aid Guide: How to Heal a Scratched Eye</a>
+            </li>
+        
+            </ul>
+        
+</div>
+
+									</div>
+								</div>
+							</div></div></li>
+						</ul>
+					</div>
+
+                        </div>
+                        <div class="col-lg-9 col-md-9">
+                            
+    <div id="ContentZone" class="webPartZone">
+						<ul class="drop-zone" id="ctl00$ctl00$ctl00$ContentPlaceHolder$PortalLayout1$ContentZone$ContentZone">
+							<li id="wp353080911" zoneIndex="0" class="webPart"><div class="webPart_chrome_body">
+								<div class="webPart_content">
+									<div class="webpart_content_body">
+										<div class="cms_Chrome">
+											<div class="cms_content">
+												<div id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp353080911_ctl01_ctl00_pnlStandardWrapper" class="standard cms_content" itemscope="" itemtype="http://schema.org/ScholarlyArticle">
+													
+    <div class="featured-image featured-video">
+        <a id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp353080911_ctl01_ctl00_lnkThumbnailHyper" title="Woman showing feelings of stress and frustration."><img title="Woman showing feelings of stress and frustration." src="https://d31g6oeq0bzej7.cloudfront.net/Assets/image/webp/dd0f88a4-4672-4de3-b4bd-ea7da772dc92.webp" alt="Woman showing feelings of stress and frustration." /></a>
+        
+    </div>
+    
+    <div class="title">
+        <h1 itemprop="name">
+            Computers, Digital Devices, and Eye Strain
+        </h1>
+    </div>
+    <div class="content-detail-language-switcher">
+        <div id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp353080911_ctl01_ctl00_divAlternateLanguage">
+    <div id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp353080911_ctl01_ctl00_userDiv">
+        <div>
+            Leer en Español:
+        </div>
+        <div>
+            <a id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp353080911_ctl01_ctl00_hlAlternateLink" href="/salud-ocular/consejos/uso-de-la-computadora-y-la-fatiga-visual">Las computadoras, los dispositivos digitales y la fatiga ocular</a>
+        </div>
+    </div>
+    
+            </div>
+</div>
+    <div>
+        <div id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp353080911_ctl01_ctl00_spanAuthor" class="Author">
+            
+        </div>
+        <div id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp353080911_ctl01_ctl00_spanReviewer" class="Reviewer">
+            Reviewed By <a href="/biography/2503551e-9bc3-4b90-9337-07736728bc94" class="reviewer" target="_self">James M Huffman, MD</a>
+        </div>
+        <div id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp353080911_ctl01_ctl00_spanEditor" class="Editor">
+            Edited By <a href="/biography/272fced2-36d7-470a-b14a-0dcb2cee253b" class="Editor" itemprop="Editor" target="_self">David Turbert</a>
+        </div>
+        <div class="date" style="font-weight: bold">
+            Published Jun. 27, 2024
+        </div>
+        <div class="date" style="font-weight: bold">
+            
+        </div>
+    </div>
+    <div class="body-content">
+        <p><p>You may have heard that looking at a computer, smartphone, or other digital screen for long periods of time will <a href="/eye-health/tips-prevention/tips-to-keep-perfect-vision-2020">permanently damage your eyes</a>. Thankfully, this is not true. Neither are the old adages about &ldquo;ruining your eyes&rdquo; from watching too much television or <a href="/eye-health/tips-prevention/apple-time-daylight-screen-distance-myopia-strain">sitting too close to the TV</a>. However, it is true that your eyes may feel uncomfortable if you stare at your screen too long.</p>
+<p>Digital<a href="/eye-health/diseases/what-is-eye-strain"> eye strain</a> affects people of all ages. If you spend hours a day using digital devices, you might notice your vision <a href="/eye-health/symptoms/blurriness-2">blurs</a>, and your eyes feel achy and uncomfortable. You may also find your eyes become <a href="/eye-health/diseases/what-is-dry-eye">dry</a>, and will tear or sting. This eye strain is no different from the symptoms you may have when reading, writing, or doing &ldquo;close work&rdquo; like sewing for long stretches of time.</p>
+<p>We are not likely to cut back on cell phone and computer use any time soon. So what can we do about the related eye strain? Here are some tips to relieve your eyes.</p>
+<h3>1. Blink!</h3>
+<p>Humans normally blink about 15 times in one minute. However, studies show that we only blink about 5 to 7 times in a minute while using computers and other digital screen devices. Blinking is the eye&rsquo;s way of getting the moisture it needs on its surface.</p>
+<p>Make a conscious effort to blink as often as possible. This keeps the surface of your eyes from drying out. You might even want to put a sticky note on your computer screen reminding you to blink often!</p>
+<h3>2. Lube &lsquo;Em Up</h3>
+<p>Use&nbsp;<a href="/eye-health/treatments/lubricating-eye-drops">artificial tears</a> to refresh your eyes when they feel dry. If you are often in a dry, warm room, consider using a humidifier to add moisture to the air.</p>
+<h3>3. Look Up and Away</h3>
+<p>Remember to give your eyes a break occasionally. Make it a habit to look up from the screen and look at an object in the distance for a bit.</p>
+<h3>4. Use Computer Eyeglasses</h3>
+<p>If you work on a computer for many hours at a time, might find that using computer eyeglasses reduces eye strain. These&nbsp;<a href="/eye-health/glasses-contacts/glasses">prescription glasses</a> allow you to focus your eyes specifically at computer screen distance (intermediate distance, which is about 20-26 inches away from your face). Some of these glasses have multifocal lenses to help you quickly shift your focus between close, intermediate and far distances. Be aware that&nbsp;computer glasses for reducing <a href="/eye-health/diseases/what-is-eye-strain">eye strain</a> are not the same as <a href="/eye-health/tips-prevention/are-computer-glasses-worth-it">&ldquo;blue light blocking&rdquo; glasses</a>.</p>
+<h3>5. Adjust Brightness and Contrast</h3>
+<p>If your screen glows brighter than your surroundings, your eyes have to work harder to see. Adjust your screen brightness to match the level of light around you. Also, try increasing the contrast on your screen to reduce eye strain.</p>
+<h3>6. Reduce the Glare</h3>
+<p>The screens on today&rsquo;s digital devices often have a lot of glare. Try using a matte screen filter to cut glare. Check with your computer store or cell phone store to see what they can provide.</p>
+<h3>7. Adjust Your Position at the Computer</h3>
+<p>When using a computer, you should be sitting about 25 inches (right about at arm's length) from the screen. Also, position the screen so your eye gazes slightly downward, not straight ahead or up.</p>
+<h2>Contact Lens Users and Digital Devices</h2>
+<p>People who wear&nbsp;<a href="/eye-health/glasses-contacts/contact-lens-102">contact lenses</a> and use digital devices for long periods of time may find dry eye to be an ongoing problem. Some tips:&nbsp;</p>
+<ul>
+<li>Give your eyes a break by wearing your glasses instead.</li>
+<li>Don&rsquo;t sleep in your contact lenses, even if they are labeled &ldquo;extended wear.&rdquo;</li>
+<li>Always use <a href="/eye-health/glasses-contacts/contact-lens-care">good contact lens cleaning practices</a>.</li>
+</ul>
+<p>If your eyes are consistently red, blurry or watery, or they become sensitive to light or painful, see your ophthalmologist.</p>
+<h2>Is Virtual Reality (VR) Bad for Your Eyes?</h2>
+<p>Do you find watching 3-D movies makes your eyes uncomfortable? Or do you experience headaches or feel dizzy when gaming using a <a href="https://www.aao.org/eye-health/tips-prevention/are-virtual-reality-headsets-safe-eyes">virtual reality (VR) headset</a>? You may have a problem with focusing or <a href="/eye-health/anatomy/depth-perception">depth perception</a>.</p>
+<p>Augmented reality (AR) and VR headsets work the same way 3-D eyeglasses and movie screens do&mdash;by showing different images to each eye to create the illusion of depth. This works because this is how we see objects at different distances in real life. Those objects appear in slightly different places in each eye&rsquo;s field of vision.</p>
+<p>In real life or when using these technologies, our eyes track an object that&rsquo;s coming closer to us by turning inward toward the nose. Our eyes naturally focus closer as an object moves closer. However, with a VR headset or 3-D movie, the screen itself isn&rsquo;t moving any closer, so our eyes have to focus back out to see clearly. That back-and-forth focusing effort strains your eyes. People who find these devices very hard to watch probably have some trouble getting their eyes to <a href="/eye-health/tips-prevention/vision-training-not-proven-to-make-vision-sharper">converge</a> properly in real life.</p></p>    
+    </div>
+
+    
+
+												</div><div class='prevnext'><div> <a  class='inner-left content-detail-prev-link' href=/eye-health/tips-prevention/say-bye-to-dry-eye><h4>Previous</h4><p>How to Say Bye to Dry Eye</p></a><a  class='inner-right content-detail-next-link'  href=/eye-health/tips-prevention/eye-makeup><h4>Next</h4><p>How To Use Cosmetics Safely Around Your Eyes</p></a></div></div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div></li>
+						</ul>
+					</div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3">
+                    
+    <div id="AdZone" class="webPartZone">
+						<ul class="drop-zone" id="ctl00$ctl00$ctl00$ContentPlaceHolder$PortalLayout1$SideBarZone$AdZone">
+							<li id="wp1821428965" zoneIndex="0" class="webPart"><div id="fusion-exclude"><div class="webPart_chrome_body nocontent">
+								<div class="webPart_content">
+									<div class="webpart_content_body">
+										
+
+
+<div class="findeyemd" id="findeyemd">
+    <div class="findeyemd-title">
+        <div class="webpart-header">
+            Find an Ophthalmologist</div>
+    </div>
+    <div class="findeyemd-body">
+		<div>
+            <div class="input-group">
+                <input type="text" class="form-control" id="findeyemd-input" placeholder="Enter ZIP Code">
+				<span class="input-group-btn">
+					<button class="btn btn-eyemd" id="findeyemd-btn" type="button">Search</button>
+				</span>
+            </div>
+        </div>
+        <div class="advanced">
+            <a id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp1821428965_wp1901646989_lnkFindAnEyeMd" href="https://secure.aao.org/aao/find-ophthalmologist">Advanced Search</a>
+            <p style="font-size: 12px;">Learn about an <a href="https://www.aao.org/eye-health/tips-prevention/what-is-ophthalmologist">ophthalmologist's</a> role in eye care.</p>
+        </div>
+    </div>
+</div>
+
+									</div>
+								</div>
+							</div></div></li><li id="wp811394636" zoneIndex="1" class="webPart"><div id="fusion-exclude"><div class="webPart_chrome_body nocontent">
+								<div class="webPart_content">
+									<div class="webpart_content_body">
+										<div id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp811394636_wp2139516306_askeyemd" class="askeyemd">
+											
+    <div class="webpart-header">Ask an Ophthalmologist</div>
+    <div class="askeyemd-body">
+        <p id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp811394636_wp2139516306_lblDescriptionText"></p>
+        <div class="input-group">
+            <input id="searchQuery" type="text" class="form-control" placeholder="Search questions">
+            <div class="input-group-append">
+                <a id="searchButton" class="btn btn-eyemd" href="javascript:void(0);">
+                    <span class="glyphicon glyphicon-search" aria-hidden="true"></span>
+                </a>
+            </div>
+        </div>
+        <div class="seeall" style="">
+            <a id="ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp811394636_wp2139516306_hlSeeAllLink" href="/eye-health/ask-ophthalmologist/categories">Browse Answers</a>
+            <p>Learn about an <a href="https://www.aao.org/eye-health/tips-prevention/what-is-ophthalmologist">ophthalmologist's</a> role in eye care.</p>
+        </div>
+    </div>
+
+										</div>
+									</div>
+								</div>
+							</div></div></li><li id="wp1213070391" zoneIndex="3" class="webPart"><div id="fusion-exclude"><div class="webPart_chrome_body nocontent">
+								<div class="webPart_content remove-card">
+									<div class="webpart_content_body">
+										<div class="cms_Chrome">
+											<div class="cms_content">
+												<div class='cmsHTMLSnippet'><p><a href="/eyecare-america"><img src="/image.axd?id=f0cadccb-b7ad-4477-b284-3adb37eb32e2&amp;t=637490865595170000" title="4976-eca-site-ad-f-300x250-20210202.png" /></a></p></div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div></div></li>
+						</ul>
+					</div>
+
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 col-md-6">
+                    
+    <div id="ContentZoneBottomLeft" class="webPartZone empty">
+						<ul class="drop-zone" id="ctl00$ctl00$ctl00$ContentPlaceHolder$PortalLayout1$ContentZoneBottomLeft$ContentZoneBottomLeft">
+
+						</ul>
+					</div>
+
+                </div>
+                <div class="col-lg-6 col-md-6">
+                    
+    <div id="ContentZoneBottomRight" class="webPartZone empty">
+						<ul class="drop-zone" id="ctl00$ctl00$ctl00$ContentPlaceHolder$PortalLayout1$ContentZoneBottomRight$ContentZoneBottomRight">
+
+						</ul>
+					</div>
+
+                </div>
+            </div>
+        
+				</div><div class="container" id="sidebarZone">
+
+				</div><div class="clear">
+
+				</div>
+			</div><div class="container" id="bottomZone">
+				
+            <div class="row">
+                <div class="col-lg-12">
+                    
+    <div id="ContentFooterZone" class="webPartZone empty">
+					<ul class="drop-zone" id="ctl00$ctl00$ctl00$ContentPlaceHolder$PortalLayout1$ContentFooter$ContentFooterZone">
+
+					</ul>
+				</div>
+
+                </div>
+            </div>
+        
+			</div>
+		</div>
+	</div><div class="container" id="pageFooter">
+		<div class="n4m-layout-pageSpan">
+			
+            <div class="row">
+                <div class="col-lg-12">
+                    
+
+
+<!--googleoff: index-->
+
+<p style="text-align: center;">All content on the Academy&rsquo;s website is protected by copyright law and the&nbsp;<a href="https://www.aao.org/terms-of-service">Terms of Service</a>. This content may not be reproduced, copied, or put into any artificial intelligence program, including large language and generative AI models, without&nbsp;<a href="mailto:permissions@aao.org">permission</a> from the Academy.</p>
+<div class="footer-wrapper">
+<div class="footer-content">
+<div class="row">
+<div class="col-md-5">
+<div class="column-links">
+<div class="footer-tagline">&nbsp;</div>
+<div class="row">
+<div class="col-md-6">
+<ul class="list-unstyled">
+<li><a href="/contact">Contact Us</a></li>
+<li><a href="/about">About the Academy</a></li>
+<li><a href="/jobs">Jobs at the Academy</a></li>
+<li><a href="/about/financial-relationships">Financial Relationships with Industry</a></li>
+<li><a href="/terms-of-service#med">Medical Disclaimer</a></li>
+<li><a href="/privacy-policy">Privacy Policy</a></li>
+<li><a href="/privacy-policy#consumer">Consumer Health Data Privacy Policy</a></li>
+</ul>
+</div>
+<div class="col-md-6">
+<ul class="list-unstyled">
+<li><a href="/cookie-policy">Cookie Policy</a></li>
+<li><a href="/terms-of-service">Terms of Service</a></li>
+<li><a href="/statement-on-artificial-intelligence">Statement on Artificial Intelligence</a></li>
+<li><a href="/help">Help</a></li>
+<li><a href="/advertising-policies">For Advertisers</a></li>
+<li><a href="/newsroom">For Media</a></li>
+<li><a href="https://secure.aao.org/my/choice/job-center">Ophthalmology Job Center</a></li>
+<li><a href="/openevidence">OpenEvidence Partnership</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-3">
+<div class="column-sites">
+<h3>OUR SITES</h3>
+<ul class="list-unstyled">
+<li><a href="http://eyewiki.org">EyeWiki</a></li>
+</ul>
+</div>
+</div>
+<div class="col-md-4">
+<div class="column-follow">
+<h3>FOLLOW THE ACADEMY</h3>
+<p class="text-muted" style="margin-bottom: 5px;">Medical Professionals</p>
+<ul class="social-nav">
+<li><a title="Facebook" href="http://www.facebook.com/American-Academy-of-Ophthalmology"><img class="social-icn" src="/image.axd?id=86c8d136-be57-4653-b3f6-e94634170d9e" alt="Facebook"></a></li>
+<li><a title="Twitter" href="http://twitter.com/aao_ophth"><img class="social-icn" src="/image.axd?id=809d1c34-79dc-4a4e-86fe-a91aaa2069cb" alt="Twitter"></a></li>
+<li><a title="LinkedIn" href="http://www.linkedin.com/company/american-academy-of-ophthalmology"><img class="social-icn" src="/image.axd?id=e8be543b-34bd-4152-b2a2-3495f802eb94" alt="LinkedIn"></a></li>
+<li><a title="YouTube" href="/youtube-pro"><img class="social-icn" src="/image.axd?id=ca79f0a8-258a-4f72-aa45-a93211ce5c14" alt="YouTube"></a></li>
+</ul>
+<p class="text-muted" style="margin-bottom: 5px;">Public &amp; Patients</p>
+<ul class="social-nav">
+<li><a title="Facebook" href="https://www.facebook.com/AcademyEyeSmart/"><img class="social-icn" src="/image.axd?id=86c8d136-be57-4653-b3f6-e94634170d9e" alt="Facebook"></a></li>
+<li><a title="Twitter" href="https://twitter.com/AcademyEyeSmart"><img class="social-icn" src="/image.axd?id=809d1c34-79dc-4a4e-86fe-a91aaa2069cb" alt="Twitter"></a></li>
+<li><a title="Instagram" href="https://www.instagram.com/aaoeye/"><img class="social-icn" src="/image.axd?Id=402e83e8-1bf0-45e1-9e42-87f1a211e8e7" alt="Instagram"></a></li>
+<li><a title="YouTube" href="/youtube-public"><img class="social-icn" src="/image.axd?id=ca79f0a8-258a-4f72-aa45-a93211ce5c14" alt="YouTube"></a></li>
+</ul>
+<p class="text-muted" style="margin-bottom: 5px;">Museum of the Eye</p>
+<ul class="social-nav">
+<li><a title="Facebook" href="https://www.facebook.com/Truhlsen-Marmor-Museum-of-Eye-106294080874158/"><img class="social-icn" src="/image.axd?id=86c8d136-be57-4653-b3f6-e94634170d9e" alt="Facebook"></a></li>
+<li><a title="Twitter" href="https://twitter.com/museumoftheeye"><img class="social-icn" src="/image.axd?id=809d1c34-79dc-4a4e-86fe-a91aaa2069cb" alt="Twitter"></a></li>
+<li><a title="Instagram" href="https://www.instagram.com/museumoftheeye/"><img class="social-icn" src="/image.axd?Id=402e83e8-1bf0-45e1-9e42-87f1a211e8e7" alt="Instagram"></a></li>
+<li><a title="YouTube" href="https://www.youtube.com/channel/UCUUVWoeqxTJx20yUQWA2NwA"><img class="social-icn" src="/image.axd?id=ca79f0a8-258a-4f72-aa45-a93211ce5c14" alt="YouTube"></a></li>
+<li><a title="Trip Advisor" href="https://www.tripadvisor.com/Attraction_Review-g60713-d9715178-Reviews-Truhlsen_Marmor_Museum_of_the_Eye-San_Francisco_California.html"><img class="social-icn" src="/image.axd?Id=885aecc1-0ae3-42ab-bedf-ddcce3082e4f" alt="Trip Advisor"></a></li>
+<li><a title="Yelp" href="https://www.yelp.com/biz/museum-of-the-eye-san-francisco"><img class="social-icn" src="/image.axd?Id=206ee01a-7e03-4ce3-8a33-f2db6dd2a0d1" alt="Yelp"></a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="copyright">&copy; American Academy of Ophthalmology 2026</div>
+</div>
+</div>
+<p></p>
+<!-- AI message script 
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // Function to check if the AdZone div exists
+    function checkAdZone() {
+        var adZone = document.getElementById("AdZone");
+        if (adZone) {
+            // Create the new HTML content
+            var newContent = document.createElement("div");
+            newContent.className = "webPart_content";
+            newContent.innerHTML = '<div class="cmsHTMLSnippet"><p>All content on the Academy\'s website is protected by copyright law and the <a href="/terms-of-service">Terms of Service</a>. This content may not be reproduced, copied, or put into any artificial intelligence program, including large language and generative AI models, without <a href="mailto:permissions@aao.org">permission</a> from the Academy.</p></div>';
+
+            // Insert the new content as the first child of the AdZone div
+            adZone.insertBefore(newContent, adZone.firstChild);
+        }
+    }
+
+    // Call the function initially
+    checkAdZone();
+});
+
+</script>--><!-- Accessibility Code for "www.aao.org" -->
+<p>
+<script> window.interdeal = { "sitekey": "7088deffc9b05e94dc5073a60365b86f", "Position": "Right", "Menulang": "EN", "domains": { "js": "https://cdn.equalweb.com/", "acc": "https://access.equalweb.com/" }, "btnStyle": { "vPosition": [ "80%", null ], "scale": [ "0.8", "0.8" ], "color": { "main": "#5663eb" }, "icon": { "type": 7, "shape": "semicircle", "outline": false } } }; (function(doc, head, body){ var coreCall = doc.createElement('script'); coreCall.src = 'https://cdn.equalweb.com/core/3.0.0/accessibility.js'; coreCall.defer = true; coreCall.integrity = 'sha512-Z/Fp/le5EMHTTNnZV1RBa6aoSrTkOjXLSdL6nHqG8c70vKlDKjeuUCs7l5Nxt66oSkEnlcZAX6gUUNqjhN9Hew=='; coreCall.crossOrigin = 'anonymous'; coreCall.setAttribute('data-cfasync', true ); body? body.appendChild(coreCall) : head.appendChild(coreCall); })(document, document.head, document.body); </script>
+</p>
+
+<!--googleon: index-->
+
+
+
+
+
+<div class="be-ix-link-block">
+    <div class="be-related-link-container"><div class="be-label">Also of Interest</div><ul class="be-list"><li class="be-list-item"><a class="be-related-link" href="https://www.aao.org/eye-health/tips-prevention/sun">The Sun, UV Light and Your Eyes</a></li><li class="be-list-item"><a class="be-related-link" href="https://www.aao.org/eye-health/tips-prevention/should-you-use-night-mode-to-reduce-blue-light">Should You Use Night Mode to Reduce Blue Light?</a></li><li class="be-list-item"><a class="be-related-link" href="https://www.aao.org/eye-health/treatments/lasik">Laser Eye Surgery</a></li></ul></div>
+
+<!-- be_ixf, bodystr, body_1 -->
+
+</div>
+
+
+
+
+
+                </div>
+            </div>
+        
+		</div>
+	</div><div class="container" id="stickyMessage">
+		<div class="n4m-layout-pageSpan">
+			<div id="fusion-exclude">
+            
+        </div>
+		</div>
+	</div><div class="container" id="impersonateView">
+		<div class="n4m-layout-pageSpan">
+			<div id="fusion-exclude">
+            
+        </div>
+		</div>
+	</div>
+</div>
+    
+
+        
+
+<script type="text/javascript">
+//<![CDATA[
+var __wpmExportWarning='This Web Part Page has been personalized. As a result, one or more Web Part properties may contain confidential information. Make sure the properties contain information that is safe for others to read. After exporting this Web Part, view properties in the Web Part description file (.WebPart) by using a text editor such as Microsoft Notepad.';var __wpmCloseProviderWarning='You are about to close this Web Part.  It is currently providing data to other Web Parts, and these connections will be deleted if this Web Part is closed.  To close this Web Part, click OK.  To keep this Web Part, click Cancel.';var __wpmDeleteWarning='You are about to permanently delete this Web Part.  Are you sure you want to do this?  To delete this Web Part, click OK.  To keep this Web Part, click Cancel.';//]]>
+</script>
+
+<script src="/ScriptResource.axd?d=uk7IfSZZAoRDXcpV8af1wOQ4yr-bmKNqKUVVTjQNe6wEmphF3M915l7pH44a1tFkeU6ru19rzbhjR4JMe3eyrRHg0Rzf7v1qgpWAaQFdwKZgBsyKhMZF1u06U98fYbPuzPG0Lz9Smi8B2fRuYHqyzYmuhfBctTchzYtMKrKx4vFSnSqCGk8jTS_Z_6Sxv_R8TEcuspLSMZibJWuTi_egKHRF246kmbmuwY1W1zC0qngBVUNnRlB1Z4_dyxUTfMDr111yTtGZawRNtqKsAhvyPVcn32jSrNSieL2xtBq-Qk-rFAzAvTQ5s32J2YwpT04wHUZkVNqBDNpR2qqnApW1NeQ_02Lt0JX1rS-Z-auHJioZ6P0kcuY26CmJbQnWZrzFUd8ARvaqhjMylSryE4KmRsHKf5Vpkc2Ir3ntex_BLdZpxb7R5sS5AGGI8XcnM5t9jFZtoqfz4un7gRGnrgiaRzAENCAvXl_3IAKFGBOcgffLZt73R20SluxgT4L-zDgy6dG9yotmIKFGz6xOlEeuhVKYpuwZp_VTcgFmHhkE1SRxVSaxihFPo5F39-NJatqmwsy8IUpRprWBDpFIaglPRbVaE6tb3p6WhmUS8fWdhXK632SDWVgXP-k7r3VNJaVg0pd0CTzky5wHLlBscGFR-goNrCmaKV3zq3tAdPyC9GbG-RW5dXuvpsfuMPzMpPK9BFW40hdUxtUA0at7M1oz0y8TDc75GByd9zg9y7vZwV_KveAUGU2vru_j4T7gcZBdNZ0e8HPhAGdST7Du5cfklLop90yWXz6iHOl_nBxRHoetNeA4kw0OsWPbISQnQCfBZofdXkXRHJr49MzTWSG4F_FOIrS6EjH3oQxh3z62rLGB51-w6hVsMoOfqVco4HPmmhX5HACUTWSnm2jWBZ31LFY_fQEyeYgX4LEVwDr74rkiWuVTbQiEzncy-dBrysmuigo7EIhTN78MKvjeMao_L-xsqHDDXRDEZ3--g0vcAP-DRfIdVb8byfqpPD9gCbopdlSJe0KpTJIcdzT8m7fpioQjndc1" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=khaa-HbQsM2nLea5KC9wijZYyorVlvAykOaIBWyotmRV-dk8lwtKPr8UbO3LC2eKotSdyHSIgemA5FeyJL5-zuOiWXVbAGxuLY2hkrLw60whLLNnCDmhg3QDMfdta42y1cv-aw2&amp;t=fffffffff77c00b4" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=wgCtrWTpm5wWNY21G-kYvbZHHgtEmdZiupKfCPj74KcQBzYrXkJDt_Lkk-jEpEdRr5q8gWIe6c1dqOZC2dbJbUP0v9VqGWAB2LZgIeB6JIXNjBaD3-NiSYnO7v4ErHHvGrYRTA2&amp;t=fffffffff77c00b4" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=HftsW2chBLYMolyKs8P-4Vai8slYy_4zfB4ZhPFC4US6XsaQO9QT_vyvOU9_JTzi8_9XRdbiK9EfaDNRI5hdDiI5SZWXzQwX96pv4fVdVLuFBajIXit2QV_IxbY1hlJchE2Tobqd3swbSxEBassTaSOOqFPe1NizP4LfehqxNKoSCD4KwX8IRUjJYRfSDyE5OvePlxyGrTm1ZqYnldYW9yX-ohxS9FkNnUP1TQ_gY2phASNiQCPLQ14R66R04O9hlH-lrwTuYRRAuvHQX12Zcxuvam4MXf7neFrRXrakrREq_zWm4geVv8QLapt8fy4FnKrFEUbV33oRU7GfI3hjMmMlrlWOahxj4_wfjFjBISOtHsDkYU-jlo78Yf4gqSWybkJVorejCqyOfIHEwSn_eit1DnQ4KpI1WH2IoQfZKR60YULIkqeThEzGeVTRvHjdjs8zWvRJ5noLJr5T80_789f5Fcx9Mqk_camShVO9ylAix9Pk0" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=2M_KgPF1uW79-lvAJQwRsd29m4SxY7E2rUZLGhSkI8PYzEhS03i2KtHyObhpFNLPSqYhZnOxIaaFYmG0LYqMyJ5NNAwka8zjncyCp6KZBUPETEvuxp3aoCj84ns6gbuzSjCNLDWrK-i16mbRMcnTVSqK3XX-HpN1rUXx4o18XrntJmA3YLJRJsYNT-EL0vMNcyBQnNkDlPVcbZT2Qmhduog6MLQDAOb_drPZ0ZKDNTkfKJm_Sl1oLg87cSUVxJ0pUrSHjyeldBTFd4k0N9pfVwNXvOYu9iUE2xxxUMO0KpbjM4BnfuAQth25AKwXSaTr45DeR_wGdwqVMQXkvYVeDg8maFSgDtAzaJsje-61W6Qve93ZHxgkT_zBg3cfT1R57KFJcykTCvkz4Y85f67CniR8JfoKmLQkwQHE8yz2kaOXNHzWz2IjoTdQDE0Kh7AMFaO92btsbnnJTnAka5Hko6cN7Umk_Ql23a4np5MPR67r6lQCvel2V1DBfuFraV_dqpFgxN0eJ3GHc54ryilwjmrr5trnD93SajZJff7EAkjiNmcy4vaZF23_cQYhDhdl-3dgiralAdhvJm-5j6mI25-MX99tTtjUbhnz1aGz-TMTX7_j0" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=XVc-RQC3F3SGqdiNKvDdYLHt1oBfnkKa__7lZFRjVche9Is-aUAqLrEuLZ4mUYT760XfrIvhJewD477fmksY4CSCbCgX3cKcFCQbUnCOPFED8G0zOYqKx_-Wn1Unm5wL8w-f1DhhE4uA7BprwEG9hzVfYQckL5KeO8B0R_zz21VWEdBYgj1k_aTfU0SnGbHG5sOLlTpRpjEYOQkEMT8guyS616hiRQE3nh1sS3b478R-yJKS-n8kHwtlBEfbYrYvOhd0vDbCFI41IZkZaDMxcugXC2-WCIjkoQLU24YKy50UsvbVu0MLx2YY0n6TzB3pyTVNQzTa-CTAbQM-I36V1ARK0c5fH3Yd8d0OPmeHNYSOe2Lg2fWC3yFIPeo9xHwyFgOhIE6oY1_oodW1Ulkv_C9zRgGbsoC3IhlAvc8gGzoQV2SsTgrfvmlFBQqSBmuBnujJqFMLG0Dsdp1uC_onQNg97sycZwR9AK1EZEYVb58azSaahiSiSmCztV3Hq1k--qEXINBr6lQZu3wxrkbrb581hQYEYGoBxBpOuRT_ByhhgT6EN5po6jRTf5xvXFbgIx1g1m6K28P1JoDi-6D6bHC6GrgVaks9Z945QY-QOjL0tCK8pkguj81SXEGVYolxnSRVWhQ7D4i5-RKiao4xb2yLue9X6oPVUhJ74scrIUxq559QrVA_iZRDnT-si066YrO2pw2" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=a5Di3MB5tR1ipZwrUXaZxPCE7IgBGDy0nsLfbNm4gL_B_MDvuOw-1wlrhdoruGGHjvwmQVD2PzqusyrVNLD0FhnXn1VVs33fmij1bTDO9Jeu36KxNGf_lIB8f14QQzdLhzZ7MCOhszqdBgUKgcf0vkRBJSs1&amp;t=fffffffff77c00b4" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+	$(document).ready(function() { $('#ctl00_ctl00_ctl00_ContentPlaceHolder_PortalLayout1_ctl15_SearchBox1_searchBoxContainer').searchBox({watermarkText: 'Search Public & Patients', collectionUrl: '', searchUrl: '/search/public/results?q='});});
+
+	$(document).ready(function() {$('#divUberNavbarBody').uberNavbar({IsAdministrator:false, ShowError:false, ShowUbernavbarBody:true, DesktopViewEnabled:true, HasSmartdoc:true});});
+
+	$(document).ready(function(){
+                              $('.dropdown-submenu a.dropdown-toggle-submenu').on('click', function(e){
+                                    $(this).next('ul').toggle();
+                                    e.stopPropagation();
+                                    e.preventDefault();
+                                });
+                            });
+                        $(document).on('click', '.navbar-nav .dropdown-toggle', function (e) {
+                            if ($('#onetrust-banner-sdk:visible').length > 0) {
+                                e.preventDefault();
+                            }
+                        });
+            
+
+	$(document).ready(function(){$('#siteWideMessage').show();$('button.close').click(function (e) {e.preventDefault();$.cookie('div_' + e.currentTarget.parentElement.id, 'closed', { expires: 30, path: '/', secure:true});$('#'+ e.currentTarget.parentElement.id).hide();});$('.message-wrapper').css('color','#990000' );$('.message-wrapper').css('background','#FCF8E3');});
+
+	$(document).ready(function() { $('.div-sticky').stickyMessages({ cookieName: '1c82f6f2-d00f-4cf8-9bae-6fbd597df0c5StickyMessageAccepted', UserEmail: '', MicrosofClarity: '', IsEnableClarityConsent: 'False',    });  }); 
+
+	$(document).ready(function() { $('.div-impersonate').impersonateView({ isSessionAvailable: false, impersonatedUserId: '',    });  }); 
+
+	$(document).ready(function() {Globalize.culture('en-US');});
+
+	$(document).ready(function() {$('a[rel="external"]').externalLink({ body: 'Links to external websites are provided for your convenience only. The Academy does not endorse the organization or the information.' });});
+
+	if(window.ga !== undefined) { 
+            $(window).load(function(){
+            var debugMode = false;
+            jQuery(function($) {
+            // Debug flag
+           
+
+            // Default time delay before checking location
+            var callBackTime = 100;
+
+            // # px before tracking a reader
+            var readerLocation = 150;
+
+            // Set some flags for tracking & execution
+            var timer = 0;
+            var scroller = false;
+            var endContent = false;
+            var didComplete = false;
+
+            // Set some time variables to calculate reading time
+            var startTime = new Date();
+            var beginning = startTime.getTime();
+            var totalTime = 0;
+
+            // Get some information about the current page
+            var pageTitle = document.title;
+
+            // Track the aticle load
+            if (!debugMode) {
+                ga('send', 'event', 'Reading', 'ArticleLoaded', pageTitle, {'nonInteraction': 1});
+            } else {
+                //alert('The page has loaded.');    
+            }
+
+            // Check the location and track user
+            function trackLocation() {
+                bottom = $(window).height() + $(window).scrollTop();
+                height = $(document).height();
+
+                // If user starts to scroll send an event
+                if (bottom > readerLocation && !scroller) {
+                    currentTime = new Date();
+                    scrollStart = currentTime.getTime();
+                    timeToScroll = Math.round((scrollStart - beginning) / 1000);
+                    if (!debugMode) {
+                        ga('send', 'event', 'Reading', 'StartReading', pageTitle, timeToScroll, {'metric1' : timeToScroll});
+                    } else {
+                        //alert('Started reading. Scrolled after ' + timeToScroll + ' seconds');
+                    }
+                    scroller = true;
+                }
+
+                // If user has hit the bottom of the content send an event
+                if (bottom >= $('#pageContent').scrollTop() + $('#pageContent').innerHeight() && !endContent) {
+                    currentTime = new Date();
+                    contentScrollEnd = currentTime.getTime();
+                    timeToContentEnd = Math.round((contentScrollEnd - scrollStart) / 1000);
+                    if (!debugMode) {
+                         if (timeToContentEnd < 60) {
+                            ga('set', 'dimension5', 'Scanner'); 
+                        } else {
+                            ga('set', 'dimension5', 'Reader'); 
+                        }
+                        ga('send', 'event', 'Reading', 'ContentBottom', pageTitle, timeToContentEnd, {'metric2' : timeToContentEnd});
+                    } else {
+                        //alert('End of Content. Took '+timeToContentEnd + ' seconds to read.');
+                    }
+                    endContent = true;
+                }
+
+                // If user has hit the bottom of page send an event
+                if (bottom >= height && !didComplete) {
+                    currentTime = new Date();
+                    end = currentTime.getTime();
+                    totalTime = Math.round((end - scrollStart) / 1000);
+                    if (!debugMode) {
+                        ga('send', 'event', 'Reading', 'PageBottom', pageTitle, totalTime, {'metric3' : totalTime});
+                    } else {
+                        //alert('Bottom of the page hit in '+totalTime + ' seoconds.');
+                    }
+                    didComplete = true;
+                }
+            }
+
+            // Track the scrolling and track location
+            $(window).scroll(function() {
+                if (timer) {
+                    clearTimeout(timer);
+                }
+
+                // Use a buffer so we don't call trackLocation too often.
+                timer = setTimeout(trackLocation, callBackTime);
+            });
+        });}); }
+
+	$(document).ready(function() {});
+
+	window.n4mDebug.registerDebugInfo( { hostName: 'AAO-WEB04' });
+
+	$(document).ready(function() { $('#ctl00_ctl00_ctl00_PreContentAreaPlaceHolder_PreContentAreaPlaceHolder_WebPartManager1_wp811394636_wp2139516306_askeyemd').searchBox({watermarkText: '', collectionUrl: '', searchUrl: '/eye-health/ask-ophthalmologist?q='});});
+
+	$(document).ready(function() {$('.n4m-unsupported-browser-warning button.close').click(function () { $(this).parent().hide(); $.cookie('unsupported-browser-message-dismissed', 'true'); });});
+
+	$(document).ready(function() {var btn = document.getElementById('findeyemd-btn'); var zip = document.getElementById('findeyemd-input'); if (!btn || !zip) { return; } var goFindAnEyeMd = function() {var isValidZip = /(^\d{5}$)|(^\d{5}-\d{4}$)/.test(zip.value); if (!isValidZip) { alert('Please enter a valid zip code'); return false; } location.href = 'https://secure.aao.org/aao/find-ophthalmologist?zip=' + zip.value; return true; }; btn.addEventListener('click', goFindAnEyeMd); zip.addEventListener('keyup', function(e) { if (e.keyCode === 13) { goFindAnEyeMd(); return false; } else { return true; } }); });
+
+	$(document).ready(function() {$('.image-gallery-item').fancybox({
+						    type : 'image',
+						    helpers : {
+							    title : {
+								    type : 'inside'
+							    }
+						    },
+                            beforeLoad: function() {
+                                var id = $(this.element).data('title-id');
+                                if (id) {
+                                    var caption = $('#' + id);
+                                    if (caption.length) {
+                                        var modalCaption = caption.clone();
+                                        modalCaption.find('.title').html(modalCaption.find('.title a').html())
+                                        this.title = modalCaption.html();
+                                    }
+                                }
+                            }
+                        });
+
+                        $('.title a').click(function() {
+                            $(this).parents('.caption').prev('.thumb').children('.image-gallery-item').click();
+                        });
+
+                        $('.btnBeginSlideshow').click(function() {
+                            $(this).parents('.slideshow-btn').prev('.caption').prev('.thumb').children('.image-gallery-item').click();
+                        });});
+
+//]]>
+</script>
+</form>
+    </body>
+</html>

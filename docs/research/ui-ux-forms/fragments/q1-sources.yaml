@@ -1,0 +1,66 @@
+# Q1 sources rows for docs/research/sources.yaml (merged 2026-12-12).
+sources:
+- id: src-uiforms-q1-nng-form-design
+  stale: false
+  title: 'Web form design (Nielsen Norman Group): keep forms short, single-purpose,
+    forgiving'
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/web-form-design/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiforms-q1-nng-form-design.md
+  raw: docs/research/sources/raw/src-uiforms-q1-nng-form-design.html
+  markdown: docs/research/sources/md/src-uiforms-q1-nng-form-design.md
+  sha256: df7498d8c11f96d42130cdbb1df114da04cd46fa3f6d0f0d259dc9b4e40c1b6c
+  bytes: 200904
+  used_in: []
+  claims:
+  - 'Keep forms short: removing fields that can be derived, deferred, or omitted reduces
+    effort and increases completion.'
+  - Form design depends on length, context of use, and data being collected; guidelines
+    are starting points to deviate from only with reason.
+- id: src-uiforms-q1-nng-placeholder
+  stale: false
+  title: Placeholders in form fields are harmful (Nielsen Norman Group)
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/form-design-placeholders/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiforms-q1-nng-placeholder.md
+  raw: docs/research/sources/raw/src-uiforms-q1-nng-placeholder.html
+  markdown: docs/research/sources/md/src-uiforms-q1-nng-placeholder.md
+  sha256: 2b395fac21df8f0e7aac66ce271b2782f232d871f89ebaeb817f3e10890f02dd
+  bytes: 204272
+  used_in: []
+  claims:
+  - Placeholders that replace labels strain short-term memory because the label text
+    disappears on input.
+  - Without visible labels users cannot check their work before submitting and cannot
+    tell which field an error message refers to.
+- id: src-uiforms-q1-nng-eas-forms
+  stale: false
+  title: 'EAS framework for forms: Eliminate, Automate, Simplify (Nielsen Norman Group)'
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/eas-framework-simplify-forms/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiforms-q1-nng-eas-forms.md
+  raw: docs/research/sources/raw/src-uiforms-q1-nng-eas-forms.html
+  markdown: docs/research/sources/md/src-uiforms-q1-nng-eas-forms.md
+  sha256: adf8a5bb84586cb2d68078dab137f369105582faa810fa36b215ec3340154346
+  bytes: 205018
+  used_in: []
+  claims:
+  - EAS orders form reduction as eliminate, then automate, then simplify, targeting
+    effort and completion rates.
+  - Automation means reusing existing data and inferring values instead of asking;
+    simplification means defaults, alternative input, and flexible formatting.

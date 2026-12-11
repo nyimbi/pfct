@@ -1,0 +1,38 @@
+# Q2 findings rows for docs/research/findings.yaml (merge under findings:). Researched 2026-12-12; regenerated after independent-review repairs.
+findings:
+- id: F-FORMS-Q2-01
+  statement: Aim for inline validation whenever possible; when server verification
+    is required, messages must be clear, actionable, and easy to relocate after reload
+  sources:
+  - src-uiforms-q2-nng-errors-guidelines
+  strength: reported
+  status: supported
+- id: F-FORMS-Q2-02
+  statement: Never validate before input is complete, never use a validation summary
+    as the only error indication, and never report errors in tooltips
+  sources:
+  - src-uiforms-q2-nng-errors-guidelines
+  strength: reported
+  status: supported
+- id: F-FORMS-Q2-03
+  statement: On validation error show both a top-of-page error summary (linked to
+    each faulty answer, read first by screen readers) and an error message next to
+    the answer
+  sources:
+  - src-uiforms-q2-govuk-error-summary
+  strength: reported
+  status: supported
+- id: F-FORMS-Q2-04
+  statement: Error messages describe what happened and how to fix it in plain English,
+    positive language, without jargon, blame words, please, or sorry
+  sources:
+  - src-uiforms-q2-govuk-error-messages
+  strength: reported
+  status: supported
+- id: F-FORMS-Q2-05
+  statement: Password rules must be visible for the entire time the field is selected,
+    and reducing technical restrictions speeds creation
+  sources:
+  - src-uiforms-q2-nng-passwords
+  strength: reported
+  status: supported

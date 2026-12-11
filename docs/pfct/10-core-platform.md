@@ -95,6 +95,42 @@ F10-1 and F10-2 were re-read at file level: the checker function inventory (24 g
 
 Static census only; this repository has no production database to sample. All counts are from commands pasted in the technique sections. No source edits in this lane.
 
+## Capability declarations
+
+Declared 2026-12-12 as a backfill for the v2 lane-join gate (pfct_gates/capability.py): this lane owns the hygiene and management clusters in capability-taxonomy.yaml (introduced_by 10) and the declarations record that attribution in the lane itself.
+
+**capability:** hygiene.accessibility_i18n
+
+**capability:** hygiene.auth_session
+
+**capability:** hygiene.backup_restore
+
+**capability:** hygiene.error_handling
+
+**capability:** hygiene.input_validation
+
+**capability:** hygiene.observability
+
+**capability:** hygiene.performance
+
+**capability:** hygiene.secrets
+
+**capability:** management.audit_review
+
+**capability:** management.data_export_deletion
+
+**capability:** management.entitlements
+
+**capability:** management.migrations_rollback
+
+**capability:** management.roles_permissions
+
+**capability:** management.support_impersonation
+
+**capability:** management.tenant_config
+
+**capability:** management.user_admin
+
 ## Self-review
 
 - Re-read: the whole lane after drafting, then the AST function-size output, because the first draft said the checker had 16 gate functions from the `rg -c` count and the AST walk showed 24 gate and phase functions in handlers.

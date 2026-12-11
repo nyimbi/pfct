@@ -1,0 +1,24 @@
+# Q5 sources rows for docs/research/sources.yaml (merged 2026-12-12).
+sources:
+- id: src-uiviz-q5-nng-dashboards
+  stale: false
+  title: 'Dashboards: preattentive processing and quantitative representation (Nielsen
+    Norman Group)'
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/dashboards-preattentive/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiviz-q5-nng-dashboards.md
+  raw: docs/research/sources/raw/src-uiviz-q5-nng-dashboards.html
+  markdown: docs/research/sources/md/src-uiviz-q5-nng-dashboards.md
+  sha256: 8cc07f003811ee378f64840cf7e0a13dc0487e618a430ef33bf016a9451b6548
+  bytes: 209295
+  used_in: []
+  claims:
+  - Operational vs analytical dashboards differ in time sensitivity and consequence,
+    and the distinction should drive chart choice and update cadence.
+  - Circular and area-based graphs are difficult to interpret quickly or accurately;
+    linear position/length graphs are preferred for operational display.

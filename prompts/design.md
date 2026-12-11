@@ -1,6 +1,6 @@
 # Design brief
 
-Use this when the product has a screen, before building any of it, and again whenever the reviewer says ours does not yet look or work better than its benchmark. The evidence behind each rule is in `$KIT/docs/research/ui-ux/SYNTHESIS.md`.
+Use this when the product has a screen, before building any of it, and again whenever the reviewer says ours does not yet look or work better than its benchmark. The evidence behind each rule is in `$KIT/docs/research/ui-ux/SYNTHESIS.md`, extended for data displays by `$KIT/docs/research/ui-ux-viz/SYNTHESIS.md`, for forms by `$KIT/docs/research/ui-ux-forms/SYNTHESIS.md`, and for dense operational surfaces by `$KIT/docs/research/ui-ux-density/SYNTHESIS.md`.
 
 ## The bar
 
@@ -39,6 +39,19 @@ Then critique the plan as a generator's default: for each decision, would a gene
 - **Every default is a decision with an owner:** the choice most users would make for themselves, visible, reversible in one step, never serving the business against the user.
 - **Personalisation the user controls** beats layouts that rearrange themselves; primary controls never move.
 
+## 5a. Data displays, forms, and density
+
+Apply these wherever a screen shows data, asks for input, or is worked in for hours; the evidence and their limits are in the three syntheses named at the top.
+
+- **Charts encode by accuracy, not habit.** Quantitative comparison uses position on a common scale or length; angle (pie) and area encodings are for labelled gestalt only, never precision reading. Bars start at zero — a truncated bar axis manufactures ratios. No 3-D data reading; dual axes are refused by construction pending primary evidence (labelled unresolved in the viz synthesis).
+- **Every chart carries its takeaway in visible text** plus a non-visual equivalent (data table or download) where the surface allows; colour never encodes alone (pair it with labels, shape, or position); chart elements meet 3:1 contrast.
+- **Operate surfaces:** state that must be spotted is encoded preattentively (colour, shape, grouping) and confirmed by position/length; analytical surfaces optimize exact comparison and tables are welcome there.
+- **Forms: eliminate, automate, simplify, in that order.** Derive or infer before asking; defaults over questions; no fixed field-count cap — justify each field by the job step that needs it.
+- **Labels are persistent text, never placeholders.** Hints sit outside the field. Validate on blur; never show errors mid-typing (instant success or strength feedback on complex fields such as passwords is permitted); errors sit next to the field in plain words that say what to fix; after submit, a linked summary at the top plus per-field messages. Password rules stay visible while the field is selected, with as few technical restrictions as the threat model allows.
+- **Form mechanics:** native HTML constraints first, JavaScript only where native cannot express the rule, server re-validates everything. DOM order equals visual order; group related controls in fieldset/legend; never disable text inputs — guide instead.
+- **Density is a token, not a mood.** Operate surfaces use a density scale (comfortable default, denser options) with density/filter/sort choices persisted per user (author practice rule by analogy to stability, unmeasured in the density corpus); real tables with adjacent related columns and human-readable identifiers for compare/edit work; virtualize lists past viewport scale. Layout, order, filters, and sorts stay stable across sessions: frequent layout churn is treated as a defect risk for expert users (author rule by analogy to practice effects, pending a practice-law primary — see the density synthesis).
+- **Disclosure serves both audiences:** few options first, specialized set on request, with the initial set defended at every release; safety-critical and destructive actions are never hidden behind disclosure (author rule; no corpus primary).
+
 ## 6. Design every state, and the peak and the end of every job
 
 Design the states before the happy path: empty, loading, error, partial, offline, overflowing, at the narrowest and widest widths, in light and dark. Then, for each core job in the jobs table, name its hardest moment and fix it first, and design its ending: a clear done state, what changed, and an undo window. People remember the worst moment and the end about as much as the average of every moment, and hardly at all the duration (a meta-analysis over 174 effect sizes; mostly non-software studies, so treat as a strong prior, not a measurement).
@@ -59,11 +72,11 @@ Deep before surface: delight is work that turns out easier, clearer or kinder th
 
 ## 10. Build it properly
 
-Tokens only: no hard-coded colour, spacing, radius, type or motion values. Native elements first; accessible headless components (React Aria, Radix, Ark) for composite widgets, never a hand-rolled ARIA widget without the WAI-ARIA pattern's behaviour. Container queries for components. WCAG 2.2 AA is the floor: contrast 4.5:1 for text and 3:1 for large text and controls (the WCAG 2 ratio; APCA only as advice), targets at least 24 by 24 CSS px (44 pt on Apple, 48 dp on Android for native screens), no horizontal scrolling at 320 px, visible focus, reduced motion honoured. Features not yet widely supported by browsers get a fallback.
+Tokens only: no hard-coded colour, spacing, radius, type or motion values. Native elements first; accessible headless components (React Aria, Radix, Ark) for composite widgets, never a hand-rolled ARIA widget without the WAI-ARIA pattern's behaviour. Container queries for components. WCAG 2.2 AA is the floor: contrast 4.5:1 for text and 3:1 for large text, controls, and chart elements (the WCAG 2 ratio; APCA only as advice), targets at least 24 by 24 CSS px (44 pt on Apple, 48 dp on Android for native screens), no horizontal scrolling at 320 px, visible focus, reduced motion honoured. Features not yet widely supported by browsers get a fallback.
 
 ## 11. Verify on the render
 
-The facts are executed checks in `invariants.yaml` (`prompt.md` step 3): accessibility scan, contrast, keyboard walk, target size, reflow, reduced motion, Core Web Vitals, token lint, state matrix and visual regression, on every route and declared state, in light and dark.
+The facts are executed checks in `invariants.yaml` (`prompt.md` step 3): accessibility scan, contrast (including chart elements at 3:1), keyboard walk, target size (including controls inside dense rows), reflow, reduced motion, Core Web Vitals, token lint (including density tokens), form checks (tied labels, error linkage and announcement, DOM order, disabled-input census), chart checks (text alternative present, zero-baseline bars, colour never sole encoding), state matrix and visual regression, on every route and declared state, in light and dark.
 
 Then look. Render each screen in each state, narrow and wide, and compare it with the references you archived; if it does not hold up beside them, it is not done. Then do each job yourself through the interface and count the steps, decisions and mistakes; fix the worst moment you find.
 

@@ -1,0 +1,34 @@
+# Q2 findings rows for docs/research/findings.yaml (merge under findings:). Researched 2026-12-12; regenerated after independent-review repairs.
+findings:
+- id: F-VIZ-Q2-01
+  statement: 'Ordered barplots display both ranking and specific value through length
+    from a baseline. The zero-baseline requirement itself is the proportionality invariant
+    derived in ui-ux-viz q2-honesty.md Theory (author mathematics: perceived ratio
+    must equal data ratio), not a statement on the catalogue page'
+  sources:
+  - src-uiviz-q2-data-to-viz-barplot
+  strength: reported
+  status: supported
+- id: F-VIZ-Q2-02
+  statement: Do not confound a bar chart with a histogram, and avoid bar forms for
+    several values per group where distributions (box/violin) are the question
+  sources:
+  - src-uiviz-q2-data-to-viz-barplot
+  strength: reported
+  status: supported
+- id: F-VIZ-Q2-03
+  statement: Circular and area-based graphs, including most 3-D treatment, are difficult
+    to interpret quickly or accurately for operational display
+  sources:
+  - src-uiviz-q5-nng-dashboards
+  strength: reported
+  status: supported
+- id: F-VIZ-Q2-04
+  statement: Dual-axis and truncated-axis refusal rules were not evidenced by a fetched
+    primary in this corpus (Pandey et al. 2015 not located at three attempted hosts);
+    the guidance refuses them by default pending primary evidence
+  sources:
+  - src-uiviz-q5-nng-dashboards
+  - src-uiviz-q1-heer-bostock-2010
+  strength: reported
+  status: unresolved

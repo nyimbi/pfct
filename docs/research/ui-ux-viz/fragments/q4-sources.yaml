@@ -1,0 +1,23 @@
+# Q4 sources rows for docs/research/sources.yaml (merged 2026-12-12).
+sources:
+- id: src-uiviz-q4-vega-lite-encoding
+  stale: false
+  title: Vega-Lite encoding documentation (channels and field definitions)
+  publisher: Vega-Lite project (U Washington Interactive Data Lab lineage)
+  url: https://vega.github.io/vega-lite/docs/encoding.html
+  fetched: '2026-12-12'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uiviz-q4-vega-lite-encoding.md
+  raw: docs/research/sources/raw/src-uiviz-q4-vega-lite-encoding.html
+  markdown: docs/research/sources/md/src-uiviz-q4-vega-lite-encoding.md
+  sha256: 70248c07869d195ac6c7446a55f3206d52502ca196ba9f4e6d669bd19a79395f
+  bytes: 90516
+  used_in: []
+  claims:
+  - Encoding channels in Vega-Lite include position, polar position, geographic position,
+    and mark-property channels such as color, opacity, size, angle, and shape.
+  - A field definition describes the data field encoded by a channel, distinct from
+    constant value definitions and datum definitions.

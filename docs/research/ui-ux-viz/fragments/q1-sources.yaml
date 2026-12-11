@@ -1,0 +1,25 @@
+# Q1 sources rows for docs/research/sources.yaml (merged 2026-12-12).
+sources:
+- id: src-uiviz-q1-heer-bostock-2010
+  stale: false
+  title: 'Crowdsourcing graphical perception: using Mechanical Turk to assess visualization
+    design (CHI 2010)'
+  publisher: Heer and Bostock, Stanford
+  url: https://vis.stanford.edu/files/2010-MTurk-CHI.pdf
+  fetched: '2026-12-12'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-uiviz-q1-heer-bostock-2010.md
+  raw: docs/research/sources/raw/src-uiviz-q1-heer-bostock-2010.pdf
+  markdown: docs/research/sources/md/src-uiviz-q1-heer-bostock-2010.md
+  sha256: afb3134793b87e1a6bb869eee2f64498f32717a384d732d293a7e9b5a1ac52a5
+  bytes: 621961
+  used_in: []
+  claims:
+  - Heer and Bostock replicate Cleveland and McGill's position-length experiment on
+    Mechanical Turk and find crowdsourced perception experiments viable.
+  - Position along a common scale and length are the most accurately judged encodings;
+    angle and area are judged less accurately (experiment types 1-7 follow the Cleveland
+    and McGill ranking).

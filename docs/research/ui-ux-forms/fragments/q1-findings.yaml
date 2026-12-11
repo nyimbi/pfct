@@ -1,0 +1,36 @@
+# Q1 findings rows for docs/research/findings.yaml (merge under findings:). Researched 2026-12-12; regenerated after independent-review repairs.
+findings:
+- id: F-FORMS-Q1-01
+  statement: 'Keep forms short: eliminating fields that can be derived, deferred,
+    or omitted reduces user effort and increases completion rates. Magnitude anchor
+    in corpus: Seckler et al. CHI 2014 via NN/g — guideline-compliant forms reached
+    78% one-try submissions vs 42% for violating forms (guideline compliance overall,
+    not field deletion alone)'
+  sources:
+  - src-uiforms-q1-nng-form-design
+  - src-uiforms-q1-nng-eas-forms
+  strength: reported
+  status: supported
+- id: F-FORMS-Q1-02
+  statement: EAS orders form reduction as eliminate first, automate (existing/inferred
+    data) second, simplify (defaults, alternative input, flexible formatting) third
+  sources:
+  - src-uiforms-q1-nng-eas-forms
+  strength: reported
+  status: supported
+- id: F-FORMS-Q1-03
+  statement: Placeholders that replace labels strain short-term memory, block pre-submit
+    checking, obstruct error recovery, and are mistaken for filled data
+  sources:
+  - src-uiforms-q1-nng-placeholder
+  - src-uiux-q2-cowan2001
+  strength: reported
+  status: supported
+- id: F-FORMS-Q1-04
+  statement: Form design depends on length, context of use, and data collected; defaults,
+    inference, and reuse of existing data reduce manual input
+  sources:
+  - src-uiforms-q1-nng-form-design
+  - src-uiforms-q1-nng-eas-forms
+  strength: reported
+  status: supported

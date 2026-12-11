@@ -1,0 +1,65 @@
+# Q4 sources rows for docs/research/sources.yaml (merged 2026-12-12).
+sources:
+- id: src-uidensity-q4-carbon-data-table
+  stale: false
+  title: 'Carbon Design System: data table usage and density sizes'
+  publisher: IBM Carbon Design System
+  url: https://carbondesignsystem.com/components/data-table/usage/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-uidensity-q4-carbon-data-table.md
+  raw: docs/research/sources/raw/src-uidensity-q4-carbon-data-table.html
+  markdown: docs/research/sources/md/src-uidensity-q4-carbon-data-table.md
+  sha256: 29a62c270e515de3da51ca53d8fd33a1609f428eef783798bd39959ef2ba48bc
+  bytes: 435967
+  used_in: []
+  claims:
+  - 'Carbon data-table sizes: xs 24px for highly dense layouts, sm 32px compact, md
+    40px default, lg 48px spacious.'
+  - Toolbar/action sizing should match the table row size; extra-large rows only for
+    two-line row content.
+- id: src-uidensity-q4-nng-data-tables
+  stale: false
+  title: 'Data tables: comparison, scanning, and action tasks (Nielsen Norman Group)'
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/data-tables/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uidensity-q4-nng-data-tables.md
+  raw: docs/research/sources/raw/src-uidensity-q4-nng-data-tables.html
+  markdown: docs/research/sources/md/src-uidensity-q4-nng-data-tables.md
+  sha256: b56818a72c66d9b227f7190365842b1ffe68a7fbe7f914d4fe6e212e21aeed4c
+  bytes: 203543
+  used_in: []
+  claims:
+  - In a table, two adjacent data points are easy to compare because both can be seen
+    at once without moving eyes or storing information in working memory.
+  - Related columns should be adjacent and first-column identifiers human-readable,
+    so users are not forced to scan between column 1 and column 20 for related data.
+- id: src-uidensity-q4-tanstack-virtual
+  stale: false
+  title: 'TanStack Virtual documentation: windowing long lists'
+  publisher: TanStack
+  url: https://tanstack.com/virtual/latest
+  fetched: '2026-12-12'
+  tier: T3
+  kind: oss
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-uidensity-q4-tanstack-virtual.md
+  raw: docs/research/sources/raw/src-uidensity-q4-tanstack-virtual.html
+  markdown: docs/research/sources/md/src-uidensity-q4-tanstack-virtual.md
+  sha256: 4a9ff5971408455bd5b5c02c8678273b18f5185ea8322688980e73906e1b8a1c
+  bytes: 218587
+  used_in: []
+  claims:
+  - TanStack Virtual calculates what belongs in the viewport and measures what cannot
+    be predicted, keeping the scroll contract stable.
+  - Size estimates make the full scroll range available immediately while real measurements
+    refine the model as content enters the window.

@@ -1,0 +1,20 @@
+# Q4 findings rows for docs/research/findings.yaml (merge under findings:). Researched 2026-12-12; regenerated after independent-review repairs.
+findings:
+- id: F-FORMS-Q4-01
+  statement: 'Start with native HTML validation (faster, less customizable), then
+    enhance with JavaScript as needed. Server-side re-validation is required regardless:
+    client state is user-controlled, so the server must re-derive the same constraint
+    set (MDN md discussion)'
+  sources:
+  - src-uiforms-q4-mdn-form-validation
+  strength: reported
+  status: supported
+- id: F-FORMS-Q4-02
+  statement: The Constraint Validation API (ValidityState flags, setCustomValidity)
+    is the programmatic surface for custom validation failures beyond built-in constraints;
+    custom rules must be mirrored server-side
+  sources:
+  - src-uiforms-q4-mdn-validity
+  - src-uiforms-q4-mdn-form-validation
+  strength: reported
+  status: supported

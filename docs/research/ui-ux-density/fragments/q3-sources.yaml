@@ -1,0 +1,46 @@
+# Q3 sources rows for docs/research/sources.yaml (merged 2026-12-12).
+sources:
+- id: src-uidensity-q3-nng-novice-expert
+  stale: false
+  title: 'Novice vs expert users on the web (Nielsen Norman Group): design for learning
+    first'
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/novice-vs-expert-users/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uidensity-q3-nng-novice-expert.md
+  raw: docs/research/sources/raw/src-uidensity-q3-nng-novice-expert.html
+  markdown: docs/research/sources/md/src-uidensity-q3-nng-novice-expert.md
+  sha256: 57521cd754e046a881fbb9a751e18f0e0caac6c3f6a604821b913de46568d595
+  bytes: 195009
+  used_in: []
+  claims:
+  - Web usability traditionally optimizes ease of learning for novices, correctly
+    for public sites where users rarely become true experts of any one site.
+  - The paradox of the active user (users skip manuals and muddle through) shaped
+    novice-focused design historically.
+- id: src-uidensity-q3-nng-progressive-disclosure
+  stale: false
+  title: 'Progressive disclosure (Nielsen Norman Group): few options first, specialized
+    on request'
+  publisher: Nielsen Norman Group
+  url: https://www.nngroup.com/articles/progressive-disclosure/
+  fetched: '2026-12-12'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-uidensity-q3-nng-progressive-disclosure.md
+  raw: docs/research/sources/raw/src-uidensity-q3-nng-progressive-disclosure.html
+  markdown: docs/research/sources/md/src-uidensity-q3-nng-progressive-disclosure.md
+  sha256: 1d0438bca8a81804bd78fcc54fcb986032aaaa1fe885ccc2131844e5937898a5
+  bytes: 206282
+  used_in: []
+  claims:
+  - Initially show only a few of the most important options; offer the larger specialized
+    set upon request.
+  - Most users can then proceed without worrying about added complexity, while experts
+    retain access to the full set.
