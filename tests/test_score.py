@@ -52,6 +52,7 @@ class ScoreTest(unittest.TestCase):
 			"edge": "links the calibration in force",
 			"kind": "new",
 			"domain": "batches",
+			"sota": {"method": "change-point detection", "source": "docs/benchmark.md"},
 			"checks": ["C-1"],
 		}
 		self.review = {
@@ -209,6 +210,13 @@ class ScoreTest(unittest.TestCase):
 		self.assert_fails_with("J-01 names no domain")
 		self.target_extra = {"domains": []}
 		self.assert_fails_with("lists no domains")
+
+	def test_a_new_capability_names_its_state_of_the_art_method(self):
+		self.touch("built")
+		del self.job["sota"]
+		self.assert_fails_with("names no state-of-the-art method")
+		self.job["sota"] = {"method": "m", "source": "docs/missing-paper.pdf"}
+		self.assert_fails_with("state-of-the-art source is not an archived file")
 
 	def test_every_job_says_what_kind_it_is(self):
 		self.touch("built")

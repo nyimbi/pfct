@@ -31,6 +31,9 @@ jobs:
   - id: J-02
     domain: analytics
     kind: new
+    sota:  # required for kind new: the best method known today, and the archived paper, standard or reference that shows it
+      method: Bayesian online change-point detection on per-setting defect rates, ranked by causal effect estimated with a synthetic control across lines
+      source: docs/research/sota/sources/raw/adams-mackay-2007-bocpd.pdf
     who: quality manager
     job: know which process change caused a rise in defects, before the next shift
     benchmark:  # no product does this; the benchmark is how people cope today

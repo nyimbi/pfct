@@ -42,6 +42,7 @@ For every domain, component and module, choose at least 20 new capabilities that
 - **high value:** it serves an important, poorly served outcome, with evidence that real users would value it, and moves an input of the north star;
 - **new:** no benchmark offers it, checked against the competitors' documentation, not assumed;
 - **distinct:** it does not overlap any other chosen capability, in this domain or another. Two capabilities that serve the same outcome at the same step of the same job are one capability. Merge them, and choose another;
+- **state of the art:** built with the best method known today, named in `target.yaml` as `sota` with its archived source, not with the first method that works. Where the frontier is an AI technique, use the current best models and methods, and say why they beat the alternatives for this job;
 - **buildable in this run:** specified well enough to plan, with a check that would prove a user can do it.
 
 Twenty clever but unwanted features are worse than none, so if a domain cannot reach 20 with evidence behind each, say so in the catalog with what the research found, rather than padding. The foundation reviewer will reject padding.

@@ -19,6 +19,8 @@ Five questions, each answered from its own evidence:
 
    For each candidate, say whose pain it removes, what they do today instead, the evidence that they would value it, and why no one has built it (too hard until recently, outside competitors' business model, or simply unnoticed). Keep the ones with evidence of real pain; drop the ones that are only clever.
 
+   For each candidate, also find the state of the art: the best method known today for building it, from recent peer-reviewed papers, preprints with reproduced results, standards, leading open-source implementations and published benchmarks or leaderboards. Record the method, the evidence that it is best (results on a recognised benchmark, adoption by leaders, a survey's verdict), its date, and what came before it. Archive the paper or reference. A method that was best three years ago and has been overtaken is not the state of the art.
+
    Do this for every domain, component and module in `target.yaml`'s `domains`, separately, because each must end the run with at least 20 new high-value capabilities of its own. Generate a pool of at least 40 candidates per domain before choosing, from all five sources above, so the 20 chosen are the best of many rather than the first that came to mind. Record the whole pool, including the rejected candidates and why they lost.
 
 ## How to research

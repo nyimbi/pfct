@@ -42,6 +42,12 @@ def _jobs(r, target, results):
 		if r.ok(_filled(bench, BENCHMARK_FIELDS), "score", f"{jid} needs a benchmark with product, does and source"):
 			r.ok(os.path.isfile(os.path.join(r.root, bench["source"])), "score",
 				f"{jid} benchmark source is not an archived file: {bench['source']}")
+		if job["kind"] == "new":
+			sota = job.get("sota")
+			if r.ok(_filled(sota, ("method", "source")), "score",
+				f"{jid} is new but names no state-of-the-art method with an archived source (sota: method, source)"):
+				r.ok(os.path.isfile(os.path.join(r.root, sota["source"])), "score",
+					f"{jid} state-of-the-art source is not an archived file: {sota['source']}")
 		for cid in job["checks"]:
 			r.ok(cid in results, "score", f"{jid} names unknown check {cid}")
 		dimensions = {results[c]["dimension"] for c in job["checks"] if c in results}

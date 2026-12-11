@@ -32,7 +32,7 @@ For each item, write enough that another engineer could build it without asking 
 - the approach, and the alternatives it beat;
 - the code it changes or adds, by path, and the interfaces it creates or alters;
 - data and schema changes, with the migration, how existing data is carried over, and how to roll it back;
-- the tests that will prove it, written before the code;
+- the tests that will prove it, written before the code, and for a new capability, how its results will be compared with the published results of its state-of-the-art method;
 - what could go wrong (security, data loss, performance, users mid-task when it ships) and what prevents it.
 
 Spend the detail where the risk is. A copy fix needs a line; a migration of production data needs a page.
