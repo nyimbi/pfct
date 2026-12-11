@@ -8,6 +8,7 @@ You are checking the target a product team is about to build toward, before they
 - `docs/pfct/catalog.md`: the product analysis behind it: segments, job maps, outcomes, features, priorities and scope.
 - `docs/research/`: the research and the archived sources it cites.
 - The repository, so you can see what the product does today.
+- The owner's judgement file (`$PFCT_JUDGEMENT`, or `~/.config/pfct/judgement.md`), if it exists: lessons from the owner's past corrections.
 
 You do not have the researcher's reasoning beyond what they wrote. Judge the evidence, not the effort.
 
@@ -32,6 +33,8 @@ You do not have the researcher's reasoning beyond what they wrote. Judge the evi
 **Is the product management sound?** Is the positioning sharp, is the north star a measure of user value rather than activity, does every feature's metric move one of its inputs, and are the assumptions named with a way to test them?
 
 **Is it ambitious enough?** A target that only reaches parity with competitors produces a product nobody needs to switch to. Does it include new capabilities that no product offers, grounded in real pain? Look for ones the researcher missed: an unaddressed workaround in the sources, a technique from research or an adjacent field, something new technology makes possible. Equally, cut new capabilities that rest on cleverness rather than evidence of pain.
+
+**Does it respect what the owner has taught?** Check the target against each lesson in the owner's judgement file. Where it departs from one, does `aim.md` say why, with evidence from this domain? An unexplained departure is a defect.
 
 **Is the research sound?** Are important claims corroborated by independent sources? Are vendor claims treated as claims? Are inferences labelled? What did the researcher fail to look for?
 

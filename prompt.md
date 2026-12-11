@@ -75,9 +75,9 @@ If people use the product through a screen, decide its design before building an
 
 If people discover, choose or buy the product through a page, set `landing: true`. The page is then part of the product: decide its argument and offer now, following `$KIT/prompts/landing.md` (the pain in their words, proof they can believe, the smallest honest next step, and an offer designed so honest behaviour pays for both sides), and plan and build it with everything else.
 
-Then write `docs/pfct/aim.md`: a summary for the owner of the jobs, the benchmarks and the design direction with its references; and, for the reviewers, exactly how to start the product and sign in as each kind of user, with test accounts and data. Do not wait for a reply. The owner can redirect the run by editing `target.yaml` at any time; re-read it at the start of every build round.
+Then write `docs/pfct/aim.md`: a summary for the owner of the jobs, the benchmarks and the design direction with its references; and, for the reviewers, exactly how to start the product and sign in as each kind of user, with test accounts and data. Do not wait for a reply. The owner can redirect the run by editing `target.yaml`, `catalog.md` or `aim.md` at any time; check for their edits at the start of every build round, and learn from each one (below).
 
-**Check the foundation before building.** Give a fresh agent `$KIT/prompts/foundation.md`, `target.yaml`, `catalog.md`, `docs/research/` and the repository, and nothing else. It judges whether the jobs, the pain, the benchmarks and the architecture follow from the evidence, and records a reasoned verdict as `foundation` in `review.yaml`. Revise the target until the verdict is `sound`, then go on. Do this again whenever `target.yaml` changes materially.
+**Check the foundation before building.** Give a fresh agent `$KIT/prompts/foundation.md`, `target.yaml`, `catalog.md`, `docs/research/`, the owner's judgement file and the repository, and nothing else. It judges whether the jobs, the pain, the benchmarks and the architecture follow from the evidence, and records a reasoned verdict as `foundation` in `review.yaml`. Revise the target until the verdict is `sound`, then go on. Do this again whenever `target.yaml` changes materially.
 
 ### 3. Measure
 
@@ -136,6 +136,15 @@ Exit 0 means the target and the plan were judged sound, every job works, every c
 
 **Stopping rule.** If two consecutive build-and-judge rounds make no progress, stop and report what is left and why. Progress is a check that newly passes, or a verdict that moved toward ours (`theirs` to `even`, `even` to `ours`, `not yet` to `sound`). A problem that needs the owner (a credential, a product decision, hardware) goes in the report with the exact question; continue with everything that does not depend on it.
 
+## Learn the owner's judgement
+
+The owner's edits are the scarcest signal a run gets: they are judgement, and judgement is what agents lack. Capture every one, so this run and every later one starts closer to what the owner would decide.
+
+- **Before aiming,** read the owner's judgement file, `$PFCT_JUDGEMENT` if set, otherwise `~/.config/pfct/judgement.md`, if it exists. Treat its lessons as strong priors: follow them unless this domain's evidence clearly says otherwise, and when you depart from one, say why in `aim.md`.
+- **At the start of every build round,** find what the owner changed since you last wrote each file: `git log` and `git diff` on `docs/pfct/target.yaml`, `catalog.md` and `aim.md`, looking for commits you did not make and uncommitted changes you did not write. Commit messages and comments beside the edit may say why.
+- **For each change,** record in `docs/pfct/decisions.md`: what you had decided and your reasoning, what the owner changed it to, their reason if they gave one, and the general lesson it implies, stated as a rule a future run could follow ("prefer the benchmark buyers actually switch from, not the one analysts rank first"; "an auditor's jobs are P1, not P3, in regulated domains"). Infer the reason when none is given, and mark it inferred. Then apply the change, and look for the same mistake elsewhere in the target.
+- **At the end of the run,** merge the lessons into the judgement file: add new ones, strengthen ones this run confirmed, and revise any it contradicted, with the repository and date beside each. Keep it short enough to read in five minutes; merge lessons that say the same thing. Create the file if it does not exist. It lives outside the repository so it carries across products; never put secrets or customer data in it.
+
 ## What you write
 
 - Anything in the repository, on the `pfct/` branch only, one commit per change.
@@ -167,7 +176,7 @@ Read ~/src/pjs/tooling/pfct/prompt.md and follow it exactly.
 Make every decision yourself. Ask me nothing and wait for nothing.
 ```
 
-Read `docs/pfct/catalog.md` and `docs/pfct/aim.md` once they appear. They are where your judgment changes the result most: whether these are the right jobs, features and benchmarks. Then read `docs/pfct/changes.md` once the plan is reviewed: it says everything the run will change, and why. Edit `docs/pfct/target.yaml` to redirect the run.
+Read `docs/pfct/catalog.md` and `docs/pfct/aim.md` once they appear. They are where your judgment changes the result most: whether these are the right jobs, features and benchmarks. Then read `docs/pfct/changes.md` once the plan is reviewed: it says everything the run will change, and why. Edit `docs/pfct/target.yaml`, `catalog.md` or `aim.md` to redirect the run. A line in the commit message, or a comment beside the edit, saying why makes the lesson sharper: the run records every edit you make as a lesson in `~/.config/pfct/judgement.md`, which every later run reads before it aims. Read and edit that file whenever you like; it is yours.
 
 ## The previous brief
 

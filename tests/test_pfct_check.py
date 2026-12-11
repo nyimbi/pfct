@@ -1696,6 +1696,12 @@ class PromptBundleTest(unittest.TestCase):
 			self.assertIn(f"$KIT/prompts/{name}.md", body)
 			self.assertTrue(os.path.isfile(os.path.join(KIT, "prompts", f"{name}.md")), name)
 
+	def test_prompt_learns_the_owners_judgement_across_runs(self):
+		body = self.read("prompt.md")
+		self.assertIn("~/.config/pfct/judgement.md", body)
+		self.assertIn("docs/pfct/decisions.md", body)
+		self.assertIn("judgement file", self.read("prompts/foundation.md"))
+
 	def test_review_brief_writes_the_format_the_gate_reads(self):
 		body = self.read("prompts/review.md")
 		for key in ("added_checks", "`jobs`", "`landing`", "`architecture`", "`why`"):
