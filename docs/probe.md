@@ -17,7 +17,7 @@ invariants:
 
 `severity` is `P0` to `P3`. Good invariants cover the surfaces where a defect costs most: safety actions, authorization, evidence and audit records, and failure handling ("a failed operation never reports success").
 
-`dimension` is `coverage`, `correctness` (the default), `architecture` or `delight`; `vision.md` explains each. Every run prints a score per dimension next to its first-run baseline, and names the dimensions that have no checks.
+`dimension` is `coverage` (a user can do a job end to end), `correctness` (the default: risky paths behave), or `architecture` (a structural rule the design relies on); `delight` is still accepted for older runs. How the product looks and feels is judged by a reviewer, not probed (`vision.md`). Every run prints a score per dimension next to its first-run baseline.
 
 ## Run it
 
@@ -39,8 +39,8 @@ Failures print most severe first. The commands come from the target repository a
 | It passed before and fails now | Failure, marked as a regression |
 | The command cannot be found or times out | Failure, and it does not count as having seen the check fail |
 | An invariant was deleted from the file | Failure |
-| It passes but has never failed | Advisory: break the code once to prove the check can catch it |
-| The command text changed | Its history is discarded and it has to be proven again |
+| It passes but has never failed | Advisory here; `score` fails it. Break the code once (revert the feature, inject the fault), run `score`, then restore, to prove the check can catch it |
+| The command text changed | It has to be proven again; its baseline is kept, because the baseline describes the product at the start |
 
 ## The loop
 
@@ -53,4 +53,4 @@ The work is done when every invariant passes and a fresh adversarial pass cannot
 
 ## Limits
 
-An invariant covers only what its command exercises. A missing feature or a clumsy screen shows up only if someone wrote a `coverage` or `delight` check for it.
+An invariant covers only what its command exercises. A missing feature shows up only if someone wrote a `coverage` check for it; a clumsy or ugly screen shows up in the reviewer's verdicts. A check that fails only because its test file does not exist yet has been seen to fail, but that proves less than a check seen to catch a real fault; when it matters, prove it again by breaking the feature it tests.

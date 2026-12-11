@@ -1,5 +1,6 @@
 import contextlib
 import io
+import json
 import os
 import re
 import subprocess
@@ -30,6 +31,7 @@ class ScoreTest(unittest.TestCase):
 				fh.write("x")
 		self.touch("docs/benchmark.md")
 		self.touch("app.py")
+		self.proven = True
 		self.git("init", "-q")
 		self.git("add", ".")
 		self.git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "base")
@@ -70,6 +72,11 @@ class ScoreTest(unittest.TestCase):
 
 	def score(self, ui=True, landing=False):
 		self.dump("invariants.yaml", {"invariants": self.checks})
+		if self.proven:
+			ledger = {c["id"]: {"run": c["run"], "baseline": "fail", "seen_fail": True, "seen_pass": False} for c in self.checks}
+			with open(os.path.join(self.root, "docs", "pfct", "probe-ledger.json"), "w", encoding="utf-8") as fh:
+				json.dump(ledger, fh)
+			self.proven = False
 		self.dump("target.yaml", {"product": "p", "ui": ui, "landing": landing, "jobs": [self.job]})
 		if self.review is not None:
 			self.dump("review.yaml", self.review)
@@ -146,6 +153,39 @@ class ScoreTest(unittest.TestCase):
 		report, _ = self.score()
 		self.assertEqual(report.failures, [])
 
+	def test_a_passing_check_must_have_been_seen_to_fail(self):
+		self.touch("built")
+		self.proven = False
+		self.assert_fails_with("C-1 passes but has never been seen to fail")
+
+	def test_a_weakened_check_must_prove_itself_again(self):
+		self.touch("built")
+		self.score()
+		self.checks[0]["run"] = "true"
+		self.assert_fails_with("C-1 passes but has never been seen to fail")
+
+	def test_a_committed_review_round_cannot_be_edited(self):
+		self.review["rounds"][-1]["jobs"]["J-01"]["look"] = "theirs"
+		self.score()
+		self.git("add", ".")
+		self.git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "review")
+		self.review["rounds"][-1]["jobs"]["J-01"]["look"] = "ours"
+		self.assert_fails_with("differs from the reviewer's original")
+		self.git("add", ".")
+		self.git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "tamper")
+		self.review["rounds"][-1]["jobs"]["J-01"]["look"] = "theirs"
+		report, _ = self.score()
+		self.assertFalse([f for f in report.failures if "original" in f])
+
+	def test_a_new_review_round_may_be_added(self):
+		self.touch("built")
+		self.score()
+		self.git("add", ".")
+		self.git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "review")
+		self.review["rounds"].append(dict(self.review["rounds"][-1], commit=self.git("rev-parse", "HEAD")))
+		report, _ = self.score()
+		self.assertEqual(report.failures, [])
+
 	def test_people_get_a_catalog_and_a_synthesis(self):
 		self.touch("built")
 		os.remove(os.path.join(self.root, "docs", "pfct", "changes.md"))
@@ -212,7 +252,8 @@ class ScoreTest(unittest.TestCase):
 		report = Report(self.root)
 		with contextlib.redirect_stdout(io.StringIO()):
 			check_score(report)
-		structural = [f for f in report.failures if "not yet" not in f and "added checks" not in f]
+		judged = ("not yet", "added checks", "never been seen to fail")
+		structural = [f for f in report.failures if not any(j in f for j in judged)]
 		self.assertEqual(structural, [])
 
 

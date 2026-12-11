@@ -59,10 +59,13 @@ class ProbeTest(unittest.TestCase):
 		self.assertEqual(report.failures, [])
 		self.assertEqual(report.advisories, [])
 
-	def test_changing_the_command_discards_the_proof(self):
+	def test_changing_the_command_discards_the_proof_but_keeps_the_baseline(self):
 		self.probe(("A", "P1", "test -f ok"))
-		report = self.probe(("A", "P1", "'true'"))
+		out = io.StringIO()
+		with contextlib.redirect_stdout(out):
+			report = self.probe(("A", "P1", "'true'"))
 		self.assertTrue(any("never been seen to fail" in a for a in report.advisories))
+		self.assertIn("1/1 pass (baseline 0/1)", out.getvalue())
 
 	def test_regression_is_named(self):
 		self.flag(True)

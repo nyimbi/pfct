@@ -16,7 +16,7 @@ from __future__ import annotations
 import os
 import subprocess
 
-from pfct_gates.core import P, load_yaml
+from pfct_gates.core import P, load_yaml, require_yaml
 from pfct_gates.probe import check_probe
 
 JOB_FIELDS = ("id", "who", "job", "edge")
@@ -62,6 +62,28 @@ def _product_changed_since(root, commit):
 	return {0: False, 1: True}.get(done.returncode)
 
 
+def _git(root, *args):
+	return subprocess.run(["git", "-C", root, *args], capture_output=True, text=True)
+
+
+def _rounds_only_appended(r, path):
+	"""Each review round must read today exactly as it was first committed, and none may be removed."""
+	yaml = require_yaml()
+	rel = os.path.relpath(path, r.root)
+	first = {}
+	for commit in _git(r.root, "log", "--reverse", "--format=%H", "--", rel).stdout.split():
+		shown = _git(r.root, "show", f"{commit}:{rel}")
+		if shown.returncode != 0:
+			continue
+		for i, round_ in enumerate((yaml.safe_load(shown.stdout) or {}).get("rounds") or []):
+			first.setdefault(i, (commit[:12], round_))
+	with open(path, encoding="utf-8") as fh:
+		now = (yaml.safe_load(fh) or {}).get("rounds") or []
+	for i, (commit, original) in sorted(first.items()):
+		r.ok(i < len(now) and now[i] == original, "score",
+			f"review round {i + 1} differs from the reviewer's original in {commit}; restore it, since only the reviewer writes rounds")
+
+
 def _review(r, jobs, ui, landing):
 	path = P(r.root, "review.yaml")
 	if not r.ok(os.path.isfile(path), "score", "docs/pfct/review.yaml is missing: no independent review yet"):
@@ -69,6 +91,7 @@ def _review(r, jobs, ui, landing):
 	for name, what in (("catalog.md", "the feature catalog"), ("changes.md", "the synthesis of changes")):
 		r.ok(os.path.isfile(P(r.root, name)), "score", f"docs/pfct/{name} is missing: people have no {what} to read")
 	review = load_yaml(r, path, "score") or {}
+	_rounds_only_appended(r, path)
 	foundation = review.get("foundation")
 	if _judged(r, foundation, "foundation review of target.yaml"):
 		r.ok(foundation.get("verdict") == "sound", "score", f"target.yaml is not yet judged sound against the evidence: {foundation['why']}")
@@ -116,6 +139,10 @@ def check_score(r):
 	if not r.ok(bool(jobs), "score", "target.yaml lists no valid jobs"):
 		return
 	r.ok(any(v["dimension"] == "correctness" for v in results.values()), "score", "no correctness check exists")
+	for cid, result in sorted(results.items()):
+		if result["result"] == "pass":
+			r.ok(result["proven"], "score",
+				f"{cid} passes but has never been seen to fail; break the code once and run score, to prove the check can catch it")
 
 	def working(job, key):
 		return bool(job["checks"]) and all(results.get(c, {}).get(key) == "pass" for c in job["checks"])

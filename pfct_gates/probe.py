@@ -72,18 +72,23 @@ def check_probe(r):
 	scores, results = {}, {}
 	for item in sorted(entries, key=lambda e: e["severity"]):
 		key, label = item["id"], f"{item['id']} {item['severity']}: {item['statement']}"
-		before = ledger.get(key, {})
-		if before.get("run") != item["run"]:
-			before = {}
+		first = ledger.get(key, {})
+		# A changed command must prove itself again, but the baseline stays: it describes the product at the start.
+		before = first if first.get("run") == item["run"] else {}
 		result = _run(r.root, item["run"])
 		now = {
-			"baseline": before.get("baseline", result),
+			"baseline": first.get("baseline", result),
 			"run": item["run"],
 			"seen_fail": before.get("seen_fail", False) or result == "fail",
 			"seen_pass": before.get("seen_pass", False) or result == "pass",
 		}
 		ledger[key] = now
-		results[key] = {"dimension": item.get("dimension", "correctness"), "result": result, "baseline": now["baseline"]}
+		results[key] = {
+			"dimension": item.get("dimension", "correctness"),
+			"result": result,
+			"baseline": now["baseline"],
+			"proven": now["seen_fail"],
+		}
 		score = scores.setdefault(item.get("dimension", "correctness"), [0, 0, 0])
 		score[0] += result == "pass"
 		score[1] += now["baseline"] == "pass"

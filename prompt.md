@@ -80,7 +80,7 @@ Facts get executed checks in `invariants.yaml`, each a command that exits 0 when
 
 Quality is not measured here. How the product looks, how it feels to use, and how well it is built are judged in step 6, by intelligence, with reasons. Add an executed check for a quality only when it guards a fact you never want to lose, such as a dependency rule the architecture relies on.
 
-Run `python3 "$KIT/bin/pfct_check.py" --root "$REPO" score` before changing any product code. The first run records the baseline, and most checks should fail. A check that has never failed proves nothing (`$KIT/docs/probe.md`).
+Run `python3 "$KIT/bin/pfct_check.py" --root "$REPO" score` before changing any product code. The first run records the baseline, and most checks should fail. A check that has never failed proves nothing, so `score` refuses to count it: for a check that passes from the start, break the code once (remove the guard, inject the fault), run `score` to watch it fail, then restore (`$KIT/docs/probe.md`).
 
 ### 4. Plan
 
@@ -128,7 +128,7 @@ Exit 0 means the target and the plan were judged sound, every job works, every c
 - Anything in the repository, on the `pfct/` branch only, one commit per change.
 - Never: rewrite an applied migration, upgrade a dependency without a check that needs it, weaken or delete a check to make it pass, disable a hook (`--no-verify`), or add AI attribution to a commit.
 - Removing an invariant fails `score`. If a check was wrong, fix the check in its own commit and say why.
-- Never write or change a reviewer's verdict. Only the reviewer writes `foundation`, `plan` and the rounds in `review.yaml`.
+- Never write or change a reviewer's verdict. Only the reviewer writes `foundation`, `plan` and the rounds in `review.yaml`. `score` fails if a committed round is edited or removed, or if the product changed after the latest round.
 
 ## What you report
 
