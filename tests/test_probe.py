@@ -1,3 +1,5 @@
+import contextlib
+import io
 import os
 import sys
 import tempfile
@@ -78,6 +80,18 @@ class ProbeTest(unittest.TestCase):
 		self.probe(("A", "P1", "no-such-command-xyz"))
 		report = self.probe(("A", "P1", "no-such-command-xyz"))
 		self.assertIn("could not run", report.failures[0])
+
+	def test_scoreboard_compares_with_the_first_run(self):
+		self.probe(("A", "P1", "test -f ok"))
+		self.flag(True)
+		out = io.StringIO()
+		with contextlib.redirect_stdout(out):
+			self.probe(("A", "P1", "test -f ok"))
+		self.assertIn("correctness   1/1 pass (baseline 0/1)", out.getvalue())
+
+	def test_unknown_dimension_fails(self):
+		report = self.probe(("A", "P1", "'true'\n    dimension: vibes"))
+		self.assertTrue(any("dimension" in f for f in report.failures))
 
 
 if __name__ == "__main__":

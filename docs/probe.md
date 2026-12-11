@@ -11,10 +11,13 @@ invariants:
   - id: INV-001
     statement: Every role policy applies to the versioned API paths
     severity: P1
+    dimension: correctness
     run: python3 -m pytest -q tests/ci/test_versioned_path_policies.py
 ```
 
 `severity` is `P0` to `P3`. Good invariants cover the surfaces where a defect costs most: safety actions, authorization, evidence and audit records, and failure handling ("a failed operation never reports success").
+
+`dimension` is `coverage`, `correctness` (the default), `architecture` or `delight`; `vision.md` explains each. Every run prints a score per dimension next to its first-run baseline, and names the dimensions that have no checks.
 
 ## Run it
 
@@ -50,4 +53,4 @@ The work is done when every invariant passes and a fresh adversarial pass cannot
 
 ## Limits
 
-An invariant covers only what its command exercises. It says nothing about missing features or poor usability.
+An invariant covers only what its command exercises. A missing feature or a clumsy screen shows up only if someone wrote a `coverage` or `delight` check for it.

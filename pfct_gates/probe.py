@@ -15,6 +15,7 @@ import subprocess
 from pfct_gates.core import P, load_yaml
 
 SEVERITIES = ("P0", "P1", "P2", "P3")
+DIMENSIONS = ("coverage", "correctness", "architecture", "delight")
 TIMEOUT_SECONDS = 600
 # Shell exit codes for "not executable" and "not found".
 CANNOT_RUN = (126, 127)
@@ -41,6 +42,9 @@ def _entries(r, data):
 		)
 		if not r.ok(valid, "probe", f"invariant needs id, statement, run and severity P0-P3: {item!r}"):
 			continue
+		known = item.get("dimension", "correctness") in DIMENSIONS
+		if not r.ok(known, "probe", f"{item['id']}: dimension must be one of {', '.join(DIMENSIONS)}"):
+			continue
 		if r.ok(item["id"] not in seen, "probe", f"duplicate invariant id {item['id']}"):
 			seen.add(item["id"])
 			entries.append(item)
@@ -64,6 +68,7 @@ def check_probe(r):
 	for gone in sorted(set(ledger) - {e["id"] for e in entries}):
 		r.ok(False, "probe", f"{gone} was removed from invariants.yaml; restore it, or delete its ledger entry in a reviewed commit")
 
+	scores = {}
 	for item in sorted(entries, key=lambda e: e["severity"]):
 		key, label = item["id"], f"{item['id']} {item['severity']}: {item['statement']}"
 		before = ledger.get(key, {})
@@ -71,11 +76,16 @@ def check_probe(r):
 			before = {}
 		result = _run(r.root, item["run"])
 		now = {
+			"baseline": before.get("baseline", result),
 			"run": item["run"],
 			"seen_fail": before.get("seen_fail", False) or result == "fail",
 			"seen_pass": before.get("seen_pass", False) or result == "pass",
 		}
 		ledger[key] = now
+		score = scores.setdefault(item.get("dimension", "correctness"), [0, 0, 0])
+		score[0] += result == "pass"
+		score[1] += now["baseline"] == "pass"
+		score[2] += 1
 		if result == "error":
 			r.ok(False, "probe", f"{label} (could not run: {item['run']})")
 		elif result == "fail":
@@ -83,6 +93,13 @@ def check_probe(r):
 		else:
 			r.ok(True, "probe", label)
 			r.warn(now["seen_fail"], "probe", f"{key} has never been seen to fail; break the code once to prove the check works")
+
+	for name in DIMENSIONS:
+		if name in scores:
+			passing, baseline, total = scores[name]
+			print(f"{name:<13} {passing}/{total} pass (baseline {baseline}/{total})")
+		else:
+			print(f"{name:<13} not measured")
 
 	with open(ledger_path, "w", encoding="utf-8") as fh:
 		json.dump(ledger, fh, indent=2, sort_keys=True)
