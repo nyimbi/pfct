@@ -1,0 +1,84 @@
+import os
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from pfct_gates.core import Report
+from pfct_gates.probe import check_probe
+
+ENTRY = "  - id: {id}\n    statement: {id} holds\n    severity: {severity}\n    run: {run}\n"
+
+
+class ProbeTest(unittest.TestCase):
+	def setUp(self):
+		tmp = tempfile.TemporaryDirectory()
+		self.addCleanup(tmp.cleanup)
+		self.root = tmp.name
+		os.makedirs(os.path.join(self.root, "docs", "pfct"))
+
+	def probe(self, *entries):
+		body = "invariants:\n" + "".join(
+			ENTRY.format(id=i, severity=s, run=r) for i, s, r in entries
+		)
+		with open(os.path.join(self.root, "docs", "pfct", "invariants.yaml"), "w", encoding="utf-8") as fh:
+			fh.write(body)
+		report = Report(self.root)
+		check_probe(report)
+		return report
+
+	def flag(self, present):
+		path = os.path.join(self.root, "ok")
+		if present:
+			open(path, "w").close()
+		elif os.path.exists(path):
+			os.remove(path)
+
+	def test_missing_file_fails(self):
+		report = Report(self.root)
+		check_probe(report)
+		self.assertIn("invariants.yaml", report.failures[0])
+
+	def test_failures_are_listed_most_severe_first(self):
+		report = self.probe(("LOW", "P3", "'false'"), ("HIGH", "P0", "'false'"))
+		self.assertEqual(len(report.failures), 2)
+		self.assertIn("HIGH", report.failures[0])
+
+	def test_a_check_never_seen_to_fail_is_unproven(self):
+		report = self.probe(("A", "P1", "'true'"))
+		self.assertEqual(report.failures, [])
+		self.assertTrue(any("never been seen to fail" in a for a in report.advisories))
+
+	def test_fail_then_pass_is_proven(self):
+		self.probe(("A", "P1", "test -f ok"))
+		self.flag(True)
+		report = self.probe(("A", "P1", "test -f ok"))
+		self.assertEqual(report.failures, [])
+		self.assertEqual(report.advisories, [])
+
+	def test_changing_the_command_discards_the_proof(self):
+		self.probe(("A", "P1", "test -f ok"))
+		report = self.probe(("A", "P1", "'true'"))
+		self.assertTrue(any("never been seen to fail" in a for a in report.advisories))
+
+	def test_regression_is_named(self):
+		self.flag(True)
+		self.probe(("A", "P1", "test -f ok"))
+		self.flag(False)
+		report = self.probe(("A", "P1", "test -f ok"))
+		self.assertIn("regression", report.failures[0])
+
+	def test_removing_an_invariant_fails(self):
+		self.probe(("A", "P1", "'true'"), ("B", "P1", "'true'"))
+		report = self.probe(("A", "P1", "'true'"))
+		self.assertTrue(any("B" in f and "removed" in f for f in report.failures))
+
+	def test_a_command_that_cannot_run_is_not_proof(self):
+		self.probe(("A", "P1", "no-such-command-xyz"))
+		report = self.probe(("A", "P1", "no-such-command-xyz"))
+		self.assertIn("could not run", report.failures[0])
+
+
+if __name__ == "__main__":
+	unittest.main()

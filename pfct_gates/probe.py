@@ -1,0 +1,89 @@
+"""probe: run the target's invariants and keep them from regressing.
+
+An invariant is a statement about the platform plus a command that exits 0
+when it holds. The ledger remembers what each command has been seen to do, so
+that a pass counts as proof only after the same command has failed, a pass
+that later fails is a regression, and an invariant cannot quietly disappear.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+
+from pfct_gates.core import P, load_yaml
+
+SEVERITIES = ("P0", "P1", "P2", "P3")
+TIMEOUT_SECONDS = 600
+# Shell exit codes for "not executable" and "not found".
+CANNOT_RUN = (126, 127)
+
+
+def _run(root, command):
+	"""Return "pass", "fail" or "error" (the check itself could not run)."""
+	try:
+		done = subprocess.run(command, shell=True, cwd=root, capture_output=True, timeout=TIMEOUT_SECONDS)
+	except subprocess.TimeoutExpired:
+		return "error"
+	if done.returncode == 0:
+		return "pass"
+	return "error" if done.returncode in CANNOT_RUN else "fail"
+
+
+def _entries(r, data):
+	entries, seen = [], set()
+	for item in (data or {}).get("invariants") or []:
+		valid = (
+			isinstance(item, dict)
+			and all(isinstance(item.get(k), str) and item[k].strip() for k in ("id", "statement", "run"))
+			and item.get("severity") in SEVERITIES
+		)
+		if not r.ok(valid, "probe", f"invariant needs id, statement, run and severity P0-P3: {item!r}"):
+			continue
+		if r.ok(item["id"] not in seen, "probe", f"duplicate invariant id {item['id']}"):
+			seen.add(item["id"])
+			entries.append(item)
+	return entries
+
+
+def check_probe(r):
+	path = P(r.root, "invariants.yaml")
+	if not r.ok(os.path.isfile(path), "probe", "docs/pfct/invariants.yaml is missing"):
+		return
+	entries = _entries(r, load_yaml(r, path, "probe"))
+	if not r.ok(bool(entries), "probe", "invariants.yaml lists no valid invariants"):
+		return
+
+	ledger_path = P(r.root, "probe-ledger.json")
+	ledger = {}
+	if os.path.isfile(ledger_path):
+		with open(ledger_path, encoding="utf-8") as fh:
+			ledger = json.load(fh)
+
+	for gone in sorted(set(ledger) - {e["id"] for e in entries}):
+		r.ok(False, "probe", f"{gone} was removed from invariants.yaml; restore it, or delete its ledger entry in a reviewed commit")
+
+	for item in sorted(entries, key=lambda e: e["severity"]):
+		key, label = item["id"], f"{item['id']} {item['severity']}: {item['statement']}"
+		before = ledger.get(key, {})
+		if before.get("run") != item["run"]:
+			before = {}
+		result = _run(r.root, item["run"])
+		now = {
+			"run": item["run"],
+			"seen_fail": before.get("seen_fail", False) or result == "fail",
+			"seen_pass": before.get("seen_pass", False) or result == "pass",
+		}
+		ledger[key] = now
+		if result == "error":
+			r.ok(False, "probe", f"{label} (could not run: {item['run']})")
+		elif result == "fail":
+			r.ok(False, "probe", f"{label} ({'regression' if now['seen_pass'] else 'does not hold'})")
+		else:
+			r.ok(True, "probe", label)
+			r.warn(now["seen_fail"], "probe", f"{key} has never been seen to fail; break the code once to prove the check works")
+
+	with open(ledger_path, "w", encoding="utf-8") as fh:
+		json.dump(ledger, fh, indent=2, sort_keys=True)
+		fh.write("\n")

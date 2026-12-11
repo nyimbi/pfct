@@ -48,6 +48,8 @@ Never wait for an answer. Never leave a question open. Where a value cannot be e
 
 No gate holds a run. Intake, every phase, and Phase 10 proceed past a failed check: you make the pragmatic decision that unblocks the work, record it with its evidence, and continue. The phases gate reports one frontier, the first phase with a failure: that phase's failures are the work list and set the exit status. Later phases are listed as pending and are not due yet. The only place a run can end blocked is the `Run status` line of `execution/report.md`, as EXECUTION.md defines. A run that stops for input has failed the brief.
 
+Gates check that the analysis exists; `probe` checks that the platform behaves. For each defect you find, add an invariant to `docs/pfct/invariants.yaml`, see it fail, then fix it. See `docs/probe.md`.
+
 ## Autonomy contract
 
 End-to-end unattended operation is a designed property, audited here so no decision point silently requires a human. Every situation below has a pre-committed autonomous disposition; the operator's only necessary acts are invoking the run and fixing *environment preconditions* a run cannot fix for itself (no git tree, no kit, missing `git`/`python3`), plus post-run actions that are legitimately theirs (rotating a leaked credential, reading `manual-checks.md`, deleting a finished branch).
