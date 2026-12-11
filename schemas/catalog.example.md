@@ -1,12 +1,26 @@
 # Feature catalog
 
-Every feature of the product, what it lets people do, and what this run will do to it. Grouped by the job it serves. Kept current through the run.
+Every job the product supports, through which screens and controls, and every feature behind them. Kept current through the run.
+
+## Jobs
+
+| ID | Domain | Actor | Job | Trigger | Done | Status | Screens and affordances | Check | Priority |
+|---|---|---|---|---|---|---|---|---|---|
+| J-01 | disposition | quality manager | find out why a batch failed and decide its fate | a batch finishes inspection with rejections | released, reworked or scrapped, with who, why and the calibration on record | partial | Batches list, then Batch detail; filter "rejects"; **Release**, **Rework**, **Scrap** buttons; reason field. Missing: the rejection reason per part is not shown | C-J01 | P1 |
+| J-02 | analytics | quality manager | know which process change caused a rise in defects | the defect rate passes its control limit | the likely cause is named with evidence and confidence, and a corrective action assigned | missing | None today: managers join change logs to defect counts in a spreadsheet. Planned: alert, then Cause panel with **Assign action** | C-J02 | P1 |
+| J-03 | disposition | auditor | reconstruct who released a batch and on what evidence | an audit request names a batch | the decision, actor, reason, evidence and calibration are exported | partial | Audit log screen. Hidden: export needs the admin role, which auditors lack | C-J03 | P2 |
+
+Orphan affordances found: the **Recalculate** button on Batch detail serves no job and changes nothing visible; remove it, or find the job it was for.
+
+## Features
 
 | Status today | Meaning |
 |---|---|
 | works | a user can do it end to end, and a check shows it |
 | partial | some steps work, or it works for some users only |
 | broken | it exists but fails |
+| planned | specified in docs or tests, not built |
+| implied | nobody wrote it down, but the domain cannot work without it |
 | missing | users need it and the product does not have it |
 
 ## Know which parts in a batch are safe to ship

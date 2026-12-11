@@ -14,7 +14,11 @@ PFCT's research looked outward: users, competitors, the state of the art. This p
 | Each job has a trigger and an observable done outcome | `prompts/product.md`; `target.yaml` fields `trigger` and `done`, required by `score` |
 | Model lifecycles: states, transitions, gates, task projection, deadlines and escalation, notifications, audit | `prompts/product.md`, step 2a; lifecycle invariants in `prompt.md` step 3 |
 | A concrete definition of done per job: server-side authority, a full audit record, an interface showing state, owner, next action, blockers, deadline and history; tests for normal, blocked, unauthorised and reversal paths | `prompt.md` step 3 (`coverage`); `prompts/review.md` |
-| Statuses `planned` and `implied`; mark a job as working only when verified | `prompts/product.md`, step 6; `prompts/research.md`, question 4 |
+| Statuses `planned` and `implied`; mark a job as working only when verified | `prompts/product.md`, step 7; `prompts/research.md`, question 4 |
+
+## Added after review with the owner
+
+A jobs table for human readers opens `catalog.md`, and each job is reconciled with the screens and affordances that perform it (`prompts/product.md`, step 6): missing, broken, hidden and orphan affordances are findings. End-to-end checks drive the interface the actor actually uses, so a passing check proves the affordances work, and the reviewer does each job through that interface and checks the table against it.
 
 ## Rejected
 

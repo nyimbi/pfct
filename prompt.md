@@ -85,7 +85,7 @@ Facts get executed checks in `invariants.yaml`, each a command that exits 0 when
 
 | Dimension | Write |
 |---|---|
-| `coverage` | End-to-end tests per job, from its trigger to its done outcome, with real data: the normal path, a blocked path (missing input or a failed gate), an actor without the authority to do it, and, where the job allows, a reversal or reopening. A job is done when authority is enforced on the server, the audit record names the actor, reason, before and after, evidence and time, and the interface shows the state, owner, next action, blockers, deadline and history |
+| `coverage` | End-to-end tests per job, from its trigger to its done outcome, with real data, driven through the interface its actor actually uses (a real browser for a screen, the public API for an integration), so a passing test proves the affordances exist and work: the normal path, a blocked path (missing input or a failed gate), an actor without the authority to do it, and, where the job allows, a reversal or reopening. A job is done when authority is enforced on the server, the audit record names the actor, reason, before and after, evidence and time, and the interface shows the state, owner, next action, blockers, deadline and history |
 | `correctness` (lifecycles) | For each modelled lifecycle: illegal transitions are refused, terminal states stay terminal, and every gate is enforced on the server |
 | `correctness` | Invariants on the risky paths: authorization, failure handling (a failed action never reports success), data integrity, and anything that moves money or machinery |
 

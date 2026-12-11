@@ -62,9 +62,24 @@ Twenty clever but unwanted features are worse than none, so if a domain cannot r
 
 Rank features by opportunity (importance of the outcome times how poorly it is served), weighed against effort, risk and strategic value (does it build the edge?). Say what is in this run, what is deferred and why, and what is out of scope for good. Non-goals are decisions too, and the owner should see them.
 
-## 6. Write the catalog
+## 6. Reconcile jobs with screens and affordances
 
-Write `docs/pfct/catalog.md` for people, not agents: every feature the product has or will have, one entry each, grouped by the job it serves. Start from the format in `$KIT/schemas/catalog.example.md`. Each entry says:
+A job is supported only if its actor can do every step of it, through the interface they actually use. For each job, walk its map from trigger to done, as that actor, in the running product, and record for each step the screen (or API, command or message, for actors without a screen) and the affordance that performs it: the button, form, field, link, shortcut or notification action. Then name what the walk found:
+
+- **missing affordances:** a step with no control, so the job can be done only through the database, an admin shell, another role's account or a workaround;
+- **broken affordances:** a control that exists but fails, does nothing, or reports success without the effect;
+- **hidden affordances:** a control the actor has no way to discover, or one that needs a permission their role lacks;
+- **orphan affordances:** screens and controls that serve no job. Each either reveals a job you missed or is clutter to remove.
+
+Do this for today's product during research, and keep it current as the run builds. A missing, broken or hidden affordance is a defect of the job, whatever the backend can do.
+
+## 7. Write the catalog
+
+Write `docs/pfct/catalog.md` for people, not agents. Start from the format in `$KIT/schemas/catalog.example.md`.
+
+It opens with the jobs table, one row per job: id, domain, actor, the job, trigger, done, status today, the screens and affordances that perform it (from step 6, with any missing, broken or hidden ones named), the check that proves it, and priority. A reader should be able to see in one table what the product lets each kind of user do, and where it falls short.
+
+Then every feature the product has or will have, one entry each, grouped by the job it serves. Each entry says:
 
 - what it lets the user do, in their words;
 - its kind: improve (does it today, must do it better), gap (competitors do it, we do not) or new (no product does it), and its domain;

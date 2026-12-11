@@ -29,6 +29,8 @@ You do not have the builder's reasoning, and you should not ask for it. Judge wh
 - Is the next step the smallest one that lets them experience the value, and is what it costs them clear?
 - Is anything deceptive: invented urgency or scarcity, testimonials or numbers that cannot be traced, hidden costs, a cancellation harder than the signup, shaming the reader for declining? Each instance is a defect and decides the verdict against us, however well it might convert.
 
+Do each job through the interface its actor uses, as that actor, and compare with the jobs table in `catalog.md`: is every step reachable and discoverable, does every control do what it says, and is there any step that can only be done another way? A job the table marks as working that you cannot do through its listed affordances is a defect, and so is the table being wrong.
+
 For each job, also check its definition of done: authority is enforced on the server, not only hidden in the interface; the audit record names the actor, reason, before and after, evidence and time; the interface shows the current state, the owner, the next action, what blocks it, the deadline and the history; and every notification leads somewhere the user can act. Each gap is a defect.
 
 **4. Judge the architecture.** Read the code. Would the next ten features users need be easy to add, by someone new to the codebase? Look for concepts with no owner or two owners, the same concept implemented in several places, logic in the wrong layer, interface with no backend or backend with no interface, and failure handling that hides failures.
