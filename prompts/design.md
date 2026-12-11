@@ -30,18 +30,18 @@ Then critique the plan as a generator's default: for each decision, would a gene
 
 ## 5. Shape every screen
 
-- **One or two dominant actions per screen,** marked by size, colour, containment and placement within easy reach; nothing else competes, and one accent colour carries emphasis.
+- **One or two dominant actions per screen,** marked by size, colour, containment and placement within easy reach; nothing else competes. Keep emphasis to one accent hue (a heuristic threshold from the evidence, not a measured rule).
 - **Conventions in structure, novelty in styling.** Lists stay lists, navigation sits where the platform puts it, actions keep text labels unless the icon is universal. Expressive designs lost where they broke familiar patterns or added colour.
-- **Low complexity on first contact** (landing, onboarding, empty states): first impressions form in under a twentieth of a second and favour simple, typical layouts.
+- **Low complexity on first contact** (landing, onboarding, empty states): first impressions form in as little as 17 ms, well within 50 ms, and favour simple, typical layouts.
 - **Size and place frequent targets by Fitts' law:** bigger and closer for what is used most.
-- **Never make people carry more than about three items** from one step to the next: show the reference values where they are needed.
+- Do not make people carry more than about three items from one step to the next (short-term memory holds three to five chunks; this is a conservative inference): show the reference values where they are needed.
 - **Curate where overload is real:** for novices, many-attribute choices, and uncertain preferences, cut, group or recommend. Do not apply a fixed limit on options elsewhere; order and group instead.
 - **Every default is a decision with an owner:** the choice most users would make for themselves, visible, reversible in one step, never serving the business against the user.
 - **Personalisation the user controls** beats layouts that rearrange themselves; primary controls never move.
 
 ## 6. Design every state, and the peak and the end of every job
 
-Design the states before the happy path: empty, loading, error, partial, offline, overflowing, at the narrowest and widest widths, in light and dark. Then, for each core job in the jobs table, name its hardest moment and fix it first, and design its ending: a clear done state, what changed, and an undo window. People remember the worst moment and the end far more than the average.
+Design the states before the happy path: empty, loading, error, partial, offline, overflowing, at the narrowest and widest widths, in light and dark. Then, for each core job in the jobs table, name its hardest moment and fix it first, and design its ending: a clear done state, what changed, and an undo window. People remember the worst moment and the end about as much as the average of every moment, and hardly at all the duration (a meta-analysis over 174 effect sizes; mostly non-software studies, so treat as a strong prior, not a measurement).
 
 Time is designed too: feedback within 0.1 s of any input, a busy state from 1 s, specific progress and a way to cancel from 10 s. Progress that speeds up at the end feels faster; never stall near the end. Skeletons only for whole regions that take over about a second, matching the final layout. Optimistic updates only where the action is reversible, with a visible failure.
 

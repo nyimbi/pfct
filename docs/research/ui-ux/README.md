@@ -135,6 +135,12 @@ Scores across the five notes after their own repairs, then for the synthesis as 
 
 **Fixed during review.** Synthesis finding ids corrected after checking each against `findings.yaml` (eight were misattributed); a finding marked `contradicted` on one source re-marked `supported` (it is supported by its source; the contradiction was with a local skill); Q4's INP threshold qualified, since INP needs interactions: lab runs report Total Blocking Time and scripted INP.
 
+## Independent review
+
+`REVIEW.md` (2026-12-11): verdict "sound with repairs". Twenty-three spot-checked claims verified against the archived extracts and stored markdown, and every cited source id resolves to an archive. Five wording repairs were required and applied to `prompts/design.md` and `prompts/review.md`: overstatement of the peak-end effect, the model-generation boundary on the ease-of-use result, the provenance of the "quarter of stated rationales" figure, two heuristics stated as rules, and the first-impression timing. No decision changed.
+
+**Missing questions, ranked by impact on PFCT's output:** data visualisation and charts (zero coverage in this research); forms and validation (the core of operational tools); information density and expert long-term use (the Operate mode has no evidence base); typography. Each is a candidate for a later topic folder, `docs/research/ui-ux-viz/`, `-forms/`, `-density/`.
+
 ## Status
 
-Plan written, research done and synthesised 2026-12-11. Independent review: `REVIEW.md`, once written.
+Plan written, research done and synthesised 2026-12-11. Independent review: `REVIEW.md`, written and applied 2026-12-11.

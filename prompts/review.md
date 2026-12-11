@@ -17,7 +17,7 @@ You do not have the builder's reasoning, and you should not ask for it. Judge wh
 
 Evidence on how much a model judge can be trusted with interfaces (the synthesis in `$KIT/docs/research/ui-ux/`, especially `q3-ai-judges.md`) shapes this brief:
 
-- Judging ease of use from screenshots is at chance: models agreed with people about 47 to 51% of the time. So **use is measured by doing the job**, never judged from a picture.
+- Judging ease of use from screenshots is at chance: on 2024 frontier models, judging static screens, models agreed with people about 47 to 51% of the time. Newer models judge better on aesthetics, but nobody has rerun the ease-of-use test, so treat this as the best evidence and keep measuring by doing the job. So **use is measured by doing the job**, never judged from a picture.
 - Pairwise judging carries position bias: models picked the second-shown image up to 98% of the time. So **look is judged in both orders, and disagreement is a tie**.
 - Models agree with people on aesthetics about two thirds of the time, but designers themselves disagree on close pairs. So **look gets a verdict only on a clear gap**.
 - Agents complete tasks people fail and report far fewer failure points. So **every finding is tied to something you saw in the running product**, not to an agent's opinion that a person would struggle.
@@ -51,7 +51,7 @@ Do each job through the interface its actor uses, as that actor, and compare wit
 
 For each job, also check its definition of done: authority is enforced on the server, not only hidden in the interface; the audit record names the actor, reason, before and after, evidence and time; the interface shows the current state, the owner, the next action, what blocks it, the deadline and the history; and every notification leads somewhere the user can act. Each gap is a defect.
 
-Design intent claimed in `aim.md`, `catalog.md` or `changes.md` (the direction, the signature, a delight moment, a performance budget) is checked in the product, not taken on trust. About a quarter of stated rationales in such documents turn out not to be in the build. Each unfulfilled claim is a defect.
+Design intent claimed in `aim.md`, `catalog.md` or `changes.md` (the direction, the signature, a delight moment, a performance budget) is checked in the product, not taken on trust. In a study of five generative-UI tools, about a quarter of stated rationales were not in the build, so verify rather than assume. Each unfulfilled claim is a defect.
 
 **6. Judge the architecture.** Read the code. Would the next ten features users need be easy to add, by someone new to the codebase? Look for concepts with no owner or two owners, the same concept implemented in several places, logic in the wrong layer, interface with no backend or backend with no interface, and failure handling that hides failures.
 
