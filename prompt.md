@@ -44,7 +44,9 @@ Use `$KIT/INTAKE.md` for stack detection and credential discovery (never print a
 
 ### 2. Aim
 
-Write `target.yaml`:
+First do the product work, following `$KIT/prompts/product.md`, as the best product manager and technical product manager in this domain would: segment the users by the job they do; map each job step by step, with the outcomes users judge it by, how important and how poorly served each one is, and the pains at each step with their cost; turn the underserved outcomes into features, each with acceptance criteria, a success metric, non-goals and its technical requirements; then prioritise and scope. Write the result for people as the feature catalog, `docs/pfct/catalog.md`: every feature the product has or will have, its status today, and what this run will do to it.
+
+Then write `target.yaml`:
 
 - **Jobs.** Every job a user of this domain needs done. Three kinds, and the target needs all three: jobs the product does today and must do better, jobs competitors do that this product lacks, and new capabilities that no product offers yet. The third kind is where the product becomes better than the state of the art rather than equal to it. Use `$KIT/USERS.md` for evidence about users.
 - **Benchmark.** For each job, the best existing product at it, what it does, and an archived source. For a new capability, the benchmark is how people cope today: the spreadsheet, the script, the manual process, with evidence of what it costs them.
@@ -82,7 +84,9 @@ Plan the whole change before building any of it, following `$KIT/prompts/plan.md
 - cut it into milestones, each of which leaves the product working and better, so a run that stops after any of them is still a success;
 - specify each item: what it satisfies, the approach and the alternatives it beat, the code and data it touches, any migration with its rollback, the tests that prove it, and its risks.
 
-A fresh agent reviews the plan against the target and the code, and records `plan` in `review.yaml` with a verdict and reasons. Revise until it is `sound`. When building shows part of the plan is wrong, revise it and say why; do not push on, and do not quietly improvise around it.
+A fresh agent reviews the plan against the target and the code, and records `plan` in `review.yaml` with a verdict and reasons. Revise until it is `sound`.
+
+Then write the synthesis for people, `docs/pfct/changes.md`: everything this run will change and why, in a few pages an owner can read in ten minutes. Lead with what will be different for each kind of user and the evidence it matters; then the changes grouped by milestone, each linked to its catalog entry; then what changes underneath (architecture, data, migrations) and what it buys; then the risks, what is out of scope, and every decision that needs the owner. Keep it current: as each milestone lands, mark what shipped and what the checks and the reviewer showed. When building shows part of the plan is wrong, revise it and say why; do not push on, and do not quietly improvise around it.
 
 ### 5. Build
 
@@ -122,7 +126,7 @@ Exit 0 means the target and the plan were judged sound, every job works, every c
 
 1. Anything that needs the owner, first, each as a precise question.
 2. The headline from `score`: jobs working now against the baseline, and each dimension's score against its baseline.
-3. For each job: whether it works, the latest verdict against its benchmark, and the edge.
+3. For each job: whether it works, the latest verdict against its benchmark, and the edge. Point to `catalog.md` and `changes.md` for the full picture.
 4. What changed for a user, in their words, in order of impact.
 5. Defects found and fixed, by severity.
 6. What is left, and why.

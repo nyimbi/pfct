@@ -24,6 +24,9 @@ class ScoreTest(unittest.TestCase):
 		self.addCleanup(tmp.cleanup)
 		self.root = tmp.name
 		os.makedirs(os.path.join(self.root, "docs", "pfct"))
+		for name in ("catalog.md", "changes.md"):
+			with open(os.path.join(self.root, "docs", "pfct", name), "w", encoding="utf-8") as fh:
+				fh.write("x")
 		self.touch("docs/benchmark.md")
 		self.checks = [
 			check("C-1", "coverage"),
@@ -107,6 +110,11 @@ class ScoreTest(unittest.TestCase):
 		self.assert_fails_with("foundation review of target.yaml: no verdict")
 		self.review["foundation"] = {"verdict": "not yet", "why": "the benchmark is a listicle, not a product"}
 		self.assert_fails_with("benchmark is a listicle")
+
+	def test_people_get_a_catalog_and_a_synthesis(self):
+		self.touch("built")
+		os.remove(os.path.join(self.root, "docs", "pfct", "changes.md"))
+		self.assert_fails_with("docs/pfct/changes.md is missing")
 
 	def test_not_done_until_the_plan_is_judged_sound(self):
 		self.touch("built")

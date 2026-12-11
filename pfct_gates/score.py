@@ -56,6 +56,8 @@ def _review(r, jobs, ui, landing):
 	path = P(r.root, "review.yaml")
 	if not r.ok(os.path.isfile(path), "score", "docs/pfct/review.yaml is missing: no independent review yet"):
 		return
+	for name, what in (("catalog.md", "the feature catalog"), ("changes.md", "the synthesis of changes")):
+		r.ok(os.path.isfile(P(r.root, name)), "score", f"docs/pfct/{name} is missing: people have no {what} to read")
 	review = load_yaml(r, path, "score") or {}
 	foundation = review.get("foundation")
 	if _judged(r, foundation, "foundation review of target.yaml"):

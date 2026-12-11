@@ -14,6 +14,8 @@ You do not have the researcher's reasoning beyond what they wrote. Judge the evi
 
 **Do the jobs follow from the evidence?** Trace each job to the sources behind it. Is it something real users need, in their own words, or something the researcher assumed? Which jobs do the sources show users need that the target does not list? Are the most painful jobs given the most weight?
 
+**Is the product analysis deep enough?** Read `docs/pfct/catalog.md`. Is each job mapped step by step, with outcomes users would recognise as how they judge it? Are importance and satisfaction drawn from evidence, and do the priorities follow from them? Does each feature have acceptance criteria, a success metric, non-goals and its technical requirements? Would a senior product manager in this domain sign off on the scope, and would a senior engineer believe the technical notes?
+
 **Is the pain the real one?** Is it specific enough to recognise, grounded in what users actually said, and large enough to act on? Would a person who has it read the statement and say "yes, that is exactly it"?
 
 **Are the benchmarks the strongest?** For each job, is the named product really the best at it, by evidence, or merely the best known? Search for a stronger one yourself. A weak benchmark makes beating it meaningless.

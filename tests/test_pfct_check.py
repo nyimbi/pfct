@@ -1692,7 +1692,7 @@ class PromptBundleTest(unittest.TestCase):
 
 	def test_prompt_hands_each_role_its_brief(self):
 		body = self.read("prompt.md")
-		for name in ("research", "foundation", "plan", "review", "design", "landing"):
+		for name in ("research", "product", "foundation", "plan", "review", "design", "landing"):
 			self.assertIn(f"$KIT/prompts/{name}.md", body)
 			self.assertTrue(os.path.isfile(os.path.join(KIT, "prompts", f"{name}.md")), name)
 

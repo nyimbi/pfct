@@ -39,6 +39,8 @@ Append one round to `docs/pfct/review.yaml` in the format of `schemas/review.exa
 - `landing`: `verdict` and `why`, when there is a landing page.
 - `architecture`: `sound` or `not yet`, and `why`.
 
+Also say in `why` where `docs/pfct/catalog.md` or `docs/pfct/changes.md` claims something the product does not do. Those documents are what people read, so they must be true.
+
 `why` is the work list for the next round, so make it specific enough to act on: what you saw, where, and what better looks like. "Spacing feels off" is not a reason; "the table rows are 32 px while the cards beside them use 24 px gutters, so the two columns never line up" is.
 
 `ours` means you would choose it, with your own money and your own working day. `even` is not a pass.
