@@ -24,7 +24,7 @@ spec = importlib.util.spec_from_file_location("pfct_check", CHECKER)
 checker = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(checker)
 
-from pfct_gates import lengths, preflight  # noqa: E402
+from pfct_gates import lengths, phases as phase_gates, preflight  # noqa: E402
 
 HYGIENE = checker.HYGIENE_CLUSTERS
 MANAGEMENT = checker.MANAGEMENT_CLUSTERS
@@ -1952,6 +1952,103 @@ class VerdictSemanticsTest(unittest.TestCase):
 	def test_open_finding_with_defect_present_is_not_a_regression(self):
 		report = self.run_recheck("ORDERS[id] = qty\n", "open")
 		self.assertFalse(failures_about(report, "findings/regression"))
+
+
+class RunNeverBlocksTest(unittest.TestCase):
+	"""A run stops only in the execution report. Phase gates never cascade into a block."""
+
+	def setUp(self):
+		self.tmp = tempfile.mkdtemp(prefix="pfct-noblock-")
+		self.addCleanup(shutil.rmtree, self.tmp, True)
+
+	def test_later_phases_still_run_after_an_earlier_failure(self):
+		ran = []
+
+		def fake(n, fail):
+			def fn(r):
+				ran.append(n)
+				if fail:
+					r.ok(False, "phase", f"phase {n} failed on purpose")
+			return fn
+
+		fakes = {f"phase{n}": fake(n, n == 2) for n in range(8)}
+		report = checker.Report(self.tmp)
+		with mock.patch.multiple(phase_gates, **fakes):
+			phase_gates.run_phases(report)
+		self.assertEqual(ran, list(range(8)))
+		self.assertTrue(failures_about(report, "phase 2 failed"))
+		self.assertFalse(failures_about(report, "blocked"))
+
+
+class MarkerStatusTest(unittest.TestCase):
+	def setUp(self):
+		self.tmp = tempfile.mkdtemp(prefix="pfct-marker-")
+		self.addCleanup(shutil.rmtree, self.tmp, True)
+
+	def run_markers(self, extra):
+		body = ("phase: 3\ncompleted_at: 2026-12-11T12:00:00Z\n"
+			"inputs_hash: \"sha256:abc\"\ncheck_output: \"gate output\"\n" + extra)
+		_wt(self.tmp, "docs/pfct/_phases/3.done", body)
+		report = checker.Report(self.tmp)
+		checker.check_markers(report)
+		return report
+
+	def test_passed_marker_needs_no_reason(self):
+		self.assertFalse(failures_about(self.run_markers("status: passed\n"), "marker"))
+
+	def test_degraded_marker_without_reason_fails(self):
+		self.assertTrue(failures_about(self.run_markers("status: degraded\n"), "marker"))
+
+	def test_degraded_marker_with_reason_passes(self):
+		report = self.run_markers('status: degraded\nreason: "lane 13 unreachable, disclosed"\n')
+		self.assertFalse(failures_about(report, "marker"))
+
+	def test_unknown_status_fails(self):
+		self.assertTrue(failures_about(self.run_markers("status: maybe\n"), "marker"))
+
+
+class RunStatusTest(unittest.TestCase):
+	def setUp(self):
+		self.tmp = tempfile.mkdtemp(prefix="pfct-runstatus-")
+		self.addCleanup(shutil.rmtree, self.tmp, True)
+		_wy(self.tmp, "docs/plans/pfct/plan.yaml", {"schema_version": 1, "items": [
+			{"id": "P-001", "title": "t", "workstream": "W-01", "effort": "low",
+			 "exit_test": "true", "findings": [], "capabilities": [], "depends_on": []},
+			{"id": "P-002", "title": "t", "workstream": "W-01", "effort": "low",
+			 "exit_test": "true", "findings": [], "capabilities": [], "depends_on": []}]})
+
+	def run_status(self, items, status_line):
+		_wy(self.tmp, "docs/plans/pfct/execution/todo.yaml", {
+			"schema_version": 1, "run_id": "r1", "branch": "pfct/r1", "items": items})
+		_wt(self.tmp, "docs/plans/pfct/execution/report.md", "# Report\n\n"
+			+ status_line + "\n\nP-001 P-002 recheck slop code review reviewer: self:golden\n")
+		report = checker.Report(self.tmp)
+		checker.check_execution(report)
+		return report
+
+	DONE = {"id": "P-001", "status": "done", "attempts": 1, "commit": "4cda2436e2",
+		"exit_output": "exit=0", "quality_output": "ruff: clean"}
+	BLOCKED = {"id": "P-002", "status": "blocked", "attempts": 1, "blocker": "service unreachable"}
+
+	def test_complete_requires_every_item_done(self):
+		report = self.run_status([self.DONE, self.BLOCKED], "Run status: complete")
+		self.assertTrue(failures_about(report, "run status"))
+
+	def test_complete_with_degradation_accepts_a_blocked_item(self):
+		report = self.run_status([self.DONE, self.BLOCKED], "Run status: complete with degradation")
+		self.assertFalse(failures_about(report, "run status"))
+
+	def test_blocked_is_refused_when_an_item_is_done(self):
+		report = self.run_status([self.DONE, self.BLOCKED], "Run status: blocked")
+		self.assertTrue(failures_about(report, "run status"))
+
+	def test_blocked_is_allowed_when_no_item_is_done(self):
+		report = self.run_status([dict(self.BLOCKED, id="P-001"), dict(self.BLOCKED)], "Run status: blocked")
+		self.assertFalse(failures_about(report, "run status"))
+
+	def test_report_must_state_a_run_status(self):
+		report = self.run_status([self.DONE, self.BLOCKED], "The run went fine.")
+		self.assertTrue(failures_about(report, "run status"))
 
 
 class SubstancePrecisionTest(unittest.TestCase):

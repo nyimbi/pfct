@@ -36,7 +36,7 @@ At the end of Phase 9, `plans` recomputes the fingerprint and fails if it moved.
 
 What remains forbidden: cleaning, stashing, committing, resetting, or deleting a file the run did not create. Pre-existing work belongs to the operator, and a review does not tidy it.
 
-If `_incomplete` exists from an earlier abandoned attempt, remove it at intake and record the removal in `RUN-LOG.md`. It is this run's marker now.
+If `_incomplete` exists from an earlier abandoned attempt, remove it at intake and record the removal in `RUN-LOG.md`. No run writes `_incomplete`; the run status lives in `execution/report.md`.
 
 ## Step 2. Stack resolution
 
@@ -348,7 +348,7 @@ Every value intake could not establish becomes a row in `unknowns` with the defa
 python3 bin/pfct_check.py --root <target> intake
 ```
 
-Exit 0 means initiation is done and Phase 0 may start. The check enforces: every block present, no credential value in the file, the degradation recorded when the credential is absent or refused, competitors carrying sources, core jobs in range, and every unknown carrying the default that was taken.
+Exit 0 means initiation is complete. A nonzero exit does not hold Phase 0: each failing item is fixed, taken as a documented default with `provisional: true`, or disclosed, and then Phase 0 starts. The check enforces: every block present, no credential value in the file, the degradation recorded when the credential is absent or refused, competitors carrying sources, core jobs in range, and every unknown carrying the default that was taken.
 
 ## Failure matrix
 

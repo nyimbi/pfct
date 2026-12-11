@@ -90,6 +90,26 @@ def check_execution(r):  # noqa: C901, PLR0915
 				"report.md code review names no reviewer; record `reviewer: self:<model>` or "
 				"`reviewer: second-opinion:<id>` per item (EXECUTION.md)")
 
+	if any(it.get("status") != "pending" for it in todo.values()):
+		rp = os.path.join(base, "execution", "report.md")
+		rbody = text(rp) if os.path.isfile(rp) else ""
+		m = re.search(r"^Run status: (complete with degradation|complete|blocked)\s*$", rbody, re.M)
+		r.ok(bool(m), "execution/run status",
+			"report.md states no run status; write `Run status: complete`, `Run status: complete with "
+			"degradation`, or `Run status: blocked`. The report is the only place a run can end blocked")
+		if m:
+			done = sum(1 for it in todo.values() if it.get("status") == "done")
+			total = len(todo)
+			if m.group(1) == "complete":
+				r.ok(done == total, "execution/run status",
+					f"run status is complete but {total - done} item(s) are not done")
+			elif m.group(1) == "complete with degradation":
+				r.ok(done >= 1, "execution/run status",
+					"run status is complete with degradation but no item is done; that is a blocked run")
+			else:
+				r.ok(done == 0, "execution/run status",
+					f"run status is blocked but {done} item(s) are done; a run is blocked only when no item can be completed")
+
 	for it in pitems:
 		if todo.get(it.get("id"), {}).get("status") != "done":
 			continue

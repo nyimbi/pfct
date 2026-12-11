@@ -373,19 +373,19 @@ def check_markers(r):
 			continue
 		keys = {"phase", "completed_at", "inputs_hash", "check_output"} - set(m)
 		r.ok(not keys, "marker", f"{name} missing {sorted(keys)}")
+		status = m.get("status", "passed")
+		r.ok(status in ("passed", "degraded"), "marker",
+			f"{name} status {status!r} is not passed or degraded")
+		if status == "degraded":
+			r.ok(bool(str(m.get("reason") or "").strip()), "marker",
+				f"{name} is degraded without a reason; name the disclosure in disclosures.md")
 		if name.endswith("_complete"):
 			r.ok("tree_hash" in m, "phase-7", f"{name} missing tree_hash")
 
 
 def run_phases(r):
+	"""Run every phase check. A failure is reported, never a block: the agent resolves it or discloses it."""
 	checks = [(0, phase0), (1, phase1), (2, phase2), (3, phase3),
 		(4, phase4), (5, phase5), (6, phase6), (7, phase7)]
-	blocked = False
-	for n, fn in checks:
-		if blocked:
-			r.failures.append(f"[phase {n}] blocked: an earlier phase failed its check")
-			continue
-		before = len(r.failures)
+	for _, fn in checks:
 		fn(r)
-		if len(r.failures) > before:
-			blocked = True

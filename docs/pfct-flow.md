@@ -16,54 +16,60 @@ The validator, `bin/pfct_check.py`, checks each layer. The agent does the work. 
 ```mermaid
 flowchart TD
     OP["Operator: do a PFCT on this repo"] --> INT
-    INT["Intake: fingerprint tree, stack, credentials, constraints, prior research, competitors, jobs"] --> IG{"intake gate exits 0?"}
-    IG -- no --> FIXI["Fix the derived field and re-run intake"] --> INT
+    INT["Intake: fingerprint tree, stack, credentials, constraints, prior research, competitors, jobs"] --> IG{"Intake check passes?"}
+    IG -- no --> FIXI["Fix the field, or take the documented default and mark dependents provisional"] --> P0
     IG -- yes --> P0
 
-    P0["Phase 0: inventory and users"] --> G0{"phase 0 gate"}
-    G0 -- fail --> STOP["Run blocked: later phases skipped, RUN-LOG records the failure"]
-    G0 -- pass --> M0["Write _phases/0.done"]
-    M0 --> P1["Phase 1: control matrix"] --> G1{"phase 1 gate"}
-    G1 -- fail --> STOP
-    G1 -- pass --> M1["Write _phases/1.done"]
-    M1 --> P2["Phase 2: production evidence"] --> G2{"phase 2 gate"}
-    G2 -- fail --> STOP
-    G2 -- pass --> M2["Write _phases/2.done"]
-    M2 --> P3["Phase 3: lane plan"] --> G3{"phase 3 gate"}
-    G3 -- fail --> STOP
-    G3 -- pass --> M3["Write _phases/3.done"]
-    M3 --> P4["Phase 4: cross-cutting lanes 10 to 19"] --> G4{"phase 4 gate"}
-    G4 -- fail --> STOP
-    G4 -- pass --> M4["Write _phases/10.done to 19.done"]
-    M4 --> P5["Phase 5: domain lanes 20 onward"] --> G5{"phase 5 gate"}
-    G5 -- fail --> STOP
-    G5 -- pass --> M5["Write _phases/20.done onward"]
-    M5 --> P6["Phase 6: architecture synthesis"] --> G6{"phase 6 gate"}
-    G6 -- fail --> STOP
-    G6 -- pass --> M6["Write _phases/6.done"]
-    M6 --> P7["Phase 7: roadmap, completion report, reviews"] --> G7{"phase 7 gate"}
-    G7 -- fail --> STOP
-    G7 -- pass --> M7["Write _phases/7.done, then _complete last"]
-    M7 --> P8["Phase 8: draft the plan"] --> G8{"plans gate"}
-    G8 -- fail --> P8
-    G8 -- pass --> P9["Phase 9: six rationalization passes"] --> G9{"plans --strict"}
-    G9 -- fail --> P9
-    G9 -- pass --> PRE{"Phase 10 preconditions hold?"}
-    PRE -- no --> PART["Stop: no source edits, report what is missing"]
+    P0["Phase 0: inventory and users"] --> G0{"Phase 0 check passes?"}
+    G0 -- yes --> M0["Write _phases/0.done, status passed"] --> P1
+    G0 -- no --> R0["Retry once, then degrade: marker status degraded with a reason, disclosures.md"] --> P1
+    P1["Phase 1: control matrix"] --> G1{"Phase 1 check passes?"}
+    G1 -- yes --> M1["Write _phases/1.done, status passed"] --> P2
+    G1 -- no --> R1["Retry once, then degrade with a reason"] --> P2
+    P2["Phase 2: production evidence"] --> G2{"Phase 2 check passes?"}
+    G2 -- yes --> M2["Write _phases/2.done, status passed"] --> P3
+    G2 -- no --> R2["Retry once, then degrade with a reason"] --> P3
+    P3["Phase 3: lane plan"] --> G3{"Phase 3 check passes?"}
+    G3 -- yes --> M3["Write _phases/3.done, status passed"] --> P4
+    G3 -- no --> R3["Retry once, then degrade with a reason"] --> P4
+    P4["Phase 4: cross-cutting lanes 10 to 19"] --> G4{"Phase 4 check passes?"}
+    G4 -- yes --> M4["Write _phases/10.done to 19.done"] --> P5
+    G4 -- no --> R4["Retry once, then degrade with a reason"] --> P5
+    P5["Phase 5: domain lanes 20 onward"] --> G5{"Phase 5 check passes?"}
+    G5 -- yes --> M5["Write _phases/20.done onward"] --> P6
+    G5 -- no --> R5["Retry once, then degrade with a reason"] --> P6
+    P6["Phase 6: architecture synthesis"] --> G6{"Phase 6 check passes?"}
+    G6 -- yes --> M6["Write _phases/6.done"] --> P7
+    G6 -- no --> R6["Retry once, then degrade with a reason"] --> P7
+    P7["Phase 7: roadmap, completion report, reviews"] --> G7{"Phase 7 check passes?"}
+    G7 -- yes --> M7["Write _phases/7.done, then _complete last"] --> P8
+    G7 -- no --> R7["Retry once, then degrade with a reason"] --> P8
+
+    P8["Phase 8: draft the plan"] --> G8{"plans gate passes?"}
+    G8 -- yes --> P9
+    G8 -- no --> R8["Repair the failing items, amend them, then continue"] --> P9
+    P9["Phase 9: six rationalization passes"] --> G9{"plans --strict passes?"}
+    G9 -- yes --> PRE{"Phase 10 preconditions hold?"}
+    G9 -- no --> R9["Rerun the failing pass; record what changed"] --> PRE
+    PRE -- no --> REP["Repair: rerun a Phase 9 pass, or re-baseline with a disclosure"] --> LOOP
     PRE -- yes --> LOOP["Phase 10: for each item in dependency order"]
     LOOP --> ITEM["Search first, baseline, implement, test, slop audit, one commit"]
-    ITEM --> EG{"execution gate passes for the item?"}
-    EG -- no --> FIXE["Fix the todo entry before the next item"] --> LOOP
-    EG -- yes --> MORE{"more items?"}
+    ITEM --> EG{"Execution gate passes for the item?"}
+    EG -- no --> FIXE["Fix the todo entry before the next item"] --> ITEM
+    EG -- yes --> MORE{"More items?"}
     MORE -- yes --> LOOP
-    MORE -- no --> REP["Execution report, commits and quality gates"] --> DONE["Run complete"]
+    MORE -- no --> RPT["Execution report: Run status line"]
+    RPT --> ST{"Run status"}
+    ST -- "complete" --> DONE["Run complete"]
+    ST -- "complete with degradation" --> DONE
+    ST -- "blocked" --> BLK["Run blocked: no item done, blocker named in the report"]
 ```
 
-The flowchart shows the normal path. Four exits lead out of it: a failed phase gate blocks every later phase, a blocked item stops Phase 10 at its dependency boundary, a plan that is wrong stops the item that exposed it, and a run where more than a third of the items end blocked stops for review.
+The flowchart shows the whole run. No check holds it: a failed intake check, phase check, precondition, or plan gate is retried once, then repaired, defaulted, or degraded with a disclosure, and the run continues. The only node that can end the run blocked is the `Run status` line in the execution report, and it is `blocked` only when no plan item was completed.
 
 ## Intake
 
-Intake runs before Phase 0. It is the only step that reads the operator's environment to decide how the run will behave. Its record is `docs/pfct/intake.yaml`, and it must pass `pfct_check.py intake` (exit 0) before Phase 0 starts. Source: `INTAKE.md`.
+Intake runs before Phase 0. It is the only step that reads the operator's environment to decide how the run will behave. Its record is `docs/pfct/intake.yaml`, and its check (`pfct_check.py intake`) is run before Phase 0. A failing check is repaired or defaulted, and Phase 0 starts regardless. Source: `INTAKE.md`.
 
 1. **Tree and prior state.** Confirm the target is a git working tree. Record the dirty baseline without requiring a clean tree. Create the run branch `pfct/<run-id>` and fingerprint every path outside the three write roots, so the `plans` gate can later prove the tree did not move. If a prior `_complete` exists, take the recheck route instead of a silent re-run.
 2. **Stack resolution.** Walk the detection ladder over the manifests, lockfiles and entry points. Each derived field carries a `source` and a `confidence`. `unknown` is preferred to a guess.
@@ -86,13 +92,13 @@ flowchart TD
     S5["5 Prior research inventory: docs/research, adrs, architecture"] --> S6
     S6["6 Competitive landscape: nine-stage deep research"] --> S7
     S7["7 Core jobs: README, docs, OpenAPI tags"] --> IG{"pfct_check.py intake exits 0?"}
-    IG -- no --> FIX["Fix the derived field, record source and confidence"] --> IG
+    IG -- no --> FIX["Fix the derived field, or take the documented default and record its source"] --> P0["Phase 0 begins"]
     IG -- yes --> P0["Phase 0 begins"]
 ```
 
 ## Phases 0 to 7: evidence
 
-Each phase writes artifacts under `docs/pfct/`, then the validator checks them. A phase that fails its gate blocks every later phase. Completion is recorded as a marker, `docs/pfct/_phases/<n>.done`, holding the phase number, a timestamp, an input hash over the phase's files, and the gate output. The markers make a run resumable, so a successor session starts at the first phase without a marker.
+Each phase writes artifacts under `docs/pfct/`, then the validator checks them. A phase that fails its check is retried once, then degraded: its marker is written with `status: degraded` and a `reason`, and the run moves on. Every later phase still runs. Completion is recorded as a marker, `docs/pfct/_phases/<n>.done`, holding the phase number, a timestamp, an input hash over the phase's files, and the gate output. The markers make a run resumable, so a successor session starts at the first phase without a marker.
 
 ### Phase 0: inventory and users
 
@@ -208,7 +214,7 @@ For each item, in dependency order and never in plan order:
 
 1. **Read.** Read the item in full, read its `Files touched`, and read the two nearest analogous files. The surrounding code sets the style. Search first: find the helper, algorithm or pattern the item would otherwise reimplement.
 2. **Start.** Set the todo entry to `in_progress`, increment `attempts`, and record a `baseline_output` by running the touched area's existing tests. A failure that was already there is never mistaken for one the item caused.
-3. **Implement.** Follow the steps exactly, with the smallest diff that satisfies the item. If the plan and the code disagree, stop and apply the "when the plan is wrong" procedure.
+3. **Implement.** Follow the steps exactly, with the smallest diff that satisfies the item. If the plan and the code disagree, amend the item and record the deviation before any further change ("when the plan is wrong").
 4. **Verify.** Run the item's tests, then its `exit_test`, then the repository's own lint and typecheck commands. Record the output in `exit_output`, and record the fact when the repository defines no such commands.
 5. **Audit for slop.** Read the diff line by line against the slop table: hallucinated surface, duplication, scaffold debris, over-abstraction, boilerplate, test slop and style drift. Fix what it finds before committing, because a fix after commit would break the one-commit rule.
 6. **Commit.** Only when `exit_test` passes, commit only the item's declared files, with the message `pfct(<id>): <title>`. Append the short sha to `docs/pfct/git.yaml`.
@@ -221,7 +227,7 @@ flowchart TD
     R --> B["2 Todo in_progress, attempts plus 1, baseline_output recorded"]
     B --> I["3 Implement the steps exactly, smallest diff"]
     I --> PW{"Plan and code agree?"}
-    PW -- no --> WP["Stop: when the plan is wrong"]
+    PW -- no --> WP["Amend the item and record the deviation"] --> I
     PW -- yes --> V["4 Run item tests, exit_test, repo lint and typecheck"]
     V --> VP{"exit_test passes?"}
     VP -- no --> I
@@ -236,18 +242,17 @@ flowchart TD
     MO -- no --> RP["Execution report, slop audit, code review record, quality gates"]
 ```
 
-The todo list is the execution record and the resume point. The gate enforces that each done item has a commit sha and an `exit=N` token, that at most one item is `in_progress`, that a dependent is not done while its dependency is not, and that a blocked item carries a blocker string.
+The todo list is the execution record and the resume point. The gate enforces that each done item has a commit sha and an `exit=N` token, that at most one item is `in_progress`, that a dependent is not done while its dependency is not, and that a blocked item carries a blocker string. The execution report must carry one `Run status` line, and the gate checks it against the todo: `complete` needs every item done, `complete with degradation` needs at least one done, and `blocked` needs none done.
 
 Two gates keep Phase 10 inside its scope. The `plans` gate fails if the intake fingerprint has moved, which means source changed outside the docs roots since intake. The `execution` gate fails if a done item's commit touches a file the item did not list.
 
-Stop conditions, from `EXECUTION.md`:
+Pragmatic resolutions, from `EXECUTION.md`, where a stop used to be:
 
-- **The plan is wrong.** The item stops, and the run follows the procedure for a plan that disagrees with the code.
-- **A dependency is blocked.** The dependents stay `pending`, and Phase 10 ends with a partial report. Independent items already done stand.
-- **A merge conflict appears** because the tree changed mid-run. The commit is aborted cleanly, the item is marked blocked, and independent items continue.
-- **A commit hook rejects.** The cause is fixed and the commit retried once. A second failure ends the run `_incomplete`. The run never uses `--no-verify`.
-- **More than a third of the items end blocked.** The run stops, leaves the branch in place, and reports.
-
+- **The plan is wrong.** The deviation is recorded in the item, the plan is amended, and the item resumes.
+- **A dependency is blocked.** Dependents are `skipped` with the blocker named. Independent items continue.
+- **A merge conflict appears** because the tree changed mid-run. The item's change is reapplied once on the current HEAD. Still conflicting, the item is `blocked` and the run continues.
+- **A commit hook rejects.** Retried once. A second failure marks the item `blocked` with `blocker: commit-hook` (or records a checkpoint as missing). The run never uses `--no-verify`.
+- **Most items end blocked.** The run still reaches the report. Its status is `blocked` only when no item is done.
 The execution report, `docs/plans/pfct/execution/report.md`, carries the item results, a slop audit section for the run, and a code review record that names the reviewer for each item.
 
 ## The validator's gates
@@ -257,7 +262,7 @@ The execution report, `docs/plans/pfct/execution/report.md`, carries the item re
 | Gate | What it checks |
 |---|---|
 | `intake` | `intake.yaml` exists and its derived fields carry sources |
-| `phases` | Phase 0 to 7 artifacts and their checks, in order, with a failed phase blocking the rest |
+| `phases` | Phase 0 to 7 artifacts and their checks, in order; a failed phase is reported and never blocks the phases after it |
 | `lanes` | Every lane file: sections, measured tables, four-axis findings, theory and conformance tables, gap triplet |
 | `verify` | Six sub-checks: audit status, backlog, duplicate findings, em-dash and style rules, run-log shape, and table shape |
 | `markers` | Each `_phases/*.done` and `_complete` has the marker fields |

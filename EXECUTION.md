@@ -6,14 +6,14 @@ Phases 0 to 9 produce a plan. Phase 10 performs it. This is the only phase that 
 
 ## Authorization
 
-Phase 10 runs only when all of these hold:
+Phase 10 always starts. These four conditions are its preconditions, and a failed one is repaired, not waited on:
 
 1. `pfct_check.py plans --strict` exits 0.
 2. The intake fingerprint still matches outside the docs roots. `plans` proves this before execution starts; a tree that was dirty at intake is recorded and expected, a fingerprint that moved since intake means unreviewed change entered the tree.
 3. A branch named `pfct/<run-id>` is checked out. It was created at intake and every checkpoint commit in `git.yaml` is on it, so Phase 10 continues the same branch rather than starting one.
 4. `docs/plans/pfct/execution/todo.yaml` exists with one entry per plan item.
 
-If any is false, Phase 10 does not start. A plan that did not pass rationalization is not implemented, because an unverifiable plan produces unverifiable work.
+If any is false, repair it and proceed. For a plan that does not pass `plans --strict`, rerun the failing Phase 9 pass. For a fingerprint that moved, record the changed paths in `disclosures.md`, re-baseline, and proceed; the scope gate still limits every commit to its item's files. Create a missing branch from the current HEAD and record that. Build a missing todo from the plan. An item whose plan entry failed rationalization is amended before it runs, never skipped silently, because an unverifiable plan produces unverifiable work.
 
 Source edits are permitted only in this phase, and only within these bounds: the branch, the gate, one commit per item, and the stop conditions below.
 
@@ -133,10 +133,12 @@ If the platform uses Keycloak, OpenBao, or SpiceDB, the test uses the fleet inst
 | 2 | Fix again, or narrow to the smallest failing case |
 | 3 | Set `blocked` with the exact command, exit code, and output. Do not commit |
 
+Before an item is marked `blocked` at attempt 3, try the alternate routes, in order: change the approach within the item's `## Interfaces`; split the item so its proven part lands first, amending the plan and recording the split; apply a fallback the item itself names. A substitute service is never an alternate route (see the service rules above).
+
 Then:
 
-- if a later item depends on the blocked one, stop. Mark dependents `pending` and end Phase 10 with a partial report.
-- if no later item depends on it, skip to the next independent item.
+- if a later item depends on the blocked one, mark that dependent `skipped` with the blocked dependency named in its `blocker`;
+- every independent item continues. Phase 10 does not stop.
 
 **Never weaken an exit test to make it pass.** Never edit `findings.yaml` to close a finding the work did not fix. Never delete a failing test. A blocked item is a truthful outcome; a green gate bought with a weaker test is fraud, and `recheck` exists to catch it later.
 
@@ -144,7 +146,7 @@ Then:
 
 The plan is the contract, so a deviation is a plan defect, not an implementation detail.
 
-1. Stop the item.
+1. Hold the item's commit and record the deviation before any further code change.
 2. Amend `items/<id>.md`: correct the decision, record what the code revealed.
 3. Re-run `pfct_check.py plans`.
 4. Resume the item with `attempts` preserved.
@@ -164,7 +166,7 @@ If the correction changes an interface another item depends on, update both item
 
 Per item: `git revert <sha>` on the branch, then set the todo entry back to `pending` with the reason. Never restore by checking out an older file.
 
-Per run: the branch is disposable. If more than a third of the items end blocked, stop, leave the branch in place, and report. Deleting the branch is the operator's call, not the agent's.
+Per run: the run never deletes its branch. Most items blocked does not stop the run. It still ends with the report, and its status is `blocked` only when no item is done. Deleting the branch is the operator's call, not the agent's.
 
 ## Completion
 
@@ -172,7 +174,8 @@ The briefs are `PROMPTS.md` 15 for one item and 16 for validating the run. Valid
 
 Phase 10 is complete when:
 
-- every todo entry is `done`, or every non-done entry is `blocked` with a reason and no done item depends on it;
+- every todo entry is `done`, `blocked` with a reason, or `skipped` with the blocked dependency named;
+- `execution/report.md` carries exactly one `Run status:` line. `complete` means every item is done. `complete with degradation` means at least one item is done and each blocked or skipped item is listed with its reason. `blocked` means no item is done, and the report names the blocker. This report is the only place a run can end blocked;
 - `pfct_check.py execution` exits 0;
 - the tree is committed, so `git status --porcelain` shows only `docs/` paths;
 - `execution/report.md` states per item: status, commit, exit output, and what a future run should know.

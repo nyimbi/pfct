@@ -134,7 +134,7 @@ python3 bin/pfct_check.py --root "$TARGET" plans --strict
 python3 bin/pfct_check.py --root "$TARGET" execution
 ```
 
-Progress is in `docs/plans/pfct/execution/todo.yaml`. Read `execution/report.md` for the per-item outcome. A blocked item is a legitimate result; a weakened exit test is not.
+Progress is in `docs/plans/pfct/execution/todo.yaml`. Read `execution/report.md` for the per-item outcome. A blocked item is a legitimate result; a weakened exit test is not. The run ends blocked only when `Run status` in the report says so.
 
 ## 6. After the run
 
@@ -174,8 +174,8 @@ Rendered review (lane 19) is inventory-only while the kit ships no web UI: zero 
 
 | Symptom | Cause | Action |
 |---|---|---|
-| `_complete` exists, run refuses to start | Prior run finished | `--force`, or examine the prior artifacts |
-| Phase fails its check after one retry | Structural defect in the phase output | Read `_incomplete`; fix the artifact or the input; re-run that phase |
+| `_complete` exists | Prior run finished | Take the recheck route (`prompt.md`), or `--force` for a fresh pass; the run does not stop |
+| Phase fails its check after one retry | Structural defect in the phase output | Apply the phase's degradation: write its marker with `status: degraded` and a `reason`, record it in `disclosures.md`, and continue to the next phase |
 | Marker exists but phase re-runs | `inputs_hash` mismatch | Expected when upstream inputs changed. Let it re-run. |
 | Session died or context exhausted mid-run | Agent process ended between phases or lanes | Nothing for the operator to do: start a new session with `Do a PFCT on this repo`; `_resumable`, phase markers, and `RUN-LOG.md` summaries route it to the first unfinished phase |
 | Lane fails only on the em-dash check | Prose used U+2014 | Replace with a comma, colon, or hyphen. Do not disable the check. |
