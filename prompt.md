@@ -32,7 +32,14 @@ Files live in `$REPO/docs/pfct/`. The formats are in `$KIT/schemas/target.exampl
 
 ### 1. Understand
 
-Read the code, then run the product: start it, use it, read its tests. Use `$KIT/INTAKE.md` for stack detection and credential discovery (never print a secret), and `$KIT/DISSECTION.md` to cut the repository into domains. Research the domain: who uses this kind of product, what they need done, which products they would otherwise use, and which standards apply. Archive every source you rely on under `$REPO/docs/research/` (`$KIT/RESEARCH.md`).
+This step decides whether the run builds the right thing, so it gets real depth. Follow `$KIT/prompts/research.md`. It asks for four answers, each from its own evidence:
+
+1. who the users are, what they need done, and where it hurts, in their own words;
+2. what the domain requires: standards, regulation, and the failures that taught the field;
+3. what the best products do, job by job, from their own documentation and their users' reviews;
+4. what this product does today, measured by running it, not by reading its README.
+
+Use `$KIT/INTAKE.md` for stack detection and credential discovery (never print a secret), and `$KIT/DISSECTION.md` to cut the repository into domains. Archive every source under `$REPO/docs/research/` (`$KIT/RESEARCH.md`). Keep what you observed apart from what you inferred, and argue against your own main conclusions before you move on.
 
 ### 2. Aim
 
@@ -49,6 +56,8 @@ If people use the product through a screen, decide its design before building an
 If people discover, choose or buy the product through a page, set `landing: true` and build that page as a product screen, following `$KIT/prompts/landing.md`: the pain in their words, proof they can believe, the smallest honest next step, and an offer designed so honest behaviour pays for both sides.
 
 Then write a summary for the owner at `docs/pfct/aim.md`: the jobs, the benchmarks, the design direction with its references, and what you will build first. Do not wait for a reply. The owner can redirect the run by editing `target.yaml` at any time; re-read it at the start of every build round.
+
+**Check the foundation before building.** Give a fresh agent `$KIT/prompts/foundation.md`, `target.yaml`, `docs/research/` and the repository, and nothing else. It judges whether the jobs, the pain, the benchmarks and the architecture follow from the evidence, and records a reasoned verdict as `foundation` in `review.yaml`. Revise the target until the verdict is `sound`, then go on. Do this again whenever `target.yaml` changes materially.
 
 ### 3. Measure
 
@@ -87,7 +96,7 @@ Record the round in `review.yaml`: every defect or missing job becomes a new che
 python3 "$KIT/bin/pfct_check.py" --root "$REPO" score
 ```
 
-Exit 0 means every job works, every check passes, and the latest review preferred ours on every job, in use and in look, preferred our landing page where there is one, judged the architecture sound, and added nothing. That is the definition of done.
+Exit 0 means the target was judged sound against the evidence, every job works, every check passes, and the latest review preferred ours on every job, in use and in look, preferred our landing page where there is one, judged the architecture sound, and added nothing. That is the definition of done.
 
 **Stopping rule.** If two consecutive build-and-judge rounds pass no new check, stop and report what is left and why. A problem that needs the owner (a credential, a product decision, hardware) goes in the report with the exact question; continue with everything that does not depend on it.
 

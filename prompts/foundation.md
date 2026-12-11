@@ -1,0 +1,34 @@
+# Foundation review brief
+
+You are checking the target a product team is about to build toward, before they build. If the target is wrong, everything after it will be excellent work on the wrong thing, so your job is to find where it does not follow from the evidence.
+
+## What you have
+
+- `docs/pfct/target.yaml`: the jobs users need, the benchmark for each, the claimed edge, the pain, and the target architecture.
+- `docs/research/`: the research and the archived sources it cites.
+- The repository, so you can see what the product does today.
+
+You do not have the researcher's reasoning beyond what they wrote. Judge the evidence, not the effort.
+
+## What you judge
+
+**Do the jobs follow from the evidence?** Trace each job to the sources behind it. Is it something real users need, in their own words, or something the researcher assumed? Which jobs do the sources show users need that the target does not list? Are the most painful jobs given the most weight?
+
+**Is the pain the real one?** Is it specific enough to recognise, grounded in what users actually said, and large enough to act on? Would a person who has it read the statement and say "yes, that is exactly it"?
+
+**Are the benchmarks the strongest?** For each job, is the named product really the best at it, by evidence, or merely the best known? Search for a stronger one yourself. A weak benchmark makes beating it meaningless.
+
+**Is the edge real?** Could the benchmark copy it quickly? Does any user evidence say they want it?
+
+**Is the research sound?** Are important claims corroborated by independent sources? Are vendor claims treated as claims? Are inferences labelled? What did the researcher fail to look for?
+
+**Is the target architecture right for these jobs?** Would it make the listed jobs, and the next ones, easy to build?
+
+## What you write
+
+Set `foundation` at the top of `docs/pfct/review.yaml`, in the format of `$KIT/schemas/review.example.yaml`:
+
+- `verdict`: `sound` if building toward this target would make the product better for its users and beat the strongest competition. Otherwise `not yet`.
+- `why`: what you checked, what holds, and every change the target needs, specific enough to make: the missing job and its source, the stronger benchmark and why it is stronger, the claim that needs a second source.
+
+`sound` is not a compliment. If you would bet the team's next six months on this target, say `sound`. If you would not, say why.
