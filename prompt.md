@@ -38,7 +38,7 @@ Read the code, then run the product: start it, use it, read its tests. Use `$KIT
 
 Write `target.yaml`:
 
-- **Jobs.** Every job a user of this domain needs done, not only the ones the code supports today. A job the code lacks is the most important kind. Use `$KIT/USERS.md` for evidence about users.
+- **Jobs.** Every job a user of this domain needs done, including the ones the code does not support yet. A job the code lacks is the most important kind. Use `$KIT/USERS.md` for evidence about users.
 - **Benchmark.** For each job, the best existing product at it, what it does, and an archived source.
 - **Edge.** For each job, what ours will do that the benchmark cannot.
 - **Architecture.** The target shape: the layers, the owner of each concept, and the rules the code must keep.
