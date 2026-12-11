@@ -54,7 +54,7 @@ This step decides whether the run builds the right thing, so it gets real depth.
 2. what the domain requires: standards, regulation, and the failures that taught the field;
 3. what the best products do, job by job, from their own documentation and their users' reviews;
 4. what this product does today, measured by running it, not by reading its README;
-5. what should exist that no product offers yet, per domain, from a pool of 40 or more candidates each: unaddressed pains and their workarounds, techniques from research and adjacent domains, and what new technology now makes possible.
+5. what should exist that no product offers yet, per domain, from a pool of 40 or more candidates each, generated with the innovation lenses in `$KIT/prompts/innovation.md` (TRIZ, Blue Ocean, Wardley mapping, Systematic Inventive Thinking and others) and filtered by evidence of real pain.
 
 Use `$KIT/INTAKE.md` for stack detection and credential discovery (never print a secret), and `$KIT/DISSECTION.md` to cut the repository into domains. Archive every source under `$REPO/docs/research/` (`$KIT/RESEARCH.md`). Keep what you observed apart from what you inferred, and argue against your own main conclusions before you move on.
 
