@@ -22,28 +22,28 @@ flowchart TD
 
     P0["Phase 0: inventory and users"] --> G0{"Phase 0 check passes?"}
     G0 -- yes --> M0["Write _phases/0.done, status passed"] --> P1
-    G0 -- no --> R0["Retry once, then degrade: marker status degraded with a reason, disclosures.md"] --> P1
+    G0 -- no --> R0["Decide: retry differently, or move on as degraded (decision: move_on)"] --> P1
     P1["Phase 1: control matrix"] --> G1{"Phase 1 check passes?"}
     G1 -- yes --> M1["Write _phases/1.done, status passed"] --> P2
-    G1 -- no --> R1["Retry once, then degrade with a reason"] --> P2
+    G1 -- no --> R1["Decide: retry differently, or move on as degraded (decision: move_on)"] --> P2
     P2["Phase 2: production evidence"] --> G2{"Phase 2 check passes?"}
     G2 -- yes --> M2["Write _phases/2.done, status passed"] --> P3
-    G2 -- no --> R2["Retry once, then degrade with a reason"] --> P3
+    G2 -- no --> R2["Decide: retry differently, or move on as degraded (decision: move_on)"] --> P3
     P3["Phase 3: lane plan"] --> G3{"Phase 3 check passes?"}
     G3 -- yes --> M3["Write _phases/3.done, status passed"] --> P4
-    G3 -- no --> R3["Retry once, then degrade with a reason"] --> P4
+    G3 -- no --> R3["Decide: retry differently, or move on as degraded (decision: move_on)"] --> P4
     P4["Phase 4: cross-cutting lanes 10 to 19"] --> G4{"Phase 4 check passes?"}
     G4 -- yes --> M4["Write _phases/10.done to 19.done"] --> P5
-    G4 -- no --> R4["Retry once, then degrade with a reason"] --> P5
+    G4 -- no --> R4["Decide: retry differently, or move on as degraded (decision: move_on)"] --> P5
     P5["Phase 5: domain lanes 20 onward"] --> G5{"Phase 5 check passes?"}
     G5 -- yes --> M5["Write _phases/20.done onward"] --> P6
-    G5 -- no --> R5["Retry once, then degrade with a reason"] --> P6
+    G5 -- no --> R5["Decide: retry differently, or move on as degraded (decision: move_on)"] --> P6
     P6["Phase 6: architecture synthesis"] --> G6{"Phase 6 check passes?"}
     G6 -- yes --> M6["Write _phases/6.done"] --> P7
-    G6 -- no --> R6["Retry once, then degrade with a reason"] --> P7
+    G6 -- no --> R6["Decide: retry differently, or move on as degraded (decision: move_on)"] --> P7
     P7["Phase 7: roadmap, completion report, reviews"] --> G7{"Phase 7 check passes?"}
     G7 -- yes --> M7["Write _phases/7.done, then _complete last"] --> P8
-    G7 -- no --> R7["Retry once, then degrade with a reason"] --> P8
+    G7 -- no --> R7["Decide: retry differently, or move on as degraded (decision: move_on)"] --> P8
 
     P8["Phase 8: draft the plan"] --> G8{"plans gate passes?"}
     G8 -- yes --> P9
@@ -65,7 +65,7 @@ flowchart TD
     ST -- "blocked" --> BLK["Run blocked: no item done, blocker named in the report"]
 ```
 
-The flowchart shows the whole run. No check holds it: a failed intake check, phase check, precondition, or plan gate is retried once, then repaired, defaulted, or degraded with a disclosure, and the run continues. The only node that can end the run blocked is the `Run status` line in the execution report, and it is `blocked` only when no plan item was completed.
+The flowchart shows the whole run. No check holds it: a failed intake check, phase check, precondition, or plan gate gets a decision: retry differently, or move on with a disclosure, and the run continues. The only node that can end the run blocked is the `Run status` line in the execution report, and it is `blocked` only when no plan item was completed.
 
 ## Intake
 
@@ -98,7 +98,7 @@ flowchart TD
 
 ## Phases 0 to 7: evidence
 
-Each phase writes artifacts under `docs/pfct/`, then the validator checks them. A phase that fails its check is retried once, then degraded: its marker is written with `status: degraded` and a `reason`, and the run moves on. Every later phase still runs. Completion is recorded as a marker, `docs/pfct/_phases/<n>.done`, holding the phase number, a timestamp, an input hash over the phase's files, and the gate output. The markers make a run resumable, so a successor session starts at the first phase without a marker.
+Each phase writes artifacts under `docs/pfct/`, then the validator checks them. A phase that fails its check gets a decision: retry differently (up to two retries), or move on. Moving on writes the marker with `status: degraded`, `decision: move_on`, and a `reason`, and the run continues. Every later phase still runs. Completion is recorded as a marker, `docs/pfct/_phases/<n>.done`, holding the phase number, a timestamp, an input hash over the phase's files, and the gate output. The markers make a run resumable, so a successor session starts at the first phase without a marker.
 
 ### Phase 0: inventory and users
 

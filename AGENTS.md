@@ -57,7 +57,7 @@ End-to-end unattended operation is a designed property, audited here so no decis
 | Dirty tree | Fingerprint, record, continue (`plans` proves it did not move) | `intake.yaml` `git_baseline`/`git_dirty` |
 | Prior `_complete` | Recheck route, not silent re-run (`prompt.md` Prior state) | `RUN-LOG.md` |
 | `_incomplete` / `_resumable` / session death | Bootstrap clears a stale `_incomplete` left by an earlier kit; resume at first phase without a marker; lane summaries in `RUN-LOG.md` are the compaction | markers, `RUN-LOG.md` |
-| Phase check fails | Fix the cause, retry once; still failing, apply the phase's degradation, write its marker with `status: degraded` and a `reason` naming the `disclosures.md` entry, continue to the next phase | `_phases/N.done`, `disclosures.md` |
+| Phase check fails | Decide (see Failure handling): retry differently, or move on as degraded with `decision: move_on`, a `reason` naming the `disclosures.md` entry, and the next phase running | `_phases/N.done`, `RUN-LOG.md`, `disclosures.md` |
 | Intake check fails | Fix the derived field or take the documented default and mark dependents `provisional: true`; Phase 0 starts regardless | `intake.yaml`, `disclosures.md` |
 | Pre-Phase-10 precondition fails | Repair it: rerun the failing Phase 9 pass, or record the changed paths in `disclosures.md` and re-baseline the fingerprint; Phase 10 proceeds, and the per-item scope gate still applies | `rationalization.md`, `disclosures.md` |
 | Credentials absent, locked, or refused | Degrade to `standard` coverage, next ladder rung | `coverage-debt.md`, `intake.yaml` attempts |
@@ -67,7 +67,7 @@ End-to-end unattended operation is a designed property, audited here so no decis
 | Local Postgres/Redis or fleet service absent/unreachable | Items `blocked` with reason; static evidence degradation | `coverage-debt.md`, todo `blocker` |
 | Tests only run under containers | Run what runs locally; the container dependency itself is a finding | lane 14, findings |
 | Git identity unset | Bootstrap sets a repo-local `pfct-agent` identity (never global) | bootstrap notes, `RUN-LOG.md` |
-| Commit hook rejects | Fix the cause, retry once; second failure marks the item `blocked` with `blocker: commit-hook` and its evidence, then continues. Never `--no-verify` | todo `blocker`, `RUN-LOG.md` |
+| Commit hook rejects | Decide (see Failure handling): retry with the cause fixed, or move on: the item is `blocked` with `blocker: commit-hook`. Never `--no-verify` | todo `blocker`, `RUN-LOG.md` |
 | Merge conflict (external tree change mid-run) | Abort that commit clean, reapply the item's change once on the current HEAD; still conflicting, mark the item `blocked` with `blocker: commit-conflict` and continue | todo `blocker`, report |
 | Item blocked, dependents exist | Look for an alternate route to the same finding first (EXECUTION.md); dependents become `skipped` with the dependency named as the blocker; independent items continue | todo `blocker`, execution report |
 | Finding cannot be command-verified | `verify_cmd: manual` + `manual-checks.md` row; run completes, human reads the list afterwards | `manual-checks.md` |
@@ -286,9 +286,11 @@ Findings measure harm. They do not measure quality. `QUALITY.md` defines the bar
 
 1. Record the command, exit code, and stderr in `RUN-LOG.md`.
 2. If the phase section marks the failure degradable, apply the degradation and continue.
-3. Otherwise retry once. Still failing: decide pragmatically (a narrower scope, a documented default, another tool or source), record the decision and its disclosure, write the marker with `status: degraded` and a `reason`, and continue.
+3. Otherwise decide, and record the decision:
+   - **Retry differently.** Change something that could make the next attempt pass: the input, the approach, the scope, or the tool. Repeating the same action unchanged is not a retry. Allow up to two retries per unit (a phase, an item, or a commit).
+   - **Move on.** Stop work on the unit and go to the next one. Choose this when the retries are spent, when the fix needs something outside the run, or when the next unit does not depend on this one's output. A phase is written `status: degraded`, `decision: move_on`, and a `reason`. An item is `blocked` with its blocker. Both are disclosed.
 
-Never mark a phase `passed` when its check failed. A degraded phase is recorded as degraded, and `_complete` still needs a marker for every phase, passed or degraded, with its disclosure. `_complete` is earned by honest records, not by a clean check.
+Record every decision in `RUN-LOG.md`: the unit, the failure, the decision, what changed (or why nothing did), and the disclosure. Never mark a phase `passed` when its check failed, and never move on silently. `_complete` still needs a marker for every phase, passed or degraded, with its disclosure. `_complete` is earned by honest records, not by a clean check.
 
 ## When you do not know
 

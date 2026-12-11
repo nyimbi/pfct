@@ -2000,8 +2000,12 @@ class MarkerStatusTest(unittest.TestCase):
 		self.assertTrue(failures_about(self.run_markers("status: degraded\n"), "marker"))
 
 	def test_degraded_marker_with_reason_passes(self):
-		report = self.run_markers('status: degraded\nreason: "lane 13 unreachable, disclosed"\n')
+		report = self.run_markers('status: degraded\ndecision: move_on\nreason: "lane 13 unreachable, disclosed"\n')
 		self.assertFalse(failures_about(report, "marker"))
+
+	def test_degraded_marker_without_decision_fails(self):
+		report = self.run_markers('status: degraded\nreason: "lane 13 unreachable, disclosed"\n')
+		self.assertTrue(failures_about(report, "decision"))
 
 	def test_unknown_status_fails(self):
 		self.assertTrue(failures_about(self.run_markers("status: maybe\n"), "marker"))

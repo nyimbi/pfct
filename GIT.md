@@ -60,13 +60,13 @@ Never force-push, never rewrite a commit that is already in the ledger, never re
 
 ## Hooks
 
-If a pre-commit hook fails, fix the cause and retry once. Never `--no-verify`, never `--no-gpg-sign` to work around a key. A hook is the repository's own gate and it outranks this process. A second failure ends the commit attempt: record command, exit code, and stderr in `RUN-LOG.md`. An item commit then marks the item `blocked` with `blocker: commit-hook`; a checkpoint commit is recorded as missing in `git.yaml` and `disclosures.md`, with the reason. Do not loop. Keep the checkpoint's files on disk, and continue with the next point.
+If a pre-commit hook fails, decide: retry with the cause fixed, or move on (see `AGENTS.md`, Failure handling). Never `--no-verify`, never `--no-gpg-sign` to work around a key. A hook is the repository's own gate and it outranks this process. A second failure ends the commit attempt: record command, exit code, and stderr in `RUN-LOG.md`. An item commit then marks the item `blocked` with `blocker: commit-hook`; a checkpoint commit is recorded as missing in `git.yaml` and `disclosures.md`, with the reason. Do not loop. Keep the checkpoint's files on disk, and continue with the next point.
 
 ## When a commit fails
 
 | Cause | Action |
 |---|---|
-| Hook rejects | Fix the code or docs, retry the same point once; second failure follows the Hooks section rule (item `blocked` with `blocker: commit-hook`, or checkpoint recorded as missing; never `--no-verify`) |
+| Hook rejects | Decide: retry the same point with the cause fixed, or move on (item `blocked` with `blocker: commit-hook`, or checkpoint recorded as missing); never `--no-verify` |
 | Nothing staged | The phase wrote nothing; the phase check should have caught it. Record in `RUN-LOG.md` |
 | Merge conflict | Abort that commit cleanly (never resolve a conflict autonomously), reapply the item's change once on the current HEAD; still conflicting, mark the item `blocked` with `blocker: commit-conflict` and continue with independent items |
 | Signing key missing | Bootstrap sets a repo-local identity when none is configured (`ensure_git_identity` in `pfct_check.py`), which resolves the common case unattended. If signing is policy-enforced and still fails, record in `REQUESTS.md`, continue with an unsigned commit only if the repo permits it, and say so in the report |

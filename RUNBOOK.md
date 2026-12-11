@@ -175,7 +175,7 @@ Rendered review (lane 19) is inventory-only while the kit ships no web UI: zero 
 | Symptom | Cause | Action |
 |---|---|---|
 | `_complete` exists | Prior run finished | Take the recheck route (`prompt.md`), or `--force` for a fresh pass; the run does not stop |
-| Phase fails its check after one retry | Structural defect in the phase output | Apply the phase's degradation: write its marker with `status: degraded` and a `reason`, record it in `disclosures.md`, and continue to the next phase |
+| Phase fails its check | Structural defect in the phase output | Decide: retry differently (fix the artifact or its input), or move on as degraded with `decision: move_on` and a disclosure; the next phase runs |
 | Marker exists but phase re-runs | `inputs_hash` mismatch | Expected when upstream inputs changed. Let it re-run. |
 | Session died or context exhausted mid-run | Agent process ended between phases or lanes | Nothing for the operator to do: start a new session with `Do a PFCT on this repo`; `_resumable`, phase markers, and `RUN-LOG.md` summaries route it to the first unfinished phase |
 | Lane fails only on the em-dash check | Prose used U+2014 | Replace with a comma, colon, or hyphen. Do not disable the check. |

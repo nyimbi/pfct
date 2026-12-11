@@ -127,11 +127,11 @@ If the platform uses Keycloak, OpenBao, or SpiceDB, the test uses the fleet inst
 
 ## When it fails
 
-| Attempt | Action |
+| Attempt | Decision |
 |---|---|
-| 1 | Fix the defect. A test failure is information, not an obstacle |
-| 2 | Fix again, or narrow to the smallest failing case |
-| 3 | Set `blocked` with the exact command, exit code, and output. Do not commit |
+| 1 | Retry differently: fix the defect. A test failure is information, not an obstacle |
+| 2 | Retry differently: change the approach, or narrow to the smallest failing case. Repeating the same change is not a retry |
+| 3 | Move on: try an alternate route (below). If none works, set `blocked` with the exact command, exit code, and output, and do not commit |
 
 Before an item is marked `blocked` at attempt 3, try the alternate routes, in order: change the approach within the item's `## Interfaces`; split the item so its proven part lands first, amending the plan and recording the split; apply a fallback the item itself names. A substitute service is never an alternate route (see the service rules above).
 

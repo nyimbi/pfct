@@ -377,6 +377,8 @@ def check_markers(r):
 		r.ok(status in ("passed", "degraded"), "marker",
 			f"{name} status {status!r} is not passed or degraded")
 		if status == "degraded":
+			r.ok(m.get("decision") == "move_on", "marker",
+				f"{name} is degraded without decision: move_on; the agent records that it moved on")
 			r.ok(bool(str(m.get("reason") or "").strip()), "marker",
 				f"{name} is degraded without a reason; name the disclosure in disclosures.md")
 		if name.endswith("_complete"):
