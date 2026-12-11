@@ -75,6 +75,21 @@ Intake runs before Phase 0. It is the only step that reads the operator's enviro
 
 Intake never blocks on a human. Every decision it cannot make from the repository is taken from a documented default, recorded with its source, and marks its dependent artifacts `provisional: true`.
 
+```mermaid
+flowchart TD
+    S1["1 Tree and prior state: fingerprint, dirty baseline, branch pfct/run-id"] --> S2
+    S2["2 Stack resolution: detection ladder over manifests and entry points"] --> S3
+    S3["3 Credential discovery: pinned path, conventions, pass lookup"] --> CR{"Credential verified read-only?"}
+    CR -- yes --> S4
+    CR -- no --> DEG["Static fallback, record coverage debt"] --> S4
+    S4["4 Constraints: CONSTRAINTS.md, else inferred"] --> S5
+    S5["5 Prior research inventory: docs/research, adrs, architecture"] --> S6
+    S6["6 Competitive landscape: nine-stage deep research"] --> S7
+    S7["7 Core jobs: README, docs, OpenAPI tags"] --> IG{"pfct_check.py intake exits 0?"}
+    IG -- no --> FIX["Fix the derived field, record source and confidence"] --> IG
+    IG -- yes --> P0["Phase 0 begins"]
+```
+
 ## Phases 0 to 7: evidence
 
 Each phase writes artifacts under `docs/pfct/`, then the validator checks them. A phase that fails its gate blocks every later phase. Completion is recorded as a marker, `docs/pfct/_phases/<n>.done`, holding the phase number, a timestamp, an input hash over the phase's files, and the gate output. The markers make a run resumable, so a successor session starts at the first phase without a marker.
@@ -199,6 +214,27 @@ For each item, in dependency order and never in plan order:
 6. **Commit.** Only when `exit_test` passes, commit only the item's declared files, with the message `pfct(<id>): <title>`. Append the short sha to `docs/pfct/git.yaml`.
 7. **Record.** Set `status: done`, record the short sha and `exit_output`.
 8. **Check.** Run `pfct_check.py execution`. A failure is fixed in the todo entry before the next item starts.
+
+```mermaid
+flowchart TD
+    NX["Next item in dependency order"] --> R["1 Read item, Files touched, two analogous files; search for existing helpers"]
+    R --> B["2 Todo in_progress, attempts plus 1, baseline_output recorded"]
+    B --> I["3 Implement the steps exactly, smallest diff"]
+    I --> PW{"Plan and code agree?"}
+    PW -- no --> WP["Stop: when the plan is wrong"]
+    PW -- yes --> V["4 Run item tests, exit_test, repo lint and typecheck"]
+    V --> VP{"exit_test passes?"}
+    VP -- no --> I
+    VP -- yes --> SA["5 Slop self-audit on the diff; fix before commit"]
+    SA --> C["6 Commit declared files only: pfct(id): title; append sha to git.yaml"]
+    C --> D["7 Status done, short sha, exit_output"]
+    D --> EC["8 pfct_check.py execution"]
+    EC --> EP{"Gate passes?"}
+    EP -- no --> D
+    EP -- yes --> MO{"More items?"}
+    MO -- yes --> NX
+    MO -- no --> RP["Execution report, slop audit, code review record, quality gates"]
+```
 
 The todo list is the execution record and the resume point. The gate enforces that each done item has a commit sha and an `exit=N` token, that at most one item is `in_progress`, that a dependent is not done while its dependency is not, and that a blocked item carries a blocker string.
 
