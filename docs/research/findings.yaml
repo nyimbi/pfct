@@ -1505,3 +1505,74 @@ findings:
   - src-wcag22
   strength: reported
   status: supported
+- id: F-MWG-01
+  statement: Native dialog owns modality semantics (inert page, focus containment/return,
+    top layer, Esc/back dismissal); adding role=dialog, aria-modal, manual focus traps,
+    inert toggling, or Esc handlers to a native modal is refused, and closedby (any/closerequest/none)
+    is chosen deliberately
+  sources:
+  - src-mwg-dialog
+  strength: reported
+  status: supported
+- id: F-MWG-02
+  statement: Responsive tables keep header context via sticky positioning and adapt
+    by @container queries on the table's own width, with proper header semantics
+  sources:
+  - src-mwg-responsive-table
+  strength: reported
+  status: supported
+- id: F-MWG-03
+  statement: 'Validation timing: input events clear resolved errors only, blur runs
+    the check, submit blocks and routes focus to the first invalid field or summary;
+    never announce errors on every keystroke; :user-invalid (not bare :invalid) defers
+    error styling until interaction completes'
+  sources:
+  - src-mwg-forms
+  - src-mwg-validate-after-interaction
+  strength: reported
+  status: supported
+- id: F-MWG-04
+  statement: 'INP responsiveness: slice JavaScript tasks exceeding 50ms and yield
+    (scheduler.yield with setTimeout fallback), batch DOM reads before writes (no
+    layout thrashing), debounce rapid listeners'
+  sources:
+  - src-mwg-performance
+  strength: reported
+  status: supported
+- id: F-MWG-05
+  statement: Dark mode is declared via color-scheme on :root/html (browsers theme
+    scrollbars, controls, and canvas from it), tokens via light-dark() adapt automatically,
+    and the system preference is the default
+  sources:
+  - src-mwg-dark-mode
+  strength: reported
+  status: supported
+- id: F-MWG-06
+  statement: 'Baseline policy: Baseline Widely Available features need no fallback;
+    Newly Available features follow the guide''s fallback or feature detection unless
+    a stated browser-support policy says otherwise'
+  sources:
+  - src-mwg-performance
+  - src-mwg-dialog
+  - src-mwg-forms
+  strength: reported
+  status: supported
+- id: F-MWG-07
+  statement: 'Core Web Vitals budgets: LCP at most 2.5s, INP at most 200ms, CLS at
+    most 0.1 at the 75th percentile, mobile and desktop split (web.dev vitals thresholds
+    archived as src-uiux-q4-cwv)'
+  sources:
+  - src-uiux-q4-cwv
+  strength: reported
+  status: supported
+- id: F-MWG-08
+  statement: Modern-web conformance is evaluated as executed invariants (dialog semantics,
+    table semantics/sticky context, validation timing, long-task slicing, color-scheme
+    declaration, CWV budgets), not as prose claims in the brief
+  sources:
+  - src-mwg-dialog
+  - src-mwg-responsive-table
+  - src-mwg-performance
+  - src-mwg-dark-mode
+  strength: reported
+  status: supported

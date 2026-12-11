@@ -182,3 +182,9 @@ Manifest for `docs/research/sources.yaml`, per `RESEARCH.md` section 4. Every so
 | src-uidensity-q4-carbon-data-table | 29a62c270e51 | 435967 | T2 | vendor | 0.6 | src-uidensity-q4-carbon-data-table.html | src-uidensity-q4-carbon-data-table.md | ui-ux-density research |
 | src-uidensity-q4-nng-data-tables | b56818a72c66 | 203543 | T2 | review | 0.7 | src-uidensity-q4-nng-data-tables.html | src-uidensity-q4-nng-data-tables.md | ui-ux-density research |
 | src-uidensity-q4-tanstack-virtual | 4a9ff5971408 | 218587 | T3 | oss | 0.6 | src-uidensity-q4-tanstack-virtual.html | src-uidensity-q4-tanstack-virtual.md | ui-ux-density research |
+| src-mwg-performance | 0dde03667a73 | 21115 | T2 | vendor | 0.6 | src-mwg-performance.md | src-mwg-performance.md | modern-web research |
+| src-mwg-forms | 520189142652 | 19384 | T2 | vendor | 0.6 | src-mwg-forms.md | src-mwg-forms.md | modern-web research |
+| src-mwg-dialog | 6b6557396adc | 13252 | T2 | vendor | 0.6 | src-mwg-dialog.md | src-mwg-dialog.md | modern-web research |
+| src-mwg-responsive-table | b1b1c8403439 | 4556 | T2 | vendor | 0.6 | src-mwg-responsive-table.md | src-mwg-responsive-table.md | modern-web research |
+| src-mwg-dark-mode | 888869fa83f3 | 17517 | T2 | vendor | 0.6 | src-mwg-dark-mode.md | src-mwg-dark-mode.md | modern-web research |
+| src-mwg-validate-after-interaction | 82a6c3f55322 | 17625 | T2 | vendor | 0.6 | src-mwg-validate-after-interaction.md | src-mwg-validate-after-interaction.md | modern-web research |
