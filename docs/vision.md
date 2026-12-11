@@ -12,7 +12,7 @@ PFCT today produces analysis: lanes, headings, diagrams, plans. A repository get
 
 Facts are executed, and quality is judged. Whether a user can complete a job, or whether a failed action reports success, is settled by running it. Whether the product is beautiful, pleasant or well built is settled by intelligence: a reviewer that did not build it, giving a verdict and its reasons. Executed checks record a baseline before anything changes; the first review is the baseline for the judgements.
 
-| Dimension | The question | How a check is made |
+| Dimension | The question | How it is settled |
 |---|---|---|
 | `coverage` | Can a user do everything this domain requires? | Research the domain and its best products, list every job a user needs done, and write one end-to-end test per job. A missing feature is a failing test. |
 | `correctness` | Does it do what it says, safely? | Invariants: authorization, failure handling, data integrity, safety actions. |
