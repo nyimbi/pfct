@@ -134,7 +134,7 @@ The validator stays in the kit. The artifact tree is declared complete, so a cop
 
 Prerequisites on the machine running the agent: Python >= 3.10 with PyYAML (`python3 -m pip install pyyaml`; the checker exits with that instruction if it is missing), `git`, and an LLM agent harness (OpenCode recommended). `rg`, `psql`, and `jq` are used when present and degrade coverage when absent (bootstrap reports them).
 
-To deploy as a skill instead of pasting the prompt: copy or symlink `skills/pfct/` into your harness's skills directory (OpenCode: `~/.config/opencode/skills/pfct` globally, or `<repo>/.opencode/skills/pfct` per project). The skill is an entry point only; it routes to `prompt.md` in this kit, so the kit checkout must remain on disk at the resolved path.
+To deploy as a skill instead of pasting the prompt, symlink `skills/pfct/` into your harness's skills directory: Claude Code `~/.claude/skills/pfct`, OpenCode `~/.config/opencode/skill/pfct` (or `<repo>/.opencode/skill/pfct` per project), pi `~/.pi/agent/skills/pfct`. Then "do a PFCT" in any of them starts a run. The skill is an entry point only; it routes to `prompt.md` in this kit, so the kit checkout must remain on disk at the resolved path.
 
 ## Three invariants the kit enforces
 
