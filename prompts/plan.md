@@ -1,0 +1,53 @@
+# Plan brief
+
+Use this after the target is judged sound and its checks are written, before changing product code. The target says what the product must become; the plan says how to get there in an order that is cheap, safe and never leaves the product worse.
+
+## 1. Understand the whole change first
+
+Read every failing check, every job in `target.yaml`, the target architecture and the design direction together. Then read the code each of them touches. Do not plan item by item: the most expensive mistakes come from building the third feature on a foundation the first two bent out of shape.
+
+## 2. Find the shape
+
+Before listing work, find what the requirements share:
+
+- the data models, services, interfaces and design tokens several jobs need, so each is designed once, for all of its users;
+- the architecture moves in `target.yaml` that make later work easier, and the code that must move for them;
+- the existing code that is in the way, and whether to change it, wrap it or replace it.
+
+For each piece of shared groundwork, consider at least two designs and choose the one that serves the most requirements with the least change. Record the alternatives and why they lost.
+
+## 3. Order by dependency, then by value
+
+Draw what depends on what. Within that order, bring the most important user value forward as far as its dependencies allow: a user should feel the product getting better from the first milestone. Put the riskiest unknowns early too, so a surprise changes the plan while it is still cheap to change.
+
+## 4. Cut it into milestones
+
+Each milestone is a set of items that, once done, leaves the product working and better than before: every check that passed still passes, the full test suite passes, and a user can do something they could not do before. A run that stops after any milestone is still a success. If a change cannot be split that way, find the way: build the new path beside the old one, switch, then remove the old.
+
+## 5. Specify each item
+
+For each item, write enough that another engineer could build it without asking you:
+
+- the checks and requirements it satisfies, and the evidence behind them;
+- the approach, and the alternatives it beat;
+- the code it changes or adds, by path, and the interfaces it creates or alters;
+- data and schema changes, with the migration, how existing data is carried over, and how to roll it back;
+- the tests that will prove it, written before the code;
+- what could go wrong (security, data loss, performance, users mid-task when it ships) and what prevents it.
+
+Spend the detail where the risk is. A copy fix needs a line; a migration of production data needs a page.
+
+## 6. Get it reviewed
+
+Give a fresh agent this brief, `docs/pfct/plan.md`, `target.yaml`, `invariants.yaml` and the repository, and nothing else. It judges:
+
+- **Would it work?** If every item is built as written, does the target follow? Which check does no item address?
+- **Is the shape right?** Is the shared groundwork the right groundwork, designed for all its users? Would a different decomposition make later work cheaper?
+- **Is it safe?** Does every milestone leave the product working? Can every migration be rolled back? Is anything that moves money, machinery or permissions changed without a test written first?
+- **Is the order right?** Does user value arrive early, and do risky unknowns get resolved early?
+
+It records `plan` in `docs/pfct/review.yaml` with `verdict` (`sound` or `not yet`) and `why`, specific enough to act on. Revise until it is `sound`.
+
+## 7. Keep it true
+
+The plan is a working document, not a contract. When building shows that part of it is wrong, stop, revise the plan, record in it what you learned and what changed, and get the changed part reviewed if it alters the shape or the risk. Never push on with a plan you know is wrong, and never quietly improvise around it.

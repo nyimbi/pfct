@@ -1675,7 +1675,8 @@ class PromptBundleTest(unittest.TestCase):
 
 	def test_prompt_measures_before_building(self):
 		body = self.read("prompt.md")
-		self.assertLess(body.index("### 3. Measure"), body.index("### 4. Build"))
+		self.assertLess(body.index("### 3. Measure"), body.index("### 4. Plan"))
+		self.assertLess(body.index("### 4. Plan"), body.index("### 5. Build"))
 		self.assertIn("before changing any product code", body)
 
 	def test_prompt_requires_an_independent_reviewer(self):
@@ -1691,7 +1692,7 @@ class PromptBundleTest(unittest.TestCase):
 
 	def test_prompt_hands_each_role_its_brief(self):
 		body = self.read("prompt.md")
-		for name in ("research", "foundation", "review", "design", "landing"):
+		for name in ("research", "foundation", "plan", "review", "design", "landing"):
 			self.assertIn(f"$KIT/prompts/{name}.md", body)
 			self.assertTrue(os.path.isfile(os.path.join(KIT, "prompts", f"{name}.md")), name)
 

@@ -7,7 +7,8 @@ gives its reasons, and found nothing new. This gate checks that those
 judgements exist and are favourable, never the form of the work. A product
 sold through a landing page also needs the reviewer to prefer our page.
 Before any of that counts, a separate reviewer must have judged the target
-itself sound: that its jobs, benchmarks and pain follow from the evidence.
+itself sound: that its jobs, benchmarks and pain follow from the evidence,
+and that the plan to build it would work, safely, in a sensible order.
 """
 
 from __future__ import annotations
@@ -59,6 +60,9 @@ def _review(r, jobs, ui, landing):
 	foundation = review.get("foundation")
 	if _judged(r, foundation, "foundation review of target.yaml"):
 		r.ok(foundation.get("verdict") == "sound", "score", f"target.yaml is not yet judged sound against the evidence: {foundation['why']}")
+	plan = review.get("plan")
+	if _judged(r, plan, "plan review"):
+		r.ok(plan.get("verdict") == "sound", "score", f"the plan is not yet judged sound: {plan['why']}")
 	rounds = review.get("rounds") or []
 	if not r.ok(bool(rounds) and _filled(rounds[-1], ("reviewer",)), "score", "review.yaml needs a round with a reviewer"):
 		return

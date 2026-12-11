@@ -32,7 +32,7 @@ Files live in `$REPO/docs/pfct/`. The formats are in `$KIT/schemas/target.exampl
 
 ### 1. Understand
 
-This step decides whether the run builds the right thing, so it gets real depth. Follow `$KIT/prompts/research.md`. It asks for four answers, each from its own evidence:
+This step decides whether the run builds the right thing, so it gets real depth. Follow `$KIT/prompts/research.md`. It asks for five answers, each from its own evidence:
 
 1. who the users are, what they need done, and where it hurts, in their own words;
 2. what the domain requires: standards, regulation, and the failures that taught the field;
@@ -69,17 +69,28 @@ Facts get executed checks in `invariants.yaml`, each a command that exits 0 when
 | `coverage` | One end-to-end test per job: a user can do it, start to finish, with real data |
 | `correctness` | Invariants on the risky paths: authorization, failure handling (a failed action never reports success), data integrity, and anything that moves money or machinery |
 
-Quality is not measured here. How the product looks, how it feels to use, and how well it is built are judged in step 5, by intelligence, with reasons. Add an executed check for a quality only when it guards a fact you never want to lose, such as a dependency rule the architecture relies on.
+Quality is not measured here. How the product looks, how it feels to use, and how well it is built are judged in step 6, by intelligence, with reasons. Add an executed check for a quality only when it guards a fact you never want to lose, such as a dependency rule the architecture relies on.
 
 Run `python3 "$KIT/bin/pfct_check.py" --root "$REPO" score` before changing any product code. The first run records the baseline, and most checks should fail. A check that has never failed proves nothing (`$KIT/docs/probe.md`).
 
-### 4. Build
+### 4. Plan
 
-Take the failing check that matters most to a user: P0 before P1, and within a severity, a missing job before a polish item. Build it properly, to the architecture in `target.yaml` and the design direction in `aim.md`, with no shortcut you would need to undo. Every screen gets the same care as the first: its empty, loading and error states, its narrowest and widest layouts, and its details. Run `score` and the repository's full test suite. Commit when both are better and nothing regressed, one commit per change, with a message that says what a user can now do.
+Plan the whole change before building any of it, following `$KIT/prompts/plan.md`, and write it to `docs/pfct/plan.md`. Read every failing check, job and architecture move together, then:
 
-Repeat step 4 until every check passes.
+- find the groundwork several requirements share, and design each piece once for all its users;
+- order the work by dependency, then bring the most valuable and the riskiest items as early as their dependencies allow;
+- cut it into milestones, each of which leaves the product working and better, so a run that stops after any of them is still a success;
+- specify each item: what it satisfies, the approach and the alternatives it beat, the code and data it touches, any migration with its rollback, the tests that prove it, and its risks.
 
-### 5. Judge
+A fresh agent reviews the plan against the target and the code, and records `plan` in `review.yaml` with a verdict and reasons. Revise until it is `sound`. When building shows part of the plan is wrong, revise it and say why; do not push on, and do not quietly improvise around it.
+
+### 5. Build
+
+Work through the plan one milestone at a time. Within a milestone, write each item's tests first, then build it properly, to the architecture in `target.yaml` and the design direction in `aim.md`, with no shortcut you would need to undo. Every screen gets the same care as the first: its empty, loading and error states, its narrowest and widest layouts, and its details. Run `score` and the repository's full test suite. Commit when both are better and nothing regressed, one commit per change, with a message that says what a user can now do.
+
+At the end of each milestone, judge it (step 6) before starting the next. Repeat until every milestone is done and every check passes.
+
+### 6. Judge
 
 Get a reviewer that did not build the product: a fresh agent with its own context, given `$KIT/prompts/review.md` as its instructions, and only the running product, the repository, `target.yaml`, `aim.md` and the archived benchmarks. A different model is better than the same one. The brief has it:
 
@@ -89,7 +100,7 @@ Get a reviewer that did not build the product: a fresh agent with its own contex
 - read the code and judge whether its architecture is sound: would the next ten features be easy to add?
 - list any job a user of this domain needs that `target.yaml` does not have.
 
-Record the round in `review.yaml`: every defect or missing job becomes a new check, listed in `added_checks`. Each job gets a verdict on use and, for a screen, on look (`ours`, `theirs` or `even`), and the architecture gets `sound` or `not yet`, each with the reasoning. A verdict without reasons does not count. Then return to step 4, and treat every reason the reviewer gave as work.
+Record the round in `review.yaml`: every defect or missing job becomes a new check, listed in `added_checks`. Each job gets a verdict on use and, for a screen, on look (`ours`, `theirs` or `even`), and the architecture gets `sound` or `not yet`, each with the reasoning. A verdict without reasons does not count. Then fold every reason the reviewer gave into the plan as work, and return to step 5.
 
 ### Done
 
@@ -97,7 +108,7 @@ Record the round in `review.yaml`: every defect or missing job becomes a new che
 python3 "$KIT/bin/pfct_check.py" --root "$REPO" score
 ```
 
-Exit 0 means the target was judged sound against the evidence, every job works, every check passes, and the latest review preferred ours on every job, in use and in look, preferred our landing page where there is one, judged the architecture sound, and added nothing. That is the definition of done.
+Exit 0 means the target and the plan were judged sound, every job works, every check passes, and the latest review preferred ours on every job, in use and in look, preferred our landing page where there is one, judged the architecture sound, and added nothing. That is the definition of done.
 
 **Stopping rule.** If two consecutive build-and-judge rounds pass no new check, stop and report what is left and why. A problem that needs the owner (a credential, a product decision, hardware) goes in the report with the exact question; continue with everything that does not depend on it.
 

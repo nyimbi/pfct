@@ -37,7 +37,10 @@ class ScoreTest(unittest.TestCase):
 			"edge": "links the calibration in force",
 			"checks": ["C-1"],
 		}
-		self.review = {"foundation": {"verdict": "sound", "reviewer": "fresh agent", "why": "jobs trace to interviews"}, "rounds": [{
+		self.review = {
+			"foundation": {"verdict": "sound", "reviewer": "fresh agent", "why": "jobs trace to interviews"},
+			"plan": {"verdict": "sound", "reviewer": "fresh agent", "why": "every check has an item"},
+			"rounds": [{
 			"reviewer": "fresh agent",
 			"added_checks": [],
 			"architecture": {"verdict": "sound", "why": "one owner per concept"},
@@ -104,6 +107,13 @@ class ScoreTest(unittest.TestCase):
 		self.assert_fails_with("foundation review of target.yaml: no verdict")
 		self.review["foundation"] = {"verdict": "not yet", "why": "the benchmark is a listicle, not a product"}
 		self.assert_fails_with("benchmark is a listicle")
+
+	def test_not_done_until_the_plan_is_judged_sound(self):
+		self.touch("built")
+		del self.review["plan"]
+		self.assert_fails_with("plan review: no verdict")
+		self.review["plan"] = {"verdict": "not yet", "why": "the migration in M2 has no rollback"}
+		self.assert_fails_with("M2 has no rollback")
 
 	def test_a_verdict_without_a_reason_does_not_count(self):
 		self.touch("built")

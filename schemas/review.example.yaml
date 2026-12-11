@@ -8,6 +8,14 @@ foundation:
   date: 2026-12-11
   verdict: sound  # sound or not yet
   why: every job traces to at least two user sources; J-04 rests on one vendor blog, so it is marked provisional; Cognex is the right benchmark for J-01 by installed base, but J-03 should be benchmarked against Landing AI, not Keyence
+# Written once the checks exist and before product code changes, by a reviewer given
+# prompts/plan.md, docs/pfct/plan.md, target.yaml, invariants.yaml and the repository.
+plan:
+  reviewer: fresh agent given the plan, the target, the checks and the repository
+  date: 2026-12-11
+  verdict: not yet  # sound or not yet
+  why: C-J02 has no item; the defect-event model in M1 is designed for J-01 only and J-02 will need the calibration in force at capture, so add it now; the M2 migration rewrites inspection rows in place with no rollback, so add the new column beside the old one and backfill
+
 rounds:
   - reviewer: fresh agent, different model family, given only the running product, target.yaml, aim.md and the benchmarks
     date: 2026-12-11
