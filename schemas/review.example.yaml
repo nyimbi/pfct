@@ -19,6 +19,7 @@ plan:
 rounds:
   - reviewer: fresh agent, different model family, given only the running product, target.yaml, aim.md and the benchmarks
     date: 2026-12-11
+    commit: 9f3c2a1  # the commit reviewed; a later change to the product, outside docs/pfct, makes this round stale
     added_checks: [C-J01-EMPTY]  # defects and missing jobs found; each is now a check in invariants.yaml
     architecture:
       verdict: not yet  # sound or not yet

@@ -14,6 +14,7 @@ and that the plan to build it would work, safely, in a sensible order.
 from __future__ import annotations
 
 import os
+import subprocess
 
 from pfct_gates.core import P, load_yaml
 from pfct_gates.probe import check_probe
@@ -52,6 +53,15 @@ def _judged(r, verdict, label):
 	return r.ok(_filled(verdict, ("why",)), "score", f"{label}: the verdict gives no reason")
 
 
+def _product_changed_since(root, commit):
+	"""True if anything outside docs/pfct differs from commit, None if commit is unknown."""
+	done = subprocess.run(
+		["git", "-C", root, "diff", "--quiet", commit, "--", ".", ":(exclude)docs/pfct"],
+		capture_output=True,
+	)
+	return {0: False, 1: True}.get(done.returncode)
+
+
 def _review(r, jobs, ui, landing):
 	path = P(r.root, "review.yaml")
 	if not r.ok(os.path.isfile(path), "score", "docs/pfct/review.yaml is missing: no independent review yet"):
@@ -69,6 +79,11 @@ def _review(r, jobs, ui, landing):
 	if not r.ok(bool(rounds) and _filled(rounds[-1], ("reviewer",)), "score", "review.yaml needs a round with a reviewer"):
 		return
 	last = rounds[-1]
+	commit = last.get("commit")
+	if r.ok(isinstance(commit, str) and commit.strip(), "score", "the latest review does not record the commit it reviewed"):
+		changed = _product_changed_since(r.root, commit)
+		r.ok(changed is not None, "score", f"the latest review names a commit this repository does not have: {commit}")
+		r.ok(changed is not True, "score", f"the product changed after the latest review (at {commit}); review it again")
 	r.ok(last.get("added_checks") == [], "score",
 		f"the latest review added checks ({last.get('added_checks')}); fix them and review again")
 	arch = last.get("architecture")
@@ -85,7 +100,7 @@ def _review(r, jobs, ui, landing):
 		if not _judged(r, verdict, jid):
 			continue
 		r.ok(verdict.get("use") == "ours", "score", f"{jid} is not yet better to use than {rival}")
-		if ui:
+		if ui and job.get("screen", True):
 			r.ok(verdict.get("look") == "ours", "score", f"{jid} does not yet look better than {rival}")
 
 

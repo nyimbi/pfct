@@ -1,6 +1,6 @@
 # docs/pfct/target.yaml: what "much better" means for this product.
 product: AVIS, automated visual inspection for manufacturing lines
-ui: true  # true when users meet the product through a screen; then the review also judges how each job looks
+ui: true  # true when users meet the product through a screen; then the review also judges how each job looks (set screen: false on a job that has none)
 landing: true  # true when people discover, choose or buy the product through a page; then the review judges that page
 
 pain:

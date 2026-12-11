@@ -2,6 +2,7 @@ import contextlib
 import io
 import os
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -28,6 +29,11 @@ class ScoreTest(unittest.TestCase):
 			with open(os.path.join(self.root, "docs", "pfct", name), "w", encoding="utf-8") as fh:
 				fh.write("x")
 		self.touch("docs/benchmark.md")
+		self.touch("app.py")
+		self.git("init", "-q")
+		self.git("add", ".")
+		self.git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "base")
+		head = self.git("rev-parse", "HEAD")
 		self.checks = [
 			check("C-1", "coverage"),
 			check("S-1", "correctness", "true"),
@@ -45,10 +51,14 @@ class ScoreTest(unittest.TestCase):
 			"plan": {"verdict": "sound", "reviewer": "fresh agent", "why": "every check has an item"},
 			"rounds": [{
 			"reviewer": "fresh agent",
+			"commit": head,
 			"added_checks": [],
 			"architecture": {"verdict": "sound", "why": "one owner per concept"},
 			"jobs": {"J-01": {"use": "ours", "look": "ours", "why": "fewer steps, calmer screen"}},
 		}]}
+
+	def git(self, *args):
+		return subprocess.run(["git", "-C", self.root, *args], capture_output=True, text=True, check=True).stdout.strip()
 
 	def touch(self, rel):
 		with open(os.path.join(self.root, rel), "w", encoding="utf-8") as fh:
@@ -111,6 +121,31 @@ class ScoreTest(unittest.TestCase):
 		self.review["foundation"] = {"verdict": "not yet", "why": "the benchmark is a listicle, not a product"}
 		self.assert_fails_with("benchmark is a listicle")
 
+	def test_a_review_counts_only_for_the_code_it_saw(self):
+		self.touch("built")
+		del self.review["rounds"][-1]["commit"]
+		self.assert_fails_with("does not record the commit")
+		self.review["rounds"][-1]["commit"] = "0" * 40
+		self.assert_fails_with("does not have")
+		self.review["rounds"][-1]["commit"] = self.git("rev-parse", "HEAD")
+		with open(os.path.join(self.root, "app.py"), "w", encoding="utf-8") as fh:
+			fh.write("changed after review")
+		self.assert_fails_with("the product changed after the latest review")
+
+	def test_docs_written_after_the_review_do_not_make_it_stale(self):
+		self.touch("built")
+		with open(os.path.join(self.root, "docs", "pfct", "changes.md"), "w", encoding="utf-8") as fh:
+			fh.write("milestone 1 shipped")
+		report, _ = self.score()
+		self.assertEqual(report.failures, [])
+
+	def test_a_job_without_a_screen_is_not_judged_on_look(self):
+		self.touch("built")
+		self.job["screen"] = False
+		del self.review["rounds"][-1]["jobs"]["J-01"]["look"]
+		report, _ = self.score()
+		self.assertEqual(report.failures, [])
+
 	def test_people_get_a_catalog_and_a_synthesis(self):
 		self.touch("built")
 		os.remove(os.path.join(self.root, "docs", "pfct", "changes.md"))
@@ -168,6 +203,8 @@ class ScoreTest(unittest.TestCase):
 			if name == "invariants":
 				for item in data["invariants"]:
 					item["run"] = "true"
+			if name == "review":
+				data["rounds"][-1]["commit"] = self.git("rev-parse", "HEAD")
 			self.dump(f"{name}.yaml", data)
 		for source in re.findall(r"source: (\S+)", open(os.path.join(kit, "schemas", "target.example.yaml"), encoding="utf-8").read()):
 			os.makedirs(os.path.join(self.root, os.path.dirname(source)), exist_ok=True)
