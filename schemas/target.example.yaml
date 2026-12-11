@@ -21,6 +21,8 @@ jobs:
     kind: improve  # improve (does it today, must do it better), gap (competitors do it, we do not), or new (no product does it)
     who: quality manager
     job: find out why a batch failed inspection, and whether to release, rework or scrap it
+    trigger: a batch finishes inspection with rejections
+    done: the batch is released, reworked or scrapped, and the audit record names who decided, why, and the calibration in force
     benchmark:
       product: Cognex VisionPro Deep Learning
       does: shows the defect image and class for each rejected part
@@ -36,6 +38,8 @@ jobs:
       source: docs/research/sota/sources/raw/adams-mackay-2007-bocpd.pdf
     who: quality manager
     job: know which process change caused a rise in defects, before the next shift
+    trigger: the defect rate on a line rises above its control limit
+    done: the quality manager sees the likely cause named, with its evidence and confidence, and assigns a corrective action
     benchmark:  # no product does this; the benchmark is how people cope today
       product: the current workaround, a weekly spreadsheet joining MES change logs to defect counts
       does: finds the cause days later, when the bad parts have shipped

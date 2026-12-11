@@ -11,15 +11,22 @@ Before the detail, decide the frame every later choice is tested against:
 - **Business model.** Who pays, for what, on what basis, and how that aligns with the value users get (`prompts/landing.md` on mechanism design).
 - **Assumptions.** The beliefs this plan rests on that the evidence has not settled, each with how it will be tested and what would change if it is wrong.
 
-## 1. Segment the users
+## 1. Find every actor, then segment
 
-Group users by the job they are trying to get done and the circumstances they do it in, not by demographics. A plant supervisor on a night shift and a quality engineer preparing an audit may use the same screen for different jobs under different pressure. For each segment: who they are, how many there are, what they are paid to achieve, what they are blamed for, and who decides to buy.
+Jobs belong to more than end users. List every actor: the people who use the product day to day, administrators, auditors and regulators, support staff, external participants (customers, suppliers, the public), integrations and third-party systems that send or receive events, and the product's own scheduled and background processes. Each has jobs: an auditor reconstructs who did what and why; an integration delivers an event exactly once; a nightly job reconciles what the day left inconsistent.
+
+Then group the human users and the circumstances they do it in, not by demographics. A plant supervisor on a night shift and a quality engineer preparing an audit may use the same screen for different jobs under different pressure. For each segment: who they are, how many there are, what they are paid to achieve, what they are blamed for, and who decides to buy.
 
 ## 2. Analyse each job in depth
 
-For every job a segment needs done:
+Think in jobs, not screens. "Dashboard page", "claims module" and "settings screen" are not jobs. "An operator reviews the exception queue, finds blocked work, assigns an owner and escalates what has breached its deadline" is. "An administrator publishes a rule change after a dry run, with rollback and an audit record" is.
+
+Check that the jobs cover every kind of work the product must do, beyond its core workflow: administration and governance; external participants; inbound events and integrations; background and scheduled work; notifications; reporting and export; search and navigation; audit, compliance, privacy and security; data migration and repair; configuration, rules and templates; and failure handling (retry, reversal, reopening, cancellation, rollback), each of which is a job in its own right. Include the implied jobs: ones nobody wrote down, but without which the domain cannot work.
+
+For every job:
 
 - **The job, stated as progress.** What the person is trying to achieve, in a sentence free of any product: "know which parts in a batch are safe to ship", not "use the inspection dashboard".
+- **Trigger and done.** The event that starts the job, and the observable outcome that proves it finished. These become its end-to-end check: start from the trigger, assert the outcome.
 - **The job map.** The steps they go through, from deciding to act to finishing: define what they need, find the inputs, prepare, confirm they are ready, do it, monitor the result, fix what went wrong, conclude. Name where today's tools break, at which step.
 - **Desired outcomes.** How they judge whether a step went well, as measurable statements: "minimise the time to find which parts were affected", "minimise the chance of releasing a defective part". These are the requirements; features are only ways of meeting them.
 - **Importance and satisfaction.** For each outcome, how much it matters and how well current solutions meet it, from the evidence. Outcomes that matter a lot and are poorly served are the opportunities.
@@ -27,6 +34,10 @@ For every job a segment needs done:
 - **Pains in detail.** For each pain: the step it occurs in, how often, how severe, what it costs in time, money, risk or standing, and the workaround they use. Rank pains by cost, not by how loudly they are described.
 
 Use `$KIT/USERS.md` for evidence. Every claim cites the research; an assumption is marked as one.
+
+## 2a. Model the lifecycles
+
+Where the domain has objects that move through states (a case, a batch, an order, an approval), model each one: its states and terminal states, the legal transitions and who may make them, the gates that must pass (evidence, approvals, checklists), the work each state creates and whose queue it lands in, deadlines and what happens when they are missed, the notifications each transition sends, and the audit record each leaves. Mark what exists and what is missing. A missing transition, gate or escalation is usually a missing job, and every legal and illegal transition is a correctness check. Skip this for a product with no such objects.
 
 ## 3. Turn outcomes into features
 
@@ -57,7 +68,7 @@ Write `docs/pfct/catalog.md` for people, not agents: every feature the product h
 
 - what it lets the user do, in their words;
 - its kind: improve (does it today, must do it better), gap (competitors do it, we do not) or new (no product does it), and its domain;
-- its status today (works, partial, broken, missing) and what this run will do to it (fix, improve, extend, add, remove, leave);
+- its status today (works, partial, broken, planned: specified but not built, implied: unwritten but necessary, missing) and what this run will do to it (fix, improve, extend, add, remove, leave);
 - the jobs, outcomes and pains it serves, with the evidence;
 - its priority, the milestone that delivers it, and its success metric;
 - its acceptance criteria and the check that proves them;

@@ -19,7 +19,7 @@ import subprocess
 from pfct_gates.core import P, load_yaml, require_yaml
 from pfct_gates.probe import check_probe
 
-JOB_FIELDS = ("id", "who", "job", "edge")
+JOB_FIELDS = ("id", "who", "job", "trigger", "done", "edge")
 JOB_KINDS = ("improve", "gap", "new")
 # The owner's floor: in every domain, a run delivers at least this many high-value
 # capabilities no product offers yet. target.yaml may raise it with min_new; never lower it.
@@ -36,7 +36,7 @@ def _jobs(r, target, results):
 	jobs = []
 	for job in (target or {}).get("jobs") or []:
 		valid = _filled(job, JOB_FIELDS) and isinstance(job.get("checks"), list) and job.get("kind") in JOB_KINDS
-		if not r.ok(valid, "score", f"job needs id, who, job, edge, checks and kind ({', '.join(JOB_KINDS)}): {job!r}"):
+		if not r.ok(valid, "score", f"job needs id, who, job, trigger, done, edge, checks and kind ({', '.join(JOB_KINDS)}): {job!r}"):
 			continue
 		jid, bench = job["id"], job.get("benchmark")
 		if r.ok(_filled(bench, BENCHMARK_FIELDS), "score", f"{jid} needs a benchmark with product, does and source"):

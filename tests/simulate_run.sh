@@ -18,7 +18,7 @@ EOF
 printf 'product: p\nui: true\ndomains:\n  - {id: batches, name: batch disposition}\njobs:\n' > docs/pfct/target.yaml
 JOBS=""
 for i in $(seq -w 1 20); do
-  echo "  - {id: J-$i, kind: new, domain: batches, sota: {method: m, source: docs/research/rival.md}, who: manager, job: job $i, edge: e, checks: [C-J01], benchmark: {product: Rival, does: d, source: docs/research/rival.md}}" >> docs/pfct/target.yaml
+  echo "  - {id: J-$i, kind: new, domain: batches, sota: {method: m, source: docs/research/rival.md}, who: manager, job: job $i, trigger: t, done: d, edge: e, checks: [C-J01], benchmark: {product: Rival, does: d, source: docs/research/rival.md}}" >> docs/pfct/target.yaml
   [ "$i" = 01 ] || JOBS="$JOBS, J-$i: *v"
 done
 g add .; g commit -m base

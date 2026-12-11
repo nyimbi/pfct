@@ -29,7 +29,9 @@ You do not have the builder's reasoning, and you should not ask for it. Judge wh
 - Is the next step the smallest one that lets them experience the value, and is what it costs them clear?
 - Is anything deceptive: invented urgency or scarcity, testimonials or numbers that cannot be traced, hidden costs, a cancellation harder than the signup, shaming the reader for declining? Each instance is a defect and decides the verdict against us, however well it might convert.
 
-**4. Judge the architecture.** Read the code. Would the next ten features users need be easy to add, by someone new to the codebase? Look for concepts with no owner or two owners, logic in the wrong layer, and failure handling that hides failures.
+For each job, also check its definition of done: authority is enforced on the server, not only hidden in the interface; the audit record names the actor, reason, before and after, evidence and time; the interface shows the current state, the owner, the next action, what blocks it, the deadline and the history; and every notification leads somewhere the user can act. Each gap is a defect.
+
+**4. Judge the architecture.** Read the code. Would the next ten features users need be easy to add, by someone new to the codebase? Look for concepts with no owner or two owners, the same concept implemented in several places, logic in the wrong layer, interface with no backend or backend with no interface, and failure handling that hides failures.
 
 **5. Judge the new capabilities.** Use each one as its user would. Does it deliver the value its catalog entry promised, or is it a thin version that would let the count pass? A thin one is a defect: add a check for what it is missing. Then read its code: is it built with the state-of-the-art method named in `target.yaml`, performing as the source says that method can, or with something simpler that only looks similar? A substitute is a defect too.
 

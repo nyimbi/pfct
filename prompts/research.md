@@ -9,7 +9,14 @@ Five questions, each answered from its own evidence:
 1. **The users and their pain.** Who uses products like this, what they are trying to get done, where it hurts, and what it costs them. Evidence: their own words, in forums, reviews of competing products, support tickets, issue trackers, job postings, interviews the owner has, and this repository's own issues.
 2. **What the domain requires.** The standards, regulations and professional practices that define doing this job properly, and the failures that taught the field why (incidents, recalls, regulator findings, postmortems).
 3. **What the best products do.** Who serves these users today, what each does job by job, what they charge and on what basis, what their users praise and complain about, and which one is best at each job. Evidence: product documentation, trial accounts, demos, changelogs and pricing pages, read as primary sources, plus independent reviews.
-4. **What this product does today.** Measured by running it and reading the code, not by reading its README. Which jobs work end to end, which partly, which not at all.
+4. **What this product does today.** Measured by running it and reading the code, not by reading its README. For each domain, set four accounts side by side: what the docs say it should do, what the code does, what the interface exposes, and what the tests imply. Where they disagree, you have found work, often the cheapest in the run:
+   - data models with no workflow that uses them;
+   - interface with no working backend behind it, and backend with no interface to reach it;
+   - documented, specified or tested behaviour with no implementation (`planned`);
+   - stubs, placeholders and disconnected pieces;
+   - the same concept implemented twice in different places.
+
+   Mark a job `works` only when you have run it or read the code that does it end to end; otherwise say what you saw and mark it lower. Record which jobs work end to end, which partly, which not at all, and the evidence for each.
 5. **What should exist that no product offers yet.** The capabilities that would change how this work is done. Look where competitors are not looking:
    - pains users describe that no product addresses, and the workarounds they built instead (spreadsheets, scripts, phone calls, a person whose whole job is the gap);
    - research papers, standards drafts and conference talks describing techniques not yet in any product;

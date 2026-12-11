@@ -48,6 +48,8 @@ class ScoreTest(unittest.TestCase):
 			"id": "J-01",
 			"who": "quality manager",
 			"job": "find why a batch failed",
+			"trigger": "a batch fails",
+			"done": "a decision is recorded",
 			"benchmark": {"product": "Rival", "does": "two clicks", "source": "docs/benchmark.md"},
 			"edge": "links the calibration in force",
 			"kind": "new",
@@ -223,6 +225,11 @@ class ScoreTest(unittest.TestCase):
 		self.assert_fails_with("names no state-of-the-art method")
 		self.job["sota"] = {"method": "m", "source": "docs/missing-paper.pdf"}
 		self.assert_fails_with("state-of-the-art source is not an archived file")
+
+	def test_every_job_says_what_starts_it_and_what_done_looks_like(self):
+		self.touch("built")
+		del self.job["done"]
+		self.assert_fails_with("job needs id, who, job, trigger, done")
 
 	def test_every_job_says_what_kind_it_is(self):
 		self.touch("built")

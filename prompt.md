@@ -85,7 +85,8 @@ Facts get executed checks in `invariants.yaml`, each a command that exits 0 when
 
 | Dimension | Write |
 |---|---|
-| `coverage` | One end-to-end test per job: a user can do it, start to finish, with real data |
+| `coverage` | End-to-end tests per job, from its trigger to its done outcome, with real data: the normal path, a blocked path (missing input or a failed gate), an actor without the authority to do it, and, where the job allows, a reversal or reopening. A job is done when authority is enforced on the server, the audit record names the actor, reason, before and after, evidence and time, and the interface shows the state, owner, next action, blockers, deadline and history |
+| `correctness` (lifecycles) | For each modelled lifecycle: illegal transitions are refused, terminal states stay terminal, and every gate is enforced on the server |
 | `correctness` | Invariants on the risky paths: authorization, failure handling (a failed action never reports success), data integrity, and anything that moves money or machinery |
 
 Quality is not measured here. How the product looks, how it feels to use, and how well it is built are judged in step 6, by intelligence, with reasons. Add an executed check for a quality only when it guards a fact you never want to lose, such as a dependency rule the architecture relies on.
