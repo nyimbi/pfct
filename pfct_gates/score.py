@@ -67,13 +67,13 @@ def _product_changed_since(root, commit):
 	"""True if anything outside docs/pfct differs from commit, None if commit is unknown."""
 	done = subprocess.run(
 		["git", "-C", root, "diff", "--quiet", commit, "--", ".", ":(exclude)docs/pfct"],
-		capture_output=True,
+		check=False, capture_output=True,
 	)
 	return {0: False, 1: True}.get(done.returncode)
 
 
 def _git(root, *args):
-	return subprocess.run(["git", "-C", root, *args], capture_output=True, text=True)
+	return subprocess.run(["git", "-C", root, *args], check=False, capture_output=True, text=True)
 
 
 def _rounds_only_appended(r, path):

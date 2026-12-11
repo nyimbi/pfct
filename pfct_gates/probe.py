@@ -25,7 +25,7 @@ CANNOT_RUN = (126, 127)
 def _run(root, command):
 	"""Return "pass", "fail" or "error" (the check itself could not run)."""
 	try:
-		done = subprocess.run(command, shell=True, cwd=root, capture_output=True, timeout=TIMEOUT_SECONDS)
+		done = subprocess.run(command, check=False, shell=True, cwd=root, capture_output=True, timeout=TIMEOUT_SECONDS)
 	except subprocess.TimeoutExpired:
 		return "error"
 	if done.returncode == 0:

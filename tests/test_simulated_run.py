@@ -17,7 +17,7 @@ class SimulatedRunTest(unittest.TestCase):
 		with tempfile.TemporaryDirectory() as tmp:
 			out = subprocess.run(
 				["sh", os.path.join(KIT, "tests", "simulate_run.sh"), KIT, os.path.join(tmp, "repo")],
-				capture_output=True, text=True, timeout=300,
+				check=False, capture_output=True, text=True, timeout=300,
 			).stdout
 		stages = dict(re.findall(r"^== (\S+) .*: exit=(\d+)$", out, re.M))
 		self.assertEqual({k: int(v) for k, v in stages.items()}, EXPECTED, out)
