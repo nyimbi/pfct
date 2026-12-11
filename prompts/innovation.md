@@ -76,6 +76,18 @@ State the problem abstractly ("many signals, few of which matter, and missing on
 
 Cross the frontier capabilities of the moment (multimodal models, agents that act, on-device inference, causal inference, simulation and digital twins, privacy-preserving computation) with every step of every job map. Each crossing that removes a real pain is a candidate that could not have existed until recently.
 
+### Autopilot: sell the work, not the tool
+
+For every step of every job, ask whether it is intelligence (complex rules applied correctly: coding a record, filling a form, reconciling two ledgers, triaging an alert) or judgement (taste and experience: what to do next, when to make an exception, what good looks like). Then ask who does the job today: the user, an in-house team, or an outsourced firm.
+
+- **Intelligence steps become autopilot candidates:** the product does the whole job and delivers the outcome, rather than helping a person do it. Most of today's best products are copilots, so this is often the shortest route past the state of the art, and every model release makes it better rather than making it obsolete.
+- **Judgement steps stay with a person, recorded.** The product prepares the decision, the person makes it, and the product keeps every decision, override and its reason as data about what good judgement looks like. Design that record from the start: it is what lets the product take on more of the job over time, and a moat no competitor without the data can copy.
+- **Start where the work is already outsourced.** A job a firm already pays an outside provider for has a budget, a buyer already purchasing an outcome, and a switch that is a vendor swap rather than a reorganisation.
+
+The benchmark for an autopilot is the person or firm doing the work today, and its cost is their labour, not a software licence. An autopilot is only bought if its work can be trusted unseen, so it carries its trust with it: evidence for each result, a stated confidence, a hand-off to a person when unsure, and an audit record (`prompts/product.md`).
+
+Source: `docs/research/services-autopilot/` (a venture investor's thesis; its framing is used here, its market figures are not).
+
 ### Kano
 
 Classify candidates by how users would react, from the evidence: must-be (absence is unacceptable, presence goes unnoticed), performance (more is better) and delighters (unexpected, and loved). Delighters differentiate; missing must-bes disqualify. Delighters decay into must-bes over time, so today's delighters in adjacent products are tomorrow's must-bes here.

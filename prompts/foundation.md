@@ -27,6 +27,8 @@ You do not have the researcher's reasoning beyond what they wrote. Judge the evi
 
 **Is the domain cut right?** Are the domains the areas users actually experience, typically 3 to 8, each large enough for 20 distinct new capabilities? A domain that reaches 20 only by splitting one capability into several is too small: say which domains to merge. A domain so broad that its capabilities share nothing should be split.
 
+**Does it sell the work where it could?** For jobs made mostly of intelligence work, especially work customers already outsource, does the target have the product do the job itself, with the evidence, confidence, hand-off and audit that make its output trustworthy? Or has it settled for a copilot where an autopilot was possible?
+
 **Is the product management sound?** Is the positioning sharp, is the north star a measure of user value rather than activity, does every feature's metric move one of its inputs, and are the assumptions named with a way to test them?
 
 **Is it ambitious enough?** A target that only reaches parity with competitors produces a product nobody needs to switch to. Does it include new capabilities that no product offers, grounded in real pain? Look for ones the researcher missed: an unaddressed workaround in the sources, a technique from research or an adjacent field, something new technology makes possible. Equally, cut new capabilities that rest on cleverness rather than evidence of pain.

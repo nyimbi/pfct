@@ -8,7 +8,7 @@ Before the detail, decide the frame every later choice is tested against:
 
 - **Positioning.** For whom, against what alternative, the one thing we do that it cannot, and why they should believe it.
 - **North star.** The one measure that rises only when users get more of the value the product exists for, with the few input metrics that drive it (a metric tree). Every feature's success metric should move one of the inputs.
-- **Business model.** Who pays, for what, on what basis, and how that aligns with the value users get (`prompts/landing.md` on mechanism design).
+- **Business model.** Who pays, for what, on what basis, and how that aligns with the value users get (`prompts/landing.md` on mechanism design). Where the product does the work itself, consider pricing on outcomes delivered against the labour or outsourcing it replaces, so the seller earns only when the buyer gets the result; the north star then counts jobs done for customers, not people using the product.
 - **Assumptions.** The beliefs this plan rests on that the evidence has not settled, each with how it will be tested and what would change if it is wrong.
 
 ## 1. Find every actor, then segment
@@ -44,6 +44,7 @@ Where the domain has objects that move through states (a case, a batch, an order
 For each underserved outcome, consider several ways to serve it, including changing existing features, removing friction, and new capabilities nobody offers. Choose by how well it serves the outcome, what it costs to build and run, and whether competitors could copy it. Then for each feature:
 
 - **Product view.** The job, outcomes and pains it serves; the segment; the user story at the step where it helps; acceptance criteria a user would recognise; the success metric and its target (adoption, time saved, errors avoided); and what it deliberately does not do.
+- **Autopilot or copilot.** Whether the product does the job itself (autopilot) or helps a person do it (copilot), decided step by step from the intelligence and judgement in the job (`prompts/innovation.md`). For an autopilot, the specification includes how its work earns trust unseen: the evidence behind each result, a confidence the user can read, when and how it hands off to a person, and the audit record. For a copilot step, what decision data it records so that the step can become autopilot later.
 - **Technical view.** The interfaces and data it needs or changes; the non-functional requirements (speed, scale, availability, security, privacy, accessibility, offline behaviour); its dependencies on other features or services; how it ships safely (feature flag, migration, staged rollout); what is logged and measured so the team can see it working; and the main technical risk.
 
 ## 4. Choose at least 20 new capabilities per domain
