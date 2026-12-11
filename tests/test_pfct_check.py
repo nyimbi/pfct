@@ -1682,7 +1682,8 @@ class PromptBundleTest(unittest.TestCase):
 	def test_prompt_requires_an_independent_reviewer(self):
 		body = self.read("prompt.md")
 		self.assertIn("did not build the product", body)
-		self.assertIn("random order", body)
+		self.assertIn("blind, in both orders", body)
+		self.assertIn("measured, not judged from a picture", body)
 
 	def test_prompt_forbids_weakening_checks(self):
 		self.assertIn("weaken or delete a check", self.read("prompt.md"))

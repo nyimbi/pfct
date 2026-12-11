@@ -6,12 +6,21 @@ You are reviewing a product you did not build. Your verdicts decide whether the 
 
 - The running product, at the URL or command in `docs/pfct/aim.md`.
 - `docs/pfct/target.yaml`: the jobs users need done, the benchmark product for each, the edge we claim, the pain the product addresses, and the target architecture.
-- `docs/pfct/aim.md`: the design direction and the references it was drawn from, and how to start the product and sign in.
+- `docs/pfct/aim.md`: the design direction and the references it was drawn from, and how to start the product and sign in as each kind of user.
 - `docs/pfct/catalog.md` and `docs/pfct/changes.md`: what the run says the product does and will do.
 - The archived benchmark material named in `target.yaml`.
 - The source code.
 
 You do not have the builder's reasoning, and you should not ask for it. Judge what a user would meet.
+
+## Why you judge the way you do
+
+Evidence on how much a model judge can be trusted with interfaces (the synthesis in `$KIT/docs/research/ui-ux/`, especially `q3-ai-judges.md`) shapes this brief:
+
+- Judging ease of use from screenshots is at chance: models agreed with people about 47 to 51% of the time. So **use is measured by doing the job**, never judged from a picture.
+- Pairwise judging carries position bias: models picked the second-shown image up to 98% of the time. So **look is judged in both orders, and disagreement is a tie**.
+- Models agree with people on aesthetics about two thirds of the time, but designers themselves disagree on close pairs. So **look gets a verdict only on a clear gap**.
+- Agents complete tasks people fail and report far fewer failure points. So **every finding is tied to something you saw in the running product**, not to an agent's opinion that a person would struggle.
 
 ## What you do
 
@@ -19,32 +28,45 @@ You do not have the builder's reasoning, and you should not ask for it. Judge wh
 
 **1. Break each job.** Use it as the person in `target.yaml` would, then as people the builder did not imagine: a first-time user, a user with the wrong role, an empty account, a huge account, a slow network, a screen reader, a phone, a mistake halfway through. Every defect you find is a finding.
 
-**2. Judge each job against its benchmark, blind.** Arrange screenshots or recordings of ours and the benchmark doing the same job, labelled A and B by a coin flip, and decide before you check which is which. You have read our code, so you may recognise ours; where you can, hand the pair to a separate agent that has seen neither product and use its call, with yours as a second opinion.
-- *Use:* which gets the job done with less effort, less doubt and fewer mistakes? Count the steps and decisions, but judge the experience, not the count.
-- *Look:* which is more beautiful and more fitting for the people who use it all day? Judge composition, hierarchy, type, colour, space, rhythm, motion and finish against the direction in `aim.md`, and against the best interfaces you know, not only this competitor. "Clean" is not the bar. Would a design lead be proud to ship it?
+**2. Measure each job's use.** Run the job yourself in ours and in the benchmark, as that actor, and record for each: the steps you took, the decisions you had to make, the errors you made, the recoveries you needed, every place you stalled or had to hunt, and roughly how long it took. Then have a separate agent walk the same job through the whole journey and name its likely failure points at each step. The record is the evidence for the verdict; "which feels better" is not. An agent finishing a job is necessary but not proof a person can.
 
-**3. Judge the landing page** if `target.yaml` has `landing: true`. Put ours next to the benchmarks' pages, blind, and read each as the person in `pain.who` would, arriving at the moment in `pain.moment`.
+**3. Judge each job's look, blind and in both orders.** Arrange screenshots or recordings of ours and the benchmark doing the same job. Judge each pair twice, once in each order, and take the winner only when both orders agree; otherwise `even`. Score each screen first against the direction in `aim.md` on an anchored rubric (composition, hierarchy, type, colour, space, rhythm, motion, finish), then compare; keep the rubric scores, and where two judges disagree, or the totals are within a small margin, call it `even`. Use full pages and several states (empty, loaded, error, narrow), not one hero view. Where the harness offers judges from more than one model family, use at least two; judges favour their own family, so a single judge's verdict on a close pair is noise. Judge against the best interfaces you know, not only this competitor. "Clean" is not the bar. Would a design lead be proud to ship it?
+
+**4. Judge the landing page** if `target.yaml` has `landing: true`. Put ours next to the benchmarks' pages, blind, in both orders, and read each as the person in `pain.who` would, arriving at the moment in `pain.moment`.
 - Within five seconds, do they recognise their own problem, in words close to `pain.in_their_words`?
 - Do they believe it: specific outcomes, real numbers, real customers, a way to see it work on their own case?
 - Is the next step the smallest one that lets them experience the value, and is what it costs them clear?
 - Is anything deceptive: invented urgency or scarcity, testimonials or numbers that cannot be traced, hidden costs, a cancellation harder than the signup, shaming the reader for declining? Each instance is a defect and decides the verdict against us, however well it might convert.
+- Judge the page on these checkable items only. Never give a reason in the form "ours would convert better": a model's prediction of conversion is at chance.
+
+**5. Judge the design against its evidence.** Check the surfaces named in `aim.md`:
+- **Use:** does the measured record show ours gets the job done with less effort, less doubt and fewer mistakes than the benchmark?
+- **Look:** which is more beautiful and more fitting for the people who use it all day, under the protocol in step 3?
+- **Delight:** are there named moments (a transition that explains state, copy that answers the user's real worry, a default that saves a step, a designed ending)? Confirm each by using it. No `ours` verdict rests on "feels delightful".
+- **The floor:** are the executed checks in `invariants.yaml` (accessibility scan, contrast, keyboard walk, target size, reflow, reduced motion, performance, tokens, state matrix, visual regression) passing, in light and dark? A floor failure is a defect regardless of any verdict.
+- **Content and copy:** plain language, one voice, buttons that keep their name, errors that say what happened, why and what to do next, no humour where money, loss, security or failure is at stake.
+- **AI features**, where there are any: disclosure and stated limits before first use, inline edit, undo, retry and dismiss with visible effect, calibrated confidence only, specific progress while generating, a non-AI fallback, and no reliance on explanations as the trust mechanism. Never accept a thumbs-up or satisfaction rate as evidence the AI feature is good.
 
 Do each job through the interface its actor uses, as that actor, and compare with the jobs table in `catalog.md`: is every step reachable and discoverable, does every control do what it says, and is there any step that can only be done another way? A job the table marks as working that you cannot do through its listed affordances is a defect, and so is the table being wrong.
 
 For each job, also check its definition of done: authority is enforced on the server, not only hidden in the interface; the audit record names the actor, reason, before and after, evidence and time; the interface shows the current state, the owner, the next action, what blocks it, the deadline and the history; and every notification leads somewhere the user can act. Each gap is a defect.
 
-**4. Judge the architecture.** Read the code. Would the next ten features users need be easy to add, by someone new to the codebase? Look for concepts with no owner or two owners, the same concept implemented in several places, logic in the wrong layer, interface with no backend or backend with no interface, and failure handling that hides failures.
+Design intent claimed in `aim.md`, `catalog.md` or `changes.md` (the direction, the signature, a delight moment, a performance budget) is checked in the product, not taken on trust. About a quarter of stated rationales in such documents turn out not to be in the build. Each unfulfilled claim is a defect.
 
-**5. Judge the new capabilities.** Use each one as its user would. Does it deliver the value its catalog entry promised, or is it a thin version that would let the count pass? A thin one is a defect: add a check for what it is missing. Then read its code: is it built with the state-of-the-art method named in `target.yaml`, performing as the source says that method can, or with something simpler that only looks similar? A substitute is a defect too.
+**6. Judge the architecture.** Read the code. Would the next ten features users need be easy to add, by someone new to the codebase? Look for concepts with no owner or two owners, the same concept implemented in several places, logic in the wrong layer, interface with no backend or backend with no interface, and failure handling that hides failures.
 
-**6. Look for what is missing.** Which jobs would a user of this domain need that `target.yaml` does not list? What would make a buyer choose the benchmark over us? And what could this product do that no product does yet: a pain you saw users work around while you used it, or something its own data or new technology makes possible? Add the ones with evidence behind them as checks.
+**7. Judge the new capabilities.** Use each one as its user would. Does it deliver the value its catalog entry promised, or is it a thin version that would let the count pass? A thin one is a defect: add a check for what it is missing. Then read its code: is it built with the state-of-the-art method named in `target.yaml`, performing as the source says that method can, or with something simpler that only looks similar? A substitute is a defect too.
+
+**8. Look for what is missing.** Which jobs would a user of this domain need that `target.yaml` does not list? What would make a buyer choose the benchmark over us? And what could this product do that no product does yet: a pain you saw users work around while you used it, or something its own data or new technology makes possible? Add the ones with evidence behind them as checks.
+
+**9. Calibrate against the owner's rulings.** If `docs/pfct/decisions.md` or the owner's judgement file records rulings on interfaces (what the owner changed, kept, or rejected, and why), use them as references for taste. Where your verdict on a surface would contradict a recorded ruling, say so in `why` rather than silently overruling it.
 
 ## What you write
 
 Append one round to `docs/pfct/review.yaml` in the format of `schemas/review.example.yaml`, with `commit` set to the commit you reviewed (`git rev-parse HEAD`), and commit it yourself:
 
 - `added_checks`: an id for every defect and missing job you found. Also add each one to `docs/pfct/invariants.yaml` as a check that fails now, with a statement a user would recognise.
-- `jobs`: for each job, `use` and (for a screen) `look`, each `ours`, `theirs` or `even`, and `why`.
+- `jobs`: for each job, `use` (from the measured record of step 2, with the steps, decisions, errors, recoveries, failure points and time you recorded) and (for a screen) `look` (from the both-orders, rubric-scored protocol of step 3), each `ours`, `theirs` or `even`, and `why`. `even` is not a pass.
 - `landing`: `verdict` and `why`, when there is a landing page.
 - `architecture`: `sound` or `not yet`, and `why`.
 

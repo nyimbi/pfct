@@ -29,7 +29,7 @@ rounds:
       why: a quality manager reads our headline as generic AI inspection; theirs names the recall. Our proof is a claim with no number, and the trial asks for a sales call before the buyer has seen their own parts
     jobs:
       J-01:
-        use: theirs  # ours, theirs or even: which is better to use, from a blind A/B comparison
+        use: theirs  # ours, theirs or even: which is better to use, from the measured record of doing the job
         look: even  # which looks better; required when target.yaml has ui true
         why: ours needs four steps to record a decision where theirs needs two, and the grid uses three greys where one would do; ours shows the calibration in force, which theirs cannot
       J-02:

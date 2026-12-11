@@ -121,8 +121,9 @@ After each milestone, the review covers the jobs that milestone touched, plus a 
 **Finishing.** When the last milestone is built, refresh the documents people read from the finished product, not from the plan: walk every job again as its actor, including every new one, and rewrite the jobs table in `catalog.md` with today's status, screens, affordances and checks; update the feature entries; and mark in `changes.md` what shipped and what the checks and reviews showed. Then run one full review of every job, which also checks the refreshed table against the product. `score` fails while either document predates the latest product change. Get a reviewer that did not build the product: a fresh agent given `$KIT/prompts/review.md` as its instructions, and only the running product, the repository, `target.yaml`, `aim.md`, `catalog.md`, `changes.md` and the archived benchmarks. The brief has it:
 
 - try to break each job: wrong input, slow network, a user with the wrong role, an empty account;
-- for each job, compare ours with its benchmark from screenshots or recordings labelled A and B in random order, and judge which is better to use and, for a screen, which looks better: composition, type, colour, rhythm, motion and finish, against the direction in `aim.md` and the best interfaces it knows;
-- for a landing page, judge it blind against the benchmarks' pages as the person with the pain would read it, and count any deception as decisive against it;
+- measure each job's use by doing it in ours and in the benchmark, recording steps, decisions, errors, recoveries, failure points and time: use is measured, not judged from a picture;
+- for each job's look, judge ours against the benchmark blind, in both orders, on an anchored rubric, with at least two judges from different model families where the harness offers them: a verdict only on a clear gap, `even` otherwise;
+- for a landing page, judge it blind against the benchmarks' pages as the person with the pain would read it, on the checkable items only, and count any deception as decisive against it;
 - read the code and judge whether its architecture is sound: would the next ten features be easy to add?
 - list any job a user of this domain needs that `target.yaml` does not have.
 
