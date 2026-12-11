@@ -41,9 +41,12 @@ Write `target.yaml`:
 - **Jobs.** Every job a user of this domain needs done, including the ones the code does not support yet. A job the code lacks is the most important kind. Use `$KIT/USERS.md` for evidence about users.
 - **Benchmark.** For each job, the best existing product at it, what it does, and an archived source.
 - **Edge.** For each job, what ours will do that the benchmark cannot.
+- **Pain.** The precise problem the product solves: who has it, the moment it bites, what it costs, and a sentence a user actually said, with an archived source.
 - **Architecture.** The target shape: the layers, the owner of each concept, and the rules the code must keep.
 
-If people use the product through a screen, decide its design before building any of it. Study the benchmarks and the best interfaces you know, in this domain and outside it, and archive the ones you learn from. Then decide what the product should feel like to someone using it all day, the type, colour, space and motion that make it feel that way, and the one detail people will remember. Aim far above competent: the bar is an interface a design lead would be proud to ship, not one that merely avoids mistakes.
+If people use the product through a screen, decide its design before building any of it, following `$KIT/prompts/design.md`. Study the benchmarks and the best interfaces you know, in this domain and outside it, and archive the ones you learn from. Then decide what the product should feel like to someone using it all day, the type, colour, space and motion that make it feel that way, and the one detail people will remember. Aim far above competent: the bar is an interface a design lead would be proud to ship, not one that merely avoids mistakes.
+
+If people discover, choose or buy the product through a page, set `landing: true` and build that page as a product screen, following `$KIT/prompts/landing.md`: the pain in their words, proof they can believe, the smallest honest next step, and an offer designed so honest behaviour pays for both sides.
 
 Then write a summary for the owner at `docs/pfct/aim.md`: the jobs, the benchmarks, the design direction with its references, and what you will build first. Do not wait for a reply. The owner can redirect the run by editing `target.yaml` at any time; re-read it at the start of every build round.
 
@@ -68,10 +71,11 @@ Repeat step 4 until every check passes.
 
 ### 5. Judge
 
-Get a reviewer that did not build the product: a fresh agent with its own context, given only the running product, `target.yaml` and the archived benchmarks. A different model is better than the same one. It must:
+Get a reviewer that did not build the product: a fresh agent with its own context, given `$KIT/prompts/review.md` as its instructions, and only the running product, the repository, `target.yaml`, `aim.md` and the archived benchmarks. A different model is better than the same one. The brief has it:
 
 - try to break each job: wrong input, slow network, a user with the wrong role, an empty account;
 - for each job, compare ours with its benchmark from screenshots or recordings labelled A and B in random order, and judge which is better to use and, for a screen, which looks better: composition, type, colour, rhythm, motion and finish, against the direction in `aim.md` and the best interfaces it knows;
+- for a landing page, judge it blind against the benchmarks' pages as the person with the pain would read it, and count any deception as decisive against it;
 - read the code and judge whether its architecture is sound: would the next ten features be easy to add?
 - list any job a user of this domain needs that `target.yaml` does not have.
 
@@ -83,7 +87,7 @@ Record the round in `review.yaml`: every defect or missing job becomes a new che
 python3 "$KIT/bin/pfct_check.py" --root "$REPO" score
 ```
 
-Exit 0 means every job works, every check passes, and the latest review preferred ours on every job, in use and in look, judged the architecture sound, and added nothing. That is the definition of done.
+Exit 0 means every job works, every check passes, and the latest review preferred ours on every job, in use and in look, preferred our landing page where there is one, judged the architecture sound, and added nothing. That is the definition of done.
 
 **Stopping rule.** If two consecutive build-and-judge rounds pass no new check, stop and report what is left and why. A problem that needs the owner (a credential, a product decision, hardware) goes in the report with the exact question; continue with everything that does not depend on it.
 

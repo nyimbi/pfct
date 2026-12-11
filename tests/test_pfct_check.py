@@ -1689,6 +1689,17 @@ class PromptBundleTest(unittest.TestCase):
 	def test_report_list_puts_owner_questions_first(self):
 		self.assertIn("1. Anything that needs the owner", self.read("prompt.md"))
 
+	def test_prompt_hands_each_role_its_brief(self):
+		body = self.read("prompt.md")
+		for name in ("review", "design", "landing"):
+			self.assertIn(f"$KIT/prompts/{name}.md", body)
+			self.assertTrue(os.path.isfile(os.path.join(KIT, "prompts", f"{name}.md")), name)
+
+	def test_review_brief_writes_the_format_the_gate_reads(self):
+		body = self.read("prompts/review.md")
+		for key in ("added_checks", "`jobs`", "`landing`", "`architecture`", "`why`"):
+			self.assertIn(key, body)
+
 	def test_previous_brief_is_archived(self):
 		self.assertIn("Final audit", self.read("archive/prompt-v1.md"))
 
