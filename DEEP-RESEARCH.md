@@ -28,7 +28,7 @@ Write two or three framings and choose one. For a guard-management platform, "se
 
 ## 2. Decompose
 
-A market question decomposes into sub-questions that can each be answered or recorded as unanswered.
+A market question decomposes into sub-questions that can each be answered or recorded as unanswered. A deep-research topic decomposes into at least eight such sub-questions; fewer is a framing failure unless the note records why the question genuinely has fewer unknowns (split by facet, entity, source class, method, perspective, or time period rather than padding).
 
 | Sub-question | What it settles |
 |---|---|
@@ -138,6 +138,7 @@ The synthesis is designed for maximum information per context token, in layers a
 Design rules for the document itself:
 
 - **Standalone**: usable by a reader with none of the raw sources at hand; every load-bearing claim carries its status (established / contested / speculative) and a pointer to its archived source id or claims-ledger id.
+- **Inline URLs alongside the archive:** in the synthesis, load-bearing claims carry inline markdown links to their source URLs (`[source-id](url)`) next to the claim, resolved from the `sources.yaml` registry. The archive remains authoritative (raw bytes, sha256, located extracts); inline links are a reading affordance layered on top, never a replacement, and a URL may only be inlined if its source id is in the registry.
 - **Tables over prose** for comparisons, timelines, and claim-evidence maps; prose for argument. One claim per row wherever a lane may later cite it.
 - **Negative knowledge is content**: dead ends, rejected framings, and null results are recorded with the same prominence as positive findings, because they prevent expensive re-derivation.
 - **Bounded**: written to be consumed in one sitting by an orchestrator deciding what to do next; depth lives behind pointers into the audit note and sources, not by inflating the synthesis.
