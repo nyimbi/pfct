@@ -100,8 +100,6 @@ def check_probe(r):
 		if name in scores:
 			passing, baseline, total = scores[name]
 			print(f"{name:<13} {passing}/{total} pass (baseline {baseline}/{total})")
-		else:
-			print(f"{name:<13} not measured")
 
 	with open(ledger_path, "w", encoding="utf-8") as fh:
 		json.dump(ledger, fh, indent=2, sort_keys=True)

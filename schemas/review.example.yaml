@@ -1,8 +1,14 @@
 # docs/pfct/review.yaml: one entry per independent review, newest last.
+# Verdicts are judgements, so each carries its reasoning.
 rounds:
-  - reviewer: fresh agent, different model family, given only the running product, target.yaml and the benchmarks
+  - reviewer: fresh agent, different model family, given only the running product, target.yaml, aim.md and the benchmarks
     date: 2026-12-11
     added_checks: [C-J01-EMPTY]  # defects and missing jobs found; each is now a check in invariants.yaml
-    verdicts:
-      J-01: theirs  # ours, theirs or even, from a blind A/B comparison
-    notes: the disposition page shows no state for a batch with zero rejections
+    architecture:
+      verdict: not yet  # sound or not yet
+      why: disposition rules live in the route handler, so the edge client cannot reuse them; move them into services/disposition
+    jobs:
+      J-01:
+        use: theirs  # ours, theirs or even: which is better to use, from a blind A/B comparison
+        look: even  # which looks better; required when target.yaml has ui true
+        why: ours needs four steps to record a decision where theirs needs two, and the grid uses three greys where one would do; ours shows the calibration in force, which theirs cannot

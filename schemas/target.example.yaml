@@ -1,6 +1,6 @@
 # docs/pfct/target.yaml: what "much better" means for this product.
 product: AVIS, automated visual inspection for manufacturing lines
-ui: true  # true when users meet the product through a screen; then every job needs a delight check
+ui: true  # true when users meet the product through a screen; then the review also judges how each job looks
 
 jobs:
   - id: J-01
@@ -11,7 +11,7 @@ jobs:
       does: shows the defect image and class for each rejected part
       source: docs/research/landscape/sources/raw/cognex-vidi-overview.md  # archived copy, not a URL
     edge: links each rejection to the calibration, model version and line state in force at that moment
-    checks: [C-J01, D-J01]
+    checks: [C-J01]  # executed evidence that a user can do the job; how well is judged in review.yaml
 
 architecture:
   layers: [api, services, models]  # outer layers may import inner ones, never the reverse

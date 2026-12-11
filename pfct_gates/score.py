@@ -1,7 +1,10 @@
 """score: is the product done?
 
-Done means every user job in target.yaml works, every check passes, and the
-latest independent review prefers ours to the benchmark and found nothing new.
+Facts are executed: every user job has a passing end-to-end check, and every
+check passes. Quality is judged: the latest independent review prefers ours to
+each benchmark, in use and (with a UI) in look, judges the architecture sound,
+gives its reasons, and found nothing new. This gate checks that those
+judgements exist and are favourable, never the form of the work.
 """
 
 from __future__ import annotations
@@ -34,13 +37,18 @@ def _jobs(r, target, results):
 			r.ok(cid in results, "score", f"{jid} names unknown check {cid}")
 		dimensions = {results[c]["dimension"] for c in job["checks"] if c in results}
 		r.ok("coverage" in dimensions, "score", f"{jid} has no coverage check, so nothing shows a user can do it")
-		if target.get("ui"):
-			r.ok("delight" in dimensions, "score", f"{jid} has no delight check")
 		jobs.append(job)
 	return jobs
 
 
-def _review(r, jobs):
+def _judged(r, verdict, label):
+	"""A judgement counts only with its reasoning."""
+	if not isinstance(verdict, dict):
+		return r.ok(False, "score", f"{label}: no verdict")
+	return r.ok(_filled(verdict, ("why",)), "score", f"{label}: the verdict gives no reason")
+
+
+def _review(r, jobs, ui):
 	path = P(r.root, "review.yaml")
 	if not r.ok(os.path.isfile(path), "score", "docs/pfct/review.yaml is missing: no independent review yet"):
 		return
@@ -50,10 +58,18 @@ def _review(r, jobs):
 	last = rounds[-1]
 	r.ok(last.get("added_checks") == [], "score",
 		f"the latest review added checks ({last.get('added_checks')}); fix them and review again")
-	verdicts = last.get("verdicts") or {}
+	arch = last.get("architecture")
+	if _judged(r, arch, "architecture"):
+		r.ok(arch.get("verdict") == "sound", "score", f"the architecture is not yet judged sound: {arch['why']}")
+	verdicts = last.get("jobs") or {}
 	for job in jobs:
-		r.ok(verdicts.get(job["id"]) == "ours", "score",
-			f"{job['id']} is not yet preferred over {(job.get('benchmark') or {}).get('product', 'the benchmark')}")
+		jid, rival = job["id"], (job.get("benchmark") or {}).get("product", "the benchmark")
+		verdict = verdicts.get(jid)
+		if not _judged(r, verdict, jid):
+			continue
+		r.ok(verdict.get("use") == "ours", "score", f"{jid} is not yet better to use than {rival}")
+		if ui:
+			r.ok(verdict.get("look") == "ours", "score", f"{jid} does not yet look better than {rival}")
 
 
 def check_score(r):
@@ -67,8 +83,7 @@ def check_score(r):
 	jobs = _jobs(r, target, results)
 	if not r.ok(bool(jobs), "score", "target.yaml lists no valid jobs"):
 		return
-	for dimension in ("architecture", "correctness"):
-		r.ok(any(v["dimension"] == dimension for v in results.values()), "score", f"no {dimension} check exists")
+	r.ok(any(v["dimension"] == "correctness" for v in results.values()), "score", "no correctness check exists")
 
 	def working(job, key):
 		return bool(job["checks"]) and all(results.get(c, {}).get(key) == "pass" for c in job["checks"])
@@ -76,4 +91,4 @@ def check_score(r):
 	now = sum(working(j, "result") for j in jobs)
 	before = sum(working(j, "baseline") for j in jobs)
 	print(f"jobs working  {now}/{len(jobs)} (baseline {before}/{len(jobs)})")
-	_review(r, jobs)
+	_review(r, jobs, bool(target.get("ui")))

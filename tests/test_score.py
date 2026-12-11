@@ -26,8 +26,6 @@ class ScoreTest(unittest.TestCase):
 		self.touch("docs/benchmark.md")
 		self.checks = [
 			check("C-1", "coverage"),
-			check("D-1", "delight"),
-			check("A-1", "architecture", "true"),
 			check("S-1", "correctness", "true"),
 		]
 		self.job = {
@@ -36,9 +34,14 @@ class ScoreTest(unittest.TestCase):
 			"job": "find why a batch failed",
 			"benchmark": {"product": "Rival", "does": "two clicks", "source": "docs/benchmark.md"},
 			"edge": "links the calibration in force",
-			"checks": ["C-1", "D-1"],
+			"checks": ["C-1"],
 		}
-		self.review = {"rounds": [{"reviewer": "fresh agent", "added_checks": [], "verdicts": {"J-01": "ours"}}]}
+		self.review = {"rounds": [{
+			"reviewer": "fresh agent",
+			"added_checks": [],
+			"architecture": {"verdict": "sound", "why": "one owner per concept"},
+			"jobs": {"J-01": {"use": "ours", "look": "ours", "why": "fewer steps, calmer screen"}},
+		}]}
 
 	def touch(self, rel):
 		with open(os.path.join(self.root, rel), "w", encoding="utf-8") as fh:
@@ -78,12 +81,22 @@ class ScoreTest(unittest.TestCase):
 		self.job["checks"] = ["D-1"]
 		self.assert_fails_with("J-01 has no coverage check")
 
-	def test_job_needs_a_delight_check_only_with_a_ui(self):
+	def test_look_is_judged_only_with_a_ui(self):
 		self.touch("built")
-		self.job["checks"] = ["C-1"]
-		self.assert_fails_with("J-01 has no delight check")
+		self.review["rounds"][-1]["jobs"]["J-01"]["look"] = "theirs"
+		self.assert_fails_with("does not yet look better than Rival")
 		report, _ = self.score(ui=False)
 		self.assertEqual(report.failures, [])
+
+	def test_a_verdict_without_a_reason_does_not_count(self):
+		self.touch("built")
+		self.review["rounds"][-1]["jobs"]["J-01"]["why"] = " "
+		self.assert_fails_with("gives no reason")
+
+	def test_not_done_until_the_architecture_is_judged_sound(self):
+		self.touch("built")
+		self.review["rounds"][-1]["architecture"] = {"verdict": "not yet", "why": "routes hold business logic"}
+		self.assert_fails_with("routes hold business logic")
 
 	def test_unknown_check_id_fails(self):
 		self.job["checks"].append("NOPE")
@@ -93,9 +106,9 @@ class ScoreTest(unittest.TestCase):
 		self.job["benchmark"]["source"] = "https://rival.example"
 		self.assert_fails_with("benchmark source")
 
-	def test_architecture_must_be_measured(self):
-		self.checks = [c for c in self.checks if c["dimension"] != "architecture"]
-		self.assert_fails_with("no architecture check")
+	def test_risky_paths_must_have_an_executed_check(self):
+		self.checks = [c for c in self.checks if c["dimension"] != "correctness"]
+		self.assert_fails_with("no correctness check")
 
 	def test_not_done_without_a_review(self):
 		self.touch("built")
@@ -104,7 +117,7 @@ class ScoreTest(unittest.TestCase):
 
 	def test_not_done_while_the_competitor_wins(self):
 		self.touch("built")
-		self.review["rounds"][-1]["verdicts"]["J-01"] = "theirs"
+		self.review["rounds"][-1]["jobs"]["J-01"]["use"] = "theirs"
 		self.assert_fails_with("J-01")
 
 	def test_not_done_while_the_review_still_finds_gaps(self):
@@ -127,7 +140,7 @@ class ScoreTest(unittest.TestCase):
 		report = Report(self.root)
 		with contextlib.redirect_stdout(io.StringIO()):
 			check_score(report)
-		structural = [f for f in report.failures if "preferred" not in f and "added checks" not in f]
+		structural = [f for f in report.failures if "not yet" not in f and "added checks" not in f]
 		self.assertEqual(structural, [])
 
 
