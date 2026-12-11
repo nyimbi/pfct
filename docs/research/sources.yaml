@@ -3490,3 +3490,129 @@ sources:
     be predicted, keeping the scroll contract stable.
   - Size estimates make the full scroll range available immediately while real measurements
     refine the model as content enters the window.
+- id: src-mwg-performance
+  stale: false
+  title: 'Modern Web Guidance: Performance (INP, LCP, task slicing)'
+  publisher: GoogleChrome/modern-web-guidance
+  url: https://github.com/GoogleChrome/modern-web-guidance/blob/main/guides/performance/performance.md
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-mwg-performance.md
+  raw: docs/research/sources/raw/src-mwg-performance.md
+  markdown: docs/research/sources/md/src-mwg-performance.md
+  sha256: 0dde03667a73cb67e56994b7737d33af90ffabb57b594d35a99da2fba2cca273
+  bytes: 21115
+  used_in: []
+  claims:
+  - INP is harmed by long-running JavaScript blocking the main thread; any execution
+    exceeding 50ms should be split with frequent yields.
+  - Do not interleave DOM reads and writes in a loop (layout thrashing); batch reads,
+    then batch writes.
+- id: src-mwg-forms
+  stale: false
+  title: 'Modern Web Guidance: Forms (constraints, validation timing, focus)'
+  publisher: GoogleChrome/modern-web-guidance
+  url: https://github.com/GoogleChrome/modern-web-guidance/blob/main/guides/forms/forms.md
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-mwg-forms.md
+  raw: docs/research/sources/raw/src-mwg-forms.md
+  markdown: docs/research/sources/md/src-mwg-forms.md
+  sha256: 520189142652662313fd4107ee20232cddc89f33a9e99dedb8d789275367f9c3
+  bytes: 19384
+  used_in: []
+  claims:
+  - 'Forms guide: use native constraints first; validate on blur, clear on input,
+    block and route focus on submit; do not announce errors on every keystroke.'
+  - Never treat client-side validation as a data-integrity defense; server-side validation
+    is the security boundary.
+- id: src-mwg-dialog
+  stale: false
+  title: 'Modern Web Guidance: Dialog (native element, closedby, focus)'
+  publisher: GoogleChrome/modern-web-guidance
+  url: https://github.com/GoogleChrome/modern-web-guidance/blob/main/guides/ui-components/dialog.md
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-mwg-dialog.md
+  raw: docs/research/sources/raw/src-mwg-dialog.md
+  markdown: docs/research/sources/md/src-mwg-dialog.md
+  sha256: 6b6557396adca4793763452e43828975896956d7a47a1cb5b92dba2e27782a88
+  bytes: 13252
+  used_in: []
+  claims:
+  - 'Use the native dialog element for modal and non-modal dialogs: it provides accessibility
+    semantics, focus handling, top-layer rendering and Esc handling.'
+  - Do not add role=dialog, aria-modal, a manual focus trap or inert toggling to a
+    native modal; choose closedby deliberately (any/closerequest/none).
+- id: src-mwg-responsive-table
+  stale: false
+  title: 'Modern Web Guidance: Responsive tables (sticky context, container queries)'
+  publisher: GoogleChrome/modern-web-guidance
+  url: https://github.com/GoogleChrome/modern-web-guidance/blob/main/guides/ui-atoms/responsive-table.md
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-mwg-responsive-table.md
+  raw: docs/research/sources/raw/src-mwg-responsive-table.md
+  markdown: docs/research/sources/md/src-mwg-responsive-table.md
+  sha256: b1b1c84034398b83cda29a04fbd152c94aced38b11151791b3eb1c9d05af7666
+  bytes: 4556
+  used_in: []
+  claims:
+  - Sticky positioning keeps column and row headers visible during scrolling so context
+    is never lost.
+  - Use @container queries instead of @media queries so a table adapts to its own
+    width (sidebar or widget) rather than the viewport.
+- id: src-mwg-dark-mode
+  stale: false
+  title: 'Modern Web Guidance: Dark mode (color-scheme on root, light-dark())'
+  publisher: GoogleChrome/modern-web-guidance
+  url: https://github.com/GoogleChrome/modern-web-guidance/blob/main/guides/visual-design/dark-mode.md
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-mwg-dark-mode.md
+  raw: docs/research/sources/raw/src-mwg-dark-mode.md
+  markdown: docs/research/sources/md/src-mwg-dark-mode.md
+  sha256: 888869fa83f3966365090c1c152febac416a9ca53f3132e05f18206676e97ccd
+  bytes: 17517
+  used_in: []
+  claims:
+  - The color-scheme property tells the browser which schemes the page supports so
+    native UI (scrollbars, form controls, canvas) themes automatically.
+  - Apply color-scheme to html or :root (mandatory for viewport-wide theming); body-only
+    application leaves global surfaces in light mode.
+- id: src-mwg-validate-after-interaction
+  stale: false
+  title: 'Modern Web Guidance: Validate input after interaction (:user-invalid)'
+  publisher: GoogleChrome/modern-web-guidance
+  url: https://github.com/GoogleChrome/modern-web-guidance/blob/main/guides/forms/validate-input-after-interaction.md
+  fetched: '2026-12-12'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-mwg-validate-after-interaction.md
+  raw: docs/research/sources/raw/src-mwg-validate-after-interaction.md
+  markdown: docs/research/sources/md/src-mwg-validate-after-interaction.md
+  sha256: 82a6c3f553225e8d4122ef7d2dba83f0254224943420722ec38032c13b19d6d7
+  bytes: 17625
+  used_in: []
+  claims:
+  - :user-invalid defers the error state until the user has committed to a value (modified
+    and blurred) or attempted submit.
+  - Validation feedback is provided only after the user has finished interacting with
+    the field.
