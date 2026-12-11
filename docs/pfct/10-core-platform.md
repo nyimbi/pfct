@@ -130,6 +130,14 @@ Declared 2026-12-12 as a backfill for the v2 lane-join gate (pfct_gates/capabili
 **capability:** management.tenant_config
 
 **capability:** management.user_admin
+**capability:** agentic.discovery
+**capability:** agentic.delegated_auth
+**capability:** agentic.action_surface
+**capability:** agentic.elicitation
+**capability:** agentic.audit_attribution
+**capability:** agentic.guardrails
+**capability:** agentic.agent_ergonomics
+**capability:** agentic.evaluation
 
 ## Self-review
 

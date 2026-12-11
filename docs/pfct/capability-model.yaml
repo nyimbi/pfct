@@ -382,3 +382,149 @@ capabilities:
     source: src-owasp-llm01
     tier: T1
     archive: docs/research/sources/src-owasp-llm01.md
+- id: agentic.discovery
+  domain: platform
+  importance: agentic
+  cluster: discovery
+  class: parity
+  statement: 'agentic cluster discovery: the kit itself is operated by agents through
+    its CLI, skills, and gates; third-party agent access follows the same surfaces'
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+  frontier:
+    statement: Agent-discoverable catalogs (skill frontmatter, tool lists, OpenAPI)
+      let third-party agents enumerate capabilities without scraping docs or UI
+    source: src-agentskills-spec
+    tier: T2
+    archive: docs/research/sources/src-agentskills-spec.md
+- id: agentic.delegated_auth
+  domain: platform
+  importance: agentic
+  cluster: delegated_auth
+  class: parity
+  statement: 'agentic cluster delegated_auth: the kit itself is operated by agents
+    through its CLI, skills, and gates; third-party agent access follows the same
+    surfaces'
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+  frontier:
+    statement: Delegated, scoped, revocable credentials with a distinct agent identity;
+      least-privilege scopes per action class
+    source: src-owasp-llm01
+    tier: T1
+    archive: docs/research/sources/src-owasp-llm01.md
+- id: agentic.action_surface
+  domain: platform
+  importance: agentic
+  cluster: action_surface
+  class: parity
+  statement: 'agentic cluster action_surface: the kit itself is operated by agents
+    through its CLI, skills, and gates; third-party agent access follows the same
+    surfaces'
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+  frontier:
+    statement: Core user jobs exposed as agent-callable actions with the same semantics
+      as the UI/API, not screen-scraping
+    source: src-deepseek-harness-analysis
+    tier: T3
+    archive: docs/research/sources/src-deepseek-harness-analysis.md
+- id: agentic.audit_attribution
+  domain: platform
+  importance: agentic
+  cluster: audit_attribution
+  class: parity
+  statement: 'agentic cluster audit_attribution: the kit itself is operated by agents
+    through its CLI, skills, and gates; third-party agent access follows the same
+    surfaces'
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+  frontier:
+    statement: Every agent action attributed to principal + agent + scope in an append-only,
+      exportable audit record
+    source: src-owasp-llm01
+    tier: T1
+    archive: docs/research/sources/src-owasp-llm01.md
+- id: agentic.guardrails
+  domain: platform
+  importance: agentic
+  cluster: guardrails
+  class: parity
+  statement: 'agentic cluster guardrails: the kit itself is operated by agents through
+    its CLI, skills, and gates; third-party agent access follows the same surfaces'
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+  frontier:
+    statement: Scope limits, confirmation for irreversible actions, rate limits, and
+      refusal monotonicity bound what agents may do
+    source: src-deepseek-harness-analysis
+    tier: T3
+    archive: docs/research/sources/src-deepseek-harness-analysis.md
+- id: agentic.agent_ergonomics
+  domain: platform
+  importance: agentic
+  cluster: agent_ergonomics
+  class: parity
+  statement: 'agentic cluster agent_ergonomics: the kit itself is operated by agents
+    through its CLI, skills, and gates; third-party agent access follows the same
+    surfaces'
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+  frontier:
+    statement: Machine-readable catalogs and errors, idempotency, pagination, and
+      deterministic outputs make agent integration supportable
+    source: src-agentskills-spec
+    tier: T2
+    archive: docs/research/sources/src-agentskills-spec.md
+- id: agentic.evaluation
+  domain: platform
+  importance: agentic
+  cluster: evaluation
+  class: parity
+  statement: 'agentic cluster evaluation: the kit itself is operated by agents through
+    its CLI, skills, and gates; third-party agent access follows the same surfaces'
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+  frontier:
+    statement: Agent-task checks (an agent completes jobs through the interface in
+      test) are executed invariants, not prose claims
+    source: src-deepseek-harness-analysis
+    tier: T3
+    archive: docs/research/sources/src-deepseek-harness-analysis.md
+- id: agentic.elicitation
+  domain: platform
+  importance: agentic
+  cluster: elicitation
+  class: parity
+  statement: 'agentic cluster elicitation: the kit is an interactive agent-driven
+    tool; structured questions to the operator happen in conversation and are recorded
+    in REQUESTS.md/RUN-LOG.md rather than a protocol elicitation channel'
+  enumerations:
+    standards: true
+    competitors: true
+    literature: true
+    incidents: true
+  not_applicable_reason: no protocol-level elicitation channel exists because the
+    operator conversation is the channel for this local tooling kit; recorded so the
+    cluster is explicit, not silently absent

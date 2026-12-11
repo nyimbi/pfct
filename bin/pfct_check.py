@@ -17,7 +17,7 @@ from pfct_gates.bootstrap import (
 	cmd_bootstrap, copy_missing, ensure_git_identity,
 )
 from pfct_gates.capability import (
-	CAP_CLASSES, CAP_ENUMERATIONS, CAP_IMPORTANCE, CAP_KEY, CAP_PLAN_REQUIRED, HYGIENE_CLUSTERS,
+	AGENTIC_CLUSTERS, CAP_CLASSES, CAP_ENUMERATIONS, CAP_IMPORTANCE, CAP_KEY, CAP_PLAN_REQUIRED, HYGIENE_CLUSTERS,
 	MANAGEMENT_CLUSTERS, _cap_frontier, check_capability,
 )
 from pfct_gates.cli import (

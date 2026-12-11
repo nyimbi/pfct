@@ -1,5 +1,37 @@
 schema_version: 1
 keys:
+- key: agentic.action_surface
+  owner_service: S-01
+  introduced_by: 10
+  description: agentic cluster action_surface
+- key: agentic.agent_ergonomics
+  owner_service: S-01
+  introduced_by: 10
+  description: agentic cluster agent_ergonomics
+- key: agentic.audit_attribution
+  owner_service: S-01
+  introduced_by: 10
+  description: agentic cluster audit_attribution
+- key: agentic.delegated_auth
+  owner_service: S-01
+  introduced_by: 10
+  description: agentic cluster delegated_auth
+- key: agentic.discovery
+  owner_service: S-01
+  introduced_by: 10
+  description: agentic cluster discovery
+- key: agentic.elicitation
+  owner_service: S-01
+  introduced_by: 10
+  description: agentic cluster elicitation
+- key: agentic.evaluation
+  owner_service: S-01
+  introduced_by: 10
+  description: agentic cluster evaluation
+- key: agentic.guardrails
+  owner_service: S-01
+  introduced_by: 10
+  description: agentic cluster guardrails
 - key: archive.retention_budget
   owner_service: S-04
   introduced_by: 23

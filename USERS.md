@@ -37,7 +37,7 @@ accommodations:
 Derive segments from evidence, in this precedence, and cite the rung used per segment:
 
 1. **Authorization model**: roles, groups, and permission names in code and schema (`requireRole`, role enums, membership tables). Operators, admins, tenants, and end users are distinct segments only if the model treats them distinctly.
-2. **Surfaces**: nav groups, app shells, portals, and API client types (public API consumers are a segment when keys/scopes exist).
+2. **Surfaces**: nav groups, app shells, portals, and API client types (public API consumers are a segment when keys/scopes exist). Third-party agents are a segment when the product exposes — or its benchmarks expose — a machine interface (API, MCP server, CLI, event stream): record the agent segment with the delegating user as principal, its jobs (discover, act, ask, be audited), and the evidence rung that shows the interface exists.
 3. **Production distributions**: `source`/`actor_type` columns, user-agent or client breakdowns where lawfully queryable read-only, job identities in audit tables.
 4. **Repository artefacts**: docs addressed to a reader, issue templates, support macros, onboarding flows. Weakest rung; a persona written only from README prose is `inferred` at best.
 

@@ -13,7 +13,7 @@ Before the detail, decide the frame every later choice is tested against:
 
 ## 1. Find every actor, then segment
 
-Jobs belong to more than end users. List every actor: the people who use the product day to day, administrators, auditors and regulators, support staff, external participants (customers, suppliers, the public), integrations and third-party systems that send or receive events, and the product's own scheduled and background processes. Each has jobs: an auditor reconstructs who did what and why; an integration delivers an event exactly once; a nightly job reconciles what the day left inconsistent.
+Jobs belong to more than end users. List every actor: the people who use the product day to day, administrators, auditors and regulators, support staff, external participants (customers, suppliers, the public), integrations and third-party systems that send or receive events, third-party agents acting on a user's behalf (an agent is a segment with the delegating user as principal, never anonymous traffic: its jobs are discovery, delegated action, asking, and being audited — see CAPABILITY.md's agentic clusters), and the product's own scheduled and background processes. Each has jobs: an auditor reconstructs who did what and why; an integration delivers an event exactly once; a nightly job reconciles what the day left inconsistent.
 
 Then group the human users and the circumstances they do it in, not by demographics. A plant supervisor on a night shift and a quality engineer preparing an audit may use the same screen for different jobs under different pressure. For each segment: who they are, how many there are, what they are paid to achieve, what they are blamed for, and who decides to buy.
 

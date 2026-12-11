@@ -84,6 +84,11 @@ def base_fixture():
 		caps.append(entry(cid, "platform", "management", "parity", cluster=cluster, frontier=frontier()))
 		keys.append({"key": cid, "owner_service": "S-00", "introduced_by": 10,
 					 "description": f"management {cluster}"})
+	for cluster in checker.AGENTIC_CLUSTERS:
+		cid = f"agentic.{cluster}"
+		caps.append(entry(cid, "platform", "agentic", "parity", cluster=cluster, frontier=frontier()))
+		keys.append({"key": cid, "owner_service": "S-00", "introduced_by": 10,
+					 "description": f"agentic {cluster}"})
 	keys.sort(key=lambda k: k["key"])
 	return {
 		"taxonomy": {"schema_version": 1, "keys": keys},

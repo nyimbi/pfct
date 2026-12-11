@@ -60,7 +60,7 @@ The test for a domain table stake is market evidence, not intuition: **every sel
 
 A capability that is necessary, adjacent, or useful belongs in the model even when its `class` is `parity` and the frontier is "every competitor has it". Omitting table stakes to keep a list of impressive differentiators is the failure this section exists to prevent.
 
-## Hygiene and management are always in scope
+## Hygiene, management, and agentic access are always in scope
 
 Product and platform hygiene, and the management surfaces that operate it, are not domain optionalities and not deferrable. Every run models them explicitly, at platform level, against a world-class bar. Their absence is a defect in every domain at once.
 
@@ -94,6 +94,23 @@ The bar is not "present". It is match or beat the best selected competitor on th
 
 Sixteen clusters, one capability each at minimum. A cluster that genuinely does not apply is recorded with `class: parity` and a `not_applicable_reason`, which is a judgement the reviewer defends, not a silence.
 
+### Eight agentic clusters
+
+Third-party agents are becoming users of platforms: they act on a user's account, ask questions, and complete jobs without a human driving the screen. A platform is fit for that world only if an external agent can discover what it may do, authenticate under the user's delegation, do the core jobs, ask when blocked, and be audited doing it. This family evaluates that fitness. It is deliberately not prescriptive about mechanism: MCP servers, public APIs, CLIs, event streams, and skill catalogs all count as agentic interfaces if they satisfy the cluster questions; what is evaluated is the fitness, never the brand of protocol. A cluster that genuinely does not apply (a product with no plausible agent users) is recorded `class: parity` with a `not_applicable_reason` the reviewer defends — silence is not an option, judgment is.
+
+| Cluster | Question |
+|---|---|
+| `discovery` | Can an agent enumerate what it may do (tools, resources, schemas) from a machine-readable catalog, without scraping docs or screens? |
+| `delegated_auth` | Does the agent act under the user's delegated, scoped, revocable credentials with its own identity, never the user's password or a shared god-token? |
+| `action_surface` | Are the core user jobs reachable as agent-callable actions with the same semantics as the UI, or must agents screen-scrape? |
+| `elicitation` | Can the agent ask structured questions mid-task and receive answers (sync or async), instead of guessing or failing silently? |
+| `audit_attribution` | Is every agent action attributed to principal + agent + scope in a reconstructable, exportable record? |
+| `guardrails` | Are scope limits, confirmations for irreversible actions, and rate limits enforced server-side, whatever the agent asks? |
+| `agent_ergonomics` | Are outputs deterministic and paginated, errors machine-readable, actions idempotent where retries are inevitable, and versions discoverable? |
+| `evaluation` | Is there an executed check in which an agent actually completes a core job through this interface (the way probe checks invariants), or is agentic fitness only asserted? |
+
+Agentic entries carry `importance: agentic` and `domain: platform`, like hygiene and management; the gate checks the full set of eight. Below parity they require a plan item or finding join, exactly as hygiene and management do. Per-domain agent capabilities (a domain-specific tool an agent should have) are modelled additionally as ordinary domain capabilities; the platform family is the access substrate every domain's agent surface stands on.
+
 **They are not counted in the twenty.** The domain SOTA baseline is domain capability: what a credible product in this category must do for its users. Hygiene and management are platform capability: what any product must do to be operated. Adding "we have backups" to a warning platform's twenty requirements both wastes a slot and hides the requirement that actually belongs to the domain.
 
 The separation is structural, not editorial:
@@ -102,7 +119,7 @@ The separation is structural, not editorial:
 - they live in `capability-model.yaml`, never as numbered items in a lane's SOTA baseline;
 - a lane's `## SOTA baseline` counts domain requirements only, and the gate warns when a numbered item reads like plumbing.
 
-`importance: hygiene` and `importance: management` carry the cluster in a `cluster` field. The gate checks the full set, because a checklist that is sampled is a checklist that gets skipped.
+`importance: hygiene`, `importance: management`, and `importance: agentic` carry the cluster in a `cluster` field. The gate checks the full set, because a checklist that is sampled is a checklist that gets skipped.
 
 `importance` records which kind you are dealing with:
 
@@ -113,6 +130,7 @@ The separation is structural, not editorial:
 | `differentiating` | where the platform can lead the category | yes | yes |
 | `hygiene` | platform hygiene cluster (see the sixteen clusters above) | a standard or best-competitor comparison suffices; a frontier is required only where the entry claims one | yes when below parity (`absent` or `partial`); no at parity or better |
 | `management` | management cluster (see the sixteen clusters above) | as `hygiene` | as `hygiene` |
+| `agentic` | agentic-access cluster (see the eight agentic clusters above) | as `hygiene` | as `hygiene` |
 | `optional` | useful, not load-bearing | no | yes, sequenced by priority like any other needed work; a reason may explain the sequence, never replace the item |
 
 ## AI-native capabilities

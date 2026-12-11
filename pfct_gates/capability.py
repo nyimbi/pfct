@@ -12,7 +12,7 @@ from pfct_gates.phases import lane_files
 CAP_CLASSES = ("absent", "partial", "parity", "frontier", "beyond")
 
 
-CAP_IMPORTANCE = ("critical", "table_stakes", "differentiating", "optional", "hygiene", "management")
+CAP_IMPORTANCE = ("critical", "table_stakes", "differentiating", "optional", "hygiene", "management", "agentic")
 
 
 HYGIENE_CLUSTERS = ("auth_session", "input_validation", "error_handling", "observability",
@@ -21,6 +21,10 @@ HYGIENE_CLUSTERS = ("auth_session", "input_validation", "error_handling", "obser
 
 MANAGEMENT_CLUSTERS = ("user_admin", "roles_permissions", "tenant_config", "audit_review",
 	"data_export_deletion", "support_impersonation", "migrations_rollback", "entitlements")
+
+
+AGENTIC_CLUSTERS = ("discovery", "delegated_auth", "action_surface", "elicitation",
+	"audit_attribution", "guardrails", "agent_ergonomics", "evaluation")
 
 
 CAP_ENUMERATIONS = ("standards", "competitors", "literature", "incidents")
@@ -199,6 +203,7 @@ def check_capability(r):  # noqa: C901, PLR0915
 	r.ok(isinstance(caps, list), ref, "capability-model.yaml has no capabilities list")
 	seen_ids = set()
 	hygiene_seen = set()
+	agentic_seen = set()
 	management_seen = set()
 	per_domain = {}
 	per_importance = {}
@@ -268,6 +273,13 @@ def check_capability(r):  # noqa: C901, PLR0915
 				f"{cid}: cluster {cluster!r} not in the eight management clusters")
 			if cluster in MANAGEMENT_CLUSTERS:
 				management_seen.add(cluster)
+		elif importance == "agentic":
+			r.ok(entry.get("domain") == "platform", ref,
+				f"{cid}: agentic capability scoped to domain {entry.get('domain')!r}, not platform")
+			r.ok(cluster in AGENTIC_CLUSTERS, ref,
+				f"{cid}: cluster {cluster!r} not in the eight agentic clusters")
+			if cluster in AGENTIC_CLUSTERS:
+				agentic_seen.add(cluster)
 		elif cluster:
 			r.warn(False, ref, f"{cid}: carries cluster {cluster!r} but importance is {importance!r}")
 
@@ -310,7 +322,7 @@ def check_capability(r):  # noqa: C901, PLR0915
 			r.ok(frontier_evidence or standard_evidence, ref,
 				f"{cid}: critical needs a frontier or a standard source; absence is a defect, "
 				"so the requirement must be citable")
-		elif importance in ("hygiene", "management"):
+		elif importance in ("hygiene", "management", "agentic"):
 			r.ok(frontier_evidence or standard_evidence or bool(na_reason), ref,
 				f"{cid}: {importance} needs a frontier or a standard source, "
 				"or a not_applicable_reason at parity")
@@ -329,7 +341,7 @@ def check_capability(r):  # noqa: C901, PLR0915
 			r.ok(joined(cid), ref,
 				f"{cid}: {importance} capability reaches no plan item and no finding required_fix; "
 				"discovery that stops at the model is a wish list")
-		elif importance in ("hygiene", "management") and klass in ("absent", "partial"):
+		elif importance in ("hygiene", "management", "agentic") and klass in ("absent", "partial"):
 			r.ok(joined(cid), ref,
 				f"{cid}: {importance} below parity (class {klass}) reaches no plan item and no "
 				"finding; at partial it is a finding with domain-critical weight")
@@ -369,4 +381,9 @@ def check_capability(r):  # noqa: C901, PLR0915
 	missing_management = [c for c in MANAGEMENT_CLUSTERS if c not in management_seen]
 	r.ok(not missing_management, ref,
 		f"management clusters missing from capability-model.yaml: {missing_management}; "
+		"the gate checks the full set, because a sampled checklist gets skipped")
+
+	missing_agentic = [c for c in AGENTIC_CLUSTERS if c not in agentic_seen]
+	r.ok(not missing_agentic, ref,
+		f"agentic clusters missing from capability-model.yaml: {missing_agentic}; "
 		"the gate checks the full set, because a sampled checklist gets skipped")
