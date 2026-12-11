@@ -4,7 +4,8 @@ Facts are executed: every user job has a passing end-to-end check, and every
 check passes. Quality is judged: the latest independent review prefers ours to
 each benchmark, in use and (with a UI) in look, judges the architecture sound,
 gives its reasons, and found nothing new. This gate checks that those
-judgements exist and are favourable, never the form of the work.
+judgements exist and are favourable, never the form of the work. A product
+sold through a landing page also needs the reviewer to prefer our page.
 """
 
 from __future__ import annotations
@@ -48,7 +49,7 @@ def _judged(r, verdict, label):
 	return r.ok(_filled(verdict, ("why",)), "score", f"{label}: the verdict gives no reason")
 
 
-def _review(r, jobs, ui):
+def _review(r, jobs, ui, landing):
 	path = P(r.root, "review.yaml")
 	if not r.ok(os.path.isfile(path), "score", "docs/pfct/review.yaml is missing: no independent review yet"):
 		return
@@ -61,6 +62,10 @@ def _review(r, jobs, ui):
 	arch = last.get("architecture")
 	if _judged(r, arch, "architecture"):
 		r.ok(arch.get("verdict") == "sound", "score", f"the architecture is not yet judged sound: {arch['why']}")
+	if landing:
+		page = last.get("landing")
+		if _judged(r, page, "landing page"):
+			r.ok(page.get("verdict") == "ours", "score", f"the landing page is not yet more persuasive than the benchmarks': {page['why']}")
 	verdicts = last.get("jobs") or {}
 	for job in jobs:
 		jid, rival = job["id"], (job.get("benchmark") or {}).get("product", "the benchmark")
@@ -91,4 +96,4 @@ def check_score(r):
 	now = sum(working(j, "result") for j in jobs)
 	before = sum(working(j, "baseline") for j in jobs)
 	print(f"jobs working  {now}/{len(jobs)} (baseline {before}/{len(jobs)})")
-	_review(r, jobs, bool(target.get("ui")))
+	_review(r, jobs, bool(target.get("ui")), bool(target.get("landing")))

@@ -51,9 +51,9 @@ class ScoreTest(unittest.TestCase):
 		with open(os.path.join(self.root, "docs", "pfct", name), "w", encoding="utf-8") as fh:
 			yaml.safe_dump(data, fh)
 
-	def score(self, ui=True):
+	def score(self, ui=True, landing=False):
 		self.dump("invariants.yaml", {"invariants": self.checks})
-		self.dump("target.yaml", {"product": "p", "ui": ui, "jobs": [self.job]})
+		self.dump("target.yaml", {"product": "p", "ui": ui, "landing": landing, "jobs": [self.job]})
 		if self.review is not None:
 			self.dump("review.yaml", self.review)
 		report = Report(self.root)
@@ -86,6 +86,15 @@ class ScoreTest(unittest.TestCase):
 		self.review["rounds"][-1]["jobs"]["J-01"]["look"] = "theirs"
 		self.assert_fails_with("does not yet look better than Rival")
 		report, _ = self.score(ui=False)
+		self.assertEqual(report.failures, [])
+
+	def test_a_landing_page_needs_the_reviewer_to_prefer_it(self):
+		self.touch("built")
+		self.assert_fails_with("landing page: no verdict", landing=True)
+		self.review["rounds"][-1]["landing"] = {"verdict": "theirs", "why": "the pain is named in their headline, not ours"}
+		self.assert_fails_with("pain is named in their headline", landing=True)
+		self.review["rounds"][-1]["landing"]["verdict"] = "ours"
+		report, _ = self.score(landing=True)
 		self.assertEqual(report.failures, [])
 
 	def test_a_verdict_without_a_reason_does_not_count(self):

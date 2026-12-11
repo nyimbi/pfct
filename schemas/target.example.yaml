@@ -1,6 +1,14 @@
 # docs/pfct/target.yaml: what "much better" means for this product.
 product: AVIS, automated visual inspection for manufacturing lines
 ui: true  # true when users meet the product through a screen; then the review also judges how each job looks
+landing: true  # true when people discover, choose or buy the product through a page; then the review judges that page
+
+pain:
+  who: quality managers on high-mix lines
+  moment: a customer rejects a shipment and asks which parts were bad and why
+  cost: a day of manual image review and a recall scoped to the whole batch, because no one can show which parts were affected
+  in_their_words: "we scrap the whole lot because we cannot prove which ones were fine"
+  evidence: docs/research/users/sources/raw/forum-thread-batch-recall.md
 
 jobs:
   - id: J-01

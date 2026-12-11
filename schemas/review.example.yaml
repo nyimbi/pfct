@@ -7,6 +7,9 @@ rounds:
     architecture:
       verdict: not yet  # sound or not yet
       why: disposition rules live in the route handler, so the edge client cannot reuse them; move them into services/disposition
+    landing:
+      verdict: theirs  # ours, theirs or even, against the benchmarks' pages, judged blind
+      why: a quality manager reads our headline as generic AI inspection; theirs names the recall. Our proof is a claim with no number, and the trial asks for a sales call before the buyer has seen their own parts
     jobs:
       J-01:
         use: theirs  # ours, theirs or even: which is better to use, from a blind A/B comparison
