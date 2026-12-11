@@ -234,6 +234,7 @@ Running it more than once is expected. `git.yaml` holds one entry per run, `boot
 - Every numeric or structural claim traces to a recorded measurement: an `evidence/*.yaml` entry, or a command in the lane text with its output shown inline.
 - A claim that traces to neither is `evidence_strength: inferred` and is capped at P1. Never P0.
 - Every finding carries a `verify_cmd` that exits 0 when the defect is present, plus an `expect` expressing the post-fix state. Where no command can decide, `verify_cmd: manual` and an entry in `manual-checks.md`.
+- A search for the fix's signature exits 0 when the fix is present, which is the wrong way round. Negate it with a leading `!`: `! rg -c "already exists" src/shop/api.py` with `expect: "1"` exits 0 while the guard is missing. A fixed finding whose command still exits 0 is a regression.
 
 ## Pre-verification
 

@@ -1923,6 +1923,37 @@ class RecheckSafetyTest(unittest.TestCase):
 
 
 
+class VerdictSemanticsTest(unittest.TestCase):
+	"""verify_cmd exits 0 while the defect is present; a fixed finding regresses only then."""
+
+	CMD = '! rg -c "already exists" docs/pfct/guard.txt'
+
+	def setUp(self):
+		self.tmp = tempfile.mkdtemp(prefix="pfct-verdict-")
+		self.addCleanup(shutil.rmtree, self.tmp, True)
+
+	def run_recheck(self, guard_text, status):
+		_wt(self.tmp, "docs/pfct/guard.txt", guard_text)
+		_wy(self.tmp, "docs/pfct/findings.yaml", {"schema_version": 1, "findings": [
+			valid_finding(verify_cmd=self.CMD, expect="1", status=status,
+				history=[{"date": "2026-12-10T00:00:00Z", "status": status, "note": "t"}])]})
+		report = checker.Report(self.tmp)
+		checker.check_recheck(report)
+		return report
+
+	def test_fixed_with_fix_present_does_not_regress(self):
+		report = self.run_recheck("if id in ORDERS:\n\traise ValueError(f\"order {id} already exists\")\n", "fixed")
+		self.assertFalse(failures_about(report, "findings/regression"))
+
+	def test_fixed_with_defect_back_regresses(self):
+		report = self.run_recheck("ORDERS[id] = qty\n", "fixed")
+		self.assertTrue(failures_about(report, "findings/regression"))
+
+	def test_open_finding_with_defect_present_is_not_a_regression(self):
+		report = self.run_recheck("ORDERS[id] = qty\n", "open")
+		self.assertFalse(failures_about(report, "findings/regression"))
+
+
 class SubstancePrecisionTest(unittest.TestCase):
 	def run_substance(self, text):
 		report = checker.Report(".")
