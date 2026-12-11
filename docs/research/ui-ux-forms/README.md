@@ -81,6 +81,7 @@ PRISMA (this topic): identified 17 candidate URLs; screened out 2 at fetch (Baym
 | A11y contract: tied labels, DOM=visual order, fieldset grouping, announced linked errors, no disabled text inputs | F-FORMS-Q3-01, F-FORMS-Q3-02, F-FORMS-Q3-03 (24px targets: F-FORMS-Q3-04 via WCAG 2.5.8) | CSS-reordered layouts; disabled-until-valid | WCAG revision |
 | Native HTML constraints first, JS enhancement only where native cannot express the rule; server re-validates everything | F-FORMS-Q4-01, F-FORMS-Q4-02 | JS-only validation; client-only enforcement | Browser constraint model changes |
 | Per-job form fitness: plain entry = form, dialogue = application; gated capture progressive and short | F-FORMS-Q5-01, F-FORMS-Q5-02 | One long profile form; form for complex workflows | Checkout/wizard measurements relocate the boundary |
+| Every form in the repository is censused (aim.md) and evaluated; defects become failing invariants and plan items. The probe gate warns (never blocks) when source forms exist with no form invariant | F-FORMS-Q1-01 to Q5-02 as the evaluation contract; census mechanism in prompts/design.md 5a and pfct_gates/probe.py advisory | Sampling only job-path forms; hard-stopping a run on a malformed form | Two consecutive runs where the advisory fires but every censused form already carries a check (then the advisory is noise and should be retuned) |
 
 ## Rejected options
 

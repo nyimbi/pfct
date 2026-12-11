@@ -97,5 +97,43 @@ class ProbeTest(unittest.TestCase):
 		self.assertTrue(any("dimension" in f for f in report.failures))
 
 
+class FormsCensusAdvisoryTest(unittest.TestCase):
+	def setUp(self):
+		tmp = tempfile.TemporaryDirectory()
+		self.addCleanup(tmp.cleanup)
+		self.root = tmp.name
+		os.makedirs(os.path.join(self.root, "docs", "pfct"))
+
+	def probe(self, *entries):
+		body = "invariants:\n" + "".join(
+			ENTRY.format(id=i, severity=s, run=r) for i, s, r in entries
+		)
+		with open(os.path.join(self.root, "docs", "pfct", "invariants.yaml"), "w", encoding="utf-8") as fh:
+			fh.write(body)
+		report = Report(self.root)
+		check_probe(report)
+		return report
+
+	def add_form_file(self):
+		os.makedirs(os.path.join(self.root, "src"))
+		with open(os.path.join(self.root, "src", "Page.tsx"), "w", encoding="utf-8") as fh:
+			fh.write("<form><input /></form>")
+
+	def test_source_forms_without_form_invariants_warn(self):
+		self.add_form_file()
+		report = self.probe(("A", "P1", "'true'"))
+		self.assertTrue(any("form invariant" in a for a in report.advisories), report.advisories)
+		self.assertEqual(report.failures, [])
+
+	def test_form_invariant_silences_advisory(self):
+		self.add_form_file()
+		report = self.probe(("FORM-labels", "P1", "'true'"))
+		self.assertFalse(any("form invariant" in a for a in report.advisories), report.advisories)
+
+	def test_no_forms_no_advisory(self):
+		report = self.probe(("A", "P1", "'true'"))
+		self.assertFalse(any("form invariant" in a for a in report.advisories), report.advisories)
+
+
 if __name__ == "__main__":
 	unittest.main()

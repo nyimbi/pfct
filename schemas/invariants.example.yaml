@@ -13,6 +13,19 @@ invariants:
     statement: after a staged change to a machine setting raises defects, the quality manager sees that change named as the likely cause within the hour
     run: python3 -m pytest -q tests/e2e/test_defect_root_cause.py
 
+  # Forms: one invariant per censused form (aim.md census), or grouped by defect class with the form ids in the statement.
+  - id: F-F01
+    dimension: correctness
+    severity: P2
+    statement: every control in censused forms F1..Fn has a programmatically associated label, and no text input is disabled
+    run: python3 -m pytest -q tests/forms/test_census_labels.py
+
+  - id: F-F02
+    dimension: correctness
+    severity: P2
+    statement: in censused forms F1..Fn, errors appear next to their field on blur, clear on input once resolved, and submit failure moves focus to the first invalid field or the summary with linked messages
+    run: python3 -m pytest -q tests/forms/test_census_validation_timing.py
+
   - id: S-001
     dimension: correctness
     severity: P0

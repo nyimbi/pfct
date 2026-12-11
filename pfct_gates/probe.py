@@ -52,6 +52,44 @@ def _entries(r, data):
 	return entries
 
 
+FORM_EXTENSIONS = {".html", ".htm", ".tsx", ".jsx", ".vue", ".svelte", ".erb", ".twig", ".hbs", ".ejs", ".php", ".astro"}
+FORM_SKIP_DIRS = {"docs", "node_modules", ".git", "__pycache__", ".venv", "tests", "test", "__tests__"}
+
+
+def _source_form_files(root):
+	"""Source files containing an opening form tag, outside docs/tests/deps."""
+	hits = []
+	for base, dirs, files in os.walk(root):
+		dirs[:] = [d for d in dirs if d not in FORM_SKIP_DIRS and not d.startswith(".")]
+		for name in files:
+			if os.path.splitext(name)[1].lower() not in FORM_EXTENSIONS:
+				continue
+			path = os.path.join(base, name)
+			try:
+				with open(path, encoding="utf-8", errors="ignore") as fh:
+					text = fh.read(2_000_000)
+			except OSError:
+				continue
+			if "<form" in text.lower():
+				hits.append(os.path.relpath(path, root))
+	return sorted(hits)
+
+
+def _forms_advisory(r, entries):
+	"""Every form in the tree should be censused and evaluated (design.md 5a).
+
+	Advisory only by design: a run never hard-stops on forms. The warning makes
+	an unevaluated or uncensused form visible so the plan can carry it.
+	"""
+	files = _source_form_files(r.root)
+	if not files or any("form" in e["id"].lower() for e in entries):
+		return
+	r.warn(False, "probe/forms",
+		f"{len(files)} source file(s) contain <form> but invariants.yaml has no form invariant; "
+		f"census every form in aim.md (prompts/design.md 5a) and add per-form checks, or record why none is needed: "
+		f"{', '.join(files[:5])}")
+
+
 def check_probe(r):
 	"""Run every invariant; return {id: {dimension, result, baseline}}."""
 	path = P(r.root, "invariants.yaml")
@@ -112,4 +150,5 @@ def check_probe(r):
 	with open(ledger_path, "w", encoding="utf-8") as fh:
 		json.dump(ledger, fh, indent=2, sort_keys=True)
 		fh.write("\n")
+	_forms_advisory(r, entries)
 	return results

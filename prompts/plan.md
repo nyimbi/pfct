@@ -4,7 +4,7 @@ Use this after the target is judged sound and its checks are written, before cha
 
 ## 1. Understand the whole change first
 
-Read every failing check, every job in `target.yaml`, the target architecture and the design direction together. Then read the code each of them touches. Do not plan item by item: the most expensive mistakes come from building the third feature on a foundation the first two bent out of shape.
+Read every failing check, every job in `target.yaml`, the target architecture and the design direction together. Every censused form (aim.md) whose invariant fails appears in the plan — grouped by shared form groundwork (component, token, or pattern fix) when several forms share a defect class — with each item naming the form ids it fixes; a failing form with no item is a plan defect the reviewer in section 6 must name. Then read the code each of them touches. Do not plan item by item: the most expensive mistakes come from building the third feature on a foundation the first two bent out of shape.
 
 ## 2. Find the shape
 
