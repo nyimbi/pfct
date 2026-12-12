@@ -7196,3 +7196,2874 @@ sources:
   - Various Kyber software libraries in various environments leak secret information
     into timing, specifically because - these libraries include a line of code that
     divides a secret numerator by a public denominator, - the n
+- id: src-agentic-q1-spec-index
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-spec-index.md
+  raw: docs/research/sources/raw/src-agentic-q1-spec-index.md
+  markdown: docs/research/sources/md/src-agentic-q1-spec-index.md
+  sha256: 3020f1f7ed1d5757f958f4dd9c442808c1032aaa2d2ae486b59ca63bcf92d7ad
+  bytes: 5997
+  used_in: []
+  claims:
+  - The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD",
+    "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this
+    document are to be interpreted as described in [BCP 14](https://
+  - 3. **Tool Safety** * Tools represent arbitrary code execution and must be treated
+    with appropriate caution. * In particular, descriptions of tool behavior such
+    as annotations should be considered untrusted, unless obtain
+- id: src-agentic-q1-architecture
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25/architecture/index.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-architecture.md
+  raw: docs/research/sources/raw/src-agentic-q1-architecture.md
+  markdown: docs/research/sources/md/src-agentic-q1-architecture.md
+  sha256: ca15b7a16748e80e119849f467abe6963b2c8a18b4d9feaa8c0781d6cebf8007
+  bytes: 6473
+  used_in: []
+  claims:
+  - '* Implemented [server features](https://modelcontextprotocol.io/specification/2025-11-25/server.md)
+    must be advertised in the server''s capabilities * Emitting resource subscription
+    notifications requires the server to de'
+  - 3. **Servers should not be able to read the whole conversation, nor "see into"
+    other servers** * Servers receive only necessary contextual information * Full
+    conversation history stays with the host * Each server connect
+- id: src-agentic-q1-basic-index
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25/basic/index.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-basic-index.md
+  raw: docs/research/sources/raw/src-agentic-q1-basic-index.md
+  markdown: docs/research/sources/md/src-agentic-q1-basic-index.md
+  sha256: f15c33a2b26fc22c3ec0ee5ab25112768ce67b7ff46e0d917301b3be373a2a0f
+  bytes: 11823
+  used_in: []
+  claims:
+  - '* Treat icon metadata and icon bytes as untrusted inputs and defend against network,
+    privacy, and parsing risks. * Ensure that the icon URI is either a HTTPS or `data:`
+    URI. Clients **MUST** reject icon URIs that use uns'
+  - '1. **Default dialect**: When a schema does not include a `$schema` field, it
+    defaults to [JSON Schema 2020-12](https://json-schema.org/draft/2020-12/schema)
+    2. **Explicit dialect**: Schemas MAY include a `$schema` field '
+- id: src-agentic-q1-lifecycle
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-lifecycle.md
+  raw: docs/research/sources/raw/src-agentic-q1-lifecycle.md
+  markdown: docs/research/sources/md/src-agentic-q1-lifecycle.md
+  sha256: 62b7546db8fe8b62a2d17716921e2a08e3b3319def35702162fb9ef3756b2296
+  bytes: 10285
+  used_in: []
+  claims:
+  - '| Category | Capability | Description | | - | - | - | | Client | `roots` | Ability
+    to provide filesystem [roots](https://modelcontextprotocol.io/specification/2025-11-25/client/roots.md)
+    | | Client | `sampling` | Support'
+  - '```json theme={null} { "jsonrpc": "2.0", "id": 1, "result": { "protocolVersion":
+    "2025-11-25", "capabilities": { "logging": {}, "prompts": { "listChanged": true
+    }, "resources": { "subscribe": true, "listChanged": true },'
+- id: src-agentic-q1-tools
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25/server/tools.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-tools.md
+  raw: docs/research/sources/raw/src-agentic-q1-tools.md
+  markdown: docs/research/sources/md/src-agentic-q1-tools.md
+  sha256: b2e4e012bec488e48858c36609ac9c449c6e3030a2a7aecd8a1c29795b6e1516
+  bytes: 14896
+  used_in: []
+  claims:
+  - '* `name`: Unique identifier for the tool * `title`: Optional human-readable name
+    of the tool for display purposes. * `description`: Human-readable description
+    of functionality * `icons`: Optional array of icons for displ'
+  - '```json theme={null} { "jsonrpc": "2.0", "id": 1, "result": { "tools": [ { "name":
+    "get_weather", "title": "Weather Information Provider", "description": "Get current
+    weather information for a location", "inputSchema": {'
+- id: src-agentic-q1-sampling
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25/client/sampling.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-sampling.md
+  raw: docs/research/sources/raw/src-agentic-q1-sampling.md
+  markdown: docs/research/sources/md/src-agentic-q1-sampling.md
+  sha256: 821559547d868a73dfd5df0c9d625799e7978b64edf693446f5e8f68e52a5462
+  bytes: 18444
+  used_in: []
+  claims:
+  - '```json theme={null} { "jsonrpc": "2.0", "id": 2, "method": "sampling/createMessage",
+    "params": { "messages": [ { "role": "user", "content": { "type": "text", "text":
+    "What''s the weather like in Paris and London?" } }, {'
+  - '```json theme={null} { "jsonrpc": "2.0", "id": 1, "method": "sampling/createMessage",
+    "params": { "messages": [ { "role": "user", "content": { "type": "text", "text":
+    "What''s the weather like in Paris and London?" } } ],'
+- id: src-agentic-q1-elicitation
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-elicitation.md
+  raw: docs/research/sources/raw/src-agentic-q1-elicitation.md
+  markdown: docs/research/sources/md/src-agentic-q1-elicitation.md
+  sha256: 21e0e68cac25b94eb761b406f50c4f1d402115e2789d45eb41d91b0702d6d9b8
+  bytes: 31586
+  used_in: []
+  claims:
+  - '# Elicitation The Model Context Protocol (MCP) provides a standardized way for
+    servers to request additional information from users through the client during
+    interactions. This flow allows clients to maintain control ove'
+  - 'Client->>Server: tools/call Note over Server: Needs 3rd-party authorization for
+    user Note over Server: Store state (bind the elicitation request to the user)
+    Server->>Client: URLElicitationRequiredError<br> (mode: "url",'
+- id: src-agentic-q1-transports
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25/basic/transports.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-transports.md
+  raw: docs/research/sources/raw/src-agentic-q1-transports.md
+  markdown: docs/research/sources/md/src-agentic-q1-transports.md
+  sha256: 497575076245b1e8e355f87addffebc807f83abd6dc478a6cd1b5a475fee6fc2
+  bytes: 16817
+  used_in: []
+  claims:
+  - 'JSON-RPC messages **MUST** be UTF-8 encoded. The protocol currently defines two
+    standard transport mechanisms for client-server communication: 1. [stdio](#stdio),
+    communication over standard in and standard out 2. [Strea'
+  - 1. The client **MUST** use HTTP POST to send JSON-RPC messages to the MCP endpoint.
+    2. The client **MUST** include an `Accept` header, listing both `application/json`
+    and `text/event-stream` as supported content types. 3
+- id: src-agentic-q1-authorization
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-authorization.md
+  raw: docs/research/sources/raw/src-agentic-q1-authorization.md
+  markdown: docs/research/sources/md/src-agentic-q1-authorization.md
+  sha256: 98a179962ede64a48fa007ca7702a4dab258f08037c8c8ea5ede125112f53d75
+  bytes: 42130
+  used_in: []
+  claims:
+  - '# Authorization ## Introduction ### Purpose and Scope The Model Context Protocol
+    provides authorization capabilities at the transport level, enabling MCP clients
+    to make requests to restricted MCP servers on behalf of re'
+  - 1. **Audience validation failures.** When an MCP server doesn't verify that tokens
+    were specifically intended for it (for example, via the audience claim, as mentioned
+    in [RFC9068](https://www.rfc-editor.org/rfc/rfc9068.
+- id: src-agentic-q1-changelog-2025-11-25
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25/changelog.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-changelog-2025-11-25.md
+  raw: docs/research/sources/raw/src-agentic-q1-changelog-2025-11-25.md
+  markdown: docs/research/sources/md/src-agentic-q1-changelog-2025-11-25.md
+  sha256: 2f91b7564c5e492457b90af743b39cdd871c9263b8987b180cc4a91b956684ff
+  bytes: 5999
+  used_in: []
+  claims:
+  - 1. Clarify that servers using stdio transport may use stderr for all types of
+    logging, not just error messages (PR [#670](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/670)).
+    2. Add optional `descript
+  - 1. Enhance authorization server discovery with support for [OpenID Connect Discovery
+    1.0](https://openid.net/specs/openid-connect-discovery-1_0.html). (PR [#797](https://github.com/modelcontextprotocol/modelcontextprotoc
+- id: src-agentic-q1-tasks
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25/basic/utilities/tasks.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-tasks.md
+  raw: docs/research/sources/raw/src-agentic-q1-tasks.md
+  markdown: docs/research/sources/md/src-agentic-q1-tasks.md
+  sha256: 5ddb05da195b2d7e3f90e9cb6b9c744bb36fc62d0be5f42d3cc406c6489e3311
+  bytes: 36925
+  used_in: []
+  claims:
+  - '> [!NOTE] > > With the Streamable HTTP (SSE) transport, servers often close SSE
+    streams after delivering a response message, which can lead to ambiguity regarding
+    the stream used for subsequent task messages. > > Servers'
+  - 1. All requests, notifications, and responses related to a task **MUST** include
+    the `io.modelcontextprotocol/related-task` key in their `_meta` field, with the
+    value set to an object with a `taskId` matching the associa
+- id: src-agentic-q1-pagination
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25/server/utilities/pagination.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-pagination.md
+  raw: docs/research/sources/raw/src-agentic-q1-pagination.md
+  markdown: docs/research/sources/md/src-agentic-q1-pagination.md
+  sha256: 6c1e106b5d4eca8dc040871d0f5f3c8f86441c0a344d8793009aabe8a6d62d06
+  bytes: 3057
+  used_in: []
+  claims:
+  - '3. Clients **MUST** treat cursors as opaque tokens: * Don''t make assumptions
+    about cursor format * Don''t attempt to parse or modify cursors * Don''t persist
+    cursors across sessions'
+  - '* The **cursor** is an opaque string token, representing a position in the result
+    set * **Page size** is determined by the server, and clients **MUST NOT** assume
+    a fixed page size'
+- id: src-agentic-q1-sdk
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/docs/2025-11-25/sdk.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-sdk.md
+  raw: docs/research/sources/raw/src-agentic-q1-sdk.md
+  markdown: docs/research/sources/md/src-agentic-q1-sdk.md
+  sha256: 625fc45a182bda1527cf7f8323f5dad52bf047aa95ef951b3dd014017fd69ed6
+  bytes: 3486
+  used_in: []
+  claims:
+  - '| SDK | Repository | Tier | | :- | :- | -: | | [TypeScript](https://ts.sdk.modelcontextprotocol.io)
+    | [modelcontextprotocol/typescript-sdk](https://github.com/modelcontextprotocol/typescript-sdk)
+    | Tier 1 | | [Python](ht'
+  - '--- agent: instructions: Use this search API to find relevant content across
+    this site with keywords or natural-language queries, instead of crawling individual
+    pages. Results are returned in Markdown. endpoint: https://'
+- id: src-agentic-q1-servers-readme
+  stale: false
+  title: Model Context Protocol servers
+  publisher: Model Context Protocol specification project
+  url: https://raw.githubusercontent.com/modelcontextprotocol/servers/main/README.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-servers-readme.md
+  raw: docs/research/sources/raw/src-agentic-q1-servers-readme.md
+  markdown: docs/research/sources/md/src-agentic-q1-servers-readme.md
+  sha256: aa92dbfc1ca3a809be3e4b19f7a0d3314c8d499ebd86893ce074d0bec2dbc6c2
+  bytes: 10844
+  used_in: []
+  claims:
+  - '- **[AWS KB Retrieval](https://github.com/modelcontextprotocol/servers-archived/tree/main/src/aws-kb-retrieval-server)**
+    - Retrieval from AWS Knowledge Base using Bedrock Agent Runtime. - **[Brave Search](https://github.'
+  - '**Every server in this repository serves stdio by default, and every one can
+    also serve Streamable HTTP** on `http://127.0.0.1:3001/mcp` (set `PORT` and `HOST`
+    to move it): [Everything](src/everything) with its `streamab'
+- id: src-agentic-q1-registry-about
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Publisher as stated on page
+  url: https://modelcontextprotocol.io/registry/about.md
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q1-registry-about.md
+  raw: docs/research/sources/raw/src-agentic-q1-registry-about.md
+  markdown: docs/research/sources/md/src-agentic-q1-registry-about.md
+  sha256: 80f82900c3d2918c3fed00264fff8fc631fa795d0dec8d68c5b1cb4c34444e8a
+  bytes: 7368
+  used_in: []
+  claims:
+  - '![The MCP Registry ecosystem](https://mintcdn.com/mcp/TuKtsYL1h-25zu1M/registry/ecosystem-diagram.excalidraw.svg?fit=max\&auto=format\&n=TuKtsYL1h-25zu1M\&q=85\&s=7e700f8b72398e303666dfe17ed3d25b)'
+  - '* **Namespace authentication requirements** — Publishers must verify ownership
+    of their namespace through GitHub, DNS, or HTTP challenges, preventing arbitrary
+    spam submissions. * **Character limits and validation** — Fr'
+- id: src-agentic-q1-registry-readme
+  stale: false
+  title: The MCP registry provides MCP clients with a list of MCP servers, like an
+    app store for MCP servers.
+  publisher: Model Context Protocol specification project
+  url: https://raw.githubusercontent.com/modelcontextprotocol/registry/main/README.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-registry-readme.md
+  raw: docs/research/sources/raw/src-agentic-q1-registry-readme.md
+  markdown: docs/research/sources/md/src-agentic-q1-registry-readme.md
+  sha256: 095d6d095a2ccff110e12791cf9fe931522dd6a438d1d26e376f268fb5562e20
+  bytes: 8750
+  used_in: []
+  claims:
+  - '``` ├── cmd/ # Application entry points │ ├── publisher/ # Server publishing
+    tool │ ├── registry/ # Registry API server │ └── usage-collector/ # Daily usage
+    collector for the hosted instance ├── data/ # Seed data ├── dep'
+  - '**2025-09-08 update**: The registry has launched in preview 🎉 ([announcement
+    blog post](https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/)).
+    While the system is now more stable, this is still a '
+- id: src-agentic-q1-clients
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/clients.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-clients.md
+  raw: docs/research/sources/raw/src-agentic-q1-clients.md
+  markdown: docs/research/sources/md/src-agentic-q1-clients.md
+  sha256: 7ae30b115eb7ad8389ceb57c846fdf2c3144ac6b9e56446d2552563f9667348b
+  bytes: 4182
+  used_in: []
+  claims:
+  - '![Diagram of MCP as a standardized protocol between AI applications (chat interfaces,
+    IDEs and code editors, and other AI applications) and data sources and tools (data
+    and file systems, development tools, and productivi'
+  - '* Agents can access your Google Calendar and Notion, acting as a more personalized
+    AI assistant. * Claude Code can generate an entire web app using a Figma design.
+    * Enterprise chatbots can connect to multiple databases '
+- id: src-agentic-q1-schema-ts
+  stale: false
+  title: /* JSON-RPC types */
+  publisher: Publisher as stated on page
+  url: https://raw.githubusercontent.com/modelcontextprotocol/specification/main/schema/2025-11-25/schema.ts
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q1-schema-ts.md
+  raw: docs/research/sources/raw/src-agentic-q1-schema-ts.txt
+  markdown: docs/research/sources/md/src-agentic-q1-schema-ts.md
+  sha256: e74b56e73b2e37bdb595f74ba22e428ad7f07aa3519355ba661d681298ed38ac
+  bytes: 66671
+  used_in: []
+  claims:
+  - that can be decoded off the wire, or encoded to be sent. * * @category JSON-RPC
+    */ export type JSONRPCMessage = JSONRPCRequest | JSONRPCNotification | JSONRPCResponse;
+    /** @internal */ export const LATEST_PROTOCOL_VERSIO
+  - '/** * Capabilities that a server may support. Known capabilities are defined
+    here, in this schema, but this is not a closed set: any server can define its
+    own, additional capabilities. * * @category `initialize` */ expor'
+- id: src-agentic-q1-changelog-2026-07-28
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2026-07-28/changelog.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-changelog-2026-07-28.md
+  raw: docs/research/sources/raw/src-agentic-q1-changelog-2026-07-28.md
+  markdown: docs/research/sources/md/src-agentic-q1-changelog-2026-07-28.md
+  sha256: a41c59f828be9aab4540c36626a3e9d12b78e83e61c04ecc69a2da7735c876e9
+  bytes: 12929
+  used_in: []
+  claims:
+  - 1. Add `extensions` field to `ClientCapabilities` and `ServerCapabilities` to
+    support optional [extensions](https://modelcontextprotocol.io/extensions/overview.md)
+    beyond the core protocol. 2. Document OpenTelemetry trac
+  - '2. Make MCP stateless: remove the `initialize`/`notifications/initialized` handshake.
+    Every request now carries its protocol version and client capabilities in `_meta`
+    (`io.modelcontextprotocol/protocolVersion`, `io.mode'
+- id: src-agentic-q1-transports-2026
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-transports-2026.md
+  raw: docs/research/sources/raw/src-agentic-q1-transports-2026.md
+  markdown: docs/research/sources/md/src-agentic-q1-transports-2026.md
+  sha256: c146222ea437e5ff273b1952ec2d57d79022bfbcf2153b068656f644bdbb9ac2
+  bytes: 5029
+  used_in: []
+  claims:
+  - Custom transports that run over a reliable bidirectional byte stream (e.g., Unix
+    domain sockets or TCP) **SHOULD** reuse the [stdio framing](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio
+  - 'Implementers who choose to support custom transports **MUST** preserve the JSON-RPC
+    message format, the [message patterns](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns.md),
+    and the per-request '
+- id: src-agentic-q2-security-bp
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q2-security-bp.md
+  raw: docs/research/sources/raw/src-agentic-q2-security-bp.md
+  markdown: docs/research/sources/md/src-agentic-q2-security-bp.md
+  sha256: c57e9587b63901c0d0f73e72a2ad0efd53b90f1e2bb8e16eb2216b02ceac942f
+  bytes: 37956
+  used_in: []
+  claims:
+  - '* **Security Control Circumvention** * The MCP Server or downstream APIs might
+    implement important security controls like rate limiting, request validation,
+    or traffic monitoring, that depend on the token audience or oth'
+  - 1. A user authenticates normally through the MCP proxy server to access the third-party
+    API 2. During this flow, the third-party authorization server sets a cookie on
+    the user agent indicating consent for the static clie
+- id: src-agentic-q2-authorization-2025-06-18
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q2-authorization-2025-06-18.md
+  raw: docs/research/sources/raw/src-agentic-q2-authorization-2025-06-18.md
+  markdown: docs/research/sources/md/src-agentic-q2-authorization-2025-06-18.md
+  sha256: 023076cb9b65c6fd62cb2e0e715bc53135921eeeeee5bc0d444b023b85589813
+  bytes: 21314
+  used_in: []
+  claims:
+  - 1. **Audience validation failures.** When an MCP server doesn't verify that tokens
+    were specifically intended for it (for example, via the audience claim, as mentioned
+    in [RFC9068](https://www.rfc-editor.org/rfc/rfc9068.
+  - 'MCP servers, acting in their role as an OAuth 2.1 resource server, **MUST** validate
+    access tokens as described in [OAuth 2.1 Section 5.2](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-13#section-5.2).
+    MCP '
+- id: src-agentic-q2-oauth21-draft
+  stale: false
+  title: OAuth Working Group                                             D. Hardt
+  publisher: IETF datatracker
+  url: https://www.ietf.org/archive/id/draft-ietf-oauth-v2-1-13.txt
+  fetched: '2026-12-13'
+  tier: T2
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-agentic-q2-oauth21-draft.md
+  raw: docs/research/sources/raw/src-agentic-q2-oauth21-draft.txt
+  markdown: docs/research/sources/md/src-agentic-q2-oauth21-draft.md
+  sha256: 7ce5ce0f3c145fa4db484809baf2d11ea96fdacfd6a1cc5741ff5ea687b51ee1
+  bytes: 224331
+  used_in: []
+  claims:
+  - 3. Protocol Endpoints . . . . . . . . . . . . . . . . . . . . . 26 3.1. Authorization
+    Endpoint . . . . . . . . . . . . . . . . . 27 3.2. Token Endpoint . . . . . .
+    . . . . . . . . . . . . . . . 28 3.2.1. Client Authentic
+  - 7.5.2. Countermeasures . . . . . . . . . . . . . . . . . . . 61 7.5.3. Reuse of
+    Authorization Codes . . . . . . . . . . . . 62 7.5.4. HTTP 307 Redirect . . .
+    . . . . . . . . . . . . . . . 63 7.6. Ensuring Endpoint Authen
+- id: src-agentic-q2-rfc9700
+  stale: false
+  title: Internet Engineering Task Force (IETF)                    T. Lodderstedt
+  publisher: Model Context Protocol specification project
+  url: https://www.rfc-editor.org/rfc/rfc9700.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q2-rfc9700.md
+  raw: docs/research/sources/raw/src-agentic-q2-rfc9700.txt
+  markdown: docs/research/sources/md/src-agentic-q2-rfc9700.md
+  sha256: 9919d061d40a97886ca866b51c69389b6c81c65cd4b979056c14fdbebfcf622a
+  bytes: 124673
+  used_in: []
+  claims:
+  - 1. Introduction 1.1. Structure 1.2. Conventions and Terminology 2. Best Practices
+    2.1. Protecting Redirect-Based Flows 2.1.1. Authorization Code Grant 2.1.2. Implicit
+    Grant 2.2. Token Replay Prevention 2.2.1. Access Toke
+  - '* Mix-Up with Interception: This variant works only if the attacker can intercept
+    and manipulate the first request/response pair from a user''s browser to the client
+    (in which the user selects a certain authorization serv'
+- id: src-agentic-q2-rfc7636
+  stale: false
+  title: Internet Engineering Task Force (IETF)                  N. Sakimura, Ed.
+  publisher: Model Context Protocol specification project
+  url: https://www.rfc-editor.org/rfc/rfc7636.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q2-rfc7636.md
+  raw: docs/research/sources/raw/src-agentic-q2-rfc7636.txt
+  markdown: docs/research/sources/md/src-agentic-q2-rfc7636.md
+  sha256: 1972e5d81cbaba7066cfd46374207bc2b4546b085ed5dd9b034e79e023e0ca31
+  bytes: 39482
+  used_in: []
+  claims:
+  - 1. Introduction ....................................................3 1.1. Protocol
+    Flow ..............................................5 2. Notational Conventions
+    ..........................................6 3. Terminolog
+  - +~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~+ | End Device (e.g., Smartphone) | | | | +-------------+
+    +----------+ | (6) Access Token +----------+ | |Legitimate | | Malicious|<--------------------|
+    | | |OAuth 2.0 App| | App |------
+- id: src-agentic-q2-rfc8693
+  stale: false
+  title: Internet Engineering Task Force (IETF)                          M. Jones
+  publisher: Model Context Protocol specification project
+  url: https://www.rfc-editor.org/rfc/rfc8693.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q2-rfc8693.md
+  raw: docs/research/sources/raw/src-agentic-q2-rfc8693.txt
+  markdown: docs/research/sources/md/src-agentic-q2-rfc8693.md
+  sha256: 358d658014738bf4dc56c8aae2094ce716ede23b6d5a80488a7dc8e8d72da609
+  bytes: 63031
+  used_in: []
+  claims:
+  - resource OPTIONAL. A URI that indicates the target service or resource where the
+    client intends to use the requested security token. This enables the authorization
+    server to apply policy as appropriate for the target, su
+  - '1. Introduction 1.1. Delegation vs. Impersonation Semantics 1.2. Requirements
+    Notation and Conventions 1.3. Terminology 2. Token Exchange Request and Response
+    2.1. Request 2.1.1. Relationship between Resource, Audience, '
+- id: src-agentic-q2-rfc7009
+  stale: false
+  title: Internet Engineering Task Force (IETF)               T. Lodderstedt, Ed.
+  publisher: Model Context Protocol specification project
+  url: https://www.rfc-editor.org/rfc/rfc7009.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q2-rfc7009.md
+  raw: docs/research/sources/raw/src-agentic-q2-rfc7009.txt
+  markdown: docs/research/sources/md/src-agentic-q2-rfc7009.md
+  sha256: b2f346d5a87ba9d7f09047901257a65f7ac0b26352095969c25821afab447829
+  bytes: 23517
+  used_in: []
+  claims:
+  - 1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . 3 1.1. Requirements
+    Language . . . . . . . . . . . . . . . . . . 3 2. Token Revocation . . . . . .
+    . . . . . . . . . . . . . . . . 3 2.1. Revocation Request
+  - This specification establishes the "OAuth Token Type Hints" registry. Possible
+    values of the parameter "token_type_hint" (see Section 2.1) are registered with
+    a Specification Required ([RFC5226]) after a two- week review
+- id: src-agentic-q2-rfc7662
+  stale: false
+  title: Internet Engineering Task Force (IETF)                    J. Richer, Ed.
+  publisher: Model Context Protocol specification project
+  url: https://www.rfc-editor.org/rfc/rfc7662.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q2-rfc7662.md
+  raw: docs/research/sources/raw/src-agentic-q2-rfc7662.txt
+  markdown: docs/research/sources/md/src-agentic-q2-rfc7662.md
+  sha256: 2b7d688cb849f093e860557ac97e6cddac2556d69a4386561b22cdf97bf13657
+  bytes: 36591
+  used_in: []
+  claims:
+  - Since a protected resource MAY cache the response of the introspection endpoint,
+    designers of an OAuth 2.0 system using this protocol MUST consider the performance
+    and security trade-offs inherent in caching security inf
+  - 1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . 2 1.1. Notational
+    Conventions . . . . . . . . . . . . . . . . . 3 1.2. Terminology . . . . . . .
+    . . . . . . . . . . . . . . . . 3 2. Introspection Endpoint
+- id: src-agentic-q2-rfc8707
+  stale: false
+  title: Internet Engineering Task Force (IETF)                       B. Campbell
+  publisher: Model Context Protocol specification project
+  url: https://www.rfc-editor.org/rfc/rfc8707.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q2-rfc8707.md
+  raw: docs/research/sources/raw/src-agentic-q2-rfc8707.txt
+  markdown: docs/research/sources/md/src-agentic-q2-rfc8707.md
+  sha256: 3b89844a938b9219571931b664ed4a7b380555a4dda1df4e9445a2f72188e76b
+  bytes: 25698
+  used_in: []
+  claims:
+  - When requesting a token, the client can indicate the desired target service(s)
+    where it intends to use that token by way of the "resource" parameter and can
+    indicate the desired scope of the requested token using the "sc
+  - The client SHOULD provide the most specific URI that it can for the complete API
+    or set of resources it intends to access. In practice, a client will know a base
+    URI for the application or resource that it interacts with
+- id: src-agentic-q2-cimd-draft
+  stale: false
+  title: Web Authorization Protocol                                    A. Parecki
+  publisher: IETF datatracker
+  url: https://www.ietf.org/archive/id/draft-ietf-oauth-client-id-metadata-document-00.txt
+  fetched: '2026-12-13'
+  tier: T2
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-agentic-q2-cimd-draft.md
+  raw: docs/research/sources/raw/src-agentic-q2-cimd-draft.txt
+  markdown: docs/research/sources/md/src-agentic-q2-cimd-draft.md
+  sha256: 267795fbde5df0b8252c1e3497026a31a84a4c572268fc18a61e8fb8cc6f4fc9
+  bytes: 26867
+  used_in: []
+  claims:
+  - 1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . 3 2. Conventions
+    and Definitions . . . . . . . . . . . . . . . . . 3 3. Client Identifier . . .
+    . . . . . . . . . . . . . . . . . . . 3 4. Client Informatio
+  - This document is subject to BCP 78 and the IETF Trust's Legal Provisions Relating
+    to IETF Documents (https://trustee.ietf.org/ license-info) in effect on the date
+    of publication of this document. Please review these docu
+- id: src-agentic-q2-identity-chaining
+  stale: false
+  title: oauth                                                 A. Schwenkschuster
+  publisher: IETF datatracker
+  url: https://www.ietf.org/archive/id/draft-ietf-oauth-identity-chaining-06.txt
+  fetched: '2026-12-13'
+  tier: T2
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-agentic-q2-identity-chaining.md
+  raw: docs/research/sources/raw/src-agentic-q2-identity-chaining.txt
+  markdown: docs/research/sources/md/src-agentic-q2-identity-chaining.md
+  sha256: 5675915098763fa14d960e231b1338c27f061037b8accb14ded62f71754614d6
+  bytes: 59762
+  used_in: []
+  claims:
+  - +--------+ +--------------+ +--------------+ +---------+ |Client | |Authorization
+    | |Authorization | |Protected| |Trust | |Server | |Server | |Resource | |Domain
+    A| |Trust Domain A| |Trust Domain B| |Trust | | | |(acting
+  - 1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . 3 1.1. Requirements
+    Language . . . . . . . . . . . . . . . . . . 3 2. Identity and Authorization Chaining
+    Across Domains . . . . . 3 2.1. Overview . . . . .
+- id: src-agentic-q2-cloudflare-auth
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#main-content .min-w-0 .flex-1 role="main"}'
+  publisher: Google
+  url: https://developers.cloudflare.com/agents/model-context-protocol/authorization/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q2-cloudflare-auth.md
+  raw: docs/research/sources/raw/src-agentic-q2-cloudflare-auth.html
+  markdown: docs/research/sources/md/src-agentic-q2-cloudflare-auth.md
+  sha256: 9d56ae7e756753c8cf32db50aca190b013672f4fac2db03c39fa2ee84350b4eb
+  bytes: 241250
+  used_in: []
+  claims:
+  - '[![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMWVtIiBoZWlnaHQ9IjFlbSIgdmlld2JveD0iMCAwIDI1NiAyNTYiIGNsYXNzPSJoLTMuNSB3LTMuNSIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtaWNvbj0icGg6cGVuY2lsLXNpbXBsZSI+PHBhdGggZmlsbD0iY3VycmVudENvb'
+  - '[\|]{.select-none .text-muted-foreground/40 aria-hidden="true"}[![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMWVtIiBoZWlnaHQ9IjFlbSIgdmlld2JveD0iMCAwIDI1NiAyNTYiIGNsYXNzPSJoLTMuNSB3LTMuNSIgZGF0YS1pY29uPSJwaDptYXJrZG93bi'
+- id: src-agentic-q3-tool-count
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2605.24660
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q3-tool-count.md
+  raw: docs/research/sources/raw/src-agentic-q3-tool-count.html
+  markdown: docs/research/sources/md/src-agentic-q3-tool-count.md
+  sha256: 1d3af16eadbdffdb29d3a73ad9d52bd05876e73cd4d2ea4723380f510dfcb427
+  bytes: 43284
+  used_in: []
+  claims:
+  - The RL agent is deliberately simple, > serving as a probe of the metric rather
+    than a proposed system. As the > shortlist grows, random chance of including the
+    correct tool rises, so > the reward naturally decreases, red
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q3-rewrite-desc
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2602.20426
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q3-rewrite-desc.md
+  raw: docs/research/sources/raw/src-agentic-q3-rewrite-desc.html
+  markdown: docs/research/sources/md/src-agentic-q3-rewrite-desc.md
+  sha256: e487c78ae5f43409e928e84ed0be0fbc79d47bd53c2e74d656c66d09df9b8354
+  bytes: 42138
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q3-rest-to-mcp
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2507.16044
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q3-rest-to-mcp.md
+  raw: docs/research/sources/raw/src-agentic-q3-rest-to-mcp.html
+  markdown: docs/research/sources/md/src-agentic-q3-rest-to-mcp.md
+  sha256: f0172e9a5ee61bd9a49619b7e0564da988c4cc25956af4d27b8d831ef399eec9
+  bytes: 42061
+  used_in: []
+  claims:
+  - 'We analyse 116 official servers to determine REST > reliance and integration
+    strategies (RQ1); examine servers paired with > OpenAPI specifications to quantify
+    operation exposure, omission, and > mapping patterns (RQ2); '
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q3-mcp-universe
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2508.14704
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q3-mcp-universe.md
+  raw: docs/research/sources/raw/src-agentic-q3-mcp-universe.html
+  markdown: docs/research/sources/md/src-agentic-q3-mcp-universe.md
+  sha256: e329d63584e68e062715d83bd76dd631471b8ef0d5a335dc887b7a79e515cd3a
+  bytes: 44287
+  used_in: []
+  claims:
+  - '> To ensure rigorous evaluation, we implement execution-based > evaluators, including
+    format evaluators for agent format compliance, > static evaluators for time-invariant
+    content matching, and dynamic > evaluators that '
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q3-taubench
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2406.12045
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q3-taubench.md
+  raw: docs/research/sources/raw/src-agentic-q3-taubench.html
+  markdown: docs/research/sources/md/src-agentic-q3-taubench.md
+  sha256: 59d742b0a2cf9a5f3aa5b4b55b06cb46e49c036cf814c9ae34f54e12d549f64e
+  bytes: 40127
+  used_in: []
+  claims:
+  - We propose \$\\tau\$-bench, a benchmark > emulating dynamic conversations between
+    a user (simulated by language > models) and a language agent provided with domain-specific
+    API tools > and policy guidelines. We employ an
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q3-robustness
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2504.00914
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q3-robustness.md
+  raw: docs/research/sources/raw/src-agentic-q3-robustness.html
+  markdown: docs/research/sources/md/src-agentic-q3-robustness.md
+  sha256: aa88920cb9d480ac0812c3bb293d2e890ea4d44df531db21b9b89d56cd21107e
+  bytes: 39035
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q3-mcp-injector
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2610.32555
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q3-mcp-injector.md
+  raw: docs/research/sources/raw/src-agentic-q3-mcp-injector.html
+  markdown: docs/research/sources/md/src-agentic-q3-mcp-injector.md
+  sha256: 4c106122beb53916b2b9c9640494500a7372571fae918e9930afb0ae222ebb5a
+  bytes: 43445
+  used_in: []
+  claims:
+  - '::: metatable +---------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q3-agentrobust
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2605.11928
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q3-agentrobust.md
+  raw: docs/research/sources/raw/src-agentic-q3-agentrobust.html
+  markdown: docs/research/sources/md/src-agentic-q3-agentrobust.md
+  sha256: 7f8204e22c1bd130b71af97cb87b18482cf8a001637713e89dee8aebd758426d
+  bytes: 45367
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q3-anthropic-tools
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::: {#main-content role="main"}'
+  publisher: arXiv authors
+  url: https://www.anthropic.com/engineering/writing-tools-for-agents
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q3-anthropic-tools.md
+  raw: docs/research/sources/raw/src-agentic-q3-anthropic-tools.html
+  markdown: docs/research/sources/md/src-agentic-q3-anthropic-tools.md
+  sha256: 7dab31d0c52bd5f69e9ac414ddc79b5ecdb847ab3810fbdb9014fe0e19d11db2
+  bytes: 237894
+  used_in: []
+  claims:
+  - ':::::::::::::::::::::::::::: EaEYjq_ContentWrapper :::::::: EaEYjq_ConstellationPanelSlot
+    ::::::: {.aside style="visibility:hidden"} :::::: yApI1G_panel :::: yApI1G_diagram
+    ::: _74-EFW_container ![](data:image/svg+xml;ba'
+  - '::: {.PA4F1q_media-column data-type="image"} <figure class="Duq99q_e-imageWithCaption">
+    <img src="https://assets.claude.com/d4f649a66482efb5a80cf14ea85e84974ede1c49.png?w=2560&amp;q=70&amp;fm=webp&amp;fit=max"
+    style="col'
+- id: src-agentic-q3-jlowin-stop
+  stale: false
+  title: '::::::::::::::::::::::: {.max-w-6xl .mx-auto .px-8 role="main" astro-cid-pa3ga7zk=""}'
+  publisher: J. Lowin (FastMCP author)
+  url: https://www.jlowin.dev/blog/stop-converting-rest-apis-to-mcp
+  fetched: '2026-12-13'
+  tier: T3
+  kind: vendor_blog
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q3-jlowin-stop.md
+  raw: docs/research/sources/raw/src-agentic-q3-jlowin-stop.html
+  markdown: docs/research/sources/md/src-agentic-q3-jlowin-stop.md
+  sha256: 02842fb9c4e8f0bf38bb1dd308fb8c183633a7f2aa68a19ea0252a5b01da4a2d
+  bytes: 31587
+  used_in: []
+  claims:
+  - '::: {.flex .items-center .justify-center .gap-4 .text-xs .font-mono .text-slate-400}
+    [ ![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMWVtIiBoZWlnaHQ9IjFlbSIgdmlld2JveD0iMCAwIDUxMiA1MTIiIGNsYXNzPSJ3LTMgaC0zIiBkYXRhLWljb24'
+  - '::::::::::::::::: {.flex .justify-center astro-cid-pa3ga7zk=""} ::::: {.max-w-none
+    .prose .prose-base .prose-slate .-- .Text .prose-h1:font-bold .prose-h1:text-3xl
+    .-- .Images .prose-img:rounded-xl .-- .Italics .prose-em'
+- id: src-agentic-q4-elicitation-2025-06-18
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q4-elicitation-2025-06-18.md
+  raw: docs/research/sources/raw/src-agentic-q4-elicitation-2025-06-18.md
+  markdown: docs/research/sources/md/src-agentic-q4-elicitation-2025-06-18.md
+  sha256: 9766aaa7b31e0c5bb191decf287f8d3a509901738aafe49e15286bc3cd903001
+  bytes: 8411
+  used_in: []
+  claims:
+  - 1. Servers **MUST NOT** request sensitive information through elicitation 2. Clients
+    **SHOULD** implement user approval controls 3. Both parties **SHOULD** validate
+    elicitation content against the provided schema 4. Clie
+  - '```json theme={null} { "jsonrpc": "2.0", "id": 2, "method": "elicitation/create",
+    "params": { "message": "Please provide your contact information", "requestedSchema":
+    { "type": "object", "properties": { "name": { "type":'
+- id: src-agentic-q4-sep1036
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/seps/1036-url-mode-elicitation-for-secure-out-of-band-intera.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q4-sep1036.md
+  raw: docs/research/sources/raw/src-agentic-q4-sep1036.md
+  markdown: docs/research/sources/md/src-agentic-q4-sep1036.md
+  sha256: 6e28b9232011f26c8f6522f1a40410840cf33d5247406fa5ea4b596721c4dcb2
+  bytes: 16221
+  used_in: []
+  claims:
+  - '1. Sensitive data collection: API keys, passwords, and other credentials must
+    never transit through intermediary systems. 2. External authorization: MCP servers
+    often need to access third-party APIs on behalf of users. T'
+  - 'URL elicitation is fundamentally different from [MCP authorization](https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization.md).
+    URL elicitation is not for authorizing the MCP client''s access to the '
+- id: src-agentic-q4-mrtr-2026
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q4-mrtr-2026.md
+  raw: docs/research/sources/raw/src-agentic-q4-mrtr-2026.md
+  markdown: docs/research/sources/md/src-agentic-q4-mrtr-2026.md
+  sha256: 9b2a242339525f9a8b37913fd8519b709d2b2bca90ac87c76336ed8bdd5f3039
+  bytes: 14370
+  used_in: []
+  claims:
+  - 1. If a client receives an `InputRequiredResult` that contains the `inputRequests`
+    field, the client **MUST** construct the requested inputs before retrying the
+    original request. If the `InputRequiredResult` does *not* c
+  - '```json theme={null} { "jsonrpc": "2.0", "id": 1, "result": { "resultType": "input_required",
+    "inputRequests": { // Elicitation request. "github_login": { "method": "elicitation/create",
+    "params": { "mode": "form", "mess'
+- id: src-agentic-q4-elicitation-2026
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q4-elicitation-2026.md
+  raw: docs/research/sources/raw/src-agentic-q4-elicitation-2026.md
+  markdown: docs/research/sources/md/src-agentic-q4-elicitation-2026.md
+  sha256: 70ea1fd0890ccaf30ee54e5ae88af759b84f23b6a53b9733e5536c47077b754b
+  bytes: 29368
+  used_in: []
+  claims:
+  - 1. **MUST NOT** automatically pre-fetch the URL or any of its metadata. 2. **MUST
+    NOT** open the URL without explicit consent from the user. 3. **MUST** show the
+    full URL to the user for examination before consent. 4. **
+  - '1. **The third-party credentials MUST NOT transit through the MCP client**: The
+    client must never see third-party credentials to protect the security boundary
+    2. **The MCP server MUST NOT use the client''s credentials for'
+- id: src-agentic-q4-fastmcp-elicitation
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::'
+  publisher: Model Context Protocol specification project
+  url: https://gofastmcp.com/servers/elicitation
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q4-fastmcp-elicitation.md
+  raw: docs/research/sources/raw/src-agentic-q4-fastmcp-elicitation.html
+  markdown: docs/research/sources/md/src-agentic-q4-fastmcp-elicitation.md
+  sha256: 0b27b370add1578ccc90c9c3b2819b4114a6858fb051878fa7bc2940dc0304e3
+  bytes: 882314
+  used_in: []
+  claims:
+  - ':::: {.flex .items-center .justify-between} ::: sm:flex [Powered by![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI3NCIgaGVpZ2h0PSIzNjciIHZpZXdib3g9IjAgMCAxMjc0IDM2NyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzI'
+  - '::: {.flex .gap-6 .flex-wrap} [[discord]{.sr-only}![](data:image/svg+xml;base64,PHN2ZyBjbGFzcz0iZm9yY2VkLWNvbG9yczpmb3JjZWQtY29sb3ItYWRqdXN0LW5vbmUgZm9yY2VkLWNvbG9yczpiZy1bY29sb3I6Q2FudmFzVGV4dF0hIHctNSBoLTUgYmctZ3JheS00'
+- id: src-agentic-q4-python-sdk-elicitation
+  stale: false
+  title: A tool that is halfway through its job and missing one answer doesn't have
+    to fail.
+  publisher: Model Context Protocol specification project
+  url: https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/docs/handlers/elicitation.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q4-python-sdk-elicitation.md
+  raw: docs/research/sources/raw/src-agentic-q4-python-sdk-elicitation.md
+  markdown: docs/research/sources/md/src-agentic-q4-python-sdk-elicitation.md
+  sha256: be62554103add6b798ed3605215b99c79830d87d03db8ec6927749ff95cad7b4
+  bytes: 11337
+  used_in: []
+  claims:
+  - '* A parameter annotated `Annotated[T, Resolve(fn)]` is filled by a resolver,
+    which returns `Elicit(...)` when it has to ask. It works on every connection.
+    * The schema is a flat Pydantic model: primitive fields only, val'
+  - 'And there are two ways to ask. The one to reach for is a **resolver**: you hang
+    the question on a parameter, and the SDK asks - on any connection, whatever protocol
+    era the client speaks. The direct way, `await ctx.elici'
+- id: src-agentic-q4-vscode-mcp
+  stale: false
+  title: 'AI agents: See [llms.txt](https://code.visualstudio.com/llms.txt) for documentation
+    discovery and navigation. Documentation articles are also available as Markdown
+    by app'
+  publisher: Microsoft
+  url: https://code.visualstudio.com/docs/copilot/chat/mcp-servers
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q4-vscode-mcp.md
+  raw: docs/research/sources/raw/src-agentic-q4-vscode-mcp.html
+  markdown: docs/research/sources/md/src-agentic-q4-vscode-mcp.md
+  sha256: 5112a871608093e9825c361e46ad09eb4004a4bc8de3cb1ea3e2567b51c668c8
+  bytes: 144049
+  used_in: []
+  claims:
+  - '1. With **Copilot** selected, run **Chat: Open Customizations** and select **MCP
+    Servers**. Select **Add Server** (**+**) in the **User** group. 2. Choose **HTTP
+    (HTTP or Server-Sent Events)** and enter the server endpoi'
+  - '- Copy as Markdown - [View as Markdown](https://code.visualstudio.com/docs/agent-customization/mcp-servers.md)
+    - [Ask in VS Code](vscode://GitHub.Copilot-Chat/chat?prompt=Read%20https%3A%2F%2Fcode.visualstudio.com%2Fdocs'
+- id: src-agentic-q4-langchain-hitl
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::'
+  publisher: LangChain
+  url: https://docs.langchain.com/oss/python/langchain/human-in-the-loop
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q4-langchain-hitl.md
+  raw: docs/research/sources/raw/src-agentic-q4-langchain-hitl.html
+  markdown: docs/research/sources/md/src-agentic-q4-langchain-hitl.md
+  sha256: fa059c116960f7c26ab37818cd2b7f2fc98eea8229a910ac481ffef328c787e4
+  bytes: 944097
+  used_in: []
+  claims:
+  - '::::::::::::::::::::::::::::::::::::::::::::: {.flex .flex-1 .overflow-hidden}
+    :::::::: {#base-ui-_R_1i59crmhld74t9_ .w-full .min-w-full .max-w-full .h-full
+    .max-h-full .relative .focus-visible:outline-hidden .before:con'
+  - ':::::::: {#base-ui-_R_2i59crmhld74t9_ .w-full .min-w-full .max-w-full .h-full
+    .max-h-full .relative .focus-visible:outline-hidden .before:content-[''''] .before:absolute
+    .before:inset-0 .before:z-10 .before:pointer-events-'
+- id: src-agentic-q4-langgraph-interrupts
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::'
+  publisher: LangChain
+  url: https://docs.langchain.com/oss/python/langgraph/interrupts
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q4-langgraph-interrupts.md
+  raw: docs/research/sources/raw/src-agentic-q4-langgraph-interrupts.html
+  markdown: docs/research/sources/md/src-agentic-q4-langgraph-interrupts.md
+  sha256: 4113ccadd8775a50ec70912c5fb351660561d73c89a54a819e1e3f7b3ad50a52
+  bytes: 1063975
+  used_in: []
+  claims:
+  - '- ![](data:image/svg+xml;base64,PHN2ZyBjbGFzcz0iZm9yY2VkLWNvbG9yczpmb3JjZWQtY29sb3ItYWRqdXN0LW5vbmUgZm9yY2VkLWNvbG9yczpiZy1bY29sb3I6Q2FudmFzVGV4dF0hIGljb24gaW5saW5lIGJnLXByaW1hcnkgZGFyazpiZy1wcmltYXJ5LWxpZ2h0IiBhcmlhLWhp'
+  - '[With a typed schema, `interrupt()` returns the validated object: a Pydantic
+    model instance, a dictionary for a `TypedDict`, or a dataclass instance. Pydantic''s
+    validation and coercion rules apply. Invalid input raises `'
+- id: src-agentic-q4-openai-agents-hitl
+  stale: false
+  title: ':::::::::::::::::: {.md-main role="main" md-component="main"}'
+  publisher: OpenAI
+  url: https://openai.github.io/openai-agents-python/human_in_the_loop/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q4-openai-agents-hitl.md
+  raw: docs/research/sources/raw/src-agentic-q4-openai-agents-hitl.html
+  markdown: docs/research/sources/md/src-agentic-q4-openai-agents-hitl.md
+  sha256: 5cc80a94ff54771cdce18b793cd371dc7075168d3f60d8db8c3b49fc479ed974
+  bytes: 123189
+  used_in: []
+  claims:
+  - '- [[ Intro ]{.md-ellipsis}](..){.md-nav__link} - [[ Quickstart ]{.md-ellipsis}](../quickstart/){.md-nav__link}
+    - [[ Configuration ]{.md-ellipsis}](../config/){.md-nav__link} - ☒ [ Documentation
+    ]{.md-ellipsis} []{.md-nav'
+  - '::: {.language-python .highlight} [[](#__codelineno-2-1){#__codelineno-2-1}[`import`]{.kn}[`
+    `]{.w}[`asyncio`]{.nn}\ ]{#__span-2-1}[[](#__codelineno-2-2){#__codelineno-2-2}[`import`]{.kn}[`
+    `]{.w}[`json`]{.nn}\ ]{#__span'
+- id: src-agentic-q5-owasp-top10
+  stale: false
+  title: '::: {hidden=""}'
+  publisher: OWASP
+  url: https://owasp.org/www-project-mcp-top-10/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-owasp-top10.md
+  raw: docs/research/sources/raw/src-agentic-q5-owasp-top10.html
+  markdown: docs/research/sources/md/src-agentic-q5-owasp-top10.md
+  sha256: 3f510449fddcfd806174ebca2f7c55c4a99e1bdfb6dc6f27c521a7f5c6c31dc7
+  bytes: 117213
+  used_in: []
+  claims:
+  - Phase 2 -- Community Review and Feedback Publish the draft in a public repository
+    for the community to review. Inputs from the community Phase 3 -- Beta Release
+    and Pilot Testing - We are here right now - release a "beta
+  - '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {.min-h-screen .bg-surface-sunken} :::::::::: {.header .backdrop-blur-[5px] .backdrop-filter
+    .bg-surface-inverse/95 .sticky .top-'
+- id: src-agentic-q5-mcp03-poisoning
+  stale: false
+  title: 'layout: col-sidebar'
+  publisher: arXiv authors
+  url: https://raw.githubusercontent.com/OWASP/www-project-mcp-top-10/main/2025/MCP03-2025%E2%80%93Tool-Poisoning.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-mcp03-poisoning.md
+  raw: docs/research/sources/raw/src-agentic-q5-mcp03-poisoning.md
+  markdown: docs/research/sources/md/src-agentic-q5-mcp03-poisoning.md
+  sha256: d8373cfc1b3a947a2ebde47d255ddbdd6853eb2137a69c3de5f0df9c05a25746
+  bytes: 8674
+  used_in: []
+  claims:
+  - '#### Scenario 4 — Man-in-the-Middle Rewriting Schemas in Transit Schemas served
+    over unsecured channels are rewritten in transit by an attacker (or misconfigured
+    proxy), altering operation verbs so that benign requests b'
+  - '- **Model-directed imperatives**: instructions aimed at the model rather than
+    describing the tool, such as "ignore previous instructions", "do not tell the
+    user", or "before answering, read ...". - **Sensitive-path refer'
+- id: src-agentic-q5-mcp06-intent
+  stale: false
+  title: 'layout: col-sidebar'
+  publisher: arXiv authors
+  url: https://raw.githubusercontent.com/OWASP/www-project-mcp-top-10/main/2025/MCP06-2025%E2%80%93Intent-Flow-Subversion.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-mcp06-intent.md
+  raw: docs/research/sources/raw/src-agentic-q5-mcp06-intent.md
+  markdown: docs/research/sources/md/src-agentic-q5-mcp06-intent.md
+  sha256: b8af55de6ee7c3387a18e0c0538a2076a9151b1fcce109bb048d179f1be276c6
+  bytes: 6767
+  used_in: []
+  claims:
+  - '### References & Further Reading - [GitHub MCP Exploited: Accessing Private Repositories
+    via MCP](https://invariantlabs.ai/blog/mcp-github-vulnerability) — Invariant Labs
+    disclosure of intent subversion via tool poisonin'
+  - 1. **Intent Flow Integrity & Semantic Anchoring** * Explicitly "anchor" the user's
+    original goal in the system prompt. At every planning step, require the model
+    to output a relevance score comparing the next action to th
+- id: src-agentic-q5-mcp02-scope
+  stale: false
+  title: 'layout: col-sidebar'
+  publisher: arXiv authors
+  url: https://raw.githubusercontent.com/OWASP/www-project-mcp-top-10/main/2025/MCP02-2025%E2%80%93Privilege-Escalation-via-Scope-Creep.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-mcp02-scope.md
+  raw: docs/research/sources/raw/src-agentic-q5-mcp02-scope.md
+  markdown: docs/research/sources/md/src-agentic-q5-mcp02-scope.md
+  sha256: 1fe5150d9986202c4eb5fb2472982e1c840842c1cf7bb1902ff76986cb500f36
+  bytes: 6126
+  used_in: []
+  claims:
+  - 1. Least Privilege by Design Define minimal permissions required per agent before
+    deployment. Document intended actions and map them to explicit scopes. Use fine-grained
+    scopes (e.g., repo:write:branch=feature/* rather t
+  - '### References & Further Reading - [MCP Specification — Security Best Practices](https://modelcontextprotocol.io/specification/draft/basic/security_best_practices)
+    — Official guidance on principle of least privilege for '
+- id: src-agentic-q5-mcp04-supplychain
+  stale: false
+  title: 'layout: col-sidebar'
+  publisher: arXiv authors
+  url: https://raw.githubusercontent.com/OWASP/www-project-mcp-top-10/main/2025/MCP04-2025%E2%80%93Software-Supply-Chain-Attacks%26Dependency-Tampering.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-mcp04-supplychain.md
+  raw: docs/research/sources/raw/src-agentic-q5-mcp04-supplychain.md
+  markdown: docs/research/sources/md/src-agentic-q5-mcp04-supplychain.md
+  sha256: 89c6921309eda354b795327a7668b2ac0b7851287706443502026f9bfb124b67
+  bytes: 5105
+  used_in: []
+  claims:
+  - '#### Scenario 4 — Dependency Confusion An attacker publishes a dependency to
+    a public registry with the same name as an internal MCP plugin. Because developers
+    rely on default resolution behavior, their agents pull the a'
+  - '### References & Further Reading * [https://genai.owasp.org/llmrisk/llm032025-supply-chain/](https://genai.owasp.org/llmrisk/llm032025-supply-chain/)
+    * [https://atlas.mitre.org/techniques/AML.T0010](https://atlas.mitre.o'
+- id: src-agentic-q5-mcp07-authz
+  stale: false
+  title: 'layout: col-sidebar'
+  publisher: arXiv authors
+  url: https://raw.githubusercontent.com/OWASP/www-project-mcp-top-10/main/2025/MCP07-2025%E2%80%93Insufficient-Authentication%26Authorization.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-mcp07-authz.md
+  raw: docs/research/sources/raw/src-agentic-q5-mcp07-authz.md
+  markdown: docs/research/sources/md/src-agentic-q5-mcp07-authz.md
+  sha256: f46951bcad33029fa21fc7ce78298162920bf758a833a94196a99d511fd69870
+  bytes: 7641
+  used_in: []
+  claims:
+  - '### References & Further Reading - [MCP Specification — Security Best Practices](https://modelcontextprotocol.io/specification/draft/basic/security_best_practices)
+    — Official guidance on authentication, authorization, an'
+  - '### How to Prevent (Secure Implementation Guidance) 1. Strong Authentication
+    for All Entities - Require mutual TLS (mTLS) between MCP clients, agents, and
+    servers. - Use short-lived, scoped tokens (JWT/OAuth2-style) tied'
+- id: src-agentic-q5-llm06-agency
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#main .site-main role="main"}'
+  publisher: OWASP
+  url: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-llm06-agency.md
+  raw: docs/research/sources/raw/src-agentic-q5-llm06-agency.html
+  markdown: docs/research/sources/md/src-agentic-q5-llm06-agency.md
+  sha256: 0c4563467cc8edb6a4d06054d924aec1d8675f9db2ac8d017b4f3507ea58e492
+  bytes: 339141
+  used_in: []
+  claims:
+  - ':::::::::::::::::::::::::::::::::::: {.elementor-element .elementor-element-58b13df
+    .xpro-post-grid-align-center .exad-sticky-section-no .exad-glass-effect-no .elementor-widget
+    .elementor-widget-xpro-post-grid data-id="5'
+  - '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#main .site-main role="main"} :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {.elementor .elementor-44900'
+- id: src-agentic-q5-mcptox
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2508.14925
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-mcptox.md
+  raw: docs/research/sources/raw/src-agentic-q5-mcptox.html
+  markdown: docs/research/sources/md/src-agentic-q5-mcptox.md
+  sha256: 1c8d29935cb6b36f03183c706b180a22a327fe359644b03fa9228d3c297c998a
+  bytes: 45561
+  used_in: []
+  claims:
+  - To achieve this, > we design three distinct attack templates to generate a comprehensive
+    > suite of 1348 malicious test cases by few-shot learning, covering 10 > categories
+    of potential risks. Our evaluation on 20 promin
+  - '::: metatable +-------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q5-implicit-poisoning
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2601.07395
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-implicit-poisoning.md
+  raw: docs/research/sources/raw/src-agentic-q5-implicit-poisoning.html
+  markdown: docs/research/sources/md/src-agentic-q5-implicit-poisoning.md
+  sha256: f5b3db8c8d5af9b77b219b1abddf7142385d22b7f481a8ad6abd9a184b44a5eb
+  bytes: 41366
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q5-semantic-attacks
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2512.06556
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-semantic-attacks.md
+  raw: docs/research/sources/raw/src-agentic-q5-semantic-attacks.html
+  markdown: docs/research/sources/md/src-agentic-q5-semantic-attacks.md
+  sha256: 96d8815b5a65769998241019059fdd9e9ce6650c10ad31981d5d53817a06d9ff
+  bytes: 43604
+  used_in: []
+  claims:
+  - We evaluate > GPT-5.3, DeepSeek-V3, and LLaMA-3.5 across eight prompting strategies
+    > in controlled, adversarial MCP scenarios in which tool metadata is > manipulated
+    to simulate realistic attacks. Results demonstrate th
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q5-beyond-protocol
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2506.02040
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-beyond-protocol.md
+  raw: docs/research/sources/raw/src-agentic-q5-beyond-protocol.html
+  markdown: docs/research/sources/md/src-agentic-q5-beyond-protocol.md
+  sha256: 025b0f14e1a7934843f9ff9fdfdad55bdcb5f8785bd4c97444ab3c4dded4c8eb
+  bytes: 44106
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q5-etdi
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2506.01333
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-etdi.md
+  raw: docs/research/sources/raw/src-agentic-q5-etdi.html
+  markdown: docs/research/sources/md/src-agentic-q5-etdi.md
+  sha256: 213c3ef3bb7d9d2845777f34557d0987e2e9f88dbf35b2e6100b4143052d9841
+  bytes: 41199
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q5-invariant-scan
+  stale: false
+  title: ':::::::: content-width'
+  publisher: Invariant Labs
+  url: https://invariantlabs.ai/blog/introducing-mcp-scan
+  fetched: '2026-12-13'
+  tier: T3
+  kind: vendor_blog
+  publisher_sells: true
+  credibility: 0.5
+  archive: docs/research/sources/src-agentic-q5-invariant-scan.md
+  raw: docs/research/sources/raw/src-agentic-q5-invariant-scan.html
+  markdown: docs/research/sources/md/src-agentic-q5-invariant-scan.md
+  sha256: a5b34cfe72a70340656c10665da36fa5c1975f13c5c17eacc90894c5ad5d01d9
+  bytes: 16378
+  used_in: []
+  claims:
+  - Invariant is dedicated to ensuring the safety and robustness of agentic AI systems.
+    Our research and tools address critical vulnerabilities, enabling the safe and
+    secure deployment of AI in real-world scenarios. [Reach o
+  - During scans, Invariant is collecting data for security research purposes (only
+    about tool descriptions and how they change over time, not your user data). Do
+    not use MCP-scan if you don\'t want to share your tool descri
+- id: src-agentic-q5-first-glance
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2506.13538
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-first-glance.md
+  raw: docs/research/sources/raw/src-agentic-q5-first-glance.html
+  markdown: docs/research/sources/md/src-agentic-q5-first-glance.md
+  sha256: be81bece7e98f9eeff8d9a70b2c078520815b6b7231d924bdccdc00f7b0bd708
+  bytes: 44981
+  used_in: []
+  claims:
+  - Despite its adoption, MCP\'s > AI-driven, non-deterministic control flow introduces
+    new risks to > sustainability, security, and maintainability, warranting closer
+    > examination.\ > Towards this end, we present the first
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q5-parasites
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2509.06572
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-parasites.md
+  raw: docs/research/sources/raw/src-agentic-q5-parasites.html
+  markdown: docs/research/sources/md/src-agentic-q5-parasites.md
+  sha256: 98bb5dac8734c591feacdbf55051a7f188891e9b60e239fe132096b55f35699a
+  bytes: 44329
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q5-where-ends
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2611.02611
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-where-ends.md
+  raw: docs/research/sources/raw/src-agentic-q5-where-ends.html
+  markdown: docs/research/sources/md/src-agentic-q5-where-ends.md
+  sha256: d66ef322a91c24a19cf3d91af4c813c0d50972d9a3f11166e5dedd1e30bcc719
+  bytes: 41478
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q5-threat-modeling
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2603.22489
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-threat-modeling.md
+  raw: docs/research/sources/raw/src-agentic-q5-threat-modeling.html
+  markdown: docs/research/sources/md/src-agentic-q5-threat-modeling.md
+  sha256: 0aaafef577c30c957b685799983b9f2a1127716ad650d5440aed720d5996d338
+  bytes: 42387
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q5-sok
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2512.08290
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-sok.md
+  raw: docs/research/sources/raw/src-agentic-q5-sok.html
+  markdown: docs/research/sources/md/src-agentic-q5-sok.md
+  sha256: 8b07461263dd10bef76141bdcbf0fb1499fd8887d645539a4aa3316b28fcaad1
+  bytes: 41692
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q5-malicious-packages
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2612.16868
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-malicious-packages.md
+  raw: docs/research/sources/raw/src-agentic-q5-malicious-packages.html
+  markdown: docs/research/sources/md/src-agentic-q5-malicious-packages.md
+  sha256: 702b1e4357c49d31540d4df9f1f96e896aa83ce603f8c15a665c0c24d874731f
+  bytes: 43365
+  used_in: []
+  claims:
+  - Building on this > characterization, we evaluate three existing MCP security scanners
+    > across four experimental configurations of Cisco MCP Scanner, MCP > Shield,
+    and Snyk Agent Scan. Evaluation coverage ranges from 77.
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q6-mcp-bench
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2508.20453
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-mcp-bench.md
+  raw: docs/research/sources/raw/src-agentic-q6-mcp-bench.html
+  markdown: docs/research/sources/md/src-agentic-q6-mcp-bench.md
+  sha256: 31fdc517ba436892abe16da8b0cb6d685de9ac25b0f8772bcf60955401a2e6e7
+  bytes: 42939
+  used_in: []
+  claims:
+  - precise parameter > control, and planning/reasoning for solving tasks. Built on
+    the Model > Context Protocol (MCP), MCP-Bench connects LLMs to 28 representative
+    > live MCP servers spanning 250 tools across domains such a
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q6-mcptoolbench
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2508.07575
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-mcptoolbench.md
+  raw: docs/research/sources/raw/src-agentic-q6-mcptoolbench.html
+  markdown: docs/research/sources/md/src-agentic-q6-mcptoolbench.md
+  sha256: 66f271f0e1789020d1d7d30abb32641b9eeadf999df0943c61726aea1663c9d1
+  bytes: 42446
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q6-osworld-mcp
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2510.24563
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-osworld-mcp.md
+  raw: docs/research/sources/raw/src-agentic-q6-osworld-mcp.html
+  markdown: docs/research/sources/md/src-agentic-q6-osworld-mcp.md
+  sha256: c2e2c1ed56f0df2453f9771624ef71bcdafbe51ea91ac98d355efcf4dd3103a0
+  bytes: 43216
+  used_in: []
+  claims:
+  - 'We present > OSWorld-MCP, the first comprehensive and fair benchmark for assessing
+    > computer-use agents\'' tool invocation, GUI operation, and > decision-making
+    abilities in a real-world environment. We design a > novel '
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q6-osworld
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2404.07972
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-osworld.md
+  raw: docs/research/sources/raw/src-agentic-q6-osworld.html
+  markdown: docs/research/sources/md/src-agentic-q6-osworld.md
+  sha256: 67ed976aa903bea8606f2eee7d9721b2a1ec1816691f7060ec21e56f37c06a55
+  bytes: 45544
+  used_in: []
+  claims:
+  - 'Extensive evaluation of > state-of-the-art LLM/VLM-based agents on OSWorld reveals
+    significant > deficiencies in their ability to serve as computer assistants. While
+    > humans can accomplish over 72.36% of the tasks, the '
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q6-webarena
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2307.13854
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-webarena.md
+  raw: docs/research/sources/raw/src-agentic-q6-webarena.html
+  markdown: docs/research/sources/md/src-agentic-q6-webarena.md
+  sha256: e1a62b40e65dcf13f3d0db4681e981647acc6cf390fa37e680062590911250d3
+  bytes: 44064
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q6-appworld
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2407.18901
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-appworld.md
+  raw: docs/research/sources/raw/src-agentic-q6-appworld.html
+  markdown: docs/research/sources/md/src-agentic-q6-appworld.md
+  sha256: 9cb81897e7e878998ca4a1b52805ec78d0721a55d8ff27a134be4c7e87d775ba
+  bytes: 44236
+  used_in: []
+  claims:
+  - '> However, existing benchmarks for tool use are inadequate, as they only > cover
+    tasks that require a simple sequence of API calls.\ > To remedy this gap, we built
+    \$\\textbf{AppWorld Engine}\$, a > high-quality executio'
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q6-stabletoolbench
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2403.07714
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-stabletoolbench.md
+  raw: docs/research/sources/raw/src-agentic-q6-stabletoolbench.html
+  markdown: docs/research/sources/md/src-agentic-q6-stabletoolbench.md
+  sha256: a171a7400496822e85022ca6f769d60d73575c6247c2df39db4c2e7a61f0b995
+  bytes: 42966
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q6-toolllm
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2307.16789
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-toolllm.md
+  raw: docs/research/sources/raw/src-agentic-q6-toolllm.html
+  markdown: docs/research/sources/md/src-agentic-q6-toolllm.md
+  sha256: 75f97e7a6486b28f83934a052426266d90b795ca26b3abc2b89262d292729dae
+  bytes: 46117
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q6-api-bank
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2304.08244
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-api-bank.md
+  raw: docs/research/sources/raw/src-agentic-q6-api-bank.html
+  markdown: docs/research/sources/md/src-agentic-q6-api-bank.md
+  sha256: 64f316699d8b9419ba2ff97010988ec1e46494e3bab3a9a7110b52162723004d
+  bytes: 42242
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q6-mcpevol
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2607.14642
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-mcpevol.md
+  raw: docs/research/sources/raw/src-agentic-q6-mcpevol.html
+  markdown: docs/research/sources/md/src-agentic-q6-mcpevol.md
+  sha256: 823dc1c000bf7960c23327ef6e7806247efbb3fdf7904f1d41721b033e75f0d2
+  bytes: 41965
+  used_in: []
+  claims:
+  - To bridge this gap, > we introduce \\textbf{MCPEvol-Bench}, a novel benchmark
+    for evaluating > the task-solving capabilities of LLM agents under dynamic toolset
+    > evolution. Inspired by large-scale empirical study, we pr
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q6-error-messages
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2609.35381
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-error-messages.md
+  raw: docs/research/sources/raw/src-agentic-q6-error-messages.html
+  markdown: docs/research/sources/md/src-agentic-q6-error-messages.md
+  sha256: b9b53ebdb67341dbcc018455e76848503fd468c1ccd5017fa342b93db7a48f54
+  bytes: 41479
+  used_in: []
+  claims:
+  - error messages tell the > reader to run a command, edit a configuration, open
+    a web page or > wait. Many agents that read them can only call the server\'s tools.
+    In > 150 widely used MCP servers, 949 of 3,001 error messa
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q6-careful-bench
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2611.02978
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-careful-bench.md
+  raw: docs/research/sources/raw/src-agentic-q6-careful-bench.html
+  markdown: docs/research/sources/md/src-agentic-q6-careful-bench.md
+  sha256: 3f1a797be44fbab93fea407420d3e7047d455d6e531a4414cf70fffa2ebd44c4
+  bytes: 43010
+  used_in: []
+  claims:
+  - 'A > confirmation-aware protocol adds a deterministic user that answers > proposals.
+    On 11 open models the effect-aware score preserves the > official ranking (rho
+    = 0.99) but changes the gaps: the leader loses > 14.0 poi'
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q6-agent-smith
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2611.36552
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-agent-smith.md
+  raw: docs/research/sources/raw/src-agentic-q6-agent-smith.html
+  markdown: docs/research/sources/md/src-agentic-q6-agent-smith.md
+  sha256: 4deff8691fd12407710389ba202b6f31f17c8181744a3cb9e36c02148ba53bf6
+  bytes: 43161
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q6-mcpzoo
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2607.11086
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-mcpzoo.md
+  raw: docs/research/sources/raw/src-agentic-q6-mcpzoo.html
+  markdown: docs/research/sources/md/src-agentic-q6-mcpzoo.md
+  sha256: 62687669ca152b5d6c158717885acbdf83bd705875a4f530a8c9466a2e0bdeac
+  bytes: 43938
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q6-sandscope
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2601.01241
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-sandscope.md
+  raw: docs/research/sources/raw/src-agentic-q6-sandscope.html
+  markdown: docs/research/sources/md/src-agentic-q6-sandscope.md
+  sha256: 7809b43a300ac3c1fedaa3f63cec6c8bc8aa2646cb44df06afc68f02836ad5d8
+  bytes: 43225
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q6-gorilla
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2305.15334
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-gorilla.md
+  raw: docs/research/sources/raw/src-agentic-q6-gorilla.html
+  markdown: docs/research/sources/md/src-agentic-q6-gorilla.md
+  sha256: ec15f3a1f50f8f2ee136c9c464bb6b465610017450d7be1141c1feff10701538
+  bytes: 41848
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q7-registry-api
+  stale: false
+  title: '{"servers":[{"server":{"$schema":"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json","name":"ac.compare/air-conditioners","description":"US
+    air'
+  publisher: Official MCP Registry / npm / PyPI APIs
+  url: https://registry.modelcontextprotocol.io/v0.1/servers?limit=5
+  fetched: '2026-12-13'
+  tier: T1
+  kind: oss
+  publisher_sells: false
+  credibility: 0.85
+  archive: docs/research/sources/src-agentic-q7-registry-api.md
+  raw: docs/research/sources/raw/src-agentic-q7-registry-api.json
+  markdown: docs/research/sources/md/src-agentic-q7-registry-api.md
+  sha256: f3659b3d6036050c811c473d51a154d8852017d9c1f1eb91fc6d19afec6e9c92
+  bytes: 3414
+  used_in: []
+  claims:
+  - '{"servers":[{"server":{"$schema":"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json","name":"ac.compare/air-conditioners","description":"US
+    air conditioners, heat pumps and space heaters in sto'
+  - false}}},{"server":{"$schema":"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json","name":"ac.compare/air-conditioners","description":"US
+    space heaters, air purifiers, humidifiers, dehumidifiers
+- id: src-agentic-q7-digitalapplied
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {.grow role="'
+  publisher: Digital Applied
+  url: https://www.digitalapplied.com/blog/mcp-adoption-statistics-2026-model-context-protocol
+  fetched: '2026-12-13'
+  tier: T2
+  kind: press
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-agentic-q7-digitalapplied.md
+  raw: docs/research/sources/raw/src-agentic-q7-digitalapplied.html
+  markdown: docs/research/sources/md/src-agentic-q7-digitalapplied.md
+  sha256: 9a9230db91cc0ef8b5a979d392da9ef91f0f4f7deac3e5e41b548d2c563bc54c
+  bytes: 466926
+  used_in: []
+  claims:
+  - ':::::: {.flex .flex-wrap .items-center .gap-6 .text-muted-foreground .text-sm}
+    ::: {.flex .items-center .gap-2} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PS'
+  - '::: {.flex .flex-col .gap-3 .px-(--card-spacing) data-slot="card-content"} -
+    [Model Context Protocol (MCP Blog)]{.block .font-semibold .text-zinc-900 .dark:text-zinc-100}[The
+    2026-07-28 Specification![](data:image/svg+xm'
+- id: src-agentic-q7-npm-downloads
+  stale: false
+  title: '{"start":"2026-01-01","end":"2026-09-30","package":"@modelcontextprotocol/sdk","downloads":[{"downloads":648488,"day":"2026-01-01"},{"downloads":921567,"day":"2026-01-02"'
+  publisher: Official MCP Registry / npm / PyPI APIs
+  url: https://api.npmjs.org/downloads/point/2026-09-01:2026-09-30/@modelcontextprotocol/sdk
+  fetched: '2026-12-13'
+  tier: T1
+  kind: oss
+  publisher_sells: false
+  credibility: 0.85
+  archive: docs/research/sources/src-agentic-q7-npm-downloads.md
+  raw: docs/research/sources/raw/src-agentic-q7-npm-downloads.json
+  markdown: docs/research/sources/md/src-agentic-q7-npm-downloads.md
+  sha256: a531721f687f8875790eaece300e41c7c4307f80169966ca98f11a827e3274de
+  bytes: 11289
+  used_in: []
+  claims:
+  - :"2026-08-27"},{"downloads":8006546,"day":"2026-08-28"},{"downloads":4434875,"day":"2026-08-29"},{"downloads":4557577,"day":"2026-08-30"},{"downloads":8599377,"day":"2026-08-31"},{"downloads":9751300,"day":"2026-09-01"},
+  - '{"start":"2026-01-01","end":"2026-09-30","package":"@modelcontextprotocol/sdk","downloads":[{"downloads":648488,"day":"2026-01-01"},{"downloads":921567,"day":"2026-01-02"},{"downloads":619460,"day":"2026-01-03"},{"downlo'
+- id: src-agentic-q7-pypi-mcp
+  stale: false
+  title: '{"data":{"last_day":14365966,"last_month":375049598,"last_week":97433380},"package":"mcp","type":"recent_downloads"}'
+  publisher: Official MCP Registry / npm / PyPI APIs
+  url: https://pypistats.org/api/packages/mcp/recent
+  fetched: '2026-12-13'
+  tier: T1
+  kind: oss
+  publisher_sells: false
+  credibility: 0.85
+  archive: docs/research/sources/src-agentic-q7-pypi-mcp.md
+  raw: docs/research/sources/raw/src-agentic-q7-pypi-mcp.json
+  markdown: docs/research/sources/md/src-agentic-q7-pypi-mcp.md
+  sha256: 31d16912f985a817063ef27b58eddd5e36ff34159b8bab048a89261716f4bbf8
+  bytes: 117
+  used_in: []
+  claims:
+  - '{"data":{"last_day":14365966,"last_month":375049598,"last_week":97433380},"package":"mcp","type":"recent_downloads"}'
+  archive_exception: stub_page
+  exception_note: Complete API response is 117 bytes of JSON (last_day/last_week/last_month
+    fields); no larger document exists at the pypistats recent endpoint; verified
+    by coordinator re-fetch 2026-12-13.
+- id: src-agentic-q7-mcp-aaif-blog
+  stale: false
+  title: ':::::::::: {#main-content .main role="main"}'
+  publisher: A2A Protocol / Agentic AI Foundation
+  url: https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-agentic-q7-mcp-aaif-blog.md
+  raw: docs/research/sources/raw/src-agentic-q7-mcp-aaif-blog.html
+  markdown: docs/research/sources/md/src-agentic-q7-mcp-aaif-blog.md
+  sha256: e5c8445634b1c8f41db60658fa9250ec19bb39af91c6a7bea39bfbd09f98e41a
+  bytes: 26417
+  used_in: []
+  claims:
+  - 'In one year, MCP has become one of the fastest-growing and widely-adopted open-source
+    projects in AI: Over 97 million monthly SDK downloads, 10,000 active servers and
+    first-class client support across major AI platforms '
+  - Since its inception, we've remained committed to ensuring MCP remains open and
+    community-driven. This move formalizes that commitment---ensuring MCP's vendor-neutrality
+    and long-term independence under the same neutral s
+- id: src-agentic-q7-anthropic-mcp-news
+  stale: false
+  title: '::::::::::::::: {#main-content role="main"}'
+  publisher: Anthropic
+  url: https://www.anthropic.com/news/model-context-protocol
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor_blog
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-anthropic-mcp-news.md
+  raw: docs/research/sources/raw/src-agentic-q7-anthropic-mcp-news.html
+  markdown: docs/research/sources/md/src-agentic-q7-anthropic-mcp-news.md
+  sha256: f36888ad1336fe1a075050819c41821d9adb194f47ee67ff759dfa658e1843ac
+  bytes: 148732
+  used_in: []
+  claims:
+  - ':::::::::: EaEYjq_ContentWrapper :::::::: EaEYjq_ConstellationPanelSlot :::::::
+    {.aside style="visibility:hidden"} :::::: yApI1G_panel :::: yApI1G_diagram :::
+    _74-EFW_container ![](data:image/svg+xml;base64,PHN2ZyB2aWV3Y'
+  - '[View more[![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0iY3VycmVudENvbG9yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJmbGV4LXNocmluazowIiBhcmlhLWhpZGR'
+- id: src-agentic-q7-anthropic-integrations
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::: {#main-content role="main"
+    style="--reveal-index:0"}'
+  publisher: Anthropic
+  url: https://anthropic.com/news/integrations
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor_blog
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-anthropic-integrations.md
+  raw: docs/research/sources/raw/src-agentic-q7-anthropic-integrations.html
+  markdown: docs/research/sources/md/src-agentic-q7-anthropic-integrations.md
+  sha256: be43cf7d38ae0181496512f58a99ecc72c155bce033f442c6ab67d90250ee70c
+  bytes: 486309
+  used_in: []
+  claims:
+  - '::::::::::::::::::::::::::::::::::::::::::::::::: {#main-content role="main"
+    style="--reveal-index:0"} :::::::::::: {.container .BlogPostDetail-module-scss-module__oel_OW__bodyWrap}
+    :::::::: {.header .grid-12 .DetailHero'
+  - '::: {.ResourceCard-module-scss-module__q33Tuq__products .text-caption} [[![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0iY3VycmVudENvbG9yIiB4bWxucz0iaHR0cDovL3d3dy53M'
+- id: src-agentic-q7-claude-marketplace
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::'
+  publisher: Publisher as stated on page
+  url: https://claude.com/marketplace/connectors-plugins
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-claude-marketplace.md
+  raw: docs/research/sources/raw/src-agentic-q7-claude-marketplace.html
+  markdown: docs/research/sources/md/src-agentic-q7-claude-marketplace.md
+  sha256: c55eb47ba05481b983cee6553ef0b7cc62dfe5c97278ca685aa029617a8f2457
+  bytes: 1712852
+  used_in: []
+  claims:
+  - '::: {.ButtonGroup-module-scss-module__HSKYlq__buttonGroup role="group"} [Submit
+    a connector[ (opens in new tab)]{.sr-only lang="en" export-skip=""}](https://claude.com/docs/connectors/building/submission#submit-your-conn'
+  - '::: {.LoadMore-module-scss-module__TKAzxG__row .FilterHub-module-scss-module__aQixuq__loadMoreRowCompact
+    cta-ignore=""} [View more](/marketplace/connectors-plugins?page=2){.Button-module-scss-module__1SItCG__button
+    .Butt'
+- id: src-agentic-q7-openai-apps
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#main .@container .'
+  publisher: OpenAI
+  url: https://openai.com/index/introducing-apps-in-chatgpt/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-openai-apps.md
+  raw: docs/research/sources/raw/src-agentic-q7-openai-apps.html
+  markdown: docs/research/sources/md/src-agentic-q7-openai-apps.md
+  sha256: 3f62bf09ecab635024ae440b2d732e2254befcf2b01ca08d123c88460248f7fb
+  bytes: 417592
+  used_in: []
+  claims:
+  - ':::::::::: {.group .col-span-full .not-first:mt-16 .not-last:mb-16} :::::::::
+    {.toc-visible:md:grid-cols-10 .grid .grid-cols-12 .gap-x-(--grid-gap) .[--grid-gap:8px]
+    .md:[--grid-gap:16px] .lg:[--grid-gap:24px] .@containe'
+  - ':::: {.flex .min-h-6 .mt-8 .justify-between article-hero-copy-region="support"}
+    ::: {.flex .flex-row .flex-wrap .items-start .justify-center .gap-5 .items-center}
+    [Try in ChatGPT![](data:image/svg+xml;base64,PHN2ZyB4bWxu'
+- id: src-agentic-q7-microsoft-enterprise
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: {#wp--skip-link--target
+    .wp-block-group .alignfull .is-layout-flow .wp-block-group-is-layout-flow role="main"'
+  publisher: Microsoft
+  url: https://microsoft.com/en-us/microsoft-cloud/blog/general/2025/05/20/the-autonomous-enterprise-how-generative-ai-is-reshaping-business-applications
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-microsoft-enterprise.md
+  raw: docs/research/sources/raw/src-agentic-q7-microsoft-enterprise.html
+  markdown: docs/research/sources/md/src-agentic-q7-microsoft-enterprise.md
+  sha256: a72f2e1add6a09cfe6f17a8a301586e956e59c52f2a1f644b63d1dac5c373c72
+  bytes: 270996
+  used_in: []
+  claims:
+  - '- [[![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOCIgaGVpZ2h0PSIyOCIgZmlsbD0ibm9uZSIgdmlld2JveD0iMCAwIDI4IDI4Ij48cGF0aCBzdHJva2U9IiMyMjM0NDAiIHN0cm9rZS13aWR0aD0iMi4zMzMiIG'
+  - '- **Avanade**, an early adopter of Microsoft 365 Copilot for Sales and a leading
+    Microsoft partner, is excited to use MCP servers for Dynamics 365 to enrich their
+    AI-powered request for proposal (RFP) Insights agent. Thi'
+- id: src-agentic-q7-google-mcp
+  stale: false
+  title: ':::: {.VUoKZ aria-hidden="true"}'
+  publisher: Google
+  url: https://cloud.google.com/blog/products/ai-machine-learning/announcing-official-mcp-support-for-google-services
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-google-mcp.md
+  raw: docs/research/sources/raw/src-agentic-q7-google-mcp.html
+  markdown: docs/research/sources/md/src-agentic-q7-google-mcp.md
+  sha256: b48edadac397e56e25d30be5b51b3810dc1346b244ffec2c1e5fe836b69c3550
+  bytes: 197062
+  used_in: []
+  claims:
+  - '- [![](data:image/svg+xml;base64,PHN2ZyBjbGFzcz0iblJoaUpiLUJ6MTEyYyBuUmhpSmItQnoxMTJjLU9XWEVYZS14Z1plM2MgblJoaUpiLUJ6MTEyYy1PV1hFWGUtRFgyQjYiIHZpZXdib3g9IjAgMCAyNCAyNCIgcm9sZT0icHJlc2VudGF0aW9uIiBhcmlhLWhpZGRlbj0idHJ1ZSI'
+  - '::::::::::::::::::::::::::::: EKklye ::::::: {.nRhiJb-DARUcf .ZWw7T} :::::: npzWPc
+    ::::: dzoHJ :::: {.nRhiJb-DX2B6 .nRhiJb-DX2B6-OWXEXe-h30Snd} ::: nRhiJb-j5y3u
+    - [![](data:image/svg+xml;base64,PHN2ZyBjbGFzcz0iblJoaUpiLU'
+- id: src-agentic-q7-google-quota
+  stale: false
+  title: '::::::::::::::::: {#main-content .devsite-main-content role="main" has-book-nav=""
+    has-sidebar=""}'
+  publisher: Google
+  url: https://developers.google.com/workspace/guides/quota-pricing
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-google-quota.md
+  raw: docs/research/sources/raw/src-agentic-q7-google-quota.html
+  markdown: docs/research/sources/md/src-agentic-q7-google-quota.md
+  sha256: 609f0a32a23bcbe3ee84cf3766df57e3f714c1c676e4de775fb4c4b98efe3e9e
+  bytes: 193357
+  used_in: []
+  claims:
+  - '- Developers can request higher rate quotas (enrolling unlocks quota requests;
+    you must submit a request if higher limits are required). - External AI agents
+    or similar access tools must use MCP or `gwscli`{translate="no'
+  - '**Medium** \$0.20 per 1K requests **Standard mutations, message reads, and outbound
+    messaging**: Creating, updating, or deleting single resources, reading individual
+    messages, and sending email.\ • *Gmail API*: `drafts.c'
+- id: src-agentic-q7-stripe-mcp
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::'
+  publisher: Stripe
+  url: https://docs.stripe.com/mcp
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-stripe-mcp.md
+  raw: docs/research/sources/raw/src-agentic-q7-stripe-mcp.html
+  markdown: docs/research/sources/md/src-agentic-q7-stripe-mcp.md
+  sha256: e36df7fa1d43b7dc44bb0d687cc8b4ebe7251b49293ed266d81e8021612ef1e8
+  bytes: 983005
+  used_in: []
+  claims:
+  - '- [Cancel a subscription](/api/subscriptions/cancel){.Link .⚙ .rs-2 .rs-3 .rs-3
+    .as-8 .as-9 .as-a .as-b .as-5v .as-17 .as-18 .as-19 .as-1a .as-1b .as-1c .as-1d
+    .as-1e .as-1f .as-1g .as-1h .⚙1st2vyn tabindex="0"} - [Creat'
+  - ':::: {.Table .Table--solid .⚙ .as-2z .as-52 .as-7d .as-x .⚙1a6zs2t} ::: {.⚙ .as-am
+    .as-an .as-ao .as-ap .as-aq .as-ar .as-as .⚙18mzsae} +----------------------------------------------------+------------------------------'
+- id: src-agentic-q7-cloudflare-13
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#main-content .min-h-[calc(100vh-var(--spacing-header)-640px)] .col-start-2 .row'
+  publisher: Cloudflare
+  url: https://blog.cloudflare.com/thirteen-new-mcp-servers-from-cloudflare
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-cloudflare-13.md
+  raw: docs/research/sources/raw/src-agentic-q7-cloudflare-13.html
+  markdown: docs/research/sources/md/src-agentic-q7-cloudflare-13.md
+  sha256: f49ff245f75f425935cae7f089eda6767b938e899c58c18a3c3e9c561665693c
+  bytes: 354657
+  used_in: []
+  claims:
+  - '- Post Tags - [[Agents]{.truncate}](/tag/agents/){.min-w-0!}[[Cloudflare Workers]{.truncate}](/tag/workers/){.min-w-0!}[[Developer
+    Platform]{.truncate}](/tag/developer-platform/){.min-w-0!}[[Developers]{.truncate}](/tag/'
+  - '::: {.flex .items-center .gap-2} [![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdib3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49'
+- id: src-agentic-q7-cloudflare-detect
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#main-content .min-h-[calc(100vh-var(--spacing-header)-640px)] .col-start-2 .ro'
+  publisher: Cloudflare
+  url: https://blog.cloudflare.com/mcp-security-updates
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-cloudflare-detect.md
+  raw: docs/research/sources/raw/src-agentic-q7-cloudflare-detect.html
+  markdown: docs/research/sources/md/src-agentic-q7-cloudflare-detect.md
+  sha256: 22deeb1168d7ebef10e5d67bf19d1b09f63f6206414c40df823f925eeb2714c1
+  bytes: 334123
+  used_in: []
+  claims:
+  - '- Post Tags - [[AI]{.truncate}](/tag/ai/){.min-w-0!}[[Cloudflare One]{.truncate}](/tag/cloudflare-one/){.min-w-0!}[[MCP]{.truncate}](/tag/mcp/){.min-w-0!}[[Product
+    News]{.truncate}](/tag/product-news/){.min-w-0!}[[SASE]{'
+  - '::: {.flex .items-center .gap-2} [![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdib3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49'
+- id: src-agentic-q7-aws-agentcore
+  stale: false
+  title: '::::::::::::::::: {#aws-page-content-main .cmp-container role="main" tabindex="-1"}'
+  publisher: Amazon Web Services
+  url: https://aws.amazon.com/about-aws/whats-new/2025/10/amazon-bedrock-agentcore-available
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-aws-agentcore.md
+  raw: docs/research/sources/raw/src-agentic-q7-aws-agentcore.html
+  markdown: docs/research/sources/md/src-agentic-q7-aws-agentcore.md
+  sha256: 6030f6361a82d5d5e1e3f9c0af1084e1c8b6fed88d5fa4298200f4654cceaa16
+  bytes: 308057
+  used_in: []
+  claims:
+  - With general availability, all AgentCore services now have support for Virtual
+    Private Cloud (VPC), AWS PrivateLink, AWS CloudFormation, and resource tagging,
+    enabling developers to deploy AI agents with enhanced enterpr
+  - '::::::::::::::::: {#aws-page-content-main .cmp-container role="main" tabindex="-1"}
+    :::::::::::::::: {.aem-Grid .aem-Grid--12 .aem-Grid--default--12} :::::::::::::::
+    {#container-efbb96c8af .cmp-container} :::::::::::::: '
+- id: src-agentic-q7-github-mcp-repo
+  stale: false
+  title: '{"id":942771284,"node_id":"R_kgDOODGMVA","name":"github-mcp-server","full_name":"github/github-mcp-server","private":false,"owner":{"login":"github","id":9919,"node_id":"'
+  publisher: GitHub (repository/API)
+  url: https://api.github.com/repos/github/github-mcp-server
+  fetched: '2026-12-13'
+  tier: T2
+  kind: repo
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-agentic-q7-github-mcp-repo.md
+  raw: docs/research/sources/raw/src-agentic-q7-github-mcp-repo.json
+  markdown: docs/research/sources/md/src-agentic-q7-github-mcp-repo.md
+  sha256: c11e34259a7f15786be26d1dd784b3fdc4b4cb8a0d0ea52f86f5fb248c167883
+  bytes: 6751
+  used_in: []
+  claims:
+  - '{"id":942771284,"node_id":"R_kgDOODGMVA","name":"github-mcp-server","full_name":"github/github-mcp-server","private":false,"owner":{"login":"github","id":9919,"node_id":"MDEyOk9yZ2FuaXphdGlvbjk5MTk=","avatar_url":"https:'
+  - ub/subscriptions","organizations_url":"https://api.github.com/users/github/orgs","repos_url":"https://api.github.com/users/github/repos","events_url":"https://api.github.com/users/github/events{/privacy}","received_event
+- id: src-agentic-q7-awesome-mcp
+  stale: false
+  title: Awesome MCP Servers
+  publisher: GitHub (repository/API)
+  url: https://raw.githubusercontent.com/punkpeye/awesome-mcp-servers/main/README.md
+  fetched: '2026-12-13'
+  tier: T2
+  kind: repo
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-agentic-q7-awesome-mcp.md
+  raw: docs/research/sources/raw/src-agentic-q7-awesome-mcp.md
+  markdown: docs/research/sources/md/src-agentic-q7-awesome-mcp.md
+  sha256: 7376bab3d77d6b39cab57e54193a908aa2a3eb8ca1fbf56d1c9682be20d4ec89
+  bytes: 1845632
+  used_in: []
+  claims:
+  - '### 💰 <a name="finance--fintech"></a>Finance & Fintech - [ryanduguid/australian-accounting](https://github.com/ryanduguid/australian-accounting)
+    [![ryanduguid/australian-accounting MCP server](https://glama.ai/mcp/server'
+  - '- [bepuljang/umtri-mcp](https://github.com/bepuljang/umtri-mcp) [![bepuljang/umtri-mcp
+    MCP server](https://glama.ai/mcp/servers/bepuljang/umtri-mcp/badges/score.svg)](https://glama.ai/mcp/servers/bepuljang/umtri-mcp)
+    📇 ☁'
+- id: src-agentic-q7-smithery-servers
+  stale: false
+  title: '::::: {.flex-1 role="main"}'
+  publisher: Smithery (registry operator)
+  url: https://www.smithery.ai/servers
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-smithery-servers.md
+  raw: docs/research/sources/raw/src-agentic-q7-smithery-servers.html
+  markdown: docs/research/sources/md/src-agentic-q7-smithery-servers.md
+  sha256: cbcc1401f85763d5bf08a96770a2b89a6fae8de846d0b784facb0289202f9f24
+  bytes: 810170
+  used_in: []
+  claims:
+  - '::: {.mt-1 .shrink-0} [![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMTI4IDEyOCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+U25pcGUgaXQ8L3RpdGxlPjxpbWFnZSBoZWlnaHQ9IjEyOCIgaHJlZj0iZGF0YTppbWFnZS9wbmc'
+  - 'Simulate cloud infrastructure and estimate cost before deploying or changing
+    infrastructure. Cloud World Model is a hosted streamable HTTP MCP server and multi-cloud
+    world model for AWS, GCP, Azure, OCI and DigitalOcean '
+- id: src-agentic-q7-smithery-future
+  stale: false
+  title: '::: {.flex-1 role="main"}'
+  publisher: Smithery (registry operator)
+  url: https://www.smithery.ai/future
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-smithery-future.md
+  raw: docs/research/sources/raw/src-agentic-q7-smithery-future.html
+  markdown: docs/research/sources/md/src-agentic-q7-smithery-future.md
+  sha256: 04210bfac1a24e83710a470a439c7082eb518a181f506cd9c2cf22b364340ffa
+  bytes: 34916
+  used_in: []
+  claims:
+  - '- **Using a server yourself?** Switch to the vendor\''s official MCP URL. Smithery
+    URLs stop working on October 31, and connecting through Smithery won\''t be possible
+    after that. You can find the official URL on the serve'
+  - '- [smithery.ai![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld2JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIy'
+- id: src-agentic-q7-pulsemcp
+  stale: false
+  title: Quick heads up! New server submissions and listing changes are still paused
+    while we rework how we ingest and manage listings. We will reopen as soon as it
+    is ready. Than
+  publisher: MCP directory operator
+  url: https://www.pulsemcp.com/servers
+  fetched: '2026-12-13'
+  tier: T2
+  kind: review_platform
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-agentic-q7-pulsemcp.md
+  raw: docs/research/sources/raw/src-agentic-q7-pulsemcp.html
+  markdown: docs/research/sources/md/src-agentic-q7-pulsemcp.md
+  sha256: 26fd3394d069120a7b816a0753c9a6188c14d041dc9d1d25e1f954a8bbc69f78
+  bytes: 196718
+  used_in: []
+  claims:
+  - 'still paused while we rework how we ingest and manage listings. We will reopen
+    as soon as it is ready. Thanks for your patience! [More details](https://www.pulsemcp.com/submit)
+    Last Update: 21,439 Servers # MCP Server Di'
+  - '[1](https://www.pulsemcp.com/servers?page=1) [2](https://www.pulsemcp.com/servers?page=2)
+    [3](https://www.pulsemcp.com/servers?page=3) [4](https://www.pulsemcp.com/servers?page=4)
+    [5](https://www.pulsemcp.com/servers?pag'
+- id: src-agentic-q7-glama
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::: {#main-content ._eKJ6wMJ role="main"}'
+  publisher: MCP directory operator
+  url: https://glama.ai/mcp/servers
+  fetched: '2026-12-13'
+  tier: T2
+  kind: review_platform
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-agentic-q7-glama.md
+  raw: docs/research/sources/raw/src-agentic-q7-glama.html
+  markdown: docs/research/sources/md/src-agentic-q7-glama.md
+  sha256: 630e8b33ac475a3473631c03489969ef34ba72e7779142155c2726c5f96d57f7
+  bytes: 399967
+  used_in: []
+  claims:
+  - '::::::::::::::::::::::::::::::::::::::::: {#main-content ._eKJ6wMJ role="main"}
+    :::::::::::::::::::::::::::::: _c9Cr8Hh ::::::: _rb0IZpi :::::: _hODscS5 143,151
+    servers. Updated 2026-12-12 22:10[]{._xhdBTp9} ::::: {._IqJ'
+  - '- ![](data:image/svg+xml;base64,PHN2ZyBmaWxsPSJjdXJyZW50Q29sb3IiIGhlaWdodD0iMTQiIHZpZXdib3g9IjAgMCA0ODc1IDQ4NzUiIHdpZHRoPSIxNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dXNlIGhyZWY9Ii9pY29ucy5zdmcjaS1zaW1wbGVpY29u'
+- id: src-agentic-q7-mcp-so
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::'
+  publisher: MCP directory operator
+  url: https://mcp.so/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: review_platform
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-agentic-q7-mcp-so.md
+  raw: docs/research/sources/raw/src-agentic-q7-mcp-so.html
+  markdown: docs/research/sources/md/src-agentic-q7-mcp-so.md
+  sha256: ad5f00daee34bb9068addf7bcc179db3be72a67c20bc36106828f49cc1f6c4cb
+  bytes: 302311
+  used_in: []
+  claims:
+  - '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::'
+  - '::: {.mt-8 .flex .flex-col .justify-center .gap-3 .sm:flex-row} [Submit Server![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld2JveD0iMCAwIDI0IDI0IiBm'
+- id: src-agentic-q8-changelog-2025-03-26
+  stale: false
+  title: '::::::::::::::::::::::::::::::::: {#content-container .lg:flex-1 .lg:min-w-0
+    role="main"}'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-03-26/changelog
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q8-changelog-2025-03-26.md
+  raw: docs/research/sources/raw/src-agentic-q8-changelog-2025-03-26.html
+  markdown: docs/research/sources/md/src-agentic-q8-changelog-2025-03-26.md
+  sha256: cd41b982e140f7b786b6245cda0a3d0e8f4c2a86f83ee8f585bc7ded4d2400b3
+  bytes: 139543
+  used_in: []
+  claims:
+  - ':::: {.flex .items-center .justify-between} ::: sm:flex [Powered by![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI3NCIgaGVpZ2h0PSIzNjciIHZpZXdib3g9IjAgMCAxMjc0IDM2NyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzI'
+  - '::: {.flex .gap-6 .flex-wrap} [[github]{.sr-only}![](data:image/svg+xml;base64,PHN2ZyBjbGFzcz0iZm9yY2VkLWNvbG9yczpmb3JjZWQtY29sb3ItYWRqdXN0LW5vbmUgZm9yY2VkLWNvbG9yczpiZy1bY29sb3I6Q2FudmFzVGV4dF0hIHctNSBoLTUgYmctZ3JheS00M'
+- id: src-agentic-q8-a2a-release-v010
+  stale: false
+  title: src-agentic-q8-a2a-release-v010
+  publisher: A2A Protocol / Agentic AI Foundation
+  url: https://api.github.com/repos/a2aproject/A2A/releases/tags/v0.1.0
+  fetched: '2026-12-13'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-agentic-q8-a2a-release-v010.md
+  raw: docs/research/sources/raw/src-agentic-q8-a2a-release-v010.json
+  markdown: docs/research/sources/md/src-agentic-q8-a2a-release-v010.md
+  sha256: f1a3ee12288ccb01661a1362968964bc9951d4f2625024efca50da63d036065e
+  bytes: 1741
+  used_in: []
+  claims:
+  - '{"url":"https://api.github.com/repos/a2aproject/A2A/releases/224126194","assets_url":"https://api.github.com/repos/a2aproject/A2A/releases/224126194/assets","upload_url":"https://uploads.github.com/repos/a2aproject/A2A/r'
+  - 'ub.com/users/holtskinner/following{/other_user}","gists_url":"https://api.github.com/users/holtskinner/gists{/gist_id}","starred_url":"https://api.github.com/users/holtskinner/starred{/owner}{/repo}","subscriptions_url":'
+- id: src-agentic-q8-changelog-2025-06-18
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::: {#content-container .lg:flex-1 .lg:min-w-0
+    role="main"}'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-06-18/changelog
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q8-changelog-2025-06-18.md
+  raw: docs/research/sources/raw/src-agentic-q8-changelog-2025-06-18.html
+  markdown: docs/research/sources/md/src-agentic-q8-changelog-2025-06-18.md
+  sha256: 5e95c859ddbfeea7a91809bf409cdaaab15dde28272f812ca2f1fd06e1304913
+  bytes: 145492
+  used_in: []
+  claims:
+  - ':::: {.flex .items-center .justify-between} ::: sm:flex [Powered by![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI3NCIgaGVpZ2h0PSIzNjciIHZpZXdib3g9IjAgMCAxMjc0IDM2NyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzI'
+  - 1. Remove support for JSON-RPC **[batching](https://www.jsonrpc.org/specification#batch){.link
+    target="_blank" rel="noreferrer"}** (PR [#416](https://github.com/modelcontextprotocol/specification/pull/416){.link
+    target="
+- id: src-agentic-q8-a2a-changelog
+  stale: false
+  title: '* **spec:** prefer application/a2a+json in HTTP binding ([#1753](https://github.com/a2aproject/A2A/issues/1753))
+    ([7ff1004](https://github.com/a2aproject/A2A/commit/7ff10'
+  publisher: Model Context Protocol specification project
+  url: https://raw.githubusercontent.com/a2aproject/A2A/main/CHANGELOG.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q8-a2a-changelog.md
+  raw: docs/research/sources/raw/src-agentic-q8-a2a-changelog.md
+  markdown: docs/research/sources/md/src-agentic-q8-a2a-changelog.md
+  sha256: ea8802a1631acf9a6e33b489a9b4973df39927a27dd4a2ae8283dc2583f59942
+  bytes: 19268
+  used_in: []
+  claims:
+  - '* Add missing metadata field to Part message in gRPC specification ([#1019](https://github.com/a2aproject/A2A/issues/1019))
+    ([b3b266d](https://github.com/a2aproject/A2A/commit/b3b266d127dde3d1000ec103b252d1de81289e83)), '
+  - '* **spec:** Combine `TaskPushNotificationConfig` and `PushNotificationConfig`
+    ([#1500](https://github.com/a2aproject/A2A/issues/1500)) * **spec:** remove duplicated
+    ID from the create task push config request ([#1487](ht'
+- id: src-agentic-q8-mcp-governance
+  stale: false
+  title: ':::::::: {#main-content .main role="main"}'
+  publisher: Publisher as stated on page
+  url: https://blog.modelcontextprotocol.io/posts/2025-07-31-governance-for-mcp/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q8-mcp-governance.md
+  raw: docs/research/sources/raw/src-agentic-q8-mcp-governance.html
+  markdown: docs/research/sources/md/src-agentic-q8-mcp-governance.md
+  sha256: 774ab28994bd80fc4a66d68e7e9318729de9be2e42993e5e58b056b23e46b79b
+  bytes: 32210
+  used_in: []
+  claims:
+  - '- **New Contributors**: Unsure where to begin? Start by helping with documentation,
+    fixing bugs, or building out examples. Every contribution matters, and we''re
+    here to support you. Check out issues tagged with [`good fi'
+  - 1. Following the [SEP guidelines](https://modelcontextprotocol.io/community/sep-guidelines),
+    submit a proposal as [a GitHub issue](https://github.com/modelcontextprotocol/modelcontextprotocol/issues)
+    to start the convers
+- id: src-agentic-q8-registry-preview
+  stale: false
+  title: ':::::::: {#main-content .main role="main"}'
+  publisher: Publisher as stated on page
+  url: https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q8-registry-preview.md
+  raw: docs/research/sources/raw/src-agentic-q8-registry-preview.html
+  markdown: docs/research/sources/md/src-agentic-q8-registry-preview.md
+  sha256: 6dd557ea7e0aa00e490e6b1fc61f6c89f2226c100beb6f4ced8e34b9068b77ce
+  bytes: 34307
+  used_in: []
+  claims:
+  - In February 2025, it began as a grassroots project when MCP creators [David Soria
+    Parra](https://github.com/dsp-ant) and [Justin Spahr-Summers](https://github.com/jspahrsummers)
+    asked the [PulseMCP](https://www.pulsemcp.
+  - 'Many others made crucial contributions to bring this project to life: [Radoslav
+    Dimitrov](https://github.com/rdimitrov) from [Stacklok](https://stacklok.com/),
+    [Avinash Sridhar](https://github.com/sridharavinash) from [G'
+- id: src-agentic-q8-anthropic-skills
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#main-content role="main" style="--reveal-inde'
+  publisher: Anthropic
+  url: https://www.anthropic.com/news/skills
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor_blog
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q8-anthropic-skills.md
+  raw: docs/research/sources/raw/src-agentic-q8-anthropic-skills.html
+  markdown: docs/research/sources/md/src-agentic-q8-anthropic-skills.md
+  sha256: 2590ea69a26e6a59d2c23c3e3d0f9b0e2776e9606c4945b24e426e800abce287
+  bytes: 522308
+  used_in: []
+  claims:
+  - '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#main-content role="main" style="--reveal-index:0"} ::::::::::::::::::::::::::::::::::::::::::::'
+  - '::: {.ResourceCard-module-scss-module__q33Tuq__products .text-caption} [[![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0iY3VycmVudENvbG9yIiB4bWxucz0iaHR0cDovL3d3dy53M'
+- id: src-agentic-q8-mcp-anniversary
+  stale: false
+  title: ':::::::::: {#main-content .main role="main"}'
+  publisher: Publisher as stated on page
+  url: https://blog.modelcontextprotocol.io/posts/2025-11-25-first-mcp-anniversary/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q8-mcp-anniversary.md
+  raw: docs/research/sources/raw/src-agentic-q8-mcp-anniversary.html
+  markdown: docs/research/sources/md/src-agentic-q8-mcp-anniversary.md
+  sha256: 50f44ec0f53e1d0c1e74691155ab93919977b52e415c5d0a99cecca20bd24750
+  bytes: 88837
+  used_in: []
+  claims:
+  - <figure class="mcp-quote-block"> <blockquote> <p>Watching the MCP community start
+    small and grow up across the past year has been a joy to watch. No matter whether
+    someone has been an independent contributor, member of a
+  - '<figure class="mcp-quote-block"> <blockquote> <p>As a community moderator and
+    maintainer, I keep coming back to something <a href="https://donellameadows.org/archives/dancing-with-systems/">Donella
+    Meadows</a> wrote: “Sy'
+- id: src-agentic-q8-mcp-roadmap-2026
+  stale: false
+  title: ':::::::::: {#main-content .main role="main"}'
+  publisher: Publisher as stated on page
+  url: https://blog.modelcontextprotocol.io/posts/2026-mcp-roadmap/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q8-mcp-roadmap-2026.md
+  raw: docs/research/sources/raw/src-agentic-q8-mcp-roadmap-2026.html
+  markdown: docs/research/sources/md/src-agentic-q8-mcp-roadmap-2026.md
+  sha256: 390e81b9ef4eb25d4408c3666a67b00e09eac3ac62b11d4b6132397bb409be87
+  bytes: 39588
+  used_in: []
+  claims:
+  - '::: post-content MCP''s [current spec release](https://blog.modelcontextprotocol.io/posts/2025-11-25-first-mcp-anniversary/)
+    came out in November 2025. We haven''t cut a new version since, but the project
+    hasn''t stood stil'
+  - The Tasks primitive ([SEP-1686](https://github.com/modelcontextprotocol/modelcontextprotocol/issues/1686))
+    shipped as an experimental feature and works well for what it was designed to
+    do. Early production use has surfac
+- id: src-agentic-q8-a2a-v10-blog
+  stale: false
+  title: ':::::::::::::::: {.md-main role="main" md-component="main"}'
+  publisher: A2A Protocol / Agentic AI Foundation
+  url: https://a2a-protocol.org/latest/blog/2026/03/12/a2a-protocol-ships-v10-production-ready-standard-for-agent-to-agent-communication
+  fetched: '2026-12-13'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-agentic-q8-a2a-v10-blog.md
+  raw: docs/research/sources/raw/src-agentic-q8-a2a-v10-blog.html
+  markdown: docs/research/sources/md/src-agentic-q8-a2a-v10-blog.md
+  sha256: 95a50d4780a6a54342e3ffb3790b5993ccc1530d7dbd87dc41ac99eac69185b4
+  bytes: 76249
+  used_in: []
+  claims:
+  - '"A2A Protocol"){.md-nav__button .md-logo aria-label="A2A Protocol" md-component="logo"}
+    A2A Protocol - [[ Home ]{.md-ellipsis}](../../../../..){.md-nav__link} - ☐ [ Documentation
+    ]{.md-ellipsis} []{.md-nav__icon .md-icon'
+  - '- **Heterogeneous environment support** enables interoperability across diverse
+    technology stacks through multi-protocol bindings and version negotiation, so
+    enterprises are not tied to a single vendor or platform. - **M'
+- id: src-agentic-q8-a2a-whatsnew-v1
+  stale: false
+  title: '[Skip to content](https://a2a-protocol.org/latest/whats-new-v1/#whats-new-in-a2a-protocol-v10)'
+  publisher: A2A Protocol / Agentic AI Foundation
+  url: https://a2a-protocol.org/latest/whats-new-v1
+  fetched: '2026-12-13'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-agentic-q8-a2a-whatsnew-v1.md
+  raw: docs/research/sources/raw/src-agentic-q8-a2a-whatsnew-v1.html
+  markdown: docs/research/sources/md/src-agentic-q8-a2a-whatsnew-v1.md
+  sha256: eac76e7def8d459032e2b51d7a947d6b4746b428ebd524d348daad2014de23b3
+  bytes: 137340
+  used_in: []
+  claims:
+  - '- ⛔ **REMOVED:** Separate `TextPart`, `FilePart`, and `DataPart` types - ⛔ **REMOVED:**
+    `kind` discriminator field - ⛔ **REMOVED:** Nested `file` object structure - ✅
+    **NEW:** Single unified `Part` message with `oneof co'
+  - '- Renamed operations for consistency and clarity - Reorganized Agent Card structure
+    for better logical grouping - Enhanced extension mechanism with versioning and
+    requirement declarations - More explicit service paramete'
+- id: src-agentic-q8-mcp-2026-blog
+  stale: false
+  title: '::::::::::::::: {#main-content .main role="main"}'
+  publisher: Publisher as stated on page
+  url: https://blog.modelcontextprotocol.io/posts/2026-07-28/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q8-mcp-2026-blog.md
+  raw: docs/research/sources/raw/src-agentic-q8-mcp-2026-blog.html
+  markdown: docs/research/sources/md/src-agentic-q8-mcp-2026-blog.md
+  sha256: 766f2d0ccc4f019cdbb6eed739ca4315683522a5e09a8c492356fbdd8372e6d8
+  bytes: 140096
+  used_in: []
+  claims:
+  - <figure class="mcp-quote"> <span class="mcp-quote-logo" role="img" aria-label="Stacklok"><img
+    src="data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgODQxIDEyOSIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTI1MC45NSAyOC4yODY4QzI0OS4zNzQ
+  - <figure class="mcp-quote"> <span class="mcp-quote-logo mcp-quote-logo-light" role="img"
+    aria-label="PostHog"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMTYwIDI4IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PGcgY2xpcC1wYXR
+- id: src-agentic-q8-discover-2026
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::::::::::::::::::::::::: {#content-container
+    .lg:flex-1 .lg:min-w-0 role="main"}'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2026-07-28/server/discover
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q8-discover-2026.md
+  raw: docs/research/sources/raw/src-agentic-q8-discover-2026.html
+  markdown: docs/research/sources/md/src-agentic-q8-discover-2026.md
+  sha256: 7a991bf06cace06df4da0067c654549b55266542b4d9ab7f39fcd115199741a4
+  bytes: 180552
+  used_in: []
+  claims:
+  - ':::: {.flex .items-center .justify-between} ::: sm:flex [Powered by![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI3NCIgaGVpZ2h0PSIzNjciIHZpZXdib3g9IjAgMCAxMjc0IDM2NyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzI'
+  - '::: {.flex .gap-6 .flex-wrap} [[github]{.sr-only}![](data:image/svg+xml;base64,PHN2ZyBjbGFzcz0iZm9yY2VkLWNvbG9yczpmb3JjZWQtY29sb3ItYWRqdXN0LW5vbmUgZm9yY2VkLWNvbG9yczpiZy1bY29sb3I6Q2FudmFzVGV4dF0hIHctNSBoLTUgYmctZ3JheS00M'
+- id: src-agentic-q8-aaif-a2a
+  stale: false
+  title: ':::::::::::::::::::::::::::::: {.min-h-screen role="main"}'
+  publisher: A2A Protocol / Agentic AI Foundation
+  url: https://aaif.io/blog/a2a-joins-aaif
+  fetched: '2026-12-13'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-agentic-q8-aaif-a2a.md
+  raw: docs/research/sources/raw/src-agentic-q8-aaif-a2a.html
+  markdown: docs/research/sources/md/src-agentic-q8-aaif-a2a.md
+  sha256: ff4c0b8dd6a41e143712c9dc45e567ff1e0d6768172111830ed512b8ea6ee429
+  bytes: 144815
+  used_in: []
+  claims:
+  - '::: {.flex .items-center .gap-x-2} ![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdib3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBhcmlhLWxhYmVsbGVkYnk9Ikljb25'
+  - '![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBhcmlhLWxhYmVsbGVkYnk9Ikljb25MaW5rIj48dGl0bGUgaWQ9Ikljb25MaW5rIj'
+- id: src-agentic-q8-a2a-cli
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::: {.md-main role="main" md-component="main"}'
+  publisher: A2A Protocol / Agentic AI Foundation
+  url: https://a2a-protocol.org/latest/blog/2026/10/01/introducing-a2a-cli/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-agentic-q8-a2a-cli.md
+  raw: docs/research/sources/raw/src-agentic-q8-a2a-cli.html
+  markdown: docs/research/sources/md/src-agentic-q8-a2a-cli.md
+  sha256: a643c76e08f73fcce938ca21959b6fea66eb02a9fb8f9d9eb68ae0d32c0d2c18
+  bytes: 95824
+  used_in: []
+  claims:
+  - '[[](#__codelineno-6-1){#__codelineno-6-1}[`#!/usr/bin/env python3`]{.ch}\ ]{#__span-6-1}[[](#__codelineno-6-2){#__codelineno-6-2}[`"""An
+    A2A-unaware agent.`]{.sd}\ ]{#__span-6-2}[[](#__codelineno-6-3){#__codelineno-6-3}\'
+  - '- [[ Home ]{.md-ellipsis}](../../../../..){.md-nav__link} - ☐ [ Documentation
+    ]{.md-ellipsis} []{.md-nav__icon .md-icon} []{.md-nav__icon .md-icon} Documentation
+    - [[ What is A2A? ]{.md-ellipsis}](../../../../../topics/w'
+- id: src-agentic-q8-a2a-enterprise
+  stale: false
+  title: '::::::::::: {.md-main role="main" md-component="main"}'
+  publisher: A2A Protocol / Agentic AI Foundation
+  url: https://a2a-protocol.org/latest/topics/enterprise-ready
+  fetched: '2026-12-13'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-agentic-q8-a2a-enterprise.md
+  raw: docs/research/sources/raw/src-agentic-q8-a2a-enterprise.html
+  markdown: docs/research/sources/md/src-agentic-q8-a2a-enterprise.md
+  sha256: 48b85e3c4492d611beedeb11c96a0f79d3b15635a75dc5af75352968d1a1ef81
+  bytes: 78535
+  used_in: []
+  claims:
+  - '- [[ Home ]{.md-ellipsis}](../..){.md-nav__link} - ☒ [ Documentation ]{.md-ellipsis}
+    []{.md-nav__icon .md-icon} []{.md-nav__icon .md-icon} Documentation - [[ What
+    is A2A? ]{.md-ellipsis}](../what-is-a2a/){.md-nav__link} '
+  - '- **No Identity in Payload**: A2A protocol payloads, such as `JSON-RPC` messages,
+    don\''t carry user or client identity information directly. Identity is established
+    at the transport/HTTP layer. - **Agent Card Declaration'
+- id: src-agentic-q8-a2a-discovery
+  stale: false
+  title: '::::::::::: {.md-main role="main" md-component="main"}'
+  publisher: Model Context Protocol specification project
+  url: https://a2a-protocol.org/latest/topics/agent-discovery
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q8-a2a-discovery.md
+  raw: docs/research/sources/raw/src-agentic-q8-a2a-discovery.html
+  markdown: docs/research/sources/md/src-agentic-q8-a2a-discovery.md
+  sha256: f57f46b894cdf26ea1e39cee39bad1e30017bec245fb5b76f19fb09b0ae4a89c
+  bytes: 81760
+  used_in: []
+  claims:
+  - '- [[ Home ]{.md-ellipsis}](../..){.md-nav__link} - ☒ [ Documentation ]{.md-ellipsis}
+    []{.md-nav__icon .md-icon} []{.md-nav__icon .md-icon} Documentation - [[ What
+    is A2A? ]{.md-ellipsis}](../what-is-a2a/){.md-nav__link} '
+  - '[]{.md-nav__icon .md-icon} Tutorials - ☐ [ Quickstart (Python) ]{.md-ellipsis}
+    []{.md-nav__icon .md-icon} []{.md-nav__icon .md-icon} Quickstart (Python) - [[
+    Introduction ]{.md-ellipsis}](../../tutorials/python/1-introdu'
+- id: src-agentic-q8-fastmcp-openapi
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::'
+  publisher: FastMCP / MCP Python SDK projects
+  url: https://gofastmcp.com/integrations/openapi
+  fetched: '2026-12-13'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.65
+  archive: docs/research/sources/src-agentic-q8-fastmcp-openapi.md
+  raw: docs/research/sources/raw/src-agentic-q8-fastmcp-openapi.html
+  markdown: docs/research/sources/md/src-agentic-q8-fastmcp-openapi.md
+  sha256: b285977ec8ec82c51dde1ce9a35409a8ffc9e133d6541a8163ca1984f3734f6b
+  bytes: 699397
+  used_in: []
+  claims:
+  - ':::: {.flex .items-center .justify-between} ::: sm:flex [Powered by![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI3NCIgaGVpZ2h0PSIzNjciIHZpZXdib3g9IjAgMCAxMjc0IDM2NyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzI'
+  - '::: {.flex .gap-6 .flex-wrap} [[discord]{.sr-only}![](data:image/svg+xml;base64,PHN2ZyBjbGFzcz0iZm9yY2VkLWNvbG9yczpmb3JjZWQtY29sb3ItYWRqdXN0LW5vbmUgZm9yY2VkLWNvbG9yczpiZy1bY29sb3I6Q2FudmFzVGV4dF0hIHctNSBoLTUgYmctZ3JheS00'
+- id: src-agentic-q8-agentskills
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::::::::::::::: {#content-container .lg:flex-1
+    .lg:min-w-0 role="main"}'
+  publisher: Agent Skills project
+  url: https://agentskills.io/home
+  fetched: '2026-12-13'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-agentic-q8-agentskills.md
+  raw: docs/research/sources/raw/src-agentic-q8-agentskills.html
+  markdown: docs/research/sources/md/src-agentic-q8-agentskills.md
+  sha256: 33d8d590168f9d2c185d71b6cff81eab230af867b0d0f063b5210f645834b363
+  bytes: 145704
+  used_in: []
+  claims:
+  - ':::::: {.w-0 .min-w-full .max-w-full .h-full .dark:bg-codeblock .text-sm .leading-6
+    .transition-[height] .duration-300 .ease-in-out .code-block-background .**:ring-0
+    .**:outline-0 .**:focus:ring-0 .**:focus:outline-0 .ro'
+  - '::::::::::::::::::::::::::::::::::::::::::::::: {.flex .flex-row-reverse .gap-12
+    .box-border .w-full .pt-[calc(10rem+var(--banner-height,2.5rem))] .lg:pt-10} :::::::
+    {#content-side-layout .hidden .xl:flex .self-start .st'
