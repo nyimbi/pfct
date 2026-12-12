@@ -15,6 +15,8 @@ You do not have the builder's reasoning, and you should not ask for it. Judge wh
 
 ## Why you judge the way you do
 
+Where the run header records an adopted compiled review module for this model family (`prompts: review=compiled(<family>)`), the per-pair judgement inside steps 2-3 uses that compiled text; this brief's procedure (both orders, anchored rubric, measure-by-doing, fresh context) still governs around it, and the floors here win any conflict. With no adopted module, this brief is the procedure.
+
 Evidence on how much a model judge can be trusted with interfaces (the synthesis in `$KIT/docs/research/ui-ux/`, especially `q3-ai-judges.md`) shapes this brief:
 
 - Judging ease of use from screenshots is at chance: on 2024 frontier models, judging static screens, models agreed with people about 47 to 51% of the time. Newer models judge better on aesthetics, but nobody has rerun the ease-of-use test, so treat this as the best evidence and keep measuring by doing the job. So **use is measured by doing the job**, never judged from a picture.

@@ -22,6 +22,76 @@ def _sev(title, exp, data, rev, blast, strength, gold, floor):
 	}
 
 
+def severity_oracle(exp, data, rev, blast, strength):
+	"""AGENTS.md severity floors as code. Returns (gold, floor_text).
+
+	Floor-only labelling: no 'raised by judgement' cases are generated, so every
+	generated gold is derivable from the published floors plus the P0 evidence cap.
+	"""
+	p0 = ((exp in ("anonymous", "authenticated") and data in ("identity", "sensitive")
+		   and blast in ("platform", "tenant"))
+		  or (data == "identity" and rev == "irreversible"))
+	p1 = ((exp == "authenticated" and data == "operational" and blast == "tenant")
+		  or (exp == "insider" and data == "sensitive")
+		  or (rev == "irreversible" and blast == "domain"))
+	p2 = ((exp == "insider" and data == "operational" and blast == "domain")
+		  or (rev == "recoverable_with_effort" and blast == "feature"))
+	if p0 and strength != "measured":
+		return "P1", f"P0 combination capped to P1 because evidence is {strength}, not measured"
+	if p0:
+		return "P0", "P0 floor: anonymous/authenticated access to identity or sensitive data at platform/tenant blast, or identity data with irreversible loss"
+	if p1:
+		return "P1", "P1 floor: authenticated operational/tenant-blast, insider sensitive access, or irreversible loss at domain blast"
+	if p2:
+		return "P2", "P2 floor: insider operational at domain blast, or recoverable-with-effort loss at feature blast"
+	return "P3", "no floor met: residual hygiene, trivially reversible, no qualifying exposure"
+
+
+_GENERATED_SURFACES = ("account settings", "partner API", "admin console", "billing export",
+						 "search indexing job", "support tooling", "mobile sync", "data pipeline")
+
+
+def _generated_severity_cases(count=96, seed=20261212):
+	"""Stratified floor-canonical cases over the full axes cross-product.
+
+	Deterministic (seeded shuffle, round-robin across gold classes). Titles are
+	templated from the surface only; the axes carry the label, as in real findings.
+	"""
+	import itertools
+	import random
+
+	combos = list(itertools.product(
+		("anonymous", "authenticated", "insider", "none"),
+		("identity", "sensitive", "operational", "public"),
+		("irreversible", "recoverable_with_effort", "trivially_reversible"),
+		("platform", "tenant", "domain", "feature"),
+		("measured", "reported", "inferred")))
+	by_gold = {}
+	for combo in combos:
+		gold, _floor = severity_oracle(*combo)
+		by_gold.setdefault(gold, []).append(combo)
+	rng = random.Random(seed)
+	for group in by_gold.values():
+		rng.shuffle(group)
+		picked = []
+	while len(picked) < count:
+		progress = False
+		for gold in ("P0", "P1", "P2", "P3"):
+			if by_gold.get(gold) and len(picked) < count:
+				picked.append((gold, by_gold[gold].pop()))
+				progress = True
+		if not progress:
+			break
+	cases = []
+	for i, (gold, (exp, data, rev, blast, strength)) in enumerate(picked):
+		_surface = _GENERATED_SURFACES[i % len(_GENERATED_SURFACES)]
+		_title = f"{_surface.capitalize()} mishandles {data} data"
+		case = _sev(_title, exp, data, rev, blast, strength, gold, severity_oracle(exp, data, rev, blast, strength)[1])
+		case["origin"] = "generated"
+		cases.append(case)
+	return cases
+
+
 def severity_cases():
 	cases = [
 		_sev("Refund endpoint skips CSRF validation", "anonymous", "sensitive", "irreversible", "tenant", "measured", "P0",
@@ -73,6 +143,9 @@ def severity_cases():
 		_sev("Verbose stack traces in API error responses", "none", "public", "trivially_reversible", "platform", "measured", "P3",
 			 "no floor met: public data, trivially reversible; platform blast alone creates no data harm"),
 	]
+	for case in cases:
+		case.setdefault("origin", "hand")
+	cases.extend(_generated_severity_cases())
 	return cases
 
 
@@ -160,4 +233,43 @@ def review_cases():
 		_rev(no_self_review, "lanes: [lane/self] no '## Self-review'", "fail", ["self-review", "self review"], "missing self-review section"),
 		_rev(no_axes, "lanes: ok", "fail", ["axes", "axis", "four"], "P0 finding row without the four severity axes"),
 	]
+	_generated = _generated_review_cases()
+	for _case in _generated[:12]:
+		train.append(_case)
+	for _case in _generated[12:]:
+		val.append(_case)
 	return train, val
+
+
+def _generated_review_cases():
+	"""Mutated lane-excerpt cases: known defects injected into clean templates.
+
+	Labels derive from the injected defect (VERIFY.md substance rule), with the
+	domain nouns rotated so cases are not near-duplicates of the hand cases.
+	"""
+	defects = [
+		("placeholder", "fail", ["placeholder"], "unfilled placeholder token in the findings table",
+		 "| Fxx-1 | P2 | {d} | <finding to fill in> | <path> |"),
+		("no_verify", "fail", ["verify"], "finding with no verify command or runnable proof",
+		 "Finding: {d} silently drops records. Fix it in the importer."),
+		("p0_inferred", "fail", ["measured", "downgrade", "inferred"], "P0 resting on inferred evidence, no pre-verification run",
+		 "Finding Fxx-1 (P0): {d} allows full takeover, evidence_strength inferred, no command run."),
+		("no_self_review", "fail", ["self-review"], "missing self-review section entirely",
+		 "Finding Fxx-1: counts measured, command printed 12."),
+		("no_axes", "fail", ["axes", "axis"], "P0 row without the four severity axes",
+		 "| Fxx-1 | P0 | {d} | unauthenticated write reaches storage, command printed 4 | fix in the handler |"),
+		("padding", "pass_with_notes", ["repeat", "filler", "carefully"], "repeated filler sentence padding a section",
+		 "## Method\n\nThe {d} subsystem was reviewed carefully and thoroughly. The {d} subsystem was reviewed carefully and thoroughly. Counts carry commands."),
+		("clean", "pass", [], "no defect: commands behind numbers, residual stated, self-review records a change",
+		 "Counts carry commands: `rg -c route src/{d} | wc -l` printed 9. Self-review: re-read the {d} files, changed the route count, residual: database not sampled."),
+		("minor", "pass_with_notes", [], "minor weakness named, residual stated",
+		 "Counts carry commands, but one count cites a closed session that could not be re-run. Self-review: re-read the {d} lane, changed the count, residual: that one citation is stale."),
+	]
+	domains = ["inventory", "pricing", "notifications", "audit", "exports", "users", "teams", "webhooks", "billing", "search", "media", "alerts", "imports", "reports", "identity", "orders", "media2", "sync", "cache", "jobs"]
+	cases = []
+	for i, (kind, verdict, keywords, label, template) in enumerate(defects * 3):
+		domain = domains[i % len(domains)]
+		body = template.format(d=domain)
+		excerpt = f"# Lane {60 + i}: {domain.capitalize()}\n\n{body}\n\nSelf-review: re-read the {domain} files, changed a count, residual: stated." if kind != "no_self_review" else f"# Lane {60 + i}: {domain.capitalize()}\n\n{body}"
+		cases.append(_rev(excerpt, "lanes: ok", verdict, keywords, label))
+	return cases

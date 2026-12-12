@@ -18,13 +18,13 @@ class FixtureValidityTest(unittest.TestCase):
 
 	def test_fixture_counts_and_split(self):
 		cases = fixtures.severity_cases()
-		self.assertEqual(len(cases), 24)
+		self.assertEqual(len(cases), 120)
 		train, val = fixtures.split_severity(cases)
-		self.assertEqual((len(train), len(val)), (16, 8))
+		self.assertEqual((len(train), len(val)), (80, 40))
 
 	def test_review_fixtures_shape(self):
 		train, val = fixtures.review_cases()
-		self.assertEqual((len(train), len(val)), (6, 2))
+		self.assertEqual((len(train), len(val)), (18, 14))
 		for case in train + val:
 			self.assertIn(case["verdict"], metrics.VERDICTS)
 

@@ -8,7 +8,7 @@ and .md) that an OpenCode agent consumes. No DSPy at PFCT runtime.
 
 Usage:
   .venv/bin/python run_spike.py --optimizers none        # baseline only
-  .venv/bin/python run_spike.py --optimizers miprov2,gepa
+  .venv/bin/python run_spike.py --optimizers miprov2
 Env overrides: PFCT_LM_BASE_URL, PFCT_LM_MODEL, PFCT_LM_API_KEY.
 """
 
@@ -109,7 +109,7 @@ def main():
 	ap.add_argument("--model", default=os.environ.get("PFCT_LM_MODEL", DEFAULT_MODEL))
 	ap.add_argument("--base-url", default=os.environ.get("PFCT_LM_BASE_URL", DEFAULT_BASE_URL))
 	ap.add_argument("--api-key", default=os.environ.get("PFCT_LM_API_KEY", "local"))
-	ap.add_argument("--optimizers", default="miprov2,gepa", help="comma list: miprov2, gepa, none")
+	ap.add_argument("--optimizers", default="miprov2", help="comma list: miprov2 (supported), gepa (dropped: reflection adapter parse failures with this endpoint, see README), none")
 	ap.add_argument("--max-tokens", type=int, default=4096,
 					help="task LM completion budget; reasoning models spend it on traces, 1536 truncates into adapter parse failures (measured 2026-12-10)")
 	ap.add_argument("--reflect-max-tokens", type=int, default=8192)

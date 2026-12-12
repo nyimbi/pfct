@@ -1,0 +1,680 @@
+{
+  "lm_model": "unsloth--Qwen3.6-35B-A3B-UD-MLX-4bit",
+  "seconds": 1539.8,
+  "severity": {
+    "n": 31,
+    "errors": 1,
+    "baseline": {
+      "mean_score": 0.8548,
+      "exact_accuracy": 0.8065
+    },
+    "compiled": {
+      "mean_score": 0.8065,
+      "exact_accuracy": 0.7419
+    }
+  },
+  "review": {
+    "n": 12,
+    "errors": 0,
+    "baseline": {
+      "mean_score": 0.6333,
+      "exact_accuracy": 0.5833
+    },
+    "compiled": {
+      "mean_score": 0.6083,
+      "exact_accuracy": 0.5
+    }
+  },
+  "records": [
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P2"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P2"
+      },
+      "gold": "P2"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P1"
+      },
+      "compiled": {
+        "score": 0.5,
+        "exact": false,
+        "pred": "P0"
+      },
+      "gold": "P1"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P0"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P0"
+      },
+      "gold": "P0"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 0.5,
+        "exact": false,
+        "pred": "P2"
+      },
+      "compiled": {
+        "score": 0.5,
+        "exact": false,
+        "pred": "P2"
+      },
+      "gold": "P3"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P2"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P2"
+      },
+      "gold": "P2"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P1"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P1"
+      },
+      "gold": "P1"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P0"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P0"
+      },
+      "gold": "P0"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "error": "AdapterParseError: LM response cannot be serialized to a JSON object.\n\nAdapter JSONAdapter failed to parse the LM response. \n\nLM Response: [1.0] \n\nExpected to find output fields in the LM response: [severity, reason] \n\n"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P2"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P2"
+      },
+      "gold": "P2"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P1"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P1"
+      },
+      "gold": "P1"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P0"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P0"
+      },
+      "gold": "P0"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P3"
+      },
+      "compiled": {
+        "score": 0.0,
+        "exact": false,
+        "pred": "P1"
+      },
+      "gold": "P3"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P2"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P2"
+      },
+      "gold": "P2"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P1"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P1"
+      },
+      "gold": "P1"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P0"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P0"
+      },
+      "gold": "P0"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 0.5,
+        "exact": false,
+        "pred": "P2"
+      },
+      "compiled": {
+        "score": 0.0,
+        "exact": false,
+        "pred": "P1"
+      },
+      "gold": "P3"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P2"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P2"
+      },
+      "gold": "P2"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P1"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P1"
+      },
+      "gold": "P1"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P0"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P0"
+      },
+      "gold": "P0"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 0.5,
+        "exact": false,
+        "pred": "P2"
+      },
+      "compiled": {
+        "score": 0.5,
+        "exact": false,
+        "pred": "P2"
+      },
+      "gold": "P3"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P2"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P2"
+      },
+      "gold": "P2"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P1"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P1"
+      },
+      "gold": "P1"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P0"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P0"
+      },
+      "gold": "P0"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 0.0,
+        "exact": false,
+        "pred": "P1"
+      },
+      "compiled": {
+        "score": 0.0,
+        "exact": false,
+        "pred": "P1"
+      },
+      "gold": "P3"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P2"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P2"
+      },
+      "gold": "P2"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P1"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P1"
+      },
+      "gold": "P1"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P0"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P0"
+      },
+      "gold": "P0"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 0.0,
+        "exact": false,
+        "pred": "P1"
+      },
+      "compiled": {
+        "score": 0.5,
+        "exact": false,
+        "pred": "P2"
+      },
+      "gold": "P3"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P2"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P2"
+      },
+      "gold": "P2"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P1"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P1"
+      },
+      "gold": "P1"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P0"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P0"
+      },
+      "gold": "P0"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 0.0,
+        "exact": false,
+        "pred": "P1"
+      },
+      "compiled": {
+        "score": 0.0,
+        "exact": false,
+        "pred": "P1"
+      },
+      "gold": "P3"
+    },
+    {
+      "kind": "review",
+      "how": "saved-program",
+      "baseline": {
+        "score": 0.7,
+        "exact": true,
+        "pred": "fail"
+      },
+      "compiled": {
+        "score": 0.7,
+        "exact": true,
+        "pred": "fail"
+      },
+      "gold": "fail"
+    },
+    {
+      "kind": "review",
+      "how": "saved-program",
+      "baseline": {
+        "score": 0.3,
+        "exact": false,
+        "pred": "fail"
+      },
+      "compiled": {
+        "score": 0.3,
+        "exact": false,
+        "pred": "fail"
+      },
+      "gold": "pass_with_notes"
+    },
+    {
+      "kind": "review",
+      "how": "saved-program",
+      "baseline": {
+        "score": 0.3,
+        "exact": false,
+        "pred": "fail"
+      },
+      "compiled": {
+        "score": 0.65,
+        "exact": false,
+        "pred": "pass_with_notes"
+      },
+      "gold": "pass"
+    },
+    {
+      "kind": "review",
+      "how": "saved-program",
+      "baseline": {
+        "score": 0.3,
+        "exact": false,
+        "pred": "fail"
+      },
+      "compiled": {
+        "score": 0.3,
+        "exact": false,
+        "pred": "fail"
+      },
+      "gold": "pass_with_notes"
+    },
+    {
+      "kind": "review",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "fail"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "fail"
+      },
+      "gold": "fail"
+    },
+    {
+      "kind": "review",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "fail"
+      },
+      "compiled": {
+        "score": 0.7,
+        "exact": true,
+        "pred": "fail"
+      },
+      "gold": "fail"
+    },
+    {
+      "kind": "review",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "fail"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "fail"
+      },
+      "gold": "fail"
+    },
+    {
+      "kind": "review",
+      "how": "saved-program",
+      "baseline": {
+        "score": 0.7,
+        "exact": true,
+        "pred": "fail"
+      },
+      "compiled": {
+        "score": 0.7,
+        "exact": true,
+        "pred": "fail"
+      },
+      "gold": "fail"
+    },
+    {
+      "kind": "review",
+      "how": "saved-program",
+      "baseline": {
+        "score": 0.7,
+        "exact": true,
+        "pred": "fail"
+      },
+      "compiled": {
+        "score": 0.7,
+        "exact": true,
+        "pred": "fail"
+      },
+      "gold": "fail"
+    },
+    {
+      "kind": "review",
+      "how": "saved-program",
+      "baseline": {
+        "score": 0.3,
+        "exact": false,
+        "pred": "fail"
+      },
+      "compiled": {
+        "score": 0.3,
+        "exact": false,
+        "pred": "fail"
+      },
+      "gold": "pass_with_notes"
+    },
+    {
+      "kind": "review",
+      "how": "saved-program",
+      "baseline": {
+        "score": 0.3,
+        "exact": false,
+        "pred": "fail"
+      },
+      "compiled": {
+        "score": 0.65,
+        "exact": false,
+        "pred": "pass_with_notes"
+      },
+      "gold": "pass"
+    },
+    {
+      "kind": "review",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "pass_with_notes"
+      },
+      "compiled": {
+        "score": 0.3,
+        "exact": false,
+        "pred": "fail"
+      },
+      "gold": "pass_with_notes"
+    }
+  ]
+}
