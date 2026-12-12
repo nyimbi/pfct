@@ -75,6 +75,7 @@ from pfct_gates.verify import (
 
 
 __all__ = [
+	"AGENTIC_CLUSTERS",
 	"AXES",
 	"BAR_ROWS",
 	"CAP_CLASSES",

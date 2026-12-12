@@ -26,6 +26,26 @@ invariants:
     statement: in censused forms F1..Fn, errors appear next to their field on blur, clear on input once resolved, and submit failure moves focus to the first invalid field or the summary with linked messages
     run: python3 -m pytest -q tests/forms/test_census_validation_timing.py
 
+  # Performance: one invariant per hot path, at stated production cardinality (aim.md budgets).
+  - id: P-001
+    dimension: correctness
+    severity: P2
+    statement: the operator queue at 50,000 rows answers its filtered list within the 800ms p95 budget in aim.md
+    run: python3 -m pytest -q tests/perf/test_queue_p95.py
+
+  # Security: one invariant per trust boundary, probed as the wrong actor through the real interface.
+  - id: SEC-01
+    dimension: correctness
+    severity: P1
+    statement: a batch belonging to another tenant returns 404 to a non-owner actor and is never listed (boundary - batch reads, aim.md)
+    run: python3 -m pytest -q tests/security/test_batch_tenant_isolation.py
+
+  - id: SEC-02
+    dimension: correctness
+    severity: P1
+    statement: an expired session token is refused by the server on every authenticated route sample (boundary - session lifecycle, aim.md)
+    run: python3 -m pytest -q tests/security/test_session_expiry.py
+
   - id: S-001
     dimension: correctness
     severity: P0

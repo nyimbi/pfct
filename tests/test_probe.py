@@ -135,5 +135,53 @@ class FormsCensusAdvisoryTest(unittest.TestCase):
 		self.assertFalse(any("form invariant" in a for a in report.advisories), report.advisories)
 
 
+class SecurityPerformanceAdvisoryTest(unittest.TestCase):
+	def setUp(self):
+		tmp = tempfile.TemporaryDirectory()
+		self.addCleanup(tmp.cleanup)
+		self.root = tmp.name
+		os.makedirs(os.path.join(self.root, "docs", "pfct"))
+
+	def probe(self, *entries):
+		body = "invariants:\n" + "".join(
+			ENTRY.format(id=i, severity=s, run=r) for i, s, r in entries
+		)
+		with open(os.path.join(self.root, "docs", "pfct", "invariants.yaml"), "w", encoding="utf-8") as fh:
+			fh.write(body)
+		report = Report(self.root)
+		check_probe(report)
+		return report
+
+	def write_aim(self, text):
+		with open(os.path.join(self.root, "docs", "pfct", "aim.md"), "w", encoding="utf-8") as fh:
+			fh.write(text)
+
+	def test_auth_surface_without_security_invariant_warns(self):
+		self.write_aim("Operators login with session auth.")
+		report = self.probe(("A", "P1", "'true'"))
+		self.assertTrue(any("security invariant" in a for a in report.advisories), report.advisories)
+		self.assertEqual(report.failures, [])
+
+	def test_security_invariant_silences_advisory(self):
+		self.write_aim("Users login with session auth.")
+		report = self.probe(("SEC-01", "P1", "'true'"))
+		self.assertFalse(any("security invariant" in a for a in report.advisories), report.advisories)
+
+	def test_operator_surface_without_perf_invariant_warns(self):
+		self.write_aim("A dashboard queue for operators.")
+		report = self.probe(("A", "P1", "'true'"))
+		self.assertTrue(any("performance invariant" in a for a in report.advisories), report.advisories)
+		self.assertEqual(report.failures, [])
+
+	def test_perf_invariant_silences_advisory(self):
+		self.write_aim("A dashboard queue for operators.")
+		report = self.probe(("PERF-01", "P1", "'true'"))
+		self.assertFalse(any("performance invariant" in a for a in report.advisories), report.advisories)
+
+	def test_no_aim_no_advisory(self):
+		report = self.probe(("A", "P1", "'true'"))
+		self.assertFalse(any("invariant" in a for a in report.advisories if "security" in a or "performance" in a), report.advisories)
+
+
 if __name__ == "__main__":
 	unittest.main()

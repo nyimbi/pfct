@@ -75,6 +75,45 @@ def _source_form_files(root):
 	return sorted(hits)
 
 
+def _security_advisory(r, entries):
+	"""A run with auth surfaces should carry security invariants (prompt.md step 3).
+
+	Advisory only: the warning makes missing security evaluation visible; it
+	never blocks a run.
+	"""
+	if any(any(tok in e["id"].lower() for tok in ("secur", "sec-", "auth")) for e in entries):
+		return
+	try:
+		with open(os.path.join(r.root, "docs", "pfct", "aim.md"), encoding="utf-8", errors="ignore") as fh:
+			aim = fh.read()
+	except OSError:
+		return
+	low = aim.lower()
+	if any(w in low for w in ("authenticat", "login", "session", "vercel", "credential", "permission", "role")):
+		r.warn(False, "probe/security",
+			"aim.md names auth surfaces but invariants.yaml has no security invariant; "
+			"inspect the threat surface and add per-surface checks (prompt.md step 3, Security), or record why none is needed")
+
+
+def _performance_advisory(r, entries):
+	"""A run with operator surfaces should carry performance invariants.
+
+	Advisory only, same discipline as the security advisory.
+	"""
+	if any("perf" in e["id"].lower() for e in entries):
+		return
+	try:
+		with open(os.path.join(r.root, "docs", "pfct", "aim.md"), encoding="utf-8", errors="ignore") as fh:
+			aim = fh.read()
+	except OSError:
+		return
+	low = aim.lower()
+	if any(w in low for w in ("dashboard", "queue", "console", "operate", "report", "list", "search")):
+		r.warn(False, "probe/performance",
+			"aim.md names operator surfaces but invariants.yaml has no performance invariant; "
+			"set latency budgets at real cardinality and add checks (prompt.md step 3, Performance), or record why none is needed")
+
+
 def _forms_advisory(r, entries):
 	"""Every form in the tree should be censused and evaluated (design.md 5a).
 
@@ -151,4 +190,6 @@ def check_probe(r):
 		json.dump(ledger, fh, indent=2, sort_keys=True)
 		fh.write("\n")
 	_forms_advisory(r, entries)
+	_security_advisory(r, entries)
+	_performance_advisory(r, entries)
 	return results
