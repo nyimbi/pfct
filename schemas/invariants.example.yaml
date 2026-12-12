@@ -23,7 +23,7 @@ invariants:
   - id: F-F02
     dimension: correctness
     severity: P2
-    statement: in censused forms F1..Fn, errors appear next to their field on blur, clear on input once resolved, and submit failure moves focus to the first invalid field or the summary with linked messages
+    statement: in censused forms F1..Fn, inputs match their data (calendars for dates/ranges with typed entry retained, constrained choices for enums, record pickers not typed IDs), errors appear next to their field on blur, clear on input once resolved, and submit failure moves focus to the first invalid field or the summary with linked messages
     run: python3 -m pytest -q tests/forms/test_census_validation_timing.py
 
   # Performance: one invariant per hot path, at stated production cardinality (aim.md budgets).
