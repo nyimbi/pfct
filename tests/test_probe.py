@@ -283,5 +283,50 @@ class AffordanceAdvisoryTest(unittest.TestCase):
 		self.assertFalse(any("affordance" in a for a in report.advisories), report.advisories)
 
 
+class PageCensusAdvisoryTest(unittest.TestCase):
+	def setUp(self):
+		tmp = tempfile.TemporaryDirectory()
+		self.addCleanup(tmp.cleanup)
+		self.root = tmp.name
+		os.makedirs(os.path.join(self.root, "docs", "pfct"))
+
+	def probe(self, *entries):
+		body = "invariants:\n" + "".join(
+			ENTRY.format(id=i, severity=s, run=r) for i, s, r in entries
+		)
+		with open(os.path.join(self.root, "docs", "pfct", "invariants.yaml"), "w", encoding="utf-8") as fh:
+			fh.write(body)
+		report = Report(self.root)
+		check_probe(report)
+		return report
+
+	def write_aim(self, text):
+		with open(os.path.join(self.root, "docs", "pfct", "aim.md"), "w", encoding="utf-8") as fh:
+			fh.write(text)
+
+	def test_screen_without_page_census_warns(self):
+		self.write_aim("The billing screen has one form.")
+		report = self.probe(("A", "P1", "'true'"))
+		self.assertTrue(any("Page census" in a for a in report.advisories), report.advisories)
+		self.assertEqual(report.failures, [])
+
+	def test_page_census_in_aim_silences_advisory(self):
+		self.write_aim("Page census: BILLING-01 /billing operate; ERROR-404 /404.")
+		report = self.probe(("A", "P1", "'true'"))
+		self.assertFalse(any("Page census" in a for a in report.advisories), report.advisories)
+
+	def test_page_evaluations_file_silences_advisory(self):
+		self.write_aim("The billing screen has one form.")
+		with open(os.path.join(self.root, "docs", "pfct", "page-evaluations.yaml"), "w", encoding="utf-8") as fh:
+			fh.write("pages: []\n")
+		report = self.probe(("A", "P1", "'true'"))
+		self.assertFalse(any("Page census" in a for a in report.advisories), report.advisories)
+
+	def test_page_invariant_silences_advisory(self):
+		self.write_aim("The billing screen has one form.")
+		report = self.probe(("PAGE-01", "P1", "'true'"))
+		self.assertFalse(any("Page census" in a for a in report.advisories), report.advisories)
+
+
 if __name__ == "__main__":
 	unittest.main()

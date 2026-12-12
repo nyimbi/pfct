@@ -1,0 +1,41 @@
+# Per-page evaluation record (prompts/page.md). One entry per censused page.
+# Copy this shape into docs/pfct/page-evaluations.yaml; the census list itself
+# (id, route, mode, job step, audiences) lives in aim.md under Page census.
+
+page: SETTINGS-01            # census id from aim.md Page census
+route: /settings/profile     # route or render path; error/print renderings get their own entries linked to the parent page
+mode: operate                # operate | persuade | read | experience (design.md section 1)
+job_step: "manage own profile"  # core job step served, or "none — infrastructure" with the reason recorded
+audiences: [account-owner, first-time-user]
+
+states_checked: [loaded, empty, loading, error, partial, offline, unauthenticated, forbidden, not-found, session-expired, narrow-320px, wide, light, dark, production-cardinality]
+# Every state not checked names its reason in defects_gaps. A state never rendered is not a pass.
+
+dimensions:                  # pass | defect | not_applicable (reason required for not_applicable)
+  purpose_and_actions:
+    verdict: defect
+    evidence: "Two competing primaries (Save, Publish) at equal weight; no dominant action."
+  findability_navigation: {verdict: pass, evidence: "Deep-link + refresh land in same state; nav labels identical across pages (checked SETTINGS-01..04)."}
+  content_and_words: {verdict: pass, evidence: "Plain-language labels; title and lang declared; numbers locale-formatted, timezone stated."}
+  forms_and_typed_inputs: {verdict: pass, evidence: "Forms F-SET-1..2 in census; date of birth uses date input with typed entry retained; errors inline on blur."}
+  affordances:
+    verdict: defect
+    evidence: "22 generated, 14 adopted, 11 offered; adopted 'recent values' missing; autocomplete differs from SEARCH-01 (placement + keyboard)."
+  data_displays: {verdict: not_applicable, reason: "No charts or data tables render on this page."}
+  accessibility_floor: {verdict: pass, evidence: "axe 0 serious/critical; contrast, keyboard walk, 24px targets, 320px reflow, reduced motion — invariants.yaml IF-SETTINGS-01..05, light+dark."}
+  performance: {verdict: pass, evidence: "LCP 1.9s lab, CLS 0.02; hot path p95 340ms at 50k-row account fixture vs 500ms budget (aim.md)."}
+  security: {verdict: pass, evidence: "Wrong-actor and unauthenticated probes refused server-side; no cross-actor data in payload (invariants SEC-SETTINGS-02)."}
+  agentic: {verdict: not_applicable, reason: "No plausible third-party agent user for account settings; recorded per prompts/page.md section 12."}
+  instrumentation_print_honesty: {verdict: pass, evidence: "Save failure surfaces inline and logs; no dark pattern in notification opt-ins."}
+
+defects_gaps:
+  - finding: F-PAGE-SETTINGS-01-1   # findings.yaml id once registered; invariant ids for executed facts
+    dimension: affordances
+    statement: "Adopted affordance 'recent values' absent; autocomplete placement/keyboard differ from SEARCH-01."
+  - finding: null
+    dimension: purpose_and_actions
+    statement: "Save and Publish compete as equal primaries (judged defect for step 6, no executed invariant)."
+
+verdict: defect                # pass | defect — overall page verdict; dimension defects make the page verdict defect
+evidence_refs: [docs/pfct/aim.md#page-census, docs/pfct/invariants.yaml, screenshots/settings-01/]
+reviewed: "2026-12-13"         # date or range of the session that produced this record

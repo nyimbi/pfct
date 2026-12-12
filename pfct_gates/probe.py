@@ -156,6 +156,29 @@ def _affordance_advisory(r, entries):
 			"and add invariants for the adopted affordances that guard facts")
 
 
+def _page_census_advisory(r, entries):
+	"""Every page should be censused and carry an evaluation record.
+
+	Advisory only: the warning makes uncensused pages visible; it never
+	blocks a run. Satisfied by a Page census in aim.md (prompts/page.md),
+	page-evaluations.yaml, or any page invariant.
+	"""
+	if any("page" in e["id"].lower() for e in entries):
+		return
+	try:
+		with open(os.path.join(r.root, "docs", "pfct", "aim.md"), encoding="utf-8", errors="ignore") as fh:
+			aim = fh.read().lower()
+	except OSError:
+		return
+	if os.path.exists(os.path.join(r.root, "docs", "pfct", "page-evaluations.yaml")):
+		return
+	if any(w in aim for w in ("screen", "page", "form")) and "page census" not in aim:
+		r.warn(False, "probe/page-census",
+			"aim.md names screens/pages/forms but records no Page census; "
+			"census every page in aim.md (prompts/page.md section 1 — at parity with the forms census, error and auth pages included) "
+			"and record one evaluation per page in docs/pfct/page-evaluations.yaml")
+
+
 def _forms_advisory(r, entries):
 	"""Every form in the tree should be censused and evaluated (design.md 5a).
 
@@ -231,6 +254,7 @@ def check_probe(r):
 	with open(ledger_path, "w", encoding="utf-8") as fh:
 		json.dump(ledger, fh, indent=2, sort_keys=True)
 		fh.write("\n")
+	_page_census_advisory(r, entries)
 	_forms_advisory(r, entries)
 	_affordance_advisory(r, entries)
 	_architecture_advisory(r, entries)

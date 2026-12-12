@@ -34,7 +34,7 @@ Reading the code and listing controls is not inspection. The inspection is the a
 
 ## Interface floor
 
-For a product with a screen, add the interface floor as `correctness` checks, run in a real browser on every route and declared state, in light and dark (`$KIT/prompts/design.md` section 11): no serious or critical axe-core violations; contrast 4.5:1 for text and 3:1 for large text and controls; a keyboard walk that reaches every control with visible focus and no trap; targets at least 24 by 24 CSS px; no horizontal overflow at 320 px; no non-essential motion under reduced motion; lab LCP at most 2.5 s and CLS at most 0.1; no hard-coded design values outside tokens; every data-bound view rendering its empty, loading, error, partial and offline states.
+For a product with a screen, first census every page into `aim.md` under **Page census** (prompts/page.md §1: id, route or render path — including auth, settings/admin, help, first-run, and error pages as pages — surface mode, job step or its defended absence, audiences). Every censused page is evaluated under prompts/page.md whether or not a core job passes through it, and carries one record in `docs/pfct/page-evaluations.yaml`; a page found later that is not in the census is a census defect, recorded and planned like the rest. Then add the interface floor as `correctness` checks, run in a real browser on every route and declared state, in light and dark (`$KIT/prompts/design.md` section 11): no serious or critical axe-core violations; contrast 4.5:1 for text and 3:1 for large text and controls; a keyboard walk that reaches every control with visible focus and no trap; targets at least 24 by 24 CSS px; no horizontal overflow at 320 px; no non-essential motion under reduced motion; lab LCP at most 2.5 s and CLS at most 0.1; no hard-coded design values outside tokens; every data-bound view rendering its empty, loading, error, partial and offline states.
 
 ## Forms census
 
@@ -55,6 +55,6 @@ Measure is where manic attention pays or is exposed as absent — and attention 
 ## Outputs and done criteria
 
 - `docs/pfct/invariants.yaml`: one invariant per job path, lifecycle rule, risky path, hot path, trust boundary, censused form, and screened surface — or a recorded unexecuted/unprobed entry in `aim.md` naming the harness or access needed.
-- `docs/pfct/aim.md` additions: hot-path budgets at stated cardinality, the trust-surface inventory with an abuse case per boundary, and the forms census.
+- `docs/pfct/aim.md` additions: hot-path budgets at stated cardinality, the trust-surface inventory with an abuse case per boundary, and the forms census and the page census.
 - Baseline recorded by the first `score` run, before product code changes.
 - Done when every item above either executes or is recorded as unexecuted/unprobed with its blocker and the plan item that obtains it. Move to step 4 (Plan); do not load step 4's brief until this step's outputs exist.
