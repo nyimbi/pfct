@@ -414,7 +414,7 @@ Manifest for `docs/research/sources.yaml`, per `RESEARCH.md` section 4. Every so
 | src-agentic-q5-threat-modeling | 0aaafef577c3 | 42387 | T1 | review | 0.75 | src-agentic-q5-threat-modeling.html | src-agentic-q5-threat-modeling.md | agentic-interface research |
 | src-agentic-q5-sok | 8b07461263dd | 41692 | T1 | review | 0.75 | src-agentic-q5-sok.html | src-agentic-q5-sok.md | agentic-interface research |
 | src-agentic-q5-malicious-packages | 702b1e4357c4 | 43365 | T1 | review | 0.75 | src-agentic-q5-malicious-packages.html | src-agentic-q5-malicious-packages.md | agentic-interface research |
-| src-agentic-q6-mcp-bench | 31fdc517ba43 | 42939 | T1 | review | 0.75 | src-agentic-q6-mcp-bench.html | src-agentic-q6-mcp-bench.md | agentic-interface research |
+| src-agentic-q6-mcp-bench | 2ed52fd3c98a | 1998692 | T1 | review | 0.75 | src-agentic-q6-mcp-bench.pdf | src-agentic-q6-mcp-bench.md | agentic-interface research |
 | src-agentic-q6-mcptoolbench | 66f271f0e178 | 42446 | T1 | review | 0.75 | src-agentic-q6-mcptoolbench.html | src-agentic-q6-mcptoolbench.md | agentic-interface research |
 | src-agentic-q6-osworld-mcp | c2e2c1ed56f0 | 43216 | T1 | review | 0.75 | src-agentic-q6-osworld-mcp.html | src-agentic-q6-osworld-mcp.md | agentic-interface research |
 | src-agentic-q6-osworld | 67ed976aa903 | 45544 | T1 | review | 0.75 | src-agentic-q6-osworld.html | src-agentic-q6-osworld.md | agentic-interface research |

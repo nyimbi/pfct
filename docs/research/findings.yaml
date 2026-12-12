@@ -2898,19 +2898,20 @@ findings:
   strength: reported
   status: supported
 - id: F-AGENTIC-Q7-02
-  statement: 'Coordinator/Q7 sharded enumeration of the official registry API (2026-12-12):
-    48,283 entries / 18,009 unique names across 34 of 36 first-letter shards (excluding
-    the two largest, c and i) — the API exposes no total (metadata.count is page size),
-    so ecosystem size is a measured lower bound, not a published census'
+  statement: 'Q7 researcher-session enumeration of the official registry API (2026-12-12,
+    session-sourced, not archived; the archived snapshot proves the API exposes no
+    total since metadata.count is page size): 48,283 entries / 18,009 unique names
+    over 34 of 36 first-letter shards excluding c and i — reported as a session-measured
+    lower bound on entries, not comparable to the full-registry name count in F-AGENTIC-Q7-01'
   sources:
   - src-agentic-q7-registry-api
   strength: reported
   status: supported
 - id: F-AGENTIC-Q7-03
-  statement: 'npm downloads of @modelcontextprotocol/sdk: September 2026 sums to 269,930,250
-    from the archived daily series (coordinator-recomputed, exact match to the Q7
-    researcher''s point-endpoint reading); Dec 2024 was 102,851 and Sep 2025 31,258,519
-    in the same measured series'
+  statement: 'npm downloads of @modelcontextprotocol/sdk, September 2026: 269,930,250,
+    coordinator-recomputed from the archived daily series (exact match to the Q7 researcher''s
+    point-endpoint reading); Dec 2024 (102,851) and Sep 2025 (31,258,519) are researcher-session
+    point readings from 2026-12-12, not present in the archived Jan-Sep 2026 series'
   sources:
   - src-agentic-q7-npm-downloads
   strength: reported
@@ -2955,7 +2956,8 @@ findings:
 - id: F-AGENTIC-Q7-08
   statement: 'Third-party directory counts are method-incomparable: Glama lists 143,151
     servers (auto-ingestion scale, updated 2026-12-12), PulseMCP 21,439 with submissions
-    paused, and mcp.so states its own counts with no published inclusion/deduplication
+    paused, and mcp.so states 21,189 servers updated 2026-12-12 in the archived page
+    (21,181 in the Q1 researcher''s Dec-11 curl) with no published inclusion/deduplication
     method — no census exists, only operator figures'
   sources:
   - src-agentic-q7-glama

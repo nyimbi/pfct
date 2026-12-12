@@ -96,7 +96,7 @@ PRISMA (this topic): 130 candidate URLs fetched centrally from researchers' find
 
 ## Negative results
 
-Not fetched after named attempts (2026-12-13): Salesforce Hosted MCP beta post (HTTP 403 to curl and firecrawl-local — excluded, vendor-program coverage rests on fetched Google/MCP-blog/Cloudflare/AWS primaries); PulseMCP initially 403 (recovered via firecrawl-local at 21,439 servers vs researcher's 21,443 on 2026-12-12); VS Code MCP docs navigation-heavy under trafilatura/pandoc (recovered via firecrawl-local; live page no longer carries the Autopilot wording the Q4 note recorded from its fetch — Q4 F12's VS Code specifics rest on the q-note session, the archived page supports input-request existence only). Search-lane negatives recorded by researchers and confirmed: no arXiv paper for BFCL itself (Gorilla is the citable predecessor); no published MCP fitness-audit standard; no method-stated ecosystem census (official registry API exposes no total); no completed pure-PQ-style precedent is claimed here either — adoption evidence is vendor-program-shaped throughout. Live-count drift between researcher fetch (2026-12-12) and coordinator archive (2026-12-13) is recorded per figure in claims (Glama 142,532→143,151; PulseMCP 21,443→21,439; PyPI last_month 374,265,292→375,049,598).
+Not fetched after named attempts (2026-12-13): Salesforce Hosted MCP beta post (HTTP 403 to curl and firecrawl-local — excluded, vendor-program coverage rests on fetched Google/MCP-blog/Cloudflare/AWS primaries); PulseMCP initially 403 (recovered via firecrawl-local at 21,439 servers vs researcher's 21,443 on 2026-12-12); VS Code MCP docs navigation-heavy under trafilatura/pandoc (recovered via firecrawl-local; live page no longer carries the Autopilot wording the Q4 note recorded from its fetch — Q4 F12's VS Code specifics rest on the q-note session, the archived page supports input-request existence only). Search-lane negatives recorded by researchers and confirmed: no arXiv paper for BFCL itself (Gorilla is the citable predecessor); no published MCP fitness-audit standard; no method-stated ecosystem census (official registry API exposes no total); no completed pure-PQ-style precedent is claimed here either — adoption evidence is vendor-program-shaped throughout. Live-count drift between researcher fetch (2026-12-12) and coordinator archive (2026-12-13) is recorded per figure in claims (Glama 142,532→143,151; PulseMCP 21,443→21,439; PyPI last_month 374,265,292→375,049,598). mcp.so reconciliation: Q1's curl read 21,181 servers (counts updated 2026-12-11) and the archived page states 21,189 updated 2026-12-12; Q7's “no total in either scrape” negative is superseded by the archive as a scrape artifact.
 
 ## Citation discharge
 
@@ -130,12 +130,14 @@ Stop: absent/below-parity entries need no executed check — the plan item sched
 |---|---|---|---|---|---|---|---|---|---|
 | Specificity | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 2 | 3 |
 | Independence | 3 | 3 | 2 | 2 | 2 | 3 | 2 | 2 | 2 |
-| Corroboration | 3 | 3 | 2 | 2 | 2 | 3 | 2 | 2 | 2 |
+| Corroboration | 3 | 3 | 1 | 2 | 1 | 2 | 1 | 2 | 1 |
 | Contradiction | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
-| Completeness | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
+| Completeness | 2 | 2 | 1 | 2 | 1 | 2 | 2 | 2 | 1 |
 | Actionability | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 
-**Weakest claim.** F-AGENTIC-Q7-02 (researcher sharded enumeration 48,283 entries / 18,009 unique names excl. c,i shards) rests on the Q7 session's live pagination; the archived coordinator snapshot proves the API shape (no total exposed) but not the Dec-12 totals, which are registered `reported` accordingly. No cluster frontier rests on it.
+Re-scored after independent review (2026-12-13): corroboration drops where a single study carries a load-bearing number (Q3-01 shortlist, Q5-08/09 attack rates, Q7-01 secondary registry figures); completeness drops for the audit-exportability and idempotency/versioning evidence gaps named in the synthesis Implications.
+
+**Weakest claim.** After repairs, F-AGENTIC-Q7-02 (Q7 researcher-session enumeration, 48,283 entries / 18,009 unique names excl. c,i shards) remains weakest: it rests on the Q7 session's live pagination, the archived snapshot proves only the API shape (no total exposed), and the statement now says so with `reported` strength. Pre-repair candidates F-AGENTIC-Q5-09 (junk extract) and F-AGENTIC-Q6-01 (abstract-only archive) were repaired by re-archiving; no cluster frontier rests on Q7-02.
 
 **What would change the conclusion.** Archiving a fuller registry enumeration (or an official total) upgrades Q7-02; a shipped pure converted-OpenAPI surface measured at parity would soften Q3-09's bootstrap-only verdict.
 
@@ -145,7 +147,7 @@ Stop: absent/below-parity entries need no executed check — the plan item sched
 
 ## Independent review
 
-Pending: an independent spot-check review will be commissioned on completion (claims checked against archived extracts, with special attention to live-count provenance and spec-revision dating); this section is replaced by its verdict when `REVIEW.md` lands. Until then, Depth review above is a same-author pass and is labelled as such.
+`REVIEW.md` (2026-12-13): verdict "sound with repairs". 20 claim-to-source pairs checked hostilely (16 fully verified; npm Sep 2026 independently re-summed); 12 defects repaired, chiefly rebuilding three junk/truncated extracts (implicit-poisoning ASR, DigitalApplied registry card, appended normative passages for RFC 8707/token-passthrough/MRTR/error-recovery), archiving the MCP-Bench full text so its 104-task/>98% figures are verifiable, rewording the registry-enumeration and npm ancillary-month claims to session-sourced honesty, reconciling the mcp.so count contradiction (21,181 Dec-11 curl vs 21,189 archived Dec-12; Q7 negative superseded), stating the audit_attribution and agent_ergonomics mappings as partial with named evidence gaps, flagging the revocability parity-bar decision, re-scoring the depth review, and adding worked formal instances (pass^k, confused-deputy conjunction). Residual: registry totals session-sourced; no threshold rests on them alone.
 
 ## Status
 
