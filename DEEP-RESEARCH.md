@@ -176,7 +176,7 @@ Then answer four questions in writing:
 3. **What did I not check, and why?**
 4. **What did I fix after asking the first three?**
 
-A review that finds nothing is not a clean review, it is an unfinished one.
+A review that finds nothing is not a clean review, it is an unfinished one. "Good enough" is too little: the interrogation is intelligence at work, not a scoring ritual — it hunts the unexamined framing, the single-source claim dressed as consensus, the number without a date or unit, the negative result nobody recorded, and records each as a repair or a named gap with its re-review trigger. A depth score without the reasoning behind it is a number, not a judgement.
 
 Judge-based scores are checker-relative: name the judge, its agreement evidence, and its known biases (position, self-preference) beside any score that rests on one (MT-Bench vs FACTS spread, F-DEEPRES-Q2-04).
 

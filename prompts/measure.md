@@ -46,6 +46,10 @@ Quality is not measured here. How the product looks, how it feels to use, and ho
 
 Run `python3 "$KIT/bin/pfct_check.py" --root "$REPO" score` before changing any product code. The first run records the baseline, and most checks should fail. A check that has never failed proves nothing, so `score` refuses to count it: for a check that passes from the start, break the code once (remove the guard, inject the fault), run `score` to watch it fail, then restore (`$KIT/docs/probe.md`).
 
+## Attention standard for this step
+
+Measure is where manic attention pays or is exposed as absent — and attention here means intelligence applied to the whole surface, not ticking boxes. Inspect whole routes, forms, boundaries, and hot paths; reason about the abuse case, the budget, and the edge case (empty, oversized, wrong actor, slow network, partial failure) before writing the check, because a check written without its negative case proves the happy path only. The executed invariant is the floor that keeps the fact honest; the inspection judgement is what decides which facts matter. Record every gap your judgement finds as a failing invariant or an unexecuted/unprobed entry; a surface you did not inspect is a gap to name, never a silent pass.
+
 ## Outputs and done criteria
 
 - `docs/pfct/invariants.yaml`: one invariant per job path, lifecycle rule, risky path, hot path, trust boundary, censused form, and screened surface — or a recorded unexecuted/unprobed entry in `aim.md` naming the harness or access needed.

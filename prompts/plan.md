@@ -35,7 +35,7 @@ For each item, write enough that another engineer could build it without asking 
 - the tests that will prove it, written before the code, and for a new capability, how its results will be compared with the published results of its state-of-the-art method;
 - what could go wrong (security, data loss, performance, users mid-task when it ships) and what prevents it.
 
-Spend the detail where the risk is. A copy fix needs a line; a migration of production data needs a page.
+Spend the detail where the risk is. A copy fix needs a line; a migration of production data needs a page. And spend it intelligently: an item that leaves a consequential nuance to the implementer — an edge case nobody reasoned through, an unpriced dependency, a boundary without its abuse case — is unfinished planning, however tidy its formatting. The plan's job is to have thought, not merely to have listed.
 
 ## 6. Get it reviewed
 

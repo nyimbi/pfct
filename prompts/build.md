@@ -4,7 +4,7 @@ Use this in step 5, after the plan is judged sound. Work through the plan one mi
 
 ## Objective
 
-Each milestone leaves the product working and better than before: its checks newly pass, nothing that passed regresses, and a user can do something they could not do before. A run that stops after any milestone is still a success.
+Build with intelligence, not by mechanical compliance: read each touched surface whole, reason about its edge cases and second-order effects before coding, and treat a green suite over unexamined code as unfinished. Each milestone leaves the product working and better than before: its checks newly pass, nothing that passed regresses, and a user can do something they could not do before. A run that stops after any milestone is still a success.
 
 ## The kernel every worker packet carries
 
