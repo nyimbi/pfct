@@ -1,5 +1,5 @@
 schema_version: 1
-freshness_sweep: '2026-12-12'
+freshness_sweep: '2026-12-13'
 sources:
 - id: src-anthropic-context
   stale: false
@@ -5199,3 +5199,2000 @@ sources:
   claims:
   - Current product page reports legacy DR HLE 36.4% vs Computer DR 50.5% (vendor
     table).
+- id: src-pqc-q1-fips203-page
+  stale: false
+  title: '::: {#antiClickjack style="display: none;"}'
+  publisher: NIST
+  url: https://csrc.nist.gov/pubs/fips/203/final
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q1-fips203-page.md
+  raw: docs/research/sources/raw/src-pqc-q1-fips203-page.html
+  markdown: docs/research/sources/md/src-pqc-q1-fips203-page.md
+  sha256: e5d72490536af4c1039cfc790f7bf4730d970b21555e8bc0199165a09162d41c
+  bytes: 45957
+  used_in: []
+  claims:
+  - '[Publications](/publications){.breadcrumb-link} ### [ FIPS 203 ]{#pub-header-full-display}
+    {#pub-header-display-container} # Module-Lattice-Based Key-Encapsulation Mechanism
+    Standard {#pub-title} ::: {#\"page-social-butt'
+  - At present, ML-KEM is believed to be secure, even against adversaries who possess
+    a quantum computer. This standard specifies three parameter sets for ML-KEM. In
+    order of increasing security strength and decreasing perfo
+- id: src-pqc-q1-fips203-pdf
+  stale: false
+  title: Federal Information Processing Standards Publication
+  publisher: NIST
+  url: https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q1-fips203-pdf.md
+  raw: docs/research/sources/raw/src-pqc-q1-fips203-pdf.pdf
+  markdown: docs/research/sources/md/src-pqc-q1-fips203-pdf.md
+  sha256: fe1f12f32a7e44ec9fdebbf400cda843a40b506dee676725234dc6f7923b6cac
+  bytes: 1252341
+  used_in: []
+  claims:
+  - At present, ML-KEM is believed to be secure, even against adversaries who possess
+    a quantum computer. This standard specifies three parameter sets for ML-KEM. In
+    order of increasing security strength and decreasing perfo
+  - Approved parameter sets for ML-KEM ML-KEM-512 ML-KEM-768 ML-KEM-1024 𝑛 256 256
+    256 𝑞 𝑘 3329 2 3329 3 3329 4 𝜂1 3 2 2 𝜂2 2 2 2 𝑑𝑢 10 10 11 𝑑𝑣 4 4 5 required RBG
+    strength (bits) 128 192 256 Table 3. Sizes (in bytes) of key
+- id: src-pqc-q1-fips204-page
+  stale: false
+  title: '::: {#antiClickjack style="display: none;"}'
+  publisher: NIST
+  url: https://csrc.nist.gov/pubs/fips/204/final
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q1-fips204-page.md
+  raw: docs/research/sources/raw/src-pqc-q1-fips204-page.html
+  markdown: docs/research/sources/md/src-pqc-q1-fips204-page.md
+  sha256: 060891be0cb67552f13e96689d363466c6a5ab1763fc33ecdc2313cc7e6e2a80
+  bytes: 44674
+  used_in: []
+  claims:
+  - '[Publications](/publications){.breadcrumb-link} ### [ FIPS 204 ]{#pub-header-full-display}
+    {#pub-header-display-container} # Module-Lattice-Based Digital Signature Standard
+    {#pub-title} ::: {#\"page-social-buttons\" .pag'
+  - '\ #### Author(s) [National Institute of Standards and Technology]{#pub-author-0}
+    ::::::: {.bs-callout .bs-callout-success .pub-abstract-callout} #### Abstract
+    {#pubs-abstract-header} ::: {#pub-detail-abstract-info .hidde'
+- id: src-pqc-q1-fips204-pdf
+  stale: false
+  title: Federal Information Processing Standards Publication
+  publisher: NIST
+  url: https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q1-fips204-pdf.md
+  raw: docs/research/sources/raw/src-pqc-q1-fips204-pdf.pdf
+  markdown: docs/research/sources/md/src-pqc-q1-fips204-pdf.md
+  sha256: 57239b9f84c03227eda3ca0991204dc7764c79af9ce2e6824eda774918d46b6b
+  bytes: 3291746
+  used_in: []
+  claims:
+  - • To ensure that 𝐰1 can be reconstructed by the verifier from 𝐳 and the compressed
+    value 𝐭1 , the signature must also include a hint 𝐡 ∈ 𝑅2𝑘 computed by the signer
+    using the signer’s private key. • Additionally, to ensur
+  - Alternatively, if one wants to reduce 15 FIPS 204 MODULE-LATTICE-BASED DIGITAL
+    SIGNATURE STANDARD the space needed for the private key, one can store only the
+    32-byte seed 𝜉, which is sufficient to generate the other par
+- id: src-pqc-q1-fips205-page
+  stale: false
+  title: '::: {#antiClickjack style="display: none;"}'
+  publisher: NIST
+  url: https://csrc.nist.gov/pubs/fips/205/final
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q1-fips205-page.md
+  raw: docs/research/sources/raw/src-pqc-q1-fips205-page.html
+  markdown: docs/research/sources/md/src-pqc-q1-fips205-page.md
+  sha256: 3cb8c2bfb0380c00330c57b8fa99a9b736ee060526d0e52db1525833335fa0f1
+  bytes: 43782
+  used_in: []
+  claims:
+  - '[Publications](/publications){.breadcrumb-link} ### [ FIPS 205 ]{#pub-header-full-display}
+    {#pub-header-display-container} # Stateless Hash-Based Digital Signature Standard
+    {#pub-title} ::: {#\"page-social-buttons\" .pag'
+  - In addition, the recipient of signed data can use a digital signature as evidence
+    in demonstrating to a third party that the signature was, in fact, generated by
+    the claimed signatory. This is known as non-repudiation si
+- id: src-pqc-q1-fips205-pdf
+  stale: false
+  title: Federal Information Processing Standards Publication
+  publisher: NIST
+  url: https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q1-fips205-pdf.md
+  raw: docs/research/sources/raw/src-pqc-q1-fips205-pdf.pdf
+  markdown: docs/research/sources/md/src-pqc-q1-fips205-pdf.md
+  sha256: 8ef34228276f3386d23cb0da8c14592b8cfb0db3358016bba64df7a004f8d13d
+  bytes: 1055752
+  used_in: []
+  claims:
+  - SLH-DSA parameter sets SLH-DSA-SHA2-128s SLH-DSA-SHAKE-128s SLH-DSA-SHA2-128f
+    SLH-DSA-SHAKE-128f SLH-DSA-SHA2-192s SLH-DSA-SHAKE-192s SLH-DSA-SHA2-192f SLH-DSA-SHAKE-192f
+    SLH-DSA-SHA2-256s SLH-DSA-SHAKE-256s SLH-DSA-SHA2
+  - SLH-DSA parameter sets SLH-DSA-SHA2-128s SLH-DSA-SHAKE-128s SLH-DSA-SHA2-128f
+    SLH-DSA-SHAKE-128f SLH-DSA-SHA2-192s SLH-DSA-SHAKE-192s SLH-DSA-SHA2-192f SLH-DSA-SHAKE-192f
+    SLH-DSA-SHA2-256s SLH-DSA-SHAKE-256s SLH-DSA-SHA2
+- id: src-pqc-q1-nist-selection-2022
+  stale: false
+  title: GAITHERSBURG, Md. — The U.S. Department of Commerce’s National Institute
+    of Standards and Technology (NIST) has chosen the first group of encryption tools
+    that are design
+  publisher: NIST
+  url: https://www.nist.gov/news-events/news/2022/07/nist-announces-first-four-quantum-resistant-cryptographic-algorithms
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q1-nist-selection-2022.md
+  raw: docs/research/sources/raw/src-pqc-q1-nist-selection-2022.html
+  markdown: docs/research/sources/md/src-pqc-q1-nist-selection-2022.md
+  sha256: 10410b598c1d08996d14644f050f9e7b08c96e86334016d25445436243158955
+  bytes: 94694
+  used_in: []
+  claims:
+  - Among its advantages are comparatively small encryption keys that two parties
+    can exchange easily, as well as its speed of operation. **For digital signatures,**
+    often used when we need to verify identities during a digi
+  - 'All four of the algorithms were created by experts collaborating from multiple
+    countries and institutions. **For general encryption,** used when we access secure
+    websites, NIST has selected the CRYSTALS-Kyber algorithm. '
+- id: src-pqc-q1-nist-hqc-2025
+  stale: false
+  title: Last year, NIST standardized a set of encryption algorithms that can keep
+    data secure from a cyberattack by a future quantum computer. Now, NIST has selected
+    a backup alg
+  publisher: NIST
+  url: https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q1-nist-hqc-2025.md
+  raw: docs/research/sources/raw/src-pqc-q1-nist-hqc-2025.html
+  markdown: docs/research/sources/md/src-pqc-q1-nist-hqc-2025.md
+  sha256: 25ad81285db6848207563cdaa955851dee38fabc4865101b18aed4733304db14
+  bytes: 94376
+  used_in: []
+  claims:
+  - NIST has been working for more than eight years on encryption algorithms that
+    even a quantum computer cannot break. Last year, NIST published an encryption
+    standard based on a quantum-resistant algorithm called ML-KEM. T
+  - NIST has released a report summarizing each of these four candidate algorithms
+    and detailing why HQC was selected. NIST plans to release a draft standard built
+    around HQC for public comment in about a year. Following a 9
+- id: src-pqc-q1-csrc-hqc-news
+  stale: false
+  title: After a thorough evaluation in the Fourth Round of the NIST Post-Quantum
+    Cryptography (PQC) Standardization Process, NIST has selected **HQC** for standardization.
+    **NIST
+  publisher: NIST
+  url: https://csrc.nist.gov/news/2025/hqc-announced-as-a-4th-round-selection
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q1-csrc-hqc-news.md
+  raw: docs/research/sources/raw/src-pqc-q1-csrc-hqc-news.html
+  markdown: docs/research/sources/md/src-pqc-q1-csrc-hqc-news.md
+  sha256: 5fd212a3df62711eac447f4b9a4bd77f34ce0f7b4f1a8ff33a212775b8e8370f
+  bytes: 36568
+  used_in: []
+  claims:
+  - After a thorough evaluation in the Fourth Round of the NIST Post-Quantum Cryptography
+    (PQC) Standardization Process, NIST has selected **HQC** for standardization.
+    **NIST Internal Report (IR) 8545**, Status Report on the
+  - '**NIST Internal Report (IR) 8545**, Status Report on the Fourth Round of the
+    NIST Post-Quantum Cryptography Standardization Process, details the evaluation
+    criteria, algorithm designs, and reasoning behind the selection.'
+- id: src-pqc-q1-ir8545
+  stale: false
+  title: '**Date Published:** March 2025'
+  publisher: NIST
+  url: https://csrc.nist.gov/pubs/ir/8545/final
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q1-ir8545.md
+  raw: docs/research/sources/raw/src-pqc-q1-ir8545.html
+  markdown: docs/research/sources/md/src-pqc-q1-ir8545.md
+  sha256: a539c60ae53e7e2282347190795b6579abe97e158a967684f0c7e048fc1f2be5
+  bytes: 49444
+  used_in: []
+  claims:
+  - These algorithms are intended to protect sensitive information well into the foreseeable
+    future, including after the advent of quantum computers. In the fourth round of
+    the Post-Quantum Cryptography Standardization Proce
+  - '**Date Published:** March 2025 #### Author(s) Gorjan Alagic (NIST), Maxime Bros
+    (NIST), Pierre Ciadoux (NIST), David Cooper (NIST), Quynh Dang (NIST), Thinh Dang
+    (NIST), John Kelsey (NIST), Jacob Lichtinger (NIST), Yi-Ka'
+- id: src-pqc-q1-project-page
+  stale: false
+  title: '*Short URL: https://www.nist.gov/pqcrypto*'
+  publisher: Publisher as stated on page
+  url: https://csrc.nist.gov/projects/post-quantum-cryptography
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q1-project-page.md
+  raw: docs/research/sources/raw/src-pqc-q1-project-page.html
+  markdown: docs/research/sources/md/src-pqc-q1-project-page.md
+  sha256: b9831e9cc0067935b031539998e0ff3db6d46b09647e15a7a55ce01c21127777
+  bytes: 60894
+  used_in: []
+  claims:
+  - '**They can and should be put into use now.** NIST continues to evaluate the security
+    and performance of innovative algorithms in order to identify additional candidates
+    for standardization. In addition to the three algor'
+  - '**They can and should be put into use now.** NIST continues to evaluate the security
+    and performance of innovative algorithms in order to identify additional candidates
+    for standardization. In addition to the three algor'
+- id: src-pqc-q1-selected-algorithms
+  stale: false
+  title: Official comments on the Selected Algorithms should be submitted using the
+    "Submit Comment" link for the appropriate algorithm. Comments from the pqc-forum
+    Google group s
+  publisher: Publisher as stated on page
+  url: https://csrc.nist.gov/Projects/post-quantum-cryptography/post-quantum-cryptography-standardization/selected-algorithms
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q1-selected-algorithms.md
+  raw: docs/research/sources/raw/src-pqc-q1-selected-algorithms.html
+  markdown: docs/research/sources/md/src-pqc-q1-selected-algorithms.md
+  sha256: 6a0f61b14e37de4c251453d9e40b40dfaab2b1926f4b0ca38b13543d42d811e6
+  bytes: 58065
+  used_in: []
+  claims:
+  - '| Zip File (13MB) | Philippe Gaborit | Submit Comment | | Algorithm | Algorithm
+    Information | Submitters | Comments | |---|---|---|---| CRYSTALS-DILITHIUM (2022)FIPS
+    204 | Zip File (11MB) | Vadim Lyubashevsky Leo Ducas E'
+  - 'Please refrain from using OFFICIAL COMMENT to ask administrative questions, which
+    should be sent to [email protected] * July 2022: * The rationale for choosing
+    the selected algorithms for standardization is described in '
+- id: src-pqc-q2-ir8547-ipd-page
+  stale: false
+  title: '**Date Published:** November 12, 2024'
+  publisher: NIST
+  url: https://csrc.nist.gov/pubs/ir/8547/ipd
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q2-ir8547-ipd-page.md
+  raw: docs/research/sources/raw/src-pqc-q2-ir8547-ipd-page.html
+  markdown: docs/research/sources/md/src-pqc-q2-ir8547-ipd-page.md
+  sha256: 9fd2cbf4b13a4eefe1776ac1e2d0cd8cf81be28f5cb23b3c694d889268077629
+  bytes: 45524
+  used_in: []
+  claims:
+  - '**Date Published:** November 12, 2024 **Comments Due:** January 10, 2025 (public
+    comment period is CLOSED) **Email Questions to:** [email protected] The public
+    comments received are now available.**Planning Note (01/21/2'
+  - comment period is CLOSED) **Email Questions to:** [email protected] The public
+    comments received are now available.**Planning Note (01/21/2025):** This report
+    describes NIST’s expected approach to transitioning from quan
+- id: src-pqc-q2-ir8547-ipd-pdf
+  stale: false
+  title: Withdrawn Draft
+  publisher: NIST
+  url: https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q2-ir8547-ipd-pdf.md
+  raw: docs/research/sources/raw/src-pqc-q2-ir8547-ipd-pdf.pdf
+  markdown: docs/research/sources/md/src-pqc-q2-ir8547-ipd-pdf.md
+  sha256: bed27fff9520b6e02e0919d43bbe0942eb567644dd933100fda0b07f6a18a2dc
+  bytes: 887717
+  used_in: []
+  claims:
+  - Through collaboration with industry, academia, and other stakeholders, NIST continually
+    updates its cryptographic standards to address evolving security threats and technological
+    advances. 432 433 National Security Memor
+  - Background ....................................................................................................................................3
+    51 52 2.1.1. Digital Signature Algorithms .................................
+- id: src-pqc-q2-ir8547-final-page
+  stale: false
+  title: '**Date Published:** October 2026'
+  publisher: NIST
+  url: https://csrc.nist.gov/pubs/ir/8547/final
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q2-ir8547-final-page.md
+  raw: docs/research/sources/raw/src-pqc-q2-ir8547-final-page.html
+  markdown: docs/research/sources/md/src-pqc-q2-ir8547-final-page.md
+  sha256: d5f3ce2615201edc67c61c2f060b08a06d077dc87badf8ef2024fd4d6bd09f7d
+  bytes: 44401
+  used_in: []
+  claims:
+  - '**Date Published:** October 2026 #### Author(s) Dustin Moody (NIST), Ray Perlner
+    (NIST), Andrew Regenscheid (NIST), Angela Robinson (NIST), David Cooper (NIST)
+    This report describes NIST’s approach to transitioning from '
+  - 'October 2026 #### Author(s) Dustin Moody (NIST), Ray Perlner (NIST), Andrew Regenscheid
+    (NIST), Angela Robinson (NIST), David Cooper (NIST) This report describes NIST’s
+    approach to transitioning from quantum-vulnerable c'
+- id: src-pqc-q2-ir8547-final-pdf
+  stale: false
+  title: NIST Internal Report
+  publisher: NIST
+  url: https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q2-ir8547-final-pdf.md
+  raw: docs/research/sources/raw/src-pqc-q2-ir8547-final-pdf.pdf
+  markdown: docs/research/sources/md/src-pqc-q2-ir8547-final-pdf.md
+  sha256: 3049cdfdd7c20417cf588a3d55ace6e8813982d1499502b7ef69e9593b2dc280
+  bytes: 739649
+  used_in: []
+  claims:
+  - This threat model is one of the main reasons why the transition to post-quantum
+    cryptography is urgent. Executive Order 14412 [EO14412] and OMB Memorandum M-26-15
+    [OMB2615] direct federal agencies to execute a risk-prior
+  - Through collaboration with industry, academia, and other stakeholders, NIST continually
+    updates its cryptographic standards to address evolving security threats and technological
+    advances. National Security Memorandum 10
+- id: src-pqc-q2-eu-recommendation
+  stale: false
+  title: This document is an excerpt from the EUR-Lex website
+  publisher: European Commission / EUR-Lex
+  url: https://eur-lex.europa.eu/eli/reco/2024/1101/oj/eng
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q2-eu-recommendation.md
+  raw: docs/research/sources/raw/src-pqc-q2-eu-recommendation.html
+  markdown: docs/research/sources/md/src-pqc-q2-eu-recommendation.md
+  sha256: d63481a7c8e50c986d326b218fc0f413aded961b2639e56189baabdbf581fa7e
+  bytes: 281808
+  used_in: []
+  claims:
+  - This document is an excerpt from the EUR-Lex website Document 32024H1101 Commission
+    Recommendation (EU) 2024/1101 of 11 April 2024 on a Coordinated Implementation
+    Roadmap for the transition to Post-Quantum Cryptography C
+  - '| | (6) | To this effect, soon after the publication of this Recommendation,
+    Member States are invited to establish such a sub-group on Post-Quantum Cryptography
+    pursuant to Commission Implementing Decision (EU) 2017/179'
+- id: src-pqc-q2-eu-roadmap-page
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::::::::: {#main-content .ecl-u-pb-xl role="main"}'
+  publisher: European Commission / EUR-Lex
+  url: https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q2-eu-roadmap-page.md
+  raw: docs/research/sources/raw/src-pqc-q2-eu-roadmap-page.html
+  markdown: docs/research/sources/md/src-pqc-q2-eu-roadmap-page.md
+  sha256: cbf93f89160ddb28e8473890bb44e1d3bc9f736306be4fae663c447de2234910
+  bytes: 52682
+  used_in: []
+  claims:
+  - '::: ## Downloads :::::: {.ecl-u-mt-m .ecl-u-mt-lg-xl .ecl-file ecl-auto-init="FileDownload"
+    ecl-file="true" ecl-auto-initialized="true"} ::::: ecl-file__container []{.wt-icon--file
+    .ecl-icon .ecl-icon--2xl .ecl-icon--fil'
+  - '{} ::::::::::::::::::::::::::: {.cnt-thumbnail-media .ecl-u-type-m .cnt-content-wrapper}
+    ::: {.cnt-teaser .ecl-u-type-m .ecl-u-mb-xl} The EU Member States, supported by
+    the Commission, issued a roadmap and timeline to st'
+- id: src-pqc-q2-eu-roadmap-pdf
+  stale: false
+  title: A Coordinated Implementation
+  publisher: European Commission / EUR-Lex
+  url: https://ec.europa.eu/newsroom/dae/redirection/document/117507
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q2-eu-roadmap-pdf.md
+  raw: docs/research/sources/raw/src-pqc-q2-eu-roadmap-pdf.pdf
+  markdown: docs/research/sources/md/src-pqc-q2-eu-roadmap-pdf.md
+  sha256: e76b0ea3abe5606e71d49c154a2fe1422413b5c31d0cc8dbf87a74263ead00ea
+  bytes: 553179
+  used_in: []
+  claims:
+  - 'By 31.12.2026: • At least the First Steps have been implemented by all Member
+    States. • Initial national PQC transition roadmaps have been established by all
+    Member States. • PQC transition planning and pilots for high- '
+  - '• The PQC transition for high-risk use cases has been completed. • PQC transition
+    planning and pilots for medium-risk use cases have been com- pleted. • Quantum-safe
+    software and ﬁrmware upgrades are enabled by default. '
+- id: src-pqc-q2-eu-faq-pdf
+  stale: false
+  title: PQC – Frequently
+  publisher: European Commission / EUR-Lex
+  url: https://ec.europa.eu/newsroom/dae/redirection/document/132120
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q2-eu-faq-pdf.md
+  raw: docs/research/sources/raw/src-pqc-q2-eu-faq-pdf.pdf
+  markdown: docs/research/sources/md/src-pqc-q2-eu-faq-pdf.md
+  sha256: 3a9bb70e10129d08522bd4c4a2d37c1efeb51d65cc4b2a2cf1a0cdfd4ad5a43f
+  bytes: 596364
+  used_in: []
+  claims:
+  - 5 2.4 One example in section 5 of the EU Roadmap on PQC says that if migration
+    takes more than eight years and the impact of an attack is high, then the quantum
+    risk level is high. According to the timeline, high-risk ca
+  - Quantum risk estimation, milestones, and prioritisation 2.1 How is the threat
+    posed by ‘store now, decrypt later’ attacks covered by the risk model presented
+    in section 5 ‘Estimating the quantum risk’ of the EU Roadmap o
+- id: src-pqc-q2-ncsc-timelines
+  stale: false
+  title: Timelines for migration to post-quantum cryptography
+  publisher: UK NCSC
+  url: https://www.ncsc.gov.uk/guidance/pqc-migration-timelines
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q2-ncsc-timelines.md
+  raw: docs/research/sources/raw/src-pqc-q2-ncsc-timelines.html
+  markdown: docs/research/sources/md/src-pqc-q2-ncsc-timelines.md
+  sha256: cb19c724bf948738ae982c4c282113959c953212ac3704f041e0472ac93157a6
+  bytes: 264275
+  used_in: []
+  claims:
+  - Different sectors will have different current states of cryptographic maturity,
+    and so the weight of activities might vary across the three periods, but a focus
+    on those headline dates is important for investment decisio
+  - '### The key milestones are: - ### By 2028 - Define your migration goals - Carry
+    out a full discovery exercise (assessing your estate to understand which services
+    and infrastructure that depend on cryptography need to be '
+- id: src-pqc-q2-ncsc-dec2026
+  stale: false
+  title: NCSC advises urgent action on migration to post-quantum cryptography
+  publisher: UK NCSC
+  url: https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q2-ncsc-dec2026.md
+  raw: docs/research/sources/raw/src-pqc-q2-ncsc-dec2026.html
+  markdown: docs/research/sources/md/src-pqc-q2-ncsc-dec2026.md
+  sha256: 82e96e487898e07f383919a20c836f158088a132e36c2e8f174bf41024e0c8da
+  bytes: 224537
+  used_in: []
+  claims:
+  - '# NCSC advises urgent action on migration to post-quantum cryptography US advisory
+    reinforces the need for organisations to take urgent action in line with NCSC
+    timelines for migration to post-quantum cryptography. Our a'
+  - '**Richard Horne, NCSC CEO, said:** “Today''s advisory from our US counterparts,
+    NSA, which discusses a threat to certain forms of cryptographic systems currently
+    in use, reflects the importance of our advice that organisa'
+- id: src-pqc-q3-mosca-abs
+  stale: false
+  title: Paper 2015/1075
+  publisher: M. Mosca
+  url: https://eprint.iacr.org/2015/1075
+  fetched: '2026-12-13'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q3-mosca-abs.md
+  raw: docs/research/sources/raw/src-pqc-q3-mosca-abs.html
+  markdown: docs/research/sources/md/src-pqc-q3-mosca-abs.md
+  sha256: 8c40901cba23cb700049c25dd0a9980b743a504c11f9e3a008797ee8fdf4c19b
+  bytes: 15465
+  used_in: []
+  claims:
+  - '#### Paper 2015/1075 ### Cybersecurity in an era with quantum computers: will
+    we be ready? Michele Mosca ##### Abstract Quantum computers will break currently
+    deployed public-key cryptography, and significantly weaken sy'
+  - '#### Paper 2015/1075 ### Cybersecurity in an era with quantum computers: will
+    we be ready? Michele Mosca ##### Abstract Quantum computers will break currently
+    deployed public-key cryptography, and significantly weaken sy'
+- id: src-pqc-q3-mosca-mirror
+  stale: false
+  title: 'Cybersecurity in an era with quantum computers: will we be ready?'
+  publisher: M. Mosca
+  url: https://quantum-aegis.ca/quantum-safe-publications/2015-1075.pdf
+  fetched: '2026-12-13'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q3-mosca-mirror.md
+  raw: docs/research/sources/raw/src-pqc-q3-mosca-mirror.pdf
+  markdown: docs/research/sources/md/src-pqc-q3-mosca-mirror.md
+  sha256: 6752a95b970fd0f762967689a8eff0da741078b88dd714c82fee5b027762bdbd
+  bytes: 64880
+  used_in: []
+  claims:
+  - 'However, we may have y ≥ 15 years if it involves a relatively untested public-key
+    encryption method that has to be adapted for a constrained environment with many
+    players who must agree on a standard. • Lastly, how long '
+  - People naturally ask if they can continue to delay taking action, since there
+    are many other urgent and serious matters at hand. Whether one can continue to
+    delay roughly depends on three questions. • Firstly, how long d
+- id: src-pqc-q3-mosca-etsi
+  stale: false
+  title: Quantum Computing for Business Executives
+  publisher: M. Mosca
+  url: https://docbox.etsi.org/Workshop/2023/02_QUANTUMSAFECRYPTOGRAPHY/EXECUTIVE_TRACK/KEYNOTE_UNIVERSITYofWATERLOO_MOSCA.pdf
+  fetched: '2026-12-13'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q3-mosca-etsi.md
+  raw: docs/research/sources/raw/src-pqc-q3-mosca-etsi.pdf
+  markdown: docs/research/sources/md/src-pqc-q3-mosca-etsi.md
+  sha256: e3172be3cfafed00db6a43fd22a83202f7d2534a43bd0a0ced9caa6dfbc60204
+  bytes: 3814892
+  used_in: []
+  claims:
+  - Quantum Computing for Business Executives 13 February 2023 - 9th ETSI-IQC Quantum-Safe
+    Cryptography Workshop - Michele Mosca How can we entrust information and tasks
+    to untrusted systems? Quantum Changes what is “Secure”
+  - factoring large numbers, finding discrete logarithms) is EASY Vulnerabilities
+    are exploited in many ways ● ● ● ● ● ● ● ● (D)DOS​ Ransomware​ Spyware​ Identify
+    theft​ Cryptojacking​ Stolen data​ Data leaks​ Shutdown of in
+- id: src-pqc-q3-ncsc-whitepaper
+  stale: false
+  title: Next steps in preparing for post-quantum cryptography
+  publisher: UK NCSC
+  url: https://www.ncsc.gov.uk/whitepaper/next-steps-preparing-for-post-quantum-cryptography
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q3-ncsc-whitepaper.md
+  raw: docs/research/sources/raw/src-pqc-q3-ncsc-whitepaper.html
+  markdown: docs/research/sources/md/src-pqc-q3-ncsc-whitepaper.md
+  sha256: 64fe8d0f3960bc76e34eef5540753724431fafc9be8649d24a20b9c6d234a7b7
+  bytes: 247610
+  used_in: []
+  claims:
+  - 'These algorithms are primarily used for: - key establishment (used to agree a
+    shared cryptographic key for secure communication) - digital signatures (used
+    to underpin proof-of-identity and trust on a network) For **key '
+  - The threat to **digital signatures** is that an adversary in possession of a CRQC
+    could forge signatures to impersonate the legitimate private key owner, or tamper
+    with information whose authenticity is protected by a di
+- id: src-pqc-q3-cisa-factsheet
+  stale: false
+  title: 'QUANTUM-READINESS:'
+  publisher: CISA/NSA/NIST
+  url: https://cisa.gov/sites/default/files/2023-08/Quantum%20Readiness_Final_CLEAR_508c%20%283%29.pdf
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q3-cisa-factsheet.md
+  raw: docs/research/sources/raw/src-pqc-q3-cisa-factsheet.pdf
+  markdown: docs/research/sources/md/src-pqc-q3-cisa-factsheet.md
+  sha256: 8bbfe395c12eee92f8d95c753775e4ad436261360676ede88bfd53e6b3b556c8
+  bytes: 557950
+  used_in: []
+  claims:
+  - CISA, NSA, and NIST urge organizations to begin preparing now by creating quantum-readiness
+    roadmaps, conducting inventories, applying risk assessments and analysis, and
+    engaging vendors. Early planning is necessary as c
+  - Quantum-readiness project teams should initiate proactive cryptographic discovery
+    activities that identify the organization’s current reliance on quantum-vulnerable
+    cryptography. Systems and assets with quantumvulnerable
+- id: src-pqc-q3-bis-leap
+  stale: false
+  title: Project Leap aimed to prepare central banks and the global financial system
+    for a transition towards quantum-resistant encryption.
+  publisher: Bank for International Settlements
+  url: https://bis.org/project/leap
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q3-bis-leap.md
+  raw: docs/research/sources/raw/src-pqc-q3-bis-leap.html
+  markdown: docs/research/sources/md/src-pqc-q3-bis-leap.md
+  sha256: f48ac9ea0c7fee43f3abbe77d0cfd59f5454fbc466f59faecb7b1ae0d5814936
+  bytes: 158514
+  used_in: []
+  claims:
+  - Malicious actors can intercept and store confidential, classically encrypted data
+    with the intention of decrypting it later when quantum computers become powerful
+    enough to do so. This means that data stored or transmitt
+  - While it is still unclear when quantum computing technology might be adopted on
+    a large scale, its potential as a cyber threat to the financial system is already
+    a matter of concern. Malicious actors can intercept and st
+- id: src-pqc-q3-tno-handbook
+  stale: false
+  title: The PQC Migration
+  publisher: TNO (Netherlands)
+  url: https://publications.tno.nl/publication/34643386/fXcPVHsX/TNO-2024-pqc-en.pdf
+  fetched: '2026-12-13'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q3-tno-handbook.md
+  raw: docs/research/sources/raw/src-pqc-q3-tno-handbook.pdf
+  markdown: docs/research/sources/md/src-pqc-q3-tno-handbook.md
+  sha256: d3665f33a6de1ce65e5529522b19d5df09dfadc71a95b0b18d8672f6dc8b203d
+  bytes: 2344352
+  used_in: []
+  claims:
+  - This is determined by three variables, namely the time X that the asset must remain
+    secure, the migration time Y , and the time Z left until a quantum computer will
+    be able to break public-key cryptography. A migration i
+  - 4 The PQC Migration Handbook | GUIDELINES FOR MIGRATING TO POST-QUANTUM CRYPTOGRAPHY
+    | 2nd EDITION Contents 1 Introduction 8 1.1 Goal of this Handbook 9 1.2 The Quantum
+    Threat 10 1.3 Document Structure & Reading Guide 10
+- id: src-pqc-q3-springer-review
+  stale: false
+  title: '[Skip to main content](https://link.springer.com/article/10.1007/s44196-026-01526-2?error=cookies_not_supported&code=f847d965-aaa9-42f5-b46c-3d2d28bc4e19#main)'
+  publisher: Springer (IJCIS journal)
+  url: https://link.springer.com/article/10.1007/s44196-026-01526-2
+  fetched: '2026-12-13'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-pqc-q3-springer-review.md
+  raw: docs/research/sources/raw/src-pqc-q3-springer-review.html
+  markdown: docs/research/sources/md/src-pqc-q3-springer-review.md
+  sha256: 5721d6029f364bf94dc5c913a00055c284e1c25de1dca6ded00f7f5cbd19fbf3
+  bytes: 310172
+  used_in: []
+  claims:
+  - '# Harvest Now, Decrypt Later as a Cross-sector Threat: A Scoping Review of Data-confidentiality
+    Lifetimes Against Post-quantum Migration Readiness - Review - [Open access](https://www.springernature.com/gp/open-science/a'
+  - '[Skip to main content](https://link.springer.com/article/10.1007/s44196-026-01526-2?error=cookies_not_supported&code=f847d965-aaa9-42f5-b46c-3d2d28bc4e19#main)
+    # Harvest Now, Decrypt Later as a Cross-sector Threat: A Sco'
+- id: src-pqc-q3-harvest-econ-html
+  stale: false
+  title: On the Practical Feasibility of Harvest-Now, Decrypt-Later Attacks
+  publisher: arXiv authors
+  url: https://arxiv.org/html/2603.01091v1
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q3-harvest-econ-html.md
+  raw: docs/research/sources/raw/src-pqc-q3-harvest-econ-html.html
+  markdown: docs/research/sources/md/src-pqc-q3-harvest-econ-html.md
+  sha256: fb627afc926e488852be17feb5243cfa58226d8d443209338c7d573b7f97460d
+  bytes: 313214
+  used_in: []
+  claims:
+  - Metadata surveillance is cheaper and yields significant intelligence via traffic
+    analysis [17, 37, 23], but it cannot replace the cryptographic plaintext recovery
+    that HN-DL targets. Table 2 evaluates harvest fractions a
+  - The present work fills a complementary gap by introducing a per-session storage
+    accounting () and a quantum computational cost metric () to evaluate the economic
+    burden, validating both experimentally and scaling them to
+- id: src-pqc-q4-rfc9370
+  stale: false
+  title: Internet Engineering Task Force (IETF)                         CJ. Tjhai
+  publisher: IETF / RFC Editor
+  url: https://www.rfc-editor.org/rfc/rfc9370.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q4-rfc9370.md
+  raw: docs/research/sources/raw/src-pqc-q4-rfc9370.txt
+  markdown: docs/research/sources/md/src-pqc-q4-rfc9370.md
+  sha256: 16160fa320dc06b75a759cc06a21d138bf126ec4c129b2193a8f413c190b1904
+  bytes: 81487
+  used_in: []
+  claims:
+  - 'Tomlinson Updates: 7296 Post-Quantum Category: Standards Track G. Bartlett ISSN:
+    2070-1721 Quantum Secret S. Fluhrer Cisco Systems D. Van Geest ISARA Corporation
+    O. Garcia-Morchon Philips V. Smyslov ELVIS-PLUS May 2023 M'
+  - This approach allows any combination of the defined key exchange methods to take
+    place. This also allows IKE peers to perform a single post-quantum key exchange
+    in the IKE_SA_INIT without additional key exchanges, provid
+- id: src-pqc-q4-rfc9954
+  stale: false
+  title: Internet Engineering Task Force (IETF)                        D. Stebila
+  publisher: IETF / RFC Editor
+  url: https://www.rfc-editor.org/rfc/rfc9954.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q4-rfc9954.md
+  raw: docs/research/sources/raw/src-pqc-q4-rfc9954.txt
+  markdown: docs/research/sources/md/src-pqc-q4-rfc9954.md
+  sha256: db5b9f76fa7182dd02e05e1e0640f095cb51ccc8dd035fca38d66f9189d55ad0
+  bytes: 44581
+  used_in: []
+  claims:
+  - 'Force (IETF) D. Stebila Request for Comments: 9954 University of Waterloo Category:
+    Informational S. Fluhrer ISSN: 2070-1721 Cisco Systems S. Gueron U. Haifa & Meta
+    July 2026 Hybrid Key Exchange in TLS 1.3 Abstract Hybri'
+  - 'Engineering Task Force (IETF) D. Stebila Request for Comments: 9954 University
+    of Waterloo Category: Informational S. Fluhrer ISSN: 2070-1721 Cisco Systems S.
+    Gueron U. Haifa & Meta July 2026 Hybrid Key Exchange in TLS 1'
+- id: src-pqc-q4-rfc10024
+  stale: false
+  title: Internet Engineering Task Force (IETF)                    K. Kwiatkowski
+  publisher: IETF / RFC Editor
+  url: https://www.rfc-editor.org/rfc/rfc10024.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q4-rfc10024.md
+  raw: docs/research/sources/raw/src-pqc-q4-rfc10024.txt
+  markdown: docs/research/sources/md/src-pqc-q4-rfc10024.md
+  sha256: 5efcfacef53549ec4ff57450dfec28085b34cf3f34d829c541c0ddbe19230dfe
+  bytes: 21016
+  used_in: []
+  claims:
+  - IANA Considerations Per this document, IANA has registered three new entries in
+    the "TLS Supported Groups" registry (https://www.iana.org/assignments/tls- parameters),
+    according to the procedures in Section 6 of [RFC9847
+  - '[RFC9954] also defines a "hybrid" key exchange as the simultaneous use of multiple
+    key exchange algorithms, with their outputs combined to provide security as long
+    as at least one of the component algorithms remains secu'
+- id: src-pqc-q4-draft-tls-mlkem
+  stale: false
+  title: Transport Layer Security                                     D. Connolly
+  publisher: IETF datatracker
+  url: https://www.ietf.org/archive/id/draft-ietf-tls-mlkem-11.txt
+  fetched: '2026-12-13'
+  tier: T2
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-pqc-q4-draft-tls-mlkem.md
+  raw: docs/research/sources/raw/src-pqc-q4-draft-tls-mlkem.txt
+  markdown: docs/research/sources/md/src-pqc-q4-draft-tls-mlkem.md
+  sha256: 4c4882d49acb16e3a997c83e5845f51c2211c39b80f3d44c803825031e1bf5cc
+  bytes: 19849
+  used_in: []
+  claims:
+  - 'Negotiation Each parameter set of ML-KEM is assigned an identifier, registered
+    by IANA in the TLS Supported Groups registry: Connolly Expires 21 March 2027 [Page
+    3] Internet-Draft ietf-tls-mlkem September 2026 enum { ...'
+  - 'Transport Layer Security D. Connolly Internet-Draft Selkie Cryptography Intended
+    status: Informational 17 September 2026 Expires: 21 March 2027 ML-KEM Post-Quantum
+    Key Agreement for TLS 1.3 draft-ietf-tls-mlkem-11 Abstra'
+- id: src-pqc-q4-google-kyber-blog
+  stale: false
+  title: We previously posted about experimenting with a hybrid post-quantum key exchange,
+    and enabling it for 100% of Chrome Desktop clients. The hybrid key exchange used
+    both th
+  publisher: Google
+  url: https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q4-google-kyber-blog.md
+  raw: docs/research/sources/raw/src-pqc-q4-google-kyber-blog.html
+  markdown: docs/research/sources/md/src-pqc-q4-google-kyber-blog.md
+  sha256: fe04f6b5893995223ae8a638a6715472821f97ae1fef3bd40e22fb91b1d389ac
+  bytes: 125227
+  used_in: []
+  claims:
+  - 'As a result, the codepoint in TLS for hybrid post-quantum key exchange is changing
+    from 0x6399 for Kyber768+X25519, to 0x11EC for ML-KEM768+X25519. To handle this,
+    we will be making the following changes in Chrome 1311: '
+  - At the time, the NIST standardization process for Kyber had not yet finished.
+    Since then, the Kyber algorithm has been standardized with minor technical changes
+    and renamed to the Module Lattice Key Encapsulation Mechani
+- id: src-pqc-q4-chromium-amazing-bet
+  stale: false
+  title: Advancing Our Amazing Bet on Asymmetric Cryptography
+  publisher: Google Chromium
+  url: https://blog.chromium.org/2024/05/advancing-our-amazing-bet-on-asymmetric.html
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q4-chromium-amazing-bet.md
+  raw: docs/research/sources/raw/src-pqc-q4-chromium-amazing-bet.html
+  markdown: docs/research/sources/md/src-pqc-q4-chromium-amazing-bet.md
+  sha256: f60d3ad0682a6807fc145af1c1b4eec77b22792b9c2560c30f9cc765b0244d59
+  bytes: 351806
+  used_in: []
+  claims:
+  - A Kyber key exchange is ~1KB transmitted per peer, whereas an X25519 key exchange
+    is only 32 bytes per peer, an over 30x increase. The actual key exchange operation
+    in Kyber is quite fast. Transmitting Kyber keys is quit
+  - 'The extra size from Kyber causes the TLS ClientHello to be split into two packets,
+    resulting in a 4% median latency increase to all TLS handshakes in Chrome on desktop.
+    On desktop platforms, this, with HTTP/2 and HTTP/3 '
+- id: src-pqc-q4-cloudflare-pq2025
+  stale: false
+  title: State of the post-quantum Internet in 2025
+  publisher: Cloudflare
+  url: https://blog.cloudflare.com/pq-2025
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q4-cloudflare-pq2025.md
+  raw: docs/research/sources/raw/src-pqc-q4-cloudflare-pq2025.html
+  markdown: docs/research/sources/md/src-pqc-q4-cloudflare-pq2025.md
+  sha256: 4957f80b0315042e9219bb1ad8b5c74540f9ba0b50de02fee4d82166e7bb6dc0
+  bytes: 402512
+  used_in: []
+  claims:
+  - '# State of the post-quantum Internet in 2025 This post is also available in Deutsch,
+    Français, 日本語, 한국어, and Nederlands. This week, the last week of October 2025,
+    we reached a major milestone for Internet security: the m'
+  - Global Risk Institute expert survey results from 2024 on the likelihood of a quantum
+    computer breaking RSA-2048 within different timelines. As the middle column in
+    this chart shows, well over half of the interviewed expe
+- id: src-pqc-q4-cloudflare-origins-2023
+  stale: false
+  title: Cloudflare now uses post-quantum cryptography to talk to your origin server
+  publisher: Cloudflare
+  url: https://blog.cloudflare.com/post-quantum-to-origins
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q4-cloudflare-origins-2023.md
+  raw: docs/research/sources/raw/src-pqc-q4-cloudflare-origins-2023.html
+  markdown: docs/research/sources/md/src-pqc-q4-cloudflare-origins-2023.md
+  sha256: ae0fbc3e66a33e0d3b2498613a39066b55ad2a44fbc55bbf0c808394749e4f76
+  bytes: 338327
+  used_in: []
+  claims:
+  - By the way, this guessing of keyshares is a new feature of TLS 1.3, and it is
+    the main reason why it’s faster than TLS 1.2. *Protocol flow for server-authenticated
+    TLS 1.3 with a supported client keyshare on the left and
+  - The browser (client) starts by sending a *ClientHello* message that contains among
+    other things, the hostname (SNI) and the list of key agreement methods it supports.
+    To remove a round trip, the client is allowed to make
+- id: src-pqc-q4-cloudflare-autokex
+  stale: false
+  title: 'Automatic Key Exchange: faster, post-quantum secure origin handshakes for
+    45 billion daily connections (and counting)'
+  publisher: Cloudflare
+  url: https://blog.cloudflare.com/automatic-key-exchange-for-origins
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q4-cloudflare-autokex.md
+  raw: docs/research/sources/raw/src-pqc-q4-cloudflare-autokex.html
+  markdown: docs/research/sources/md/src-pqc-q4-cloudflare-autokex.md
+  sha256: 790a66cfa456f1addd5a55b12252442b3bfd8ebd7288b1a32494df115e3f5e1d
+  bytes: 353510
+  used_in: []
+  claims:
+  - 'packet we send, before the origin has told us anything about itself or what it
+    can support. If we guess right, the handshake completes in one round trip. Guess
+    wrong, and the origin replies with a __HelloRetryRequest__, '
+  - We probe each origin to learn which key agreement algorithms it supports and prefers,
+    then lead with that algorithm on the first try, preferring the **post-quantum
+    hybrid** __X25519MLKEM768__ wherever the origin can spea
+- id: src-pqc-q4-cloudflare-docs
+  stale: false
+  title: The sections below summarize third-party software support for the post-quantum
+    algorithms Cloudflare has deployed, organized by software category. Contributions
+    to keep t
+  publisher: Cloudflare
+  url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q4-cloudflare-docs.md
+  raw: docs/research/sources/raw/src-pqc-q4-cloudflare-docs.html
+  markdown: docs/research/sources/md/src-pqc-q4-cloudflare-docs.md
+  sha256: 31c144f7e46f872a15c2d3201fb472b6b1c6efcf0ab6e5ade50244cfda500a10
+  bytes: 167598
+  used_in: []
+  claims:
+  - 'post-quantum algorithms Cloudflare has deployed, organized by software category.
+    Contributions to keep the listing up-to-date are welcome. Two classes of algorithm
+    are tracked: **Key agreement**— the X25519MLKEM768 ↗︎ hy'
+  - 'The sections below summarize third-party software support for the post-quantum
+    algorithms Cloudflare has deployed, organized by software category. Contributions
+    to keep the listing up-to-date are welcome. Two classes of '
+- id: src-pqc-q4-mozilla-blog
+  stale: false
+  title: Accelerating our post-quantum transition
+  publisher: Mozilla
+  url: https://blog.mozilla.org/en/mozilla/post-quantum-transition
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q4-mozilla-blog.md
+  raw: docs/research/sources/raw/src-pqc-q4-mozilla-blog.html
+  markdown: docs/research/sources/md/src-pqc-q4-mozilla-blog.md
+  sha256: eb50b59fcd9f8c221038213ebae9d8188d3426ace5c906437c55faf87a5d96af
+  bytes: 65972
+  used_in: []
+  claims:
+  - 'Now, much as frontier models have rapidly increased the pace of cybersecurity
+    research, they have brought the same to cryptanalysis. ## What we’ve already done
+    Firefox has supported post-quantum encryption in TLS since O'
+  - 'Now, much as frontier models have rapidly increased the pace of cybersecurity
+    research, they have brought the same to cryptanalysis. ## What we’ve already done
+    Firefox has supported post-quantum encryption in TLS since O'
+- id: src-pqc-q4-mind-the-gap
+  stale: false
+  title: 'Mind the Gap: Policy vs Reality'
+  publisher: arXiv authors
+  url: https://arxiv.org/html/2607.29005v1
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q4-mind-the-gap.md
+  raw: docs/research/sources/raw/src-pqc-q4-mind-the-gap.html
+  markdown: docs/research/sources/md/src-pqc-q4-mind-the-gap.md
+  sha256: 0c743e792b7c5bfc9568e1329d581fb4639252b2910c7d9bea8bd7455ac48c8f
+  bytes: 347916
+  used_in: []
+  claims:
+  - 'Right: Empirical CDF of , indicating that over 90% of domains experience a latency
+    difference of at most 14 ms We evaluate the performance impact of PQ key exchange
+    using the differential measurement methodology describe'
+  - Even within this subset, failures are dominated by generic negotiation errors
+    such as *no common cipher suite*, which account for 49,089 cases (80.7% of handshake-phase
+    failures) and typically reflect restrictive classic
+- id: src-pqc-q5-rfc9881
+  stale: false
+  title: Internet Engineering Task Force (IETF)                        J. Massimo
+  publisher: IETF / RFC Editor
+  url: https://www.rfc-editor.org/rfc/rfc9881.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q5-rfc9881.md
+  raw: docs/research/sources/raw/src-pqc-q5-rfc9881.txt
+  markdown: docs/research/sources/md/src-pqc-q5-rfc9881.md
+  sha256: 20ae3b519bc69e32989fa6e625ab8746453eddf457e20ddbfd79d841a44237a2
+  bytes: 229857
+  used_in: []
+  claims:
+  - ML-DSA Public Keys in PKIX 5. Key Usage Bits 6. Private Key Format 7. IANA Considerations
+    8. Operational Considerations 8.1. Private Key Format 8.2. Private Key Consistency
+    Testing 8.3. Rationale for Disallowing HashML-D
+  - '} -- -- ML-DSA Public Keys -- pk-ml-dsa-44 PUBLIC-KEY ::= { IDENTIFIER id-ml-dsa-44
+    -- KEY no ASN.1 wrapping; 1312 octets -- PARAMS ARE absent CERT-KEY-USAGE { digitalSignature,
+    nonRepudiation, keyCertSign, cRLSign } PRI'
+- id: src-pqc-q5-rfc9909
+  stale: false
+  title: Internet Engineering Task Force (IETF)                        K. Bashiri
+  publisher: IETF / RFC Editor
+  url: https://www.rfc-editor.org/rfc/rfc9909.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q5-rfc9909.md
+  raw: docs/research/sources/raw/src-pqc-q5-rfc9909.txt
+  markdown: docs/research/sources/md/src-pqc-q5-rfc9909.md
+  sha256: 2c77519a6eeff691a2931a86643b0c9346ce7018303316d864cad1e585a5a50b
+  bytes: 98131
+  used_in: []
+  claims:
+  - 'Fluhrer ISSN: 2070-1721 Cisco Systems S. Gazdag genua GmbH D. Van Geest CryptoNext
+    Security S. Kousidis BSI December 2025 Internet X.509 Public Key Infrastructure
+    -- Algorithm Identifiers for the Stateless Hash-Based Dig'
+  - +==============================+============+======================+ | OID | NIST
+    Level | Size (in bytes) | | | +=======+======+=======+ | | | Sig. | Pub. | Priv.
+    | | | | | Key | Key | +==============================+===
+- id: src-pqc-q5-rfc9814
+  stale: false
+  title: Internet Engineering Task Force (IETF)                        R. Housley
+  publisher: IETF / RFC Editor
+  url: https://www.rfc-editor.org/rfc/rfc9814.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q5-rfc9814.md
+  raw: docs/research/sources/raw/src-pqc-q5-rfc9814.txt
+  markdown: docs/research/sources/md/src-pqc-q5-rfc9814.md
+  sha256: 870df7c9385bf7d296bdd20dfc42ac95fe54c640ab6f33f31240359108cc64b5
+  bytes: 37396
+  used_in: []
+  claims:
+  - 'R. Housley Request for Comments: 9814 Vigil Security Category: Standards Track
+    S. Fluhrer ISSN: 2070-1721 Cisco Systems P. Kampanakis Amazon Web Services B.
+    Westerbaan Cloudflare July 2025 Use of the SLH-DSA Signature Al'
+  - 'Housley Request for Comments: 9814 Vigil Security Category: Standards Track S.
+    Fluhrer ISSN: 2070-1721 Cisco Systems P. Kampanakis Amazon Web Services B. Westerbaan
+    Cloudflare July 2025 Use of the SLH-DSA Signature Algor'
+- id: src-pqc-q5-rfc10073
+  stale: false
+  title: Internet Engineering Task Force (IETF)                      M. Ounsworth
+  publisher: IETF / RFC Editor
+  url: https://www.rfc-editor.org/rfc/rfc10073.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q5-rfc10073.md
+  raw: docs/research/sources/raw/src-pqc-q5-rfc10073.txt
+  markdown: docs/research/sources/md/src-pqc-q5-rfc10073.md
+  sha256: f3c1a1e2499eec60c54a6334281b3341307214c41938230a65dbb711dafb43c0
+  bytes: 661708
+  used_in: []
+  claims:
+  - Algorithm Identifiers and Parameters 6.1. RSASSA-PSS Parameters 7. ASN.1 Module
+    8. IANA Considerations 8.1. Module Registration 8.2. Object Identifier Registrations
+    9. Security Considerations 9.1. Why Hybrids? 9.2. EUF-C
+  - '(IETF) M. Ounsworth Request for Comments: 10073 J. Gray Category: Standards Track
+    Entrust ISSN: 2070-1721 M. Pala OpenCA Labs J. Klaußner Bundesdruckerei GmbH S.
+    Fluhrer Cisco Systems November 2026 Composite Module-Latti'
+- id: src-pqc-q5-draft-fndsa-certs
+  stale: false
+  title: Limited Additional Mechanisms for PKIX and SMIME              J. Massimo
+  publisher: IETF datatracker
+  url: https://www.ietf.org/archive/id/draft-ietf-lamps-fn-dsa-certificates-00.txt
+  fetched: '2026-12-13'
+  tier: T2
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-pqc-q5-draft-fndsa-certs.md
+  raw: docs/research/sources/raw/src-pqc-q5-draft-fndsa-certs.txt
+  markdown: docs/research/sources/md/src-pqc-q5-draft-fndsa-certs.md
+  sha256: 80192879b4ba1d6f70fbed5e3fc121979bd475ac3405cc9f6049cc1f46f736c6
+  bytes: 34028
+  used_in: []
+  claims:
+  - Turner sn3rd B. E. Westerbaan Cloudflare 20 May 2026 Internet X.509 Public Key
+    Infrastructure -- Algorithm Identifiers for the Fast-Fourier Transform over NTRU-Lattice-Based
+    Digital Signature Algorithm (FN-DSA) draft-iet
+  - 'The NIST-registered OIDs [CSOR] are: | NOTE: The OIDS, once registered by NIST,
+    will be included | below. id-fn-dsa-512 OBJECT IDENTIFIER ::= { joint-iso-itu-t(2)
+    country(16) us(840) organization(1) gov(101) csor(3) nist'
+- id: src-pqc-q5-draft-cose-falcon
+  stale: false
+  title: CBOR Object Signing and Encryption                            M. Prorock
+  publisher: IETF datatracker
+  url: https://www.ietf.org/archive/id/draft-ietf-cose-falcon-07.txt
+  fetched: '2026-12-13'
+  tier: T2
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-pqc-q5-draft-cose-falcon.md
+  raw: docs/research/sources/raw/src-pqc-q5-draft-cose-falcon.txt
+  markdown: docs/research/sources/md/src-pqc-q5-draft-cose-falcon.md
+  sha256: 190f9181cd3b45ae9a30bbcdd3e3f3240ba9faed180dff2492876bd17eadafbb
+  bytes: 51873
+  used_in: []
+  claims:
+  - 'M. Prorock Internet-Draft mesur.io Intended status: Standards Track O. Steele
+    Expires: 14 June 2027 Tradeverifyd H. Tschofenig UniBw M. 11 December 2026 FN-DSA
+    for JOSE and COSE draft-ietf-cose-falcon-07 Abstract This do'
+  - Expires 14 June 2027 [Page 3] Internet-Draft FN-DSA for JOSE and COSE December
+    2026 +===============+==============+==============+==============+ | Parameter
+    Set | Signature | Public Key | Private Key | | | size (bytes)
+- id: src-pqc-q5-draft-cert-binding
+  stale: false
+  title: Network Working Group                                          A. Becker
+  publisher: IETF datatracker
+  url: https://www.ietf.org/archive/id/draft-ietf-lamps-cert-binding-for-multi-auth-06.txt
+  fetched: '2026-12-13'
+  tier: T2
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-pqc-q5-draft-cert-binding.md
+  raw: docs/research/sources/raw/src-pqc-q5-draft-cert-binding.txt
+  markdown: docs/research/sources/md/src-pqc-q5-draft-cert-binding.md
+  sha256: e750e232ec6297edffdc2e145ec6711a571f51a1f3bde03b7daeb64da72872cd
+  bytes: 31899
+  used_in: []
+  claims:
+  - 'Network Working Group A. Becker Internet-Draft R. Guthrie Intended status: Standards
+    Track M. Jenkins Expires: 13 June 2025 NSA 10 December 2024 Related Certificates
+    for Use in Multiple Authentications within a Protocol '
+  - 'Network Working Group A. Becker Internet-Draft R. Guthrie Intended status: Standards
+    Track M. Jenkins Expires: 13 June 2025 NSA 10 December 2024 Related Certificates
+    for Use in Multiple Authentications within a Protocol '
+- id: src-pqc-q5-draft-tls-mldsa
+  stale: false
+  title: Transport Layer Security                                    T. Hollebeek
+  publisher: IETF datatracker
+  url: https://www.ietf.org/archive/id/draft-ietf-tls-mldsa-06.txt
+  fetched: '2026-12-13'
+  tier: T2
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-pqc-q5-draft-tls-mldsa.md
+  raw: docs/research/sources/raw/src-pqc-q5-draft-tls-mldsa.txt
+  markdown: docs/research/sources/md/src-pqc-q5-draft-tls-mldsa.md
+  sha256: 757d524c02e6753fcb3645cfb443e0a3d2d7533ff4000d80f4349080a1c4a587
+  bytes: 12243
+  used_in: []
+  claims:
+  - 'Transport Layer Security T. Hollebeek Internet-Draft DigiCert Intended status:
+    Informational S. Schmieg Expires: 15 March 2027 Google B. E. Westerbaan Cloudflare
+    11 September 2026 Use of ML-DSA in TLS 1.3 draft-ietf-tls-'
+  - 'Introduction . . . . . . . . . . . . . . . . . . . . . . . . 2 2. Conventions
+    and Definitions . . . . . . . . . . . . . . . . . 2 3. ML-DSA SignatureScheme
+    Values . . . . . . . . . . . . . . . . 3 3.1. Certificate Chain '
+- id: src-pqc-q5-aws-kms-specs
+  stale: false
+  title: Key spec reference
+  publisher: Amazon Web Services
+  url: https://docs.aws.amazon.com/kms/latest/developerguide/asymmetric-key-specs.html
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q5-aws-kms-specs.md
+  raw: docs/research/sources/raw/src-pqc-q5-aws-kms-specs.html
+  markdown: docs/research/sources/md/src-pqc-q5-aws-kms-specs.md
+  sha256: 6cae000ad550d13e3112b13c9b5bd663778cb5a89952d2eaa8ad0c5027dd4548
+  bytes: 58252
+  used_in: []
+  claims:
+  - '- - - SM2 key spec (encryption and decryption -or- signing and verification -or-
+    deriving shared secrets) - - SM2 (China Regions only) - - HMAC key specs - - HMAC_224
+    - HMAC_256 - HMAC_384 - HMAC_512 - - ML-DSA key specs'
+  - 'You can use the public key to verify signatures within AWS KMS, or download the
+    public key for use outside of AWS KMS. AWS KMS supports the following ML-DSA key
+    specs for asymmetric KMS keys: - ML_DSA_44 - ML_DSA_65 - ML'
+- id: src-pqc-q5-gcp-kms-algorithms
+  stale: false
+  title: 'The function of a Cloud KMS key is determined by the following parameters:'
+  publisher: Google Cloud
+  url: https://cloud.google.com/kms/docs/algorithms
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q5-gcp-kms-algorithms.md
+  raw: docs/research/sources/raw/src-pqc-q5-gcp-kms-algorithms.html
+  markdown: docs/research/sources/md/src-pqc-q5-gcp-kms-algorithms.md
+  sha256: 13b0e647bc489e97621054a9bdca2fcbf53de3930a447fc7eac8a0b2dc593920
+  bytes: 266384
+  used_in: []
+  claims:
+  - The pure algorithms take raw data as input, while the pre-hash and external-μ
+    (external-mu) algorithms accept a hash value derived from the data. You can use
+    the algorithms in this table with the following protection lev
+  - '| Yes | SDK: `pq-sign-ml-dsa-87-external-mu` REST: `PQ_SIGN_ML_DSA_87_EXTERNAL_MU`
+    | External-μ module-lattice-based digital signature algorithm using the ML-DSA-87
+    parameter set (FIPS 204), where the dimensions of the m'
+- id: src-pqc-q6-sp800-57
+  stale: false
+  title: NIST Special Publication 800-57 Part 1
+  publisher: NIST
+  url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q6-sp800-57.md
+  raw: docs/research/sources/raw/src-pqc-q6-sp800-57.pdf
+  markdown: docs/research/sources/md/src-pqc-q6-sp800-57.md
+  sha256: cc32391022c1382ac7c91490f6bcc8838e0f889925270da23ef4e800e2ecb7ad
+  bytes: 1688080
+  used_in: []
+  claims:
+  - The use of a deprecated algorithm means that the algorithm or key length may be
+    used if the risk of doing so is acceptable. 54 NIST SP 800-57 PART 1 REV. 5 Symmetric
+    Security Key Strength Algorithms This publication is a
+  - '(Collision-resistant) It is computationally infeasible to find any two distinct
+    inputs that map to the same output. The security strength of a hash function is
+    determined by the properties required by the application in '
+- id: src-pqc-q6-sp800-131a-ipd
+  stale: false
+  title: NIST Special Publication 800
+  publisher: NIST
+  url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar3.ipd.pdf
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q6-sp800-131a-ipd.md
+  raw: docs/research/sources/raw/src-pqc-q6-sp800-131a-ipd.pdf
+  markdown: docs/research/sources/md/src-pqc-q6-sp800-131a-ipd.md
+  sha256: 5ffdb907e0e2375901151579422a370b655e131223a2588ea418c5df1dea6e7f
+  bytes: 927584
+  used_in: []
+  claims:
+  - 'New sections are included for block cipher modes, (Sec. 2.2), key generation
+    (Sec. 4), and extendable-output functions (Sec. 12). These and other changes are
+    listed in Appendix B.3. 29 30 Question: Does the retirement da'
+  - '29 30 Question: Does the retirement date of December 31, 2030, for the 224-bit
+    hash functions pose an unacceptable burden on implementers or users? 31 32 33
+    34 35 36 37 38 This draft revision also discusses the transitio'
+- id: src-pqc-q6-sp800-107
+  stale: false
+  title: NIST Special Publication 800-107
+  publisher: NIST
+  url: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-107r1.pdf
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q6-sp800-107.md
+  raw: docs/research/sources/raw/src-pqc-q6-sp800-107.pdf
+  markdown: docs/research/sources/md/src-pqc-q6-sp800-107.md
+  sha256: 2b691bd8895cbc6793e442b1e5a45398f5ca777edc2a79072469ad05405b093b
+  bytes: 232710
+  used_in: []
+  claims:
+  - 'Blank, Acting Secretary National Institute of Standards and Technology Patrick
+    Gallagher, Under Secretary of Commerce for Standards and Technology and Director
+    Abstract Hash functions that compute a fixed-length message '
+  - Therefore, SHA-1 shall not be used in any new digital signature applications that
+    require at least 80 bits of security strength. Furthermore, SHA-1 shall not be
+    used for the generation of digital signatures after the end
+- id: src-pqc-q6-nist-faq
+  stale: false
+  title: Please see NIST's response [PDF]
+  publisher: NIST
+  url: https://csrc.nist.gov/projects/post-quantum-cryptography/faqs
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q6-nist-faq.md
+  raw: docs/research/sources/raw/src-pqc-q6-nist-faq.html
+  markdown: docs/research/sources/md/src-pqc-q6-nist-faq.md
+  sha256: 772f8f24c648fddc928c973b420ba518d61257808c4a880bb2a05e1feb9c4d34
+  bytes: 131407
+  used_in: []
+  claims:
+  - 'The key generation and decapsulation functions of the KEM will be the same as
+    the key generation and decryption functions of the original public key encryption
+    scheme. To convert a KEM to a public key encryption scheme, '
+  - Furthermore, effectively protecting against online attacks requiring more than
+    2 to the 64 queries using NIST standards would require additional protections
+    which are outside the scope of the present post-quantum standar
+- id: src-pqc-q6-ncsc-grover-slides
+  stale: false
+  title: On the practical
+  publisher: UK NCSC
+  url: https://csrc.nist.gov/csrc/media/Presentations/2024/practical-cost-of-grover-for-aes-key-recovery/images-media/sarah-practical-cost-grover-pqc2024.pdf
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q6-ncsc-grover-slides.md
+  raw: docs/research/sources/raw/src-pqc-q6-ncsc-grover-slides.pdf
+  markdown: docs/research/sources/md/src-pqc-q6-ncsc-grover-slides.md
+  sha256: fb3f2e8c2cd1331c43446c4e2a56b85473ed07e96f545ab8c22cbd7ea3c311b8
+  bytes: 727560
+  used_in: []
+  claims:
+  - On the practical cost of Grover for AES key recovery Sarah D. UK NCSC Aims • Assess
+    impact of Grover on AES for near-term quantum hardware. • Estimate logical implementation
+    and parallelisation overheads on any hardware.
+  - This information is exempt under the freedom of Information Act 2000(FOIA) and
+    may be exempt under other UK information legislation. Refer any FOIA queries to
+    ncscinfoleg@ncsc.gov.uk. All material is UK Crown copyright ©
+- id: src-pqc-q6-grover
+  stale: false
+  title: Quantum Physics
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/quant-ph/9605043
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q6-grover.md
+  raw: docs/research/sources/raw/src-pqc-q6-grover.html
+  markdown: docs/research/sources/md/src-pqc-q6-grover.md
+  sha256: 731c6fe969fa6fb97d6f01ed34405170b2b71021bba19e6a1df2b123e2e173e1
+  bytes: 39291
+  used_in: []
+  claims:
+  - 'View PDFAbstract: Imagine a phone directory containing N names arranged in completely
+    random order. In order to find someone''s phone number with a 50% probability,
+    any classical algorithm (whether deterministic or probab'
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-pqc-q6-zalka
+  stale: false
+  title: Quantum Physics
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/quant-ph/9711070
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q6-zalka.md
+  raw: docs/research/sources/raw/src-pqc-q6-zalka.html
+  markdown: docs/research/sources/md/src-pqc-q6-zalka.md
+  sha256: 2e83f5421267a77509e748427a3de512f1f9b999c9de9514a057c657ae87dd12
+  bytes: 40046
+  used_in: []
+  claims:
+  - 'View PDF HTML (experimental)Abstract: I improve the tight bound on quantum searching
+    by Boyer et al. (quant-ph/9605034) to a matching bound, thus showing that for
+    any probability of success Grovers quantum searching algo'
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-pqc-q6-bht
+  stale: false
+  title: Quantum Physics
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/quant-ph/9705002
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q6-bht.md
+  raw: docs/research/sources/raw/src-pqc-q6-bht.html
+  markdown: docs/research/sources/md/src-pqc-q6-bht.md
+  sha256: 96017dc79e5b9043ba61a4dec5db15243c126ce577d01f322f7b46e1f4da2b70
+  bytes: 40207
+  used_in: []
+  claims:
+  - 'View PDF HTML (experimental)Abstract: In this note, we give a quantum algorithm
+    that finds collisions in arbitrary r-to-one functions after only O((N/r)^(1/3))
+    expected evaluations of the function. Assuming the function '
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-pqc-q6-hamoudi
+  stale: false
+  title: Quantum Physics
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2211.12954
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q6-hamoudi.md
+  raw: docs/research/sources/raw/src-pqc-q6-hamoudi.html
+  markdown: docs/research/sources/md/src-pqc-q6-hamoudi.md
+  sha256: 369dfa1229dce99e32ba5a8ba02400081d4f0bb44da9af2cf634acf79b1a89ff
+  bytes: 42930
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Collision-resistant hashing, a fundamental
+    primitive in modern cryptography, ensures that there is no efficient way to find
+    distinct inputs that produce the same hash value. This prop
+  - In fact, our results handle all regimes between NISQ and full-scale quantum computers.
+    Previously, only results for the pre-image search problem were known for these
+    models by Sun and Zheng, Rosmanis, Chen, Cotler, Huang
+- id: src-pqc-q6-grassl
+  stale: false
+  title: Resource estimates for quantum key recovery (Grassl et al.)
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/1512.04965
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q6-grassl.md
+  raw: docs/research/sources/raw/src-pqc-q6-grassl.pdf
+  markdown: docs/research/sources/md/src-pqc-q6-grassl.md
+  sha256: 67d70b60601ea51631aaf2fbdb45a804180689724211896e52eef9023e305de4
+  bytes: 616386
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:We present quantum circuits to implement
+    an exhaustive key search for the Advanced Encryption Standard (AES) and analyze
+    the quantum resources required to carry out such an attack. We
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-pqc-q6-jaques
+  stale: false
+  title: Quantum Physics
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/1910.01700
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q6-jaques.md
+  raw: docs/research/sources/raw/src-pqc-q6-jaques.html
+  markdown: docs/research/sources/md/src-pqc-q6-jaques.md
+  sha256: 7dd60b46929d76f0a96b5f3e1fcf8edf6e61b52f329e2d03004ea2926c9e37ab
+  bytes: 41477
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Grover's search algorithm gives a quantum
+    attack against block ciphers by searching for a key that matches a small number
+    of plaintext-ciphertext pairs. This attack uses $O(\sqrt{N})$
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-pqc-q6-blocki
+  stale: false
+  title: Quantum Physics
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2110.04191
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q6-blocki.md
+  raw: docs/research/sources/raw/src-pqc-q6-blocki.html
+  markdown: docs/research/sources/md/src-pqc-q6-blocki.md
+  sha256: 89d92e76dc95b499f2bfb82b9e071dd15b9d3f79af5896dc85928d99f7e85556
+  bytes: 43433
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:The classical (parallel) black pebbling game
+    is a useful abstraction which allows us to analyze the resources (space, space-time,
+    cumulative space) necessary to evaluate a function $f
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-pqc-q6-vickers-hayes
+  stale: false
+  title: '[Submitted on 3 Dec 2026]'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2612.06234
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q6-vickers-hayes.md
+  raw: docs/research/sources/raw/src-pqc-q6-vickers-hayes.html
+  markdown: docs/research/sources/md/src-pqc-q6-vickers-hayes.md
+  sha256: cd82bfea94d603e1ae7dd0cb72c7646bb701fd9aa9cb5a83a614d6de7585b2cf
+  bytes: 43011
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Grover's algorithm is widely regarded as
+    a significant threat to password security because it reduces the complexity of
+    unstructured searches from O(N) to O(sqrt(N)), but does this re
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-pqc-q6-rfc9106
+  stale: false
+  title: Internet Research Task Force (IRTF)                          A. Biryukov
+  publisher: IETF / RFC Editor
+  url: https://www.rfc-editor.org/rfc/rfc9106.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q6-rfc9106.md
+  raw: docs/research/sources/raw/src-pqc-q6-rfc9106.txt
+  markdown: docs/research/sources/md/src-pqc-q6-rfc9106.md
+  sha256: 855c06f060379e34285e83a217e9069b5c72e161a1e54df9af5cd88dbb231f31
+  bytes: 37228
+  used_in: []
+  claims:
+  - Computing the 32-Bit Values J_1 and J_2 3.4.2. Mapping J_1 and J_2 to Reference
+    Block Index [l][z] 3.5. Compression Function G 3.6. Permutation P 4. Parameter
+    Choice 5. Test Vectors 5.1. Argon2d Test Vectors 5.2. Argon2i
+  - 'Force (IRTF) A. Biryukov Request for Comments: 9106 D. Dinu Category: Informational
+    University of Luxembourg ISSN: 2070-1721 D. Khovratovich ABDK Consulting S. Josefsson
+    SJD AB September 2021 Argon2 Memory-Hard Function '
+- id: src-pqc-q7-cbom-guide
+  stale: false
+  title: Implement Cryptography Bill of Materials
+  publisher: Publisher as stated on page
+  url: https://cyclonedx.org/guides/OWASP_CycloneDX-Authoritative-Guide-to-CBOM-en.pdf
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q7-cbom-guide.md
+  raw: docs/research/sources/raw/src-pqc-q7-cbom-guide.pdf
+  markdown: docs/research/sources/md/src-pqc-q7-cbom-guide.md
+  sha256: 77d94047e6085580226e3268f54f5bfff7cce0bba08f874499cb5edf2e3018ff
+  bytes: 4888486
+  used_in: []
+  claims:
+  - 'The examples below list the algorithm AES-128-GCM-128-12 and RSA-PKCS1-1.5-SHA-512-2048.
+    "components": [ { "type": "cryptographic-asset", "name": "AES-128-GCM-128-12",
+    "cryptoProperties": { "assetType": "algorithm", "alg'
+  - Capturing crypto asset dependencies To understand the impact of a cryptographic
+    asset, it is important to capture its dependencies. Cryptographic libraries 'implement'
+    certain algorithms and protocols, but their implemen
+- id: src-pqc-q7-cbom-page
+  stale: false
+  title: Cryptography is foundational to digital security and privacy, and CycloneDX
+    enables detailed representation of cryptographic assets within a system. This
+    includes algorit
+  publisher: Publisher as stated on page
+  url: https://cyclonedx.org/capabilities/cbom/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q7-cbom-page.md
+  raw: docs/research/sources/raw/src-pqc-q7-cbom-page.html
+  markdown: docs/research/sources/md/src-pqc-q7-cbom-page.md
+  sha256: 1f6deeafd6bf99e0bb8451772fef73e7029dbaf92b068502ac308d9cbf828b6c
+  bytes: 34740
+  used_in: []
+  claims:
+  - By cataloging dependencies and identifying areas requiring upgrades, it supports
+    compliance with standards such as the National Security Memorandum on Post-Quantum
+    Cryptography. CycloneDX facilitates this journey with cl
+  - CycloneDX facilitates this journey with clarity and precision. The definitive
+    reference for using Cryptography Bill of Materials (CBOM) for Post-Quantum Cryptography
+    (PQC) readiness. Migration to Post-Quantum Cryptograph
+- id: src-pqc-q7-openssl35-notes
+  stale: false
+  title: OpenSSL 3.5 Series Release Notes
+  publisher: OpenSSL project
+  url: https://www.openssl.org/news/openssl-3.5-notes.html
+  fetched: '2026-12-13'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-pqc-q7-openssl35-notes.md
+  raw: docs/research/sources/raw/src-pqc-q7-openssl35-notes.html
+  markdown: docs/research/sources/md/src-pqc-q7-openssl35-notes.md
+  sha256: 4071cc54e3f98458c859010d1f2e505721f68eb6cf8def7ad53d39ec3ee19e60
+  bytes: 57232
+  used_in: []
+  claims:
+  - '- All `BIO_meth_get_*()` functions were deprecated. This release adds the following
+    new features: - Support for server side QUIC (RFC 9000) - Support for 3rd party
+    QUIC stacks including 0-RTT support - Support for PQC al'
+  - '- All `BIO_meth_get_*()` functions were deprecated. This release adds the following
+    new features: - Support for server side QUIC (RFC 9000) - Support for 3rd party
+    QUIC stacks including 0-RTT support - Support for PQC al'
+- id: src-pqc-q7-openssl-provider
+  stale: false
+  title: provider - OpenSSL operation implementation providers
+  publisher: OpenSSL project
+  url: https://docs.openssl.org/3.5/man7/provider/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-pqc-q7-openssl-provider.md
+  raw: docs/research/sources/raw/src-pqc-q7-openssl-provider.html
+  markdown: docs/research/sources/md/src-pqc-q7-openssl-provider.md
+  sha256: d77433b12221c10fd5cc1274a2fffee203272945f9bb0a1e3baf880da44e811c
+  bytes: 71177
+  used_in: []
+  claims:
+  - '*no_store* is a flag back to the OpenSSL libraries which, when nonzero, signifies
+    that the OpenSSL libraries will not store a reference to the returned data in
+    their internal store of implementations. The returned OSSL_A'
+  - 'These are the default, base, fips, legacy and null providers. See crypto(7) for
+    an overview of these providers. ## SEE ALSO¶ EVP_DigestInit_ex(3), EVP_EncryptInit_ex(3),
+    OSSL_LIB_CTX(3), EVP_set_default_properties(3), EV'
+- id: src-pqc-q7-sp1800-38b
+  stale: false
+  title: NIST SPECIAL PUBLICATION 1800-38B
+  publisher: NIST NCCoE
+  url: https://www.nccoe.nist.gov/sites/default/files/2023-12/pqc-migration-nist-sp-1800-38b-preliminary-draft.pdf
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.85
+  archive: docs/research/sources/src-pqc-q7-sp1800-38b.md
+  raw: docs/research/sources/raw/src-pqc-q7-sp1800-38b.pdf
+  markdown: docs/research/sources/md/src-pqc-q7-sp1800-38b.md
+  sha256: 2810869cc3c80429169ca548caf007d02d99796c160b9c7d587ad5d2af4a2cfb
+  bytes: 1718112
+  used_in: []
+  claims:
+  - 'NIST SPECIAL PUBLICATION 1800-38B Migration to Post-Quantum Cryptography Quantum
+    Readiness: Cryptographic Discovery Volume B: Approach, Architecture, and Security
+    Characteristics of Public Key Application Discovery Tools'
+  - '203 204 205 206 This volume covers the demonstration activities focused on the
+    use of automated discovery tools. These tools identify instances of quantum-vulnerable
+    public-key algorithms that are widely deployed across '
+- id: src-pqc-q7-boringssl-mlkem
+  stale: false
+  title: <!DOCTYPE html>
+  publisher: Google BoringSSL
+  url: https://boringssl.googlesource.com/boringssl/+/refs/heads/master/include/openssl/mlkem.h
+  fetched: '2026-12-13'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.65
+  archive: docs/research/sources/src-pqc-q7-boringssl-mlkem.md
+  raw: docs/research/sources/raw/src-pqc-q7-boringssl-mlkem.h
+  markdown: docs/research/sources/md/src-pqc-q7-boringssl-mlkem.md
+  sha256: 8c9c76cd4026e53b68c1d8b6a49b08a57beeeff23e6b2ec0bdb59009266deefb
+  bytes: 85062
+  used_in: []
+  claims:
+  - The contents of this</span></td> </tr> <tr class="u-pre u-monospace FileContents-line">
+    <td class="u-lineNum u-noSelect FileContents-lineNum" data-line-number="41"></td>
+    <td class="FileContents-lineContents" id="41"><spa
+  - The contents of this</span></td> </tr> <tr class="u-pre u-monospace FileContents-line">
+    <td class="u-lineNum u-noSelect FileContents-lineNum" data-line-number="41"></td>
+    <td class="FileContents-lineContents" id="41"><spa
+- id: src-pqc-q7-aws-pqkeys
+  stale: false
+  title: Post-quantum keys in AWS KMS
+  publisher: Amazon Web Services
+  url: https://docs.aws.amazon.com/kms/latest/developerguide/pqkeys.html
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q7-aws-pqkeys.md
+  raw: docs/research/sources/raw/src-pqc-q7-aws-pqkeys.html
+  markdown: docs/research/sources/md/src-pqc-q7-aws-pqkeys.md
+  sha256: 340ba8cc0f45ada6caf5c948dfcea60a90a7eaca4b701e64258fec1ca73cf6f2
+  bytes: 22185
+  used_in: []
+  claims:
+  - National Institute of Standards and Technology (NIST) began a public standardization
+    effort for these algorithms in 2016. In August 2024, NIST published its first
+    post-quantum cryptography standards. These include FIPS 2
+  - National Institute of Standards and Technology (NIST) began a public standardization
+    effort for these algorithms in 2016. In August 2024, NIST published its first
+    post-quantum cryptography standards. These include FIPS 2
+- id: src-pqc-q7-aws-pqtls
+  stale: false
+  title: Using hybrid post-quantum TLS with AWS KMS
+  publisher: Amazon Web Services
+  url: https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q7-aws-pqtls.md
+  raw: docs/research/sources/raw/src-pqc-q7-aws-pqtls.html
+  markdown: docs/research/sources/md/src-pqc-q7-aws-pqtls.md
+  sha256: ac50afa14dcfce63ccad19d801c65acfbe1c8866f1217ba62376ba845148bb6a
+  bytes: 26555
+  used_in: []
+  claims:
+  - '# Using hybrid post-quantum TLS with AWS KMS The data that you send to AWS Key
+    Management Service (AWS KMS) is protected in transit by the encryption provided
+    by a Transport Layer Security (TLS) connection. The classic c'
+  - '# Using hybrid post-quantum TLS with AWS KMS The data that you send to AWS Key
+    Management Service (AWS KMS) is protected in transit by the encryption provided
+    by a Transport Layer Security (TLS) connection. The classic c'
+- id: src-pqc-q7-gcp-pqc-insights
+  stale: false
+  title: This page describes how to use the **Post-quantum cryptography (PQC) insights**
+  publisher: Google Cloud
+  url: https://docs.cloud.google.com/kms/docs/view-pqc-insights
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q7-gcp-pqc-insights.md
+  raw: docs/research/sources/raw/src-pqc-q7-gcp-pqc-insights.html
+  markdown: docs/research/sources/md/src-pqc-q7-gcp-pqc-insights.md
+  sha256: 3eff8f5eee80b35cb7e87d3d4fdf2f156ed9dcaf61994b92bacf0a23991f4442
+  bytes: 162118
+  used_in: []
+  claims:
+  - This page describes how to use the **Post-quantum cryptography (PQC) insights**
+    chart in the Cloud KMS **Key management overview** in the Google Cloud console
+    to help evaluate your inventory of asymmetric keys and prepar
+  - This page describes how to use the **Post-quantum cryptography (PQC) insights**
+    chart in the Cloud KMS **Key management overview** in the Google Cloud console
+    to help evaluate your inventory of asymmetric keys and prepar
+- id: src-pqc-q7-gcp-kem-blog
+  stale: false
+  title: Announcing quantum-safe Key Encapsulation Mechanisms in Cloud KMS
+  publisher: Google Cloud
+  url: https://cloud.google.com/blog/products/identity-security/announcing-quantum-safe-key-encapsulation-mechanisms-in-cloud-kms
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q7-gcp-kem-blog.md
+  raw: docs/research/sources/raw/src-pqc-q7-gcp-kem-blog.html
+  markdown: docs/research/sources/md/src-pqc-q7-gcp-kem-blog.md
+  sha256: 0528107a8c71ef2c608aeaefa5826bd47a62f3332886b94e9a1737614d9f89f2
+  bytes: 227204
+  used_in: []
+  claims:
+  - '# Announcing quantum-safe Key Encapsulation Mechanisms in Cloud KMS ##### Ioanna
+    Tzialla Software Engineer ##### Sophie Schmieg Senior Staff Cryptography Engineer
+    Quantum computing presents a new frontier for technology,'
+  - Following our recent announcement of quantum-safe digital signatures in Google
+    Cloud Key Management Service (Cloud KMS), we are excited to expand our quantum-safe
+    capabilities. We are now announcing support for post-quan
+- id: src-pqc-q7-azure-keytypes
+  stale: false
+  title: Access to this page requires authorization. You can try signing in or changing
+    directories.
+  publisher: Microsoft Azure
+  url: https://learn.microsoft.com/en-us/azure/key-vault/keys/about-keys-details
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q7-azure-keytypes.md
+  raw: docs/research/sources/raw/src-pqc-q7-azure-keytypes.html
+  markdown: docs/research/sources/md/src-pqc-q7-azure-keytypes.md
+  sha256: b09a962104545b05271d43b96fb87b7d09ce10e13bffe1518dc57f2504948e9d
+  bytes: 68742
+  used_in: []
+  claims:
+  - For full details on symmetric (oct-HSM / AES) algorithms and HMAC sign/verify,
+    see Symmetric key algorithms. | Key types/sizes/curves | Encrypt/Decrypt (Wrap/Unwrap)
+    | Sign/Verify | |---|---|---| | EC-P256, EC-P256K, EC-
+  - Note Access to this page requires authorization. You can try signing in or changing
+    directories. Access to this page requires authorization. You can try changing
+    directories. This article describes key types, algorithms,
+- id: src-pqc-q7-thales-luna
+  stale: false
+  title: Post Quantum Algorithms
+  publisher: Thales
+  url: https://thalesdocs.com/gphsm/luna/7/docs/pci/Content/sdk/extensions/pqc/post_quantum_algorithms.htm
+  fetched: '2026-12-13'
+  tier: T3
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.5
+  archive: docs/research/sources/src-pqc-q7-thales-luna.md
+  raw: docs/research/sources/raw/src-pqc-q7-thales-luna.html
+  markdown: docs/research/sources/md/src-pqc-q7-thales-luna.md
+  sha256: 43a9b0ec5f825eddf118a80a266a9385d6ddae59c28686854b2cfac0e8e0900b
+  bytes: 43545
+  used_in: []
+  claims:
+  - '## Post Quantum Algorithms Demand for post-quantum computing safe algorithms
+    is strong, wide-spread, and increasing. Among the first such algorithms to receive
+    official approval were LMS-HSS, which are useful in some sce'
+  - Among the first such algorithms to receive official approval were LMS-HSS, which
+    are useful in some scenarios while having drawbacks in others (such as not being
+    copyable, thus no backup and no HA replication are possibl
+- id: src-pqc-q8-cloudflare-sizing
+  stale: false
+  title: Sizing Up Post-Quantum Signatures
+  publisher: Cloudflare
+  url: https://blog.cloudflare.com/sizing-up-post-quantum-signatures/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q8-cloudflare-sizing.md
+  raw: docs/research/sources/raw/src-pqc-q8-cloudflare-sizing.html
+  markdown: docs/research/sources/md/src-pqc-q8-cloudflare-sizing.md
+  sha256: 2579da7e1356afa9b76ed7ef06a820dc2a72aeb5df08d32c4ff7f4dcd97347a2
+  bytes: 308885
+  used_in: []
+  claims:
+  - Because we pick the number of certificates randomly, the graph is noisy. To get
+    a clearer picture, we started storing the number of certificates added in the
+    corresponding control request, which gives us the graph on the
+  - 'OpenSSL, for instance, rejects one of 102kB. The most stingy we found is Go’s
+    TLS client, which rejects a handshake larger than 64kB. Because of this, we tested
+    with between 1 and 59 dummy certificates. ### Intermezzo: T'
+- id: src-pqc-q8-cloudflare-pqall
+  stale: false
+  title: 'Defending against future threats: Cloudflare goes post-quantum'
+  publisher: Cloudflare
+  url: https://blog.cloudflare.com/post-quantum-for-all/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q8-cloudflare-pqall.md
+  raw: docs/research/sources/raw/src-pqc-q8-cloudflare-pqall.html
+  markdown: docs/research/sources/md/src-pqc-q8-cloudflare-pqall.md
+  sha256: 2af2f6877d9716ec00f26a1619f76efd2bc2a53eb40309531716634344594d26
+  bytes: 325556
+  used_in: []
+  claims:
+  - The security of X25519 is based on the discrete logarithm problem for elliptic
+    curves, which is vulnerable to quantum attacks, as it is easily solved by a cryptographically
+    relevant quantum computer using Shor’s algorith
+  - '# Defending against future threats: Cloudflare goes post-quantum This post is
+    also available in Deutsch, Español, Français, 日本語, and 简体中文. There is an expiration
+    date on the cryptography we use every day. It’s not easy t'
+- id: src-pqc-q8-cloudflare-pq2024
+  stale: false
+  title: The state of the post-quantum Internet
+  publisher: Cloudflare
+  url: https://blog.cloudflare.com/pq-2024
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q8-cloudflare-pq2024.md
+  raw: docs/research/sources/raw/src-pqc-q8-cloudflare-pq2024.html
+  markdown: docs/research/sources/md/src-pqc-q8-cloudflare-pq2024.md
+  sha256: 650341d193b03ade4ec6dcf67a2ab430c332fd2c0380183f9753db4b4cb7204c
+  bytes: 407954
+  used_in: []
+  claims:
+  - '# The state of the post-quantum Internet Today, nearly **two percent** of all
+    TLS 1.3 connections established with Cloudflare are secured with **post-quantum
+    cryptography.** We expect to see double-digit adoption by the '
+  - 'In good spirits, in September 2016, we announced that we support TLS 1.3. The
+    followup blog in December 2017 had a rather different tone: “Why TLS 1.3 isn’t
+    in browsers yet”. Adoption of TLS 1.3 in December 2017: less th'
+- id: src-pqc-q8-chromium-kyber-2023
+  stale: false
+  title: Teams across Google are working hard to prepare the web for the migration
+    to quantum-resistant cryptography. Continuing with our strategy for handling this
+    major transiti
+  publisher: Google Chromium
+  url: https://blog.chromium.org/2023/08/protecting-chrome-traffic-with-hybrid.html
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q8-chromium-kyber-2023.md
+  raw: docs/research/sources/raw/src-pqc-q8-chromium-kyber-2023.html
+  markdown: docs/research/sources/md/src-pqc-q8-chromium-kyber-2023.md
+  sha256: 865dcd54681a9031de51e93895b8e85daa3e58841bbab402f1788a93021dc110
+  bytes: 178539
+  used_in: []
+  claims:
+  - Continuing with our strategy for handling this major transition, we are updating
+    technical standards, testing and deploying new quantum-resistant algorithms, and
+    working with the broader ecosystem to help ensure this eff
+  - Continuing with our strategy for handling this major transition, we are updating
+    technical standards, testing and deploying new quantum-resistant algorithms, and
+    working with the broader ecosystem to help ensure this eff
+- id: src-pqc-q8-google-bughunters
+  stale: false
+  title: bughunters.google.com uses cookies to deliver and enhance the quality of
+    its services and to analyze traffic. If you agree, cookies are also used to serve
+    advertising and
+  publisher: Google
+  url: https://bughunters.google.com/blog/why-hybrid-deployments-are-key-to-secure-pqc-migration
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q8-google-bughunters.md
+  raw: docs/research/sources/raw/src-pqc-q8-google-bughunters.html
+  markdown: docs/research/sources/md/src-pqc-q8-google-bughunters.md
+  sha256: da6b73e02bad37a93824025bda4cc8e94f134fab28ef4e982dd3ab5bc96b7bce
+  bytes: 16118
+  used_in: []
+  claims:
+  - If you agree, cookies are also used to serve advertising and to personalize the
+    content and advertisements that you see. [Learn more](https://policies.google.com/technologies/cookies?hl=en)
+    AgreeNo thanks [Skip to Conten
+  - If you agree, cookies are also used to serve advertising and to personalize the
+    content and advertisements that you see. [Learn more](https://policies.google.com/technologies/cookies?hl=en)
+    AgreeNo thanks [Skip to Conten
+- id: src-pqc-q8-madweb-2024
+  stale: false
+  title: The impact of data-heavy, post-quantum TLS 1.3
+  publisher: arXiv authors
+  url: https://csrc.nist.gov/csrc/media/Events/2024/fifth-pqc-standardization-conference/documents/papers/the-impact-of-data-heavy-post-quantum.pdf
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q8-madweb-2024.md
+  raw: docs/research/sources/raw/src-pqc-q8-madweb-2024.pdf
+  markdown: docs/research/sources/md/src-pqc-q8-madweb-2024.md
+  sha256: 9c72292e4454b038b27d3926c3c44ce0800bf1f43cd85112f99a8121d12e80b6
+  bytes: 2168084
+  used_in: []
+  claims:
+  - The impact of data-heavy, post-quantum TLS 1.3 on the Time-To-Last-Byte of real-world
+    connections Panos Kampanakis Will Childs-Klein Amazon Web Services kpanos@amazon.com
+    Amazon Web Services childw@amazon.com Abstract—It
+  - The impact of data-heavy, post-quantum TLS 1.3 on the Time-To-Last-Byte of real-world
+    connections Panos Kampanakis Will Childs-Klein Amazon Web Services kpanos@amazon.com
+    Amazon Web Services childw@amazon.com Abstract—It
+- id: src-pqc-q8-kyberslash
+  stale: false
+  title: Various Kyber software libraries in various environments leak secret information
+    into timing, specifically because
+  publisher: Bernstein et al. (disclosure)
+  url: https://kyberslash.cr.yp.to/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q8-kyberslash.md
+  raw: docs/research/sources/raw/src-pqc-q8-kyberslash.html
+  markdown: docs/research/sources/md/src-pqc-q8-kyberslash.md
+  sha256: af12e20c9c5c387226763901418fc746573e0ff2939a828e229381de58b4af99
+  bytes: 4059
+  used_in: []
+  claims:
+  - the number of CPU cycles for division in various environments varies depending
+    on the inputs to the division, and - this variation appears within the range of
+    numerators used in these libraries. The KyberSlash pages - tr
+  - Various Kyber software libraries in various environments leak secret information
+    into timing, specifically because - these libraries include a line of code that
+    divides a secret numerator by a public denominator, - the n
