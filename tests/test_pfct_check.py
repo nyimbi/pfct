@@ -1684,6 +1684,18 @@ class PromptBundleTest(unittest.TestCase):
 		self.assertLess(body.index("### 4. Plan"), body.index("### 5. Build"))
 		self.assertIn("before changing any product code", body)
 
+	def test_prompt_is_a_router_loading_one_stage_at_a_time(self):
+		body = self.read("prompt.md")
+		self.assertIn("Load exactly one stage prompt at a time", body)
+		self.assertIn("$KIT/prompts/measure.md", body)
+		self.assertIn("$KIT/prompts/build.md", body)
+		measure = self.read("prompts/measure.md")
+		for needle in ("Performance", "Security", "interface floor", "census every form", "before changing any product code"):
+			self.assertIn(needle, measure)
+		build = self.read("prompts/build.md")
+		for needle in ("one bounded item", "tests first", "one commit per change"):
+			self.assertIn(needle, build)
+
 	def test_prompt_requires_an_independent_reviewer(self):
 		body = self.read("prompt.md")
 		self.assertIn("did not build the product", body)
@@ -1698,7 +1710,7 @@ class PromptBundleTest(unittest.TestCase):
 
 	def test_prompt_hands_each_role_its_brief(self):
 		body = self.read("prompt.md")
-		for name in ("research", "innovation", "product", "foundation", "plan", "review", "design", "landing"):
+		for name in ("research", "innovation", "product", "foundation", "measure", "plan", "build", "review", "design", "landing"):
 			self.assertIn(f"$KIT/prompts/{name}.md", body)
 			self.assertTrue(os.path.isfile(os.path.join(KIT, "prompts", f"{name}.md")), name)
 

@@ -67,6 +67,10 @@ Design intent claimed in `aim.md`, `catalog.md` or `changes.md` (the direction, 
 
 **9. Calibrate against the owner's rulings.** If `docs/pfct/decisions.md` or the owner's judgement file records rulings on interfaces (what the owner changed, kept, or rejected, and why), use them as references for taste. Where your verdict on a surface would contradict a recorded ruling, say so in `why` rather than silently overruling it.
 
+## Finishing (final round only)
+
+When the last milestone is built, the coordinator first refreshes the documents people read from the finished product, not from the plan: walk every job again as its actor, including every new one, and rewrite the jobs table in `catalog.md` with today's status, screens, affordances and checks; update the feature entries; and mark in `changes.md` what shipped and what the checks and reviews showed. Then run one full review of every job, which also checks the refreshed table against the product. `score` fails while either document predates the latest product change. Your review of that refreshed state is the last thing a run does: a product change after your round makes it stale.
+
 ## What you write
 
 Append one round to `docs/pfct/review.yaml` in the format of `schemas/review.example.yaml`, with `commit` set to the commit you reviewed (`git rev-parse HEAD`), and commit it yourself:

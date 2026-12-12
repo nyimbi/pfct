@@ -11,7 +11,7 @@ The kit is the specification. This skill finds it and starts the run.
 
 - **REPO**: `git -C "$PWD" rev-parse --show-toplevel`. If that fails, stop and say so.
 - **KIT**: the directory holding `bin/pfct_check.py` and `prompt.md`. Try two levels above this skill's folder, then `~/src/pjs/tooling/pfct`. If neither has it, stop.
-- Read `$KIT/prompt.md` in full and follow it exactly.
+- Read `$KIT/prompt.md` in full (it is the router/kernel) and follow it exactly. Load exactly one stage prompt from `$KIT/prompts/` at a time, when you reach that stage; do not preload later stages.
 
 ## The loop
 

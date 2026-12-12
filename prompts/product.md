@@ -92,4 +92,13 @@ Then every feature the product has or will have, one entry each, grouped by the 
 
 For each new capability, the entry is a full specification: the problem with its evidence, the user and the moment, the experience step by step including edge cases and failure states, acceptance criteria, the metric and target, non-goals, the technical design, and open questions.
 
-Then put the jobs into `target.yaml`, each with its `kind` and `domain`, and the checks that will prove them. `target.yaml` lists the domains (from `$KIT/DISSECTION.md`), and every domain has at least 20 jobs of kind `new`; `score` counts them. Keep the catalog current through the run: when a feature ships, record what shipped and what the check showed.
+Then write `target.yaml`:
+
+- **Domains.** The product cut into the areas its users experience, usually 3 to 8, each large enough to carry 20 distinct new capabilities. These are product domains, not code directories: map the code domains from `$KIT/DISSECTION.md` into them, and merge any area too small to sustain 20 capabilities without padding into its neighbour. The foundation reviewer judges the cut.
+- **Jobs.** The jobs this run will deliver, as scoped in the catalog, each with its `kind` and `domain`, and the checks that will prove them. Every domain gets at least 20 brand-new, high-value capabilities that no product offers, that do not overlap one another, and that are built with the state-of-the-art method for each, named with its archived source; `score` counts them per domain, and the foundation reviewer rejects padding. The catalog holds everything users need; the target holds what this run commits to, and the run is not done until every job in it is better than its benchmark. Three kinds, and the target needs all three: jobs the product does today and must do better, jobs competitors do that this product lacks, and new capabilities that no product offers yet. The third kind is where the product becomes better than the state of the art rather than equal to it. Use `$KIT/USERS.md` for evidence about users.
+- **Benchmark.** For each job, the best existing product at it, what it does, and an archived source. For a new capability, the benchmark is how people cope today: the spreadsheet, the script, the manual process, with evidence of what it costs them.
+- **Edge.** For each job, what ours will do that the benchmark cannot.
+- **Pain.** The precise problem the product solves: who has it, the moment it bites, what it costs, and a sentence a user actually said, with an archived source.
+- **Architecture.** The target shape: the layers, the owner of each concept, and the rules the code must keep.
+
+`target.yaml` lists the domains (from `$KIT/DISSECTION.md`), and every domain has at least 20 jobs of kind `new`; `score` counts them. Keep the catalog current through the run: when a feature ships, record what shipped and what the check showed.

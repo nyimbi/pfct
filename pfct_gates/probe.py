@@ -76,7 +76,7 @@ def _source_form_files(root):
 
 
 def _security_advisory(r, entries):
-	"""A run with auth surfaces should carry security invariants (prompt.md step 3).
+	"""A run with auth surfaces should carry security invariants (prompts/measure.md in the kit).
 
 	Advisory only: the warning makes missing security evaluation visible; it
 	never blocks a run.
@@ -92,7 +92,7 @@ def _security_advisory(r, entries):
 	if any(w in low for w in ("authenticat", "login", "session", "vercel", "credential", "permission", "role")):
 		r.warn(False, "probe/security",
 			"aim.md names auth surfaces but invariants.yaml has no security invariant; "
-			"inspect the threat surface and add per-surface checks (prompt.md step 3, Security), or record why none is needed")
+			"inspect the threat surface and add per-surface checks per $KIT/prompts/measure.md (Security), or record why none is needed")
 
 
 def _performance_advisory(r, entries):
@@ -111,7 +111,7 @@ def _performance_advisory(r, entries):
 	if any(w in low for w in ("dashboard", "queue", "console", "operate", "report", "list", "search")):
 		r.warn(False, "probe/performance",
 			"aim.md names operator surfaces but invariants.yaml has no performance invariant; "
-			"set latency budgets at real cardinality and add checks (prompt.md step 3, Performance), or record why none is needed")
+			"set latency budgets at real cardinality and add checks per $KIT/prompts/measure.md (Performance), or record why none is needed")
 
 
 def _forms_advisory(r, entries):
