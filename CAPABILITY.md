@@ -94,6 +94,8 @@ The bar is not "present". It is match or beat the best selected competitor on th
 
 Sixteen clusters, one capability each at minimum. A cluster that genuinely does not apply is recorded with `class: parity` and a `not_applicable_reason`, which is a judgement the reviewer defends, not a silence.
 
+Post-quantum enablement is not a seventeenth hygiene cluster; it is evaluated inside the security inspection (prompts/measure.md): a cryptographic inventory, harvest-now-decrypt-later exposure by data lifetime, crypto-agility, and a migration path to the NIST PQC standards for long-lived confidential data and signatures. It surfaces as ordinary `secrets`/`auth_session` findings when the inventory is absent or the migration path is missing, and as plan items when remediation is needed.
+
 ### Eight agentic clusters
 
 Third-party agents are becoming users of platforms: they act on a user's account, ask questions, and complete jobs without a human driving the screen. A platform is fit for that world only if an external agent can discover what it may do, authenticate under the user's delegation, do the core jobs, ask when blocked, and be audited doing it. This family evaluates that fitness. It is deliberately not prescriptive about mechanism: MCP servers, public APIs, CLIs, event streams, and skill catalogs all count as agentic interfaces if they satisfy the cluster questions; what is evaluated is the fitness, never the brand of protocol. A cluster that genuinely does not apply (a product with no plausible agent users) is recorded `class: parity` with a `not_applicable_reason` the reviewer defends — silence is not an option, judgment is.
