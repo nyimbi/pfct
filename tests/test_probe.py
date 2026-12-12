@@ -245,5 +245,43 @@ class ArchitectureDossierAdvisoryTest(unittest.TestCase):
 		self.assertFalse(any("architecture.html" in a for a in report.advisories), report.advisories)
 
 
+class AffordanceAdvisoryTest(unittest.TestCase):
+	def setUp(self):
+		tmp = tempfile.TemporaryDirectory()
+		self.addCleanup(tmp.cleanup)
+		self.root = tmp.name
+		os.makedirs(os.path.join(self.root, "docs", "pfct"))
+
+	def probe(self, *entries):
+		body = "invariants:\n" + "".join(
+			ENTRY.format(id=i, severity=s, run=r) for i, s, r in entries
+		)
+		with open(os.path.join(self.root, "docs", "pfct", "invariants.yaml"), "w", encoding="utf-8") as fh:
+			fh.write(body)
+		report = Report(self.root)
+		check_probe(report)
+		return report
+
+	def write_aim(self, text):
+		with open(os.path.join(self.root, "docs", "pfct", "aim.md"), "w", encoding="utf-8") as fh:
+			fh.write(text)
+
+	def test_screen_without_affordance_list_warns(self):
+		self.write_aim("The billing screen has one form.")
+		report = self.probe(("A", "P1", "'true'"))
+		self.assertTrue(any("affordance" in a for a in report.advisories), report.advisories)
+		self.assertEqual(report.failures, [])
+
+	def test_affordance_list_in_aim_silences_advisory(self):
+		self.write_aim("The billing screen: affordances listed per page below.")
+		report = self.probe(("A", "P1", "'true'"))
+		self.assertFalse(any("affordance" in a for a in report.advisories), report.advisories)
+
+	def test_affordance_invariant_silences_advisory(self):
+		self.write_aim("The billing screen has one form.")
+		report = self.probe(("AFFORD-01", "P1", "'true'"))
+		self.assertFalse(any("affordance" in a for a in report.advisories), report.advisories)
+
+
 if __name__ == "__main__":
 	unittest.main()

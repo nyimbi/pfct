@@ -38,7 +38,7 @@ For a product with a screen, add the interface floor as `correctness` checks, ru
 
 ## Forms census
 
-If the product has forms, census every form and orphan control in the repository into `aim.md` (design.md 5a) and write at least one correctness invariant per censused form — label association, error linkage and announcement, validation timing, disabled inputs. A malformed form's failing invariant is remediation backlog for step 4, recorded and planned, never a reason to stop.
+If the product has forms, census every form and orphan control in the repository into `aim.md` (design.md 5a) and write at least one correctness invariant per censused form — label association, error linkage and announcement, validation timing, disabled inputs. A malformed form's failing invariant is remediation backlog for step 4, recorded and planned, never a reason to stop. For every page (with or without forms), `aim.md` also carries the affordance list from design.md 5b — at least 20 generated affordances per page, each adopted or rejected with a reason — and adopted affordances that guard a fact (validation timing, undo, confirmation, autocomplete source labelling) get invariants; the rest are judged in step 6.
 
 ## What quality is not measured here
 

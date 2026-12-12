@@ -136,6 +136,26 @@ def _architecture_advisory(r, entries):
 		"run the architecture investigation (prompts/architecture.md in the kit) and record component dispositions, or record why none is needed")
 
 
+def _affordance_advisory(r, entries):
+	"""Pages should carry generated affordances (prompts/design.md 5b).
+
+	Advisory only: the warning makes missing affordance evaluation visible; it
+	never blocks a run.
+	"""
+	if any("afford" in e["id"].lower() for e in entries):
+		return
+	try:
+		with open(os.path.join(r.root, "docs", "pfct", "aim.md"), encoding="utf-8", errors="ignore") as fh:
+			aim = fh.read().lower()
+	except OSError:
+		return
+	if any(w in aim for w in ("screen", "page", "form")) and "affordance" not in aim:
+		r.warn(False, "probe/affordances",
+			"aim.md names screens/pages/forms but records no affordance list; "
+			"generate at least 20 affordances per page in aim.md (prompts/design.md 5b), adopt or reject each with a reason, "
+			"and add invariants for the adopted affordances that guard facts")
+
+
 def _forms_advisory(r, entries):
 	"""Every form in the tree should be censused and evaluated (design.md 5a).
 
@@ -212,6 +232,7 @@ def check_probe(r):
 		json.dump(ledger, fh, indent=2, sort_keys=True)
 		fh.write("\n")
 	_forms_advisory(r, entries)
+	_affordance_advisory(r, entries)
 	_architecture_advisory(r, entries)
 	_security_advisory(r, entries)
 	_performance_advisory(r, entries)
