@@ -1951,3 +1951,373 @@ findings:
   - src-dr-deepbench2
   strength: reported
   status: supported
+- id: F-PQC-Q1-01
+  statement: 'FIPS 203 ML-KEM finalized 2024-08-13: ML-KEM-512/768/1024 at security
+    categories 1/3/5; ML-KEM-768 (1184-byte encapsulation key, 1088-byte ciphertext)
+    is the recommended default'
+  sources:
+  - src-pqc-q1-fips203-pdf
+  - src-pqc-q1-fips203-page
+  strength: reported
+  status: supported
+- id: F-PQC-Q1-02
+  statement: 'FIPS 204 ML-DSA finalized 2024-08-13: ML-DSA-44/65/87 (pk 1312/1952/2592
+    B, signatures 2420/3309/4627 B); category-2 set drops to category 1 if RBG strength
+    <192 bits'
+  sources:
+  - src-pqc-q1-fips204-pdf
+  strength: reported
+  status: supported
+- id: F-PQC-Q1-03
+  statement: 'FIPS 205 SLH-DSA finalized 2024-08-13: 12 parameter sets, 32-64 B public
+    keys, signatures 7856-49856 B, EUF-CMA only up to 2^64 signatures per key'
+  sources:
+  - src-pqc-q1-fips205-pdf
+  strength: reported
+  status: supported
+- id: F-PQC-Q1-04
+  statement: 'FN-DSA (FALCON) was selected in 2022 but is NOT standardized: NIST pages
+    updated 2026-12-10 still list FIPS coming soon and no FIPS 206 draft/final was
+    found at expected URLs on 2026-12-13'
+  sources:
+  - src-pqc-q1-selected-algorithms
+  - src-pqc-q1-project-page
+  - src-pqc-q1-nist-selection-2022
+  strength: reported
+  status: supported
+- id: F-PQC-Q1-05
+  statement: HQC was selected 2025-03-11 as the backup code-based KEM; still pre-draft
+    at Dec 2026 listing, final expected 2027
+  sources:
+  - src-pqc-q1-nist-hqc-2025
+  - src-pqc-q1-ir8545
+  strength: reported
+  status: supported
+- id: F-PQC-Q2-01
+  statement: 'NIST IR 8547 final (Oct 2026): quantum-vulnerable signature and key-establishment
+    algorithms deprecated after 2030 and disallowed after 2035; symmetric standards
+    not expected to transition'
+  sources:
+  - src-pqc-q2-ir8547-final-pdf
+  strength: reported
+  status: supported
+- id: F-PQC-Q2-02
+  statement: 'US federal accelerated deadlines restated in IR 8547 final: PQC key
+    establishment for high-value/high-impact systems by 2030-12-31, signatures by
+    2031-12-31, TLS 1.3 no later than 2030-01-02'
+  sources:
+  - src-pqc-q2-ir8547-final-pdf
+  strength: reported
+  status: supported
+- id: F-PQC-Q2-03
+  statement: 'EU timeline: Recommendation 2024/1101 dated 2024-04-11; coordinated
+    roadmap milestones 2026-12-31 first steps, 2030-12-31 high-risk complete (10+
+    year confidentiality = high-risk), 2035-12-31 medium complete'
+  sources:
+  - src-pqc-q2-eu-recommendation
+  - src-pqc-q2-eu-roadmap-pdf
+  strength: reported
+  status: supported
+- id: F-PQC-Q2-04
+  statement: 'UK NCSC: discovery and initial migration plan by 2028, highest-priority
+    migration by 2031 (sharpened to 1 Jan 2031 in Dec 2026 statement), complete migration
+    by 2035'
+  sources:
+  - src-pqc-q2-ncsc-timelines
+  - src-pqc-q2-ncsc-dec2026
+  strength: reported
+  status: supported
+- id: F-PQC-Q2-05
+  statement: 'CNSA 2.0 NSS dates as reported in the Q2 note from search-index snippets
+    of NSA primaries (NSA PDFs 403-blocked to coordinator archiving lanes 2026-12-13):
+    new acquisitions compliant from 2027, phase-out by 2030-12-31, mandated by 2031-12-31
+    — primary bytes not archived, treat as reported pending primary capture'
+  sources:
+  - src-pqc-q2-ir8547-final-pdf
+  strength: reported
+  status: unresolved
+- id: F-PQC-Q3-01
+  statement: 'Mosca''s theorem formalised: with X = secrecy shelf-life, Y = migration
+    time, Z = collapse time, exposed iff X+Y>Z, and X>Z alone means ciphertext created
+    today is already lost; probabilistic form P(exposed) approx P(harvested) x P(Z
+    < X+Y)'
+  sources:
+  - src-pqc-q3-mosca-mirror
+  strength: reported
+  status: supported
+- id: F-PQC-Q3-02
+  statement: 'Worked exposure instance: with Z in [10,16] years (BSI via EU roadmap)
+    and Y in [5,10] years (EU), even the minimum high-risk class (X=10, Y=5) is protected
+    only at maximum Z, and X>=20 classes fail across the whole band regardless of
+    migration speed'
+  sources:
+  - src-pqc-q2-eu-roadmap-pdf
+  - src-pqc-q3-springer-review
+  strength: reported
+  status: supported
+- id: F-PQC-Q3-03
+  statement: 'Operational taxonomy (EU roadmap / TNO handbook): score weakness x impact
+    x effort 0-4 into low/medium/high; high-risk = confidentiality damage still significant
+    after >=10 years, protected by end-2030; effort over 8 years forces medium/high'
+  sources:
+  - src-pqc-q3-tno-handbook
+  - src-pqc-q2-eu-roadmap-pdf
+  strength: reported
+  status: supported
+- id: F-PQC-Q3-04
+  statement: Harvest-now-decrypt-later is asserted as present activity by CISA/NSA/NIST,
+    BIS and NCSC primaries; harvest storage economics priced at $12.16/TB-year in
+    one 2026 measurement paper — no source measures actual adversary archives
+  sources:
+  - src-pqc-q3-cisa-factsheet
+  - src-pqc-q3-bis-leap
+  - src-pqc-q3-harvest-econ-html
+  strength: reported
+  status: supported
+- id: F-PQC-Q3-05
+  statement: 'Retention period is not confidentiality lifetime: statutory retention
+    (e.g. HIPAA 6yr, financial 3/6/7yr) understates secrecy duties, which run to record/instrument
+    life and effectively perpetually for genomic/biometric data'
+  sources:
+  - src-pqc-q3-springer-review
+  - src-pqc-q3-ncsc-whitepaper
+  strength: reported
+  status: supported
+- id: F-PQC-Q4-01
+  statement: RFC 9370 (2023) is IKEv2 hybrid key exchange, not TLS; TLS hybrid authority
+    is RFC 9954/RFC 10024 with X25519MLKEM768 (0x11EC) Recommended, obsoleting pre-standard
+    Kyber codepoints
+  sources:
+  - src-pqc-q4-rfc9370
+  - src-pqc-q4-rfc9954
+  - src-pqc-q4-rfc10024
+  strength: reported
+  status: supported
+- id: F-PQC-Q4-02
+  statement: 'X25519MLKEM768 wire cost: 1216 B client share and 1120 B server share
+    (+2272 B per handshake vs classical 32 B), splitting the ClientHello; pure ML-KEM
+    TLS groups remain draft-ietf-tls-mlkem'
+  sources:
+  - src-pqc-q4-draft-tls-mlkem
+  - src-pqc-q4-rfc10024
+  strength: reported
+  status: supported
+- id: F-PQC-Q4-03
+  statement: 'Browser/CDN defaults moved 2024-2025: Chrome standardized ML-KEM 0x11EC
+    in Chrome 131 (Nov 2024), Firefox 132+ (Oct 2024), Safari 26+ (Oct 2025); Cloudflare
+    origin HelloRetryRequest rate fell ~52% to 3.7% and PQ origin traffic roughly
+    doubled year over year (vendor-reported)'
+  sources:
+  - src-pqc-q4-google-kyber-blog
+  - src-pqc-q4-cloudflare-autokex
+  - src-pqc-q4-mozilla-blog
+  strength: reported
+  status: supported
+- id: F-PQC-Q4-04
+  statement: 'Hybrid latency evidence must keep both sides: Google 2024 vendor measurement
+    +4% median (Chrome desktop) vs independent 2026 longitudinal median delta 0 ms
+    (IQR -5..+5 ms, 13% of domains >10 ms) over 328,290 domains — reconciled as packetisation/HRR
+    and CDN concentration effects, not averaged'
+  sources:
+  - src-pqc-q4-chromium-amazing-bet
+  - src-pqc-q4-mind-the-gap
+  strength: reported
+  status: supported
+- id: F-PQC-Q4-05
+  statement: 'Failure rates with distinct denominators: origin PQ-first failure <0.34%
+    (Cloudflare 2023 vendor scan) vs PQC-attributable decode/packet failures <0.16%
+    of handshake-phase failures (independent 2026 scan) — neither is a browser-population
+    rate'
+  sources:
+  - src-pqc-q4-cloudflare-origins-2023
+  - src-pqc-q4-mind-the-gap
+  strength: reported
+  status: supported
+- id: F-PQC-Q5-01
+  statement: 'Signature sizes (FIPS/RFC-verified): ML-DSA pk 1312/1952/2592 B, sig
+    2420/3309/4627 B; SLH-DSA pk 32-64 B but sig 7856-49856 B; FN-DSA provisional
+    sig 666/1280 B, pk 897/1793 B'
+  sources:
+  - src-pqc-q5-rfc9881
+  - src-pqc-q5-rfc9909
+  - src-pqc-q1-fips204-pdf
+  strength: reported
+  status: supported
+- id: F-PQC-Q5-02
+  statement: 'X.509 profiles differ: RFC 9881 forbids HashML-DSA in certificates while
+    RFC 9909 specifies both pure and Hash SLH-DSA; SLH-DSA forces whole-message memory
+    residency and puts size limits on CRLs and many-SAN certificates'
+  sources:
+  - src-pqc-q5-rfc9881
+  - src-pqc-q5-rfc9909
+  strength: reported
+  status: supported
+- id: F-PQC-Q5-03
+  statement: Composite hybrid signatures (RFC 10073) cost little extra size but explicitly
+    offer no SUF-CMA against a quantum adversary — a security reduction vs pure ML-DSA;
+    the related-certificates binding draft is the non-composite alternative
+  sources:
+  - src-pqc-q5-rfc10073
+  - src-pqc-q5-draft-cert-binding
+  strength: reported
+  status: supported
+- id: F-PQC-Q5-04
+  statement: 'Derived TLS handshake cost vs Ed25519 baseline (leaf+intermediate+CertificateVerify):
+    ML-DSA-44 +9.6 kB, ML-DSA-65 +13.6 kB, ML-DSA-87 +18.8 kB, SLH-DSA-128s +23.4
+    kB, SLH-DSA-256s +89.2 kB, provisional FN-DSA-512 +3.5 kB; local signing ML-DSA
+    ~1 ms vs SLH-128s ~90 ms'
+  sources:
+  - src-pqc-q1-fips204-pdf
+  - src-pqc-q5-draft-tls-mldsa
+  strength: reported
+  status: supported
+- id: F-PQC-Q5-05
+  statement: 'HSM/KMS PQC support is per-service and incomplete: AWS KMS offers ML-DSA-44/65/87
+    only (no SLH/FN-DSA on fetched page); Google Cloud KMS lists ML-DSA and SLH-DSA-128s
+    under software protection; FN-DSA/FIPS 206 unpublished'
+  sources:
+  - src-pqc-q5-aws-kms-specs
+  - src-pqc-q5-gcp-kms-algorithms
+  strength: reported
+  status: supported
+- id: F-PQC-Q6-01
+  statement: 'NIST keeps symmetric cryptography: IR 8547 expects no transition away
+    from AES/SHA standards, and >=128-bit classical security implies at least Category
+    1; CNSA 2.0 AES-256/SHA-384 is NSS-scoped margin, not a NIST break-finding'
+  sources:
+  - src-pqc-q2-ir8547-final-pdf
+  strength: reported
+  status: supported
+- id: F-PQC-Q6-02
+  statement: 'AES-128 Grover headline iterations (~2^63.65) understate fault-tolerant
+    cost by roughly 22-54 bits: Grassl et al. 1.19x2^86 T-gates at 2953 qubits; NCSC
+    MAXDEPTH costing 2^118.1 logical qubit-cycles — Zalka optimality makes parallelisation
+    no better than splitting'
+  sources:
+  - src-pqc-q6-grassl
+  - src-pqc-q6-ncsc-grover-slides
+  - src-pqc-q6-zalka
+  strength: reported
+  status: supported
+- id: F-PQC-Q6-03
+  statement: 'Hash properties split quantumly: preimage halves (Grover) while collision
+    falls to Theta(2^(n/3)) queries plus Theta(2^(n/3)) memory (BHT, tight at full
+    scale) — SHA-256 collision 2^85.3/preimage 2^127.7, SHA-384 2^128/2^191.7 derived
+    arithmetic from the fetched bounds (256/3; (pi/4)2^128)'
+  sources:
+  - src-pqc-q6-bht
+  - src-pqc-q6-hamoudi
+  strength: reported
+  status: supported
+- id: F-PQC-Q6-04
+  statement: 'The clear symmetric/hash exception is classical and current: SHA-1 and
+    224-bit hashes fall below 80-bit collision security in SP 800-57 and are retired
+    in the SP 800-131A Rev3 draft after 2030 with a 128-bit floor from 2031; HMAC-SHA-256+
+    with full-strength keys has no quantum action item (inferred placement)'
+  sources:
+  - src-pqc-q6-sp800-57
+  - src-pqc-q6-sp800-131a-ipd
+  strength: reported
+  status: supported
+- id: F-PQC-Q6-05
+  statement: Password KDFs gain an attacker at most a quadratic speedup on guesses,
+    multiplied by an unpriced reversible memory-hard oracle cost (Blocki et al.);
+    no fetched source publishes a complete quantum Argon2/scrypt/bcrypt circuit or
+    mandates quantum-driven parameter increases
+  sources:
+  - src-pqc-q6-blocki
+  - src-pqc-q6-rfc9106
+  strength: reported
+  status: supported
+- id: F-PQC-Q7-01
+  statement: 'CBOM (CycloneDX v1.6+) is the inventory graph schema: capture algorithm
+    variant (AES-128-GCM, not ''AES''), and never conflate provides (implements) with
+    uses (exercised); hybrid combiners are graph nodes with their own security level'
+  sources:
+  - src-pqc-q7-cbom-guide
+  - src-pqc-q7-cbom-page
+  strength: reported
+  status: supported
+- id: F-PQC-Q7-02
+  statement: A plannable crypto inventory needs variant + lifecycle state/dates +
+    provider pin + owner path (securedBy reachability), including config files as
+    assets; outputs of different discovery planes do not share a format, so normalisation
+    to CBOM is the missing join (NIST SP 1800-38B draft)
+  sources:
+  - src-pqc-q7-sp1800-38b
+  - src-pqc-q7-cbom-guide
+  strength: reported
+  status: supported
+- id: F-PQC-Q7-03
+  statement: 'Crypto-agility is indirection observed three ways — provider fetch-by-name
+    (OpenSSL), TLS groups/keyshares as config data, HPKE-style KEM abstraction — and
+    default is not approved: OpenSSL 3.5 prefers hybrid groups by default yet X448MLKEM1024
+    is fips=no'
+  sources:
+  - src-pqc-q7-openssl-provider
+  - src-pqc-q7-openssl35-notes
+  strength: reported
+  status: supported
+- id: F-PQC-Q7-04
+  statement: 'KMS/HSM PQC readiness is per-service and per-firmware, never generic:
+    AWS KMS (ML-KEM/ML-DSA, per-call CloudTrail), GCP KMS (KEMs in preview Oct 2025,
+    asymmetric-only insights inventory), Thales Luna (firmware 7.9.0 + client 10.9.0),
+    Azure fetched key-types table lists no ML-* types'
+  sources:
+  - src-pqc-q7-aws-pqkeys
+  - src-pqc-q7-gcp-pqc-insights
+  - src-pqc-q7-thales-luna
+  - src-pqc-q7-azure-keytypes
+  strength: reported
+  status: supported
+- id: F-PQC-Q8-01
+  statement: 'Certificates hit a congestion wall: dummy-chain experiments (964,499
+    connections) show breakage bumps at ~10 kB and ~30 kB added, +9 kB costing ~+15%
+    handshake time and crossing 10 kB exceeding 60%; ML-DSA-44 everywhere adds 14-17
+    kB'
+  sources:
+  - src-pqc-q8-cloudflare-sizing
+  - src-pqc-q4-cloudflare-pq2025
+  strength: reported
+  status: supported
+- id: F-PQC-Q8-02
+  statement: 'Sequencing actually used in published migrations: hybrid key agreement
+    first (Chrome 10% then desktop default 2024; Cloudflare server default 2022; >50%
+    human traffic PQ by Oct 2025 vendor-reported), certificates later via multiple
+    parallel chains (single-cert composite judged a non-starter against the 10 kB
+    cliff), hybrid explicitly not permanent'
+  sources:
+  - src-pqc-q8-chromium-kyber-2023
+  - src-pqc-q4-cloudflare-pq2025
+  - src-pqc-q8-cloudflare-pqall
+  strength: reported
+  status: supported
+- id: F-PQC-Q8-03
+  statement: 'Breakage and pitfalls are measured, not hypothetical: origin fast-method
+    PQ broke 0.05% of connections (safe HelloRetryRequest became default), middleboxes
+    with hardcoded ClientHello size limits recur since 2018, KyberSlash/FN-DSA timing
+    leaks and stateful-signature slot reuse forgery are published'
+  sources:
+  - src-pqc-q4-cloudflare-autokex
+  - src-pqc-q8-kyberslash
+  - src-pqc-q4-mind-the-gap
+  strength: reported
+  status: supported
+- id: F-PQC-Q8-04
+  statement: No completed pure-PQ (non-hybrid) TLS default deployment and no classical-removal
+    precedent exists in the fetched corpus; independent PQ-certificate deployment
+    measurement does not yet exist (only 2021 dummy-chain simulation)
+  sources:
+  - src-pqc-q4-draft-tls-mlkem
+  - src-pqc-q8-cloudflare-sizing
+  strength: reported
+  status: supported
+- id: F-PQC-Q6-06
+  statement: 'CNSA 2.0''s AES-256/SHA-384 symmetric table as fetched in the Q6 note
+    via a web proxy (NSA/defense.gov primaries 403-blocked to all coordinator archiving
+    lanes on 2026-12-13): treated throughout this topic as NSS-scoped margin corroborating
+    F-PQC-Q6-01''s sense, never as an archived primary; primary capture pending'
+  sources:
+  - src-pqc-q2-ir8547-final-pdf
+  strength: reported
+  status: unresolved

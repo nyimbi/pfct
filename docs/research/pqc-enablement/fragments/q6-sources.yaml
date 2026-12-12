@@ -1,0 +1,324 @@
+# Q6 sources rows for docs/research/sources.yaml (merged 2026-12-13).
+sources:
+- id: src-pqc-q6-sp800-57
+  stale: false
+  title: NIST Special Publication 800-57 Part 1
+  publisher: NIST
+  url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q6-sp800-57.md
+  raw: docs/research/sources/raw/src-pqc-q6-sp800-57.pdf
+  markdown: docs/research/sources/md/src-pqc-q6-sp800-57.md
+  sha256: cc32391022c1382ac7c91490f6bcc8838e0f889925270da23ef4e800e2ecb7ad
+  bytes: 1688080
+  used_in: []
+  claims:
+  - The use of a deprecated algorithm means that the algorithm or key length may be
+    used if the risk of doing so is acceptable. 54 NIST SP 800-57 PART 1 REV. 5 Symmetric
+    Security Key Strength Algorithms This publication is a
+  - '(Collision-resistant) It is computationally infeasible to find any two distinct
+    inputs that map to the same output. The security strength of a hash function is
+    determined by the properties required by the application in '
+- id: src-pqc-q6-sp800-131a-ipd
+  stale: false
+  title: NIST Special Publication 800
+  publisher: NIST
+  url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar3.ipd.pdf
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q6-sp800-131a-ipd.md
+  raw: docs/research/sources/raw/src-pqc-q6-sp800-131a-ipd.pdf
+  markdown: docs/research/sources/md/src-pqc-q6-sp800-131a-ipd.md
+  sha256: 5ffdb907e0e2375901151579422a370b655e131223a2588ea418c5df1dea6e7f
+  bytes: 927584
+  used_in: []
+  claims:
+  - 'New sections are included for block cipher modes, (Sec. 2.2), key generation
+    (Sec. 4), and extendable-output functions (Sec. 12). These and other changes are
+    listed in Appendix B.3. 29 30 Question: Does the retirement da'
+  - '29 30 Question: Does the retirement date of December 31, 2030, for the 224-bit
+    hash functions pose an unacceptable burden on implementers or users? 31 32 33
+    34 35 36 37 38 This draft revision also discusses the transitio'
+- id: src-pqc-q6-sp800-107
+  stale: false
+  title: NIST Special Publication 800-107
+  publisher: NIST
+  url: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-107r1.pdf
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q6-sp800-107.md
+  raw: docs/research/sources/raw/src-pqc-q6-sp800-107.pdf
+  markdown: docs/research/sources/md/src-pqc-q6-sp800-107.md
+  sha256: 2b691bd8895cbc6793e442b1e5a45398f5ca777edc2a79072469ad05405b093b
+  bytes: 232710
+  used_in: []
+  claims:
+  - 'Blank, Acting Secretary National Institute of Standards and Technology Patrick
+    Gallagher, Under Secretary of Commerce for Standards and Technology and Director
+    Abstract Hash functions that compute a fixed-length message '
+  - Therefore, SHA-1 shall not be used in any new digital signature applications that
+    require at least 80 bits of security strength. Furthermore, SHA-1 shall not be
+    used for the generation of digital signatures after the end
+- id: src-pqc-q6-nist-faq
+  stale: false
+  title: Please see NIST's response [PDF]
+  publisher: NIST
+  url: https://csrc.nist.gov/projects/post-quantum-cryptography/faqs
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q6-nist-faq.md
+  raw: docs/research/sources/raw/src-pqc-q6-nist-faq.html
+  markdown: docs/research/sources/md/src-pqc-q6-nist-faq.md
+  sha256: 772f8f24c648fddc928c973b420ba518d61257808c4a880bb2a05e1feb9c4d34
+  bytes: 131407
+  used_in: []
+  claims:
+  - 'The key generation and decapsulation functions of the KEM will be the same as
+    the key generation and decryption functions of the original public key encryption
+    scheme. To convert a KEM to a public key encryption scheme, '
+  - Furthermore, effectively protecting against online attacks requiring more than
+    2 to the 64 queries using NIST standards would require additional protections
+    which are outside the scope of the present post-quantum standar
+- id: src-pqc-q6-ncsc-grover-slides
+  stale: false
+  title: On the practical
+  publisher: UK NCSC
+  url: https://csrc.nist.gov/csrc/media/Presentations/2024/practical-cost-of-grover-for-aes-key-recovery/images-media/sarah-practical-cost-grover-pqc2024.pdf
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q6-ncsc-grover-slides.md
+  raw: docs/research/sources/raw/src-pqc-q6-ncsc-grover-slides.pdf
+  markdown: docs/research/sources/md/src-pqc-q6-ncsc-grover-slides.md
+  sha256: fb3f2e8c2cd1331c43446c4e2a56b85473ed07e96f545ab8c22cbd7ea3c311b8
+  bytes: 727560
+  used_in: []
+  claims:
+  - On the practical cost of Grover for AES key recovery Sarah D. UK NCSC Aims • Assess
+    impact of Grover on AES for near-term quantum hardware. • Estimate logical implementation
+    and parallelisation overheads on any hardware.
+  - This information is exempt under the freedom of Information Act 2000(FOIA) and
+    may be exempt under other UK information legislation. Refer any FOIA queries to
+    ncscinfoleg@ncsc.gov.uk. All material is UK Crown copyright ©
+- id: src-pqc-q6-grover
+  stale: false
+  title: Quantum Physics
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/quant-ph/9605043
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q6-grover.md
+  raw: docs/research/sources/raw/src-pqc-q6-grover.html
+  markdown: docs/research/sources/md/src-pqc-q6-grover.md
+  sha256: 731c6fe969fa6fb97d6f01ed34405170b2b71021bba19e6a1df2b123e2e173e1
+  bytes: 39291
+  used_in: []
+  claims:
+  - 'View PDFAbstract: Imagine a phone directory containing N names arranged in completely
+    random order. In order to find someone''s phone number with a 50% probability,
+    any classical algorithm (whether deterministic or probab'
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-pqc-q6-zalka
+  stale: false
+  title: Quantum Physics
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/quant-ph/9711070
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q6-zalka.md
+  raw: docs/research/sources/raw/src-pqc-q6-zalka.html
+  markdown: docs/research/sources/md/src-pqc-q6-zalka.md
+  sha256: 2e83f5421267a77509e748427a3de512f1f9b999c9de9514a057c657ae87dd12
+  bytes: 40046
+  used_in: []
+  claims:
+  - 'View PDF HTML (experimental)Abstract: I improve the tight bound on quantum searching
+    by Boyer et al. (quant-ph/9605034) to a matching bound, thus showing that for
+    any probability of success Grovers quantum searching algo'
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-pqc-q6-bht
+  stale: false
+  title: Quantum Physics
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/quant-ph/9705002
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q6-bht.md
+  raw: docs/research/sources/raw/src-pqc-q6-bht.html
+  markdown: docs/research/sources/md/src-pqc-q6-bht.md
+  sha256: 96017dc79e5b9043ba61a4dec5db15243c126ce577d01f322f7b46e1f4da2b70
+  bytes: 40207
+  used_in: []
+  claims:
+  - 'View PDF HTML (experimental)Abstract: In this note, we give a quantum algorithm
+    that finds collisions in arbitrary r-to-one functions after only O((N/r)^(1/3))
+    expected evaluations of the function. Assuming the function '
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-pqc-q6-hamoudi
+  stale: false
+  title: Quantum Physics
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2211.12954
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q6-hamoudi.md
+  raw: docs/research/sources/raw/src-pqc-q6-hamoudi.html
+  markdown: docs/research/sources/md/src-pqc-q6-hamoudi.md
+  sha256: 369dfa1229dce99e32ba5a8ba02400081d4f0bb44da9af2cf634acf79b1a89ff
+  bytes: 42930
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Collision-resistant hashing, a fundamental
+    primitive in modern cryptography, ensures that there is no efficient way to find
+    distinct inputs that produce the same hash value. This prop
+  - In fact, our results handle all regimes between NISQ and full-scale quantum computers.
+    Previously, only results for the pre-image search problem were known for these
+    models by Sun and Zheng, Rosmanis, Chen, Cotler, Huang
+- id: src-pqc-q6-grassl
+  stale: false
+  title: Quantum Physics
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/1512.04965
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q6-grassl.md
+  raw: docs/research/sources/raw/src-pqc-q6-grassl.html
+  markdown: docs/research/sources/md/src-pqc-q6-grassl.md
+  sha256: 30d512fe93c4e4beeb247e2965b6cc176c26bded96225ad71c0455861f1db5a6
+  bytes: 40964
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:We present quantum circuits to implement
+    an exhaustive key search for the Advanced Encryption Standard (AES) and analyze
+    the quantum resources required to carry out such an attack. We
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-pqc-q6-jaques
+  stale: false
+  title: Quantum Physics
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/1910.01700
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q6-jaques.md
+  raw: docs/research/sources/raw/src-pqc-q6-jaques.html
+  markdown: docs/research/sources/md/src-pqc-q6-jaques.md
+  sha256: 7dd60b46929d76f0a96b5f3e1fcf8edf6e61b52f329e2d03004ea2926c9e37ab
+  bytes: 41477
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Grover's search algorithm gives a quantum
+    attack against block ciphers by searching for a key that matches a small number
+    of plaintext-ciphertext pairs. This attack uses $O(\sqrt{N})$
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-pqc-q6-blocki
+  stale: false
+  title: Quantum Physics
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2110.04191
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q6-blocki.md
+  raw: docs/research/sources/raw/src-pqc-q6-blocki.html
+  markdown: docs/research/sources/md/src-pqc-q6-blocki.md
+  sha256: 89d92e76dc95b499f2bfb82b9e071dd15b9d3f79af5896dc85928d99f7e85556
+  bytes: 43433
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:The classical (parallel) black pebbling game
+    is a useful abstraction which allows us to analyze the resources (space, space-time,
+    cumulative space) necessary to evaluate a function $f
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-pqc-q6-vickers-hayes
+  stale: false
+  title: '[Submitted on 3 Dec 2026]'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2612.06234
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q6-vickers-hayes.md
+  raw: docs/research/sources/raw/src-pqc-q6-vickers-hayes.html
+  markdown: docs/research/sources/md/src-pqc-q6-vickers-hayes.md
+  sha256: cd82bfea94d603e1ae7dd0cb72c7646bb701fd9aa9cb5a83a614d6de7585b2cf
+  bytes: 43011
+  used_in: []
+  claims:
+  - View PDF HTML (experimental)Abstract:Grover's algorithm is widely regarded as
+    a significant threat to password security because it reduces the complexity of
+    unstructured searches from O(N) to O(sqrt(N)), but does this re
+  - Both individuals and organizations that work with arXivLabs have embraced and
+    accepted our values of openness, community, excellence, and user data privacy.
+    arXiv is committed to these values and only works with partners
+- id: src-pqc-q6-rfc9106
+  stale: false
+  title: Internet Research Task Force (IRTF)                          A. Biryukov
+  publisher: IETF / RFC Editor
+  url: https://www.rfc-editor.org/rfc/rfc9106.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q6-rfc9106.md
+  raw: docs/research/sources/raw/src-pqc-q6-rfc9106.txt
+  markdown: docs/research/sources/md/src-pqc-q6-rfc9106.md
+  sha256: 855c06f060379e34285e83a217e9069b5c72e161a1e54df9af5cd88dbb231f31
+  bytes: 37228
+  used_in: []
+  claims:
+  - Computing the 32-Bit Values J_1 and J_2 3.4.2. Mapping J_1 and J_2 to Reference
+    Block Index [l][z] 3.5. Compression Function G 3.6. Permutation P 4. Parameter
+    Choice 5. Test Vectors 5.1. Argon2d Test Vectors 5.2. Argon2i
+  - 'Force (IRTF) A. Biryukov Request for Comments: 9106 D. Dinu Category: Informational
+    University of Luxembourg ISSN: 2070-1721 D. Khovratovich ABDK Consulting S. Josefsson
+    SJD AB September 2021 Argon2 Memory-Hard Function '

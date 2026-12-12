@@ -60,6 +60,92 @@ Plan written before searching. One researcher per sub-question, given this READM
 
 Lane 1 (this session): direct known-URL fetches (curl; NIST CSRC, rfc-editor.org, NSA, EC, NCSC, IETF datatracker) and `firecrawl-local scrape` for JS pages. Built-in websearch and Firecrawl cloud search unavailable 2026-12-12/13 (keyless/sign-in walls, logged in ui-ux-viz negatives); keyless RustXNG search was restored and may be used, with snippets treated as leads only — load-bearing claims rest on fetched full text. Each researcher logs queries and fetches verbatim in its note.
 
+## Sources
+
+86 new archived sources (raw bytes, converted markdown, located extracts, sha256 in `docs/research/sources.yaml` and `docs/research/sources/INDEX.md`, ids `src-pqc-q1-*` to `src-pqc-q8-*`). Prior corpus reuse: none load-bearing (no PQC source existed in the archive; OWASP LLM source is adjacent only). Per-question register rows are in `fragments/`; findings `F-PQC-Q1-01` to `F-PQC-Q8-04` (38 claims) are in `docs/research/findings.yaml`.
+
+PRISMA (this topic): 88 candidate URLs fetched centrally from researchers' lists; excluded 2 at screening (NSA CNSA suite page and NSA Dec-2026 press page, HTTP 403 on curl and firecrawl-local — CNSA-dated claims re-scoped to fetched IR 8547/NCSC restatements and capped in F-PQC-Q2-05 `unresolved`); archived 86. Researcher-level negatives (wrong arXiv IDs discarded on title-check, Springer/BugHunters stubs recovered via firecrawl-local, EU PDFs recovered by pdftotext after extension mislabel) are logged in q-notes.
+
+| Question | Sources archived | Independent of vendor? |
+|---|---|---|
+| Q1 standards | src-pqc-q1-fips203-page/pdf, fips204-page/pdf, fips205-page/pdf, nist-selection-2022, nist-hqc-2025, csrc-hqc-news, ir8545, project-page, selected-algorithms | yes (NIST primaries) |
+| Q2 timelines | src-pqc-q2-ir8547-ipd-page/pdf, ir8547-final-page/pdf, eu-recommendation, eu-roadmap-page/pdf, eu-faq-pdf, ncsc-timelines, ncsc-dec2026 | yes (regulators; NSA primary blocked, see Decisions) |
+| Q3 HNDL risk | src-pqc-q3-mosca-abs/mirror/etsi, eu-roadmap-pdf (cross-cited), ncsc-whitepaper, cisa-factsheet, bis-leap, tno-handbook, springer-review, harvest-econ-html | yes |
+| Q4 hybrid TLS | src-pqc-q4-rfc9370/9954/10024, draft-tls-mlkem, google-kyber-blog, chromium-amazing-bet, cloudflare-pq2025/origins-2023/autokex/docs, mozilla-blog, mind-the-gap | mixed (IETF primaries + labelled vendor + independent measurement) |
+| Q5 signatures | src-pqc-q5-rfc9881/9909/9814/10073, draft-fndsa-certs, draft-cose-falcon, draft-cert-binding, draft-tls-mldsa, aws-kms-specs, gcp-kms-algorithms (+ FIPS PDFs cross-cited) | yes (RFCs/FIPS; KMS pages vendor) |
+| Q6 symmetric | src-pqc-q6-sp800-57/131a-ipd/107, nist-faq, ncsc-grover-slides, grover/zalka/bht/hamoudi/grassl/jaques/blocki/vickers-hayes abs pages, rfc9106 | yes |
+| Q7 agility | src-pqc-q7-cbom-guide/page, openssl35-notes/provider, sp1800-38b (draft), boringssl-mlkem, aws-pqkeys/pqtls, gcp-pqc-insights/kem-blog, azure-keytypes, thales-luna | mixed (CycloneDX/OpenSSL primaries; KMS vendor) |
+| Q8 costs | src-pqc-q8-cloudflare-sizing/pqall/pq2024, chromium-kyber-2023, google-bughunters, madweb-2024, kyberslash (+ RFC9954/9370, mind-the-gap cross-cited) | mixed (independent measurement + labelled vendor) |
+
+## Decisions
+
+| Decision | Evidence | Rejected alternative | Reverses if |
+|---|---|---|---|
+| Dated reference horizons in measure.md: discovery/inventory 2028-class, high-risk (≥10-yr confidentiality) hybrid key establishment on the 2030 horizon, deprecated after 2030 / disallowed after 2035 completion (IR 8547 final) | F-PQC-Q2-01 to Q2-04, F-PQC-Q3-03 | Undated "plan your migration" advice | NIST/EU/NCSC publish revised dates (named re-review trigger) |
+| CNSA-specific dates recorded `unresolved` (snippet-verified only) — NSA primaries blocked (403) on curl, firecrawl-local and read_page; claims rest on fetched IR 8547/NCSC restatements for the shared 2030/2035 horizons | F-PQC-Q2-05 | Citing NSA snippets as archived primaries; dropping CNSA entirely | Primary bytes archived (browser/manual capture), then status upgrades |
+| Symmetric guidance: no transition expected for AES/SHA at ≥128-bit classical (IR 8547); CNSA AES-256/SHA-384 treated as NSS margin, not a universal requirement; SHA-1/224-bit flagged as current classical findings | F-PQC-Q6-01, F-PQC-Q6-04 | Mandating AES-256 everywhere "for quantum" | NIST guidance changes |
+| Hybrid-first sequencing as the evaluation expectation (key establishment hybrid now where long-lived data flows; certificates via parallel chains, not composite-by-default given the SUF-CMA reduction and 10 kB cliff) | F-PQC-Q4-03, F-PQC-Q5-03, F-PQC-Q8-01, F-PQC-Q8-02 | Big-bang PQC-only cutover; composite certificates as default | Pure-PQ TLS defaults ship (none fetched) |
+| CBOM as the inventory schema (variant-level, provides≠uses, lifecycle + provider pin + owner path); validate family↔primitive↔OID when consuming CBOMs (guide's own example mislabels ML-KEM-768) | F-PQC-Q7-01, F-PQC-Q7-02 | Free-text crypto lists | CycloneDX supersedes the model |
+
+## Rejected options
+
+- **RFC 9370 as "the TLS hybrid RFC":** it is IKEv2 (May 2023); TLS authority is RFC 9954/10024 — citing 9370 for TLS would be a category error the review brief must not inherit (F-PQC-Q4-01).
+- **Composite certificates as the default hybrid shape:** RFC 10073 states no quantum SUF-CMA, and the 10 kB congestion cliff punishes single-chain size — parallel chains / related-certificates binding are the recorded alternatives (F-PQC-Q5-03, F-PQC-Q8-01).
+- **AES-128 panic:** the Grover iteration headline understates fault-tolerant cost by 22–54 bits in fetched costings; AES-128 is not a quantum finding (F-PQC-Q6-02).
+
+## Negative results
+
+Not fetched after named attempts (2026-12-13): NSA CNSA suite page and press page (403 to curl, firecrawl-local; PDFs non-text to read_page) — CNSA-dated claims capped `unresolved` (F-PQC-Q2-05); OpenID Cross-App Access normative spec (curl empty + scrape timeout; XAA claims vendor-reported only, Q2 note); no fetched source measures actual adversary harvest archives, a complete quantum Argon2/scrypt/bcrypt circuit, wild rug-pull-style PQC failure rates, or any pure-PQ TLS default deployment. EU PDFs initially mis-saved as .html (0-char conversions) and recovered via pdftotext; Springer and BugHunters stubs recovered via firecrawl-local. Search lanes: direct canonical fetches + firecrawl-local; keyless RustXNG used for discovery only.
+
+## Citation discharge
+
+```
+Requirement: data with confidentiality lifetime >=10 years is high-risk and should complete PQC key-establishment migration by end-2030 (EU roadmap via src-pqc-q2-eu-roadmap-pdf; NCSC 2028/2031/2035 via src-pqc-q2-ncsc-timelines; IR 8547 deprecate-after-2030 via src-pqc-q2-ir8547-final-pdf).
+Conditions: (1) platform holds data whose secrecy must outlive ~10 years; (2) that data transits/stores under quantum-vulnerable key establishment.
+Discharge: PFCT-evaluated platforms with long-lived confidential data meet (1) by classification and (2) wherever the crypto inventory shows classical-only key exchange — both decidable from aim.md inventory + flows.
+Derivation: measure.md security inspection now records adopted migration dates against the 2028/2030/2035 reference horizons; absence of dates for in-scope data is a named gap with a plan item, never a pass.
+Stop: symmetric-only data (AES-256/SHA-384 at rest with no vulnerable key exchange wrapping it) does not trigger this requirement (F-PQC-Q6-01).
+```
+
+```
+Requirement: hybrid key establishment is deployable now with measured cost near zero at median (independent longitudinal median delta 0 ms; src-pqc-q4-mind-the-gap) while certificate size hits a ~10 kB congestion cliff (src-pqc-q8-cloudflare-sizing).
+Conditions: (1) TLS-terminating or TLS-originating surface; (2) long-lived confidential data in transit.
+Discharge: PFCT platforms with (1)(2) can adopt hybrid groups today; certificates follow via parallel chains, not composite-by-default (F-PQC-Q5-03 SUF-CMA reduction).
+Derivation: measure.md sequencing expectation is hybrid key exchange first, certificates later — matching every published migration fetched (F-PQC-Q8-02).
+Stop: pure-PQ-only defaults do not exist in fetched evidence (F-PQC-Q8-04); do not require them.
+```
+
+```
+Requirement: X+Y>Z exposure test (Mosca; src-pqc-q3-mosca-mirror): shelf-life X plus migration time Y exceeding collapse time Z means already-compromised.
+Conditions: (1) X estimable per data class; (2) Y estimable per system (inventory+agility+rollout).
+Discharge: the crypto inventory (Q7) supplies Y's inputs; data classification supplies X; Z is taken from regulator bands (10-16 yr) not estimated per system.
+Derivation: every long-lived data class gets an explicit X+Y vs Z-band statement in aim.md; X>=20 classes fail across the whole band and are first in the migration queue (F-PQC-Q3-02).
+Stop: Z is a policy band, not a prediction; the test orders work, it does not date the collapse.
+```
+
+## Depth review
+
+| Axis | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Synthesis |
+|---|---|---|---|---|---|---|---|---|---|
+| Specificity | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
+| Independence | 3 | 2 | 2 | 2 | 2 | 3 | 2 | 2 | 2 |
+| Corroboration | 3 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
+| Contradiction | 2 | 3 | 2 | 3 | 3 | 3 | 3 | 3 | 3 |
+| Completeness | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
+| Actionability | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
+
+**Weakest claim.** F-PQC-Q2-05 (CNSA 2.0 dates) rests on search-index snippets of NSA primaries that are 403-blocked to every archiving lane tried; it is registered `unresolved` and no protocol threshold rests solely on it (2030/2035 horizons are corroborated by fetched IR 8547/EU/NCSC primaries).
+
+**What would change the conclusion.** Archiving the NSA primaries (browser/manual capture) upgrades Q2-05; a shipped pure-PQ TLS default would change the sequencing expectation in F-PQC-Q8-04.
+
+**Not checked.** OpenID XAA normative spec (unfetchable); complete quantum KDF circuits (none exist in fetched literature); adversary archive measurements (none published); HSM firmware beyond fetched vendor pages.
+
+**Fixed during research.** EU Recommendation date corrected (11 Apr 2024, not Oct 2024 — hypothesis falsified by EUR-Lex text); RFC 9370 re-scoped from TLS to IKEv2 after title-check; RFC 9881's internal 2592-vs-2602 size inconsistency recorded and cited at 2592; CBOM guide's own ML-KEM-768 family mislabel caught and recorded as a consumption-validation rule.
+
+## Independent review
+
+`REVIEW.md` (2026-12-13): verdict "sound with repairs". 18 numeric claims checked hostilely against extracts/markdown (56/56 passages verbatim, registry clean); 11 defects repaired, chiefly re-archiving the Grassl full text (abstract-only capture had left the §Q6 costing numbers unverifiable), relocating the RFC 10073 SUF-CMA passage, relabelling BHT exponents as derived arithmetic, correcting the Google +4% and +9 kB source mappings, registering the CNSA symmetric table as its own unresolved claim with proxy provenance named, and de-overstating two measure.md horizons. Residual: CNSA primaries remain unarchived (403 on every lane); no threshold rests on them alone.
+
 ## Status
 
-Plan written 2026-12-13. Protocol decision (owner direction) already landed: cryptographic inventory, HNDL exposure, and crypto-agility are required elements of the measure.md security inspection (commit e5f9362). This research grounds its dated thresholds; measure.md gains specific dates only where Q2/Q9 evidence carries them. Researcher notes: `q1-standards.md` to `q8-costs.md`, in progress. Synthesis: `SYNTHESIS.md`.
+Plan written 2026-12-13. Protocol decision (owner direction) already landed: cryptographic inventory, HNDL exposure, and crypto-agility are required elements of the measure.md security inspection (commit e5f9362). This research grounds its dated thresholds; measure.md gains specific dates only where Q2/Q9 evidence carries them. Research executed 2026-12-13: notes `q1-standards.md` to `q8-costs.md`, `SYNTHESIS.md`, registers merged into `docs/research/sources.yaml`/`findings.yaml` (86 sources, 38 claims). Dated thresholds applied to `prompts/measure.md`. Independent review: `REVIEW.md`.

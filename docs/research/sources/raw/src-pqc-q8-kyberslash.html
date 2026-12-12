@@ -1,0 +1,103 @@
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style type="text/css">
+html{overflow-y:scroll}
+body{font-family:"Noto Sans","Droid Sans","DejaVu Sans","Arial",sans-serif;line-height:1.5}
+tt,code{background-color:#f0f0f0;font-family:"Noto Sans Mono","Droid Sans Mono","DejaVu Sans Mono","Courier New",monospace,sans-serif;font-size:1em;}
+pre{margin-left:3em}
+p,ul,ol,blockquote,pre{font-size:1.0em;line-height:1.6}
+li p{font-size:1.0em}
+blockquote p{font-size:1.0em}
+h1{font-size:1.5em}
+h2{font-size:1.3em}
+h3{font-size:1.0em}
+h1 a{text-decoration:none}
+table{border-collapse:collapse}
+th,td{border:1px solid black}
+table a{text-decoration:none}
+table tr{font-size:1.0em;line-height:1.6}
+.headline{padding:0;font-weight:bold;font-size:1.5em;vertical-align:top;padding-bottom:0.5em;color:#a00040}
+.navt{display:inline-block;box-sizing:border-box;-moz-box-sizing:border-box;-webkit-box-sizing:border-box;
+min-width:14%;margin:0;padding:0;padding-left:0.5em;padding-right:0.5em;vertical-align:center;
+font-weight:bold;font-size:1.1em;text-align:center;border:1px solid black}
+.here{border-bottom:0px;background-color:#ffffff}
+.away{background-color:#a00040;}
+.away a{text-decoration:none;display:block;color:#ffffff}
+.away a:hover,.away a:active{text-decoration:underline}
+.main{margin:0;padding-top:0em;padding-bottom:1%;clear:both}
+</style>
+<title>
+KyberSlash:
+Introduction
+</title>
+</head>
+<body>
+<div class=headline>
+KyberSlash: division timings depending on secrets in Kyber software
+</div>
+<div class=nav>
+<div class="navt here">Introduction
+</div><div class="navt away"><a href=papers.html>Papers</a>
+</div><div class="navt away"><a href=demos.html>Demos</a>
+</div><div class="navt away"><a href=faq.html>FAQ</a>
+</div><div class="navt away"><a href=libraries.html>Libraries</a>
+</div></div>
+<div class=main>
+<p>Various Kyber software libraries in various environments
+leak secret information into timing,
+specifically because</p>
+<ul>
+<li>these libraries include a line of code
+  that divides a secret numerator by a public denominator,</li>
+<li>the number of CPU cycles for division in various environments
+  varies depending on the inputs to the division, and</li>
+<li>this variation appears within
+  the range of numerators used in these libraries.</li>
+</ul>
+<p>The KyberSlash pages</p>
+<ul>
+<li>track which Kyber
+  <a href="libraries.html">libraries</a>
+  have this issue;</li>
+<li>include a
+  <a href="faq.html">FAQ</a>
+  about the issue;</li>
+<li>provide
+  <a href="demos.html">demos</a>
+  showing that KyberSlash is sometimes exploitable;
+  and</li>
+<li>host a
+  <a href="papers.html">paper</a>
+  on KyberSlash.</li>
+</ul>
+<h3>Contributors (alphabetical order)</h3>
+<ul>
+<li>Daniel J. Bernstein (University of Illinois at Chicago, USA; Academia Sinica, Taiwan)</li>
+<li>Karthikeyan Bhargavan (Inria; Cryspen)</li>
+<li>Shivam Bhasin (Temasek Labs and National Integrated Center for
+  Evaluation, Nanyang Technological University, Singapore)</li>
+<li>Anupam Chattopadhyay (College of Computing and Data Science, Nanyang
+  Technological University, Singapore)</li>
+<li>Tee Kiah Chia (Temasek Labs, Nanyang Technological University,
+  Singapore)</li>
+<li>Matthias J. Kannwischer (Quantum Safe Migration Center, Chelpis
+  Quantum Tech, Taiwan)</li>
+<li>Franziskus Kiefer (Cryspen)</li>
+<li>Thales Paiva (University of Sao Paulo, Fundep, CASNAV)</li>
+<li>Prasanna Ravi (Temasek Labs and College of Computing and Data Science,
+  Nanyang Technological University, Singapore)</li>
+<li>Goutam Tamvada (Cryspen)</li>
+</ul>
+<h3>URL</h3>
+<p>The permanent link for the KyberSlash pages is
+<a href="https://kyberslash.cr.yp.to">https://kyberslash.cr.yp.to</a>.
+Currently the pages are also available at
+<a href="http://kyberslash.cr.yp.to">http://kyberslash.cr.yp.to</a>
+(without redirection to HTTPS) to support very old browsers.</p><hr><font size=1><b>Version:</b>
+This is version 2024.06.24 of the "Introduction" web page.
+</font>
+</div>
+</body>
+</html>

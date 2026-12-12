@@ -1,0 +1,281 @@
+# Q7 sources rows for docs/research/sources.yaml (merged 2026-12-13).
+sources:
+- id: src-pqc-q7-cbom-guide
+  stale: false
+  title: Implement Cryptography Bill of Materials
+  publisher: Publisher as stated on page
+  url: https://cyclonedx.org/guides/OWASP_CycloneDX-Authoritative-Guide-to-CBOM-en.pdf
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q7-cbom-guide.md
+  raw: docs/research/sources/raw/src-pqc-q7-cbom-guide.pdf
+  markdown: docs/research/sources/md/src-pqc-q7-cbom-guide.md
+  sha256: 77d94047e6085580226e3268f54f5bfff7cce0bba08f874499cb5edf2e3018ff
+  bytes: 4888486
+  used_in: []
+  claims:
+  - 'The examples below list the algorithm AES-128-GCM-128-12 and RSA-PKCS1-1.5-SHA-512-2048.
+    "components": [ { "type": "cryptographic-asset", "name": "AES-128-GCM-128-12",
+    "cryptoProperties": { "assetType": "algorithm", "alg'
+  - Capturing crypto asset dependencies To understand the impact of a cryptographic
+    asset, it is important to capture its dependencies. Cryptographic libraries 'implement'
+    certain algorithms and protocols, but their implemen
+- id: src-pqc-q7-cbom-page
+  stale: false
+  title: Cryptography is foundational to digital security and privacy, and CycloneDX
+    enables detailed representation of cryptographic assets within a system. This
+    includes algorit
+  publisher: Publisher as stated on page
+  url: https://cyclonedx.org/capabilities/cbom/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q7-cbom-page.md
+  raw: docs/research/sources/raw/src-pqc-q7-cbom-page.html
+  markdown: docs/research/sources/md/src-pqc-q7-cbom-page.md
+  sha256: 1f6deeafd6bf99e0bb8451772fef73e7029dbaf92b068502ac308d9cbf828b6c
+  bytes: 34740
+  used_in: []
+  claims:
+  - By cataloging dependencies and identifying areas requiring upgrades, it supports
+    compliance with standards such as the National Security Memorandum on Post-Quantum
+    Cryptography. CycloneDX facilitates this journey with cl
+  - CycloneDX facilitates this journey with clarity and precision. The definitive
+    reference for using Cryptography Bill of Materials (CBOM) for Post-Quantum Cryptography
+    (PQC) readiness. Migration to Post-Quantum Cryptograph
+- id: src-pqc-q7-openssl35-notes
+  stale: false
+  title: OpenSSL 3.5 Series Release Notes
+  publisher: OpenSSL project
+  url: https://www.openssl.org/news/openssl-3.5-notes.html
+  fetched: '2026-12-13'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-pqc-q7-openssl35-notes.md
+  raw: docs/research/sources/raw/src-pqc-q7-openssl35-notes.html
+  markdown: docs/research/sources/md/src-pqc-q7-openssl35-notes.md
+  sha256: 4071cc54e3f98458c859010d1f2e505721f68eb6cf8def7ad53d39ec3ee19e60
+  bytes: 57232
+  used_in: []
+  claims:
+  - '- All `BIO_meth_get_*()` functions were deprecated. This release adds the following
+    new features: - Support for server side QUIC (RFC 9000) - Support for 3rd party
+    QUIC stacks including 0-RTT support - Support for PQC al'
+  - '- All `BIO_meth_get_*()` functions were deprecated. This release adds the following
+    new features: - Support for server side QUIC (RFC 9000) - Support for 3rd party
+    QUIC stacks including 0-RTT support - Support for PQC al'
+- id: src-pqc-q7-openssl-provider
+  stale: false
+  title: provider - OpenSSL operation implementation providers
+  publisher: OpenSSL project
+  url: https://docs.openssl.org/3.5/man7/provider/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-pqc-q7-openssl-provider.md
+  raw: docs/research/sources/raw/src-pqc-q7-openssl-provider.html
+  markdown: docs/research/sources/md/src-pqc-q7-openssl-provider.md
+  sha256: d77433b12221c10fd5cc1274a2fffee203272945f9bb0a1e3baf880da44e811c
+  bytes: 71177
+  used_in: []
+  claims:
+  - '*no_store* is a flag back to the OpenSSL libraries which, when nonzero, signifies
+    that the OpenSSL libraries will not store a reference to the returned data in
+    their internal store of implementations. The returned OSSL_A'
+  - 'These are the default, base, fips, legacy and null providers. See crypto(7) for
+    an overview of these providers. ## SEE ALSO¶ EVP_DigestInit_ex(3), EVP_EncryptInit_ex(3),
+    OSSL_LIB_CTX(3), EVP_set_default_properties(3), EV'
+- id: src-pqc-q7-sp1800-38b
+  stale: false
+  title: NIST SPECIAL PUBLICATION 1800-38B
+  publisher: NIST NCCoE
+  url: https://www.nccoe.nist.gov/sites/default/files/2023-12/pqc-migration-nist-sp-1800-38b-preliminary-draft.pdf
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.85
+  archive: docs/research/sources/src-pqc-q7-sp1800-38b.md
+  raw: docs/research/sources/raw/src-pqc-q7-sp1800-38b.pdf
+  markdown: docs/research/sources/md/src-pqc-q7-sp1800-38b.md
+  sha256: 2810869cc3c80429169ca548caf007d02d99796c160b9c7d587ad5d2af4a2cfb
+  bytes: 1718112
+  used_in: []
+  claims:
+  - 'NIST SPECIAL PUBLICATION 1800-38B Migration to Post-Quantum Cryptography Quantum
+    Readiness: Cryptographic Discovery Volume B: Approach, Architecture, and Security
+    Characteristics of Public Key Application Discovery Tools'
+  - '203 204 205 206 This volume covers the demonstration activities focused on the
+    use of automated discovery tools. These tools identify instances of quantum-vulnerable
+    public-key algorithms that are widely deployed across '
+- id: src-pqc-q7-boringssl-mlkem
+  stale: false
+  title: <!DOCTYPE html>
+  publisher: Google BoringSSL
+  url: https://boringssl.googlesource.com/boringssl/+/refs/heads/master/include/openssl/mlkem.h
+  fetched: '2026-12-13'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.65
+  archive: docs/research/sources/src-pqc-q7-boringssl-mlkem.md
+  raw: docs/research/sources/raw/src-pqc-q7-boringssl-mlkem.h
+  markdown: docs/research/sources/md/src-pqc-q7-boringssl-mlkem.md
+  sha256: 8c9c76cd4026e53b68c1d8b6a49b08a57beeeff23e6b2ec0bdb59009266deefb
+  bytes: 85062
+  used_in: []
+  claims:
+  - The contents of this</span></td> </tr> <tr class="u-pre u-monospace FileContents-line">
+    <td class="u-lineNum u-noSelect FileContents-lineNum" data-line-number="41"></td>
+    <td class="FileContents-lineContents" id="41"><spa
+  - The contents of this</span></td> </tr> <tr class="u-pre u-monospace FileContents-line">
+    <td class="u-lineNum u-noSelect FileContents-lineNum" data-line-number="41"></td>
+    <td class="FileContents-lineContents" id="41"><spa
+- id: src-pqc-q7-aws-pqkeys
+  stale: false
+  title: Post-quantum keys in AWS KMS
+  publisher: Amazon Web Services
+  url: https://docs.aws.amazon.com/kms/latest/developerguide/pqkeys.html
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q7-aws-pqkeys.md
+  raw: docs/research/sources/raw/src-pqc-q7-aws-pqkeys.html
+  markdown: docs/research/sources/md/src-pqc-q7-aws-pqkeys.md
+  sha256: 340ba8cc0f45ada6caf5c948dfcea60a90a7eaca4b701e64258fec1ca73cf6f2
+  bytes: 22185
+  used_in: []
+  claims:
+  - National Institute of Standards and Technology (NIST) began a public standardization
+    effort for these algorithms in 2016. In August 2024, NIST published its first
+    post-quantum cryptography standards. These include FIPS 2
+  - National Institute of Standards and Technology (NIST) began a public standardization
+    effort for these algorithms in 2016. In August 2024, NIST published its first
+    post-quantum cryptography standards. These include FIPS 2
+- id: src-pqc-q7-aws-pqtls
+  stale: false
+  title: Using hybrid post-quantum TLS with AWS KMS
+  publisher: Amazon Web Services
+  url: https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q7-aws-pqtls.md
+  raw: docs/research/sources/raw/src-pqc-q7-aws-pqtls.html
+  markdown: docs/research/sources/md/src-pqc-q7-aws-pqtls.md
+  sha256: ac50afa14dcfce63ccad19d801c65acfbe1c8866f1217ba62376ba845148bb6a
+  bytes: 26555
+  used_in: []
+  claims:
+  - '# Using hybrid post-quantum TLS with AWS KMS The data that you send to AWS Key
+    Management Service (AWS KMS) is protected in transit by the encryption provided
+    by a Transport Layer Security (TLS) connection. The classic c'
+  - '# Using hybrid post-quantum TLS with AWS KMS The data that you send to AWS Key
+    Management Service (AWS KMS) is protected in transit by the encryption provided
+    by a Transport Layer Security (TLS) connection. The classic c'
+- id: src-pqc-q7-gcp-pqc-insights
+  stale: false
+  title: This page describes how to use the **Post-quantum cryptography (PQC) insights**
+  publisher: Google Cloud
+  url: https://docs.cloud.google.com/kms/docs/view-pqc-insights
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q7-gcp-pqc-insights.md
+  raw: docs/research/sources/raw/src-pqc-q7-gcp-pqc-insights.html
+  markdown: docs/research/sources/md/src-pqc-q7-gcp-pqc-insights.md
+  sha256: 3eff8f5eee80b35cb7e87d3d4fdf2f156ed9dcaf61994b92bacf0a23991f4442
+  bytes: 162118
+  used_in: []
+  claims:
+  - This page describes how to use the **Post-quantum cryptography (PQC) insights**
+    chart in the Cloud KMS **Key management overview** in the Google Cloud console
+    to help evaluate your inventory of asymmetric keys and prepar
+  - This page describes how to use the **Post-quantum cryptography (PQC) insights**
+    chart in the Cloud KMS **Key management overview** in the Google Cloud console
+    to help evaluate your inventory of asymmetric keys and prepar
+- id: src-pqc-q7-gcp-kem-blog
+  stale: false
+  title: Announcing quantum-safe Key Encapsulation Mechanisms in Cloud KMS
+  publisher: Google Cloud
+  url: https://cloud.google.com/blog/products/identity-security/announcing-quantum-safe-key-encapsulation-mechanisms-in-cloud-kms
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q7-gcp-kem-blog.md
+  raw: docs/research/sources/raw/src-pqc-q7-gcp-kem-blog.html
+  markdown: docs/research/sources/md/src-pqc-q7-gcp-kem-blog.md
+  sha256: 0528107a8c71ef2c608aeaefa5826bd47a62f3332886b94e9a1737614d9f89f2
+  bytes: 227204
+  used_in: []
+  claims:
+  - '# Announcing quantum-safe Key Encapsulation Mechanisms in Cloud KMS ##### Ioanna
+    Tzialla Software Engineer ##### Sophie Schmieg Senior Staff Cryptography Engineer
+    Quantum computing presents a new frontier for technology,'
+  - Following our recent announcement of quantum-safe digital signatures in Google
+    Cloud Key Management Service (Cloud KMS), we are excited to expand our quantum-safe
+    capabilities. We are now announcing support for post-quan
+- id: src-pqc-q7-azure-keytypes
+  stale: false
+  title: Access to this page requires authorization. You can try signing in or changing
+    directories.
+  publisher: Microsoft Azure
+  url: https://learn.microsoft.com/en-us/azure/key-vault/keys/about-keys-details
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q7-azure-keytypes.md
+  raw: docs/research/sources/raw/src-pqc-q7-azure-keytypes.html
+  markdown: docs/research/sources/md/src-pqc-q7-azure-keytypes.md
+  sha256: b09a962104545b05271d43b96fb87b7d09ce10e13bffe1518dc57f2504948e9d
+  bytes: 68742
+  used_in: []
+  claims:
+  - For full details on symmetric (oct-HSM / AES) algorithms and HMAC sign/verify,
+    see Symmetric key algorithms. | Key types/sizes/curves | Encrypt/Decrypt (Wrap/Unwrap)
+    | Sign/Verify | |---|---|---| | EC-P256, EC-P256K, EC-
+  - Note Access to this page requires authorization. You can try signing in or changing
+    directories. Access to this page requires authorization. You can try changing
+    directories. This article describes key types, algorithms,
+- id: src-pqc-q7-thales-luna
+  stale: false
+  title: Post Quantum Algorithms
+  publisher: Thales
+  url: https://thalesdocs.com/gphsm/luna/7/docs/pci/Content/sdk/extensions/pqc/post_quantum_algorithms.htm
+  fetched: '2026-12-13'
+  tier: T3
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.5
+  archive: docs/research/sources/src-pqc-q7-thales-luna.md
+  raw: docs/research/sources/raw/src-pqc-q7-thales-luna.html
+  markdown: docs/research/sources/md/src-pqc-q7-thales-luna.md
+  sha256: 43a9b0ec5f825eddf118a80a266a9385d6ddae59c28686854b2cfac0e8e0900b
+  bytes: 43545
+  used_in: []
+  claims:
+  - '## Post Quantum Algorithms Demand for post-quantum computing safe algorithms
+    is strong, wide-spread, and increasing. Among the first such algorithms to receive
+    official approval were LMS-HSS, which are useful in some sce'
+  - Among the first such algorithms to receive official approval were LMS-HSS, which
+    are useful in some scenarios while having drawbacks in others (such as not being
+    copyable, thus no backup and no HA replication are possibl

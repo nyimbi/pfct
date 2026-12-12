@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-us" xml:lang="en-us" class="_Skins_SIDE_NAV" data-mc-search-type="Stem" data-mc-help-system-file-name="index.xml" data-mc-path-to-help-system="../../../../" data-mc-has-content-body="True" data-mc-toc-path="SDK Reference|[%=System.LinkedTitle%]" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic;Default" data-mc-preload-images="false" data-mc-in-preview-mode="false" data-mc-medium="non-print">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta class="swiftype" name="product" data-type="string" content="Luna PCIe HSM" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta charset="utf-8" /><title>Post Quantum Algorithms</title>
+        <link href="../../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../../Skins/Default/Stylesheets/Components/Print.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../../Skins/Fluid/Stylesheets/foundation.6.2.3.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../../Skins/Fluid/Stylesheets/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../../Skins/Fluid/Stylesheets/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../../Skins/Fluid/Stylesheets/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../../Skins/Fluid/Stylesheets/Print.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Resources/TableStyles/Footer.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link href="../../../Resources/Stylesheets/Thales_Template.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.filler-button
+{
+	-pie-background: linear-gradient(#1A2856, #1A2856);
+}
+
+.button.print-button
+{
+	-pie-background: url('../../../../Skins/Default/Stylesheets/Images/printer_white.png') no-repeat center center, linear-gradient(#1A2856, #1A2856);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../../Skins/Default/Stylesheets/Images/highlight_white.png') no-repeat center center, linear-gradient(#1A2856, #1A2856);
+}
+
+.button.previous-topic-button
+{
+	-pie-background: url('../../../../Skins/Default/Stylesheets/Images/navigate-previous_white.png') no-repeat center center, linear-gradient(#1A2856, #1A2856);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../../Skins/Default/Stylesheets/Images/navigate-next_white.png') no-repeat center center, linear-gradient(#1A2856, #1A2856);
+}
+
+.needs-pie
+{
+	behavior: url('../../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <script src="../../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../../Resources/Scripts/purify.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../../Resources/Scripts/foundation.6.2.3_custom.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+    </head>
+    <body>
+        <div class="foundation-wrap off-canvas-wrapper">
+            <div class="off-canvas-wrapper-inner" data-off-canvas-wrapper="">
+                <aside class="off-canvas position-right" role="navigation" id="offCanvas" data-off-canvas="" data-position="right" data-mc-ignore="true">
+                    <ul class="off-canvas-accordion vertical menu off-canvas-list" data-accordion-menu="" data-mc-back-link="Back" data-mc-css-tree-node-expanded="is-accordion-submenu-parent" data-mc-css-tree-node-collapsed="is-accordion-submenu-parent" data-mc-css-sub-menu="vertical menu is-accordion-submenu nested" data-mc-include-indicator="False" data-mc-include-icon="False" data-mc-include-parent-link="True" data-mc-include-back="False" data-mc-defer-expand-event="True" data-mc-expand-event="click.zf.accordionMenu" data-mc-toc="True">
+                    </ul>
+                </aside>
+                <div class="off-canvas-content inner-wrap" data-off-canvas-content="">
+                    <div data-sticky-container="" class="title-bar-container">
+                        <nav class="title-bar tab-bar sticky" role="banner" data-sticky="" data-options="marginTop:0" style="width:100%" data-sticky-on="only screen and (max-width: 750px)" data-mc-ignore="true"><a class="skip-to-content fluid-skip showOnFocus" href="#">Skip To Main Content</a>
+                            <div class="middle title-bar-section outer-row clearfix">
+                                <div class="menu-icon-container relative clearfix">
+                                    <div class="central-account-wrapper">
+                                        <div class="central-dropdown"><a class="central-account-drop"><span class="central-account-image"></span><span class="central-account-text">Account</span></a>
+                                            <div class="central-dropdown-content"><a class="MCCentralLink central-dropdown-content-settings">Settings</a>
+                                                <hr class="central-separator" /><a class="MCCentralLink central-dropdown-content-logout">Logout</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button class="menu-icon" aria-label="Show Navigation Panel" data-toggle="offCanvas"><span></span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="title-bar-layout outer-row">
+                                <div class="logo-wrapper"><a class="logo" href="https://www.thalesdocs.com/" alt="Logo"></a>
+                                </div>
+                                <div class="navigation-wrapper nocontent">
+                                    <ul class="navigation clearfix" role="navigation" data-mc-css-tree-node-has-children="has-children" data-mc-css-sub-menu="sub-menu" data-mc-expand-event="mouseenter" data-mc-top-nav-menu="True" data-mc-max-depth="3" data-mc-include-icon="False" data-mc-include-indicator="False" data-mc-include-children="True" data-mc-include-siblings="True" data-mc-include-parent="True">
+                                        <li class="has-children"><a href=# style="font-weight:bold">Luna PCIe HSM Documentation Archive&#160&#160<svg height="10.5" width="10.5"><polygon points="0,5 10.5,5 5.25,10.5" style="fill:white;" /></svg></a><ul class="sub-menu"><li class="has-children" style="background:none"><p style="color:white">You are viewing the latest version of the Luna&#160&#160&#160&#160&#160&#160<svg xmlns='http://www.w3.org/2000/svg' height='10.5' width='10.5'><polygon points='5.25,0 5.25,10.5 10.5,5.25' style='fill:white;' /></svg><br/>PCIe HSM 7 documentation, which covers all<br/>released Luna PCIe HSM 7 and Luna HSM<br/>Client 7/10 components, and is updated<br/>frequently with the latest corrections and<br/>improvements.</p><p style="color:white">Older versions of the documentation are<br/>release-specific. Select a release to view the<br/>available documentation for the release. These<br/>archived documents are not updated, and<br/>may contain errors and omissions.</p><ul class="sub-menu openRight"><li class="has-children"><a href=#>Release 7.9 / Client 10.9&#160&#160&#160&#160&#160</a><ul class="sub-menu openRight"><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/firmware/7-9-3.htm" >Firmware 7.9.3 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/firmware/7-9-2.htm" >Firmware 7.9.2 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/firmware/7-9-1.htm" >Firmware 7.9.1 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/firmware/7-9-0.htm" >Firmware 7.9.0 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/client/10-9-4.htm" >Client 10.9.4 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/client/10-9-3.htm" >Client 10.9.3 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/client/10-9-2.htm" >Client 10.9.2 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/client/10-9-1.htm" >Client 10.9.1 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/client/10-9-0.htm" >Client 10.9.0 Release Notes</a></li></ul></li><li class="has-children"><a href=#>Release 7.8 / Client 10.5/10.6/10.7/10.8&#160&#160&#160&#160&#160</a><ul class="sub-menu openRight"><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/firmware/7-8-9.htm" >Firmware 7.8.9 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/firmware/7-8-7.htm" >Firmware 7.8.7 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/firmware/7-8-4.htm" >Firmware 7.8.4 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/firmware/7-8-1.htm" >Firmware 7.8.1 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/firmware/7-8-0.htm" >Firmware 7.8.0 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/client/10-8-0.htm" >Client 10.8.0 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/client/10-7-2.htm" >Client 10.7.2 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/client/10-7-1.htm" >Client 10.7.1 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/client/10-7-0.htm" >Client 10.7.0 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/client/10-6-0.htm" >Client 10.6.0 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/client/10-5-1.htm" >Client 10.5.1 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/client/10-5-0.htm" >Client 10.5.0 Release Notes</a></li></ul></li><li class="has-children"><a href=#>Release 7.7 / Client 10.3/10.4&#160&#160&#160&#160&#160</a><ul class="sub-menu openRight"><li><a href="https://www.thalesdocs.com/gphsm/luna/7.7.0/docs/pci/index.html" target="_blank">User Documentation</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/firmware/7-7-2.htm" >Firmware 7.7.2 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/firmware/7-7-0.htm" >Firmware 7.7.0 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/client/10-4-1.htm" >Client 10.4.1 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/client/10-4-0.htm" >Client 10.4.0 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/client/10-3-0.htm" >Client 10.3.0 Release Notes</a></li></ul></li><li class="has-children"><a href=#>Luna HSM Client 10.2&#160&#160&#160&#160&#160</a><ul class="sub-menu openRight"><li><a href="https://www.thalesdocs.com/gphsm/luna/10.2/docs/pci/index.html" target="_blank">User Documentation</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/client/10-2-0.htm" >Client 10.2.0 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/10.2/release_notes/pci/PCI_HSM_10-2_CRN.pdf" target="_blank">Archived Release Notes (PDF)</a></li></ul></li><li class="has-children"><a href=#>Luna HSM Client 10.1&#160&#160&#160&#160&#160</a><ul class="sub-menu openRight"><li><a href="https://www.thalesdocs.com/gphsm/luna/10.1/docs/pci/index.html" target="_blank">User Documentation</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/client/10-1-0.htm" >Client 10.1.0 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/10.1/release_notes/pci/PCI_HSM_10-1_CRN.pdf" target="_blank">Archived Release Notes (PDF)</a></li></ul></li><li class="has-children"><a href=#>Release 7.4&#160&#160&#160&#160&#160</a><ul class="sub-menu openRight"><li><a href="https://www.thalesdocs.com/gphsm/luna/7.4/docs/pci/index.html" target="_blank">User Documentation</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/firmware/7-4-0.htm" >Firmware 7.4.0 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/client/7-4-0.htm" >Client 7.4.0 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7.4/release_notes/pci/PCI_HSM_7-4_CRN.pdf" target="_blank">Archived Release Notes (PDF)</a></li></ul></li><li class="has-children"><a href=#>Release 7.3&#160&#160&#160&#160&#160</a><ul class="sub-menu openRight"><li><a href="https://www.thalesdocs.com/gphsm/luna/7.3/docs/pci/index.html" target="_blank">User Documentation</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/firmware/7-3-3.htm" >Firmware 7.3.3 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/firmware/7-3-0.htm" >Firmware 7.3.0 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/client/7-3-0.htm" >Client 7.3.0 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7.3/release_notes/pci/PCI_HSM_7-3_CRN.pdf" target="_blank">Archived Release Notes (PDF)</a></li></ul></li><li class="has-children"><a href=#>Release 7.2&#160&#160&#160&#160&#160</a><ul class="sub-menu openRight"><li><a href="https://www.thalesdocs.com/gphsm/luna/7.2/docs/pci/index.html" target="_blank">User Documentation</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/firmware/7-2-0.htm" >Firmware 7.2.0 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/client/7-2-0.htm" >Client 7.2.0 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7.2/release_notes/pci/PCI_HSM_7-2_CRN.pdf" target="_blank">Archived Release Notes (PDF)</a></li></ul></li><li class="has-children"><a href=#>Release 7.1&#160&#160&#160&#160&#160</a><ul class="sub-menu openRight"><li><a href="https://www.thalesdocs.com/gphsm/luna/7.1/docs/pci/index.html" target="_blank">User Documentation</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/firmware/7-1-0.htm" >Firmware 7.1.0 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/client/7-1-0.htm" >Client 7.1.0 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7.1/release_notes/pci/PCI_HSM_7-1_CRN.pdf" target="_blank">Archived Release Notes (PDF)</a></li></ul></li><li class="has-children"><a href=#>Release 7.0&#160&#160&#160&#160&#160</a><ul class="sub-menu openRight"><li><a href="https://www.thalesdocs.com/gphsm/luna/7.0/docs/pci/index.html" target="_blank">User Documentation</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/firmware/7-0-3.htm" >Firmware 7.0.3 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/firmware/7-0-2.htm" >Firmware 7.0.2 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/firmware/7-0-1.htm" >Firmware 7.0.1 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7/docs/pci/Content/CRN/Luna/client/7-0-0.htm" >Client 7.0.0 Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/7.0/release_notes/pci/PCI_HSM_7-0_CRN.pdf" target="_blank">Archived Release Notes (PDF)</a></li></ul></li><li class="has-children"><a href=#>Release 6.3.0&#160&#160&#160&#160&#160</a><ul class="sub-menu openRight"><li><a href="https://www.thalesdocs.com/gphsm/luna/6.3/docs/pci/index.html" target="_blank">User Documentation</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/6.3/release_notes/Luna_HSM_6-3_CRN.pdf" target="_blank">Release Notes</a></li></ul></li><li class="has-children"><a href=#>Release 6.2.4&#160&#160&#160&#160&#160</a><ul class="sub-menu openRight"><li><a href="https://www.thalesdocs.com/gphsm/luna/6.2.4/docs/pci/index.html" target="_blank">User Documentation</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/6.2.4/release_notes/Luna_HSM_6-2-4_CRN.pdf" target="_blank">Release Notes</a></li></ul></li><li class="has-children"><a href=#>Release 6.2.3&#160&#160&#160&#160&#160</a><ul class="sub-menu openRight"><li><a href="https://www.thalesdocs.com/gphsm/luna/6.2.3/docs/pci/index.html" target="_blank">User Documentation</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/6.2.3/release_notes/Luna_HSM_6-2-3_CRN.pdf" target="_blank">Release Notes</a></li></ul></li><li class="has-children"><a href=#>Release 6.2.2&#160&#160&#160&#160&#160</a><ul class="sub-menu openRight"><li><a href="https://www.thalesdocs.com/gphsm/luna/6.2.2/docs/pci/index.html" target="_blank">User Documentation</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/6.2.2/release_notes/Luna_HSM_6-2-2_CRN.pdf" target="_blank">Release Notes</a></li></ul></li><li class="has-children"><a href=#>Release 6.2.1&#160&#160&#160&#160&#160</a><ul class="sub-menu openRight"><li><a href="https://www.thalesdocs.com/gphsm/luna/6.2.1/docs/pci/index.html" target="_blank">User Documentation</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/6.2.1/release_notes/Luna_HSM_6-2-1_CRN.pdf" target="_blank">Release Notes</a></li></ul></li><li class="has-children"><a href=#>Release 6.2&#160&#160&#160&#160&#160</a><ul class="sub-menu openRight"><li><a href="https://www.thalesdocs.com/gphsm/luna/6.2/docs/pci/index.html" target="_blank">User Documentation</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/6.2/release_notes/Luna_HSM_6-2_CRN.pdf" target="_blank">Release Notes</a></li></ul></li><li class="has-children"><a href=#>Release 6.1&#160&#160&#160&#160&#160</a><ul class="sub-menu openRight"><li><a href="https://www.thalesdocs.com/gphsm/luna/6.1/docs/pci/index.html" target="_blank">User Documentation</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/6.1/release_notes/Luna_HSM_6-1_CRN.pdf" target="_blank">Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/6.1/upgrade/Luna_HSM_6-1_Upgrade.pdf" target="_blank">Upgrade Instructions</a></li></ul></li><li class="has-children"><a href=#>Release 6.0&#160&#160&#160&#160&#160</a><ul class="sub-menu openRight"><li><a href="https://www.thalesdocs.com/gphsm/luna/6.0/docs/pci/index.html" target="_blank">User Documentation</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/6.0/release_notes/Luna_HSM_6-0_CRN.pdf" target="_blank">Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/6.0/upgrade/Luna_HSM_6-0_Upgrade.pdf" target="_blank">Upgrade Instructions</a></li></ul></li><li class="has-children"><a href=#>Release 5.4&#160&#160&#160&#160&#160</a><ul class="sub-menu openRight"><li><a href="https://www.thalesdocs.com/gphsm/luna/5.4/docs/pci/index.html" target="_blank">User Documentation</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/5.4/release_notes/Luna_HSM_5-4_CRN.pdf" target="_blank">Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/5.4/upgrade/Luna_HSM_5-4_Upgrade.pdf" target="_blank">Upgrade Instructions</a></li></ul></li><li class="has-children"><a href=#>Release 5.3&#160&#160&#160&#160&#160</a><ul class="sub-menu openRight"><li><a href="https://www.thalesdocs.com/gphsm/luna/5.3/docs/pci/index.html" target="_blank">User Documentation</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/5.3/release_notes/Luna_HSM_5-3_CRN.pdf" target="_blank">Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/5.3/upgrade/Luna_HSM_5-3_Upgrade.pdf" target="_blank">Upgrade Instructions</a></li></ul></li><li class="has-children"><a href=#>Release 5.2&#160&#160&#160&#160&#160</a><ul class="sub-menu openRight"><li><a href="https://www.thalesdocs.com/gphsm/luna/5.2/docs/pci/index.html" target="_blank">User Documentation</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/5.2/release_notes/Luna_HSM_5-2_CRN.pdf" target="_blank">Release Notes</a></li><li><a href="https://www.thalesdocs.com/gphsm/luna/5.2/upgrade/Luna_HSM_5-2_Upgrade.pdf" target="_blank">Upgrade Instructions</a></li></ul></li></ul></li></ul>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="central-account-wrapper">
+                                    <div class="central-dropdown"><a class="central-account-drop"><span class="central-account-image"></span><span class="central-account-text">Account</span></a>
+                                        <div class="central-dropdown-content"><a class="MCCentralLink central-dropdown-content-settings">Settings</a>
+                                            <hr class="central-separator" /><a class="MCCentralLink central-dropdown-content-logout">Logout</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="nav-search-wrapper">
+                                    <div class="nav-search row">
+                                        <form class="search" action="#">
+                                            <div class="search-bar search-bar-container needs-pie">
+                                                <input class="search-field needs-pie" type="search" aria-label="Search Field" placeholder="Search terms and keywords" />
+                                                <div class="search-filter-wrapper"><span class="invisible-label" id="search-filters-label">Filter: </span>
+                                                    <div class="search-filter" aria-haspopup="true" aria-controls="sf-content" aria-expanded="false" aria-label="Search Filter" title="All Files" role="button" tabindex="0">
+                                                    </div>
+                                                    <div class="search-filter-content" id="sf-content">
+                                                        <ul>
+                                                            <li>
+                                                                <button class="mc-dropdown-item" aria-labelledby="search-filters-label filterSelectorLabel-00001"><span id="filterSelectorLabel-00001">All Files</span>
+                                                                </button>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                                <div class="search-submit-wrapper" dir="ltr">
+                                                    <div class="search-submit" title="Search" role="button" tabindex="0"><span class="invisible-label">Submit Search</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </nav>
+                    </div>
+                    <div class="main-section">
+                        <div class="row outer-row sidenav-layout">
+                            <nav class="sidenav-wrapper">
+                                <div class="sidenav-container">
+                                    <ul class="off-canvas-accordion vertical menu sidenav" data-accordion-menu="" data-mc-css-tree-node-expanded="is-accordion-submenu-parent" data-mc-css-tree-node-collapsed="is-accordion-submenu-parent" data-mc-css-sub-menu="vertical menu accordion-menu is-accordion-submenu nested" data-mc-include-indicator="False" data-mc-include-icon="False" data-mc-include-parent-link="False" data-mc-include-back="False" data-mc-defer-expand-event="True" data-mc-expand-event="click.zf.accordionMenu" data-mc-toc="True" data-mc-side-nav-menu="True">
+                                    </ul>
+                                </div>
+                            </nav>
+                            <div class="body-container">
+                                <div data-mc-content-body="True">
+                                    <!-- Uncomment the following line to enable syntax highlighting -->
+                                    <!-- <script type="text/javascript" src="../PlugIns/SyntaxHilite/Prism/prism.js"></script> -->
+                                    <div class="content">
+                                        <div id="contentBody">
+                                            <div class="ContentRowSideNav" xmlns="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+                                                <div>
+                                                    <div class="nocontent" xmlns="">
+                                                        <div class="MCBreadcrumbsBox_0 breadcrumbs" role="navigation" aria-label="Breadcrumbs" data-mc-breadcrumbs-divider=" &gt; " data-mc-breadcrumbs-count="3" data-mc-toc="True"><span class="MCBreadcrumbsPrefix"> </span>
+                                                        </div>
+                                                    </div>
+                                                    <div style="padding-left: 0px;" role="main" id="mc-main-content" xmlns="">
+                                                        <h2 xmlns="http://www.madcapsoftware.com/Schemas/MadCap.xsd">Post Quantum Algorithms</h2>
+                                                        <p xmlns="http://www.madcapsoftware.com/Schemas/MadCap.xsd">Demand for post-quantum computing safe algorithms is strong, wide-spread, and increasing.</p>
+                                                        <p data-mc-conditions="Default.SA,Default.PCI" xmlns="http://www.madcapsoftware.com/Schemas/MadCap.xsd">Among the first such algorithms to receive official approval were LMS-HSS, which are useful in some scenarios while having drawbacks in others (such as not being copyable, thus no backup and no HA replication are possible). Thales released LMS-HSS for Luna HSMs in <a href="../../../CRN/Luna/firmware/7-8-9.htm" class="MCXref xref">Luna HSM Firmware 7.8.9</a> and newer, fully compliant with the published standard. </p>
+                                                        <p xmlns="http://www.madcapsoftware.com/Schemas/MadCap.xsd">ML-DSA and ML-KEM algorithms are available using <a href="../../../CRN/Luna/firmware/7-9-0.htm" class="MCXref xref">Luna HSM Firmware 7.9.0</a> or newer, fully compliant with FIPS standards (see NIST's <a href="https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program/details?validation=39968" target="_blank">Cryptographic Algorithm Validation Program</a>). The ML-DSA and ML-KEM mechanisms produce keys/keypairs that can be cloned from partition to partition, backed-up and restored, and used in HA groups.</p>
+                                                        <p xmlns="http://www.madcapsoftware.com/Schemas/MadCap.xsd">Topics in this section provide information for developers creating applications that use our Luna implementations of PQC algorithms.</p>
+                                                        <p class="ul1" data-mc-autonum="&lt;b&gt;&amp;gt;&lt;/b&gt;" xmlns="http://www.madcapsoftware.com/Schemas/MadCap.xsd"><span class="autonumber"><span class="ul1Bullet"><b>&gt;</b></span></span><a href="ML-DSA_programming_guide.htm" class="MCXref xref">ML-DSA Programming Guide for Luna HSM</a>
+                                                        </p>
+                                                        <p class="ul1" data-mc-autonum="&lt;b&gt;&amp;gt;&lt;/b&gt;" xmlns="http://www.madcapsoftware.com/Schemas/MadCap.xsd"><span class="autonumber"><span class="ul1Bullet"><b>&gt;</b></span></span><a href="ML-DSA_example_create_backup_restore.htm" class="MCXref xref">Example Create, backup and restore ML-DSA keys on a V1 partition</a>
+                                                        </p>
+                                                        <p class="ul1" data-mc-autonum="&lt;b&gt;&amp;gt;&lt;/b&gt;" xmlns="http://www.madcapsoftware.com/Schemas/MadCap.xsd"><span class="autonumber"><span class="ul1Bullet"><b>&gt;</b></span></span><a href="PQC_external_hash.htm" class="MCXref xref">PQC External Hash</a>
+                                                        </p>
+                                                        <p class="ul1" data-mc-autonum="&lt;b&gt;&amp;gt;&lt;/b&gt;" xmlns="http://www.madcapsoftware.com/Schemas/MadCap.xsd"><span class="autonumber"><span class="ul1Bullet"><b>&gt;</b></span></span><a href="ML-KEM_programming_guide.htm" class="MCXref xref">ML-KEM Programming Guide</a>
+                                                        </p>
+                                                        <p class="ul1" data-mc-autonum="&lt;b&gt;&amp;gt;&lt;/b&gt;" xmlns="http://www.madcapsoftware.com/Schemas/MadCap.xsd"><span class="autonumber"><span class="ul1Bullet"><b>&gt;</b></span></span><a href="ML-KEM_example.htm" class="MCXref xref">Example of ML-KEM creation, Backup and Restore </a>
+                                                        </p>
+                                                        <p class="ul1" data-mc-autonum="&lt;b&gt;&amp;gt;&lt;/b&gt;" xmlns="http://www.madcapsoftware.com/Schemas/MadCap.xsd"><span class="autonumber"><span class="ul1Bullet"><b>&gt;</b></span></span><a href="ML-DSA_examples_csr_44-65-87.htm" class="MCXref xref">ML-DSA examples creating a csr for ML-DSA-44 -65 or -87</a>
+                                                        </p>
+                                                        <p class="ul1" data-mc-autonum="&lt;b&gt;&amp;gt;&lt;/b&gt;" data-mc-conditions="Default.SA,Default.PCI" xmlns="http://www.madcapsoftware.com/Schemas/MadCap.xsd"><span class="autonumber"><span class="ul1Bullet"><b>&gt;</b></span></span><a href="LMS_and_HSS.htm" class="MCXref xref">LMS and HSS</a>
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_Components_TOOLBAR mc-component nocontent" style="margin-top: 0px; mc-topic-toolbar-items: ;text-align: right;" xmlns="">
+                                                        <div class="button-group-container-left">
+                                                            <button class="button needs-pie print-button" title="Print">
+                                                                <div>
+                                                                    <div role="img" class="button-icon-wrapper" aria-label="Print">
+                                                                        <div class="button-icon"> </div>
+                                                                    </div>
+                                                                </div>
+                                                            </button>
+                                                            <button class="button needs-pie remove-highlight-button" title="Remove Highlights">
+                                                                <div>
+                                                                    <div role="img" class="button-icon-wrapper">
+                                                                        <div class="button-icon"> </div>
+                                                                    </div>
+                                                                </div>
+                                                            </button>
+                                                            <button class="button needs-pie previous-topic-button" title="Navigate previous" disabled="true">
+                                                                <div>
+                                                                    <div role="img" class="button-icon-wrapper" aria-label="Navigate previous">
+                                                                        <div class="button-icon"> </div>
+                                                                    </div>
+                                                                </div>
+                                                            </button>
+                                                            <button class="button needs-pie next-topic-button" title="Navigate next" disabled="true">
+                                                                <div>
+                                                                    <div role="img" class="button-icon-wrapper" aria-label="Navigate next">
+                                                                        <div class="button-icon"> </div>
+                                                                    </div>
+                                                                </div>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <table class="TableStyle-Footer" style="width: 100%;mc-table-style: url('../../../Resources/TableStyles/Footer.css');margin-left: 0;margin-right: auto;" xmlns="http://www.madcapsoftware.com/Schemas/MadCap.xsd" cellspacing="0">
+                                        <col class="TableStyle-Footer-Column-ColumnLeft" data-mc-pattern="5" />
+                                        <col class="TableStyle-Footer-Column-Column" />
+                                        <col class="TableStyle-Footer-Column-ColumnRight" data-mc-pattern="6" />
+                                        <tbody>
+                                            <tr class="TableStyle-Footer-Body-Body1">
+                                                <td class="TableStyle-Footer-BodyE-ColumnLeft-Body1" xmlns="">&#160;</td>
+                                                <td class="TableStyle-Footer-BodyE-Column-Body1" xmlns="">&#160;</td>
+                                                <td class="TableStyle-Footer-BodyD-ColumnRight-Body1" xmlns="">&#160;</td>
+                                            </tr>
+                                            <tr class="TableStyle-Footer-Body-Body1">
+                                                <td class="TableStyle-Footer-BodyE-ColumnLeft-Body1">&#160;</td>
+                                                <td style="color: #ffffff;font-weight: bold;font-size: 12pt;" xmlns="" class="TableStyle-Footer-BodyE-Column-Body1">&#160;</td>
+                                                <td style="color: #ffffff;font-weight: bold;font-size: 12pt;" xmlns="" class="TableStyle-Footer-BodyD-ColumnRight-Body1">&#160;</td>
+                                            </tr>
+                                            <tr class="TableStyle-Footer-Body-Body1">
+                                                <td class="TableStyle-Footer-BodyE-ColumnLeft-Body1">
+                                                    <img src="../../../Resources/Images/skins/thales-logo-white.svg" style="height: auto;width: 200px;" xmlns="" />
+                                                </td>
+                                                <td style="color: #ffffff;font-weight: bold;font-size: 14pt;" xmlns="" class="TableStyle-Footer-BodyE-Column-Body1">
+                                                    <p xmlns="" style="font-size: 14pt;color: #ffffff;">SUPPORT</p>
+                                                </td>
+                                                <td style="color: #ffffff;font-weight: bold;font-size: 14pt;" xmlns="" class="TableStyle-Footer-BodyD-ColumnRight-Body1">LEGAL</td>
+                                            </tr>
+                                            <tr class="TableStyle-Footer-Body-Body1">
+                                                <td style="color: #ffffff;" class="TableStyle-Footer-BodyE-ColumnLeft-Body1">
+                                                    <p style="color: #ffffff;" xmlns="">&#160;</p>
+                                                    <p style="color: #ffffff;" xmlns=""><span class="mc-variable Default.Product variable">Luna PCIe HSM 7</span> Documentation</p>
+                                                    <p style="color: #ffffff;" xmlns="">© <span class="mc-variable Default.Copyright variable">Copyright 2001-2026</span>, <span class="mc-variable Default.CompanyNameLong variable">Thales Group</span></p>
+                                                    <p style="color: #ffffff;" xmlns="">Last Updated: <span class="mc-variable Default.TimeStamp variable">2026-04-15 16:06:47 GMT-04:00</span></p>
+                                                </td>
+                                                <td style="font-weight: bold;" xmlns="" class="TableStyle-Footer-BodyE-Column-Body1">
+                                                    <p xmlns="" data-mc-conditions="Default.CV_Exclude"><a href="../../../CRN/Luna/CRN.htm" style="color: #9c9fa6;" class="MCXref xref">Customer Release Notes</a>
+                                                    </p>
+                                                    <p xmlns=""><a href="https://supportportal.thalesgroup.com/csm" style="color: #9c9fa6" target="_blank">Customer Support Portal</a>
+                                                    </p>
+                                                    <p xmlns=""><a href="https://supportportal.thalesgroup.com/csm?id=kb_article_view&amp;sysparm_article=KB0013367" style="color: #9c9fa6" target="_blank" xmlns="">Support Contacts</a>
+                                                    </p>
+                                                </td>
+                                                <td class="TableStyle-Footer-BodyD-ColumnRight-Body1">
+                                                    <p xmlns=""><a href="https://cpl.thalesgroup.com/legal" style="color: #9c9fa6" target="_blank">End User License Agreement</a>
+                                                    </p>
+                                                    <p style="font-weight: bold;" xmlns="" data-mc-conditions="Default.CV_Exclude"><a href="../../../third-party_licenses.htm" style="color: #9c9fa6;" class="MCXref xref">Third Party Software Licenses</a>
+                                                    </p>
+                                                    <p xmlns="" style="font-weight: bold;"><a href="../../../Preface/FrontMatter.htm" style="color: #9c9fa6;" class="MCXref xref">Document Information</a>
+                                                    </p>
+                                                </td>
+                                            </tr>
+                                            <tr class="TableStyle-Footer-Body-Body1">
+                                                <td style="color: #ffffff;" class="TableStyle-Footer-BodyE-ColumnLeft-Body1">&#160;</td>
+                                                <td class="TableStyle-Footer-BodyE-Column-Body1">&#160;</td>
+                                                <td class="TableStyle-Footer-BodyD-ColumnRight-Body1">&#160;</td>
+                                            </tr>
+                                            <tr class="TableStyle-Footer-Body-Body1">
+                                                <td style="color: #ffffff;" class="TableStyle-Footer-BodyB-ColumnLeft-Body1">&#160;</td>
+                                                <td class="TableStyle-Footer-BodyB-Column-Body1">&#160;</td>
+                                                <td class="TableStyle-Footer-BodyA-ColumnRight-Body1">&#160;</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div><a data-close="true"></a>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,283 @@
+# Q4 sources rows for docs/research/sources.yaml (merged 2026-12-13).
+sources:
+- id: src-pqc-q4-rfc9370
+  stale: false
+  title: Internet Engineering Task Force (IETF)                         CJ. Tjhai
+  publisher: IETF / RFC Editor
+  url: https://www.rfc-editor.org/rfc/rfc9370.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q4-rfc9370.md
+  raw: docs/research/sources/raw/src-pqc-q4-rfc9370.txt
+  markdown: docs/research/sources/md/src-pqc-q4-rfc9370.md
+  sha256: 16160fa320dc06b75a759cc06a21d138bf126ec4c129b2193a8f413c190b1904
+  bytes: 81487
+  used_in: []
+  claims:
+  - 'Tomlinson Updates: 7296 Post-Quantum Category: Standards Track G. Bartlett ISSN:
+    2070-1721 Quantum Secret S. Fluhrer Cisco Systems D. Van Geest ISARA Corporation
+    O. Garcia-Morchon Philips V. Smyslov ELVIS-PLUS May 2023 M'
+  - This approach allows any combination of the defined key exchange methods to take
+    place. This also allows IKE peers to perform a single post-quantum key exchange
+    in the IKE_SA_INIT without additional key exchanges, provid
+- id: src-pqc-q4-rfc9954
+  stale: false
+  title: Internet Engineering Task Force (IETF)                        D. Stebila
+  publisher: IETF / RFC Editor
+  url: https://www.rfc-editor.org/rfc/rfc9954.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q4-rfc9954.md
+  raw: docs/research/sources/raw/src-pqc-q4-rfc9954.txt
+  markdown: docs/research/sources/md/src-pqc-q4-rfc9954.md
+  sha256: db5b9f76fa7182dd02e05e1e0640f095cb51ccc8dd035fca38d66f9189d55ad0
+  bytes: 44581
+  used_in: []
+  claims:
+  - 'Force (IETF) D. Stebila Request for Comments: 9954 University of Waterloo Category:
+    Informational S. Fluhrer ISSN: 2070-1721 Cisco Systems S. Gueron U. Haifa & Meta
+    July 2026 Hybrid Key Exchange in TLS 1.3 Abstract Hybri'
+  - 'Engineering Task Force (IETF) D. Stebila Request for Comments: 9954 University
+    of Waterloo Category: Informational S. Fluhrer ISSN: 2070-1721 Cisco Systems S.
+    Gueron U. Haifa & Meta July 2026 Hybrid Key Exchange in TLS 1'
+- id: src-pqc-q4-rfc10024
+  stale: false
+  title: Internet Engineering Task Force (IETF)                    K. Kwiatkowski
+  publisher: IETF / RFC Editor
+  url: https://www.rfc-editor.org/rfc/rfc10024.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q4-rfc10024.md
+  raw: docs/research/sources/raw/src-pqc-q4-rfc10024.txt
+  markdown: docs/research/sources/md/src-pqc-q4-rfc10024.md
+  sha256: 5efcfacef53549ec4ff57450dfec28085b34cf3f34d829c541c0ddbe19230dfe
+  bytes: 21016
+  used_in: []
+  claims:
+  - IANA Considerations Per this document, IANA has registered three new entries in
+    the "TLS Supported Groups" registry (https://www.iana.org/assignments/tls- parameters),
+    according to the procedures in Section 6 of [RFC9847
+  - '[RFC9954] also defines a "hybrid" key exchange as the simultaneous use of multiple
+    key exchange algorithms, with their outputs combined to provide security as long
+    as at least one of the component algorithms remains secu'
+- id: src-pqc-q4-draft-tls-mlkem
+  stale: false
+  title: Transport Layer Security                                     D. Connolly
+  publisher: IETF datatracker
+  url: https://www.ietf.org/archive/id/draft-ietf-tls-mlkem-11.txt
+  fetched: '2026-12-13'
+  tier: T2
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-pqc-q4-draft-tls-mlkem.md
+  raw: docs/research/sources/raw/src-pqc-q4-draft-tls-mlkem.txt
+  markdown: docs/research/sources/md/src-pqc-q4-draft-tls-mlkem.md
+  sha256: 4c4882d49acb16e3a997c83e5845f51c2211c39b80f3d44c803825031e1bf5cc
+  bytes: 19849
+  used_in: []
+  claims:
+  - 'Negotiation Each parameter set of ML-KEM is assigned an identifier, registered
+    by IANA in the TLS Supported Groups registry: Connolly Expires 21 March 2027 [Page
+    3] Internet-Draft ietf-tls-mlkem September 2026 enum { ...'
+  - 'Transport Layer Security D. Connolly Internet-Draft Selkie Cryptography Intended
+    status: Informational 17 September 2026 Expires: 21 March 2027 ML-KEM Post-Quantum
+    Key Agreement for TLS 1.3 draft-ietf-tls-mlkem-11 Abstra'
+- id: src-pqc-q4-google-kyber-blog
+  stale: false
+  title: We previously posted about experimenting with a hybrid post-quantum key exchange,
+    and enabling it for 100% of Chrome Desktop clients. The hybrid key exchange used
+    both th
+  publisher: Google
+  url: https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q4-google-kyber-blog.md
+  raw: docs/research/sources/raw/src-pqc-q4-google-kyber-blog.html
+  markdown: docs/research/sources/md/src-pqc-q4-google-kyber-blog.md
+  sha256: fe04f6b5893995223ae8a638a6715472821f97ae1fef3bd40e22fb91b1d389ac
+  bytes: 125227
+  used_in: []
+  claims:
+  - 'As a result, the codepoint in TLS for hybrid post-quantum key exchange is changing
+    from 0x6399 for Kyber768+X25519, to 0x11EC for ML-KEM768+X25519. To handle this,
+    we will be making the following changes in Chrome 1311: '
+  - At the time, the NIST standardization process for Kyber had not yet finished.
+    Since then, the Kyber algorithm has been standardized with minor technical changes
+    and renamed to the Module Lattice Key Encapsulation Mechani
+- id: src-pqc-q4-chromium-amazing-bet
+  stale: false
+  title: Advancing Our Amazing Bet on Asymmetric Cryptography
+  publisher: Google Chromium
+  url: https://blog.chromium.org/2024/05/advancing-our-amazing-bet-on-asymmetric.html
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q4-chromium-amazing-bet.md
+  raw: docs/research/sources/raw/src-pqc-q4-chromium-amazing-bet.html
+  markdown: docs/research/sources/md/src-pqc-q4-chromium-amazing-bet.md
+  sha256: f60d3ad0682a6807fc145af1c1b4eec77b22792b9c2560c30f9cc765b0244d59
+  bytes: 351806
+  used_in: []
+  claims:
+  - A Kyber key exchange is ~1KB transmitted per peer, whereas an X25519 key exchange
+    is only 32 bytes per peer, an over 30x increase. The actual key exchange operation
+    in Kyber is quite fast. Transmitting Kyber keys is quit
+  - 'The extra size from Kyber causes the TLS ClientHello to be split into two packets,
+    resulting in a 4% median latency increase to all TLS handshakes in Chrome on desktop.
+    On desktop platforms, this, with HTTP/2 and HTTP/3 '
+- id: src-pqc-q4-cloudflare-pq2025
+  stale: false
+  title: State of the post-quantum Internet in 2025
+  publisher: Cloudflare
+  url: https://blog.cloudflare.com/pq-2025
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q4-cloudflare-pq2025.md
+  raw: docs/research/sources/raw/src-pqc-q4-cloudflare-pq2025.html
+  markdown: docs/research/sources/md/src-pqc-q4-cloudflare-pq2025.md
+  sha256: 4957f80b0315042e9219bb1ad8b5c74540f9ba0b50de02fee4d82166e7bb6dc0
+  bytes: 402512
+  used_in: []
+  claims:
+  - '# State of the post-quantum Internet in 2025 This post is also available in Deutsch,
+    Français, 日本語, 한국어, and Nederlands. This week, the last week of October 2025,
+    we reached a major milestone for Internet security: the m'
+  - Global Risk Institute expert survey results from 2024 on the likelihood of a quantum
+    computer breaking RSA-2048 within different timelines. As the middle column in
+    this chart shows, well over half of the interviewed expe
+- id: src-pqc-q4-cloudflare-origins-2023
+  stale: false
+  title: Cloudflare now uses post-quantum cryptography to talk to your origin server
+  publisher: Cloudflare
+  url: https://blog.cloudflare.com/post-quantum-to-origins
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q4-cloudflare-origins-2023.md
+  raw: docs/research/sources/raw/src-pqc-q4-cloudflare-origins-2023.html
+  markdown: docs/research/sources/md/src-pqc-q4-cloudflare-origins-2023.md
+  sha256: ae0fbc3e66a33e0d3b2498613a39066b55ad2a44fbc55bbf0c808394749e4f76
+  bytes: 338327
+  used_in: []
+  claims:
+  - By the way, this guessing of keyshares is a new feature of TLS 1.3, and it is
+    the main reason why it’s faster than TLS 1.2. *Protocol flow for server-authenticated
+    TLS 1.3 with a supported client keyshare on the left and
+  - The browser (client) starts by sending a *ClientHello* message that contains among
+    other things, the hostname (SNI) and the list of key agreement methods it supports.
+    To remove a round trip, the client is allowed to make
+- id: src-pqc-q4-cloudflare-autokex
+  stale: false
+  title: 'Automatic Key Exchange: faster, post-quantum secure origin handshakes for
+    45 billion daily connections (and counting)'
+  publisher: Cloudflare
+  url: https://blog.cloudflare.com/automatic-key-exchange-for-origins
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q4-cloudflare-autokex.md
+  raw: docs/research/sources/raw/src-pqc-q4-cloudflare-autokex.html
+  markdown: docs/research/sources/md/src-pqc-q4-cloudflare-autokex.md
+  sha256: 790a66cfa456f1addd5a55b12252442b3bfd8ebd7288b1a32494df115e3f5e1d
+  bytes: 353510
+  used_in: []
+  claims:
+  - 'packet we send, before the origin has told us anything about itself or what it
+    can support. If we guess right, the handshake completes in one round trip. Guess
+    wrong, and the origin replies with a __HelloRetryRequest__, '
+  - We probe each origin to learn which key agreement algorithms it supports and prefers,
+    then lead with that algorithm on the first try, preferring the **post-quantum
+    hybrid** __X25519MLKEM768__ wherever the origin can spea
+- id: src-pqc-q4-cloudflare-docs
+  stale: false
+  title: The sections below summarize third-party software support for the post-quantum
+    algorithms Cloudflare has deployed, organized by software category. Contributions
+    to keep t
+  publisher: Cloudflare
+  url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q4-cloudflare-docs.md
+  raw: docs/research/sources/raw/src-pqc-q4-cloudflare-docs.html
+  markdown: docs/research/sources/md/src-pqc-q4-cloudflare-docs.md
+  sha256: 31c144f7e46f872a15c2d3201fb472b6b1c6efcf0ab6e5ade50244cfda500a10
+  bytes: 167598
+  used_in: []
+  claims:
+  - 'post-quantum algorithms Cloudflare has deployed, organized by software category.
+    Contributions to keep the listing up-to-date are welcome. Two classes of algorithm
+    are tracked: **Key agreement**— the X25519MLKEM768 ↗︎ hy'
+  - 'The sections below summarize third-party software support for the post-quantum
+    algorithms Cloudflare has deployed, organized by software category. Contributions
+    to keep the listing up-to-date are welcome. Two classes of '
+- id: src-pqc-q4-mozilla-blog
+  stale: false
+  title: Accelerating our post-quantum transition
+  publisher: Mozilla
+  url: https://blog.mozilla.org/en/mozilla/post-quantum-transition
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q4-mozilla-blog.md
+  raw: docs/research/sources/raw/src-pqc-q4-mozilla-blog.html
+  markdown: docs/research/sources/md/src-pqc-q4-mozilla-blog.md
+  sha256: eb50b59fcd9f8c221038213ebae9d8188d3426ace5c906437c55faf87a5d96af
+  bytes: 65972
+  used_in: []
+  claims:
+  - 'Now, much as frontier models have rapidly increased the pace of cybersecurity
+    research, they have brought the same to cryptanalysis. ## What we’ve already done
+    Firefox has supported post-quantum encryption in TLS since O'
+  - 'Now, much as frontier models have rapidly increased the pace of cybersecurity
+    research, they have brought the same to cryptanalysis. ## What we’ve already done
+    Firefox has supported post-quantum encryption in TLS since O'
+- id: src-pqc-q4-mind-the-gap
+  stale: false
+  title: 'Mind the Gap: Policy vs Reality'
+  publisher: arXiv authors
+  url: https://arxiv.org/html/2607.29005v1
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q4-mind-the-gap.md
+  raw: docs/research/sources/raw/src-pqc-q4-mind-the-gap.html
+  markdown: docs/research/sources/md/src-pqc-q4-mind-the-gap.md
+  sha256: 0c743e792b7c5bfc9568e1329d581fb4639252b2910c7d9bea8bd7455ac48c8f
+  bytes: 347916
+  used_in: []
+  claims:
+  - 'Right: Empirical CDF of , indicating that over 90% of domains experience a latency
+    difference of at most 14 ms We evaluate the performance impact of PQ key exchange
+    using the differential measurement methodology describe'
+  - Even within this subset, failures are dominated by generic negotiation errors
+    such as *no common cipher suite*, which account for 49,089 cases (80.7% of handshake-phase
+    failures) and typically reflect restrictive classic

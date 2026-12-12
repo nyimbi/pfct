@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Post-quantum keys in AWS KMS - AWS Key Management Service</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="pqkeys" /><meta name="default_state" content="pqkeys" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/kms/latest/developerguide/pqkeys.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/kms/latest/developerguide/pqkeys.md" title="Markdown version" /><meta name="description" content="Learn about post-quantum KMS keys, including ML-DSA and ML-KEM keys." /><meta name="deployment_region" content="IAD" /><meta name="product" content="AWS Key Management Service" /><meta name="guide" content="Developer Guide" /><meta name="abstract" content="Learn how to use AWS Key Management Service (AWS KMS) to securely store and manage encryption keys and perform encryption and decryption of user data." /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/kms/latest/developerguide/pqkeys.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/kms/latest/developerguide/pqkeys.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/kms/latest/developerguide/pqkeys.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/kms/latest/developerguide/pqkeys.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/kms/latest/developerguide/pqkeys.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/kms/latest/developerguide/pqkeys.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/kms/latest/developerguide/pqkeys.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/kms/latest/developerguide/pqkeys.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/kms/latest/developerguide/pqkeys.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/kms/latest/developerguide/pqkeys.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/kms/latest/developerguide/pqkeys.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/kms/latest/developerguide/pqkeys.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/kms/latest/developerguide/pqkeys.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/kms/latest/developerguide/pqkeys.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/kms/latest/developerguide/pqkeys.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/kms/latest/developerguide/pqkeys.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/kms/latest/developerguide/pqkeys.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/kms/latest/developerguide/pqkeys.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/kms/latest/developerguide/pqkeys.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/kms/latest/developerguide/pqkeys.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/kms/latest/developerguide/pqkeys.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/kms/latest/developerguide/pqkeys.html" hreflang="x-default" /><meta name="feedback-item" content="Key Management Service (KMS)" /><meta name="this_doc_product" content="AWS Key Management Service" /><meta name="this_doc_guide" content="Developer Guide" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'kms'}"></script><meta id="panorama-serviceSubSection" value="Developer Guide" /><meta id="panorama-serviceConsolePage" value="Post-quantum keys in AWS KMS" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="pqkeys.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>Post-quantum keys in AWS KMS - AWS Key Management Service</title><meta name="pdf" content="/pdfs/kms/latest/developerguide/kms-dg.pdf#pqkeys" /><meta name="rss" content="aws-kms-document-history.rss" /><meta name="forums" content="https://repost.aws/tags/TAMC3vcPOPTF-rPAHZVRj1PQ" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Key%20Management%20Service%20%28KMS%29&amp;topic_url=https://docs.aws.amazon.com/en_us/kms/latest/developerguide/pqkeys.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/kms/latest/developerguide/pqkeys.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/kms/latest/developerguide/pqkeys.html" /><meta name="keywords" content="KMS,key management service,encryption key management,encryption key,,envelope encryption,KMS concepts and terminology,post-quantum KMS keys,quantum-resistant cryptography support for KMS keys,ML-DSA KMS keys,Module-Lattice Digital Signature Algorithm (ML-DSA) support for KMS keys,ML-KEM KMS keys,Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM) support for KMS keys" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "AWS KMS",
+        "item" : "https://docs.aws.amazon.com/kms/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "Developer Guide",
+        "item" : "https://docs.aws.amazon.com/kms/latest/developerguide"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "AWS KMS concepts",
+        "item" : "https://docs.aws.amazon.com/kms/latest/developerguide/concepts-intro.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 5,
+        "name" : "AWS KMS keys",
+        "item" : "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 6,
+        "name" : "Post-quantum keys in AWS KMS",
+        "item" : "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/kms/latest/developerguide/kms-dg.pdf#pqkeys" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/kms/index.html">AWS KMS</a><a href="overview.html">Developer Guide</a></div><div id="page-toc-src"><a href="#mldsa">ML-DSA keys</a><a href="#mlkem">ML-KEM keys</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="pqkeys">Post-quantum keys in AWS KMS</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>Most of the public-key cryptography in use today, such as RSA and elliptic curve
+        cryptography (ECC), relies on mathematical problems that are computationally infeasible for
+        classical computers to solve. A sufficiently large, fault-tolerant quantum computer could
+        use Shor's algorithm to solve these problems efficiently. This could let an adversary
+        recover private keys. It could also defeat the confidentiality and authenticity that these
+        algorithms provide.</p><p>Although no such quantum computer exists today, an adversary could
+        record protected data and attack it later after quantum computers become available. This
+        strategy is known as <em>harvest now, decrypt later</em>. The risk
+        is particularly relevant to data that must remain secure for many years.</p><p>Post-quantum cryptography, also called quantum-resistant cryptography, uses algorithms
+        that are designed to remain secure against attacks from both classical and quantum
+        computers. The U.S. National Institute of Standards and Technology (NIST) began a public
+        standardization effort for these algorithms in 2016. In August 2024, NIST published its
+        first post-quantum cryptography standards. These include <a href="https://csrc.nist.gov/pubs/fips/203/final" rel="noopener noreferrer" target="_blank"><span>FIPS 203</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a> for the
+        Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM) and <a href="https://csrc.nist.gov/pubs/fips/204/final" rel="noopener noreferrer" target="_blank"><span>FIPS 204</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a> for the Module-Lattice
+        Digital Signature Algorithm (ML-DSA). To help you protect the long-term confidentiality and
+        integrity of your data, AWS Key Management Service (AWS KMS) supports both of these post-quantum key types:</p><div class="itemizedlist">
+         
+         
+    <ul class="itemizedlist"><li class="listitem">
+            <p><a href="#mldsa">ML-DSA keys in AWS KMS</a> –
+                Choose these keys when you need post-quantum digital signatures.</p>
+        </li><li class="listitem">
+            <p><a href="#mlkem">ML-KEM keys in AWS KMS</a> –
+                Choose these keys when you need post-quantum key establishment.</p>
+        </li></ul></div><p>Post-quantum KMS keys protect the data and signatures that you use them for. To also
+        protect the confidentiality of the requests and responses that you exchange with AWS KMS
+        itself, use post-quantum TLS. For more information, see <a href="./pqtls.html">Using hybrid post-quantum TLS with AWS KMS</a>.</p>
+        <h2 id="mldsa">ML-DSA keys in AWS KMS</h2>
+        <p>AWS KMS supports Module-Lattice Digital Signature Algorithm (ML-DSA) for
+            post-quantum cryptographic signatures. This implementation follows the <a href="https://csrc.nist.gov/pubs/fips/204/final" rel="noopener noreferrer" target="_blank"><span>FIPS 204 standard</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a> on the
+            NIST website to help protect against future quantum computing threats. AWS KMS creates
+            and protects all ML-DSA keys and signature operations in FIPS 140-3 Security Level 3
+            validated hardware security modules. To help balance security with performance, ML-DSA
+            in AWS KMS offers three distinct security levels through different key specifications,
+            <code class="code">ML_DSA_44</code>, <code class="code">ML_DSA_65</code>, and <code class="code">ML_DSA_87</code>.</p>
+
+        <p>AWS KMS supports asymmetric key signatures for messages up to 4 KB using the
+                <code class="code">RAW</code> message type. For larger messages, you must externally compute the
+            64-byte message representation μ used in ML-DSA signing as defined in NIST FIPS 204
+            section 6.2. Use the <code class="code">EXTERNAL_MU</code> message type in the AWS KMS <a href="https://docs.aws.amazon.com/kms/latest/APIReference/API_Sign.html">Sign</a> operation to specify this pre-processed
+            64-byte message. The signatures produced by the externally computed μ are the same as
+            the <code class="code">RAW</code> ones when using the same message and private key. Note that this
+            signing is different from the <em>pre-hash</em> ML-DSA or HashML-DSA from section 5.4 of NIST
+            FIPS 204.</p>
+        <p>For more information about using ML-DSA and the <code class="code">EXTERNAL_MU</code> message type, see <a href="./symm-asymm-choose-key-spec.html#key-spec-mldsa">ML-DSA key specs</a>.</p>
+        <p>For an example of using ML-DSA and the <code class="code">EXTERNAL_MU</code> message type, see <a href="./offline-operations.html#mldsa-offline-verification">Offline verification with ML-DSA key pairs</a>.</p>
+     
+        <h2 id="mlkem">ML-KEM keys in AWS KMS</h2>
+        <p>AWS KMS supports the Module-Lattice-Based Key-Encapsulation Mechanism
+            (ML-KEM) for post-quantum key establishment. This implementation follows the <a href="https://csrc.nist.gov/pubs/fips/203/final" rel="noopener noreferrer" target="_blank"><span>FIPS 203 standard</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a> on the
+            NIST website to help protect against future quantum computing threats. AWS KMS creates
+            and protects all ML-KEM keys in FIPS 140-3 Security Level 3 validated hardware security
+            modules. To help balance security with performance, ML-KEM in AWS KMS offers three distinct
+            security levels through different key specifications, <code class="code">ML_KEM_512</code>, <code class="code">ML_KEM_768</code>, and
+            <code class="code">ML_KEM_1024</code>.</p>
+
+        <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>ML-KEM keys are not available in the China Regions.</p></div></div>
+
+        <p>The following workflow shows how two parties, Alice and Bob, establish a shared secret
+            over an insecure channel using ML-KEM:</p>
+        <div class="orderedlist">
+             
+             
+             
+             
+        <ol><li>
+                <p><b>Alice</b> calls <a href="https://docs.aws.amazon.com/kms/latest/APIReference/API_CreateKey.html">CreateKey</a> to create an
+                    asymmetric KMS key with a <code class="code">KeyUsage</code> value of
+                    <code class="code">ENCAPSULATE_DECAPSULATE</code> and an <a href="./symm-asymm-choose-key-spec.html#key-spec-mlkem">ML-KEM</a> key spec (<code class="code">ML_KEM_512</code>, <code class="code">ML_KEM_768</code>, or
+                    <code class="code">ML_KEM_1024</code>).</p>
+            </li><li>
+                <p>Alice <b>sends her public key</b> to Bob over an
+                    insecure channel. Alternatively, Alice can authorize Bob to call <a href="https://docs.aws.amazon.com/kms/latest/APIReference/API_GetPublicKey.html">GetPublicKey</a> to download her
+                    public key.</p>
+                <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>AWS strongly recommends verifying that the public key you receive came
+                        from the expected party before using it to encapsulate a shared secret.</p></div></div>
+            </li><li>
+                <p><b>Bob</b> calls <a href="https://docs.aws.amazon.com/kms/latest/APIReference/API_Encapsulate.html">Encapsulate</a> with Alice's
+                    public key. AWS KMS generates a random 32-byte shared secret and its encapsulated
+                    (ciphertext) form. Bob keeps the shared secret and sends only the encapsulated
+                    form to Alice. Because encapsulation requires only the public key, Bob can also
+                    encapsulate the shared secret outside of AWS KMS with his own cryptographic
+                    library.</p>
+            </li><li>
+                <p><b>Alice</b> calls <a href="https://docs.aws.amazon.com/kms/latest/APIReference/API_Decapsulate.html">Decapsulate</a> with her
+                    KMS key and the encapsulated shared secret she received from Bob. AWS KMS uses
+                    the private key to recover the same 32-byte shared secret that Bob generated.
+                    The private key never leaves AWS KMS unencrypted. Alice and Bob now share a secret
+                    they can use to derive symmetric keys for encrypting data or for generating and
+                    verifying hash-based message authentication codes (HMACs).</p>
+            </li></ol></div>
+
+        <p>A key agreement mechanism such as
+            <a href="https://docs.aws.amazon.com/kms/latest/APIReference/API_DeriveSharedSecret.html">Elliptic Curve Diffie-Hellman (ECDH)</a>
+            derives a shared secret from a key that each party contributes. In contrast, a key
+            encapsulation mechanism generates the shared secret using only the recipient's public
+            key. The shared secret that ML-KEM returns is cryptographically random, and you can use it
+            directly as key material. You can also process it using a key derivation function to
+            produce multiple distinct keys and nonces.</p>
+
+        <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>Post-Quantum Hybrid Public Key Encryption (PQ-HPKE), as described in the <a href="https://datatracker.ietf.org/doc/draft-ietf-hpke-pq/" rel="noopener noreferrer" target="_blank"><span>PQ-HPKE
+            draft</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a> on the IETF website, combines three steps into one operation. It
+            encapsulates the shared secret, uses a key derivation function (KDF) to derive
+            an AES key and base initialization, and encrypts plaintext with AES-GCM. A direct
+            Encrypt API for ML-KEM keys could bundle these steps and simplify the user experience.
+            AWS KMS is closely tracking the standardization of this draft at the IETF as a PQ-safe
+            replacement for RSA-based encryption.</p></div></div>
+
+        <p>For more information about the ML-KEM key specs, see <a href="./symm-asymm-choose-key-spec.html#key-spec-mlkem">ML-KEM key specs</a>.</p>
+    <awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./hmac.html">HMAC keys</div><div id="next" class="next-link" accesskey="n" href="./multi-region-keys-overview.html">Multi-Region keys</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Key Management Service (KMS)&amp;topic_url=https://docs.aws.amazon.com/en_us/kms/latest/developerguide/pqkeys.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Key Management Service (KMS)&amp;topic_url=https://docs.aws.amazon.com/en_us/kms/latest/developerguide/pqkeys.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

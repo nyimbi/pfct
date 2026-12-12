@@ -1,0 +1,232 @@
+# Q5 sources rows for docs/research/sources.yaml (merged 2026-12-13).
+sources:
+- id: src-pqc-q5-rfc9881
+  stale: false
+  title: Internet Engineering Task Force (IETF)                        J. Massimo
+  publisher: IETF / RFC Editor
+  url: https://www.rfc-editor.org/rfc/rfc9881.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q5-rfc9881.md
+  raw: docs/research/sources/raw/src-pqc-q5-rfc9881.txt
+  markdown: docs/research/sources/md/src-pqc-q5-rfc9881.md
+  sha256: 20ae3b519bc69e32989fa6e625ab8746453eddf457e20ddbfd79d841a44237a2
+  bytes: 229857
+  used_in: []
+  claims:
+  - ML-DSA Public Keys in PKIX 5. Key Usage Bits 6. Private Key Format 7. IANA Considerations
+    8. Operational Considerations 8.1. Private Key Format 8.2. Private Key Consistency
+    Testing 8.3. Rationale for Disallowing HashML-D
+  - '} -- -- ML-DSA Public Keys -- pk-ml-dsa-44 PUBLIC-KEY ::= { IDENTIFIER id-ml-dsa-44
+    -- KEY no ASN.1 wrapping; 1312 octets -- PARAMS ARE absent CERT-KEY-USAGE { digitalSignature,
+    nonRepudiation, keyCertSign, cRLSign } PRI'
+- id: src-pqc-q5-rfc9909
+  stale: false
+  title: Internet Engineering Task Force (IETF)                        K. Bashiri
+  publisher: IETF / RFC Editor
+  url: https://www.rfc-editor.org/rfc/rfc9909.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q5-rfc9909.md
+  raw: docs/research/sources/raw/src-pqc-q5-rfc9909.txt
+  markdown: docs/research/sources/md/src-pqc-q5-rfc9909.md
+  sha256: 2c77519a6eeff691a2931a86643b0c9346ce7018303316d864cad1e585a5a50b
+  bytes: 98131
+  used_in: []
+  claims:
+  - 'Fluhrer ISSN: 2070-1721 Cisco Systems S. Gazdag genua GmbH D. Van Geest CryptoNext
+    Security S. Kousidis BSI December 2025 Internet X.509 Public Key Infrastructure
+    -- Algorithm Identifiers for the Stateless Hash-Based Dig'
+  - +==============================+============+======================+ | OID | NIST
+    Level | Size (in bytes) | | | +=======+======+=======+ | | | Sig. | Pub. | Priv.
+    | | | | | Key | Key | +==============================+===
+- id: src-pqc-q5-rfc9814
+  stale: false
+  title: Internet Engineering Task Force (IETF)                        R. Housley
+  publisher: IETF / RFC Editor
+  url: https://www.rfc-editor.org/rfc/rfc9814.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q5-rfc9814.md
+  raw: docs/research/sources/raw/src-pqc-q5-rfc9814.txt
+  markdown: docs/research/sources/md/src-pqc-q5-rfc9814.md
+  sha256: 870df7c9385bf7d296bdd20dfc42ac95fe54c640ab6f33f31240359108cc64b5
+  bytes: 37396
+  used_in: []
+  claims:
+  - 'R. Housley Request for Comments: 9814 Vigil Security Category: Standards Track
+    S. Fluhrer ISSN: 2070-1721 Cisco Systems P. Kampanakis Amazon Web Services B.
+    Westerbaan Cloudflare July 2025 Use of the SLH-DSA Signature Al'
+  - 'Housley Request for Comments: 9814 Vigil Security Category: Standards Track S.
+    Fluhrer ISSN: 2070-1721 Cisco Systems P. Kampanakis Amazon Web Services B. Westerbaan
+    Cloudflare July 2025 Use of the SLH-DSA Signature Algor'
+- id: src-pqc-q5-rfc10073
+  stale: false
+  title: Internet Engineering Task Force (IETF)                      M. Ounsworth
+  publisher: IETF / RFC Editor
+  url: https://www.rfc-editor.org/rfc/rfc10073.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q5-rfc10073.md
+  raw: docs/research/sources/raw/src-pqc-q5-rfc10073.txt
+  markdown: docs/research/sources/md/src-pqc-q5-rfc10073.md
+  sha256: f3c1a1e2499eec60c54a6334281b3341307214c41938230a65dbb711dafb43c0
+  bytes: 661708
+  used_in: []
+  claims:
+  - Algorithm Identifiers and Parameters 6.1. RSASSA-PSS Parameters 7. ASN.1 Module
+    8. IANA Considerations 8.1. Module Registration 8.2. Object Identifier Registrations
+    9. Security Considerations 9.1. Why Hybrids? 9.2. EUF-C
+  - '(IETF) M. Ounsworth Request for Comments: 10073 J. Gray Category: Standards Track
+    Entrust ISSN: 2070-1721 M. Pala OpenCA Labs J. Klaußner Bundesdruckerei GmbH S.
+    Fluhrer Cisco Systems November 2026 Composite Module-Latti'
+- id: src-pqc-q5-draft-fndsa-certs
+  stale: false
+  title: Limited Additional Mechanisms for PKIX and SMIME              J. Massimo
+  publisher: IETF datatracker
+  url: https://www.ietf.org/archive/id/draft-ietf-lamps-fn-dsa-certificates-00.txt
+  fetched: '2026-12-13'
+  tier: T2
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-pqc-q5-draft-fndsa-certs.md
+  raw: docs/research/sources/raw/src-pqc-q5-draft-fndsa-certs.txt
+  markdown: docs/research/sources/md/src-pqc-q5-draft-fndsa-certs.md
+  sha256: 80192879b4ba1d6f70fbed5e3fc121979bd475ac3405cc9f6049cc1f46f736c6
+  bytes: 34028
+  used_in: []
+  claims:
+  - Turner sn3rd B. E. Westerbaan Cloudflare 20 May 2026 Internet X.509 Public Key
+    Infrastructure -- Algorithm Identifiers for the Fast-Fourier Transform over NTRU-Lattice-Based
+    Digital Signature Algorithm (FN-DSA) draft-iet
+  - 'The NIST-registered OIDs [CSOR] are: | NOTE: The OIDS, once registered by NIST,
+    will be included | below. id-fn-dsa-512 OBJECT IDENTIFIER ::= { joint-iso-itu-t(2)
+    country(16) us(840) organization(1) gov(101) csor(3) nist'
+- id: src-pqc-q5-draft-cose-falcon
+  stale: false
+  title: CBOR Object Signing and Encryption                            M. Prorock
+  publisher: IETF datatracker
+  url: https://www.ietf.org/archive/id/draft-ietf-cose-falcon-07.txt
+  fetched: '2026-12-13'
+  tier: T2
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-pqc-q5-draft-cose-falcon.md
+  raw: docs/research/sources/raw/src-pqc-q5-draft-cose-falcon.txt
+  markdown: docs/research/sources/md/src-pqc-q5-draft-cose-falcon.md
+  sha256: 190f9181cd3b45ae9a30bbcdd3e3f3240ba9faed180dff2492876bd17eadafbb
+  bytes: 51873
+  used_in: []
+  claims:
+  - 'M. Prorock Internet-Draft mesur.io Intended status: Standards Track O. Steele
+    Expires: 14 June 2027 Tradeverifyd H. Tschofenig UniBw M. 11 December 2026 FN-DSA
+    for JOSE and COSE draft-ietf-cose-falcon-07 Abstract This do'
+  - Expires 14 June 2027 [Page 3] Internet-Draft FN-DSA for JOSE and COSE December
+    2026 +===============+==============+==============+==============+ | Parameter
+    Set | Signature | Public Key | Private Key | | | size (bytes)
+- id: src-pqc-q5-draft-cert-binding
+  stale: false
+  title: Network Working Group                                          A. Becker
+  publisher: IETF datatracker
+  url: https://www.ietf.org/archive/id/draft-ietf-lamps-cert-binding-for-multi-auth-06.txt
+  fetched: '2026-12-13'
+  tier: T2
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-pqc-q5-draft-cert-binding.md
+  raw: docs/research/sources/raw/src-pqc-q5-draft-cert-binding.txt
+  markdown: docs/research/sources/md/src-pqc-q5-draft-cert-binding.md
+  sha256: e750e232ec6297edffdc2e145ec6711a571f51a1f3bde03b7daeb64da72872cd
+  bytes: 31899
+  used_in: []
+  claims:
+  - 'Network Working Group A. Becker Internet-Draft R. Guthrie Intended status: Standards
+    Track M. Jenkins Expires: 13 June 2025 NSA 10 December 2024 Related Certificates
+    for Use in Multiple Authentications within a Protocol '
+  - 'Network Working Group A. Becker Internet-Draft R. Guthrie Intended status: Standards
+    Track M. Jenkins Expires: 13 June 2025 NSA 10 December 2024 Related Certificates
+    for Use in Multiple Authentications within a Protocol '
+- id: src-pqc-q5-draft-tls-mldsa
+  stale: false
+  title: Transport Layer Security                                    T. Hollebeek
+  publisher: IETF datatracker
+  url: https://www.ietf.org/archive/id/draft-ietf-tls-mldsa-06.txt
+  fetched: '2026-12-13'
+  tier: T2
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-pqc-q5-draft-tls-mldsa.md
+  raw: docs/research/sources/raw/src-pqc-q5-draft-tls-mldsa.txt
+  markdown: docs/research/sources/md/src-pqc-q5-draft-tls-mldsa.md
+  sha256: 757d524c02e6753fcb3645cfb443e0a3d2d7533ff4000d80f4349080a1c4a587
+  bytes: 12243
+  used_in: []
+  claims:
+  - 'Transport Layer Security T. Hollebeek Internet-Draft DigiCert Intended status:
+    Informational S. Schmieg Expires: 15 March 2027 Google B. E. Westerbaan Cloudflare
+    11 September 2026 Use of ML-DSA in TLS 1.3 draft-ietf-tls-'
+  - 'Introduction . . . . . . . . . . . . . . . . . . . . . . . . 2 2. Conventions
+    and Definitions . . . . . . . . . . . . . . . . . 2 3. ML-DSA SignatureScheme
+    Values . . . . . . . . . . . . . . . . 3 3.1. Certificate Chain '
+- id: src-pqc-q5-aws-kms-specs
+  stale: false
+  title: Key spec reference
+  publisher: Amazon Web Services
+  url: https://docs.aws.amazon.com/kms/latest/developerguide/asymmetric-key-specs.html
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q5-aws-kms-specs.md
+  raw: docs/research/sources/raw/src-pqc-q5-aws-kms-specs.html
+  markdown: docs/research/sources/md/src-pqc-q5-aws-kms-specs.md
+  sha256: 6cae000ad550d13e3112b13c9b5bd663778cb5a89952d2eaa8ad0c5027dd4548
+  bytes: 58252
+  used_in: []
+  claims:
+  - '- - - SM2 key spec (encryption and decryption -or- signing and verification -or-
+    deriving shared secrets) - - SM2 (China Regions only) - - HMAC key specs - - HMAC_224
+    - HMAC_256 - HMAC_384 - HMAC_512 - - ML-DSA key specs'
+  - 'You can use the public key to verify signatures within AWS KMS, or download the
+    public key for use outside of AWS KMS. AWS KMS supports the following ML-DSA key
+    specs for asymmetric KMS keys: - ML_DSA_44 - ML_DSA_65 - ML'
+- id: src-pqc-q5-gcp-kms-algorithms
+  stale: false
+  title: 'The function of a Cloud KMS key is determined by the following parameters:'
+  publisher: Google Cloud
+  url: https://cloud.google.com/kms/docs/algorithms
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q5-gcp-kms-algorithms.md
+  raw: docs/research/sources/raw/src-pqc-q5-gcp-kms-algorithms.html
+  markdown: docs/research/sources/md/src-pqc-q5-gcp-kms-algorithms.md
+  sha256: 13b0e647bc489e97621054a9bdca2fcbf53de3930a447fc7eac8a0b2dc593920
+  bytes: 266384
+  used_in: []
+  claims:
+  - The pure algorithms take raw data as input, while the pre-hash and external-μ
+    (external-mu) algorithms accept a hash value derived from the data. You can use
+    the algorithms in this table with the following protection lev
+  - '| Yes | SDK: `pq-sign-ml-dsa-87-external-mu` REST: `PQ_SIGN_ML_DSA_87_EXTERNAL_MU`
+    | External-μ module-lattice-based digital signature algorithm using the ML-DSA-87
+    parameter set (FIPS 204), where the dimensions of the m'

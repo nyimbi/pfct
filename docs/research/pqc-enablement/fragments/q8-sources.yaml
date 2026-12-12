@@ -1,0 +1,168 @@
+# Q8 sources rows for docs/research/sources.yaml (merged 2026-12-13).
+sources:
+- id: src-pqc-q8-cloudflare-sizing
+  stale: false
+  title: Sizing Up Post-Quantum Signatures
+  publisher: Cloudflare
+  url: https://blog.cloudflare.com/sizing-up-post-quantum-signatures/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q8-cloudflare-sizing.md
+  raw: docs/research/sources/raw/src-pqc-q8-cloudflare-sizing.html
+  markdown: docs/research/sources/md/src-pqc-q8-cloudflare-sizing.md
+  sha256: 2579da7e1356afa9b76ed7ef06a820dc2a72aeb5df08d32c4ff7f4dcd97347a2
+  bytes: 308885
+  used_in: []
+  claims:
+  - Because we pick the number of certificates randomly, the graph is noisy. To get
+    a clearer picture, we started storing the number of certificates added in the
+    corresponding control request, which gives us the graph on the
+  - 'OpenSSL, for instance, rejects one of 102kB. The most stingy we found is Go’s
+    TLS client, which rejects a handshake larger than 64kB. Because of this, we tested
+    with between 1 and 59 dummy certificates. ### Intermezzo: T'
+- id: src-pqc-q8-cloudflare-pqall
+  stale: false
+  title: 'Defending against future threats: Cloudflare goes post-quantum'
+  publisher: Cloudflare
+  url: https://blog.cloudflare.com/post-quantum-for-all/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q8-cloudflare-pqall.md
+  raw: docs/research/sources/raw/src-pqc-q8-cloudflare-pqall.html
+  markdown: docs/research/sources/md/src-pqc-q8-cloudflare-pqall.md
+  sha256: 2af2f6877d9716ec00f26a1619f76efd2bc2a53eb40309531716634344594d26
+  bytes: 325556
+  used_in: []
+  claims:
+  - The security of X25519 is based on the discrete logarithm problem for elliptic
+    curves, which is vulnerable to quantum attacks, as it is easily solved by a cryptographically
+    relevant quantum computer using Shor’s algorith
+  - '# Defending against future threats: Cloudflare goes post-quantum This post is
+    also available in Deutsch, Español, Français, 日本語, and 简体中文. There is an expiration
+    date on the cryptography we use every day. It’s not easy t'
+- id: src-pqc-q8-cloudflare-pq2024
+  stale: false
+  title: The state of the post-quantum Internet
+  publisher: Cloudflare
+  url: https://blog.cloudflare.com/pq-2024
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q8-cloudflare-pq2024.md
+  raw: docs/research/sources/raw/src-pqc-q8-cloudflare-pq2024.html
+  markdown: docs/research/sources/md/src-pqc-q8-cloudflare-pq2024.md
+  sha256: 650341d193b03ade4ec6dcf67a2ab430c332fd2c0380183f9753db4b4cb7204c
+  bytes: 407954
+  used_in: []
+  claims:
+  - '# The state of the post-quantum Internet Today, nearly **two percent** of all
+    TLS 1.3 connections established with Cloudflare are secured with **post-quantum
+    cryptography.** We expect to see double-digit adoption by the '
+  - 'In good spirits, in September 2016, we announced that we support TLS 1.3. The
+    followup blog in December 2017 had a rather different tone: “Why TLS 1.3 isn’t
+    in browsers yet”. Adoption of TLS 1.3 in December 2017: less th'
+- id: src-pqc-q8-chromium-kyber-2023
+  stale: false
+  title: Teams across Google are working hard to prepare the web for the migration
+    to quantum-resistant cryptography. Continuing with our strategy for handling this
+    major transiti
+  publisher: Google Chromium
+  url: https://blog.chromium.org/2023/08/protecting-chrome-traffic-with-hybrid.html
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q8-chromium-kyber-2023.md
+  raw: docs/research/sources/raw/src-pqc-q8-chromium-kyber-2023.html
+  markdown: docs/research/sources/md/src-pqc-q8-chromium-kyber-2023.md
+  sha256: 865dcd54681a9031de51e93895b8e85daa3e58841bbab402f1788a93021dc110
+  bytes: 178539
+  used_in: []
+  claims:
+  - Continuing with our strategy for handling this major transition, we are updating
+    technical standards, testing and deploying new quantum-resistant algorithms, and
+    working with the broader ecosystem to help ensure this eff
+  - Continuing with our strategy for handling this major transition, we are updating
+    technical standards, testing and deploying new quantum-resistant algorithms, and
+    working with the broader ecosystem to help ensure this eff
+- id: src-pqc-q8-google-bughunters
+  stale: false
+  title: bughunters.google.com uses cookies to deliver and enhance the quality of
+    its services and to analyze traffic. If you agree, cookies are also used to serve
+    advertising and
+  publisher: Google
+  url: https://bughunters.google.com/blog/why-hybrid-deployments-are-key-to-secure-pqc-migration
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-pqc-q8-google-bughunters.md
+  raw: docs/research/sources/raw/src-pqc-q8-google-bughunters.html
+  markdown: docs/research/sources/md/src-pqc-q8-google-bughunters.md
+  sha256: da6b73e02bad37a93824025bda4cc8e94f134fab28ef4e982dd3ab5bc96b7bce
+  bytes: 16118
+  used_in: []
+  claims:
+  - If you agree, cookies are also used to serve advertising and to personalize the
+    content and advertisements that you see. [Learn more](https://policies.google.com/technologies/cookies?hl=en)
+    AgreeNo thanks [Skip to Conten
+  - If you agree, cookies are also used to serve advertising and to personalize the
+    content and advertisements that you see. [Learn more](https://policies.google.com/technologies/cookies?hl=en)
+    AgreeNo thanks [Skip to Conten
+- id: src-pqc-q8-madweb-2024
+  stale: false
+  title: The impact of data-heavy, post-quantum TLS 1.3
+  publisher: arXiv authors
+  url: https://csrc.nist.gov/csrc/media/Events/2024/fifth-pqc-standardization-conference/documents/papers/the-impact-of-data-heavy-post-quantum.pdf
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q8-madweb-2024.md
+  raw: docs/research/sources/raw/src-pqc-q8-madweb-2024.pdf
+  markdown: docs/research/sources/md/src-pqc-q8-madweb-2024.md
+  sha256: 9c72292e4454b038b27d3926c3c44ce0800bf1f43cd85112f99a8121d12e80b6
+  bytes: 2168084
+  used_in: []
+  claims:
+  - The impact of data-heavy, post-quantum TLS 1.3 on the Time-To-Last-Byte of real-world
+    connections Panos Kampanakis Will Childs-Klein Amazon Web Services kpanos@amazon.com
+    Amazon Web Services childw@amazon.com Abstract—It
+  - The impact of data-heavy, post-quantum TLS 1.3 on the Time-To-Last-Byte of real-world
+    connections Panos Kampanakis Will Childs-Klein Amazon Web Services kpanos@amazon.com
+    Amazon Web Services childw@amazon.com Abstract—It
+- id: src-pqc-q8-kyberslash
+  stale: false
+  title: Various Kyber software libraries in various environments leak secret information
+    into timing, specifically because
+  publisher: Bernstein et al. (disclosure)
+  url: https://kyberslash.cr.yp.to/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-pqc-q8-kyberslash.md
+  raw: docs/research/sources/raw/src-pqc-q8-kyberslash.html
+  markdown: docs/research/sources/md/src-pqc-q8-kyberslash.md
+  sha256: af12e20c9c5c387226763901418fc746573e0ff2939a828e229381de58b4af99
+  bytes: 4059
+  used_in: []
+  claims:
+  - the number of CPU cycles for division in various environments varies depending
+    on the inputs to the division, and - this variation appears within the range of
+    numerators used in these libraries. The KyberSlash pages - tr
+  - Various Kyber software libraries in various environments leak secret information
+    into timing, specifically because - these libraries include a line of code that
+    divides a secret numerator by a public denominator, - the n

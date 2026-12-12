@@ -1,0 +1,231 @@
+# Q2 sources rows for docs/research/sources.yaml (merged 2026-12-13).
+sources:
+- id: src-pqc-q2-ir8547-ipd-page
+  stale: false
+  title: '**Date Published:** November 12, 2024'
+  publisher: NIST
+  url: https://csrc.nist.gov/pubs/ir/8547/ipd
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q2-ir8547-ipd-page.md
+  raw: docs/research/sources/raw/src-pqc-q2-ir8547-ipd-page.html
+  markdown: docs/research/sources/md/src-pqc-q2-ir8547-ipd-page.md
+  sha256: 9fd2cbf4b13a4eefe1776ac1e2d0cd8cf81be28f5cb23b3c694d889268077629
+  bytes: 45524
+  used_in: []
+  claims:
+  - '**Date Published:** November 12, 2024 **Comments Due:** January 10, 2025 (public
+    comment period is CLOSED) **Email Questions to:** [email protected] The public
+    comments received are now available.**Planning Note (01/21/2'
+  - comment period is CLOSED) **Email Questions to:** [email protected] The public
+    comments received are now available.**Planning Note (01/21/2025):** This report
+    describes NIST’s expected approach to transitioning from quan
+- id: src-pqc-q2-ir8547-ipd-pdf
+  stale: false
+  title: Withdrawn Draft
+  publisher: NIST
+  url: https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q2-ir8547-ipd-pdf.md
+  raw: docs/research/sources/raw/src-pqc-q2-ir8547-ipd-pdf.pdf
+  markdown: docs/research/sources/md/src-pqc-q2-ir8547-ipd-pdf.md
+  sha256: bed27fff9520b6e02e0919d43bbe0942eb567644dd933100fda0b07f6a18a2dc
+  bytes: 887717
+  used_in: []
+  claims:
+  - Through collaboration with industry, academia, and other stakeholders, NIST continually
+    updates its cryptographic standards to address evolving security threats and technological
+    advances. 432 433 National Security Memor
+  - Background ....................................................................................................................................3
+    51 52 2.1.1. Digital Signature Algorithms .................................
+- id: src-pqc-q2-ir8547-final-page
+  stale: false
+  title: '**Date Published:** October 2026'
+  publisher: NIST
+  url: https://csrc.nist.gov/pubs/ir/8547/final
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q2-ir8547-final-page.md
+  raw: docs/research/sources/raw/src-pqc-q2-ir8547-final-page.html
+  markdown: docs/research/sources/md/src-pqc-q2-ir8547-final-page.md
+  sha256: d5f3ce2615201edc67c61c2f060b08a06d077dc87badf8ef2024fd4d6bd09f7d
+  bytes: 44401
+  used_in: []
+  claims:
+  - '**Date Published:** October 2026 #### Author(s) Dustin Moody (NIST), Ray Perlner
+    (NIST), Andrew Regenscheid (NIST), Angela Robinson (NIST), David Cooper (NIST)
+    This report describes NIST’s approach to transitioning from '
+  - 'October 2026 #### Author(s) Dustin Moody (NIST), Ray Perlner (NIST), Andrew Regenscheid
+    (NIST), Angela Robinson (NIST), David Cooper (NIST) This report describes NIST’s
+    approach to transitioning from quantum-vulnerable c'
+- id: src-pqc-q2-ir8547-final-pdf
+  stale: false
+  title: NIST Internal Report
+  publisher: NIST
+  url: https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q2-ir8547-final-pdf.md
+  raw: docs/research/sources/raw/src-pqc-q2-ir8547-final-pdf.pdf
+  markdown: docs/research/sources/md/src-pqc-q2-ir8547-final-pdf.md
+  sha256: 3049cdfdd7c20417cf588a3d55ace6e8813982d1499502b7ef69e9593b2dc280
+  bytes: 739649
+  used_in: []
+  claims:
+  - This threat model is one of the main reasons why the transition to post-quantum
+    cryptography is urgent. Executive Order 14412 [EO14412] and OMB Memorandum M-26-15
+    [OMB2615] direct federal agencies to execute a risk-prior
+  - Through collaboration with industry, academia, and other stakeholders, NIST continually
+    updates its cryptographic standards to address evolving security threats and technological
+    advances. National Security Memorandum 10
+- id: src-pqc-q2-eu-recommendation
+  stale: false
+  title: This document is an excerpt from the EUR-Lex website
+  publisher: European Commission / EUR-Lex
+  url: https://eur-lex.europa.eu/eli/reco/2024/1101/oj/eng
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q2-eu-recommendation.md
+  raw: docs/research/sources/raw/src-pqc-q2-eu-recommendation.html
+  markdown: docs/research/sources/md/src-pqc-q2-eu-recommendation.md
+  sha256: d63481a7c8e50c986d326b218fc0f413aded961b2639e56189baabdbf581fa7e
+  bytes: 281808
+  used_in: []
+  claims:
+  - This document is an excerpt from the EUR-Lex website Document 32024H1101 Commission
+    Recommendation (EU) 2024/1101 of 11 April 2024 on a Coordinated Implementation
+    Roadmap for the transition to Post-Quantum Cryptography C
+  - '| | (6) | To this effect, soon after the publication of this Recommendation,
+    Member States are invited to establish such a sub-group on Post-Quantum Cryptography
+    pursuant to Commission Implementing Decision (EU) 2017/179'
+- id: src-pqc-q2-eu-roadmap-page
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::::::::: {#main-content .ecl-u-pb-xl role="main"}'
+  publisher: European Commission / EUR-Lex
+  url: https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q2-eu-roadmap-page.md
+  raw: docs/research/sources/raw/src-pqc-q2-eu-roadmap-page.html
+  markdown: docs/research/sources/md/src-pqc-q2-eu-roadmap-page.md
+  sha256: cbf93f89160ddb28e8473890bb44e1d3bc9f736306be4fae663c447de2234910
+  bytes: 52682
+  used_in: []
+  claims:
+  - '::: ## Downloads :::::: {.ecl-u-mt-m .ecl-u-mt-lg-xl .ecl-file ecl-auto-init="FileDownload"
+    ecl-file="true" ecl-auto-initialized="true"} ::::: ecl-file__container []{.wt-icon--file
+    .ecl-icon .ecl-icon--2xl .ecl-icon--fil'
+  - '{} ::::::::::::::::::::::::::: {.cnt-thumbnail-media .ecl-u-type-m .cnt-content-wrapper}
+    ::: {.cnt-teaser .ecl-u-type-m .ecl-u-mb-xl} The EU Member States, supported by
+    the Commission, issued a roadmap and timeline to st'
+- id: src-pqc-q2-eu-roadmap-pdf
+  stale: false
+  title: A Coordinated Implementation
+  publisher: European Commission / EUR-Lex
+  url: https://ec.europa.eu/newsroom/dae/redirection/document/117507
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q2-eu-roadmap-pdf.md
+  raw: docs/research/sources/raw/src-pqc-q2-eu-roadmap-pdf.pdf
+  markdown: docs/research/sources/md/src-pqc-q2-eu-roadmap-pdf.md
+  sha256: e76b0ea3abe5606e71d49c154a2fe1422413b5c31d0cc8dbf87a74263ead00ea
+  bytes: 553179
+  used_in: []
+  claims:
+  - 'By 31.12.2026: • At least the First Steps have been implemented by all Member
+    States. • Initial national PQC transition roadmaps have been established by all
+    Member States. • PQC transition planning and pilots for high- '
+  - '• The PQC transition for high-risk use cases has been completed. • PQC transition
+    planning and pilots for medium-risk use cases have been com- pleted. • Quantum-safe
+    software and ﬁrmware upgrades are enabled by default. '
+- id: src-pqc-q2-eu-faq-pdf
+  stale: false
+  title: PQC – Frequently
+  publisher: European Commission / EUR-Lex
+  url: https://ec.europa.eu/newsroom/dae/redirection/document/132120
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q2-eu-faq-pdf.md
+  raw: docs/research/sources/raw/src-pqc-q2-eu-faq-pdf.pdf
+  markdown: docs/research/sources/md/src-pqc-q2-eu-faq-pdf.md
+  sha256: 3a9bb70e10129d08522bd4c4a2d37c1efeb51d65cc4b2a2cf1a0cdfd4ad5a43f
+  bytes: 596364
+  used_in: []
+  claims:
+  - 5 2.4 One example in section 5 of the EU Roadmap on PQC says that if migration
+    takes more than eight years and the impact of an attack is high, then the quantum
+    risk level is high. According to the timeline, high-risk ca
+  - Quantum risk estimation, milestones, and prioritisation 2.1 How is the threat
+    posed by ‘store now, decrypt later’ attacks covered by the risk model presented
+    in section 5 ‘Estimating the quantum risk’ of the EU Roadmap o
+- id: src-pqc-q2-ncsc-timelines
+  stale: false
+  title: Timelines for migration to post-quantum cryptography
+  publisher: UK NCSC
+  url: https://www.ncsc.gov.uk/guidance/pqc-migration-timelines
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q2-ncsc-timelines.md
+  raw: docs/research/sources/raw/src-pqc-q2-ncsc-timelines.html
+  markdown: docs/research/sources/md/src-pqc-q2-ncsc-timelines.md
+  sha256: cb19c724bf948738ae982c4c282113959c953212ac3704f041e0472ac93157a6
+  bytes: 264275
+  used_in: []
+  claims:
+  - Different sectors will have different current states of cryptographic maturity,
+    and so the weight of activities might vary across the three periods, but a focus
+    on those headline dates is important for investment decisio
+  - '### The key milestones are: - ### By 2028 - Define your migration goals - Carry
+    out a full discovery exercise (assessing your estate to understand which services
+    and infrastructure that depend on cryptography need to be '
+- id: src-pqc-q2-ncsc-dec2026
+  stale: false
+  title: NCSC advises urgent action on migration to post-quantum cryptography
+  publisher: UK NCSC
+  url: https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-pqc-q2-ncsc-dec2026.md
+  raw: docs/research/sources/raw/src-pqc-q2-ncsc-dec2026.html
+  markdown: docs/research/sources/md/src-pqc-q2-ncsc-dec2026.md
+  sha256: 82e96e487898e07f383919a20c836f158088a132e36c2e8f174bf41024e0c8da
+  bytes: 224537
+  used_in: []
+  claims:
+  - '# NCSC advises urgent action on migration to post-quantum cryptography US advisory
+    reinforces the need for organisations to take urgent action in line with NCSC
+    timelines for migration to post-quantum cryptography. Our a'
+  - '**Richard Horne, NCSC CEO, said:** “Today''s advisory from our US counterparts,
+    NSA, which discusses a threat to certain forms of cryptographic systems currently
+    in use, reflects the importance of our advice that organisa'
