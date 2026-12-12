@@ -1,0 +1,235 @@
+# Q4 sources rows for docs/research/sources.yaml (merged 2026-12-13).
+sources:
+- id: src-agentic-q4-elicitation-2025-06-18
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q4-elicitation-2025-06-18.md
+  raw: docs/research/sources/raw/src-agentic-q4-elicitation-2025-06-18.md
+  markdown: docs/research/sources/md/src-agentic-q4-elicitation-2025-06-18.md
+  sha256: 9766aaa7b31e0c5bb191decf287f8d3a509901738aafe49e15286bc3cd903001
+  bytes: 8411
+  used_in: []
+  claims:
+  - 1. Servers **MUST NOT** request sensitive information through elicitation 2. Clients
+    **SHOULD** implement user approval controls 3. Both parties **SHOULD** validate
+    elicitation content against the provided schema 4. Clie
+  - '```json theme={null} { "jsonrpc": "2.0", "id": 2, "method": "elicitation/create",
+    "params": { "message": "Please provide your contact information", "requestedSchema":
+    { "type": "object", "properties": { "name": { "type":'
+- id: src-agentic-q4-sep1036
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/seps/1036-url-mode-elicitation-for-secure-out-of-band-intera.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q4-sep1036.md
+  raw: docs/research/sources/raw/src-agentic-q4-sep1036.md
+  markdown: docs/research/sources/md/src-agentic-q4-sep1036.md
+  sha256: 6e28b9232011f26c8f6522f1a40410840cf33d5247406fa5ea4b596721c4dcb2
+  bytes: 16221
+  used_in: []
+  claims:
+  - '1. Sensitive data collection: API keys, passwords, and other credentials must
+    never transit through intermediary systems. 2. External authorization: MCP servers
+    often need to access third-party APIs on behalf of users. T'
+  - 'URL elicitation is fundamentally different from [MCP authorization](https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization.md).
+    URL elicitation is not for authorizing the MCP client''s access to the '
+- id: src-agentic-q4-mrtr-2026
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q4-mrtr-2026.md
+  raw: docs/research/sources/raw/src-agentic-q4-mrtr-2026.md
+  markdown: docs/research/sources/md/src-agentic-q4-mrtr-2026.md
+  sha256: 9b2a242339525f9a8b37913fd8519b709d2b2bca90ac87c76336ed8bdd5f3039
+  bytes: 14370
+  used_in: []
+  claims:
+  - 1. If a client receives an `InputRequiredResult` that contains the `inputRequests`
+    field, the client **MUST** construct the requested inputs before retrying the
+    original request. If the `InputRequiredResult` does *not* c
+  - '```json theme={null} { "jsonrpc": "2.0", "id": 1, "result": { "resultType": "input_required",
+    "inputRequests": { // Elicitation request. "github_login": { "method": "elicitation/create",
+    "params": { "mode": "form", "mess'
+- id: src-agentic-q4-elicitation-2026
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q4-elicitation-2026.md
+  raw: docs/research/sources/raw/src-agentic-q4-elicitation-2026.md
+  markdown: docs/research/sources/md/src-agentic-q4-elicitation-2026.md
+  sha256: 70ea1fd0890ccaf30ee54e5ae88af759b84f23b6a53b9733e5536c47077b754b
+  bytes: 29368
+  used_in: []
+  claims:
+  - 1. **MUST NOT** automatically pre-fetch the URL or any of its metadata. 2. **MUST
+    NOT** open the URL without explicit consent from the user. 3. **MUST** show the
+    full URL to the user for examination before consent. 4. **
+  - '1. **The third-party credentials MUST NOT transit through the MCP client**: The
+    client must never see third-party credentials to protect the security boundary
+    2. **The MCP server MUST NOT use the client''s credentials for'
+- id: src-agentic-q4-fastmcp-elicitation
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::'
+  publisher: Model Context Protocol specification project
+  url: https://gofastmcp.com/servers/elicitation
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q4-fastmcp-elicitation.md
+  raw: docs/research/sources/raw/src-agentic-q4-fastmcp-elicitation.html
+  markdown: docs/research/sources/md/src-agentic-q4-fastmcp-elicitation.md
+  sha256: 0b27b370add1578ccc90c9c3b2819b4114a6858fb051878fa7bc2940dc0304e3
+  bytes: 882314
+  used_in: []
+  claims:
+  - ':::: {.flex .items-center .justify-between} ::: sm:flex [Powered by![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI3NCIgaGVpZ2h0PSIzNjciIHZpZXdib3g9IjAgMCAxMjc0IDM2NyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzI'
+  - '::: {.flex .gap-6 .flex-wrap} [[discord]{.sr-only}![](data:image/svg+xml;base64,PHN2ZyBjbGFzcz0iZm9yY2VkLWNvbG9yczpmb3JjZWQtY29sb3ItYWRqdXN0LW5vbmUgZm9yY2VkLWNvbG9yczpiZy1bY29sb3I6Q2FudmFzVGV4dF0hIHctNSBoLTUgYmctZ3JheS00'
+- id: src-agentic-q4-python-sdk-elicitation
+  stale: false
+  title: A tool that is halfway through its job and missing one answer doesn't have
+    to fail.
+  publisher: Model Context Protocol specification project
+  url: https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/docs/handlers/elicitation.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q4-python-sdk-elicitation.md
+  raw: docs/research/sources/raw/src-agentic-q4-python-sdk-elicitation.md
+  markdown: docs/research/sources/md/src-agentic-q4-python-sdk-elicitation.md
+  sha256: be62554103add6b798ed3605215b99c79830d87d03db8ec6927749ff95cad7b4
+  bytes: 11337
+  used_in: []
+  claims:
+  - '* A parameter annotated `Annotated[T, Resolve(fn)]` is filled by a resolver,
+    which returns `Elicit(...)` when it has to ask. It works on every connection.
+    * The schema is a flat Pydantic model: primitive fields only, val'
+  - 'And there are two ways to ask. The one to reach for is a **resolver**: you hang
+    the question on a parameter, and the SDK asks - on any connection, whatever protocol
+    era the client speaks. The direct way, `await ctx.elici'
+- id: src-agentic-q4-vscode-mcp
+  stale: false
+  title: 'AI agents: See [llms.txt](https://code.visualstudio.com/llms.txt) for documentation
+    discovery and navigation. Documentation articles are also available as Markdown
+    by app'
+  publisher: Microsoft
+  url: https://code.visualstudio.com/docs/copilot/chat/mcp-servers
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q4-vscode-mcp.md
+  raw: docs/research/sources/raw/src-agentic-q4-vscode-mcp.html
+  markdown: docs/research/sources/md/src-agentic-q4-vscode-mcp.md
+  sha256: 5112a871608093e9825c361e46ad09eb4004a4bc8de3cb1ea3e2567b51c668c8
+  bytes: 144049
+  used_in: []
+  claims:
+  - '1. With **Copilot** selected, run **Chat: Open Customizations** and select **MCP
+    Servers**. Select **Add Server** (**+**) in the **User** group. 2. Choose **HTTP
+    (HTTP or Server-Sent Events)** and enter the server endpoi'
+  - '- Copy as Markdown - [View as Markdown](https://code.visualstudio.com/docs/agent-customization/mcp-servers.md)
+    - [Ask in VS Code](vscode://GitHub.Copilot-Chat/chat?prompt=Read%20https%3A%2F%2Fcode.visualstudio.com%2Fdocs'
+- id: src-agentic-q4-langchain-hitl
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::'
+  publisher: LangChain
+  url: https://docs.langchain.com/oss/python/langchain/human-in-the-loop
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q4-langchain-hitl.md
+  raw: docs/research/sources/raw/src-agentic-q4-langchain-hitl.html
+  markdown: docs/research/sources/md/src-agentic-q4-langchain-hitl.md
+  sha256: fa059c116960f7c26ab37818cd2b7f2fc98eea8229a910ac481ffef328c787e4
+  bytes: 944097
+  used_in: []
+  claims:
+  - '::::::::::::::::::::::::::::::::::::::::::::: {.flex .flex-1 .overflow-hidden}
+    :::::::: {#base-ui-_R_1i59crmhld74t9_ .w-full .min-w-full .max-w-full .h-full
+    .max-h-full .relative .focus-visible:outline-hidden .before:con'
+  - ':::::::: {#base-ui-_R_2i59crmhld74t9_ .w-full .min-w-full .max-w-full .h-full
+    .max-h-full .relative .focus-visible:outline-hidden .before:content-[''''] .before:absolute
+    .before:inset-0 .before:z-10 .before:pointer-events-'
+- id: src-agentic-q4-langgraph-interrupts
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::'
+  publisher: LangChain
+  url: https://docs.langchain.com/oss/python/langgraph/interrupts
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q4-langgraph-interrupts.md
+  raw: docs/research/sources/raw/src-agentic-q4-langgraph-interrupts.html
+  markdown: docs/research/sources/md/src-agentic-q4-langgraph-interrupts.md
+  sha256: 4113ccadd8775a50ec70912c5fb351660561d73c89a54a819e1e3f7b3ad50a52
+  bytes: 1063975
+  used_in: []
+  claims:
+  - '- ![](data:image/svg+xml;base64,PHN2ZyBjbGFzcz0iZm9yY2VkLWNvbG9yczpmb3JjZWQtY29sb3ItYWRqdXN0LW5vbmUgZm9yY2VkLWNvbG9yczpiZy1bY29sb3I6Q2FudmFzVGV4dF0hIGljb24gaW5saW5lIGJnLXByaW1hcnkgZGFyazpiZy1wcmltYXJ5LWxpZ2h0IiBhcmlhLWhp'
+  - '[With a typed schema, `interrupt()` returns the validated object: a Pydantic
+    model instance, a dictionary for a `TypedDict`, or a dataclass instance. Pydantic''s
+    validation and coercion rules apply. Invalid input raises `'
+- id: src-agentic-q4-openai-agents-hitl
+  stale: false
+  title: ':::::::::::::::::: {.md-main role="main" md-component="main"}'
+  publisher: OpenAI
+  url: https://openai.github.io/openai-agents-python/human_in_the_loop/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q4-openai-agents-hitl.md
+  raw: docs/research/sources/raw/src-agentic-q4-openai-agents-hitl.html
+  markdown: docs/research/sources/md/src-agentic-q4-openai-agents-hitl.md
+  sha256: 5cc80a94ff54771cdce18b793cd371dc7075168d3f60d8db8c3b49fc479ed974
+  bytes: 123189
+  used_in: []
+  claims:
+  - '- [[ Intro ]{.md-ellipsis}](..){.md-nav__link} - [[ Quickstart ]{.md-ellipsis}](../quickstart/){.md-nav__link}
+    - [[ Configuration ]{.md-ellipsis}](../config/){.md-nav__link} - ☒ [ Documentation
+    ]{.md-ellipsis} []{.md-nav'
+  - '::: {.language-python .highlight} [[](#__codelineno-2-1){#__codelineno-2-1}[`import`]{.kn}[`
+    `]{.w}[`asyncio`]{.nn}\ ]{#__span-2-1}[[](#__codelineno-2-2){#__codelineno-2-2}[`import`]{.kn}[`
+    `]{.w}[`json`]{.nn}\ ]{#__span'

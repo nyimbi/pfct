@@ -1,0 +1,30 @@
+# :::::::::::::::::::::::::::::: {.min-h-screen role="main"}
+
+- locator-scope: archived extract for src-agentic-q8-aaif-a2a
+- url: https://aaif.io/blog/a2a-joins-aaif
+- fetched: 2026-12-13
+- tier: T2 | kind: oss | credibility: 0.7
+- sha256: ff4c0b8dd6a41e143712c9dc45e567ff1e0d6768172111830ed512b8ea6ee429
+- raw: docs/research/sources/raw/src-agentic-q8-aaif-a2a.html | markdown: docs/research/sources/md/src-agentic-q8-aaif-a2a.md
+
+## Passage 1
+- locator: "Main text"
+
+> ::: {.flex .items-center .gap-x-2} ![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdib3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBhcmlhLWxhYmVsbGVkYnk9Ikljb25MaW5rZWRpbiI+PHRpdGxlIGlkPSJJY29uTGlua2VkaW4iPkljb24gTGlua2VkaW48L3RpdGxlPjxnIGNsaXAtcGF0aD0idXJsKCNJY29uTGlua2VkaW5fY2xpcCkiPjxwYXRoIGQ9Ik0yMC4yNSAyLjI1SDMuNzVDMy4zNTIxOCAyLjI1IDIuOTcwNjQgMi40MDgwNCAyLjY4OTM0IDIuNjg5MzRDMi40MDgwNCAyLjk3MDY0IDIuMjUgMy4zNTIxOCAyLjI1IDMuNzVWMjAuMjVDMi4yNSAyMC42NDc4IDIuNDA4MDQgMjEuMDI5NCAyLjY4OTM0IDIxLjMxMDdDMi45NzA2NCAyMS41OTIgMy4zNTIxOCAyMS43NSAzLjc1IDIxLjc1SDIwLjI1QzIwLjY0NzggMjEuNzUgMjEuMDI5NCAyMS41OTIgMjEuMzEwNyAyMS4zMTA3QzIxLjU5MiAyMS4wMjk0IDIxLjc1IDIwLjY0NzggMjEuNzUgMjAuMjVWMy43NUMyMS43NSAzLjM1MjE4IDIxLjU5MiAyLjk3MDY0IDIxLjMxMDcgMi42ODkzNEMyMS4wMjk0IDIuNDA4MDQgMjAuNjQ3OCAyLjI1IDIwLjI1IDIuMjVaTTkgMTYuNUM5IDE2LjY5ODkgOC45MjA5OCAxNi44ODk
+
+## Passage 2
+- locator: "Detail passage"
+
+> ![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBhcmlhLWxhYmVsbGVkYnk9Ikljb25MaW5rIj48dGl0bGUgaWQ9Ikljb25MaW5rIj5JY29uIExpbms8L3RpdGxlPjxyZWN0IHdpZHRoPSIxOS41IiBoZWlnaHQ9IjE5LjUiIHJ4PSI0IiBmaWxsPSJjdXJyZW50Q29sb3IiIC8+PHBhdGggZD0iTTEwLjY2NDMgNS40Mjc0NEwxMS40MTUyIDQuNjc2NTZDMTEuNzEwNyA0LjM4MDk1IDEyLjA2MTYgNC4xNDY0NiAxMi40NDc3IDMuOTg2NDdDMTIuODMzOSAzLjgyNjQ5IDEzLjI0NzggMy43NDQxNCAxMy42NjU4IDMuNzQ0MTRDMTQuMDgzOCAzLjc0NDE0IDE0LjQ5NzcgMy44MjY0OSAxNC44ODM4IDMuOTg2NDdDMTUuMjcgNC4xNDY0NiAxNS42MjA5IDQuMzgwOTUgMTUuOTE2NCA0LjY3NjU2QzE2LjIxMiA0Ljk3MjA4IDE2LjQ0NjUgNS4zMjI5NCAxNi42MDY1IDUuNzA5MUMxNi43NjY1IDYuMDk1MjcgMTYuODQ4OCA2LjUwOTE2IDE2Ljg0ODggNi45MjcxNkMxNi44NDg4IDcuMzQ1MTUgMTYuNzY2NSA3Ljc1OTA0IDE2LjYwNjUgOC4xNDUyMUMxNi40NDY1IDguNTMxMzcgMTYuMjEyIDguODgyMjMgMTUuOTE2NCA5LjE3Nzc2TDE0LjI1MjIgMT
+
+## Claim
+
+::: {.flex .items-center .gap-x-2} ![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdib3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBhcmlhLWxhYmVsbGVkYnk9Ikljb25MaW5rZWRpbiI+PHRpdGxlIGlkPSJJY29uTGlua2VkaW4iPkljb24gTGlua2VkaW48L3RpdGxlPjxnIGNsaXAtcGF0aD0idXJsKCN
+
+## Stop
+
+See the citing q-note in docs/research/agentic-interface/ for the claim this extract supports and its limits; this extract records the passages only.
+
+## Conversion
+
+Stored markdown converted from the raw bytes (trafilatura/pandoc/direct text per fetch log 2026-12-13); quotes verbatim from that conversion, whitespace collapsed.

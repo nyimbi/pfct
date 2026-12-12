@@ -1,0 +1,215 @@
+# Q3 sources rows for docs/research/sources.yaml (merged 2026-12-13).
+sources:
+- id: src-agentic-q3-tool-count
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2605.24660
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q3-tool-count.md
+  raw: docs/research/sources/raw/src-agentic-q3-tool-count.html
+  markdown: docs/research/sources/md/src-agentic-q3-tool-count.md
+  sha256: 1d3af16eadbdffdb29d3a73ad9d52bd05876e73cd4d2ea4723380f510dfcb427
+  bytes: 43284
+  used_in: []
+  claims:
+  - The RL agent is deliberately simple, > serving as a probe of the metric rather
+    than a proposed system. As the > shortlist grows, random chance of including the
+    correct tool rises, so > the reward naturally decreases, red
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q3-rewrite-desc
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2602.20426
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q3-rewrite-desc.md
+  raw: docs/research/sources/raw/src-agentic-q3-rewrite-desc.html
+  markdown: docs/research/sources/md/src-agentic-q3-rewrite-desc.md
+  sha256: e487c78ae5f43409e928e84ed0be0fbc79d47bd53c2e74d656c66d09df9b8354
+  bytes: 42138
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q3-rest-to-mcp
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2507.16044
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q3-rest-to-mcp.md
+  raw: docs/research/sources/raw/src-agentic-q3-rest-to-mcp.html
+  markdown: docs/research/sources/md/src-agentic-q3-rest-to-mcp.md
+  sha256: f0172e9a5ee61bd9a49619b7e0564da988c4cc25956af4d27b8d831ef399eec9
+  bytes: 42061
+  used_in: []
+  claims:
+  - 'We analyse 116 official servers to determine REST > reliance and integration
+    strategies (RQ1); examine servers paired with > OpenAPI specifications to quantify
+    operation exposure, omission, and > mapping patterns (RQ2); '
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q3-mcp-universe
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2508.14704
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q3-mcp-universe.md
+  raw: docs/research/sources/raw/src-agentic-q3-mcp-universe.html
+  markdown: docs/research/sources/md/src-agentic-q3-mcp-universe.md
+  sha256: e329d63584e68e062715d83bd76dd631471b8ef0d5a335dc887b7a79e515cd3a
+  bytes: 44287
+  used_in: []
+  claims:
+  - '> To ensure rigorous evaluation, we implement execution-based > evaluators, including
+    format evaluators for agent format compliance, > static evaluators for time-invariant
+    content matching, and dynamic > evaluators that '
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q3-taubench
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2406.12045
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q3-taubench.md
+  raw: docs/research/sources/raw/src-agentic-q3-taubench.html
+  markdown: docs/research/sources/md/src-agentic-q3-taubench.md
+  sha256: 59d742b0a2cf9a5f3aa5b4b55b06cb46e49c036cf814c9ae34f54e12d549f64e
+  bytes: 40127
+  used_in: []
+  claims:
+  - We propose \$\\tau\$-bench, a benchmark > emulating dynamic conversations between
+    a user (simulated by language > models) and a language agent provided with domain-specific
+    API tools > and policy guidelines. We employ an
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q3-robustness
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2504.00914
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q3-robustness.md
+  raw: docs/research/sources/raw/src-agentic-q3-robustness.html
+  markdown: docs/research/sources/md/src-agentic-q3-robustness.md
+  sha256: aa88920cb9d480ac0812c3bb293d2e890ea4d44df531db21b9b89d56cd21107e
+  bytes: 39035
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q3-mcp-injector
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2610.32555
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q3-mcp-injector.md
+  raw: docs/research/sources/raw/src-agentic-q3-mcp-injector.html
+  markdown: docs/research/sources/md/src-agentic-q3-mcp-injector.md
+  sha256: 4c106122beb53916b2b9c9640494500a7372571fae918e9930afb0ae222ebb5a
+  bytes: 43445
+  used_in: []
+  claims:
+  - '::: metatable +---------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q3-agentrobust
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2605.11928
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q3-agentrobust.md
+  raw: docs/research/sources/raw/src-agentic-q3-agentrobust.html
+  markdown: docs/research/sources/md/src-agentic-q3-agentrobust.md
+  sha256: 7f8204e22c1bd130b71af97cb87b18482cf8a001637713e89dee8aebd758426d
+  bytes: 45367
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q3-anthropic-tools
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::: {#main-content role="main"}'
+  publisher: arXiv authors
+  url: https://www.anthropic.com/engineering/writing-tools-for-agents
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q3-anthropic-tools.md
+  raw: docs/research/sources/raw/src-agentic-q3-anthropic-tools.html
+  markdown: docs/research/sources/md/src-agentic-q3-anthropic-tools.md
+  sha256: 7dab31d0c52bd5f69e9ac414ddc79b5ecdb847ab3810fbdb9014fe0e19d11db2
+  bytes: 237894
+  used_in: []
+  claims:
+  - ':::::::::::::::::::::::::::: EaEYjq_ContentWrapper :::::::: EaEYjq_ConstellationPanelSlot
+    ::::::: {.aside style="visibility:hidden"} :::::: yApI1G_panel :::: yApI1G_diagram
+    ::: _74-EFW_container ![](data:image/svg+xml;ba'
+  - '::: {.PA4F1q_media-column data-type="image"} <figure class="Duq99q_e-imageWithCaption">
+    <img src="https://assets.claude.com/d4f649a66482efb5a80cf14ea85e84974ede1c49.png?w=2560&amp;q=70&amp;fm=webp&amp;fit=max"
+    style="col'
+- id: src-agentic-q3-jlowin-stop
+  stale: false
+  title: '::::::::::::::::::::::: {.max-w-6xl .mx-auto .px-8 role="main" astro-cid-pa3ga7zk=""}'
+  publisher: J. Lowin (FastMCP author)
+  url: https://www.jlowin.dev/blog/stop-converting-rest-apis-to-mcp
+  fetched: '2026-12-13'
+  tier: T3
+  kind: vendor_blog
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q3-jlowin-stop.md
+  raw: docs/research/sources/raw/src-agentic-q3-jlowin-stop.html
+  markdown: docs/research/sources/md/src-agentic-q3-jlowin-stop.md
+  sha256: 02842fb9c4e8f0bf38bb1dd308fb8c183633a7f2aa68a19ea0252a5b01da4a2d
+  bytes: 31587
+  used_in: []
+  claims:
+  - '::: {.flex .items-center .justify-center .gap-4 .text-xs .font-mono .text-slate-400}
+    [ ![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMWVtIiBoZWlnaHQ9IjFlbSIgdmlld2JveD0iMCAwIDUxMiA1MTIiIGNsYXNzPSJ3LTMgaC0zIiBkYXRhLWljb24'
+  - '::::::::::::::::: {.flex .justify-center astro-cid-pa3ga7zk=""} ::::: {.max-w-none
+    .prose .prose-base .prose-slate .-- .Text .prose-h1:font-bold .prose-h1:text-3xl
+    .-- .Images .prose-img:rounded-xl .-- .Italics .prose-em'

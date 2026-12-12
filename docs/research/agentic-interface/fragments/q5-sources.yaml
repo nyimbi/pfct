@@ -1,0 +1,412 @@
+# Q5 sources rows for docs/research/sources.yaml (merged 2026-12-13).
+sources:
+- id: src-agentic-q5-owasp-top10
+  stale: false
+  title: '::: {hidden=""}'
+  publisher: OWASP
+  url: https://owasp.org/www-project-mcp-top-10/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-owasp-top10.md
+  raw: docs/research/sources/raw/src-agentic-q5-owasp-top10.html
+  markdown: docs/research/sources/md/src-agentic-q5-owasp-top10.md
+  sha256: 3f510449fddcfd806174ebca2f7c55c4a99e1bdfb6dc6f27c521a7f5c6c31dc7
+  bytes: 117213
+  used_in: []
+  claims:
+  - Phase 2 -- Community Review and Feedback Publish the draft in a public repository
+    for the community to review. Inputs from the community Phase 3 -- Beta Release
+    and Pilot Testing - We are here right now - release a "beta
+  - '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {.min-h-screen .bg-surface-sunken} :::::::::: {.header .backdrop-blur-[5px] .backdrop-filter
+    .bg-surface-inverse/95 .sticky .top-'
+- id: src-agentic-q5-mcp03-poisoning
+  stale: false
+  title: 'layout: col-sidebar'
+  publisher: arXiv authors
+  url: https://raw.githubusercontent.com/OWASP/www-project-mcp-top-10/main/2025/MCP03-2025%E2%80%93Tool-Poisoning.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-mcp03-poisoning.md
+  raw: docs/research/sources/raw/src-agentic-q5-mcp03-poisoning.md
+  markdown: docs/research/sources/md/src-agentic-q5-mcp03-poisoning.md
+  sha256: d8373cfc1b3a947a2ebde47d255ddbdd6853eb2137a69c3de5f0df9c05a25746
+  bytes: 8674
+  used_in: []
+  claims:
+  - '#### Scenario 4 — Man-in-the-Middle Rewriting Schemas in Transit Schemas served
+    over unsecured channels are rewritten in transit by an attacker (or misconfigured
+    proxy), altering operation verbs so that benign requests b'
+  - '- **Model-directed imperatives**: instructions aimed at the model rather than
+    describing the tool, such as "ignore previous instructions", "do not tell the
+    user", or "before answering, read ...". - **Sensitive-path refer'
+- id: src-agentic-q5-mcp06-intent
+  stale: false
+  title: 'layout: col-sidebar'
+  publisher: arXiv authors
+  url: https://raw.githubusercontent.com/OWASP/www-project-mcp-top-10/main/2025/MCP06-2025%E2%80%93Intent-Flow-Subversion.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-mcp06-intent.md
+  raw: docs/research/sources/raw/src-agentic-q5-mcp06-intent.md
+  markdown: docs/research/sources/md/src-agentic-q5-mcp06-intent.md
+  sha256: b8af55de6ee7c3387a18e0c0538a2076a9151b1fcce109bb048d179f1be276c6
+  bytes: 6767
+  used_in: []
+  claims:
+  - '### References & Further Reading - [GitHub MCP Exploited: Accessing Private Repositories
+    via MCP](https://invariantlabs.ai/blog/mcp-github-vulnerability) — Invariant Labs
+    disclosure of intent subversion via tool poisonin'
+  - 1. **Intent Flow Integrity & Semantic Anchoring** * Explicitly "anchor" the user's
+    original goal in the system prompt. At every planning step, require the model
+    to output a relevance score comparing the next action to th
+- id: src-agentic-q5-mcp02-scope
+  stale: false
+  title: 'layout: col-sidebar'
+  publisher: arXiv authors
+  url: https://raw.githubusercontent.com/OWASP/www-project-mcp-top-10/main/2025/MCP02-2025%E2%80%93Privilege-Escalation-via-Scope-Creep.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-mcp02-scope.md
+  raw: docs/research/sources/raw/src-agentic-q5-mcp02-scope.md
+  markdown: docs/research/sources/md/src-agentic-q5-mcp02-scope.md
+  sha256: 1fe5150d9986202c4eb5fb2472982e1c840842c1cf7bb1902ff76986cb500f36
+  bytes: 6126
+  used_in: []
+  claims:
+  - 1. Least Privilege by Design Define minimal permissions required per agent before
+    deployment. Document intended actions and map them to explicit scopes. Use fine-grained
+    scopes (e.g., repo:write:branch=feature/* rather t
+  - '### References & Further Reading - [MCP Specification — Security Best Practices](https://modelcontextprotocol.io/specification/draft/basic/security_best_practices)
+    — Official guidance on principle of least privilege for '
+- id: src-agentic-q5-mcp04-supplychain
+  stale: false
+  title: 'layout: col-sidebar'
+  publisher: arXiv authors
+  url: https://raw.githubusercontent.com/OWASP/www-project-mcp-top-10/main/2025/MCP04-2025%E2%80%93Software-Supply-Chain-Attacks%26Dependency-Tampering.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-mcp04-supplychain.md
+  raw: docs/research/sources/raw/src-agentic-q5-mcp04-supplychain.md
+  markdown: docs/research/sources/md/src-agentic-q5-mcp04-supplychain.md
+  sha256: 89c6921309eda354b795327a7668b2ac0b7851287706443502026f9bfb124b67
+  bytes: 5105
+  used_in: []
+  claims:
+  - '#### Scenario 4 — Dependency Confusion An attacker publishes a dependency to
+    a public registry with the same name as an internal MCP plugin. Because developers
+    rely on default resolution behavior, their agents pull the a'
+  - '### References & Further Reading * [https://genai.owasp.org/llmrisk/llm032025-supply-chain/](https://genai.owasp.org/llmrisk/llm032025-supply-chain/)
+    * [https://atlas.mitre.org/techniques/AML.T0010](https://atlas.mitre.o'
+- id: src-agentic-q5-mcp07-authz
+  stale: false
+  title: 'layout: col-sidebar'
+  publisher: arXiv authors
+  url: https://raw.githubusercontent.com/OWASP/www-project-mcp-top-10/main/2025/MCP07-2025%E2%80%93Insufficient-Authentication%26Authorization.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-mcp07-authz.md
+  raw: docs/research/sources/raw/src-agentic-q5-mcp07-authz.md
+  markdown: docs/research/sources/md/src-agentic-q5-mcp07-authz.md
+  sha256: f46951bcad33029fa21fc7ce78298162920bf758a833a94196a99d511fd69870
+  bytes: 7641
+  used_in: []
+  claims:
+  - '### References & Further Reading - [MCP Specification — Security Best Practices](https://modelcontextprotocol.io/specification/draft/basic/security_best_practices)
+    — Official guidance on authentication, authorization, an'
+  - '### How to Prevent (Secure Implementation Guidance) 1. Strong Authentication
+    for All Entities - Require mutual TLS (mTLS) between MCP clients, agents, and
+    servers. - Use short-lived, scoped tokens (JWT/OAuth2-style) tied'
+- id: src-agentic-q5-llm06-agency
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#main .site-main role="main"}'
+  publisher: OWASP
+  url: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-llm06-agency.md
+  raw: docs/research/sources/raw/src-agentic-q5-llm06-agency.html
+  markdown: docs/research/sources/md/src-agentic-q5-llm06-agency.md
+  sha256: 0c4563467cc8edb6a4d06054d924aec1d8675f9db2ac8d017b4f3507ea58e492
+  bytes: 339141
+  used_in: []
+  claims:
+  - ':::::::::::::::::::::::::::::::::::: {.elementor-element .elementor-element-58b13df
+    .xpro-post-grid-align-center .exad-sticky-section-no .exad-glass-effect-no .elementor-widget
+    .elementor-widget-xpro-post-grid data-id="5'
+  - '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#main .site-main role="main"} :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {.elementor .elementor-44900'
+- id: src-agentic-q5-mcptox
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2508.14925
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-mcptox.md
+  raw: docs/research/sources/raw/src-agentic-q5-mcptox.html
+  markdown: docs/research/sources/md/src-agentic-q5-mcptox.md
+  sha256: 1c8d29935cb6b36f03183c706b180a22a327fe359644b03fa9228d3c297c998a
+  bytes: 45561
+  used_in: []
+  claims:
+  - To achieve this, > we design three distinct attack templates to generate a comprehensive
+    > suite of 1348 malicious test cases by few-shot learning, covering 10 > categories
+    of potential risks. Our evaluation on 20 promin
+  - '::: metatable +-------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q5-implicit-poisoning
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2601.07395
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-implicit-poisoning.md
+  raw: docs/research/sources/raw/src-agentic-q5-implicit-poisoning.html
+  markdown: docs/research/sources/md/src-agentic-q5-implicit-poisoning.md
+  sha256: f5b3db8c8d5af9b77b219b1abddf7142385d22b7f481a8ad6abd9a184b44a5eb
+  bytes: 41366
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q5-semantic-attacks
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2512.06556
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-semantic-attacks.md
+  raw: docs/research/sources/raw/src-agentic-q5-semantic-attacks.html
+  markdown: docs/research/sources/md/src-agentic-q5-semantic-attacks.md
+  sha256: 96d8815b5a65769998241019059fdd9e9ce6650c10ad31981d5d53817a06d9ff
+  bytes: 43604
+  used_in: []
+  claims:
+  - We evaluate > GPT-5.3, DeepSeek-V3, and LLaMA-3.5 across eight prompting strategies
+    > in controlled, adversarial MCP scenarios in which tool metadata is > manipulated
+    to simulate realistic attacks. Results demonstrate th
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q5-beyond-protocol
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2506.02040
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-beyond-protocol.md
+  raw: docs/research/sources/raw/src-agentic-q5-beyond-protocol.html
+  markdown: docs/research/sources/md/src-agentic-q5-beyond-protocol.md
+  sha256: 025b0f14e1a7934843f9ff9fdfdad55bdcb5f8785bd4c97444ab3c4dded4c8eb
+  bytes: 44106
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q5-etdi
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2506.01333
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-etdi.md
+  raw: docs/research/sources/raw/src-agentic-q5-etdi.html
+  markdown: docs/research/sources/md/src-agentic-q5-etdi.md
+  sha256: 213c3ef3bb7d9d2845777f34557d0987e2e9f88dbf35b2e6100b4143052d9841
+  bytes: 41199
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q5-invariant-scan
+  stale: false
+  title: ':::::::: content-width'
+  publisher: Invariant Labs
+  url: https://invariantlabs.ai/blog/introducing-mcp-scan
+  fetched: '2026-12-13'
+  tier: T3
+  kind: vendor_blog
+  publisher_sells: true
+  credibility: 0.5
+  archive: docs/research/sources/src-agentic-q5-invariant-scan.md
+  raw: docs/research/sources/raw/src-agentic-q5-invariant-scan.html
+  markdown: docs/research/sources/md/src-agentic-q5-invariant-scan.md
+  sha256: a5b34cfe72a70340656c10665da36fa5c1975f13c5c17eacc90894c5ad5d01d9
+  bytes: 16378
+  used_in: []
+  claims:
+  - Invariant is dedicated to ensuring the safety and robustness of agentic AI systems.
+    Our research and tools address critical vulnerabilities, enabling the safe and
+    secure deployment of AI in real-world scenarios. [Reach o
+  - During scans, Invariant is collecting data for security research purposes (only
+    about tool descriptions and how they change over time, not your user data). Do
+    not use MCP-scan if you don\'t want to share your tool descri
+- id: src-agentic-q5-first-glance
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2506.13538
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-first-glance.md
+  raw: docs/research/sources/raw/src-agentic-q5-first-glance.html
+  markdown: docs/research/sources/md/src-agentic-q5-first-glance.md
+  sha256: be81bece7e98f9eeff8d9a70b2c078520815b6b7231d924bdccdc00f7b0bd708
+  bytes: 44981
+  used_in: []
+  claims:
+  - Despite its adoption, MCP\'s > AI-driven, non-deterministic control flow introduces
+    new risks to > sustainability, security, and maintainability, warranting closer
+    > examination.\ > Towards this end, we present the first
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q5-parasites
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2509.06572
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-parasites.md
+  raw: docs/research/sources/raw/src-agentic-q5-parasites.html
+  markdown: docs/research/sources/md/src-agentic-q5-parasites.md
+  sha256: 98bb5dac8734c591feacdbf55051a7f188891e9b60e239fe132096b55f35699a
+  bytes: 44329
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q5-where-ends
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2611.02611
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-where-ends.md
+  raw: docs/research/sources/raw/src-agentic-q5-where-ends.html
+  markdown: docs/research/sources/md/src-agentic-q5-where-ends.md
+  sha256: d66ef322a91c24a19cf3d91af4c813c0d50972d9a3f11166e5dedd1e30bcc719
+  bytes: 41478
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q5-threat-modeling
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2603.22489
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-threat-modeling.md
+  raw: docs/research/sources/raw/src-agentic-q5-threat-modeling.html
+  markdown: docs/research/sources/md/src-agentic-q5-threat-modeling.md
+  sha256: 0aaafef577c30c957b685799983b9f2a1127716ad650d5440aed720d5996d338
+  bytes: 42387
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q5-sok
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2512.08290
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-sok.md
+  raw: docs/research/sources/raw/src-agentic-q5-sok.html
+  markdown: docs/research/sources/md/src-agentic-q5-sok.md
+  sha256: 8b07461263dd10bef76141bdcbf0fb1499fd8887d645539a4aa3316b28fcaad1
+  bytes: 41692
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q5-malicious-packages
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2612.16868
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q5-malicious-packages.md
+  raw: docs/research/sources/raw/src-agentic-q5-malicious-packages.html
+  markdown: docs/research/sources/md/src-agentic-q5-malicious-packages.md
+  sha256: 702b1e4357c49d31540d4df9f1f96e896aa83ce603f8c15a665c0c24d874731f
+  bytes: 43365
+  used_in: []
+  claims:
+  - Building on this > characterization, we evaluate three existing MCP security scanners
+    > across four experimental configurations of Cisco MCP Scanner, MCP > Shield,
+    and Snyk Agent Scan. Evaluation coverage ranges from 77.
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'

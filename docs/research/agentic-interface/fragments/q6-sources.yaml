@@ -1,0 +1,336 @@
+# Q6 sources rows for docs/research/sources.yaml (merged 2026-12-13).
+sources:
+- id: src-agentic-q6-mcp-bench
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2508.20453
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-mcp-bench.md
+  raw: docs/research/sources/raw/src-agentic-q6-mcp-bench.html
+  markdown: docs/research/sources/md/src-agentic-q6-mcp-bench.md
+  sha256: 31fdc517ba436892abe16da8b0cb6d685de9ac25b0f8772bcf60955401a2e6e7
+  bytes: 42939
+  used_in: []
+  claims:
+  - precise parameter > control, and planning/reasoning for solving tasks. Built on
+    the Model > Context Protocol (MCP), MCP-Bench connects LLMs to 28 representative
+    > live MCP servers spanning 250 tools across domains such a
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q6-mcptoolbench
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2508.07575
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-mcptoolbench.md
+  raw: docs/research/sources/raw/src-agentic-q6-mcptoolbench.html
+  markdown: docs/research/sources/md/src-agentic-q6-mcptoolbench.md
+  sha256: 66f271f0e1789020d1d7d30abb32641b9eeadf999df0943c61726aea1663c9d1
+  bytes: 42446
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q6-osworld-mcp
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2510.24563
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-osworld-mcp.md
+  raw: docs/research/sources/raw/src-agentic-q6-osworld-mcp.html
+  markdown: docs/research/sources/md/src-agentic-q6-osworld-mcp.md
+  sha256: c2e2c1ed56f0df2453f9771624ef71bcdafbe51ea91ac98d355efcf4dd3103a0
+  bytes: 43216
+  used_in: []
+  claims:
+  - 'We present > OSWorld-MCP, the first comprehensive and fair benchmark for assessing
+    > computer-use agents\'' tool invocation, GUI operation, and > decision-making
+    abilities in a real-world environment. We design a > novel '
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q6-osworld
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2404.07972
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-osworld.md
+  raw: docs/research/sources/raw/src-agentic-q6-osworld.html
+  markdown: docs/research/sources/md/src-agentic-q6-osworld.md
+  sha256: 67ed976aa903bea8606f2eee7d9721b2a1ec1816691f7060ec21e56f37c06a55
+  bytes: 45544
+  used_in: []
+  claims:
+  - 'Extensive evaluation of > state-of-the-art LLM/VLM-based agents on OSWorld reveals
+    significant > deficiencies in their ability to serve as computer assistants. While
+    > humans can accomplish over 72.36% of the tasks, the '
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q6-webarena
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2307.13854
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-webarena.md
+  raw: docs/research/sources/raw/src-agentic-q6-webarena.html
+  markdown: docs/research/sources/md/src-agentic-q6-webarena.md
+  sha256: e1a62b40e65dcf13f3d0db4681e981647acc6cf390fa37e680062590911250d3
+  bytes: 44064
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q6-appworld
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2407.18901
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-appworld.md
+  raw: docs/research/sources/raw/src-agentic-q6-appworld.html
+  markdown: docs/research/sources/md/src-agentic-q6-appworld.md
+  sha256: 9cb81897e7e878998ca4a1b52805ec78d0721a55d8ff27a134be4c7e87d775ba
+  bytes: 44236
+  used_in: []
+  claims:
+  - '> However, existing benchmarks for tool use are inadequate, as they only > cover
+    tasks that require a simple sequence of API calls.\ > To remedy this gap, we built
+    \$\\textbf{AppWorld Engine}\$, a > high-quality executio'
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q6-stabletoolbench
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2403.07714
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-stabletoolbench.md
+  raw: docs/research/sources/raw/src-agentic-q6-stabletoolbench.html
+  markdown: docs/research/sources/md/src-agentic-q6-stabletoolbench.md
+  sha256: a171a7400496822e85022ca6f769d60d73575c6247c2df39db4c2e7a61f0b995
+  bytes: 42966
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q6-toolllm
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2307.16789
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-toolllm.md
+  raw: docs/research/sources/raw/src-agentic-q6-toolllm.html
+  markdown: docs/research/sources/md/src-agentic-q6-toolllm.md
+  sha256: 75f97e7a6486b28f83934a052426266d90b795ca26b3abc2b89262d292729dae
+  bytes: 46117
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q6-api-bank
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2304.08244
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-api-bank.md
+  raw: docs/research/sources/raw/src-agentic-q6-api-bank.html
+  markdown: docs/research/sources/md/src-agentic-q6-api-bank.md
+  sha256: 64f316699d8b9419ba2ff97010988ec1e46494e3bab3a9a7110b52162723004d
+  bytes: 42242
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q6-mcpevol
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2607.14642
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-mcpevol.md
+  raw: docs/research/sources/raw/src-agentic-q6-mcpevol.html
+  markdown: docs/research/sources/md/src-agentic-q6-mcpevol.md
+  sha256: 823dc1c000bf7960c23327ef6e7806247efbb3fdf7904f1d41721b033e75f0d2
+  bytes: 41965
+  used_in: []
+  claims:
+  - To bridge this gap, > we introduce \\textbf{MCPEvol-Bench}, a novel benchmark
+    for evaluating > the task-solving capabilities of LLM agents under dynamic toolset
+    > evolution. Inspired by large-scale empirical study, we pr
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q6-error-messages
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2609.35381
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-error-messages.md
+  raw: docs/research/sources/raw/src-agentic-q6-error-messages.html
+  markdown: docs/research/sources/md/src-agentic-q6-error-messages.md
+  sha256: b9b53ebdb67341dbcc018455e76848503fd468c1ccd5017fa342b93db7a48f54
+  bytes: 41479
+  used_in: []
+  claims:
+  - error messages tell the > reader to run a command, edit a configuration, open
+    a web page or > wait. Many agents that read them can only call the server\'s tools.
+    In > 150 widely used MCP servers, 949 of 3,001 error messa
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q6-careful-bench
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2611.02978
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-careful-bench.md
+  raw: docs/research/sources/raw/src-agentic-q6-careful-bench.html
+  markdown: docs/research/sources/md/src-agentic-q6-careful-bench.md
+  sha256: 3f1a797be44fbab93fea407420d3e7047d455d6e531a4414cf70fffa2ebd44c4
+  bytes: 43010
+  used_in: []
+  claims:
+  - 'A > confirmation-aware protocol adds a deterministic user that answers > proposals.
+    On 11 open models the effect-aware score preserves the > official ranking (rho
+    = 0.99) but changes the gaps: the leader loses > 14.0 poi'
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- id: src-agentic-q6-agent-smith
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2611.36552
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-agent-smith.md
+  raw: docs/research/sources/raw/src-agentic-q6-agent-smith.html
+  markdown: docs/research/sources/md/src-agentic-q6-agent-smith.md
+  sha256: 4deff8691fd12407710389ba202b6f31f17c8181744a3cb9e36c02148ba53bf6
+  bytes: 43161
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q6-mcpzoo
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2607.11086
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-mcpzoo.md
+  raw: docs/research/sources/raw/src-agentic-q6-mcpzoo.html
+  markdown: docs/research/sources/md/src-agentic-q6-mcpzoo.md
+  sha256: 62687669ca152b5d6c158717885acbdf83bd705875a4f530a8c9466a2e0bdeac
+  bytes: 43938
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q6-sandscope
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2601.01241
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-sandscope.md
+  raw: docs/research/sources/raw/src-agentic-q6-sandscope.html
+  markdown: docs/research/sources/md/src-agentic-q6-sandscope.md
+  sha256: 7809b43a300ac3c1fedaa3f63cec6c8bc8aa2646cb44df06afc68f02836ad5d8
+  bytes: 43225
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+- id: src-agentic-q6-gorilla
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#content}'
+  publisher: arXiv authors
+  url: https://arxiv.org/abs/2305.15334
+  fetched: '2026-12-13'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-agentic-q6-gorilla.md
+  raw: docs/research/sources/raw/src-agentic-q6-gorilla.html
+  markdown: docs/research/sources/md/src-agentic-q6-gorilla.md
+  sha256: ec15f3a1f50f8f2ee136c9c464bb6b465610017450d7be1141c1feff10701538
+  bytes: 41848
+  used_in: []
+  claims:
+  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'

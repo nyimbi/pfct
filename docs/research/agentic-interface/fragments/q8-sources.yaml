@@ -1,0 +1,416 @@
+# Q8 sources rows for docs/research/sources.yaml (merged 2026-12-13).
+sources:
+- id: src-agentic-q8-changelog-2025-03-26
+  stale: false
+  title: '::::::::::::::::::::::::::::::::: {#content-container .lg:flex-1 .lg:min-w-0
+    role="main"}'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-03-26/changelog
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q8-changelog-2025-03-26.md
+  raw: docs/research/sources/raw/src-agentic-q8-changelog-2025-03-26.html
+  markdown: docs/research/sources/md/src-agentic-q8-changelog-2025-03-26.md
+  sha256: cd41b982e140f7b786b6245cda0a3d0e8f4c2a86f83ee8f585bc7ded4d2400b3
+  bytes: 139543
+  used_in: []
+  claims:
+  - ':::: {.flex .items-center .justify-between} ::: sm:flex [Powered by![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI3NCIgaGVpZ2h0PSIzNjciIHZpZXdib3g9IjAgMCAxMjc0IDM2NyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzI'
+  - '::: {.flex .gap-6 .flex-wrap} [[github]{.sr-only}![](data:image/svg+xml;base64,PHN2ZyBjbGFzcz0iZm9yY2VkLWNvbG9yczpmb3JjZWQtY29sb3ItYWRqdXN0LW5vbmUgZm9yY2VkLWNvbG9yczpiZy1bY29sb3I6Q2FudmFzVGV4dF0hIHctNSBoLTUgYmctZ3JheS00M'
+- id: src-agentic-q8-a2a-release-v010
+  stale: false
+  title: src-agentic-q8-a2a-release-v010
+  publisher: A2A Protocol / Agentic AI Foundation
+  url: https://api.github.com/repos/a2aproject/A2A/releases/tags/v0.1.0
+  fetched: '2026-12-13'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-agentic-q8-a2a-release-v010.md
+  raw: docs/research/sources/raw/src-agentic-q8-a2a-release-v010.json
+  markdown: docs/research/sources/md/src-agentic-q8-a2a-release-v010.md
+  sha256: f1a3ee12288ccb01661a1362968964bc9951d4f2625024efca50da63d036065e
+  bytes: 1741
+  used_in: []
+  claims:
+  - '{"url":"https://api.github.com/repos/a2aproject/A2A/releases/224126194","assets_url":"https://api.github.com/repos/a2aproject/A2A/releases/224126194/assets","upload_url":"https://uploads.github.com/repos/a2aproject/A2A/r'
+  - 'ub.com/users/holtskinner/following{/other_user}","gists_url":"https://api.github.com/users/holtskinner/gists{/gist_id}","starred_url":"https://api.github.com/users/holtskinner/starred{/owner}{/repo}","subscriptions_url":'
+- id: src-agentic-q8-changelog-2025-06-18
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::: {#content-container .lg:flex-1 .lg:min-w-0
+    role="main"}'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-06-18/changelog
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q8-changelog-2025-06-18.md
+  raw: docs/research/sources/raw/src-agentic-q8-changelog-2025-06-18.html
+  markdown: docs/research/sources/md/src-agentic-q8-changelog-2025-06-18.md
+  sha256: 5e95c859ddbfeea7a91809bf409cdaaab15dde28272f812ca2f1fd06e1304913
+  bytes: 145492
+  used_in: []
+  claims:
+  - ':::: {.flex .items-center .justify-between} ::: sm:flex [Powered by![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI3NCIgaGVpZ2h0PSIzNjciIHZpZXdib3g9IjAgMCAxMjc0IDM2NyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzI'
+  - 1. Remove support for JSON-RPC **[batching](https://www.jsonrpc.org/specification#batch){.link
+    target="_blank" rel="noreferrer"}** (PR [#416](https://github.com/modelcontextprotocol/specification/pull/416){.link
+    target="
+- id: src-agentic-q8-a2a-changelog
+  stale: false
+  title: '* **spec:** prefer application/a2a+json in HTTP binding ([#1753](https://github.com/a2aproject/A2A/issues/1753))
+    ([7ff1004](https://github.com/a2aproject/A2A/commit/7ff10'
+  publisher: Model Context Protocol specification project
+  url: https://raw.githubusercontent.com/a2aproject/A2A/main/CHANGELOG.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q8-a2a-changelog.md
+  raw: docs/research/sources/raw/src-agentic-q8-a2a-changelog.md
+  markdown: docs/research/sources/md/src-agentic-q8-a2a-changelog.md
+  sha256: ea8802a1631acf9a6e33b489a9b4973df39927a27dd4a2ae8283dc2583f59942
+  bytes: 19268
+  used_in: []
+  claims:
+  - '* Add missing metadata field to Part message in gRPC specification ([#1019](https://github.com/a2aproject/A2A/issues/1019))
+    ([b3b266d](https://github.com/a2aproject/A2A/commit/b3b266d127dde3d1000ec103b252d1de81289e83)), '
+  - '* **spec:** Combine `TaskPushNotificationConfig` and `PushNotificationConfig`
+    ([#1500](https://github.com/a2aproject/A2A/issues/1500)) * **spec:** remove duplicated
+    ID from the create task push config request ([#1487](ht'
+- id: src-agentic-q8-mcp-governance
+  stale: false
+  title: ':::::::: {#main-content .main role="main"}'
+  publisher: Publisher as stated on page
+  url: https://blog.modelcontextprotocol.io/posts/2025-07-31-governance-for-mcp/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q8-mcp-governance.md
+  raw: docs/research/sources/raw/src-agentic-q8-mcp-governance.html
+  markdown: docs/research/sources/md/src-agentic-q8-mcp-governance.md
+  sha256: 774ab28994bd80fc4a66d68e7e9318729de9be2e42993e5e58b056b23e46b79b
+  bytes: 32210
+  used_in: []
+  claims:
+  - '- **New Contributors**: Unsure where to begin? Start by helping with documentation,
+    fixing bugs, or building out examples. Every contribution matters, and we''re
+    here to support you. Check out issues tagged with [`good fi'
+  - 1. Following the [SEP guidelines](https://modelcontextprotocol.io/community/sep-guidelines),
+    submit a proposal as [a GitHub issue](https://github.com/modelcontextprotocol/modelcontextprotocol/issues)
+    to start the convers
+- id: src-agentic-q8-registry-preview
+  stale: false
+  title: ':::::::: {#main-content .main role="main"}'
+  publisher: Publisher as stated on page
+  url: https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q8-registry-preview.md
+  raw: docs/research/sources/raw/src-agentic-q8-registry-preview.html
+  markdown: docs/research/sources/md/src-agentic-q8-registry-preview.md
+  sha256: 6dd557ea7e0aa00e490e6b1fc61f6c89f2226c100beb6f4ced8e34b9068b77ce
+  bytes: 34307
+  used_in: []
+  claims:
+  - In February 2025, it began as a grassroots project when MCP creators [David Soria
+    Parra](https://github.com/dsp-ant) and [Justin Spahr-Summers](https://github.com/jspahrsummers)
+    asked the [PulseMCP](https://www.pulsemcp.
+  - 'Many others made crucial contributions to bring this project to life: [Radoslav
+    Dimitrov](https://github.com/rdimitrov) from [Stacklok](https://stacklok.com/),
+    [Avinash Sridhar](https://github.com/sridharavinash) from [G'
+- id: src-agentic-q8-anthropic-skills
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#main-content role="main" style="--reveal-inde'
+  publisher: Anthropic
+  url: https://www.anthropic.com/news/skills
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor_blog
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q8-anthropic-skills.md
+  raw: docs/research/sources/raw/src-agentic-q8-anthropic-skills.html
+  markdown: docs/research/sources/md/src-agentic-q8-anthropic-skills.md
+  sha256: 2590ea69a26e6a59d2c23c3e3d0f9b0e2776e9606c4945b24e426e800abce287
+  bytes: 522308
+  used_in: []
+  claims:
+  - '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#main-content role="main" style="--reveal-index:0"} ::::::::::::::::::::::::::::::::::::::::::::'
+  - '::: {.ResourceCard-module-scss-module__q33Tuq__products .text-caption} [[![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0iY3VycmVudENvbG9yIiB4bWxucz0iaHR0cDovL3d3dy53M'
+- id: src-agentic-q8-mcp-anniversary
+  stale: false
+  title: ':::::::::: {#main-content .main role="main"}'
+  publisher: Publisher as stated on page
+  url: https://blog.modelcontextprotocol.io/posts/2025-11-25-first-mcp-anniversary/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q8-mcp-anniversary.md
+  raw: docs/research/sources/raw/src-agentic-q8-mcp-anniversary.html
+  markdown: docs/research/sources/md/src-agentic-q8-mcp-anniversary.md
+  sha256: 50f44ec0f53e1d0c1e74691155ab93919977b52e415c5d0a99cecca20bd24750
+  bytes: 88837
+  used_in: []
+  claims:
+  - <figure class="mcp-quote-block"> <blockquote> <p>Watching the MCP community start
+    small and grow up across the past year has been a joy to watch. No matter whether
+    someone has been an independent contributor, member of a
+  - '<figure class="mcp-quote-block"> <blockquote> <p>As a community moderator and
+    maintainer, I keep coming back to something <a href="https://donellameadows.org/archives/dancing-with-systems/">Donella
+    Meadows</a> wrote: “Sy'
+- id: src-agentic-q8-mcp-roadmap-2026
+  stale: false
+  title: ':::::::::: {#main-content .main role="main"}'
+  publisher: Publisher as stated on page
+  url: https://blog.modelcontextprotocol.io/posts/2026-mcp-roadmap/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q8-mcp-roadmap-2026.md
+  raw: docs/research/sources/raw/src-agentic-q8-mcp-roadmap-2026.html
+  markdown: docs/research/sources/md/src-agentic-q8-mcp-roadmap-2026.md
+  sha256: 390e81b9ef4eb25d4408c3666a67b00e09eac3ac62b11d4b6132397bb409be87
+  bytes: 39588
+  used_in: []
+  claims:
+  - '::: post-content MCP''s [current spec release](https://blog.modelcontextprotocol.io/posts/2025-11-25-first-mcp-anniversary/)
+    came out in November 2025. We haven''t cut a new version since, but the project
+    hasn''t stood stil'
+  - The Tasks primitive ([SEP-1686](https://github.com/modelcontextprotocol/modelcontextprotocol/issues/1686))
+    shipped as an experimental feature and works well for what it was designed to
+    do. Early production use has surfac
+- id: src-agentic-q8-a2a-v10-blog
+  stale: false
+  title: ':::::::::::::::: {.md-main role="main" md-component="main"}'
+  publisher: A2A Protocol / Agentic AI Foundation
+  url: https://a2a-protocol.org/latest/blog/2026/03/12/a2a-protocol-ships-v10-production-ready-standard-for-agent-to-agent-communication
+  fetched: '2026-12-13'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-agentic-q8-a2a-v10-blog.md
+  raw: docs/research/sources/raw/src-agentic-q8-a2a-v10-blog.html
+  markdown: docs/research/sources/md/src-agentic-q8-a2a-v10-blog.md
+  sha256: 95a50d4780a6a54342e3ffb3790b5993ccc1530d7dbd87dc41ac99eac69185b4
+  bytes: 76249
+  used_in: []
+  claims:
+  - '"A2A Protocol"){.md-nav__button .md-logo aria-label="A2A Protocol" md-component="logo"}
+    A2A Protocol - [[ Home ]{.md-ellipsis}](../../../../..){.md-nav__link} - ☐ [ Documentation
+    ]{.md-ellipsis} []{.md-nav__icon .md-icon'
+  - '- **Heterogeneous environment support** enables interoperability across diverse
+    technology stacks through multi-protocol bindings and version negotiation, so
+    enterprises are not tied to a single vendor or platform. - **M'
+- id: src-agentic-q8-a2a-whatsnew-v1
+  stale: false
+  title: '[Skip to content](https://a2a-protocol.org/latest/whats-new-v1/#whats-new-in-a2a-protocol-v10)'
+  publisher: A2A Protocol / Agentic AI Foundation
+  url: https://a2a-protocol.org/latest/whats-new-v1
+  fetched: '2026-12-13'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-agentic-q8-a2a-whatsnew-v1.md
+  raw: docs/research/sources/raw/src-agentic-q8-a2a-whatsnew-v1.html
+  markdown: docs/research/sources/md/src-agentic-q8-a2a-whatsnew-v1.md
+  sha256: eac76e7def8d459032e2b51d7a947d6b4746b428ebd524d348daad2014de23b3
+  bytes: 137340
+  used_in: []
+  claims:
+  - '- ⛔ **REMOVED:** Separate `TextPart`, `FilePart`, and `DataPart` types - ⛔ **REMOVED:**
+    `kind` discriminator field - ⛔ **REMOVED:** Nested `file` object structure - ✅
+    **NEW:** Single unified `Part` message with `oneof co'
+  - '- Renamed operations for consistency and clarity - Reorganized Agent Card structure
+    for better logical grouping - Enhanced extension mechanism with versioning and
+    requirement declarations - More explicit service paramete'
+- id: src-agentic-q8-mcp-2026-blog
+  stale: false
+  title: '::::::::::::::: {#main-content .main role="main"}'
+  publisher: Publisher as stated on page
+  url: https://blog.modelcontextprotocol.io/posts/2026-07-28/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q8-mcp-2026-blog.md
+  raw: docs/research/sources/raw/src-agentic-q8-mcp-2026-blog.html
+  markdown: docs/research/sources/md/src-agentic-q8-mcp-2026-blog.md
+  sha256: 766f2d0ccc4f019cdbb6eed739ca4315683522a5e09a8c492356fbdd8372e6d8
+  bytes: 140096
+  used_in: []
+  claims:
+  - <figure class="mcp-quote"> <span class="mcp-quote-logo" role="img" aria-label="Stacklok"><img
+    src="data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgODQxIDEyOSIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTI1MC45NSAyOC4yODY4QzI0OS4zNzQ
+  - <figure class="mcp-quote"> <span class="mcp-quote-logo mcp-quote-logo-light" role="img"
+    aria-label="PostHog"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMTYwIDI4IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PGcgY2xpcC1wYXR
+- id: src-agentic-q8-discover-2026
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::::::::::::::::::::::::: {#content-container
+    .lg:flex-1 .lg:min-w-0 role="main"}'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2026-07-28/server/discover
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q8-discover-2026.md
+  raw: docs/research/sources/raw/src-agentic-q8-discover-2026.html
+  markdown: docs/research/sources/md/src-agentic-q8-discover-2026.md
+  sha256: 7a991bf06cace06df4da0067c654549b55266542b4d9ab7f39fcd115199741a4
+  bytes: 180552
+  used_in: []
+  claims:
+  - ':::: {.flex .items-center .justify-between} ::: sm:flex [Powered by![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI3NCIgaGVpZ2h0PSIzNjciIHZpZXdib3g9IjAgMCAxMjc0IDM2NyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzI'
+  - '::: {.flex .gap-6 .flex-wrap} [[github]{.sr-only}![](data:image/svg+xml;base64,PHN2ZyBjbGFzcz0iZm9yY2VkLWNvbG9yczpmb3JjZWQtY29sb3ItYWRqdXN0LW5vbmUgZm9yY2VkLWNvbG9yczpiZy1bY29sb3I6Q2FudmFzVGV4dF0hIHctNSBoLTUgYmctZ3JheS00M'
+- id: src-agentic-q8-aaif-a2a
+  stale: false
+  title: ':::::::::::::::::::::::::::::: {.min-h-screen role="main"}'
+  publisher: A2A Protocol / Agentic AI Foundation
+  url: https://aaif.io/blog/a2a-joins-aaif
+  fetched: '2026-12-13'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-agentic-q8-aaif-a2a.md
+  raw: docs/research/sources/raw/src-agentic-q8-aaif-a2a.html
+  markdown: docs/research/sources/md/src-agentic-q8-aaif-a2a.md
+  sha256: ff4c0b8dd6a41e143712c9dc45e567ff1e0d6768172111830ed512b8ea6ee429
+  bytes: 144815
+  used_in: []
+  claims:
+  - '::: {.flex .items-center .gap-x-2} ![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdib3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBhcmlhLWxhYmVsbGVkYnk9Ikljb25'
+  - '![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBhcmlhLWxhYmVsbGVkYnk9Ikljb25MaW5rIj48dGl0bGUgaWQ9Ikljb25MaW5rIj'
+- id: src-agentic-q8-a2a-cli
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::: {.md-main role="main" md-component="main"}'
+  publisher: A2A Protocol / Agentic AI Foundation
+  url: https://a2a-protocol.org/latest/blog/2026/10/01/introducing-a2a-cli/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-agentic-q8-a2a-cli.md
+  raw: docs/research/sources/raw/src-agentic-q8-a2a-cli.html
+  markdown: docs/research/sources/md/src-agentic-q8-a2a-cli.md
+  sha256: a643c76e08f73fcce938ca21959b6fea66eb02a9fb8f9d9eb68ae0d32c0d2c18
+  bytes: 95824
+  used_in: []
+  claims:
+  - '[[](#__codelineno-6-1){#__codelineno-6-1}[`#!/usr/bin/env python3`]{.ch}\ ]{#__span-6-1}[[](#__codelineno-6-2){#__codelineno-6-2}[`"""An
+    A2A-unaware agent.`]{.sd}\ ]{#__span-6-2}[[](#__codelineno-6-3){#__codelineno-6-3}\'
+  - '- [[ Home ]{.md-ellipsis}](../../../../..){.md-nav__link} - ☐ [ Documentation
+    ]{.md-ellipsis} []{.md-nav__icon .md-icon} []{.md-nav__icon .md-icon} Documentation
+    - [[ What is A2A? ]{.md-ellipsis}](../../../../../topics/w'
+- id: src-agentic-q8-a2a-enterprise
+  stale: false
+  title: '::::::::::: {.md-main role="main" md-component="main"}'
+  publisher: A2A Protocol / Agentic AI Foundation
+  url: https://a2a-protocol.org/latest/topics/enterprise-ready
+  fetched: '2026-12-13'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-agentic-q8-a2a-enterprise.md
+  raw: docs/research/sources/raw/src-agentic-q8-a2a-enterprise.html
+  markdown: docs/research/sources/md/src-agentic-q8-a2a-enterprise.md
+  sha256: 48b85e3c4492d611beedeb11c96a0f79d3b15635a75dc5af75352968d1a1ef81
+  bytes: 78535
+  used_in: []
+  claims:
+  - '- [[ Home ]{.md-ellipsis}](../..){.md-nav__link} - ☒ [ Documentation ]{.md-ellipsis}
+    []{.md-nav__icon .md-icon} []{.md-nav__icon .md-icon} Documentation - [[ What
+    is A2A? ]{.md-ellipsis}](../what-is-a2a/){.md-nav__link} '
+  - '- **No Identity in Payload**: A2A protocol payloads, such as `JSON-RPC` messages,
+    don\''t carry user or client identity information directly. Identity is established
+    at the transport/HTTP layer. - **Agent Card Declaration'
+- id: src-agentic-q8-a2a-discovery
+  stale: false
+  title: '::::::::::: {.md-main role="main" md-component="main"}'
+  publisher: Model Context Protocol specification project
+  url: https://a2a-protocol.org/latest/topics/agent-discovery
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q8-a2a-discovery.md
+  raw: docs/research/sources/raw/src-agentic-q8-a2a-discovery.html
+  markdown: docs/research/sources/md/src-agentic-q8-a2a-discovery.md
+  sha256: f57f46b894cdf26ea1e39cee39bad1e30017bec245fb5b76f19fb09b0ae4a89c
+  bytes: 81760
+  used_in: []
+  claims:
+  - '- [[ Home ]{.md-ellipsis}](../..){.md-nav__link} - ☒ [ Documentation ]{.md-ellipsis}
+    []{.md-nav__icon .md-icon} []{.md-nav__icon .md-icon} Documentation - [[ What
+    is A2A? ]{.md-ellipsis}](../what-is-a2a/){.md-nav__link} '
+  - '[]{.md-nav__icon .md-icon} Tutorials - ☐ [ Quickstart (Python) ]{.md-ellipsis}
+    []{.md-nav__icon .md-icon} []{.md-nav__icon .md-icon} Quickstart (Python) - [[
+    Introduction ]{.md-ellipsis}](../../tutorials/python/1-introdu'
+- id: src-agentic-q8-fastmcp-openapi
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::'
+  publisher: FastMCP / MCP Python SDK projects
+  url: https://gofastmcp.com/integrations/openapi
+  fetched: '2026-12-13'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.65
+  archive: docs/research/sources/src-agentic-q8-fastmcp-openapi.md
+  raw: docs/research/sources/raw/src-agentic-q8-fastmcp-openapi.html
+  markdown: docs/research/sources/md/src-agentic-q8-fastmcp-openapi.md
+  sha256: b285977ec8ec82c51dde1ce9a35409a8ffc9e133d6541a8163ca1984f3734f6b
+  bytes: 699397
+  used_in: []
+  claims:
+  - ':::: {.flex .items-center .justify-between} ::: sm:flex [Powered by![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI3NCIgaGVpZ2h0PSIzNjciIHZpZXdib3g9IjAgMCAxMjc0IDM2NyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzI'
+  - '::: {.flex .gap-6 .flex-wrap} [[discord]{.sr-only}![](data:image/svg+xml;base64,PHN2ZyBjbGFzcz0iZm9yY2VkLWNvbG9yczpmb3JjZWQtY29sb3ItYWRqdXN0LW5vbmUgZm9yY2VkLWNvbG9yczpiZy1bY29sb3I6Q2FudmFzVGV4dF0hIHctNSBoLTUgYmctZ3JheS00'
+- id: src-agentic-q8-agentskills
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::::::::::::::: {#content-container .lg:flex-1
+    .lg:min-w-0 role="main"}'
+  publisher: Agent Skills project
+  url: https://agentskills.io/home
+  fetched: '2026-12-13'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-agentic-q8-agentskills.md
+  raw: docs/research/sources/raw/src-agentic-q8-agentskills.html
+  markdown: docs/research/sources/md/src-agentic-q8-agentskills.md
+  sha256: 33d8d590168f9d2c185d71b6cff81eab230af867b0d0f063b5210f645834b363
+  bytes: 145704
+  used_in: []
+  claims:
+  - ':::::: {.w-0 .min-w-full .max-w-full .h-full .dark:bg-codeblock .text-sm .leading-6
+    .transition-[height] .duration-300 .ease-in-out .code-block-background .**:ring-0
+    .**:outline-0 .**:focus:ring-0 .**:focus:outline-0 .ro'
+  - '::::::::::::::::::::::::::::::::::::::::::::::: {.flex .flex-row-reverse .gap-12
+    .box-border .w-full .pt-[calc(10rem+var(--banner-height,2.5rem))] .lg:pt-10} :::::::
+    {#content-side-layout .hidden .xl:flex .self-start .st'

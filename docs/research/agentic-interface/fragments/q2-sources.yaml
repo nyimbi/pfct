@@ -1,0 +1,279 @@
+# Q2 sources rows for docs/research/sources.yaml (merged 2026-12-13).
+sources:
+- id: src-agentic-q2-security-bp
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q2-security-bp.md
+  raw: docs/research/sources/raw/src-agentic-q2-security-bp.md
+  markdown: docs/research/sources/md/src-agentic-q2-security-bp.md
+  sha256: c57e9587b63901c0d0f73e72a2ad0efd53b90f1e2bb8e16eb2216b02ceac942f
+  bytes: 37956
+  used_in: []
+  claims:
+  - '* **Security Control Circumvention** * The MCP Server or downstream APIs might
+    implement important security controls like rate limiting, request validation,
+    or traffic monitoring, that depend on the token audience or oth'
+  - 1. A user authenticates normally through the MCP proxy server to access the third-party
+    API 2. During this flow, the third-party authorization server sets a cookie on
+    the user agent indicating consent for the static clie
+- id: src-agentic-q2-authorization-2025-06-18
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q2-authorization-2025-06-18.md
+  raw: docs/research/sources/raw/src-agentic-q2-authorization-2025-06-18.md
+  markdown: docs/research/sources/md/src-agentic-q2-authorization-2025-06-18.md
+  sha256: 023076cb9b65c6fd62cb2e0e715bc53135921eeeeee5bc0d444b023b85589813
+  bytes: 21314
+  used_in: []
+  claims:
+  - 1. **Audience validation failures.** When an MCP server doesn't verify that tokens
+    were specifically intended for it (for example, via the audience claim, as mentioned
+    in [RFC9068](https://www.rfc-editor.org/rfc/rfc9068.
+  - 'MCP servers, acting in their role as an OAuth 2.1 resource server, **MUST** validate
+    access tokens as described in [OAuth 2.1 Section 5.2](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-13#section-5.2).
+    MCP '
+- id: src-agentic-q2-oauth21-draft
+  stale: false
+  title: OAuth Working Group                                             D. Hardt
+  publisher: IETF datatracker
+  url: https://www.ietf.org/archive/id/draft-ietf-oauth-v2-1-13.txt
+  fetched: '2026-12-13'
+  tier: T2
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-agentic-q2-oauth21-draft.md
+  raw: docs/research/sources/raw/src-agentic-q2-oauth21-draft.txt
+  markdown: docs/research/sources/md/src-agentic-q2-oauth21-draft.md
+  sha256: 7ce5ce0f3c145fa4db484809baf2d11ea96fdacfd6a1cc5741ff5ea687b51ee1
+  bytes: 224331
+  used_in: []
+  claims:
+  - 3. Protocol Endpoints . . . . . . . . . . . . . . . . . . . . . 26 3.1. Authorization
+    Endpoint . . . . . . . . . . . . . . . . . 27 3.2. Token Endpoint . . . . . .
+    . . . . . . . . . . . . . . . 28 3.2.1. Client Authentic
+  - 7.5.2. Countermeasures . . . . . . . . . . . . . . . . . . . 61 7.5.3. Reuse of
+    Authorization Codes . . . . . . . . . . . . 62 7.5.4. HTTP 307 Redirect . . .
+    . . . . . . . . . . . . . . . 63 7.6. Ensuring Endpoint Authen
+- id: src-agentic-q2-rfc9700
+  stale: false
+  title: Internet Engineering Task Force (IETF)                    T. Lodderstedt
+  publisher: Model Context Protocol specification project
+  url: https://www.rfc-editor.org/rfc/rfc9700.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q2-rfc9700.md
+  raw: docs/research/sources/raw/src-agentic-q2-rfc9700.txt
+  markdown: docs/research/sources/md/src-agentic-q2-rfc9700.md
+  sha256: 9919d061d40a97886ca866b51c69389b6c81c65cd4b979056c14fdbebfcf622a
+  bytes: 124673
+  used_in: []
+  claims:
+  - 1. Introduction 1.1. Structure 1.2. Conventions and Terminology 2. Best Practices
+    2.1. Protecting Redirect-Based Flows 2.1.1. Authorization Code Grant 2.1.2. Implicit
+    Grant 2.2. Token Replay Prevention 2.2.1. Access Toke
+  - '* Mix-Up with Interception: This variant works only if the attacker can intercept
+    and manipulate the first request/response pair from a user''s browser to the client
+    (in which the user selects a certain authorization serv'
+- id: src-agentic-q2-rfc7636
+  stale: false
+  title: Internet Engineering Task Force (IETF)                  N. Sakimura, Ed.
+  publisher: Model Context Protocol specification project
+  url: https://www.rfc-editor.org/rfc/rfc7636.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q2-rfc7636.md
+  raw: docs/research/sources/raw/src-agentic-q2-rfc7636.txt
+  markdown: docs/research/sources/md/src-agentic-q2-rfc7636.md
+  sha256: 1972e5d81cbaba7066cfd46374207bc2b4546b085ed5dd9b034e79e023e0ca31
+  bytes: 39482
+  used_in: []
+  claims:
+  - 1. Introduction ....................................................3 1.1. Protocol
+    Flow ..............................................5 2. Notational Conventions
+    ..........................................6 3. Terminolog
+  - +~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~+ | End Device (e.g., Smartphone) | | | | +-------------+
+    +----------+ | (6) Access Token +----------+ | |Legitimate | | Malicious|<--------------------|
+    | | |OAuth 2.0 App| | App |------
+- id: src-agentic-q2-rfc8693
+  stale: false
+  title: Internet Engineering Task Force (IETF)                          M. Jones
+  publisher: Model Context Protocol specification project
+  url: https://www.rfc-editor.org/rfc/rfc8693.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q2-rfc8693.md
+  raw: docs/research/sources/raw/src-agentic-q2-rfc8693.txt
+  markdown: docs/research/sources/md/src-agentic-q2-rfc8693.md
+  sha256: 358d658014738bf4dc56c8aae2094ce716ede23b6d5a80488a7dc8e8d72da609
+  bytes: 63031
+  used_in: []
+  claims:
+  - resource OPTIONAL. A URI that indicates the target service or resource where the
+    client intends to use the requested security token. This enables the authorization
+    server to apply policy as appropriate for the target, su
+  - '1. Introduction 1.1. Delegation vs. Impersonation Semantics 1.2. Requirements
+    Notation and Conventions 1.3. Terminology 2. Token Exchange Request and Response
+    2.1. Request 2.1.1. Relationship between Resource, Audience, '
+- id: src-agentic-q2-rfc7009
+  stale: false
+  title: Internet Engineering Task Force (IETF)               T. Lodderstedt, Ed.
+  publisher: Model Context Protocol specification project
+  url: https://www.rfc-editor.org/rfc/rfc7009.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q2-rfc7009.md
+  raw: docs/research/sources/raw/src-agentic-q2-rfc7009.txt
+  markdown: docs/research/sources/md/src-agentic-q2-rfc7009.md
+  sha256: b2f346d5a87ba9d7f09047901257a65f7ac0b26352095969c25821afab447829
+  bytes: 23517
+  used_in: []
+  claims:
+  - 1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . 3 1.1. Requirements
+    Language . . . . . . . . . . . . . . . . . . 3 2. Token Revocation . . . . . .
+    . . . . . . . . . . . . . . . . 3 2.1. Revocation Request
+  - This specification establishes the "OAuth Token Type Hints" registry. Possible
+    values of the parameter "token_type_hint" (see Section 2.1) are registered with
+    a Specification Required ([RFC5226]) after a two- week review
+- id: src-agentic-q2-rfc7662
+  stale: false
+  title: Internet Engineering Task Force (IETF)                    J. Richer, Ed.
+  publisher: Model Context Protocol specification project
+  url: https://www.rfc-editor.org/rfc/rfc7662.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q2-rfc7662.md
+  raw: docs/research/sources/raw/src-agentic-q2-rfc7662.txt
+  markdown: docs/research/sources/md/src-agentic-q2-rfc7662.md
+  sha256: 2b7d688cb849f093e860557ac97e6cddac2556d69a4386561b22cdf97bf13657
+  bytes: 36591
+  used_in: []
+  claims:
+  - Since a protected resource MAY cache the response of the introspection endpoint,
+    designers of an OAuth 2.0 system using this protocol MUST consider the performance
+    and security trade-offs inherent in caching security inf
+  - 1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . 2 1.1. Notational
+    Conventions . . . . . . . . . . . . . . . . . 3 1.2. Terminology . . . . . . .
+    . . . . . . . . . . . . . . . . 3 2. Introspection Endpoint
+- id: src-agentic-q2-rfc8707
+  stale: false
+  title: Internet Engineering Task Force (IETF)                       B. Campbell
+  publisher: Model Context Protocol specification project
+  url: https://www.rfc-editor.org/rfc/rfc8707.txt
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q2-rfc8707.md
+  raw: docs/research/sources/raw/src-agentic-q2-rfc8707.txt
+  markdown: docs/research/sources/md/src-agentic-q2-rfc8707.md
+  sha256: 3b89844a938b9219571931b664ed4a7b380555a4dda1df4e9445a2f72188e76b
+  bytes: 25698
+  used_in: []
+  claims:
+  - When requesting a token, the client can indicate the desired target service(s)
+    where it intends to use that token by way of the "resource" parameter and can
+    indicate the desired scope of the requested token using the "sc
+  - The client SHOULD provide the most specific URI that it can for the complete API
+    or set of resources it intends to access. In practice, a client will know a base
+    URI for the application or resource that it interacts with
+- id: src-agentic-q2-cimd-draft
+  stale: false
+  title: Web Authorization Protocol                                    A. Parecki
+  publisher: IETF datatracker
+  url: https://www.ietf.org/archive/id/draft-ietf-oauth-client-id-metadata-document-00.txt
+  fetched: '2026-12-13'
+  tier: T2
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-agentic-q2-cimd-draft.md
+  raw: docs/research/sources/raw/src-agentic-q2-cimd-draft.txt
+  markdown: docs/research/sources/md/src-agentic-q2-cimd-draft.md
+  sha256: 267795fbde5df0b8252c1e3497026a31a84a4c572268fc18a61e8fb8cc6f4fc9
+  bytes: 26867
+  used_in: []
+  claims:
+  - 1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . 3 2. Conventions
+    and Definitions . . . . . . . . . . . . . . . . . 3 3. Client Identifier . . .
+    . . . . . . . . . . . . . . . . . . . 3 4. Client Informatio
+  - This document is subject to BCP 78 and the IETF Trust's Legal Provisions Relating
+    to IETF Documents (https://trustee.ietf.org/ license-info) in effect on the date
+    of publication of this document. Please review these docu
+- id: src-agentic-q2-identity-chaining
+  stale: false
+  title: oauth                                                 A. Schwenkschuster
+  publisher: IETF datatracker
+  url: https://www.ietf.org/archive/id/draft-ietf-oauth-identity-chaining-06.txt
+  fetched: '2026-12-13'
+  tier: T2
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.8
+  archive: docs/research/sources/src-agentic-q2-identity-chaining.md
+  raw: docs/research/sources/raw/src-agentic-q2-identity-chaining.txt
+  markdown: docs/research/sources/md/src-agentic-q2-identity-chaining.md
+  sha256: 5675915098763fa14d960e231b1338c27f061037b8accb14ded62f71754614d6
+  bytes: 59762
+  used_in: []
+  claims:
+  - +--------+ +--------------+ +--------------+ +---------+ |Client | |Authorization
+    | |Authorization | |Protected| |Trust | |Server | |Server | |Resource | |Domain
+    A| |Trust Domain A| |Trust Domain B| |Trust | | | |(acting
+  - 1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . 3 1.1. Requirements
+    Language . . . . . . . . . . . . . . . . . . 3 2. Identity and Authorization Chaining
+    Across Domains . . . . . 3 2.1. Overview . . . . .
+- id: src-agentic-q2-cloudflare-auth
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#main-content .min-w-0 .flex-1 role="main"}'
+  publisher: Google
+  url: https://developers.cloudflare.com/agents/model-context-protocol/authorization/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q2-cloudflare-auth.md
+  raw: docs/research/sources/raw/src-agentic-q2-cloudflare-auth.html
+  markdown: docs/research/sources/md/src-agentic-q2-cloudflare-auth.md
+  sha256: 9d56ae7e756753c8cf32db50aca190b013672f4fac2db03c39fa2ee84350b4eb
+  bytes: 241250
+  used_in: []
+  claims:
+  - '[![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMWVtIiBoZWlnaHQ9IjFlbSIgdmlld2JveD0iMCAwIDI1NiAyNTYiIGNsYXNzPSJoLTMuNSB3LTMuNSIgYXJpYS1oaWRkZW49InRydWUiIGRhdGEtaWNvbj0icGg6cGVuY2lsLXNpbXBsZSI+PHBhdGggZmlsbD0iY3VycmVudENvb'
+  - '[\|]{.select-none .text-muted-foreground/40 aria-hidden="true"}[![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMWVtIiBoZWlnaHQ9IjFlbSIgdmlld2JveD0iMCAwIDI1NiAyNTYiIGNsYXNzPSJoLTMuNSB3LTMuNSIgZGF0YS1pY29uPSJwaDptYXJrZG93bi'

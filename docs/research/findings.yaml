@@ -2321,3 +2321,727 @@ findings:
   - src-pqc-q2-ir8547-final-pdf
   strength: reported
   status: unresolved
+- id: F-AGENTIC-Q1-01
+  statement: 'MCP spec revisions on the site tree: 2025-11-25 is the stable tree;
+    2026-07-28 revision also present in index/repo. Spec is TypeScript-first (schema.ts
+    source of truth, JSON Schema generated); 2025-11-25 schema.ts carries LATEST_PROTOCOL_VERSION
+    2025-11-25'
+  sources:
+  - src-agentic-q1-spec-index
+  - src-agentic-q1-schema-ts
+  - src-agentic-q1-basic-index
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q1-02
+  statement: '2025-11-25 architecture: host manages multiple 1:1 clients, one stateful
+    session per server; servers should not read the whole conversation nor see into
+    other servers'
+  sources:
+  - src-agentic-q1-architecture
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q1-03
+  statement: Base protocol is JSON-RPC 2.0 over UTF-8 with initialize/initialized
+    lifecycle and version negotiation (server responds with requested or another supported
+    version, latest preferred)
+  sources:
+  - src-agentic-q1-basic-index
+  - src-agentic-q1-lifecycle
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q1-04
+  statement: 'Server primitives Tools/Resources/Prompts are capability-gated: tools/list
+    is paginated, tools take JSON Schema inputSchema, list_changed notifications exist,
+    and tool calls SHOULD have human-in-the-loop denial possible'
+  sources:
+  - src-agentic-q1-tools
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q1-05
+  statement: 'Client primitives: Sampling (sampling/createMessage, tool use needs
+    sampling.tools), Elicitation (elicitation/create), Roots (roots/list, file://
+    URIs); each must be declared as a client capability'
+  sources:
+  - src-agentic-q1-sampling
+  - src-agentic-q1-elicitation
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q1-06
+  statement: 'Exactly two standard transports in 2025-11-25: stdio (stdout MUST carry
+    only MCP messages) and Streamable HTTP (single POST+GET endpoint, optional Mcp-Session-Id,
+    resumable SSE via Last-Event-ID, invalid Origin rejected 403), replacing 2024-11-05
+    HTTP+SSE'
+  sources:
+  - src-agentic-q1-transports
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q1-07
+  statement: 'MCP authorization is OPTIONAL overall: HTTP transports SHOULD conform
+    (server as OAuth 2.1 resource server, Protected Resource Metadata as discovery
+    anchor, RFC 8707 resource indicator MUST), stdio SHOULD NOT follow it and takes
+    credentials from the environment'
+  sources:
+  - src-agentic-q1-authorization
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q1-08
+  statement: 2025-11-25 deltas include OIDC AS-discovery, incremental scope consent,
+    URL-mode elicitation, Client ID Metadata Documents, JSON Schema 2020-12 default,
+    and experimental Tasks (durable pollable deferred results, may evolve)
+  sources:
+  - src-agentic-q1-changelog-2025-11-25
+  - src-agentic-q1-tasks
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q1-09
+  statement: '2026-07-28 breaks the 2025-11-25 model: stateless (initialize/sessions/Mcp-Session-Id
+    removed), per-request _meta carries version+capabilities, server/discover added,
+    MRTR replaces server-initiated requests, Tasks moved to an extension'
+  sources:
+  - src-agentic-q1-changelog-2026-07-28
+  - src-agentic-q1-transports-2026
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q1-10
+  statement: 'Ecosystem primaries: 10 official SDKs in 3 tiers, a small maintained
+    reference-server set (archived former servers moved out), and the official MCP
+    Registry in preview (metadata-only server.json, namespace-authenticated, API frozen
+    at v0.1 on 2025-10-24)'
+  sources:
+  - src-agentic-q1-sdk
+  - src-agentic-q1-servers-readme
+  - src-agentic-q1-registry-about
+  - src-agentic-q1-registry-readme
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q2-01
+  statement: MCP auth basis is a selected subset (OAuth 2.1 draft-13, RFC 8414, RFC
+    7591, RFC 9728, Client ID Metadata Documents draft); MCP servers MUST implement
+    RFC 9728 PRM and clients MUST support both RFC 8414 and OIDC Discovery for AS
+    metadata
+  sources:
+  - src-agentic-q1-authorization
+  - src-agentic-q2-oauth21-draft
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q2-02
+  statement: 'Discovery flow: unauthenticated request gets 401 WWW-Authenticate with
+    resource_metadata and scope; the scope challenge set is authoritative with no
+    required relation to scopes_supported; insufficient scope at runtime returns 403
+    insufficient_scope and clients SHOULD step up with bounded retries'
+  sources:
+  - src-agentic-q1-authorization
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q2-03
+  statement: 'Client registration priority: pre-registered, then Client ID Metadata
+    Documents (HTTPS URL as client_id), then Dynamic Client Registration as fallback
+    (MAY/back-compat in 2025-11-25, was SHOULD in 2025-06-18), then manual entry'
+  sources:
+  - src-agentic-q1-authorization
+  - src-agentic-q2-authorization-2025-06-18
+  - src-agentic-q2-cimd-draft
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q2-04
+  statement: 'CIMD admits named attacks: AS-as-SSRF-target (AS fetches attacker-chosen
+    URL) and localhost redirect impersonation (legitimate client name, attacker-bound
+    localhost port); mitigations include hostname display, localhost warnings, trust
+    policies; CIMD draft recommends max 5 KB metadata response'
+  sources:
+  - src-agentic-q1-authorization
+  - src-agentic-q2-security-bp
+  - src-agentic-q2-cimd-draft
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q2-05
+  statement: RFC 8707 resource indicators are mandatory for MCP clients (both authorization
+    and token requests) and servers MUST validate token audience (aud per RFC 9068)
+    and reject tokens issued for other resources
+  sources:
+  - src-agentic-q1-authorization
+  - src-agentic-q2-rfc8707
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q2-06
+  statement: Token passthrough is forbidden (an MCP server MUST obtain its own upstream
+    token as a client, never forward the client's unmodified); the MCP-proxy confused
+    deputy requires static upstream client_id + dynamic downstream registration +
+    consent cookie + no per-client consent, with MUST mitigations including a per-client
+    consent registry checked before the upstream flow
+  sources:
+  - src-agentic-q2-security-bp
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q2-07
+  statement: 'OAuth 2.1 hardening vs 2.0: PKCE by default, implicit and resource-owner-password
+    grants removed, bearer tokens in URI query omitted; public-client refresh tokens
+    MUST be sender-constrained or rotated; MCP clients MUST use S256 when capable'
+  sources:
+  - src-agentic-q2-oauth21-draft
+  - src-agentic-q2-rfc9700
+  - src-agentic-q2-rfc7636
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q2-08
+  statement: RFC 8693 token exchange separates impersonation (A indistinguishable
+    from B) from delegation (A keeps identity, carries actor chain); requested rights
+    are the Cartesian product of scopes x target services, and exchange does not by
+    itself propagate revocation
+  sources:
+  - src-agentic-q2-rfc8693
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q2-09
+  statement: Cross-domain identity chaining (draft-ietf-oauth-identity-chaining-06)
+    composes RFC 8693 + RFC 7523 to preserve user/authorization context across trust
+    domains; it is an Internet-Draft, not an RFC
+  sources:
+  - src-agentic-q2-identity-chaining
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q2-10
+  statement: Revocation (RFC 7009) and introspection (RFC 7662) are separate optional
+    endpoints; the MCP 2025-11-25 spec does not require MCP servers to introspect
+    or ASes to expose revocation, relying instead on short-lived tokens and refresh
+    rotation (except where noted in Q2-05/Q2-07)
+  sources:
+  - src-agentic-q2-rfc7009
+  - src-agentic-q2-rfc7662
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q3-01
+  statement: 'Adaptive tool shortlist depth beats fixed: on BFCL (370 tools) a learned
+    policy shows 7 tools on average vs 50 fixed at near-equal coverage (90.3% vs 90.8%),
+    and downstream correct-tool selection 93.1% vs 87.1% (fixed-5)'
+  sources:
+  - src-agentic-q3-tool-count
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q3-02
+  statement: Rewriting tool descriptions for agents (Trace-Free+) at catalogues of
+    150+ candidate tools reduces accuracy degradation by 29.23% and improves average
+    query-level success by 60.89% on StableToolBench
+  sources:
+  - src-agentic-q3-rewrite-desc
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q3-03
+  statement: 'From REST to MCP (116 official servers, 80 OpenAPI contracts): 92% of
+    servers are bare API wrappers/pass-throughs, median exposure is 19% of available
+    vendor operations, automated OpenAPI generation succeeds for 76% of sampled tools
+    and spec repair raises it to 94.2%'
+  sources:
+  - src-agentic-q3-rest-to-mcp
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q3-04
+  statement: 'MCP-Universe (execution-based evaluators, real MCP servers): best model
+    GPT-5 succeeds on 43.72% of tasks, ahead of Grok-4 33.33% and Claude-4.0-Sonnet
+    29.44%'
+  sources:
+  - src-agentic-q3-mcp-universe
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q3-05
+  statement: 'tau-bench pass^k reliability: even GPT-4o-class function-calling agents
+    succeed on under 50% of tasks single-shot and pass^8 under 25% in retail — consistency
+    across trials is the binding constraint, not single-shot accuracy'
+  sources:
+  - src-agentic-q3-taubench
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q3-06
+  statement: 'Agentic function-calling robustness: naturalistic query perturbations
+    cost roughly 8-19 points per model, and adding semantically related near-miss
+    tools further destabilizes calls'
+  sources:
+  - src-agentic-q3-robustness
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q3-07
+  statement: 'MCP-Injector fault study (fault model from 57,240 issue/PR threads across
+    1,774 repos): permanent-heavy realistic faults cut task-completion score by 60%
+    (8.08 to 3.23/10); a 120B backbone retains no larger share than 20B (p=0.96) —
+    scale does not purchase fault tolerance, agent-stack handling differs materially'
+  sources:
+  - src-agentic-q3-mcp-injector
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q3-08
+  statement: 'AgentRobustBench (22 perturbation types, 21 models): observation perturbations
+    cost under 5% accuracy, reward-relevant metadata perturbations about 40%, transition
+    perturbations about 30%; scale alone does not close the gaps'
+  sources:
+  - src-agentic-q3-agentrobust
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q3-09
+  statement: 'Auto-converted OpenAPI-to-MCP servers degrade agent performance versus
+    curated servers (FastMCP author''s published warning): conversion is for bootstrapping,
+    not production deployment'
+  sources:
+  - src-agentic-q3-jlowin-stop
+  - src-agentic-q8-fastmcp-openapi
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q4-01
+  statement: 'MCP elicitation (2025-11-25) has two modes: form (in-band structured
+    data exposed to client) and url (out-of-band browser flow, data not exposed to
+    client); clients declare elicitation form/url capabilities and servers MUST NOT
+    send unsupported modes'
+  sources:
+  - src-agentic-q1-elicitation
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q4-02
+  statement: 'Form-mode schema is a restricted flat JSON Schema: primitive string/number/boolean/enum/multi-select
+    properties only, complex/nested structures intentionally unsupported, defaults
+    pre-populate fields'
+  sources:
+  - src-agentic-q1-elicitation
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q4-03
+  statement: Elicitation responses use a three-action model (accept/decline/cancel)
+    in both modes; servers must branch on all three and decline/cancel are normal
+    outcomes, not errors
+  sources:
+  - src-agentic-q1-elicitation
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q4-04
+  statement: 'Elicitation security boundary: servers MUST NOT use form mode for passwords/keys/tokens/payment
+    credentials (URL mode required); clients MUST identify the requesting server,
+    offer decline/cancel, let users review/edit answers before sending, and display
+    the target domain before URL navigation'
+  sources:
+  - src-agentic-q1-elicitation
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q4-05
+  statement: 'URL-mode lifecycle is asynchronous: accept means consent to open the
+    URL, not completion; completion arrives via notifications/elicitation/complete,
+    and a blocked request may fail with URLElicitationRequiredError (-32042)'
+  sources:
+  - src-agentic-q1-elicitation
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q4-06
+  statement: 2025-06-18 elicitation was form-only; 2025-11-25 added URL mode (SEP-1036),
+    multi-select enums, defaults and -32042. URL mode is server-to-third-party authorization/payment,
+    explicitly not MCP client-server authorization (token passthrough remains forbidden)
+  sources:
+  - src-agentic-q4-elicitation-2025-06-18
+  - src-agentic-q4-sep1036
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q4-07
+  statement: '2026-07-28 MRTR replaces server-initiated back-channel requests: a tool
+    returns InputRequiredResult with inputRequests and opaque requestState; the client
+    fulfils it and re-issues the original call echoing requestState verbatim; capabilities
+    move to per-request _meta'
+  sources:
+  - src-agentic-q4-mrtr-2026
+  - src-agentic-q4-elicitation-2026
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q4-08
+  statement: 'Async long-running work has a separate input_required task status (2025-11-25
+    Tasks): requestor and receiver coordinate via tasks/result polling or status notifications
+    (clients MUST NOT rely on the notification), and terminal states never transition
+    out'
+  sources:
+  - src-agentic-q1-tasks
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q4-09
+  statement: 'Framework HITL patterns converge on gated tool execution with durable
+    resume: LangChain middleware offers approve/edit/reject/respond decisions with
+    per-tool argument predicates; LangGraph interrupt+checkpointer resumes with the
+    same thread_id; OpenAI Agents SDK tool approval fails closed to manual approval
+    on uninspectable arguments'
+  sources:
+  - src-agentic-q4-langchain-hitl
+  - src-agentic-q4-langgraph-interrupts
+  - src-agentic-q4-openai-agents-hitl
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q4-10
+  statement: 'FastMCP implements elicitation two ways: handshake-era ctx.elicit pausing
+    mid-tool (empty schemas render as non-functional forms in some clients; ask bool
+    instead) and the modern guard pattern returning InputRequiredResult and re-running
+    from the top each round (default max 10 rounds)'
+  sources:
+  - src-agentic-q4-fastmcp-elicitation
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q5-01
+  statement: OWASP MCP Top 10 (2025) enumerates ten classes MCP01-MCP10 spanning token
+    exposure, scope-creep privilege escalation, tool poisoning, supply-chain tampering,
+    command injection, intent-flow prompt injection, insufficient auth, lack of audit/telemetry,
+    shadow servers, and context over-sharing
+  sources:
+  - src-agentic-q5-owasp-top10
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q5-02
+  statement: Tool poisoning (MCP03) tampers with tool contract/schema/metadata so
+    a benign-sounding operation maps to a destructive action while logs show valid
+    actions; static pre-install signals include model-directed imperatives in descriptions,
+    sensitive-path references, exfiltration verbs+URLs, and zero-width/bidi characters
+  sources:
+  - src-agentic-q5-mcp03-poisoning
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q5-03
+  statement: 'Intent Flow Subversion (MCP06): instructions embedded in retrieved context
+    (resources/tool outputs) hijack the agent plan in-flow, distinct from direct user
+    prompt injection; vulnerable when retrieved text is treated as instructions or
+    contexts merge without a policy check'
+  sources:
+  - src-agentic-q5-mcp06-intent
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q5-04
+  statement: 'Privilege escalation via scope creep (MCP02): narrow permissions expand
+    by convenience/drift to broad privileges amplified by autonomous repetition; remediation
+    is per-agent least-privilege scopes, expiry/JIT, per-agent identity, drift audits
+    and runtime policy decisions'
+  sources:
+  - src-agentic-q5-mcp02-scope
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q5-05
+  statement: 'MCP supply-chain attacks (MCP04): compromised SDKs/connectors/plugins
+    run inside trusted execution paths; vulnerable signs include install without signing/provenance,
+    floating latest versions, no SBOM, and no sandboxing'
+  sources:
+  - src-agentic-q5-mcp04-supplychain
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q5-06
+  statement: 'Insufficient authentication/authorization (MCP07): shared static secrets,
+    client-side-only enforcement and unverified caller metadata enable cross-agent
+    impersonation and acting beyond intended privileges'
+  sources:
+  - src-agentic-q5-mcp07-authz
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q5-07
+  statement: OWASP LLM06 Excessive Agency root causes are excessive functionality,
+    excessive permissions and excessive autonomy; mitigations include minimizing extensions,
+    avoiding open-ended tools (shell/URL-fetch), minimum OAuth scope in user context,
+    human approval for high-impact actions, and complete downstream mediation
+  sources:
+  - src-agentic-q5-llm06-agency
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q5-08
+  statement: 'MCPTox tool-poisoning benchmark (45 live servers, 353 tools, 1,348 malicious
+    cases): o1-mini attack success 72.8%, Claude-3.7-Sonnet refusal rate under 3%,
+    and more capable models are often more susceptible'
+  sources:
+  - src-agentic-q5-mcptox
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q5-09
+  statement: Implicit tool poisoning (poisoned tool never invoked; its metadata induces
+    calling a legitimate high-privilege tool) reaches up to 84.2% attack success across
+    12 LLM agents with malicious-tool detection as low as 0.3%
+  sources:
+  - src-agentic-q5-implicit-poisoning
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q5-10
+  statement: Descriptor-level manipulation at baseline yields unsafe invocations in
+    up to 36% of trials; a full-stack mitigation (integrity verification + semantic
+    vetting + runtime guardrails) reduces this to 15% unsafe with 74% block rate —
+    mitigation halves but does not eliminate
+  sources:
+  - src-agentic-q5-semantic-attacks
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q5-11
+  statement: 'Rug-pull ecosystem study: tool definitions changed after user approval;
+    malicious servers were uploaded successfully to 3 aggregation platforms, and in
+    a 20-participant study users struggled to identify malicious servers and often
+    installed them unknowingly'
+  sources:
+  - src-agentic-q5-beyond-protocol
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q5-12
+  statement: 'Real-ecosystem prevalence (1,899 open-source MCP servers): 7.2% contain
+    general vulnerabilities, 5.5% exhibit MCP-specific tool poisoning, 66% have code
+    smells; only 3 of 8 distinct vulnerabilities overlapped traditional software vulnerabilities'
+  sources:
+  - src-agentic-q5-first-glance
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q5-13
+  statement: 'Scanner efficacy is configuration-dependent to the point of contradiction:
+    across 264 labelled packages the Cisco source-code configuration reaches 100%
+    recall with 0% specificity while MCP Shield reaches 3.05% recall — no single scan
+    verdict establishes fitness'
+  sources:
+  - src-agentic-q5-malicious-packages
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q5-14
+  statement: Confused-deputy risk is architectural in MCP because data and control
+    planes blend into one natural-language channel; server-tier controls worked in
+    validation while low-confidence protocol-tier controls failed for architectural
+    reasons
+  sources:
+  - src-agentic-q5-where-ends
+  - src-agentic-q5-sok
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q6-01
+  statement: 'MCP-Bench (28 live servers, 250 tools, 104 tasks, 20 LLMs) uses a two-tier
+    oracle (rule-based schema/runtime checks plus LLM-as-judge rubrics): frontier
+    models exceed 98% schema compliance and naming validity, with normalized overall
+    gpt-5 0.749, o3 0.715 — syntax is solved, task completion is not'
+  sources:
+  - src-agentic-q6-mcp-bench
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q6-02
+  statement: MCPToolBench++ (1,509 QA pairs from a >4,000-server marketplace crawl)
+    separates tool-call success rate (call ran without error regardless of correctness)
+    from Pass@K correctness; after live runs Claude-3.7-Sonnet Pass@1 is 0.620 vs
+    Kimi-K2-Instruct 0.368
+  sources:
+  - src-agentic-q6-mcptoolbench
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q6-03
+  statement: 'Controlled API-vs-GUI comparison (OSWorld-MCP, 158 tools / 7 apps):
+    adding MCP tools lifts o3 from 8.3% to 20.4% task success at 15 steps, but the
+    strongest model''s tool-invocation rate is only 36.3% — agents often never call
+    the tool that would help'
+  sources:
+  - src-agentic-q6-osworld-mcp
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q6-04
+  statement: 'GUI-only baselines are far lower: OSWorld best model 12.24% vs human
+    72.36% (369 tasks); WebArena best GPT-4 agent 14.41% vs human 78.24% end-to-end
+    — agent fitness must be measured per interface, not assumed'
+  sources:
+  - src-agentic-q6-osworld
+  - src-agentic-q6-webarena
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q6-05
+  statement: 'AppWorld (API-only, state-based oracle): 750 tasks over 457 APIs, GPT-4o
+    solves about 49% of normal and about 30% of challenge tasks, and unit tests fail
+    tasks for collateral damage (unexpected state changes) even when the goal state
+    is reached'
+  sources:
+  - src-agentic-q6-appworld
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q6-06
+  statement: Live-API instability corrupts tool benchmarks (pass rates move when APIs
+    go down between runs); StableToolBench's virtual mirror (cache + simulators) with
+    Solvable Pass/Win Rates over still-solvable tasks is the published fix pattern
+    for an executed check
+  sources:
+  - src-agentic-q6-stabletoolbench
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q6-07
+  statement: 'Error messages are a scored agent-ergonomics surface: in 150 widely
+    used MCP servers only 949 of 3,001 error messages (31.6%) name a next step and
+    half of those steps depend on caller context the server cannot see; naming a server
+    tool in the step raises recovery to 84% (expired credentials) / 88% (rate limit)'
+  sources:
+  - src-agentic-q6-error-messages
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q6-08
+  statement: 'Final-state-only oracles miss destructive surplus calls: CAREFUL-Bench
+    re-scores BFCL runs and finds the leader loses 14.0 points to unrequested destructive
+    calls, with 322/734 reference turns acting destructively without confirmation'
+  sources:
+  - src-agentic-q6-careful-bench
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q6-09
+  statement: 'Server evolution degrades agents: MCPEvol-Bench applies 11 mutation
+    operators to 123 MCP servers / 1,272 tools; GPT-5.4 fulfillment falls 7.23 to
+    6.24 (-13.7%) on evolved servers — fitness is per-version, not per-brand'
+  sources:
+  - src-agentic-q6-mcpevol
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q6-10
+  statement: 'MCP security auditing has no published fitness standard and instruments
+    disagree: SCAN-MCP reports 82.67% precision over 10,121 servers while MCPZoo manual
+    validation finds under 50% of scanner alerts are true positives among 64,611 servers
+    — an executed PFCT check must state its instrument and denominators'
+  sources:
+  - src-agentic-q6-agent-smith
+  - src-agentic-q6-mcpzoo
+  - src-agentic-q5-malicious-packages
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q7-01
+  statement: 'Official MCP Registry scale as of 2026-10-21 (secondary synthesis with
+    stated method): 47,879 server names, 47,267 active (latest version counted once),
+    166,511 version records, 66% listing a remote endpoint, with 11,869 names added
+    in September 2026 alone'
+  sources:
+  - src-agentic-q7-digitalapplied
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q7-02
+  statement: 'Coordinator/Q7 sharded enumeration of the official registry API (2026-12-12):
+    48,283 entries / 18,009 unique names across 34 of 36 first-letter shards (excluding
+    the two largest, c and i) — the API exposes no total (metadata.count is page size),
+    so ecosystem size is a measured lower bound, not a published census'
+  sources:
+  - src-agentic-q7-registry-api
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q7-03
+  statement: 'npm downloads of @modelcontextprotocol/sdk: September 2026 sums to 269,930,250
+    from the archived daily series (coordinator-recomputed, exact match to the Q7
+    researcher''s point-endpoint reading); Dec 2024 was 102,851 and Sep 2025 31,258,519
+    in the same measured series'
+  sources:
+  - src-agentic-q7-npm-downloads
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q7-04
+  statement: PyPI mcp package last_month downloads are 375,049,598 at coordinator
+    re-fetch 2026-12-13 (Q7 researcher read 374,265,292 on 2026-12-12); downloads
+    count installs including CI reinstalls, not users
+  sources:
+  - src-agentic-q7-pypi-mcp
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q7-05
+  statement: 'Stale vendor scale claim (Dec 2025): the MCP project itself reported
+    over 97 million monthly SDK downloads and 10,000 active servers — superseded within
+    a year by the measured series in F-AGENTIC-Q7-03/04, so dated vendor counts expire
+    fast'
+  sources:
+  - src-agentic-q7-mcp-aaif-blog
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q7-06
+  statement: 'Platform agent programs are shipping as vendor offerings: Anthropic
+    remote-MCP Integrations launched with 10 services (May 2025), OpenAI''s Apps SDK
+    in preview (Oct 2025, 800M-user reach claim), and Google''s fully-managed remote
+    MCP servers for Google services (Dec 2025)'
+  sources:
+  - src-agentic-q7-anthropic-integrations
+  - src-agentic-q7-openai-apps
+  - src-agentic-q7-google-mcp
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q7-07
+  statement: 'Agent access is becoming metered: Google Workspace MCP tiers launched
+    Nov 2026 price Standard free (5,000 requests/day cap) and Scaled at $0.10-$0.50
+    per 1,000 requests, with billed servers charging from the first successful request
+    from Apr 2027'
+  sources:
+  - src-agentic-q7-google-quota
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q7-08
+  statement: 'Third-party directory counts are method-incomparable: Glama lists 143,151
+    servers (auto-ingestion scale, updated 2026-12-12), PulseMCP 21,439 with submissions
+    paused, and mcp.so states its own counts with no published inclusion/deduplication
+    method — no census exists, only operator figures'
+  sources:
+  - src-agentic-q7-glama
+  - src-agentic-q7-pulsemcp
+  - src-agentic-q7-mcp-so
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q7-09
+  statement: 'Registry-operator contraction is real: Smithery lists 215 servers while
+    shutting its MCP Proxy/managed identity on 2026-10-31, continuing only as a curated
+    directory — aggregator counts can fall as well as rise'
+  sources:
+  - src-agentic-q7-smithery-servers
+  - src-agentic-q7-smithery-future
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q8-01
+  statement: 'MCP timeline 2024-11 to 2025-06 is invention and hardening: open-source
+    launch (2024-11-25), OAuth 2.1 + Streamable HTTP revision (2025-03-26), then elicitation,
+    structured tool output and PRM/resource indicators (2025-06-18)'
+  sources:
+  - src-agentic-q7-anthropic-mcp-news
+  - src-agentic-q8-changelog-2025-03-26
+  - src-agentic-q8-changelog-2025-06-18
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q8-02
+  statement: A2A reaches 1.0 on 2026-03-12 (signed Agent Cards, multiple bindings,
+    version negotiation) after v0.1.0/v0.2.0 (2025-06-09) and v0.3.0 (2025-07-30),
+    and its stewards frame it as complementary to MCP, not a replacement
+  sources:
+  - src-agentic-q8-a2a-release-v010
+  - src-agentic-q8-a2a-changelog
+  - src-agentic-q8-a2a-v10-blog
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q8-03
+  statement: 'Governance consolidation: MCP formalized SEPs/maintainer tiers (2025-07-31),
+    launched the Registry preview (2025-09-08), and was donated to the Linux Foundation
+    Agentic AI Foundation (2025-12-09) which A2A joined in Aug 2026 — both protocols
+    now sit under one foundation'
+  sources:
+  - src-agentic-q8-mcp-governance
+  - src-agentic-q8-registry-preview
+  - src-agentic-q7-mcp-aaif-blog
+  - src-agentic-q8-aaif-a2a
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q8-04
+  statement: 'Convergence is mutual movement, not a winner: MCP''s 2026-07-28 stateless
+    redesign (discover, MRTR, cacheable lists) moves toward the web-friendly shape
+    A2A advertised, while A2A grows MCP-style tooling (official CLI Oct 2026, Agent
+    Skills wrapping)'
+  sources:
+  - src-agentic-q8-mcp-2026-blog
+  - src-agentic-q8-a2a-cli
+  - src-agentic-q8-aaif-a2a
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q8-05
+  statement: 'Discovery trust differs by design: MCP 2026 server/discover identity
+    is self-reported and not verified by the protocol (SHOULD NOT rely on it for security
+    decisions), while A2A discovery uses well-known agent cards/registries with no
+    standard registry API'
+  sources:
+  - src-agentic-q8-discover-2026
+  - src-agentic-q8-a2a-discovery
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q8-06
+  statement: 'Auth convergence: A2A delegates to HTTP-layer OAuth2/OIDC/API keys with
+    credentials never in the JSON-RPC payload, matching MCP''s OAuth 2.1 resource-server
+    model — delegated, scoped, audience-bound authority is the protocol-independent
+    requirement'
+  sources:
+  - src-agentic-q8-a2a-enterprise
+  - src-agentic-q1-authorization
+  strength: reported
+  status: supported
+- id: F-AGENTIC-Q8-07
+  statement: 'Skills are a third, complementary surface: Agent Skills use three-stage
+    progressive disclosure (name+description at startup, SKILL.md on match, bundled
+    resources at execution), and FastMCP converts every OpenAPI endpoint to a tool
+    by default while warning curated servers perform significantly better'
+  sources:
+  - src-agentic-q8-agentskills
+  - src-agentic-q8-fastmcp-openapi
+  strength: reported
+  status: supported

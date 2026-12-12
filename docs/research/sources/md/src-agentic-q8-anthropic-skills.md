@@ -1,0 +1,744 @@
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: {#main-content role="main" style="--reveal-index:0"}
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: {.container .BlogPostDetail-module-scss-module__oel_OW__bodyWrap}
+::::::: {.header .grid-12 .DetailHero-module-scss-module__VKMbIq__hero}
+:::::: DetailHero-module-scss-module__VKMbIq__content
+::::: {.DetailHero-module-scss-module__VKMbIq__illustrationTile style="--tile-bg:var(--theme-brand-peach)" aria-hidden="true"}
+:::: {.Illustration-module-scss-module__pBGuRG__base .Illustration-module-scss-module__pBGuRG__illustration .Illustration-module-scss-module__pBGuRG__size-small .Illustration-module-scss-module__pBGuRG__accent-white role="img" aria-label="A decorative paper lamp illustration in warm cream and dark tones, featuring a cylindrical shade with geometric patterns and a sturdy base structure."}
+::: {aria-hidden="true"}
+![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwMCIgaGVpZ2h0PSIxMDAwIiB2aWV3Ym94PSIwIDAgMTAwMCAxMDAwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNOTQ1Ljk0MiA4MTguOTczQzkzOS45MTMgODE3LjMzIDkzMy4yOTIgODE4LjY2NiA5MjcuMjk0IDgxOC41MTNDOTE4LjM5MiA4MTguMjgyIDkwOS4yOSA4MTYuNzYyIDkwMC40MTIgODE2Ljk4NEM4NzcuNTcgODE3LjU2IDg1NC42MiA4MjEuNDc3IDgzMS43NzggODIyLjM5MUM4MTEuMDAyIDgyMy4yMjEgNzg2LjYwOSA4MTguNzI4IDc2NS4yMTkgODE4LjQ1MUM3MzAuNjcyIDgxOC4wMDYgNjk1LjkwMiA4MjEuMDc4IDY2MS4yNTYgODIxLjMwOEM2MDYuOTQ3IDgyMS42NjkgNTUzLjQyOSA4MTguMDA2IDQ5OS4xNSA4MTcuOTUyQzQ5Ni4wODYgODE3Ljk1MiA0OTEuNzc3IDgxOC45MTIgNDg4LjY3NCA4MTguOTEyQzQ4My4wNDQgODE4LjkxMiA0NzYuNTU0IDgxNy4xOTIgNDcwLjY0OCA4MTcuOTA2QzQ2Ni4xMTYgODA3LjM4NCA0NjQuMzgxIDc5NS45MDEgNDYwLjk4NiA3ODUuMDU2QzQ1Ny40MTQgNzczLjY0MyA0NTMuMTEzIDc2Mi4xNjggNDQ5LjQ3MyA3NTAuODMyQzQzOS43NTcgNzIwLjU5NCA0MzAuMzEgNjk0Ljk3MSA0MTguMjgyIDY2NS42NzhDMzkzLjQyOCA2MDUuMTE3IDM4MC40MDIgNTQzLjEzNSAzNTguNTgxIDQ4MS43NkMzNTcuOTgyIDQ4MC4wODYgMzU2Ljk3NiA0NzguMzI3IDM1Ni4yODUgNDc2LjY2QzM2My42ODkgNDcxLjk2NyAzNzEuODUzIDQ2OC41NDIgMzc5LjM0MiA0NjMuOTk1QzM4OS42NzIgNDU3LjcyOCAzOTkuNTAzIDQ1MS4wNDYgNDA5Ljg3MiA0NDQuODA5QzQzOC4zNDMgNDI3LjY4OSA0NjYuMDU1IDQwOS40MzIgNDk0LjUxMSAzOTIuMjJDNTE0LjE1IDM4MC4zNDYgNTM1LjEyNiAzNjkuMzI1IDU1NC43OCAzNTcuNTJDNTY5LjM1OCAzNDguNzY0IDU4My44MjggMzQzLjE5NiA1OTkuMDA1IDMzNi4wNkM2MDAuMzMzIDMzNS40MzggNjA2LjQ5MyAzMzIuNDk3IDYwNy4zMTUgMzMyLjk3M0M2MDkuODU3IDMzNy4wNTEgNjEzLjY0NCAzNDAuNTY5IDYxNi40ODYgMzQ0LjIxN0M2MzUuMTM0IDM2OC4wOTYgNjQ5LjA1MSAzOTQuOTI0IDY2Ni4yOTQgNDE5LjcwMUM3MDYuNTc4IDQ3Ny41ODIgNzQ2LjI1NiA1MzYuMjA3IDc4Ny42MTUgNTkzLjIyQzc5Ni40NDggNjA1LjM5MyA4MDYuMjY0IDYxNy4yNTIgODE0LjAyOSA2MjkuOTI1QzgyOC44MjEgNjU0LjA3MyA4NDUuMDg5IDY3Ny43NjcgODYwLjcwMyA3MDEuNkM4ODQuMTA2IDczNy4zMDcgOTEwLjkwMyA3NzQuODk1IDkzNy4yNyA4MDguNDk3Qzk0MC4wMTIgODExLjk4NCA5NDIuOTIzIDgxNS4yNDEgOTQ1LjkzNCA4MTguNDc0VjgxOC45NzNIOTQ1Ljk0MloiIGZpbGw9IiNGQUY5RjUiIC8+CjxwYXRoIGQ9Ik01MC45NjgyIDgwNi41NDdDNTMuNzk0NyA3NzMuOTEyIDcyLjk5NiA3NDIuNDA3IDEwMC41MjMgNzI1LjA3MkMxMTEuMjA3IDcxOC4zNDQgMTM4LjAzNSA3MTAuNDE3IDE1MC43MzEgNzA5LjE0MkMxNTguMDUgNzA4LjQwNSAxNjUuNTM5IDcwOS4zOTYgMTcyLjc5NyA3MDcuNTgzQzE3Mi42MiA3MDEuODUzIDE3MS42NTIgNjk2LjAzOSAxNzEuMzYxIDY5MC4zNjNDMTY5LjE4NyA2NDcuNjE0IDE2Ni4yOTkgNjA0Ljk1NiAxNjguODM0IDU2Mi4xNDVDMTY5Ljg3OCA1NDQuNTE4IDE3MS43MTQgNTI2LjcwNyAxNzMuNzM0IDUwOS4zNTZDMTc2LjY5OSA0ODMuODY1IDE4Mi4zMDUgNDYyLjk0MyAxODcuMjUyIDQzOC4zNDJDMTk0LjI5NSA0MDMuMzI3IDIwMy42NTcgMzgyLjM4MiAyMjUuMzQ3IDM1NC4xMzNDMjUwLjQyNCAzMjEuNDYgMjgwLjU0NyAzMDYuMTYgMzIwLjI5NCAyOTcuMzU5QzMyMy43NjUgMjk2LjU5IDMzNC43NTYgMjk1LjUwNyAzMzYuNjMgMjk0LjMzMkMzMzYuOTk5IDI5NC4xMDIgMzQwLjA0IDI5MS4wNjEgMzQwLjEyNSAyOTAuODNDMzQwLjMwMSAyOTAuMzg1IDMzOS40NjQgMjgyLjI4MiAzMzkuMjQ5IDI4MS4yNjhDMzM4LjU1OCAyNzguMDM0IDMzNi4xNTQgMjc0LjE3OSAzMzUuMzQgMjcwLjcxNUMzMzMuODQyIDI2NC4zNDggMzMyLjA2IDI0Ny4yNTEgMzMyLjQwNiAyNDAuODQ1QzMzMi44MDUgMjMzLjQ4IDMzNS4yMjUgMjIzLjUzMyAzMzkuMTM0IDIxNy4yODFDMzQ3LjA1MyAyMDQuNjI0IDM1Ny40MTQgMTkxLjkxMyAzNzEuMDcgMTg1LjA2MUMzNzkuNzMzIDE4MC43MTQgMzg2LjAyMyAxNzkuMDYzIDM5NS43MzIgMTgwLjUxNUM0MTAuOTkzIDE4Mi44MDMgNDE1LjQ4NiAxODQuODE2IDQyNS45OTMgMTk0Ljg1NEM0MzYuOTYxIDIwNS4zMjMgNDQ0LjY1NyAyMTQuOTYyIDQ1MC44NTUgMjI5LjY5M0M0NTEuNjM4IDIzMS41NTIgNDUyLjMyMiAyMzMuNTcyIDQ1Mi4yMyAyMzUuNjUzQzQ1Ni41IDIzNS43ODQgNDYwLjc3MSAyMzcuMDEzIDQ2NC45ODcgMjM3LjQyQzQ3NS44NTUgMjM4LjQ3MiA0ODYuNyAyMzguODc5IDQ5Ny42NjggMjQwLjE3N0M1MDcuNTk5IDI0MS4zNiA1MTcuMjY4IDI0MS41MTMgNTI2LjkyMyAyNDQuNjQ3QzU0OC41NDMgMjUxLjY2NyA1NTIuMzk5IDI1OS40MDkgNTY2LjMzMiAyNzUuNDQ2QzU3Ny44MjIgMjg4LjY2NCA1OTYuMzcgMzA3LjY2NiA2MDMuNTIxIDMyMy42OEM2MDQuOTggMzI2Ljk1MiA2MDYuOTMxIDMzMy40OTUgNjA0LjgxMSAzMzYuNzM3QzYwNC4wMzUgMzM3LjkxOSA2MDIuOTc1IDMzNy43MjcgNjAyLjU0NSAzMzguMjQyQzU5Mi4zMDcgMzUwLjUzOCA1NzkuMjg5IDM1Mi40MjggNTY1LjI2NCAzNTcuODg5QzU1NC4zNTggMzYyLjEzNiA1MzkuMjIgMzcxLjEzIDUyOC44NTEgMzc3LjE2N0M1MjMuOTUxIDM4MC4wMjQgNTE4LjI4MiAzODQuOTg2IDUxMy4zMzYgMzg3LjUxM0M1MDQuNTI2IDM5Mi4wMjEgNDk3LjU1MiAzOTUuMTM5IDQ4OC42OTcgNDAwLjE2MkM0NTkuODU2IDQxNi41MjIgNDMwLjkyNCA0MzIuODUxIDQwMS44OTkgNDQ4LjEyQzM5MS42MyA0NTMuNTE5IDM3Ny42NTIgNDU5Ljg3OCAzNjcuODc0IDQ2Ni4wNjFDMzYxLjc2MSA0NjkuOTI1IDM1NS43NzggNDc3Ljc4MiAzNDguMDI4IDQ3Ny44NzRDMzQ2LjYxNSA0NzcuODg5IDM0Ni44NjEgNDc2Ljc1MyAzNDUuMzYzIDQ3Ni41MjJDMzQ0LjM3MiA0NzYuMzY5IDM0My4zNzQgNDc2Ljg4MyAzNDIuOTQzIDQ3Ni43MzdDMzQyLjI2OCA0NzYuNTA3IDMzMy40MzUgNDY3LjE4MyAzMzMuMTM1IDQ2Ni4zNjhDMzMyLjg5IDQ2NS43MDggMzMzLjM5NyA0NjMuNzcyIDMzMy4wODIgNDYyLjMzNkMzMzIuMTgzIDQ1OC4yNDMgMzI3Ljc0NCA0NTAuMDQ3IDMyNi40NjEgNDQ1LjYyM0MzMjUuNTMyIDQ0Mi4zOTggMzI2LjMxNSA0MzUuNjkyIDMyNS43MjQgNDMxLjg5OEMzMjMuODI3IDQxOS43MzIgMzE1LjE4NiA0MTAuNTIzIDMxMS4xNTQgMzk5Ljg1NUMzMDIuNjY3IDM3Ny4zOSAzMTMuNjE5IDM0Ny44MiAzMjUuNjI0IDMyOC44MUMzMjYuOTUzIDMyNi43MTMgMzMzLjk4IDMyMC4yMDggMzI4LjQ0MyAzMTguNDAzQzMyNi4zNjEgMzE3LjcyNyAzMTkuNTQxIDMyMC44MyAzMTcuMDE0IDMyMS40NTJDMjc2LjkzNyAzMzEuMjk5IDI1Ny44NDMgMzQyLjMyOCAyMzMuNzM0IDM3NS45MDdDMTk5LjI3MiA0MjMuOTExIDE5MS4wNTMgNDg5Ljg5NCAxOTEuMjA3IDU0Ny42NzVDMTkxLjIzOCA1NTguNjE5IDE5MS41OTkgNTY5LjgxOCAxOTEuOTM3IDU4MC41MDFDMTkyLjQyMSA1OTUuNzg1IDE5MS43OTggNjEwLjk4NSAxOTIuMTU5IDYyNi4yNzdDMTkyLjY2NiA2NDcuNTkxIDE5Ni4xNjkgNjcwLjQ0IDE5NS4xOTMgNjkxLjQxNkMxOTQuOTcgNjk2LjE4NSAxOTMuOTExIDcwMS4wNDcgMTkzLjc5NSA3MDUuODQ3QzE5NC4xOTUgNzA3LjgyOSAyMTEuMTYxIDcwNi4wNTUgMjEzLjc4IDcwNi4wNDdDMjQwLjIwOSA3MDUuOTc4IDI3Ni4yOTIgNzA1LjE0OCAyOTkuOTAyIDcxNy40M0MzMjAuOTA4IDcyOC4zNTEgMzQwLjM2MyA3NDQuNjM0IDM0Ny4xODMgNzY4LjEwNkMzNTAuMzE3IDc3OC44OTcgMzUwLjA0IDc5MS40ODUgMzUyLjkxMyA4MDIuMTYxQzM1My45MDQgODA1Ljg0OCAzNTYuMDc3IDgwOC4wODMgMzU2LjE4NSA4MTIuNzc2QzM1Ni4yNTQgODE1LjY3OSAzNTQuNzE4IDgyNC4wNTEgMzUyLjgzNiA4MjYuMTI0QzM1Mi4yMjkgODI2Ljc5MyAzNTEuMTg1IDgyNi4xNDggMzUwLjQwMSA4MjYuNTM5QzM0OS44NzEgODI2LjgwOCAzNDkuMjcyIDgyOC43MjEgMzQ3LjAzIDgyOC44ODJDMzQ2LjEzMSA4MjguOTUxIDM0NS4yMjUgODI4LjMxMyAzNDQuMTUgODI4LjQ0NEMzNDEuNDYxIDgyOC43NTkgMzM4LjA3NCA4MzAuMzE4IDMzNi4wOTIgODMwLjQxOEMzMDMuMjg5IDgzMi4wNjIgMjY4LjE4OSA4MzAuNzE3IDIzNS4xODYgODI5Ljg1N0MyMDkuODU1IDgyOS4xOTcgMTgyLjQ3NCA4MjUuMDggMTU3LjYyIDgyNy45MTRDMTUxLjQ1MyA4MjguNjIxIDE0NC44MzIgODMwLjY5NCAxMzguNzM0IDgzMS4xMzJDMTMzLjMxMSA4MzEuNTI0IDEyNy43OTcgODMwLjQ1NiAxMjIuMzk3IDgzMC41ODdDMTAxLjk1MiA4MzEuMDg2IDgxLjI4MzQgODMxLjQ5MyA2MS4wOTEzIDgzMC43NEM1NS4zMTU2IDgzMC41MjUgNTEuNjgyNSA4MjkuMTc0IDUwLjk2MDYgODIyLjkzN0M1MC41MDc0IDgxOS4wMTIgNTAuNjE0OSA4MTAuNTQ4IDUwLjk2MDYgODA2LjUyNEw1MC45NjgyIDgwNi41NDdaTTM5OC44MjcgMTk2LjU5QzM5MC45MjQgMTk0LjE0IDM4Ny4xMzcgMTkyLjc1NyAzNzkuMTM0IDE5Ni4xMjlDMzYyLjgzNiAyMDMuMDAzIDM0OC40NSAyMjQuOTM5IDM1MC40NDcgMjQyLjczNUMzNTIuNDgzIDI2MC43ODQgMzYwLjQwMiAyNzIuMjUxIDM2Ni4wMzkgMjg4LjI5NUMzNjguMjg5IDI5NC43MDEgMzY3Ljk3NCAyOTcuNzczIDM2NS4xNDggMzAzLjg3OUMzNjAuMjcxIDMxNC40MTcgMzUyLjM2IDMyNi4wNTMgMzQ3LjM2OCAzMzYuNTI5QzMzMS4xNTQgMzcwLjU2OSAzMjUuNjYzIDM5OC45MjYgMzQwLjc3IDQzNS40MTZDMzQyLjkyOCA0NDAuNjIzIDM0Ni4wMDggNDQ1LjI5MyAzNDguMDk3IDQ1MC41MzlDMzQ5Ljk1NiA0NDkuNjk0IDM1MS45NTMgNDQ5Ljg3MSAzNTMuODUgNDQ5LjM0MUMzNjUuODMyIDQ0Ni4wMDcgMzcyLjA3NiA0NDAuMzAxIDM4Mi4yNzUgNDM0LjAxQzQxMi4xMTQgNDE1LjYwOCA0NDYuNjc3IDM5OS4zNTYgNDc2LjYgMzg0LjE1NkM0OTEuMzE2IDM3Ni42ODMgNTA1LjY0OCAzNzAuMjA4IDUxOS41MDQgMzYxLjQzN0M1MjMuODA1IDM1OC43MTEgNTI4LjMwNSAzNTQuOTE2IDUzMi44MjkgMzUyLjMzNkM1NDcuMzkxIDM0NC4wMzMgNTYyLjc1MyAzNDEuMDY4IDU3NS44MzMgMzI5LjcwOUM1NzYuMjQgMzI5LjM1NiA1NzYuOTkyIDMyOS4zNCA1NzcuNDg0IDMyOS4wODdDNTc1LjA0OSAzMTguMzggNTY4Ljc5NyAzMDkuMDI1IDU2My45MzUgMjk5LjMxN0M1NjIuMDQ2IDI5NS41NDYgNTYwLjQ3OSAyOTAuMTA4IDU1OC4zOSAyODYuMzY4QzU1My42NjcgMjc3LjkwNCA1MzIuODI5IDI2NS4xNDYgNTIzLjU5IDI2MS45OTdDNTA3LjgzNyAyNTYuNjI5IDQ5My4zOTggMjYxLjMzNyA0NzcuODM3IDI2MC4yNTRDNDc0LjgzNCAyNjAuMDQ2IDQ3Mi4wMTUgMjYwLjAxNiA0NjguOTQzIDI1OS44NDdDNDYyLjI5MSAyNTkuNDg2IDQ1MC4zMDkgMjU3LjMyIDQ0NC42OCAyNTQuMDI1QzQ0MC4wNzEgMjUxLjMyOSA0MzguOTczIDI0NS4yMzEgNDM2LjY5MiAyNDIuNzI3QzQyNy45MjkgMjMzLjEzNCA0MjguMTIxIDIyOS41NjMgNDIyLjU3NSAyMTguODFDNDIwLjgzMiAyMTUuNDMgNDExLjE0NyAyMDEuOTg5IDQwOC40NjYgMjAwLjFDNDA3LjY5OCAxOTkuNTYyIDM5OS45ODcgMTk2Ljk0MyAzOTguODI3IDE5Ni41ODJWMTk2LjU5Wk03MC44NjA5IDgxNS4wMDNDNzUuNTc2OCA4MTQuNTM1IDgwLjI3NzIgODE0LjAyOCA4NS4wMjM4IDgxMy45NjZDOTYuNDA2MyA4MTMuODI4IDExMC41IDgxMy45NjYgMTIxLjg0NCA4MTQuNDg5QzEyNy4zNTkgODE0Ljc0MiAxMzMuNjExIDgxNi41MTYgMTM5LjE4NyA4MTYuNDg1QzE0Ny40NTEgODE2LjQ0NyAxNTcuNDI4IDgxNC4yOTYgMTY2LjEwNyA4MTQuMDA1QzE4NS40MDggODEzLjM1MiAyMDIuMDk4IDgxNi41ODUgMjIxLjcwNiA4MTQuNDQyQzI0MC42MDEgODEyLjM3NiAyNTcuOTA1IDgwOS43ODggMjc2Ljk0NSA4MTAuMDExQzI5MC43ODUgODEwLjE3MiAzMDUuMDA5IDgxMi43MzcgMzE4LjQ1OCA4MTAuODFDMzIwLjgwOCA4MTAuNDcyIDMyMi40MjEgODA5LjUxOSAzMjQuMzM0IDgwOS4xODFDMzI3LjcxMyA4MDguNTgyIDMzMC45MTYgODA4Ljc4MiAzMzQuMTggODA4LjA3NUMzMzMuMTEzIDgwMy42MjggMzM0Ljg3OSA3OTkuMDk3IDMzNC44NzkgNzk0Ljg3MkMzMzQuODc5IDc3Ni40MjQgMzI1LjUwMSA3NTkuMjY1IDMxMi41MzYgNzQ2LjYwOEMyODkuMTM0IDcyMy43NjYgMjU5Ljg2MyA3MjMuNDA1IDIyOS4yNjQgNzIzLjAxM0MyMDMuNjAzIDcyMi42OTEgMTc1LjgxNSA3MjEuNzQ2IDE1MC4xNzggNzIzLjUyQzEzNy4zMzYgNzI0LjQwMyAxMTQuMDY0IDczMi4xNTMgMTAzLjk0MSA3MzkuOTM0QzgyLjQ2NjMgNzU2LjQzOSA3OC41NjQ0IDc3Ni44NjkgNzMuMDgwNSA4MDIuMDYxQzcyLjE1MTIgODA2LjMyNCA3MS41OTA2IDgxMC43MSA3MC44Njg2IDgxNS4wMTFMNzAuODYwOSA4MTUuMDAzWiIgZmlsbD0iIzE0MTQxMyIgLz4KPHBhdGggZD0iTTk0MC40MTIgODMxLjA3OEM5MzkuNDQ0IDgzMC45OTMgOTM4LjM2OSA4MzEuMjAxIDkzNy40MzIgODMxLjA3OEM5MzEuMTcyIDgzMC4yNDggOTI2LjI4IDgyOC41MDUgOTE5LjI5MSA4MjkuMDg5Qzg3OS44NzQgODMyLjM5MSA4NDAuMDQzIDgyNi42MTUgODAwLjU1IDgyNi4wNTVDNzY3LjY0NiA4MjUuNTk0IDczNC4wMTMgODMxLjU1NCA3MDEuMTU2IDgzMC4wODdDNjk1LjQ4OCA4MjkuODM0IDY5MS42OTMgODI4LjA0NCA2ODYuNDQ4IDgyNy40M0M2ODIuNDc3IDgyNi45NjEgNjc3Ljg4NCA4MjcuMjk5IDY3My44NTkgODI3LjA5MkM2NzEuOTAxIDgyNi45OTIgNjY5LjI0MyA4MjYuMDI0IDY2Ny4zODUgODI2LjA2MkM2NjQuODgxIDgyNi4xMTYgNjYzLjA5MSA4MjguMzkgNjYxLjA1NiA4MjguMDIxQzY1OC40MjEgODI3LjUzNyA2NTQuMjM2IDgyMi42NTIgNjUzLjQ4MyA4MjAuMTQxQzY1Mi4wNDcgODE1LjM3MSA2NTMuNDk4IDgxMy45MjcgNjUzLjU5OCA4MDkuOTQxQzY1NC4xMiA3ODguMTQ0IDY1Mi44NjEgNzY2LjMxNiA2NTMuNzQ0IDc0NC4zNDJDNjU1LjExOSA3MTAuMjA5IDY1My4xMzcgNjc2LjExNSA2NTQuMjQzIDY0MS45MzdDNjU1LjEyNiA2MTQuNzQ4IDY1Ni4wMTcgNTg3LjUyOCA2NTYuNTg2IDU2MC4zODVDNjU3LjAzMSA1MzkuMTcyIDY1OS4zMiA1MTcuOTUgNjU5LjcxMiA0OTYuODE0QzY1OS45NzMgNDgyLjQxMyA2NTYuOTAxIDQ2OC4yMzQgNjU2LjUyNCA0NTMuOTQ5QzY1Ni4yMjUgNDQyLjUzNSA2NTUuMzY1IDQyMS41NjggNjU4LjQ2IDQxMS4wMzhDNjU5LjE1OSA0MDguNjY0IDY2MC40NDEgNDA1Ljg5MiA2NjIuOTA3IDQwNS4wNDdDNjcxLjA0MSA0MDIuMjQzIDY3Ny44MyA0MDAuMTMxIDY4Ni43OTMgMzk5LjYxN0M3MDAuMTExIDM5OC44NDkgNzEzLjU5MSA0MDAuMDI0IDcyNi41NjMgMzk4LjY0OUM3NDUuMDgxIDM5Ni42ODMgNzYzLjk3NSAzOTguNjQ5IDc4Mi42MzEgMzk4LjA2NUM3ODguNDQ1IDM5Ny44ODEgNzkzLjA2MSAzOTYuNzgyIDc5OS41NTkgMzk3LjEyOEM4MjUuOTE4IDM5OC41MjYgODUyLjM3OCA0MDAuNDY5IDg3OC43MzcgNDAwLjgwN0M4ODUuNTY1IDQwMC44OTEgODkyLjg4NSAzOTkuOTU0IDg5OS40MjkgNDAwLjEwOEM5MTAuNDUgNDAwLjM2OSA5MjEuMDcyIDQwMy41MTEgOTMyLjcwOCA0MDMuMDhDOTM1LjcxOSA0MDIuOTczIDk0MC44MDQgNDAxLjU2NyA5NDMuNjYxIDQwMS44MTNDOTQ0LjA2IDQwMS44NTIgOTUwLjI2NiA0MDQuOTU0IDk1MC44NDIgNDA1LjMzOUM5NTEuODAyIDQwNS45NzYgOTUyLjczMiA0MDcuNDY2IDk1My4xIDQwOC41NDlDOTUzLjk3NiA0MTEuMTYgOTU0LjcwNSA0MjAuMDcgOTU0Ljg1MSA0MjMuMjAzQzk1NS43NTggNDQyLjQzNSA5NTIuMjYzIDQ2MC4wMDEgOTUxLjMzNCA0NzguODhDOTQ5LjUwNiA1MTYuMTUzIDk1MS4wMTkgNTU0LjQwMiA5NTAuOTAzIDU5MS43OTlDOTUwLjc5NiA2MjguODY1IDk1MC4xNDMgNjY2LjM0NiA5NTAuODM0IDcwMy42MTJDOTUxLjIxOCA3MjQuNTQxIDk1Mi4yMzIgNzQ1LjI0OCA5NTEuMzI2IDc2Ni4yNDdDOTUwLjg3MyA3NzYuNzc3IDk0OC45NTMgNzg4LjE0NCA5NDguOTc2IDc5OC41MzZDOTQ4Ljk5MSA4MDUuNDk0IDk1MS4yMjYgODEyLjk2NyA5NDkuMTQ1IDgxOS42OEM5NDguODYgODIwLjU4NiA5NDcuNTA5IDgyMS41NTQgOTQ3LjUwOSA4MjEuODg0Qzk0Ny41MDkgODIyLjIxNSA5NDguNDMxIDgyMi42NjggOTQ4LjMxNSA4MjMuNzU4Qzk0OC4xMjMgODI1LjU3OSA5NDQuOTc0IDgyOC45NTggOTQzLjM4NCA4MjkuODI2Qzk0Mi40NyA4MzAuMzI1IDk0MC44NzMgODI5LjcxOCA5NDAuNDI4IDgzMS4wOTNMOTQwLjQxMiA4MzEuMDc4Wk05MzEuODYzIDgxMS42QzkzMy4yMzEgODA4LjgwNCA5MzIuNTU1IDgwNi4xMjQgOTMyLjY5MyA4MDMuNDc0QzkzNS4xNTggNzU2LjM2OSA5MzQuNTU5IDcwOC40NTggOTM0LjM2NyA2NjAuODkzQzkzNC4xOTggNjE5LjQ0MSA5MzYuOTQ4IDU3Ny42ODIgOTM3LjM4NiA1MzYuMDM4QzkzNy43NTQgNTAxLjYyOSA5MzQuNTIxIDQ2My42NDEgOTM4Ljg2OCA0MzAuMTE2QzkzOS4wNiA0MjguNjY0IDk0MC40NTggNDIxLjMzNyA5NDAuMTg5IDQyMC45NjhDOTM5LjY0NCA0MjAuMjE2IDkyOS43NjcgNDIxLjY5IDkyNy43MzEgNDIxLjY5QzkxNy43MDEgNDIxLjY5IDkwNy40MzkgNDE5LjQzMiA4OTcuNDM5IDQxOC45NzFDODkyLjE2MyA0MTguNzMzIDg4Ni43NDggNDE5LjQwOSA4ODEuNTE4IDQxOS4yMDJDODU1LjI4MSA0MTguMTY1IDgzMC4wMzUgNDE0LjA3MSA4MDMuNTMgNDEzLjk5NEM3OTEuNDQ4IDQxMy45NjQgNzgwLjU4IDQxNS4zNTQgNzY4LjcyOSA0MTYuMjZDNzQzLjUxNCA0MTguMTggNzE5LjUxMiA0MTkuMjcxIDY5NC4xNTkgNDE4LjAwNEM2ODcuNjg0IDQxNy42ODEgNjgwLjk5NCA0MTguNjAzIDY3NC41ODEgNDE3LjUwNEM2NzQuMjA1IDQxOS43OTMgNjc1LjA1NyA0MjEuOTkgNjc1LjEyNiA0MjQuMjFDNjc1Ljg3OSA0NDcuOTczIDY3NC4zNDMgNDY3LjY2NiA2NzIuMDg1IDQ5MS4zMDdDNjY4Ljc0NCA1MjYuMzMgNjY3LjUxNSA1NjMuODAzIDY2Ni4xMjUgNTk5LjE4QzY2NS41ODcgNjEyLjkyOCA2NjcuMDAxIDYyMy40ODkgNjY3LjYxNSA2MzYuOTY4QzY2OC42NDQgNjU5Ljc5NCA2NzAuMjAzIDY4Mi4yOTggNjcxLjU5NCA3MDUuMDcxQzY3My4xNTMgNzMwLjU3OCA2NjkuNjgxIDc1My4wOTcgNjY4LjkwNSA3NzguMTM2QzY2OC42MDYgNzg3Ljc3NSA2NjkuMjM1IDc5Ny41NDUgNjcwLjE2NSA4MDcuMTYxQzY3MiA4MDcuMDE1IDY3NC4wMjEgODA3LjI2OCA2NzUuNzg3IDgwNy4yMTVDNjgwLjcxOCA4MDcuMDc2IDY4Ny42MjMgODA1LjQ2MyA2OTIuMiA4MDUuNzAxQzcyNC41MiA4MDcuMzgzIDc1Ny4wODUgODEwLjc5NCA3ODkuNjA1IDgxMS4yNDdDNzkzLjU5MSA4MTEuMzAxIDc5OS4yOSA4MDkuODEgODAzLjA5MiA4MTAuMzcxQzgwOS42ODIgODExLjM0NyA4MTEuMTc5IDgxMi4xMzggODE4LjQwNyA4MTIuMjNDODUyLjI3IDgxMi42NTIgODg4Ljc4NCA4MTQuNjg4IDkyMi4yNzEgODEyLjU5MUM5MjMuNzE1IDgxMi40OTkgOTMxLjM4NyA4MTIuMDMgOTMxLjg2MyA4MTEuNjA4VjgxMS42WiIgZmlsbD0iIzE0MTQxMyIgLz4KPHBhdGggZD0iTTg2MS4xMjYgNzI1LjkwOEM4NjIuNTMyIDcyNC4zMTkgODcwLjEzNSA3MTQuMDI3IDg3MS4wOTUgNzE0LjI2NUM4NzEuODcxIDcxNC40NTcgODc4LjM4NCA3MjYuMTc3IDg4MC41NSA3MjcuMjE0TDg4MC41NjUgNzI4LjY3M0M4NzMuMjM4IDczNC4wNDIgODY3LjU3IDc0My4wODIgODYwLjM3MyA3NDguMjY3Qzg1Ny4wMzIgNzUwLjY3MSA4NDUuOTE4IDc1Ny43NzUgODQyLjQ3OCA3NTkuMjA0QzgyNC41MDUgNzY2LjY3NyA4MDMuOTUyIDc0OS40NTcgODA5LjIzNiA3MzAuMTc5QzgwNi40NDggNzMyLjYzNyA4MDQuNzgyIDczNi4wNzcgODAyLjMwMSA3MzguODg4Qzc5Ni40MDIgNzQ1LjU2MyA3NzYuMjE4IDc2MC4wNDggNzY3LjcxNSA3NjAuOTU1Qzc2My40NDUgNzYxLjQwOCA3NTguNDIyIDc1OS4yNDkgNzU0LjkzNSA3NTYuOTIyQzc0Ny40NDYgNzUxLjkzIDc0OS4yODIgNzQ0Ljk0OCA3NDguNjIyIDczNy4xMzdDNzQyLjcxNSA3NDQuMDczIDczMC43MTggNzU1Ljk3OCA3MjEuNDI1IDc1Ny4zOTlDNzE0LjkxMiA3NTguMzg5IDcwMC44MDMgNzU0LjEwNCA2OTguOTc1IDc0Ni43OTlDNjk3LjAwMSA3MzguOTE5IDcwMi45MTUgNzE4LjY3MyA3MDYuMjk0IDcxMC45NDdDNzA4LjQ0NSA3MDYuMDMxIDcxNy45NTMgNjg5LjQ2NCA3MjEuNDc5IDY4Ni4xMTZDNzI0LjUwNSA2ODMuMjM1IDcyNy41NTQgNjg0LjEwMyA3MzEuMTg3IDY4NS43MzJDNzM4LjcxNCA2ODkuMTExIDczNi4xNjQgNjk4LjI0MyA3MzMuMzE0IDcwNC4xNjVDNzMyLjAwOSA3MDYuODc2IDczMC4yMTIgNzA4Ljg1IDcyOC45OSA3MTEuMjc3QzcyNy4zMDggNzE0LjYxOCA3MTcuNzY5IDczNy4zNjggNzE5LjMxMyA3MzkuMTE5QzcyMi45NDYgNzM3LjI5OSA3MjYuOTM5IDczNS42ODYgNzMwLjM4OCA3MzMuNTU4QzczNy4zODUgNzI5LjI0MiA3NDguMTE1IDcxNy41ODMgNzUzLjU3NiA3MTEuMDIzQzc1Ny42MzEgNzA2LjE0NiA3NjUuNTczIDY4Ny45MiA3NzEuNzQ4IDY4Ny40NDRDNzczLjAzIDY4Ny4zNDQgNzgwLjg2NCA2OTAuMzE3IDc4MS40NzEgNjkxLjFDNzgyLjE2MiA2OTEuOTc2IDc4MS42OTQgNjkzLjE4MiA3ODIuMDMyIDY5NC4wMjdDNzgyLjI5MyA2OTQuNjk1IDc4My4wMyA2OTUuMDU2IDc4My4xNjEgNjk1LjYyNEM3ODQuMzU5IDcwMS4xMTYgNzc2Ljg4NiA3MTMuNDg5IDc3NC44NzQgNzE5LjQwM0M3NzIuODYxIDcyNS4zMTcgNzcyLjI2MiA3MzEuODg0IDc3Mi40NzcgNzM4LjEyOEM3ODIuMjMxIDczNS4wMDIgNzkyLjQ0NyA3MjkuNDggNzk5LjYyIDcyMi4wNDVDODA2LjI0OSA3MTUuMTc5IDgxNS4yOTYgNzA1LjU2MyA4MjEuNDE4IDY5OC4zNjZDODI0LjU5IDY5NC42MzMgODMwLjM5NiA2ODMuNjEyIDgzNS4zNjYgNjgyLjk1MUM4MzYuNzI1IDY4Mi43NjcgODQyLjMzOSA2ODUuNTg2IDg0My4wNTQgNjg2LjY1M0M4NDMuNjk5IDY4Ny42MTMgODQ0LjE5OCA2OTEuMzU0IDg0NC4yMjkgNjkyLjY0NEM4NDQuNjIxIDcwNi42MjMgODMzLjIxNSA3MjEuNzQ2IDgzMy41NTMgNzM2LjkyMkM4MzMuNjE0IDczOS42NDEgODM1LjA4MSA3NDIuMDg0IDgzNy45NjIgNzQxLjI3N0M4NDUuMzQzIDczOS4yMTkgODU2LjA4OCA3MzEuNjE1IDg2MS4xMTggNzI1LjkwOEg4NjEuMTI2WiIgZmlsbD0iIzE0MTQxMyIgLz4KPHBhdGggZD0iTTc5Mi41MjMgNjIyLjk2NkM3ODcuNzA4IDYyNi41MTUgNzg0LjgxMiA2MjkuNjg3IDc3OC4wNjkgNjMwLjYyNEM3NjkuNDU5IDYzMS44MjIgNzU2LjEwMiA2MjcuMTM3IDc1Mi40MTYgNjE4Ljc1Qzc1MC4wMjcgNjEzLjMyIDc1MC45ODcgNjA5LjA0OSA3NTAuODY0IDYwMy40MTJDNzQzLjA1MyA2MTAuNTE2IDcyOC41ODMgNjI4LjYwNCA3MTguMDM4IDYzMC4yMTdDNzA4LjIyMiA2MzEuNzIyIDcwMC42NTYgNjI1Ljk5MiA2OTkuOTExIDYxNi4xMDhDNjk4Ljg2NyA2MDIuMjc1IDcwNS40NzIgNTgwLjU3NyA3MTQuMzQzIDU2OS44NjNDNzE4LjAyMiA1NjUuNDE2IDcxOC40NTIgNTYzLjQ4MSA3MjQuODk2IDU2NS4yN0M3MjguMDA3IDU2Ni4xMyA3MzAuMzI3IDU2OC4zMDQgNzMxLjExOCA1NzEuNDc2QzczMi4zNDcgNTc2LjQwNyA3MjguMDM4IDU4MC42MjQgNzI2LjQxNyA1ODQuNDI1QzcyNC40ODIgNTg4Ljk4OCA3MTguODM2IDYwNS40MDkgNzE5LjMwNSA2MDkuNjE4QzcxOS4zODIgNjEwLjMzOSA3MTkuMDc0IDYxMC40OTMgNzIwLjA1IDYxMC4zN0M3MjYuOTE2IDYwNS4zNTUgNzMzLjgzNiA2MDAuMzI0IDc0MC40MTEgNTk0Ljk0OEM3NDUuODg3IDU5MC40NzggNzU0LjA4MiA1ODMuOTg4IDc1OC44MjEgNTc5LjA2NEM3NjMuMjk5IDU3NC40MTggNzY0LjMyOCA1NjcuMDUyIDc2OS43NDMgNTYzLjE1OEM3NzQuMDc1IDU2OC40NjUgNzc2LjU0IDU3NC44ODYgNzc5LjkwNCA1ODAuNzkyTDc3NC4wOTggNTk3LjgyOEM3NzMuOTQ0IDYwMC4zMDEgNzcxLjY3MSA2MTAuNjQ3IDc3My40NjggNjExLjYxNEM3NzcuNzQ2IDYxMy45MzQgNzg5LjcxMiA2MDMuODE5IDc5My4wOTkgNjAwLjkzOUw4MDMuMTYxIDYxNC42MDJDODAzLjA3NiA2MTUuNjU0IDc5My45NjcgNjIxLjkxNCA3OTIuNTMxIDYyMi45NzRMNzkyLjUyMyA2MjIuOTY2WiIgZmlsbD0iIzE0MTQxMyIgLz4KPC9zdmc+)
+:::
+::::
+:::::
+
+# Introducing Agent Skills {#introducing-agent-skills .Heading-module-scss-module__AyGdUq__heading .text-headline-1-serif .Heading-module-scss-module__AyGdUq__balance}
+::::::
+
+- []{.DetailSidebar-module-scss-module__3RcHtG__icon aria-hidden="true"}
+
+  ::: {._base-module-scss-module__SsgDWW__wrapper style="width:20px;height:20px"}
+  ![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0iY3VycmVudENvbG9yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJfYmFzZS1tb2R1bGUtc2Nzcy1tb2R1bGVfX1NzZ0RXV19fdmVjdG9yIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTEyLjUgMTdDMTIuNzc2MSAxNyAxMyAxNy4yMjM5IDEzIDE3LjVDMTMgMTcuNzc2MSAxMi43NzYxIDE4IDEyLjUgMThINy41QzcuMjIzODYgMTggNyAxNy43NzYxIDcgMTcuNUM3IDE3LjIyMzkgNy4yMjM4NiAxNyA3LjUgMTdIMTIuNVpNMTAgMkMxMy4zMTM3IDIgMTYgNC42ODYyOSAxNiA4QzE2IDkuNzM3NzYgMTUuMjYwOCAxMS4zMDMzIDE0LjA4MTEgMTIuMzk4NEwxMy44Mzg5IDEyLjYxMTNDMTMuMzI2OCAxMy4wMzgyIDEzIDEzLjU3NTMgMTMgMTQuMTI0VjE1LjVDMTMgMTUuNzc2MSAxMi43NzYxIDE2IDEyLjUgMTZINy41QzcuMjIzODYgMTYgNyAxNS43NzYxIDcgMTUuNVYxNC4xMjRDNi45OTk5OCAxMy42NDM4IDYuNzQ5NSAxMy4xNzI3IDYuMzQzNzUgMTIuNzc2NEw2LjE2MTEzIDEyLjYxMTNDNC44NDE0NyAxMS41MTE1IDQgOS44NTM2OCA0IDhDNCA0LjY4NjI5IDYuNjg2MjkgMiAxMCAyWk0xMCAzQzcuMjM4NTggMyA1IDUuMjM4NTggNSA4QzUgOS41NDQzIDUuNjk5NDggMTAuOTI0OCA2LjgwMDc4IDExLjg0MjhMNy4wMzcxMSAxMi4wNTU3QzcuNTczNTYgMTIuNTc4NyA3Ljk5OTk4IDEzLjI4OTkgOCAxNC4xMjRWMTVIOS41VjExLjIwN0w3LjE0NjQ4IDguODUzNTJMNy4wODIwMyA4Ljc3NTM5QzYuOTUzODcgOC41ODEzMSA2Ljk3NTYyIDguMzE3MzUgNy4xNDY0OCA4LjE0NjQ4QzcuMzE3MzUgNy45NzU2MiA3LjU4MTMxIDcuOTUzODcgNy43NzUzOSA4LjA4MjAzTDcuODUzNTIgOC4xNDY0OEwxMCAxMC4yOTNMMTIuMTQ2NSA4LjE0NjQ4TDEyLjIyNDYgOC4wODIwM0MxMi40MTg3IDcuOTUzODcgMTIuNjgyNyA3Ljk3NTYyIDEyLjg1MzUgOC4xNDY0OEMxMy4wMjQ0IDguMzE3MzUgMTMuMDQ2MSA4LjU4MTMxIDEyLjkxOCA4Ljc3NTM5TDEyLjg1MzUgOC44NTM1MkwxMC41IDExLjIwN1YxNUgxMlYxNC4xMjRDMTIgMTMuMTcwNiAxMi41NTc1IDEyLjM3NzYgMTMuMTk5MiAxMS44NDI4TDEzLjQwMDQgMTEuNjY1QzE0LjM4NDggMTAuNzUxMyAxNSA5LjQ0Nzg2IDE1IDhDMTUgNS4yMzg1OCAxMi43NjE0IDMgMTAgM1oiIC8+PC9zdmc+){._base-module-scss-module__SsgDWW__vector}
+  :::
+
+  ::: DetailSidebar-module-scss-module__3RcHtG__content
+  [Category]{.DetailSidebar-module-scss-module__3RcHtG__label
+  .text-caption}[ ]{.sr-only
+  style="white-space:pre;user-select:none;-webkit-user-select:none"}[[Product
+  updates](/resources/product-updates){.DetailSidebar-module-scss-module__3RcHtG__inlineLink}]{.DetailSidebar-module-scss-module__3RcHtG__value
+  .text-body-3}
+  :::
+- []{.DetailSidebar-module-scss-module__3RcHtG__icon aria-hidden="true"}
+
+  ::: {._base-module-scss-module__SsgDWW__wrapper style="width:20px;height:20px"}
+  ![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0iY3VycmVudENvbG9yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJfYmFzZS1tb2R1bGUtc2Nzcy1tb2R1bGVfX1NzZ0RXV19fdmVjdG9yIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTEyLjUgM0MxMy4zMjg0IDMgMTQgMy42NzE1NyAxNCA0LjVWNkgxNC41QzE2LjQzMyA2IDE4IDcuNTY3IDE4IDkuNVYxNS41QzE4IDE2LjMyODQgMTcuMzI4NCAxNyAxNi41IDE3SDMuNUMyLjcyMzM0IDE3IDIuMDg0NjEgMTYuNDA5NyAyLjAwNzgxIDE1LjY1MzNMMiAxNS41VjkuNUMyIDcuNTY3IDMuNTY3IDYgNS41IDZINlY0LjVDNiAzLjY3MTU3IDYuNjcxNTcgMyA3LjUgM0gxMi41Wk0zIDE1LjVMMy4wMDk3NyAxNS42MDA2QzMuMDU2MjkgMTUuODI4NiAzLjI1ODI5IDE2IDMuNSAxNkgxNi41QzE2Ljc3NjEgMTYgMTcgMTUuNzc2MSAxNyAxNS41VjEySDEzVjEyLjVDMTMgMTIuNzc2MSAxMi43NzYxIDEzIDEyLjUgMTNDMTIuMjIzOSAxMyAxMiAxMi43NzYxIDEyIDEyLjVWMTJIOFYxMi41QzggMTIuNzc2MSA3Ljc3NjE0IDEzIDcuNSAxM0M3LjIyMzg2IDEzIDcgMTIuNzc2MSA3IDEyLjVWMTJIM1YxNS41Wk01LjUgN0M0LjExOTI5IDcgMyA4LjExOTI5IDMgOS41VjExSDdWMTAuNUM3IDEwLjIyMzkgNy4yMjM4NiAxMCA3LjUgMTBDNy43NzYxNCAxMCA4IDEwLjIyMzkgOCAxMC41VjExSDEyVjEwLjVDMTIgMTAuMjIzOSAxMi4yMjM5IDEwIDEyLjUgMTBDMTIuNzc2MSAxMCAxMyAxMC4yMjM5IDEzIDEwLjVWMTFIMTdWOS41QzE3IDguMTE5MjkgMTUuODgwNyA3IDE0LjUgN0g1LjVaTTcuNSA0QzcuMjIzODYgNCA3IDQuMjIzODYgNyA0LjVWNkgxM1Y0LjVDMTMgNC4yMjM4NiAxMi43NzYxIDQgMTIuNSA0SDcuNVoiIC8+PC9zdmc+){._base-module-scss-module__SsgDWW__vector}
+  :::
+
+  ::: DetailSidebar-module-scss-module__3RcHtG__content
+  [Product]{.DetailSidebar-module-scss-module__3RcHtG__label
+  .text-caption}[ ]{.sr-only
+  style="white-space:pre;user-select:none;-webkit-user-select:none"}[Claude
+  Platform]{.DetailSidebar-module-scss-module__3RcHtG__value
+  .text-body-3}
+  :::
+- []{.DetailSidebar-module-scss-module__3RcHtG__icon aria-hidden="true"}
+
+  ::: {._base-module-scss-module__SsgDWW__wrapper style="width:20px;height:20px"}
+  ![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0iY3VycmVudENvbG9yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJfYmFzZS1tb2R1bGUtc2Nzcy1tb2R1bGVfX1NzZ0RXV19fdmVjdG9yIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTEzLjUgM0MxMy43NzYxIDMgMTQgMy4yMjM4NiAxNCAzLjVWNEgxNi41QzE3LjMyODQgNCAxOCA0LjY3MTU3IDE4IDUuNVYxNC41QzE4IDE1LjMyODQgMTcuMzI4NCAxNiAxNi41IDE2SDMuNUMyLjY3MTU3IDE2IDIgMTUuMzI4NCAyIDE0LjVWNS41QzIgNC42NzE1NyAyLjY3MTU3IDQgMy41IDRINlYzLjVDNiAzLjIyMzg2IDYuMjIzODYgMyA2LjUgM0M2Ljc3NjE0IDMgNyAzLjIyMzg2IDcgMy41VjRIMTNWMy41QzEzIDMuMjIzODYgMTMuMjIzOSAzIDEzLjUgM1pNMy41IDVDMy4yMjM4NiA1IDMgNS4yMjM4NiAzIDUuNVYxNC41QzMgMTQuNzc2MSAzLjIyMzg2IDE1IDMuNSAxNUgxNi41QzE2Ljc3NjEgMTUgMTcgMTQuNzc2MSAxNyAxNC41VjUuNUMxNyA1LjIyMzg2IDE2Ljc3NjEgNSAxNi41IDVIMTRWNS41QzE0IDUuNzc2MTQgMTMuNzc2MSA2IDEzLjUgNkMxMy4yMjM5IDYgMTMgNS43NzYxNCAxMyA1LjVWNUg3VjUuNUM3IDUuNzc2MTQgNi43NzYxNCA2IDYuNSA2QzYuMjIzODYgNiA2IDUuNzc2MTQgNiA1LjVWNUgzLjVaTTEzLjExNjIgOC4xNzk2OUMxMy4yOTMgNy45Njc4MSAxMy42MDgzIDcuOTM5NTEgMTMuODIwMyA4LjExNjIxQzE0LjAzMjIgOC4yOTMwNCAxNC4wNjA1IDguNjA4MjcgMTMuODgzOCA4LjgyMDMxTDExLjM4MzggMTEuODIwM0MxMS4yOTM5IDExLjkyODEgMTEuMTYyNyAxMS45OTI3IDExLjAyMjUgMTEuOTk5QzEwLjg4MjIgMTIuMDA1MyAxMC43NDU4IDExLjk1MjggMTAuNjQ2NSAxMS44NTM1TDkuMDMzMiAxMC4yNDAyTDYuODgzNzkgMTIuODIwM0M2LjcwNjk2IDEzLjAzMjIgNi4zOTE3MyAxMy4wNjA1IDYuMTc5NjkgMTIuODgzOEM1Ljk2NzgxIDEyLjcwNyA1LjkzOTUxIDEyLjM5MTcgNi4xMTYyMSAxMi4xNzk3TDguNjE2MjEgOS4xNzk2OUw4LjY5MDQzIDkuMTA3NDJDOC43NzE4OCA5LjA0MzIgOC44NzIyMSA5LjAwNTc1IDguOTc3NTQgOS4wMDA5OEM5LjExNzgxIDguOTk0NjYgOS4yNTQyMiA5LjA0NzE5IDkuMzUzNTIgOS4xNDY0OEwxMC45NjU4IDEwLjc1ODhMMTMuMTE2MiA4LjE3OTY5WiIgLz48L3N2Zz4=){._base-module-scss-module__SsgDWW__vector}
+  :::
+
+  ::: DetailSidebar-module-scss-module__3RcHtG__content
+  [Date]{.DetailSidebar-module-scss-module__3RcHtG__label
+  .text-caption}[ ]{.sr-only
+  style="white-space:pre;user-select:none;-webkit-user-select:none"}[October
+  16, 2025]{.DetailSidebar-module-scss-module__3RcHtG__value
+  .text-body-3}
+  :::
+- []{.DetailSidebar-module-scss-module__3RcHtG__icon aria-hidden="true"}
+
+  ::: {._base-module-scss-module__SsgDWW__wrapper style="width:20px;height:20px"}
+  ![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0iY3VycmVudENvbG9yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJfYmFzZS1tb2R1bGUtc2Nzcy1tb2R1bGVfX1NzZ0RXV19fdmVjdG9yIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTExLjUgMkMxMS43NzYxIDIgMTIgMi4yMjM4NiAxMiAyLjVDMTIgMi43NzYxNCAxMS43NzYxIDMgMTEuNSAzSDEwLjVWNC4wMTk1M0MxMi4wNTY2IDQuMTI5NDIgMTMuNDcxOSA0Ljc0NzUzIDE0LjU4MiA1LjcwOTk2TDE1LjMwMzcgNC45ODkyNkMxNS40OTkgNC43OTQzNiAxNS44MTU2IDQuNzk0MTIgMTYuMDEwNyA0Ljk4OTI2QzE2LjIwNTkgNS4xODQ0IDE2LjIwNTYgNS41MDEgMTYuMDEwNyA1LjY5NjI5TDE1LjI4OTEgNi40MTY5OUMxNi4zNTQyIDcuNjQ1MTEgMTcgOS4yNDY3NCAxNyAxMUMxNyAxNC44NjYgMTMuODY2IDE4IDEwIDE4QzYuMTM0MDEgMTggMyAxNC44NjYgMyAxMUMzIDcuMzAyMTcgNS44Njc0MyA0LjI3NTk3IDkuNSA0LjAxOTUzVjNIOC41QzguMjIzODYgMyA4IDIuNzc2MTQgOCAyLjVDOCAyLjIyMzg2IDguMjIzODYgMiA4LjUgMkgxMS41Wk0xMCA1QzYuNjg2MjkgNSA0IDcuNjg2MjkgNCAxMUM0IDE0LjMxMzcgNi42ODYyOSAxNyAxMCAxN0MxMy4zMTM3IDE3IDE2IDE0LjMxMzcgMTYgMTFDMTYgNy42ODYyOSAxMy4zMTM3IDUgMTAgNVpNNy4xNzE4OCA4LjE3MTg4QzcuMjkwMDcgOC4wNTM2OCA3LjQ1OTE0IDguMDAyNCA3LjYyMzA1IDguMDM1MTZINy42MjY5NUM3LjYyODQ2IDguMDM1NDEgNy42MzA0NSA4LjAzNTY2IDcuNjMyODEgOC4wMzYxM0M3LjYzODQ3IDguMDM3MjkgNy42NDY4NyA4LjAzOTgyIDcuNjU3MjMgOC4wNDE5OUM3LjY3ODIyIDguMDQ2MzggNy43MDg3NSA4LjA1MzE1IDcuNzQ3MDcgOC4wNjE1MkM3LjgyNDM4IDguMDc4NDIgNy45MzUzNSA4LjEwMzA3IDguMDcwMzEgOC4xMzU3NEM4LjM0MDIzIDguMjAxMDkgOC43MTEyIDguMjk4MDggOS4xMTEzMyA4LjQyMzgzQzkuNTEwMDggOC41NDkxNSA5Ljk0NjkxIDguNzA2MDMgMTAuMzQ2NyA4Ljg5MjU4QzEwLjczODcgOS4wNzU1MiAxMS4xMzIgOS4zMDM4NCAxMS40MTQxIDkuNTg1OTRDMTIuMTk1MSAxMC4zNjcgMTIuMTk1MSAxMS42MzMgMTEuNDE0MSAxMi40MTQxQzEwLjYzMyAxMy4xOTUxIDkuMzY2OTkgMTMuMTk1MSA4LjU4NTk0IDEyLjQxNDFDOC4zMDM4NCAxMi4xMzIgOC4wNzU1MiAxMS43Mzg3IDcuODkyNTggMTEuMzQ2N0M3LjcwNjAzIDEwLjk0NjkgNy41NDkxNSAxMC41MTAxIDcuNDIzODMgMTAuMTExM0M3LjI5ODA4IDkuNzExMiA3LjIwMTA5IDkuMzQwMjMgNy4xMzU3NCA5LjA3MDMxQzcuMTAzMDcgOC45MzUzNSA3LjA3ODQyIDguODI0MzggNy4wNjE1MiA4Ljc0NzA3QzcuMDUzMTUgOC43MDg3NiA3LjA0NjM4IDguNjc4MjIgNy4wNDE5OSA4LjY1NzIzQzcuMDM5ODIgOC42NDY4NyA3LjAzNzI5IDguNjM4NDcgNy4wMzYxMyA4LjYzMjgxQzcuMDM1NjYgOC42MzA0NSA3LjAzNTQxIDguNjI4NDYgNy4wMzUxNiA4LjYyNjk1VjguNjIzMDVMNy4wMjYzNyA4LjU2MDU1QzcuMDE2MTYgOC40MTcwMiA3LjA2ODY4IDguMjc1MDcgNy4xNzE4OCA4LjE3MTg4Wk04LjM3NzkzIDkuODExNTJDOC40OTU2NSAxMC4xODYxIDguNjM3NDEgMTAuNTc3OSA4Ljc5ODgzIDEwLjkyMzhDOC45NjM4OSAxMS4yNzc1IDkuMTMzMTYgMTEuNTQ3MiA5LjI5Mjk3IDExLjcwN0M5LjY4MzQ5IDEyLjA5NzUgMTAuMzE2NSAxMi4wOTc1IDEwLjcwNyAxMS43MDdDMTEuMDk3NSAxMS4zMTY1IDExLjA5NzUgMTAuNjgzNSAxMC43MDcgMTAuMjkzQzEwLjU0NzIgMTAuMTMzMiAxMC4yNzc1IDkuOTYzODkgOS45MjM4MyA5Ljc5ODgzQzkuNTc3OTIgOS42Mzc0MSA5LjE4NjA3IDkuNDk1NjUgOC44MTE1MiA5LjM3NzkzQzguNTk1ODMgOS4zMTAxNCA4LjM4NzgzIDkuMjUxNzkgOC4yMDIxNSA5LjIwMjE1QzguMjUxNzkgOS4zODc4MyA4LjMxMDE0IDkuNTk1ODMgOC4zNzc5MyA5LjgxMTUyWiIgLz48L3N2Zz4=){._base-module-scss-module__SsgDWW__vector}
+  :::
+
+  ::: DetailSidebar-module-scss-module__3RcHtG__content
+  [Reading time]{.DetailSidebar-module-scss-module__3RcHtG__label
+  .text-caption}[ ]{.sr-only
+  style="white-space:pre;user-select:none;-webkit-user-select:none"}[4
+  min]{.DetailSidebar-module-scss-module__3RcHtG__value .text-body-3}
+  :::
+- []{.DetailSidebar-module-scss-module__3RcHtG__icon aria-hidden="true"}
+
+  ::: {._base-module-scss-module__SsgDWW__wrapper style="width:20px;height:20px"}
+  ![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0iY3VycmVudENvbG9yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJfYmFzZS1tb2R1bGUtc2Nzcy1tb2R1bGVfX1NzZ0RXV19fdmVjdG9yIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTEyLjEyNzkgMi42NjQ3N0MxMi4zMTI2IDIuNDU5ODYgMTIuNjI5OCAyLjQ0MzIyIDEyLjgzNSAyLjYyNzY2TDE3LjgzNSA3LjEyNzczTDE3LjkwNTMgNy4yMDU4NUMxNy45NjY2IDcuMjkwMzkgMTcuOTk5OSA3LjM5MzYyIDE4IDcuNDk5OEMxOCA3LjY0MTQzIDE3Ljk0MDIgNy43NzcwNyAxNy44MzUgNy44NzE4OEwxMi44MzUgMTIuMzcxOUwxMi43NTI5IDEyLjQzMTVDMTIuNTUyNCAxMi41NDkzIDEyLjI4OTYgMTIuNTE0NCAxMi4xMjc5IDEyLjMzNDhDMTEuOTY2NCAxMi4xNTUyIDExLjk1OTQgMTEuODkgMTIuMDk3NyAxMS43MDNMMTIuMTY1IDExLjYyNzhMMTYuMTk2MyA3Ljk5OTgxSDExLjVDNy45MTAyOSA3Ljk5OTgxIDUuMDAwMjMgMTAuOTEwMiA1IDE0LjQ5OTlWMTYuNDk5OUw0Ljk5MDIzIDE2LjYwMDVDNC45NDM3MSAxNi44Mjg1IDQuNzQxNzEgMTYuOTk5OSA0LjUgMTYuOTk5OUM0LjI1ODI5IDE2Ljk5OTkgNC4wNTYyOSAxNi44Mjg1IDQuMDA5NzcgMTYuNjAwNUw0IDE2LjQ5OTlWMTQuNDk5OUM0LjAwMDIzIDEwLjM1NzkgNy4zNTgwMSA2Ljk5OTc5IDExLjUgNi45OTk3OUgxNi4xOTYzTDEyLjE2NSAzLjM3MTgxQzExLjk2IDMuMTg3MDQgMTEuOTQzMyAyLjg2OTk0IDEyLjEyNzkgMi42NjQ3N1oiIC8+PC9zdmc+){._base-module-scss-module__SsgDWW__vector}
+  :::
+
+  ::: DetailSidebar-module-scss-module__3RcHtG__content
+  [Share]{.DetailSidebar-module-scss-module__3RcHtG__label
+  .text-caption}
+  Copy link
+  :::
+:::::::
+
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: {.grid-12 .ArticleLayout-module-scss-module__W3addq__wrap}
+Contents
+
+1.  [How Skills
+    work](#how-skills-work){.ChapterNav-module-scss-module__aq5aia__item
+    .text-body-3 .ChapterNav-module-scss-module__aq5aia__before}
+2.  [Skills work with every Claude
+    product](#skills-work-with-every-claude-product){.ChapterNav-module-scss-module__aq5aia__item
+    .text-body-3 .ChapterNav-module-scss-module__aq5aia__before}
+3.  [Getting
+    started](#getting-started){.ChapterNav-module-scss-module__aq5aia__item
+    .text-body-3 .ChapterNav-module-scss-module__aq5aia__before}
+4.  [What\'s
+    next](#what-s-next){.ChapterNav-module-scss-module__aq5aia__item
+    .text-body-3 .ChapterNav-module-scss-module__aq5aia__before}
+
+:::: ArticleLayout-module-scss-module__W3addq__content
+::: {.text-rich-text .text-rich-text--article .w-richtext}
+***Update:** We\'ve added [organization-wide management for
+skills](/resources/articles/organization-skills-and-directory), a
+[directory](https://claude.com/connectors) featuring partner-built
+skills, and published [Agent Skills](https://agentskills.io) as an open
+standard for cross-platform portability. (December 18, 2025)*
+
+Claude can now use *Skills* to improve how it performs specific tasks.
+Skills are folders that include instructions, scripts, and resources
+that Claude can load when needed.
+
+Claude will only access a skill when it\'s relevant to the task at hand.
+When used, skills make Claude better at [specialized
+tasks](https://claude.com/resources/articles/improving-frontend-design-through-skills)
+like working with Excel or following your organization\'s brand
+guidelines.
+
+<figure>
+<div
+class="Video-module-scss-module__miVj5a__video Video-module-scss-module__miVj5a__youtubeEmbed Media-module-scss-module__7ZZCyW__video"
+data-youtube-id="IoqpBKrNaZI">
+<div class="iframe">
+<div id="player">
+
+</div>
+<div class="player-unavailable">
+<h1 id="an-error-occurred." class="message">An error occurred.</h1>
+<div class="submessage">
+Unable to execute JavaScript.
+</div>
+</div>
+</div>
+</div>
+</figure>
+
+You\'ve already seen Skills at work in Claude apps, where Claude uses
+them to [create files like spreadsheets and
+presentations](https://claude.com/resources/articles/create-files). Now,
+you can build your own skills and use them across Claude apps, Claude
+Code, and our API.
+
+## How Skills work
+
+While working on tasks, Claude scans available skills to find relevant
+matches. When one matches, it loads only the minimal information and
+files needed---keeping Claude fast while accessing specialized
+expertise.
+
+Skills are:
+
+- **Composable**: Skills stack together. Claude automatically identifies
+  which skills are needed and coordinates their use.
+- **Portable**: Skills use the same format everywhere. Build once, use
+  across Claude apps, Claude Code, and API.
+- **Efficient**: Only loads what\'s needed, when it\'s needed.
+- **Powerful**: Skills can include executable code for tasks where
+  traditional programming is more reliable than token generation.
+
+Think of Skills as custom onboarding materials that let you package
+expertise, making Claude a specialist on what matters most to you. For a
+technical deep-dive on the Agent Skills design pattern, architecture,
+and development best practices, read our [engineering
+blog.](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
+
+## Skills work with every Claude product
+
+### **Claude apps**
+
+Skills are available to Pro, Max, Ultra, Team, and Enterprise users. We
+provide skills for common tasks like document creation, examples you can
+customize, and the ability to create your own custom skills.
+
+<figure style="--media-natural-width:1920px">
+<img
+src="https://assets.claude.com/58ee7ca4a32c0db53ffdf489cd88e217fb4fbe27.jpg"
+class="Media-module-scss-module__7ZZCyW__image"
+style="background-image:url(&quot;data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAALABQDASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAUGAQf/xAAfEAACAgEEAwAAAAAAAAAAAAABAgADBQQRITEiMjT/xAAVAQEBAAAAAAAAAAAAAAAAAAACA//EABgRAAMBAQAAAAAAAAAAAAAAAAABMQIR/9oADAMBAAIRAxEAPwDtmMuZs7bUzFlC+p6lTXUgUeIiLH01rkHsCgOR3KBSeOZPPGhOijXADUsANhCbkPqeElqjUP/Z&quot;);background-size:cover;background-position:center;background-repeat:no-repeat"
+referrerpolicy="strict-origin-when-cross-origin" loading="lazy"
+decoding="async" width="1920" height="1080"
+alt="The Skills capabilities interface in Claude.ai with example Skills toggled on. " />
+</figure>
+
+Claude automatically invokes relevant skills based on your task---no
+manual selection needed. You\'ll even see skills in Claude\'s chain of
+thought as it works.\
+\
+Creating skills is simple. The \"skill-creator\" skill provides
+interactive guidance: Claude asks about your workflow, generates the
+folder structure, formats the SKILL.md file, and bundles the resources
+you need. No manual file editing required.
+
+<figure>
+<div
+class="Video-module-scss-module__miVj5a__video Video-module-scss-module__miVj5a__youtubeEmbed Media-module-scss-module__7ZZCyW__video"
+data-youtube-id="kS1MJFZWMq4">
+<div class="iframe">
+<div id="player">
+
+</div>
+<div class="player-unavailable">
+<h1 id="an-error-occurred." class="message">An error occurred.</h1>
+<div class="submessage">
+Unable to execute JavaScript.
+</div>
+</div>
+</div>
+</div>
+</figure>
+
+Enable Skills in
+[Settings](https://claude.ai/redirect/website.v1.51f73c97-b077-44e7-85ba-8b27a025dfdf/settings/features).
+For Team and Enterprise users, admins must first enable Skills
+organization-wide.
+
+### **Claude Developer Platform (API)**
+
+Agent Skills, which we often refer to simply as Skills, can now be added
+to Messages API requests and the new `/v1/skills`{.text-inline-code}
+endpoint gives developers programmatic control over custom skill
+versioning and management. Skills require the [Code Execution
+Tool](https://docs.claude.com/en/docs/agents-and-tools/tool-use/code-execution-tool)
+beta, which provides the secure environment they need to run.
+
+Use Anthropic-created skills to have Claude read and generate
+professional Excel spreadsheets with formulas, PowerPoint presentations,
+Word documents, and fillable PDFs. Developers can create custom Skills
+to extend Claude\'s capabilities for their specific use cases.
+
+Developers can also easily create, view, and upgrade skill versions
+through the Claude Console.
+
+Explore the
+[documentation](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview)
+, our [skills
+cookbook](https://platform.claude.com/cookbook/skills-notebooks-01-skills-introduction),
+or [Anthropic
+Academy](https://www.anthropic.com/learn/build-with-claude) to learn
+more.
+
+‍
+:::
+::::
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: {.ArticleLayout-module-scss-module__W3addq__interlude article-wide=""}
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: BlogPostDetail-module-scss-module__oel_OW__testimonials
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: Testimonials-module-scss-module__b75YDq__carousel
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: Testimonials-module-scss-module__b75YDq__carouselViewport
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: Testimonials-module-scss-module__b75YDq__carouselTrack
+:::::::: {.Testimonials-module-scss-module__b75YDq__carouselItem style="flex:0 0 auto" aria-hidden="true" inert="" clone=""}
+::::::: {.TestimonialCard-module-scss-module__O6LKwW__card .TestimonialCard-module-scss-module__O6LKwW__vertical .undefined}
+::: TestimonialCard-module-scss-module__O6LKwW__logoColumn
+![Canva](https://assets.claude.com/f047885ca3dadf9a16509752ef150ebb9bd424bb.svg){.Logo-module-scss-module__j-nrIq__logo
+loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+width="96" height="31"}
+:::
+
+::::: TestimonialCard-module-scss-module__O6LKwW__contentColumn
+> "Canva plans to leverage Skills to customize agents and expand what
+> they can do. This unlocks new ways to bring Canva deeper into agentic
+> workflows---helping teams capture their unique context and create
+> stunning, high-quality designs effortlessly."
+
+:::: TestimonialCard-module-scss-module__O6LKwW__footer
+::: TestimonialCard-module-scss-module__O6LKwW__author
+[Anwar Haneef, GM & Head of
+Ecosystem]{.TestimonialCard-module-scss-module__O6LKwW__authorName
+.text-caption}
+:::
+::::
+:::::
+:::::::
+::::::::
+
+:::::::: {.Testimonials-module-scss-module__b75YDq__carouselItem style="flex:0 0 auto" aria-hidden="true" inert="" clone=""}
+::::::: {.TestimonialCard-module-scss-module__O6LKwW__card .TestimonialCard-module-scss-module__O6LKwW__vertical .undefined}
+::: TestimonialCard-module-scss-module__O6LKwW__logoColumn
+![Notion](https://assets.claude.com/19e0cdfaef9d2980bddd19cd993076d62b46c0c7.svg){.Logo-module-scss-module__j-nrIq__logo
+loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+width="128" height="36"}
+:::
+
+::::: TestimonialCard-module-scss-module__O6LKwW__contentColumn
+> "With Skills, Claude works seamlessly with Notion - taking users from
+> questions to action faster. Less prompt wrangling on complex tasks,
+> more predictable results."
+
+:::: TestimonialCard-module-scss-module__O6LKwW__footer
+::: TestimonialCard-module-scss-module__O6LKwW__author
+[MJ Felix, Product
+Manager]{.TestimonialCard-module-scss-module__O6LKwW__authorName
+.text-caption}
+:::
+::::
+:::::
+:::::::
+::::::::
+
+:::::::: {.Testimonials-module-scss-module__b75YDq__carouselItem style="flex:0 0 auto" aria-hidden="true" inert="" clone=""}
+::::::: {.TestimonialCard-module-scss-module__O6LKwW__card .TestimonialCard-module-scss-module__O6LKwW__vertical .undefined}
+::: TestimonialCard-module-scss-module__O6LKwW__logoColumn
+![Rakuten](https://assets.claude.com/5463fa5a44d12868ceec5ae30bfc8c412cafdeae.svg){.Logo-module-scss-module__j-nrIq__logo
+loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+width="106" height="32"}
+:::
+
+::::: TestimonialCard-module-scss-module__O6LKwW__contentColumn
+> "Skills streamline our management accounting and finance workflows.
+> Claude processes multiple spreadsheets, catches critical anomalies,
+> and generates reports using our procedures. What once took a day, we
+> can now accomplish in an hour."
+
+:::: TestimonialCard-module-scss-module__O6LKwW__footer
+::: TestimonialCard-module-scss-module__O6LKwW__author
+[Yusuke Kaji, General Manager
+AI]{.TestimonialCard-module-scss-module__O6LKwW__authorName
+.text-caption}
+:::
+::::
+:::::
+:::::::
+::::::::
+
+:::::::: {.Testimonials-module-scss-module__b75YDq__carouselItem style="flex:0 0 auto" slide="0"}
+::::::: {.TestimonialCard-module-scss-module__O6LKwW__card .TestimonialCard-module-scss-module__O6LKwW__vertical .undefined}
+::: TestimonialCard-module-scss-module__O6LKwW__logoColumn
+![Box](https://assets.claude.com/f7051ef3388f6fcd83051cffcba21499a021e446.svg){.Logo-module-scss-module__j-nrIq__logo
+loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+width="60" height="32"}
+:::
+
+::::: TestimonialCard-module-scss-module__O6LKwW__contentColumn
+> "Skills teaches Claude how to work with Box content. Users can
+> transform stored files into PowerPoint presentations, Excel
+> spreadsheets, and Word documents that follow their organization\'s
+> standards---saving hours of effort."
+
+:::: TestimonialCard-module-scss-module__O6LKwW__footer
+::: TestimonialCard-module-scss-module__O6LKwW__author
+[Yashodha Bhavnani, Head of
+AI]{.TestimonialCard-module-scss-module__O6LKwW__authorName
+.text-caption}
+:::
+::::
+:::::
+:::::::
+::::::::
+
+:::::::: {.Testimonials-module-scss-module__b75YDq__carouselItem style="flex:0 0 auto" slide="1"}
+::::::: {.TestimonialCard-module-scss-module__O6LKwW__card .TestimonialCard-module-scss-module__O6LKwW__vertical .undefined}
+::: TestimonialCard-module-scss-module__O6LKwW__logoColumn
+![Canva](https://assets.claude.com/f047885ca3dadf9a16509752ef150ebb9bd424bb.svg){.Logo-module-scss-module__j-nrIq__logo
+loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+width="96" height="31"}
+:::
+
+::::: TestimonialCard-module-scss-module__O6LKwW__contentColumn
+> "Canva plans to leverage Skills to customize agents and expand what
+> they can do. This unlocks new ways to bring Canva deeper into agentic
+> workflows---helping teams capture their unique context and create
+> stunning, high-quality designs effortlessly."
+
+:::: TestimonialCard-module-scss-module__O6LKwW__footer
+::: TestimonialCard-module-scss-module__O6LKwW__author
+[Anwar Haneef, GM & Head of
+Ecosystem]{.TestimonialCard-module-scss-module__O6LKwW__authorName
+.text-caption}
+:::
+::::
+:::::
+:::::::
+::::::::
+
+:::::::: {.Testimonials-module-scss-module__b75YDq__carouselItem style="flex:0 0 auto" slide="2"}
+::::::: {.TestimonialCard-module-scss-module__O6LKwW__card .TestimonialCard-module-scss-module__O6LKwW__vertical .undefined}
+::: TestimonialCard-module-scss-module__O6LKwW__logoColumn
+![Notion](https://assets.claude.com/19e0cdfaef9d2980bddd19cd993076d62b46c0c7.svg){.Logo-module-scss-module__j-nrIq__logo
+loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+width="128" height="36"}
+:::
+
+::::: TestimonialCard-module-scss-module__O6LKwW__contentColumn
+> "With Skills, Claude works seamlessly with Notion - taking users from
+> questions to action faster. Less prompt wrangling on complex tasks,
+> more predictable results."
+
+:::: TestimonialCard-module-scss-module__O6LKwW__footer
+::: TestimonialCard-module-scss-module__O6LKwW__author
+[MJ Felix, Product
+Manager]{.TestimonialCard-module-scss-module__O6LKwW__authorName
+.text-caption}
+:::
+::::
+:::::
+:::::::
+::::::::
+
+:::::::: {.Testimonials-module-scss-module__b75YDq__carouselItem style="flex:0 0 auto" slide="3"}
+::::::: {.TestimonialCard-module-scss-module__O6LKwW__card .TestimonialCard-module-scss-module__O6LKwW__vertical .undefined}
+::: TestimonialCard-module-scss-module__O6LKwW__logoColumn
+![Rakuten](https://assets.claude.com/5463fa5a44d12868ceec5ae30bfc8c412cafdeae.svg){.Logo-module-scss-module__j-nrIq__logo
+loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+width="106" height="32"}
+:::
+
+::::: TestimonialCard-module-scss-module__O6LKwW__contentColumn
+> "Skills streamline our management accounting and finance workflows.
+> Claude processes multiple spreadsheets, catches critical anomalies,
+> and generates reports using our procedures. What once took a day, we
+> can now accomplish in an hour."
+
+:::: TestimonialCard-module-scss-module__O6LKwW__footer
+::: TestimonialCard-module-scss-module__O6LKwW__author
+[Yusuke Kaji, General Manager
+AI]{.TestimonialCard-module-scss-module__O6LKwW__authorName
+.text-caption}
+:::
+::::
+:::::
+:::::::
+::::::::
+
+:::::::: {.Testimonials-module-scss-module__b75YDq__carouselItem style="flex:0 0 auto" aria-hidden="true" inert="" clone=""}
+::::::: {.TestimonialCard-module-scss-module__O6LKwW__card .TestimonialCard-module-scss-module__O6LKwW__vertical .undefined}
+::: TestimonialCard-module-scss-module__O6LKwW__logoColumn
+![Box](https://assets.claude.com/f7051ef3388f6fcd83051cffcba21499a021e446.svg){.Logo-module-scss-module__j-nrIq__logo
+loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+width="60" height="32"}
+:::
+
+::::: TestimonialCard-module-scss-module__O6LKwW__contentColumn
+> "Skills teaches Claude how to work with Box content. Users can
+> transform stored files into PowerPoint presentations, Excel
+> spreadsheets, and Word documents that follow their organization\'s
+> standards---saving hours of effort."
+
+:::: TestimonialCard-module-scss-module__O6LKwW__footer
+::: TestimonialCard-module-scss-module__O6LKwW__author
+[Yashodha Bhavnani, Head of
+AI]{.TestimonialCard-module-scss-module__O6LKwW__authorName
+.text-caption}
+:::
+::::
+:::::
+:::::::
+::::::::
+
+:::::::: {.Testimonials-module-scss-module__b75YDq__carouselItem style="flex:0 0 auto" aria-hidden="true" inert="" clone=""}
+::::::: {.TestimonialCard-module-scss-module__O6LKwW__card .TestimonialCard-module-scss-module__O6LKwW__vertical .undefined}
+::: TestimonialCard-module-scss-module__O6LKwW__logoColumn
+![Canva](https://assets.claude.com/f047885ca3dadf9a16509752ef150ebb9bd424bb.svg){.Logo-module-scss-module__j-nrIq__logo
+loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+width="96" height="31"}
+:::
+
+::::: TestimonialCard-module-scss-module__O6LKwW__contentColumn
+> "Canva plans to leverage Skills to customize agents and expand what
+> they can do. This unlocks new ways to bring Canva deeper into agentic
+> workflows---helping teams capture their unique context and create
+> stunning, high-quality designs effortlessly."
+
+:::: TestimonialCard-module-scss-module__O6LKwW__footer
+::: TestimonialCard-module-scss-module__O6LKwW__author
+[Anwar Haneef, GM & Head of
+Ecosystem]{.TestimonialCard-module-scss-module__O6LKwW__authorName
+.text-caption}
+:::
+::::
+:::::
+:::::::
+::::::::
+
+:::::::: {.Testimonials-module-scss-module__b75YDq__carouselItem style="flex:0 0 auto" aria-hidden="true" inert="" clone=""}
+::::::: {.TestimonialCard-module-scss-module__O6LKwW__card .TestimonialCard-module-scss-module__O6LKwW__vertical .undefined}
+::: TestimonialCard-module-scss-module__O6LKwW__logoColumn
+![Notion](https://assets.claude.com/19e0cdfaef9d2980bddd19cd993076d62b46c0c7.svg){.Logo-module-scss-module__j-nrIq__logo
+loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+width="128" height="36"}
+:::
+
+::::: TestimonialCard-module-scss-module__O6LKwW__contentColumn
+> "With Skills, Claude works seamlessly with Notion - taking users from
+> questions to action faster. Less prompt wrangling on complex tasks,
+> more predictable results."
+
+:::: TestimonialCard-module-scss-module__O6LKwW__footer
+::: TestimonialCard-module-scss-module__O6LKwW__author
+[MJ Felix, Product
+Manager]{.TestimonialCard-module-scss-module__O6LKwW__authorName
+.text-caption}
+:::
+::::
+:::::
+:::::::
+::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+:::::: {.Testimonials-module-scss-module__b75YDq__carouselDesktopNav cta-ignore=""}
+[]{.Button-module-scss-module__1SItCG__icon}
+
+::: {._base-module-scss-module__SsgDWW__wrapper style="width:20px;height:20px"}
+![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0iY3VycmVudENvbG9yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJfYmFzZS1tb2R1bGUtc2Nzcy1tb2R1bGVfX1NzZ0RXV19fdmVjdG9yIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTguMTQ2NDggNC42NDY0OEM4LjM0MTc2IDQuNDUxMzYgOC42NTgzIDQuNDUxMjcgOC44NTM1MiA0LjY0NjQ4QzkuMDQ4NjggNC44NDE3IDkuMDQ4NjIgNS4xNTgyNiA4Ljg1MzUyIDUuMzUzNTJMNC43MDcwMyA5LjUwMDAxSDE2LjVDMTYuNzc2MSA5LjUwMDAxIDE3IDkuNzIzODcgMTcgMTBDMTYuOTk5OSAxMC4yNzYxIDE2Ljc3NjEgMTAuNSAxNi41IDEwLjVINC43MDcwM0w4Ljg1MzUyIDE0LjY0NjVDOS4wNDg2MyAxNC44NDE4IDkuMDQ4NzMgMTUuMTU4MyA4Ljg1MzUyIDE1LjM1MzVDOC42NTgzIDE1LjU0ODcgOC4zNDE3NCAxNS41NDg2IDguMTQ2NDggMTUuMzUzNUwzLjE0NjQ4IDEwLjM1MzVDMy4wNTI3NCAxMC4yNTk4IDMuMDAwMDMgMTAuMTMyNiAzIDEwQzMgOS45MDA2MSAzLjAyOTY3IDkuODA0MTggMy4wODM5OCA5LjcyMjY3TDMuMTQ2NDggOS42NDY0OUw4LjE0NjQ4IDQuNjQ2NDhaIiAvPjwvc3ZnPg==){._base-module-scss-module__SsgDWW__vector}
+:::
+
+::: Testimonials-module-scss-module__b75YDq__carouselDots
+:::
+
+[]{.Button-module-scss-module__1SItCG__icon}
+
+::: {._base-module-scss-module__SsgDWW__wrapper style="width:20px;height:20px"}
+![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0iY3VycmVudENvbG9yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJfYmFzZS1tb2R1bGUtc2Nzcy1tb2R1bGVfX1NzZ0RXV19fdmVjdG9yIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTExLjE0NjUgNC42NDY0OEMxMS4zNDE3IDQuNDUxMjcgMTEuNjU4MiA0LjQ1MTM2IDExLjg1MzUgNC42NDY0OEwxNi44NTM1IDkuNjQ2NDlMMTYuOTE2IDkuNzIyNjdDMTYuOTcwMyA5LjgwNDE4IDE3IDkuOTAwNjEgMTcgMTBDMTcgMTAuMTMyNiAxNi45NDczIDEwLjI1OTggMTYuODUzNSAxMC4zNTM1TDExLjg1MzUgMTUuMzUzNUMxMS42NTgzIDE1LjU0ODYgMTEuMzQxNyAxNS41NDg3IDExLjE0NjUgMTUuMzUzNUMxMC45NTEzIDE1LjE1ODMgMTAuOTUxNCAxNC44NDE4IDExLjE0NjUgMTQuNjQ2NUwxNS4yOTMgMTAuNUgzLjVDMy4yMjM5IDEwLjUgMy4wMDAwNiAxMC4yNzYxIDMgMTBDMyA5LjcyMzg3IDMuMjIzODYgOS41MDAwMSAzLjUgOS41MDAwMUgxNS4yOTNMMTEuMTQ2NSA1LjM1MzUyQzEwLjk1MTQgNS4xNTgyNiAxMC45NTEzIDQuODQxNyAxMS4xNDY1IDQuNjQ2NDhaIiAvPjwvc3ZnPg==){._base-module-scss-module__SsgDWW__vector}
+:::
+::::::
+
+::::: {.Testimonials-module-scss-module__b75YDq__carouselNav cta-ignore=""}
+[]{.Button-module-scss-module__1SItCG__icon}
+
+::: {._base-module-scss-module__SsgDWW__wrapper style="width:20px;height:20px"}
+![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0iY3VycmVudENvbG9yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJfYmFzZS1tb2R1bGUtc2Nzcy1tb2R1bGVfX1NzZ0RXV19fdmVjdG9yIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTguMTQ2NDggNC42NDY0OEM4LjM0MTc2IDQuNDUxMzYgOC42NTgzIDQuNDUxMjcgOC44NTM1MiA0LjY0NjQ4QzkuMDQ4NjggNC44NDE3IDkuMDQ4NjIgNS4xNTgyNiA4Ljg1MzUyIDUuMzUzNTJMNC43MDcwMyA5LjUwMDAxSDE2LjVDMTYuNzc2MSA5LjUwMDAxIDE3IDkuNzIzODcgMTcgMTBDMTYuOTk5OSAxMC4yNzYxIDE2Ljc3NjEgMTAuNSAxNi41IDEwLjVINC43MDcwM0w4Ljg1MzUyIDE0LjY0NjVDOS4wNDg2MyAxNC44NDE4IDkuMDQ4NzMgMTUuMTU4MyA4Ljg1MzUyIDE1LjM1MzVDOC42NTgzIDE1LjU0ODcgOC4zNDE3NCAxNS41NDg2IDguMTQ2NDggMTUuMzUzNUwzLjE0NjQ4IDEwLjM1MzVDMy4wNTI3NCAxMC4yNTk4IDMuMDAwMDMgMTAuMTMyNiAzIDEwQzMgOS45MDA2MSAzLjAyOTY3IDkuODA0MTggMy4wODM5OCA5LjcyMjY3TDMuMTQ2NDggOS42NDY0OUw4LjE0NjQ4IDQuNjQ2NDhaIiAvPjwvc3ZnPg==){._base-module-scss-module__SsgDWW__vector}
+:::
+
+[1/4]{.Testimonials-module-scss-module__b75YDq__carouselCounter}
+
+[]{.Button-module-scss-module__1SItCG__icon}
+
+::: {._base-module-scss-module__SsgDWW__wrapper style="width:20px;height:20px"}
+![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0iY3VycmVudENvbG9yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJfYmFzZS1tb2R1bGUtc2Nzcy1tb2R1bGVfX1NzZ0RXV19fdmVjdG9yIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTExLjE0NjUgNC42NDY0OEMxMS4zNDE3IDQuNDUxMjcgMTEuNjU4MiA0LjQ1MTM2IDExLjg1MzUgNC42NDY0OEwxNi44NTM1IDkuNjQ2NDlMMTYuOTE2IDkuNzIyNjdDMTYuOTcwMyA5LjgwNDE4IDE3IDkuOTAwNjEgMTcgMTBDMTcgMTAuMTMyNiAxNi45NDczIDEwLjI1OTggMTYuODUzNSAxMC4zNTM1TDExLjg1MzUgMTUuMzUzNUMxMS42NTgzIDE1LjU0ODYgMTEuMzQxNyAxNS41NDg3IDExLjE0NjUgMTUuMzUzNUMxMC45NTEzIDE1LjE1ODMgMTAuOTUxNCAxNC44NDE4IDExLjE0NjUgMTQuNjQ2NUwxNS4yOTMgMTAuNUgzLjVDMy4yMjM5IDEwLjUgMy4wMDAwNiAxMC4yNzYxIDMgMTBDMyA5LjcyMzg3IDMuMjIzODYgOS41MDAwMSAzLjUgOS41MDAwMUgxNS4yOTNMMTEuMTQ2NSA1LjM1MzUyQzEwLjk1MTQgNS4xNTgyNiAxMC45NTEzIDQuODQxNyAxMS4xNDY1IDQuNjQ2NDhaIiAvPjwvc3ZnPg==){._base-module-scss-module__SsgDWW__vector}
+:::
+:::::
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+:::: {.ArticleLayout-module-scss-module__W3addq__content .ArticleLayout-module-scss-module__W3addq__afterInterlude}
+::: {.text-rich-text .text-rich-text--article .w-richtext}
+### **Claude Code**
+
+Skills extend Claude Code with your team\'s expertise and workflows.
+Install skills via plugins from the anthropics/skills marketplace.
+Claude loads them automatically when relevant. Share skills through
+version control with your team. You can also manually install skills by
+adding them to `~/.claude/skills`{.text-inline-code}. The Claude Agent
+SDK provides the same Agent Skills support for building custom agents.
+
+## Getting started
+
+- **Claude apps:** [User
+  Guide](https://support.claude.com/en/articles/12580051-teach-claude-your-way-of-working-using-skills)
+  & [Help
+  Center](https://support.claude.com/en/articles/12512176-what-are-skills)
+- **API developers:**
+  [Documentation](https://docs.claude.com/en/api/skills-guide)
+- **Claude Code:**
+  [Documentation](https://docs.claude.com/en/docs/claude-code/skills)
+- **Example Skills to customize:** [GitHub
+  repository](https://github.com/anthropics/skills)
+
+## What\'s next {#what-s-next}
+
+We\'re working toward simplified skill creation workflows and
+enterprise-wide deployment capabilities, making it easier for
+organizations to distribute skills across teams.
+
+Keep in mind, this feature gives Claude access to execute code. While
+powerful, it means being mindful about which skills you use---stick to
+trusted sources to keep your data safe. [Learn
+more](https://support.claude.com/en/articles/12512180-using-skills-in-claude#h_2746475e70).
+:::
+::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+:::::::::::::::::::::::::: {.section .RelatedPosts-module-scss-module__fDzNNG__root cta-section="resourcesRelated"}
+::::::::::::::::::::::::: container
+::: {.header .RelatedPosts-module-scss-module__fDzNNG__header}
+## Related articles {#related-articles .Heading-module-scss-module__AyGdUq__heading .text-headline-2-serif .Heading-module-scss-module__AyGdUq__balance .RelatedPosts-module-scss-module__fDzNNG__title}
+
+Explore more product news and best practices for teams building with
+Claude.
+:::
+
+::::::::::::::::::::::: {.RelatedPosts-module-scss-module__fDzNNG__grid .BlogPostDetail-module-scss-module__oel_OW__relatedGrid}
+[](/resources/articles/claude-duet-waitlist-lifted){.ResourceCard-module-scss-module__q33Tuq__card}
+
+:::: {.ResourceCard-module-scss-module__q33Tuq__header .text-caption}
+[]{.ResourceCard-module-scss-module__q33Tuq__type}
+
+::: {._base-module-scss-module__SsgDWW__wrapper style="width:16px;height:16px"}
+![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0iY3VycmVudENvbG9yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJfYmFzZS1tb2R1bGUtc2Nzcy1tb2R1bGVfX1NzZ0RXV19fdmVjdG9yIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTExLjU4NTkgMkMxMS45ODM3IDIuMDAwMDQgMTIuMzY1MiAyLjE1ODE4IDEyLjY0NjUgMi40Mzk0NUwxNS41NjA1IDUuMzUzNTJDMTUuODQxOCA1LjYzNDc4IDE2IDYuMDE2MjkgMTYgNi40MTQwNlYxNi41QzE2IDE3LjMyODQgMTUuMzI4NCAxOCAxNC41IDE4SDUuNUM0LjcyMzM0IDE4IDQuMDg0NjEgMTcuNDA5NyA0LjAwNzgxIDE2LjY1MzNMNCAxNi41VjMuNUM0IDIuNjcxNTcgNC42NzE1NyAyIDUuNSAySDExLjU4NTlaTTUuNSAzQzUuMjIzODYgMyA1IDMuMjIzODYgNSAzLjVWMTYuNUM1IDE2Ljc3NjEgNS4yMjM4NiAxNyA1LjUgMTdIMTQuNUMxNC43NzYxIDE3IDE1IDE2Ljc3NjEgMTUgMTYuNVY3SDEyLjVDMTEuNjcxNiA3IDExIDYuMzI4NDMgMTEgNS41VjNINS41Wk0xMi41NCAxMy4zMDM3QzEyLjY0ODYgMTMuMDUgMTIuOTQyNSAxMi45MzE3IDEzLjE5NjMgMTMuMDRDMTMuNDUgMTMuMTQ4NiAxMy41NjgzIDEzLjQ0MjUgMTMuNDYgMTMuNjk2M0MxMy4xNjUxIDE0LjM4NTMgMTIuNTg5IDE1IDExLjc5OTggMTVDMTEuMzEzMiAxNC45OTk5IDEwLjkwOCAxNC43NjYzIDEwLjU5OTYgMTQuNDI1OEMxMC4yOTEzIDE0Ljc2NjEgOS44ODY2NyAxNC45OTk5IDkuNDAwMzkgMTVDOC45MTM2NSAxNSA4LjUwNzY5IDE0Ljc2NjUgOC4xOTkyMiAxNC40MjU4QzcuODkwODMgMTQuNzY2MSA3LjQ4NjM2IDE1IDcgMTVDNi43MjM4NiAxNSA2LjUgMTQuNzc2MSA2LjUgMTQuNUM2LjUgMTQuMjIzOSA2LjcyMzg2IDE0IDcgMTRDNy4yMTI0NSAxNCA3LjUxOTE4IDEzLjgxOTkgNy43NDAyMyAxMy4zMDM3TDcuNzc0NDEgMTMuMjM3M0M3Ljg2NDUxIDEzLjA5MTMgOC4wMjUxMyAxMyA4LjIwMDIgMTNDOC40MDAyMiAxMy4wMDAxIDguNTgxNDUgMTMuMTE5OCA4LjY2MDE2IDEzLjMwMzdDOC44ODEyMSAxMy44MTk4IDkuMTg3OTYgMTQgOS40MDAzOSAxNEM5LjYxMjg0IDEzLjk5OTggOS45MTk3IDEzLjgxOTcgMTAuMTQwNiAxMy4zMDM3TDEwLjE3NDggMTMuMjM3M0MxMC4yNjQ5IDEzLjA5MTUgMTAuNDI0OCAxMy4wMDAxIDEwLjU5OTYgMTNDMTAuNzk5NyAxMyAxMC45ODA4IDEzLjExOTggMTEuMDU5NiAxMy4zMDM3QzExLjI4MDYgMTMuODE5OCAxMS41ODc0IDEzLjk5OTkgMTEuNzk5OCAxNEMxMi4wMTIyIDE0IDEyLjMxOSAxMy44MTk4IDEyLjU0IDEzLjMwMzdaTTEyLjU0IDkuMzAzNzFDMTIuNjQ4NiA5LjA1MDAxIDEyLjk0MjUgOC45MzE3NCAxMy4xOTYzIDkuMDQwMDRDMTMuNDUgOS4xNDg2MyAxMy41NjgzIDkuNDQyNTMgMTMuNDYgOS42OTYyOUMxMy4xNjUxIDEwLjM4NTMgMTIuNTg5IDExIDExLjc5OTggMTFDMTEuMzEzMiAxMC45OTk5IDEwLjkwOCAxMC43NjYzIDEwLjU5OTYgMTAuNDI1OEMxMC4yOTEzIDEwLjc2NjEgOS44ODY2NyAxMC45OTk5IDkuNDAwMzkgMTFDOC45MTM2NSAxMSA4LjUwNzY5IDEwLjc2NjUgOC4xOTkyMiAxMC40MjU4QzcuODkwODMgMTAuNzY2MSA3LjQ4NjM2IDExIDcgMTFDNi43MjM4NiAxMSA2LjUgMTAuNzc2MSA2LjUgMTAuNUM2LjUgMTAuMjIzOSA2LjcyMzg2IDEwIDcgMTBDNy4yMTI0NSAxMCA3LjUxOTE4IDkuODE5OSA3Ljc0MDIzIDkuMzAzNzFMNy43NzQ0MSA5LjIzNzNDNy44NjQ1MSA5LjA5MTI2IDguMDI1MTMgOSA4LjIwMDIgOUM4LjQwMDIyIDkuMDAwMDggOC41ODE0NSA5LjExOTgxIDguNjYwMTYgOS4zMDM3MUM4Ljg4MTIxIDkuODE5OCA5LjE4Nzk2IDEwIDkuNDAwMzkgMTBDOS42MTI4NCA5Ljk5OTc4IDkuOTE5NyA5LjgxOTY5IDEwLjE0MDYgOS4zMDM3MUwxMC4xNzQ4IDkuMjM3M0MxMC4yNjQ5IDkuMDkxNDcgMTAuNDI0OCA5LjAwMDE0IDEwLjU5OTYgOUMxMC43OTk3IDkgMTAuOTgwOCA5LjExOTc1IDExLjA1OTYgOS4zMDM3MUMxMS4yODA2IDkuODE5OCAxMS41ODc0IDkuOTk5ODkgMTEuNzk5OCAxMEMxMi4wMTIyIDEwIDEyLjMxOSA5LjgxOTg1IDEyLjU0IDkuMzAzNzFaTTEyIDUuNUMxMiA1Ljc3NjE0IDEyLjIyMzkgNiAxMi41IDZIMTQuNzkzTDEyIDMuMjA3MDNWNS41WiIgLz48L3N2Zz4=){._base-module-scss-module__SsgDWW__vector}
+:::
+
+Article[ ]{.sr-only
+style="white-space:pre;user-select:none;-webkit-user-select:none"}[Dec
+10, 2026]{.ResourceCard-module-scss-module__q33Tuq__meta}
+::::
+
+::::: ResourceCard-module-scss-module__q33Tuq__content
+:::: ResourceCard-module-scss-module__q33Tuq__body
+### Work has a new rhythm with Claude Duet {#work-has-a-new-rhythm-with-claude-duet .ResourceCard-module-scss-module__q33Tuq__title .text-headline-6-serif}
+
+Claude Duet is now out of research preview and available in more than
+150 countries for Pro, Max, Ultra, and Team plans, with no waitlist.
+We\'re working to bring it to the EEA, the UK, and Switzerland next.
+
+::: {.ResourceCard-module-scss-module__q33Tuq__products .text-caption}
+[Claude Duet[ ]{.sr-only
+style="white-space:pre;user-select:none;-webkit-user-select:none"}]{.ResourceCard-module-scss-module__q33Tuq__productTag}
+:::
+::::
+:::::
+
+[](/resources/articles/async-tools){.ResourceCard-module-scss-module__q33Tuq__card}
+
+:::: {.ResourceCard-module-scss-module__q33Tuq__header .text-caption}
+[]{.ResourceCard-module-scss-module__q33Tuq__type}
+
+::: {._base-module-scss-module__SsgDWW__wrapper style="width:16px;height:16px"}
+![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0iY3VycmVudENvbG9yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJfYmFzZS1tb2R1bGUtc2Nzcy1tb2R1bGVfX1NzZ0RXV19fdmVjdG9yIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTExLjU4NTkgMkMxMS45ODM3IDIuMDAwMDQgMTIuMzY1MiAyLjE1ODE4IDEyLjY0NjUgMi40Mzk0NUwxNS41NjA1IDUuMzUzNTJDMTUuODQxOCA1LjYzNDc4IDE2IDYuMDE2MjkgMTYgNi40MTQwNlYxNi41QzE2IDE3LjMyODQgMTUuMzI4NCAxOCAxNC41IDE4SDUuNUM0LjcyMzM0IDE4IDQuMDg0NjEgMTcuNDA5NyA0LjAwNzgxIDE2LjY1MzNMNCAxNi41VjMuNUM0IDIuNjcxNTcgNC42NzE1NyAyIDUuNSAySDExLjU4NTlaTTUuNSAzQzUuMjIzODYgMyA1IDMuMjIzODYgNSAzLjVWMTYuNUM1IDE2Ljc3NjEgNS4yMjM4NiAxNyA1LjUgMTdIMTQuNUMxNC43NzYxIDE3IDE1IDE2Ljc3NjEgMTUgMTYuNVY3SDEyLjVDMTEuNjcxNiA3IDExIDYuMzI4NDMgMTEgNS41VjNINS41Wk0xMi41NCAxMy4zMDM3QzEyLjY0ODYgMTMuMDUgMTIuOTQyNSAxMi45MzE3IDEzLjE5NjMgMTMuMDRDMTMuNDUgMTMuMTQ4NiAxMy41NjgzIDEzLjQ0MjUgMTMuNDYgMTMuNjk2M0MxMy4xNjUxIDE0LjM4NTMgMTIuNTg5IDE1IDExLjc5OTggMTVDMTEuMzEzMiAxNC45OTk5IDEwLjkwOCAxNC43NjYzIDEwLjU5OTYgMTQuNDI1OEMxMC4yOTEzIDE0Ljc2NjEgOS44ODY2NyAxNC45OTk5IDkuNDAwMzkgMTVDOC45MTM2NSAxNSA4LjUwNzY5IDE0Ljc2NjUgOC4xOTkyMiAxNC40MjU4QzcuODkwODMgMTQuNzY2MSA3LjQ4NjM2IDE1IDcgMTVDNi43MjM4NiAxNSA2LjUgMTQuNzc2MSA2LjUgMTQuNUM2LjUgMTQuMjIzOSA2LjcyMzg2IDE0IDcgMTRDNy4yMTI0NSAxNCA3LjUxOTE4IDEzLjgxOTkgNy43NDAyMyAxMy4zMDM3TDcuNzc0NDEgMTMuMjM3M0M3Ljg2NDUxIDEzLjA5MTMgOC4wMjUxMyAxMyA4LjIwMDIgMTNDOC40MDAyMiAxMy4wMDAxIDguNTgxNDUgMTMuMTE5OCA4LjY2MDE2IDEzLjMwMzdDOC44ODEyMSAxMy44MTk4IDkuMTg3OTYgMTQgOS40MDAzOSAxNEM5LjYxMjg0IDEzLjk5OTggOS45MTk3IDEzLjgxOTcgMTAuMTQwNiAxMy4zMDM3TDEwLjE3NDggMTMuMjM3M0MxMC4yNjQ5IDEzLjA5MTUgMTAuNDI0OCAxMy4wMDAxIDEwLjU5OTYgMTNDMTAuNzk5NyAxMyAxMC45ODA4IDEzLjExOTggMTEuMDU5NiAxMy4zMDM3QzExLjI4MDYgMTMuODE5OCAxMS41ODc0IDEzLjk5OTkgMTEuNzk5OCAxNEMxMi4wMTIyIDE0IDEyLjMxOSAxMy44MTk4IDEyLjU0IDEzLjMwMzdaTTEyLjU0IDkuMzAzNzFDMTIuNjQ4NiA5LjA1MDAxIDEyLjk0MjUgOC45MzE3NCAxMy4xOTYzIDkuMDQwMDRDMTMuNDUgOS4xNDg2MyAxMy41NjgzIDkuNDQyNTMgMTMuNDYgOS42OTYyOUMxMy4xNjUxIDEwLjM4NTMgMTIuNTg5IDExIDExLjc5OTggMTFDMTEuMzEzMiAxMC45OTk5IDEwLjkwOCAxMC43NjYzIDEwLjU5OTYgMTAuNDI1OEMxMC4yOTEzIDEwLjc2NjEgOS44ODY2NyAxMC45OTk5IDkuNDAwMzkgMTFDOC45MTM2NSAxMSA4LjUwNzY5IDEwLjc2NjUgOC4xOTkyMiAxMC40MjU4QzcuODkwODMgMTAuNzY2MSA3LjQ4NjM2IDExIDcgMTFDNi43MjM4NiAxMSA2LjUgMTAuNzc2MSA2LjUgMTAuNUM2LjUgMTAuMjIzOSA2LjcyMzg2IDEwIDcgMTBDNy4yMTI0NSAxMCA3LjUxOTE4IDkuODE5OSA3Ljc0MDIzIDkuMzAzNzFMNy43NzQ0MSA5LjIzNzNDNy44NjQ1MSA5LjA5MTI2IDguMDI1MTMgOSA4LjIwMDIgOUM4LjQwMDIyIDkuMDAwMDggOC41ODE0NSA5LjExOTgxIDguNjYwMTYgOS4zMDM3MUM4Ljg4MTIxIDkuODE5OCA5LjE4Nzk2IDEwIDkuNDAwMzkgMTBDOS42MTI4NCA5Ljk5OTc4IDkuOTE5NyA5LjgxOTY5IDEwLjE0MDYgOS4zMDM3MUwxMC4xNzQ4IDkuMjM3M0MxMC4yNjQ5IDkuMDkxNDcgMTAuNDI0OCA5LjAwMDE0IDEwLjU5OTYgOUMxMC43OTk3IDkgMTAuOTgwOCA5LjExOTc1IDExLjA1OTYgOS4zMDM3MUMxMS4yODA2IDkuODE5OCAxMS41ODc0IDkuOTk5ODkgMTEuNzk5OCAxMEMxMi4wMTIyIDEwIDEyLjMxOSA5LjgxOTg1IDEyLjU0IDkuMzAzNzFaTTEyIDUuNUMxMiA1Ljc3NjE0IDEyLjIyMzkgNiAxMi41IDZIMTQuNzkzTDEyIDMuMjA3MDNWNS41WiIgLz48L3N2Zz4=){._base-module-scss-module__SsgDWW__vector}
+:::
+
+Article[ ]{.sr-only
+style="white-space:pre;user-select:none;-webkit-user-select:none"}[Dec
+9, 2026]{.ResourceCard-module-scss-module__q33Tuq__meta}
+::::
+
+::::: ResourceCard-module-scss-module__q33Tuq__content
+:::: ResourceCard-module-scss-module__q33Tuq__body
+### Keep agents working while they wait for tools {#keep-agents-working-while-they-wait-for-tools .ResourceCard-module-scss-module__q33Tuq__title .text-headline-6-serif}
+
+::: {.ResourceCard-module-scss-module__q33Tuq__products .text-caption}
+[[![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0iY3VycmVudENvbG9yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Ik0xNi40OTk3IDMuOTAwNjNDMTcuMzgzMyAzLjkwMDYzIDE4LjA5OTMgNC42MTY2IDE4LjA5OTMgNS41MDAyNFYxNC41MDAyQzE4LjA5OTMgMTUuMzgzOSAxNy4zODMzIDE2LjA5OTggMTYuNDk5NyAxNi4wOTk4SDMuNDk5NjdDMi42MTYxNyAxNi4wOTk3IDEuOTAwMDYgMTUuMzgzOCAxLjkwMDA2IDE0LjUwMDJWMTAuNTAwMkMxLjkwMDA4IDEwLjE2OSAyLjE2ODQ2IDkuOTAwODEgMi40OTk2NyA5LjkwMDYzQzIuODMxMDMgOS45MDA2MyAzLjA5OTI2IDEwLjE2ODkgMy4wOTkyOCAxMC41MDAyVjE0LjUwMDJDMy4wOTkyOCAxNC43MjEgMy4yNzg5MSAxNC45MDA0IDMuNDk5NjcgMTQuOTAwNkgxNi40OTk3QzE2LjcyMDYgMTQuOTAwNiAxNi45MDAxIDE0LjcyMTEgMTYuOTAwMSAxNC41MDAyVjUuNTAwMjRDMTYuOSA1LjI3OTM0IDE2LjcyMDYgNS4wOTk4NCAxNi40OTk3IDUuMDk5ODRIMTMuNDk5N0MxMy4xNjg0IDUuMDk5NjcgMTIuOTAwMSA0LjgzMTUgMTIuOTAwMSA0LjUwMDI0QzEyLjkwMDEgNC4xNjg5OSAxMy4xNjg1IDMuOTAwODEgMTMuNDk5NyAzLjkwMDYzSDE2LjQ5OTdaTTQuMDc1ODQgMy41NzY0MUM0LjMxMDE0IDMuMzQyMTEgNC42ODkxOCAzLjM0MjE1IDQuOTIzNSAzLjU3NjQxQzUuMTU3ODEgMy44MTA3MiA1LjE1NzgxIDQuMTg5NzUgNC45MjM1IDQuNDI0MDZMMy4zNDczMiA2LjAwMDI0TDQuOTIzNSA3LjU3NjQxQzUuMTU3ODEgNy44MTA3MiA1LjE1NzgxIDguMTg5NzUgNC45MjM1IDguNDI0MDZDNC42ODkxNiA4LjY1ODEgNC4zMTAwNiA4LjY1ODI5IDQuMDc1ODQgOC40MjQwNkwyLjA3NTg0IDYuNDI0MDZMMS45OTg2OSA2LjMzMDMxQzEuODQ0OTcgNi4wOTc1MyAxLjg3MTA2IDUuNzgxNDUgMi4wNzU4NCA1LjU3NjQxTDQuMDc1ODQgMy41NzY0MVpNNy42NDUxOCAzLjQxODJDNy45NjY2NSAzLjQ5ODU3IDguMTYyMDcgMy44MjQyNyA4LjA4MTcgNC4xNDU3NEw3LjA4MTcgOC4xNDU3NEM3LjAwMTIgOC40NjcwNCA2LjY3NTU0IDguNjYyNjEgNi4zNTQxNiA4LjU4MjI3QzYuMDMyOTQgOC41MDE4MSA1LjgzNzQ5IDguMTc2MDIgNS45MTc2NCA3Ljg1NDczTDYuOTE3NjQgMy44NTQ3M0M2Ljk5Nzk4IDMuNTMzMzQgNy4zMjM3OCAzLjMzOCA3LjY0NTE4IDMuNDE4MlpNOS4wNzU4NCAzLjU3NjQxQzkuMzEwMSAzLjM0MjE1IDkuNjg5MTcgMy4zNDIyNSA5LjkyMzUgMy41NzY0MUwxMS45MjM1IDUuNTc2NDFDMTIuMDM2IDUuNjg4OTMgMTIuMDk5MyA1Ljg0MTExIDEyLjA5OTMgNi4wMDAyNEMxMi4wOTkzIDYuMTE5NjMgMTIuMDY0IDYuMjM1MzcgMTEuOTk4NyA2LjMzMzI0TDExLjkyMzUgNi40MjQwNkw5LjkyMzUgOC40MjQwNkM5LjY4OTE3IDguNjU4MTcgOS4zMTAwOSA4LjY1ODMxIDkuMDc1ODQgOC40MjQwNkM4Ljg0MTc2IDguMTg5OCA4Ljg0MTc4IDcuODEwNjggOS4wNzU4NCA3LjU3NjQxTDEwLjY1MiA2LjAwMDI0TDkuMDc1ODQgNC40MjQwNkM4Ljg0MTc2IDQuMTg5OCA4Ljg0MTc4IDMuODEwNjggOS4wNzU4NCAzLjU3NjQxWiIgLz48L3N2Zz4=)]{.ResourceCard-module-scss-module__q33Tuq__markupIcon
+aria-hidden="true"}Claude Platform[ ]{.sr-only
+style="white-space:pre;user-select:none;-webkit-user-select:none"}]{.ResourceCard-module-scss-module__q33Tuq__productTag}[[![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0iY3VycmVudENvbG9yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Ik01LjAwMDQ1IDIuNDAwMzhDNS45NTE1MyAyLjQwMDU4IDYuNzUzMTQgMy4wMzMyMSA3LjAxMTIgMy45MDAzOEgxMy43NTA1QzE1LjYwMDQgMy45MDA2MyAxNy4xMDAxIDUuMzk5OTkgMTcuMTAwMSA3LjI0OTk5QzE3LjEwMDEgOS4wOTk5OSAxNS42MDA0IDEwLjU5OTQgMTMuNzUwNSAxMC41OTk2SDEzLjI0ODVMMTAuNDI0MyAxMy40MjM4QzEwLjE5IDEzLjY1ODEgOS44MTA5NiAxMy42NTc5IDkuNTc2NjIgMTMuNDIzOEw2Ljc1MjQxIDEwLjU5OTZINi4yNTA0NUM1LjA2MzA0IDEwLjU5OTYgNC4xMDAwNyAxMS41NjI2IDQuMTAwMDYgMTIuNzVDNC4xMDAwNiAxMy45Mzc0IDUuMDYzMDQgMTQuOTAwNCA2LjI1MDQ1IDE0LjkwMDRIMTIuOTg4N0MxMy4yNDY4IDE0LjAzMzEgMTQuMDQ5MiAxMy40MDA0IDE1LjAwMDUgMTMuNDAwNEMxNi4xNiAxMy40MDA2IDE3LjEwMDEgMTQuMzQwNCAxNy4xMDAxIDE1LjVDMTcuMTAwMSAxNi42NTk2IDE2LjE2IDE3LjU5OTQgMTUuMDAwNSAxNy41OTk2QzE0LjA0OTIgMTcuNTk5NiAxMy4yNDY4IDE2Ljk2NjkgMTIuOTg4NyAxNi4wOTk2SDYuMjUwNDVDNC40MDAzIDE2LjA5OTYgMi45MDA4NCAxNC42MDAxIDIuOTAwODQgMTIuNzVDMi45MDA4NSAxMC44OTk4IDQuNDAwMyA5LjQwMDM4IDYuMjUwNDUgOS40MDAzOEg2Ljc1MjQxTDkuNTc2NjIgNi41NzYxNkw5LjY3MDM3IDYuNDk5MDJDOS45MDMyNCA2LjM0NTQ2IDEwLjIxOTMgNi4zNzEyMiAxMC40MjQzIDYuNTc2MTZMMTMuMjQ4NSA5LjQwMDM4SDEzLjc1MDVDMTQuOTM3NyA5LjQwMDE0IDE1LjkwMDggOC40MzcyNSAxNS45MDA4IDcuMjQ5OTlDMTUuOTAwOCA2LjA2Mjc0IDE0LjkzNzcgNS4wOTk4NSAxMy43NTA1IDUuMDk5Nkg3LjAxMTJDNi43NTMxNCA1Ljk2Njc4IDUuOTUxNTMgNi41OTk0IDUuMDAwNDUgNi41OTk2QzMuODQwNjUgNi41OTk2IDIuOTAwODQgNS42NTk3OSAyLjkwMDg0IDQuNDk5OTlDMi45MDA4NSAzLjM0MDIgMy44NDA2NiAyLjQwMDM4IDUuMDAwNDUgMi40MDAzOFpNMTUuMDAwNSAxNC41OTk2QzE0LjUwMzQgMTQuNTk5NiAxNC4xMDAxIDE1LjAwMjkgMTQuMTAwMSAxNS41QzE0LjEwMDEgMTUuOTk3IDE0LjUwMzQgMTYuNDAwNCAxNS4wMDA1IDE2LjQwMDRDMTUuNDk3MyAxNi40MDAxIDE1LjkwMDggMTUuOTk2OSAxNS45MDA4IDE1LjVDMTUuOTAwOCAxNS4wMDMxIDE1LjQ5NzMgMTQuNTk5OCAxNS4wMDA1IDE0LjU5OTZaTTcuODQ4MTEgOS45OTk5OUwxMC4wMDA1IDEyLjE1MjNMMTIuMTUyOCA5Ljk5OTk5TDEwLjAwMDUgNy44NDc2NUw3Ljg0ODExIDkuOTk5OTlaTTUuMDAwNDUgMy41OTk2QzQuNTAzNCAzLjU5OTYgNC4xMDAwNyA0LjAwMjk0IDQuMTAwMDYgNC40OTk5OUM0LjEwMDA2IDQuOTk3MDUgNC41MDM0IDUuNDAwMzggNS4wMDA0NSA1LjQwMDM4QzUuNDk3MyA1LjQwMDE0IDUuOTAwODQgNC45OTY5IDUuOTAwODQgNC40OTk5OUM1LjkwMDg0IDQuMDAzMDkgNS40OTczIDMuNTk5ODUgNS4wMDA0NSAzLjU5OTZaIiAvPjwvc3ZnPg==)]{.ResourceCard-module-scss-module__q33Tuq__markupIcon
+aria-hidden="true"}Claude Managed Agents[ ]{.sr-only
+style="white-space:pre;user-select:none;-webkit-user-select:none"}]{.ResourceCard-module-scss-module__q33Tuq__productTag}
+:::
+::::
+:::::
+
+[](/resources/articles/explore-artifacts){.ResourceCard-module-scss-module__q33Tuq__card}
+
+:::: {.ResourceCard-module-scss-module__q33Tuq__header .text-caption}
+[]{.ResourceCard-module-scss-module__q33Tuq__type}
+
+::: {._base-module-scss-module__SsgDWW__wrapper style="width:16px;height:16px"}
+![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0iY3VycmVudENvbG9yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJfYmFzZS1tb2R1bGUtc2Nzcy1tb2R1bGVfX1NzZ0RXV19fdmVjdG9yIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTExLjU4NTkgMkMxMS45ODM3IDIuMDAwMDQgMTIuMzY1MiAyLjE1ODE4IDEyLjY0NjUgMi40Mzk0NUwxNS41NjA1IDUuMzUzNTJDMTUuODQxOCA1LjYzNDc4IDE2IDYuMDE2MjkgMTYgNi40MTQwNlYxNi41QzE2IDE3LjMyODQgMTUuMzI4NCAxOCAxNC41IDE4SDUuNUM0LjcyMzM0IDE4IDQuMDg0NjEgMTcuNDA5NyA0LjAwNzgxIDE2LjY1MzNMNCAxNi41VjMuNUM0IDIuNjcxNTcgNC42NzE1NyAyIDUuNSAySDExLjU4NTlaTTUuNSAzQzUuMjIzODYgMyA1IDMuMjIzODYgNSAzLjVWMTYuNUM1IDE2Ljc3NjEgNS4yMjM4NiAxNyA1LjUgMTdIMTQuNUMxNC43NzYxIDE3IDE1IDE2Ljc3NjEgMTUgMTYuNVY3SDEyLjVDMTEuNjcxNiA3IDExIDYuMzI4NDMgMTEgNS41VjNINS41Wk0xMi41NCAxMy4zMDM3QzEyLjY0ODYgMTMuMDUgMTIuOTQyNSAxMi45MzE3IDEzLjE5NjMgMTMuMDRDMTMuNDUgMTMuMTQ4NiAxMy41NjgzIDEzLjQ0MjUgMTMuNDYgMTMuNjk2M0MxMy4xNjUxIDE0LjM4NTMgMTIuNTg5IDE1IDExLjc5OTggMTVDMTEuMzEzMiAxNC45OTk5IDEwLjkwOCAxNC43NjYzIDEwLjU5OTYgMTQuNDI1OEMxMC4yOTEzIDE0Ljc2NjEgOS44ODY2NyAxNC45OTk5IDkuNDAwMzkgMTVDOC45MTM2NSAxNSA4LjUwNzY5IDE0Ljc2NjUgOC4xOTkyMiAxNC40MjU4QzcuODkwODMgMTQuNzY2MSA3LjQ4NjM2IDE1IDcgMTVDNi43MjM4NiAxNSA2LjUgMTQuNzc2MSA2LjUgMTQuNUM2LjUgMTQuMjIzOSA2LjcyMzg2IDE0IDcgMTRDNy4yMTI0NSAxNCA3LjUxOTE4IDEzLjgxOTkgNy43NDAyMyAxMy4zMDM3TDcuNzc0NDEgMTMuMjM3M0M3Ljg2NDUxIDEzLjA5MTMgOC4wMjUxMyAxMyA4LjIwMDIgMTNDOC40MDAyMiAxMy4wMDAxIDguNTgxNDUgMTMuMTE5OCA4LjY2MDE2IDEzLjMwMzdDOC44ODEyMSAxMy44MTk4IDkuMTg3OTYgMTQgOS40MDAzOSAxNEM5LjYxMjg0IDEzLjk5OTggOS45MTk3IDEzLjgxOTcgMTAuMTQwNiAxMy4zMDM3TDEwLjE3NDggMTMuMjM3M0MxMC4yNjQ5IDEzLjA5MTUgMTAuNDI0OCAxMy4wMDAxIDEwLjU5OTYgMTNDMTAuNzk5NyAxMyAxMC45ODA4IDEzLjExOTggMTEuMDU5NiAxMy4zMDM3QzExLjI4MDYgMTMuODE5OCAxMS41ODc0IDEzLjk5OTkgMTEuNzk5OCAxNEMxMi4wMTIyIDE0IDEyLjMxOSAxMy44MTk4IDEyLjU0IDEzLjMwMzdaTTEyLjU0IDkuMzAzNzFDMTIuNjQ4NiA5LjA1MDAxIDEyLjk0MjUgOC45MzE3NCAxMy4xOTYzIDkuMDQwMDRDMTMuNDUgOS4xNDg2MyAxMy41NjgzIDkuNDQyNTMgMTMuNDYgOS42OTYyOUMxMy4xNjUxIDEwLjM4NTMgMTIuNTg5IDExIDExLjc5OTggMTFDMTEuMzEzMiAxMC45OTk5IDEwLjkwOCAxMC43NjYzIDEwLjU5OTYgMTAuNDI1OEMxMC4yOTEzIDEwLjc2NjEgOS44ODY2NyAxMC45OTk5IDkuNDAwMzkgMTFDOC45MTM2NSAxMSA4LjUwNzY5IDEwLjc2NjUgOC4xOTkyMiAxMC40MjU4QzcuODkwODMgMTAuNzY2MSA3LjQ4NjM2IDExIDcgMTFDNi43MjM4NiAxMSA2LjUgMTAuNzc2MSA2LjUgMTAuNUM2LjUgMTAuMjIzOSA2LjcyMzg2IDEwIDcgMTBDNy4yMTI0NSAxMCA3LjUxOTE4IDkuODE5OSA3Ljc0MDIzIDkuMzAzNzFMNy43NzQ0MSA5LjIzNzNDNy44NjQ1MSA5LjA5MTI2IDguMDI1MTMgOSA4LjIwMDIgOUM4LjQwMDIyIDkuMDAwMDggOC41ODE0NSA5LjExOTgxIDguNjYwMTYgOS4zMDM3MUM4Ljg4MTIxIDkuODE5OCA5LjE4Nzk2IDEwIDkuNDAwMzkgMTBDOS42MTI4NCA5Ljk5OTc4IDkuOTE5NyA5LjgxOTY5IDEwLjE0MDYgOS4zMDM3MUwxMC4xNzQ4IDkuMjM3M0MxMC4yNjQ5IDkuMDkxNDcgMTAuNDI0OCA5LjAwMDE0IDEwLjU5OTYgOUMxMC43OTk3IDkgMTAuOTgwOCA5LjExOTc1IDExLjA1OTYgOS4zMDM3MUMxMS4yODA2IDkuODE5OCAxMS41ODc0IDkuOTk5ODkgMTEuNzk5OCAxMEMxMi4wMTIyIDEwIDEyLjMxOSA5LjgxOTg1IDEyLjU0IDkuMzAzNzFaTTEyIDUuNUMxMiA1Ljc3NjE0IDEyLjIyMzkgNiAxMi41IDZIMTQuNzkzTDEyIDMuMjA3MDNWNS41WiIgLz48L3N2Zz4=){._base-module-scss-module__SsgDWW__vector}
+:::
+
+Article[ ]{.sr-only
+style="white-space:pre;user-select:none;-webkit-user-select:none"}[Dec
+9, 2026]{.ResourceCard-module-scss-module__q33Tuq__meta}
+::::
+
+::::: ResourceCard-module-scss-module__q33Tuq__content
+:::: ResourceCard-module-scss-module__q33Tuq__body
+### Find and build on artifacts your coworkers share {#find-and-build-on-artifacts-your-coworkers-share .ResourceCard-module-scss-module__q33Tuq__title .text-headline-6-serif}
+
+A new Explore page helps your team find what coworkers share, plus a
+public page for ideas
+
+::: {.ResourceCard-module-scss-module__q33Tuq__products .text-caption}
+[[![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0iY3VycmVudENvbG9yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Ik0xNS4wMzc2IDcuMzc1OThDMTUuMjQ4NiA3LjEyMDUgMTUuNjI2OCA3LjA4Mzk4IDE1Ljg4MjMgNy4yOTQ5MkMxNy4yMzU3IDguNDEyODEgMTguMTAwMSAxMC4xMDY3IDE4LjEwMDEgMTIuMDAxQzE4LjA5OTkgMTMuNDY4OSAxNy41OCAxNC44MTYxIDE2LjcxNjMgMTUuODY4MkwxNy45MjQzIDE3LjA3NjJDMTguMDk1NiAxNy4yNDc4IDE4LjE0NyAxNy41MDY0IDE4LjA1NDIgMTcuNzMwNUMxNy45NjEyIDE3Ljk1NDIgMTcuNzQyNyAxOC4xMDA0IDE3LjUwMDUgMTguMTAwNkgxMi4wMDA1QzEwLjEwNjIgMTguMTAwNiA4LjQxMjMgMTcuMjM2MiA3LjI5NDQxIDE1Ljg4MjhDNy4wODM1IDE1LjYyNzMgNy4xMjAwOCAxNS4yNDkxIDcuMzc1NDYgMTUuMDM4MUM3LjYzMDkzIDE0LjgyNzIgOC4wMDkxOSAxNC44NjI4IDguMjIwMTkgMTUuMTE4MkM5LjExOTg5IDE2LjIwNzMgMTAuNDc5MiAxNi45MDA0IDEyLjAwMDUgMTYuOTAwNEgxNi4wNTEyTDE1LjQ2NDMgMTYuMzEzNUMxNS4yMzAyIDE2LjA3OTIgMTUuMjMwMiAxNS42OTkxIDE1LjQ2NDMgMTUuNDY0OEMxNi4zNTE3IDE0LjU3NzUgMTYuODk5NyAxMy4zNTM4IDE2Ljg5OTkgMTIuMDAxQzE2Ljg5OTkgMTAuNDc5NyAxNi4yMDY4IDkuMTIwNCAxNS4xMTc3IDguMjIwN0MxNC44NjI0IDguMDA5NzUgMTQuODI2OSA3LjYzMTQ0IDE1LjAzNzYgNy4zNzU5OFpNOC4wMDA0NiAxLjkwMDM5QzExLjM2OTIgMS45MDA2NCAxNC4xMDAxIDQuNjMxMjIgMTQuMTAwMSA4QzE0LjEwMDEgMTEuMzY4OCAxMS4zNjkyIDE0LjA5OTQgOC4wMDA0NiAxNC4wOTk2SDIuNTAwNDZDMi4yNTc4NSAxNC4wOTk2IDIuMDM4NjkgMTMuOTUzNiAxLjk0NTc4IDEzLjcyOTVDMS44NTMwNCAxMy41MDUzIDEuOTA1MSAxMy4yNDc3IDIuMDc2NjQgMTMuMDc2MkwzLjI4NDY0IDExLjg2NzJDMi40MjA3NyAxMC44MTUgMS45MDA4NiA5LjQ2ODIxIDEuOTAwODYgOEMxLjkwMDg2IDQuNjMxMDYgNC42MzE1MyAxLjkwMDM5IDguMDAwNDYgMS45MDAzOVpNOC4wMDA0NiAzLjA5OTYxQzUuMjk0MjcgMy4wOTk2MSAzLjEwMDA3IDUuMjkzOCAzLjEwMDA3IDhDMy4xMDAwNyA5LjM1MzEgMy42NDgxMiAxMC41NzczIDQuNTM1NjIgMTEuNDY0OEM0Ljc2OTYzIDExLjY5OTEgNC43Njk2MyAxMi4wNzgyIDQuNTM1NjIgMTIuMzEyNUwzLjk0NzczIDEyLjkwMDRIOC4wMDA0NkMxMC43MDY0IDEyLjkwMDEgMTIuOTAwOSAxMC43MDYgMTIuOTAwOSA4QzEyLjkwMDkgNS4yOTM5NiAxMC43MDY0IDMuMDk5ODYgOC4wMDA0NiAzLjA5OTYxWiIgLz48L3N2Zz4=)]{.ResourceCard-module-scss-module__q33Tuq__markupIcon
+aria-hidden="true"}Claude apps[ ]{.sr-only
+style="white-space:pre;user-select:none;-webkit-user-select:none"}]{.ResourceCard-module-scss-module__q33Tuq__productTag}
+:::
+::::
+:::::
+
+[](/resources/articles/microsoft-purview-sensitivity-labels){.ResourceCard-module-scss-module__q33Tuq__card}
+
+:::: {.ResourceCard-module-scss-module__q33Tuq__header .text-caption}
+[]{.ResourceCard-module-scss-module__q33Tuq__type}
+
+::: {._base-module-scss-module__SsgDWW__wrapper style="width:16px;height:16px"}
+![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0iY3VycmVudENvbG9yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJfYmFzZS1tb2R1bGUtc2Nzcy1tb2R1bGVfX1NzZ0RXV19fdmVjdG9yIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTExLjU4NTkgMkMxMS45ODM3IDIuMDAwMDQgMTIuMzY1MiAyLjE1ODE4IDEyLjY0NjUgMi40Mzk0NUwxNS41NjA1IDUuMzUzNTJDMTUuODQxOCA1LjYzNDc4IDE2IDYuMDE2MjkgMTYgNi40MTQwNlYxNi41QzE2IDE3LjMyODQgMTUuMzI4NCAxOCAxNC41IDE4SDUuNUM0LjcyMzM0IDE4IDQuMDg0NjEgMTcuNDA5NyA0LjAwNzgxIDE2LjY1MzNMNCAxNi41VjMuNUM0IDIuNjcxNTcgNC42NzE1NyAyIDUuNSAySDExLjU4NTlaTTUuNSAzQzUuMjIzODYgMyA1IDMuMjIzODYgNSAzLjVWMTYuNUM1IDE2Ljc3NjEgNS4yMjM4NiAxNyA1LjUgMTdIMTQuNUMxNC43NzYxIDE3IDE1IDE2Ljc3NjEgMTUgMTYuNVY3SDEyLjVDMTEuNjcxNiA3IDExIDYuMzI4NDMgMTEgNS41VjNINS41Wk0xMi41NCAxMy4zMDM3QzEyLjY0ODYgMTMuMDUgMTIuOTQyNSAxMi45MzE3IDEzLjE5NjMgMTMuMDRDMTMuNDUgMTMuMTQ4NiAxMy41NjgzIDEzLjQ0MjUgMTMuNDYgMTMuNjk2M0MxMy4xNjUxIDE0LjM4NTMgMTIuNTg5IDE1IDExLjc5OTggMTVDMTEuMzEzMiAxNC45OTk5IDEwLjkwOCAxNC43NjYzIDEwLjU5OTYgMTQuNDI1OEMxMC4yOTEzIDE0Ljc2NjEgOS44ODY2NyAxNC45OTk5IDkuNDAwMzkgMTVDOC45MTM2NSAxNSA4LjUwNzY5IDE0Ljc2NjUgOC4xOTkyMiAxNC40MjU4QzcuODkwODMgMTQuNzY2MSA3LjQ4NjM2IDE1IDcgMTVDNi43MjM4NiAxNSA2LjUgMTQuNzc2MSA2LjUgMTQuNUM2LjUgMTQuMjIzOSA2LjcyMzg2IDE0IDcgMTRDNy4yMTI0NSAxNCA3LjUxOTE4IDEzLjgxOTkgNy43NDAyMyAxMy4zMDM3TDcuNzc0NDEgMTMuMjM3M0M3Ljg2NDUxIDEzLjA5MTMgOC4wMjUxMyAxMyA4LjIwMDIgMTNDOC40MDAyMiAxMy4wMDAxIDguNTgxNDUgMTMuMTE5OCA4LjY2MDE2IDEzLjMwMzdDOC44ODEyMSAxMy44MTk4IDkuMTg3OTYgMTQgOS40MDAzOSAxNEM5LjYxMjg0IDEzLjk5OTggOS45MTk3IDEzLjgxOTcgMTAuMTQwNiAxMy4zMDM3TDEwLjE3NDggMTMuMjM3M0MxMC4yNjQ5IDEzLjA5MTUgMTAuNDI0OCAxMy4wMDAxIDEwLjU5OTYgMTNDMTAuNzk5NyAxMyAxMC45ODA4IDEzLjExOTggMTEuMDU5NiAxMy4zMDM3QzExLjI4MDYgMTMuODE5OCAxMS41ODc0IDEzLjk5OTkgMTEuNzk5OCAxNEMxMi4wMTIyIDE0IDEyLjMxOSAxMy44MTk4IDEyLjU0IDEzLjMwMzdaTTEyLjU0IDkuMzAzNzFDMTIuNjQ4NiA5LjA1MDAxIDEyLjk0MjUgOC45MzE3NCAxMy4xOTYzIDkuMDQwMDRDMTMuNDUgOS4xNDg2MyAxMy41NjgzIDkuNDQyNTMgMTMuNDYgOS42OTYyOUMxMy4xNjUxIDEwLjM4NTMgMTIuNTg5IDExIDExLjc5OTggMTFDMTEuMzEzMiAxMC45OTk5IDEwLjkwOCAxMC43NjYzIDEwLjU5OTYgMTAuNDI1OEMxMC4yOTEzIDEwLjc2NjEgOS44ODY2NyAxMC45OTk5IDkuNDAwMzkgMTFDOC45MTM2NSAxMSA4LjUwNzY5IDEwLjc2NjUgOC4xOTkyMiAxMC40MjU4QzcuODkwODMgMTAuNzY2MSA3LjQ4NjM2IDExIDcgMTFDNi43MjM4NiAxMSA2LjUgMTAuNzc2MSA2LjUgMTAuNUM2LjUgMTAuMjIzOSA2LjcyMzg2IDEwIDcgMTBDNy4yMTI0NSAxMCA3LjUxOTE4IDkuODE5OSA3Ljc0MDIzIDkuMzAzNzFMNy43NzQ0MSA5LjIzNzNDNy44NjQ1MSA5LjA5MTI2IDguMDI1MTMgOSA4LjIwMDIgOUM4LjQwMDIyIDkuMDAwMDggOC41ODE0NSA5LjExOTgxIDguNjYwMTYgOS4zMDM3MUM4Ljg4MTIxIDkuODE5OCA5LjE4Nzk2IDEwIDkuNDAwMzkgMTBDOS42MTI4NCA5Ljk5OTc4IDkuOTE5NyA5LjgxOTY5IDEwLjE0MDYgOS4zMDM3MUwxMC4xNzQ4IDkuMjM3M0MxMC4yNjQ5IDkuMDkxNDcgMTAuNDI0OCA5LjAwMDE0IDEwLjU5OTYgOUMxMC43OTk3IDkgMTAuOTgwOCA5LjExOTc1IDExLjA1OTYgOS4zMDM3MUMxMS4yODA2IDkuODE5OCAxMS41ODc0IDkuOTk5ODkgMTEuNzk5OCAxMEMxMi4wMTIyIDEwIDEyLjMxOSA5LjgxOTg1IDEyLjU0IDkuMzAzNzFaTTEyIDUuNUMxMiA1Ljc3NjE0IDEyLjIyMzkgNiAxMi41IDZIMTQuNzkzTDEyIDMuMjA3MDNWNS41WiIgLz48L3N2Zz4=){._base-module-scss-module__SsgDWW__vector}
+:::
+
+Article[ ]{.sr-only
+style="white-space:pre;user-select:none;-webkit-user-select:none"}[Dec
+9, 2026]{.ResourceCard-module-scss-module__q33Tuq__meta}
+::::
+
+::::: ResourceCard-module-scss-module__q33Tuq__content
+:::: ResourceCard-module-scss-module__q33Tuq__body
+### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP) {#claude-enterprise-supports-microsoft-purview-sensitivity-labels-mip .ResourceCard-module-scss-module__q33Tuq__title .text-headline-6-serif}
+
+::: {.ResourceCard-module-scss-module__q33Tuq__products .text-caption}
+[[![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0iY3VycmVudENvbG9yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Ik0xMS4xMTIzIDEuOTc3ODZDMTIuMTIxOSAxLjcyNTcyIDEzLjA5OTUgMi40ODk5MyAxMy4wOTk2IDMuNTMwNlY2LjkwMDcxSDE1LjVDMTYuMzgzNyA2LjkwMDcxIDE3LjA5OTYgNy42MTY2NyAxNy4wOTk2IDguNTAwMzJWMTUuNTAwM0MxNy4wOTk2IDE2LjM4NCAxNi4zODM2IDE3LjA5OTkgMTUuNSAxNy4wOTk5TDExLjkwMDQgMTcuMDk5SDkuNTA5NzdDOS41MDY1MSAxNy4wOTkgOS41MDMyNiAxNy4wOTk5IDkuNSAxNy4wOTk5SDYuNUM2LjQ5Njc0IDE3LjA5OTkgNi40OTM0OSAxNy4wOTkgNi40OTAyMyAxNy4wOTlINC41QzMuNjE2MzUgMTcuMDk5IDIuOTAwNCAxNi4zODMgMi45MDAzOSAxNS40OTkzVjUuMjgwNkMyLjkwMDQ5IDQuNTQ2NSAzLjQwMDExIDMuOTA1OTEgNC4xMTIzIDMuNzI3ODZMMTEuMTEyMyAxLjk3Nzg2Wk0xMy4wOTk2IDE1LjkwMDdIMTUuNUMxNS43MjA5IDE1LjkwMDcgMTUuOTAwNCAxNS43MjEyIDE1LjkwMDQgMTUuNTAwM1Y4LjUwMDMyQzE1LjkwMDQgOC4yNzk0MSAxNS43MjA5IDguMDk5OTMgMTUuNSA4LjA5OTkzSDEzLjA5OTZWMTUuOTAwN1pNMTEuNDAzMyAzLjE0MTkyTDQuNDAzMzIgNC44OTE5MkM0LjIyNTMzIDQuOTM2NDIgNC4wOTk3MSA1LjA5NzE0IDQuMDk5NjEgNS4yODA2VjE1LjQ5OTNDNC4wOTk2MiAxNS43MjAzIDQuMjc5MDkgMTUuODk5NyA0LjUgMTUuODk5N0g1LjkwMDM5VjEyLjUwMDNDNS45MDAzOSAxMi4xNjkgNi4xNjg2MyAxMS45MDA3IDYuNSAxMS45MDA3SDkuNUM5LjgzMTM3IDExLjkwMDcgMTAuMDk5NiAxMi4xNjkgMTAuMDk5NiAxMi41MDAzVjE1Ljg5OTdIMTEuOTAwNFYzLjUzMDZDMTEuOTAwMiAzLjI3MDYyIDExLjY1NTYgMy4wNzkxMyAxMS40MDMzIDMuMTQxOTJaTTcuMDk5NjEgMTUuODk5N0g4LjkwMDM5VjEzLjA5OTlINy4wOTk2MVYxNS44OTk3Wk05LjUgOC44OTk3NEM5LjgzMTIyIDguODk5NzQgMTAuMDk5NCA5LjE2ODE4IDEwLjA5OTYgOS40OTkzNUMxMC4wOTk2IDkuODMwNzIgOS44MzEzNyAxMC4wOTkgOS41IDEwLjA5OUg2LjVDNi4xNjg2MyAxMC4wOTkgNS45MDAzOSA5LjgzMDcyIDUuOTAwMzkgOS40OTkzNUM1LjkwMDYzIDkuMTY4MTggNi4xNjg3OCA4Ljg5OTc0IDYuNSA4Ljg5OTc0SDkuNVpNOS41IDUuOTAwNzFDOS44MzEzNyA1LjkwMDcxIDEwLjA5OTYgNi4xNjg5NSAxMC4wOTk2IDYuNTAwMzJDMTAuMDk5NCA2LjgzMTU0IDkuODMxMjYgNy4wOTk5MyA5LjUgNy4wOTk5M0g2LjVDNi4xNjg3NCA3LjA5OTkzIDUuOTAwNTYgNi44MzE1NCA1LjkwMDM5IDYuNTAwMzJDNS45MDAzOSA2LjE2ODk1IDYuMTY4NjMgNS45MDA3MSA2LjUgNS45MDA3MUg5LjVaIiAvPjwvc3ZnPg==)]{.ResourceCard-module-scss-module__q33Tuq__markupIcon
+aria-hidden="true"}Claude Enterprise[ ]{.sr-only
+style="white-space:pre;user-select:none;-webkit-user-select:none"}]{.ResourceCard-module-scss-module__q33Tuq__productTag}[[![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0iY3VycmVudENvbG9yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Ik0xNS4wMzc2IDcuMzc1OThDMTUuMjQ4NiA3LjEyMDUgMTUuNjI2OCA3LjA4Mzk4IDE1Ljg4MjMgNy4yOTQ5MkMxNy4yMzU3IDguNDEyODEgMTguMTAwMSAxMC4xMDY3IDE4LjEwMDEgMTIuMDAxQzE4LjA5OTkgMTMuNDY4OSAxNy41OCAxNC44MTYxIDE2LjcxNjMgMTUuODY4MkwxNy45MjQzIDE3LjA3NjJDMTguMDk1NiAxNy4yNDc4IDE4LjE0NyAxNy41MDY0IDE4LjA1NDIgMTcuNzMwNUMxNy45NjEyIDE3Ljk1NDIgMTcuNzQyNyAxOC4xMDA0IDE3LjUwMDUgMTguMTAwNkgxMi4wMDA1QzEwLjEwNjIgMTguMTAwNiA4LjQxMjMgMTcuMjM2MiA3LjI5NDQxIDE1Ljg4MjhDNy4wODM1IDE1LjYyNzMgNy4xMjAwOCAxNS4yNDkxIDcuMzc1NDYgMTUuMDM4MUM3LjYzMDkzIDE0LjgyNzIgOC4wMDkxOSAxNC44NjI4IDguMjIwMTkgMTUuMTE4MkM5LjExOTg5IDE2LjIwNzMgMTAuNDc5MiAxNi45MDA0IDEyLjAwMDUgMTYuOTAwNEgxNi4wNTEyTDE1LjQ2NDMgMTYuMzEzNUMxNS4yMzAyIDE2LjA3OTIgMTUuMjMwMiAxNS42OTkxIDE1LjQ2NDMgMTUuNDY0OEMxNi4zNTE3IDE0LjU3NzUgMTYuODk5NyAxMy4zNTM4IDE2Ljg5OTkgMTIuMDAxQzE2Ljg5OTkgMTAuNDc5NyAxNi4yMDY4IDkuMTIwNCAxNS4xMTc3IDguMjIwN0MxNC44NjI0IDguMDA5NzUgMTQuODI2OSA3LjYzMTQ0IDE1LjAzNzYgNy4zNzU5OFpNOC4wMDA0NiAxLjkwMDM5QzExLjM2OTIgMS45MDA2NCAxNC4xMDAxIDQuNjMxMjIgMTQuMTAwMSA4QzE0LjEwMDEgMTEuMzY4OCAxMS4zNjkyIDE0LjA5OTQgOC4wMDA0NiAxNC4wOTk2SDIuNTAwNDZDMi4yNTc4NSAxNC4wOTk2IDIuMDM4NjkgMTMuOTUzNiAxLjk0NTc4IDEzLjcyOTVDMS44NTMwNCAxMy41MDUzIDEuOTA1MSAxMy4yNDc3IDIuMDc2NjQgMTMuMDc2MkwzLjI4NDY0IDExLjg2NzJDMi40MjA3NyAxMC44MTUgMS45MDA4NiA5LjQ2ODIxIDEuOTAwODYgOEMxLjkwMDg2IDQuNjMxMDYgNC42MzE1MyAxLjkwMDM5IDguMDAwNDYgMS45MDAzOVpNOC4wMDA0NiAzLjA5OTYxQzUuMjk0MjcgMy4wOTk2MSAzLjEwMDA3IDUuMjkzOCAzLjEwMDA3IDhDMy4xMDAwNyA5LjM1MzEgMy42NDgxMiAxMC41NzczIDQuNTM1NjIgMTEuNDY0OEM0Ljc2OTYzIDExLjY5OTEgNC43Njk2MyAxMi4wNzgyIDQuNTM1NjIgMTIuMzEyNUwzLjk0NzczIDEyLjkwMDRIOC4wMDA0NkMxMC43MDY0IDEyLjkwMDEgMTIuOTAwOSAxMC43MDYgMTIuOTAwOSA4QzEyLjkwMDkgNS4yOTM5NiAxMC43MDY0IDMuMDk5ODYgOC4wMDA0NiAzLjA5OTYxWiIgLz48L3N2Zz4=)]{.ResourceCard-module-scss-module__q33Tuq__markupIcon
+aria-hidden="true"}Claude apps[ ]{.sr-only
+style="white-space:pre;user-select:none;-webkit-user-select:none"}]{.ResourceCard-module-scss-module__q33Tuq__productTag}
+:::
+::::
+:::::
+:::::::::::::::::::::::
+:::::::::::::::::::::::::
+::::::::::::::::::::::::::
+
+:::::::::::::: {.page-builder-sections .locale-text}
+::::::::::::: {#newsletterDeveloper .section .SectionWrapper-module-scss-module__NFbz_a__wrapper .theme-dark .NewsletterDeveloper-module-scss-module__QNWQga__newsletterDeveloper section="newsletterDeveloper" cta-section="newsletterDeveloper"}
+::: SectionWrapper-module-scss-module__NFbz_a__borderTop
+:::
+
+::::::::::: container
+:::::::::: NewsletterDeveloper-module-scss-module__QNWQga__grid
+:::: NewsletterDeveloper-module-scss-module__QNWQga__content
+## Transform how your organization operates with Claude {#transform-how-your-organization-operates-with-claude .Heading-module-scss-module__AyGdUq__heading .text-headline-2-serif .Heading-module-scss-module__AyGdUq__balance .NewsletterDeveloper-module-scss-module__QNWQga__headline}
+
+::: {.ButtonGroup-module-scss-module__HSKYlq__buttonGroup .NewsletterDeveloper-module-scss-module__QNWQga__introCtas role="group"}
+[See pricing](/pricing#api){.Button-module-scss-module__1SItCG__button
+.Button-module-scss-module__1SItCG__variant-primary
+.Button-module-scss-module__1SItCG__size-main .text-body-2
+cta-position="newsletterDeveloper" cta-url="/pricing#api"}[Contact
+sales](/contact-sales){.Button-module-scss-module__1SItCG__button
+.Button-module-scss-module__1SItCG__variant-secondary
+.Button-module-scss-module__1SItCG__size-main .text-body-2
+cta-position="newsletterDeveloper" cta-url="/contact-sales"}
+:::
+::::
+
+::::::: NewsletterDeveloper-module-scss-module__QNWQga__card
+::: {.Illustration-module-scss-module__pBGuRG__base .Illustration-module-scss-module__pBGuRG__pictogram .Illustration-module-scss-module__pBGuRG__size-medium role="img" aria-label="Beige and dark illustrated mailbox with a tilted top lid and vertical mail slot. Simple geometric design in muted colors."}
+:::
+
+### Get the developer newsletter {#get-the-developer-newsletter .Heading-module-scss-module__AyGdUq__heading .text-headline-5-serif .Heading-module-scss-module__AyGdUq__balance}
+
+Product updates, how-tos, community spotlights, and more. Delivered
+monthly to your inbox.
+
+:::: {.text-body-3 .TextInput-module-scss-module__9-ItLa__inputWrapper .TextInput-module-scss-module__9-ItLa__newsletter}
+[]{.Button-module-scss-module__1SItCG__icon}
+
+::: {._base-module-scss-module__SsgDWW__wrapper style="width:16px;height:16px"}
+![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0iY3VycmVudENvbG9yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJfYmFzZS1tb2R1bGUtc2Nzcy1tb2R1bGVfX1NzZ0RXV19fdmVjdG9yIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTExLjE0NjUgNC42NDY0OEMxMS4zNDE3IDQuNDUxMjcgMTEuNjU4MiA0LjQ1MTM2IDExLjg1MzUgNC42NDY0OEwxNi44NTM1IDkuNjQ2NDlMMTYuOTE2IDkuNzIyNjdDMTYuOTcwMyA5LjgwNDE4IDE3IDkuOTAwNjEgMTcgMTBDMTcgMTAuMTMyNiAxNi45NDczIDEwLjI1OTggMTYuODUzNSAxMC4zNTM1TDExLjg1MzUgMTUuMzUzNUMxMS42NTgzIDE1LjU0ODYgMTEuMzQxNyAxNS41NDg3IDExLjE0NjUgMTUuMzUzNUMxMC45NTEzIDE1LjE1ODMgMTAuOTUxNCAxNC44NDE4IDExLjE0NjUgMTQuNjQ2NUwxNS4yOTMgMTAuNUgzLjVDMy4yMjM5IDEwLjUgMy4wMDAwNiAxMC4yNzYxIDMgMTBDMyA5LjcyMzg3IDMuMjIzODYgOS41MDAwMSAzLjUgOS41MDAwMUgxNS4yOTNMMTEuMTQ2NSA1LjM1MzUyQzEwLjk1MTQgNS4xNTgyNiAxMC45NTEzIDQuODQxNyAxMS4xNDY1IDQuNjQ2NDhaIiAvPjwvc3ZnPg==){._base-module-scss-module__SsgDWW__vector}
+:::
+::::
+
+::: {.text-rich-text .NewsletterDeveloper-module-scss-module__QNWQga__disclaimer}
+Please provide your email address if you\'d like to receive our monthly
+developer newsletter. You can unsubscribe at any time.
+:::
+:::::::
+::::::::::
+:::::::::::
+:::::::::::::
+::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::

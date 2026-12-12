@@ -1,0 +1,502 @@
+# Q7 sources rows for docs/research/sources.yaml (merged 2026-12-13).
+sources:
+- id: src-agentic-q7-registry-api
+  stale: false
+  title: '{"servers":[{"server":{"$schema":"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json","name":"ac.compare/air-conditioners","description":"US
+    air'
+  publisher: Official MCP Registry / npm / PyPI APIs
+  url: https://registry.modelcontextprotocol.io/v0.1/servers?limit=5
+  fetched: '2026-12-13'
+  tier: T1
+  kind: oss
+  publisher_sells: false
+  credibility: 0.85
+  archive: docs/research/sources/src-agentic-q7-registry-api.md
+  raw: docs/research/sources/raw/src-agentic-q7-registry-api.json
+  markdown: docs/research/sources/md/src-agentic-q7-registry-api.md
+  sha256: f3659b3d6036050c811c473d51a154d8852017d9c1f1eb91fc6d19afec6e9c92
+  bytes: 3414
+  used_in: []
+  claims:
+  - '{"servers":[{"server":{"$schema":"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json","name":"ac.compare/air-conditioners","description":"US
+    air conditioners, heat pumps and space heaters in sto'
+  - false}}},{"server":{"$schema":"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json","name":"ac.compare/air-conditioners","description":"US
+    space heaters, air purifiers, humidifiers, dehumidifiers
+- id: src-agentic-q7-digitalapplied
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {.grow role="'
+  publisher: Digital Applied
+  url: https://www.digitalapplied.com/blog/mcp-adoption-statistics-2026-model-context-protocol
+  fetched: '2026-12-13'
+  tier: T2
+  kind: press
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-agentic-q7-digitalapplied.md
+  raw: docs/research/sources/raw/src-agentic-q7-digitalapplied.html
+  markdown: docs/research/sources/md/src-agentic-q7-digitalapplied.md
+  sha256: 9a9230db91cc0ef8b5a979d392da9ef91f0f4f7deac3e5e41b548d2c563bc54c
+  bytes: 466926
+  used_in: []
+  claims:
+  - ':::::: {.flex .flex-wrap .items-center .gap-6 .text-muted-foreground .text-sm}
+    ::: {.flex .items-center .gap-2} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PS'
+  - '::: {.flex .flex-col .gap-3 .px-(--card-spacing) data-slot="card-content"} -
+    [Model Context Protocol (MCP Blog)]{.block .font-semibold .text-zinc-900 .dark:text-zinc-100}[The
+    2026-07-28 Specification![](data:image/svg+xm'
+- id: src-agentic-q7-npm-downloads
+  stale: false
+  title: '{"start":"2026-01-01","end":"2026-09-30","package":"@modelcontextprotocol/sdk","downloads":[{"downloads":648488,"day":"2026-01-01"},{"downloads":921567,"day":"2026-01-02"'
+  publisher: Official MCP Registry / npm / PyPI APIs
+  url: https://api.npmjs.org/downloads/point/2026-09-01:2026-09-30/@modelcontextprotocol/sdk
+  fetched: '2026-12-13'
+  tier: T1
+  kind: oss
+  publisher_sells: false
+  credibility: 0.85
+  archive: docs/research/sources/src-agentic-q7-npm-downloads.md
+  raw: docs/research/sources/raw/src-agentic-q7-npm-downloads.json
+  markdown: docs/research/sources/md/src-agentic-q7-npm-downloads.md
+  sha256: a531721f687f8875790eaece300e41c7c4307f80169966ca98f11a827e3274de
+  bytes: 11289
+  used_in: []
+  claims:
+  - :"2026-08-27"},{"downloads":8006546,"day":"2026-08-28"},{"downloads":4434875,"day":"2026-08-29"},{"downloads":4557577,"day":"2026-08-30"},{"downloads":8599377,"day":"2026-08-31"},{"downloads":9751300,"day":"2026-09-01"},
+  - '{"start":"2026-01-01","end":"2026-09-30","package":"@modelcontextprotocol/sdk","downloads":[{"downloads":648488,"day":"2026-01-01"},{"downloads":921567,"day":"2026-01-02"},{"downloads":619460,"day":"2026-01-03"},{"downlo'
+- id: src-agentic-q7-pypi-mcp
+  stale: false
+  title: '{"data":{"last_day":14365966,"last_month":375049598,"last_week":97433380},"package":"mcp","type":"recent_downloads"}'
+  publisher: Official MCP Registry / npm / PyPI APIs
+  url: https://pypistats.org/api/packages/mcp/recent
+  fetched: '2026-12-13'
+  tier: T1
+  kind: oss
+  publisher_sells: false
+  credibility: 0.85
+  archive: docs/research/sources/src-agentic-q7-pypi-mcp.md
+  raw: docs/research/sources/raw/src-agentic-q7-pypi-mcp.json
+  markdown: docs/research/sources/md/src-agentic-q7-pypi-mcp.md
+  sha256: 31d16912f985a817063ef27b58eddd5e36ff34159b8bab048a89261716f4bbf8
+  bytes: 117
+  used_in: []
+  claims:
+  - '{"data":{"last_day":14365966,"last_month":375049598,"last_week":97433380},"package":"mcp","type":"recent_downloads"}'
+  archive_exception: stub_page
+  exception_note: Complete API response is 117 bytes of JSON (last_day/last_week/last_month
+    fields); no larger document exists at the pypistats recent endpoint; verified
+    by coordinator re-fetch 2026-12-13.
+- id: src-agentic-q7-mcp-aaif-blog
+  stale: false
+  title: ':::::::::: {#main-content .main role="main"}'
+  publisher: A2A Protocol / Agentic AI Foundation
+  url: https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-agentic-q7-mcp-aaif-blog.md
+  raw: docs/research/sources/raw/src-agentic-q7-mcp-aaif-blog.html
+  markdown: docs/research/sources/md/src-agentic-q7-mcp-aaif-blog.md
+  sha256: e5c8445634b1c8f41db60658fa9250ec19bb39af91c6a7bea39bfbd09f98e41a
+  bytes: 26417
+  used_in: []
+  claims:
+  - 'In one year, MCP has become one of the fastest-growing and widely-adopted open-source
+    projects in AI: Over 97 million monthly SDK downloads, 10,000 active servers and
+    first-class client support across major AI platforms '
+  - Since its inception, we've remained committed to ensuring MCP remains open and
+    community-driven. This move formalizes that commitment---ensuring MCP's vendor-neutrality
+    and long-term independence under the same neutral s
+- id: src-agentic-q7-anthropic-mcp-news
+  stale: false
+  title: '::::::::::::::: {#main-content role="main"}'
+  publisher: Anthropic
+  url: https://www.anthropic.com/news/model-context-protocol
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor_blog
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-anthropic-mcp-news.md
+  raw: docs/research/sources/raw/src-agentic-q7-anthropic-mcp-news.html
+  markdown: docs/research/sources/md/src-agentic-q7-anthropic-mcp-news.md
+  sha256: f36888ad1336fe1a075050819c41821d9adb194f47ee67ff759dfa658e1843ac
+  bytes: 148732
+  used_in: []
+  claims:
+  - ':::::::::: EaEYjq_ContentWrapper :::::::: EaEYjq_ConstellationPanelSlot :::::::
+    {.aside style="visibility:hidden"} :::::: yApI1G_panel :::: yApI1G_diagram :::
+    _74-EFW_container ![](data:image/svg+xml;base64,PHN2ZyB2aWV3Y'
+  - '[View more[![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0iY3VycmVudENvbG9yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJmbGV4LXNocmluazowIiBhcmlhLWhpZGR'
+- id: src-agentic-q7-anthropic-integrations
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::: {#main-content role="main"
+    style="--reveal-index:0"}'
+  publisher: Anthropic
+  url: https://anthropic.com/news/integrations
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor_blog
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-anthropic-integrations.md
+  raw: docs/research/sources/raw/src-agentic-q7-anthropic-integrations.html
+  markdown: docs/research/sources/md/src-agentic-q7-anthropic-integrations.md
+  sha256: be43cf7d38ae0181496512f58a99ecc72c155bce033f442c6ab67d90250ee70c
+  bytes: 486309
+  used_in: []
+  claims:
+  - '::::::::::::::::::::::::::::::::::::::::::::::::: {#main-content role="main"
+    style="--reveal-index:0"} :::::::::::: {.container .BlogPostDetail-module-scss-module__oel_OW__bodyWrap}
+    :::::::: {.header .grid-12 .DetailHero'
+  - '::: {.ResourceCard-module-scss-module__q33Tuq__products .text-caption} [[![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdib3g9IjAgMCAyMCAyMCIgZmlsbD0iY3VycmVudENvbG9yIiB4bWxucz0iaHR0cDovL3d3dy53M'
+- id: src-agentic-q7-claude-marketplace
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::'
+  publisher: Publisher as stated on page
+  url: https://claude.com/marketplace/connectors-plugins
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-claude-marketplace.md
+  raw: docs/research/sources/raw/src-agentic-q7-claude-marketplace.html
+  markdown: docs/research/sources/md/src-agentic-q7-claude-marketplace.md
+  sha256: c55eb47ba05481b983cee6553ef0b7cc62dfe5c97278ca685aa029617a8f2457
+  bytes: 1712852
+  used_in: []
+  claims:
+  - '::: {.ButtonGroup-module-scss-module__HSKYlq__buttonGroup role="group"} [Submit
+    a connector[ (opens in new tab)]{.sr-only lang="en" export-skip=""}](https://claude.com/docs/connectors/building/submission#submit-your-conn'
+  - '::: {.LoadMore-module-scss-module__TKAzxG__row .FilterHub-module-scss-module__aQixuq__loadMoreRowCompact
+    cta-ignore=""} [View more](/marketplace/connectors-plugins?page=2){.Button-module-scss-module__1SItCG__button
+    .Butt'
+- id: src-agentic-q7-openai-apps
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#main .@container .'
+  publisher: OpenAI
+  url: https://openai.com/index/introducing-apps-in-chatgpt/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-openai-apps.md
+  raw: docs/research/sources/raw/src-agentic-q7-openai-apps.html
+  markdown: docs/research/sources/md/src-agentic-q7-openai-apps.md
+  sha256: 3f62bf09ecab635024ae440b2d732e2254befcf2b01ca08d123c88460248f7fb
+  bytes: 417592
+  used_in: []
+  claims:
+  - ':::::::::: {.group .col-span-full .not-first:mt-16 .not-last:mb-16} :::::::::
+    {.toc-visible:md:grid-cols-10 .grid .grid-cols-12 .gap-x-(--grid-gap) .[--grid-gap:8px]
+    .md:[--grid-gap:16px] .lg:[--grid-gap:24px] .@containe'
+  - ':::: {.flex .min-h-6 .mt-8 .justify-between article-hero-copy-region="support"}
+    ::: {.flex .flex-row .flex-wrap .items-start .justify-center .gap-5 .items-center}
+    [Try in ChatGPT![](data:image/svg+xml;base64,PHN2ZyB4bWxu'
+- id: src-agentic-q7-microsoft-enterprise
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: {#wp--skip-link--target
+    .wp-block-group .alignfull .is-layout-flow .wp-block-group-is-layout-flow role="main"'
+  publisher: Microsoft
+  url: https://microsoft.com/en-us/microsoft-cloud/blog/general/2025/05/20/the-autonomous-enterprise-how-generative-ai-is-reshaping-business-applications
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-microsoft-enterprise.md
+  raw: docs/research/sources/raw/src-agentic-q7-microsoft-enterprise.html
+  markdown: docs/research/sources/md/src-agentic-q7-microsoft-enterprise.md
+  sha256: a72f2e1add6a09cfe6f17a8a301586e956e59c52f2a1f644b63d1dac5c373c72
+  bytes: 270996
+  used_in: []
+  claims:
+  - '- [[![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOCIgaGVpZ2h0PSIyOCIgZmlsbD0ibm9uZSIgdmlld2JveD0iMCAwIDI4IDI4Ij48cGF0aCBzdHJva2U9IiMyMjM0NDAiIHN0cm9rZS13aWR0aD0iMi4zMzMiIG'
+  - '- **Avanade**, an early adopter of Microsoft 365 Copilot for Sales and a leading
+    Microsoft partner, is excited to use MCP servers for Dynamics 365 to enrich their
+    AI-powered request for proposal (RFP) Insights agent. Thi'
+- id: src-agentic-q7-google-mcp
+  stale: false
+  title: ':::: {.VUoKZ aria-hidden="true"}'
+  publisher: Google
+  url: https://cloud.google.com/blog/products/ai-machine-learning/announcing-official-mcp-support-for-google-services
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-google-mcp.md
+  raw: docs/research/sources/raw/src-agentic-q7-google-mcp.html
+  markdown: docs/research/sources/md/src-agentic-q7-google-mcp.md
+  sha256: b48edadac397e56e25d30be5b51b3810dc1346b244ffec2c1e5fe836b69c3550
+  bytes: 197062
+  used_in: []
+  claims:
+  - '- [![](data:image/svg+xml;base64,PHN2ZyBjbGFzcz0iblJoaUpiLUJ6MTEyYyBuUmhpSmItQnoxMTJjLU9XWEVYZS14Z1plM2MgblJoaUpiLUJ6MTEyYy1PV1hFWGUtRFgyQjYiIHZpZXdib3g9IjAgMCAyNCAyNCIgcm9sZT0icHJlc2VudGF0aW9uIiBhcmlhLWhpZGRlbj0idHJ1ZSI'
+  - '::::::::::::::::::::::::::::: EKklye ::::::: {.nRhiJb-DARUcf .ZWw7T} :::::: npzWPc
+    ::::: dzoHJ :::: {.nRhiJb-DX2B6 .nRhiJb-DX2B6-OWXEXe-h30Snd} ::: nRhiJb-j5y3u
+    - [![](data:image/svg+xml;base64,PHN2ZyBjbGFzcz0iblJoaUpiLU'
+- id: src-agentic-q7-google-quota
+  stale: false
+  title: '::::::::::::::::: {#main-content .devsite-main-content role="main" has-book-nav=""
+    has-sidebar=""}'
+  publisher: Google
+  url: https://developers.google.com/workspace/guides/quota-pricing
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-google-quota.md
+  raw: docs/research/sources/raw/src-agentic-q7-google-quota.html
+  markdown: docs/research/sources/md/src-agentic-q7-google-quota.md
+  sha256: 609f0a32a23bcbe3ee84cf3766df57e3f714c1c676e4de775fb4c4b98efe3e9e
+  bytes: 193357
+  used_in: []
+  claims:
+  - '- Developers can request higher rate quotas (enrolling unlocks quota requests;
+    you must submit a request if higher limits are required). - External AI agents
+    or similar access tools must use MCP or `gwscli`{translate="no'
+  - '**Medium** \$0.20 per 1K requests **Standard mutations, message reads, and outbound
+    messaging**: Creating, updating, or deleting single resources, reading individual
+    messages, and sending email.\ • *Gmail API*: `drafts.c'
+- id: src-agentic-q7-stripe-mcp
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::'
+  publisher: Stripe
+  url: https://docs.stripe.com/mcp
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-stripe-mcp.md
+  raw: docs/research/sources/raw/src-agentic-q7-stripe-mcp.html
+  markdown: docs/research/sources/md/src-agentic-q7-stripe-mcp.md
+  sha256: e36df7fa1d43b7dc44bb0d687cc8b4ebe7251b49293ed266d81e8021612ef1e8
+  bytes: 983005
+  used_in: []
+  claims:
+  - '- [Cancel a subscription](/api/subscriptions/cancel){.Link .⚙ .rs-2 .rs-3 .rs-3
+    .as-8 .as-9 .as-a .as-b .as-5v .as-17 .as-18 .as-19 .as-1a .as-1b .as-1c .as-1d
+    .as-1e .as-1f .as-1g .as-1h .⚙1st2vyn tabindex="0"} - [Creat'
+  - ':::: {.Table .Table--solid .⚙ .as-2z .as-52 .as-7d .as-x .⚙1a6zs2t} ::: {.⚙ .as-am
+    .as-an .as-ao .as-ap .as-aq .as-ar .as-as .⚙18mzsae} +----------------------------------------------------+------------------------------'
+- id: src-agentic-q7-cloudflare-13
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#main-content .min-h-[calc(100vh-var(--spacing-header)-640px)] .col-start-2 .row'
+  publisher: Cloudflare
+  url: https://blog.cloudflare.com/thirteen-new-mcp-servers-from-cloudflare
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-cloudflare-13.md
+  raw: docs/research/sources/raw/src-agentic-q7-cloudflare-13.html
+  markdown: docs/research/sources/md/src-agentic-q7-cloudflare-13.md
+  sha256: f49ff245f75f425935cae7f089eda6767b938e899c58c18a3c3e9c561665693c
+  bytes: 354657
+  used_in: []
+  claims:
+  - '- Post Tags - [[Agents]{.truncate}](/tag/agents/){.min-w-0!}[[Cloudflare Workers]{.truncate}](/tag/workers/){.min-w-0!}[[Developer
+    Platform]{.truncate}](/tag/developer-platform/){.min-w-0!}[[Developers]{.truncate}](/tag/'
+  - '::: {.flex .items-center .gap-2} [![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdib3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49'
+- id: src-agentic-q7-cloudflare-detect
+  stale: false
+  title: ':::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {#main-content .min-h-[calc(100vh-var(--spacing-header)-640px)] .col-start-2 .ro'
+  publisher: Cloudflare
+  url: https://blog.cloudflare.com/mcp-security-updates
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-cloudflare-detect.md
+  raw: docs/research/sources/raw/src-agentic-q7-cloudflare-detect.html
+  markdown: docs/research/sources/md/src-agentic-q7-cloudflare-detect.md
+  sha256: 22deeb1168d7ebef10e5d67bf19d1b09f63f6206414c40df823f925eeb2714c1
+  bytes: 334123
+  used_in: []
+  claims:
+  - '- Post Tags - [[AI]{.truncate}](/tag/ai/){.min-w-0!}[[Cloudflare One]{.truncate}](/tag/cloudflare-one/){.min-w-0!}[[MCP]{.truncate}](/tag/mcp/){.min-w-0!}[[Product
+    News]{.truncate}](/tag/product-news/){.min-w-0!}[[SASE]{'
+  - '::: {.flex .items-center .gap-2} [![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdib3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIGZpbGw9ImN1cnJlbnRDb2xvciIgYXJpYS1oaWRkZW49'
+- id: src-agentic-q7-aws-agentcore
+  stale: false
+  title: '::::::::::::::::: {#aws-page-content-main .cmp-container role="main" tabindex="-1"}'
+  publisher: Amazon Web Services
+  url: https://aws.amazon.com/about-aws/whats-new/2025/10/amazon-bedrock-agentcore-available
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-aws-agentcore.md
+  raw: docs/research/sources/raw/src-agentic-q7-aws-agentcore.html
+  markdown: docs/research/sources/md/src-agentic-q7-aws-agentcore.md
+  sha256: 6030f6361a82d5d5e1e3f9c0af1084e1c8b6fed88d5fa4298200f4654cceaa16
+  bytes: 308057
+  used_in: []
+  claims:
+  - With general availability, all AgentCore services now have support for Virtual
+    Private Cloud (VPC), AWS PrivateLink, AWS CloudFormation, and resource tagging,
+    enabling developers to deploy AI agents with enhanced enterpr
+  - '::::::::::::::::: {#aws-page-content-main .cmp-container role="main" tabindex="-1"}
+    :::::::::::::::: {.aem-Grid .aem-Grid--12 .aem-Grid--default--12} :::::::::::::::
+    {#container-efbb96c8af .cmp-container} :::::::::::::: '
+- id: src-agentic-q7-github-mcp-repo
+  stale: false
+  title: '{"id":942771284,"node_id":"R_kgDOODGMVA","name":"github-mcp-server","full_name":"github/github-mcp-server","private":false,"owner":{"login":"github","id":9919,"node_id":"'
+  publisher: GitHub (repository/API)
+  url: https://api.github.com/repos/github/github-mcp-server
+  fetched: '2026-12-13'
+  tier: T2
+  kind: repo
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-agentic-q7-github-mcp-repo.md
+  raw: docs/research/sources/raw/src-agentic-q7-github-mcp-repo.json
+  markdown: docs/research/sources/md/src-agentic-q7-github-mcp-repo.md
+  sha256: c11e34259a7f15786be26d1dd784b3fdc4b4cb8a0d0ea52f86f5fb248c167883
+  bytes: 6751
+  used_in: []
+  claims:
+  - '{"id":942771284,"node_id":"R_kgDOODGMVA","name":"github-mcp-server","full_name":"github/github-mcp-server","private":false,"owner":{"login":"github","id":9919,"node_id":"MDEyOk9yZ2FuaXphdGlvbjk5MTk=","avatar_url":"https:'
+  - ub/subscriptions","organizations_url":"https://api.github.com/users/github/orgs","repos_url":"https://api.github.com/users/github/repos","events_url":"https://api.github.com/users/github/events{/privacy}","received_event
+- id: src-agentic-q7-awesome-mcp
+  stale: false
+  title: Awesome MCP Servers
+  publisher: GitHub (repository/API)
+  url: https://raw.githubusercontent.com/punkpeye/awesome-mcp-servers/main/README.md
+  fetched: '2026-12-13'
+  tier: T2
+  kind: repo
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-agentic-q7-awesome-mcp.md
+  raw: docs/research/sources/raw/src-agentic-q7-awesome-mcp.md
+  markdown: docs/research/sources/md/src-agentic-q7-awesome-mcp.md
+  sha256: 7376bab3d77d6b39cab57e54193a908aa2a3eb8ca1fbf56d1c9682be20d4ec89
+  bytes: 1845632
+  used_in: []
+  claims:
+  - '### 💰 <a name="finance--fintech"></a>Finance & Fintech - [ryanduguid/australian-accounting](https://github.com/ryanduguid/australian-accounting)
+    [![ryanduguid/australian-accounting MCP server](https://glama.ai/mcp/server'
+  - '- [bepuljang/umtri-mcp](https://github.com/bepuljang/umtri-mcp) [![bepuljang/umtri-mcp
+    MCP server](https://glama.ai/mcp/servers/bepuljang/umtri-mcp/badges/score.svg)](https://glama.ai/mcp/servers/bepuljang/umtri-mcp)
+    📇 ☁'
+- id: src-agentic-q7-smithery-servers
+  stale: false
+  title: '::::: {.flex-1 role="main"}'
+  publisher: Smithery (registry operator)
+  url: https://www.smithery.ai/servers
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-smithery-servers.md
+  raw: docs/research/sources/raw/src-agentic-q7-smithery-servers.html
+  markdown: docs/research/sources/md/src-agentic-q7-smithery-servers.md
+  sha256: cbcc1401f85763d5bf08a96770a2b89a6fae8de846d0b784facb0289202f9f24
+  bytes: 810170
+  used_in: []
+  claims:
+  - '::: {.mt-1 .shrink-0} [![](data:image/svg+xml;base64,PHN2ZyB2aWV3Ym94PSIwIDAgMTI4IDEyOCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+U25pcGUgaXQ8L3RpdGxlPjxpbWFnZSBoZWlnaHQ9IjEyOCIgaHJlZj0iZGF0YTppbWFnZS9wbmc'
+  - 'Simulate cloud infrastructure and estimate cost before deploying or changing
+    infrastructure. Cloud World Model is a hosted streamable HTTP MCP server and multi-cloud
+    world model for AWS, GCP, Azure, OCI and DigitalOcean '
+- id: src-agentic-q7-smithery-future
+  stale: false
+  title: '::: {.flex-1 role="main"}'
+  publisher: Smithery (registry operator)
+  url: https://www.smithery.ai/future
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q7-smithery-future.md
+  raw: docs/research/sources/raw/src-agentic-q7-smithery-future.html
+  markdown: docs/research/sources/md/src-agentic-q7-smithery-future.md
+  sha256: 04210bfac1a24e83710a470a439c7082eb518a181f506cd9c2cf22b364340ffa
+  bytes: 34916
+  used_in: []
+  claims:
+  - '- **Using a server yourself?** Switch to the vendor\''s official MCP URL. Smithery
+    URLs stop working on October 31, and connecting through Smithery won\''t be possible
+    after that. You can find the official URL on the serve'
+  - '- [smithery.ai![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld2JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIy'
+- id: src-agentic-q7-pulsemcp
+  stale: false
+  title: Quick heads up! New server submissions and listing changes are still paused
+    while we rework how we ingest and manage listings. We will reopen as soon as it
+    is ready. Than
+  publisher: MCP directory operator
+  url: https://www.pulsemcp.com/servers
+  fetched: '2026-12-13'
+  tier: T2
+  kind: review_platform
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-agentic-q7-pulsemcp.md
+  raw: docs/research/sources/raw/src-agentic-q7-pulsemcp.html
+  markdown: docs/research/sources/md/src-agentic-q7-pulsemcp.md
+  sha256: 26fd3394d069120a7b816a0753c9a6188c14d041dc9d1d25e1f954a8bbc69f78
+  bytes: 196718
+  used_in: []
+  claims:
+  - 'still paused while we rework how we ingest and manage listings. We will reopen
+    as soon as it is ready. Thanks for your patience! [More details](https://www.pulsemcp.com/submit)
+    Last Update: 21,439 Servers # MCP Server Di'
+  - '[1](https://www.pulsemcp.com/servers?page=1) [2](https://www.pulsemcp.com/servers?page=2)
+    [3](https://www.pulsemcp.com/servers?page=3) [4](https://www.pulsemcp.com/servers?page=4)
+    [5](https://www.pulsemcp.com/servers?pag'
+- id: src-agentic-q7-glama
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::: {#main-content ._eKJ6wMJ role="main"}'
+  publisher: MCP directory operator
+  url: https://glama.ai/mcp/servers
+  fetched: '2026-12-13'
+  tier: T2
+  kind: review_platform
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-agentic-q7-glama.md
+  raw: docs/research/sources/raw/src-agentic-q7-glama.html
+  markdown: docs/research/sources/md/src-agentic-q7-glama.md
+  sha256: 630e8b33ac475a3473631c03489969ef34ba72e7779142155c2726c5f96d57f7
+  bytes: 399967
+  used_in: []
+  claims:
+  - '::::::::::::::::::::::::::::::::::::::::: {#main-content ._eKJ6wMJ role="main"}
+    :::::::::::::::::::::::::::::: _c9Cr8Hh ::::::: _rb0IZpi :::::: _hODscS5 143,151
+    servers. Updated 2026-12-12 22:10[]{._xhdBTp9} ::::: {._IqJ'
+  - '- ![](data:image/svg+xml;base64,PHN2ZyBmaWxsPSJjdXJyZW50Q29sb3IiIGhlaWdodD0iMTQiIHZpZXdib3g9IjAgMCA0ODc1IDQ4NzUiIHdpZHRoPSIxNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dXNlIGhyZWY9Ii9pY29ucy5zdmcjaS1zaW1wbGVpY29u'
+- id: src-agentic-q7-mcp-so
+  stale: false
+  title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::'
+  publisher: MCP directory operator
+  url: https://mcp.so/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: review_platform
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-agentic-q7-mcp-so.md
+  raw: docs/research/sources/raw/src-agentic-q7-mcp-so.html
+  markdown: docs/research/sources/md/src-agentic-q7-mcp-so.md
+  sha256: ad5f00daee34bb9068addf7bcc179db3be72a67c20bc36106828f49cc1f6c4cb
+  bytes: 302311
+  used_in: []
+  claims:
+  - '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::'
+  - '::: {.mt-8 .flex .flex-col .justify-center .gap-3 .sm:flex-row} [Submit Server![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld2JveD0iMCAwIDI0IDI0IiBm'

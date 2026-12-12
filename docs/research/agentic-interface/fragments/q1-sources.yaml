@@ -1,0 +1,492 @@
+# Q1 sources rows for docs/research/sources.yaml (merged 2026-12-13).
+sources:
+- id: src-agentic-q1-spec-index
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-spec-index.md
+  raw: docs/research/sources/raw/src-agentic-q1-spec-index.md
+  markdown: docs/research/sources/md/src-agentic-q1-spec-index.md
+  sha256: 3020f1f7ed1d5757f958f4dd9c442808c1032aaa2d2ae486b59ca63bcf92d7ad
+  bytes: 5997
+  used_in: []
+  claims:
+  - The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD",
+    "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this
+    document are to be interpreted as described in [BCP 14](https://
+  - 3. **Tool Safety** * Tools represent arbitrary code execution and must be treated
+    with appropriate caution. * In particular, descriptions of tool behavior such
+    as annotations should be considered untrusted, unless obtain
+- id: src-agentic-q1-architecture
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25/architecture/index.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-architecture.md
+  raw: docs/research/sources/raw/src-agentic-q1-architecture.md
+  markdown: docs/research/sources/md/src-agentic-q1-architecture.md
+  sha256: ca15b7a16748e80e119849f467abe6963b2c8a18b4d9feaa8c0781d6cebf8007
+  bytes: 6473
+  used_in: []
+  claims:
+  - '* Implemented [server features](https://modelcontextprotocol.io/specification/2025-11-25/server.md)
+    must be advertised in the server''s capabilities * Emitting resource subscription
+    notifications requires the server to de'
+  - 3. **Servers should not be able to read the whole conversation, nor "see into"
+    other servers** * Servers receive only necessary contextual information * Full
+    conversation history stays with the host * Each server connect
+- id: src-agentic-q1-basic-index
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25/basic/index.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-basic-index.md
+  raw: docs/research/sources/raw/src-agentic-q1-basic-index.md
+  markdown: docs/research/sources/md/src-agentic-q1-basic-index.md
+  sha256: f15c33a2b26fc22c3ec0ee5ab25112768ce67b7ff46e0d917301b3be373a2a0f
+  bytes: 11823
+  used_in: []
+  claims:
+  - '* Treat icon metadata and icon bytes as untrusted inputs and defend against network,
+    privacy, and parsing risks. * Ensure that the icon URI is either a HTTPS or `data:`
+    URI. Clients **MUST** reject icon URIs that use uns'
+  - '1. **Default dialect**: When a schema does not include a `$schema` field, it
+    defaults to [JSON Schema 2020-12](https://json-schema.org/draft/2020-12/schema)
+    2. **Explicit dialect**: Schemas MAY include a `$schema` field '
+- id: src-agentic-q1-lifecycle
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-lifecycle.md
+  raw: docs/research/sources/raw/src-agentic-q1-lifecycle.md
+  markdown: docs/research/sources/md/src-agentic-q1-lifecycle.md
+  sha256: 62b7546db8fe8b62a2d17716921e2a08e3b3319def35702162fb9ef3756b2296
+  bytes: 10285
+  used_in: []
+  claims:
+  - '| Category | Capability | Description | | - | - | - | | Client | `roots` | Ability
+    to provide filesystem [roots](https://modelcontextprotocol.io/specification/2025-11-25/client/roots.md)
+    | | Client | `sampling` | Support'
+  - '```json theme={null} { "jsonrpc": "2.0", "id": 1, "result": { "protocolVersion":
+    "2025-11-25", "capabilities": { "logging": {}, "prompts": { "listChanged": true
+    }, "resources": { "subscribe": true, "listChanged": true },'
+- id: src-agentic-q1-tools
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25/server/tools.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-tools.md
+  raw: docs/research/sources/raw/src-agentic-q1-tools.md
+  markdown: docs/research/sources/md/src-agentic-q1-tools.md
+  sha256: b2e4e012bec488e48858c36609ac9c449c6e3030a2a7aecd8a1c29795b6e1516
+  bytes: 14896
+  used_in: []
+  claims:
+  - '* `name`: Unique identifier for the tool * `title`: Optional human-readable name
+    of the tool for display purposes. * `description`: Human-readable description
+    of functionality * `icons`: Optional array of icons for displ'
+  - '```json theme={null} { "jsonrpc": "2.0", "id": 1, "result": { "tools": [ { "name":
+    "get_weather", "title": "Weather Information Provider", "description": "Get current
+    weather information for a location", "inputSchema": {'
+- id: src-agentic-q1-sampling
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25/client/sampling.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-sampling.md
+  raw: docs/research/sources/raw/src-agentic-q1-sampling.md
+  markdown: docs/research/sources/md/src-agentic-q1-sampling.md
+  sha256: 821559547d868a73dfd5df0c9d625799e7978b64edf693446f5e8f68e52a5462
+  bytes: 18444
+  used_in: []
+  claims:
+  - '```json theme={null} { "jsonrpc": "2.0", "id": 2, "method": "sampling/createMessage",
+    "params": { "messages": [ { "role": "user", "content": { "type": "text", "text":
+    "What''s the weather like in Paris and London?" } }, {'
+  - '```json theme={null} { "jsonrpc": "2.0", "id": 1, "method": "sampling/createMessage",
+    "params": { "messages": [ { "role": "user", "content": { "type": "text", "text":
+    "What''s the weather like in Paris and London?" } } ],'
+- id: src-agentic-q1-elicitation
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-elicitation.md
+  raw: docs/research/sources/raw/src-agentic-q1-elicitation.md
+  markdown: docs/research/sources/md/src-agentic-q1-elicitation.md
+  sha256: 21e0e68cac25b94eb761b406f50c4f1d402115e2789d45eb41d91b0702d6d9b8
+  bytes: 31586
+  used_in: []
+  claims:
+  - '# Elicitation The Model Context Protocol (MCP) provides a standardized way for
+    servers to request additional information from users through the client during
+    interactions. This flow allows clients to maintain control ove'
+  - 'Client->>Server: tools/call Note over Server: Needs 3rd-party authorization for
+    user Note over Server: Store state (bind the elicitation request to the user)
+    Server->>Client: URLElicitationRequiredError<br> (mode: "url",'
+- id: src-agentic-q1-transports
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25/basic/transports.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-transports.md
+  raw: docs/research/sources/raw/src-agentic-q1-transports.md
+  markdown: docs/research/sources/md/src-agentic-q1-transports.md
+  sha256: 497575076245b1e8e355f87addffebc807f83abd6dc478a6cd1b5a475fee6fc2
+  bytes: 16817
+  used_in: []
+  claims:
+  - 'JSON-RPC messages **MUST** be UTF-8 encoded. The protocol currently defines two
+    standard transport mechanisms for client-server communication: 1. [stdio](#stdio),
+    communication over standard in and standard out 2. [Strea'
+  - 1. The client **MUST** use HTTP POST to send JSON-RPC messages to the MCP endpoint.
+    2. The client **MUST** include an `Accept` header, listing both `application/json`
+    and `text/event-stream` as supported content types. 3
+- id: src-agentic-q1-authorization
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-authorization.md
+  raw: docs/research/sources/raw/src-agentic-q1-authorization.md
+  markdown: docs/research/sources/md/src-agentic-q1-authorization.md
+  sha256: 98a179962ede64a48fa007ca7702a4dab258f08037c8c8ea5ede125112f53d75
+  bytes: 42130
+  used_in: []
+  claims:
+  - '# Authorization ## Introduction ### Purpose and Scope The Model Context Protocol
+    provides authorization capabilities at the transport level, enabling MCP clients
+    to make requests to restricted MCP servers on behalf of re'
+  - 1. **Audience validation failures.** When an MCP server doesn't verify that tokens
+    were specifically intended for it (for example, via the audience claim, as mentioned
+    in [RFC9068](https://www.rfc-editor.org/rfc/rfc9068.
+- id: src-agentic-q1-changelog-2025-11-25
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25/changelog.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-changelog-2025-11-25.md
+  raw: docs/research/sources/raw/src-agentic-q1-changelog-2025-11-25.md
+  markdown: docs/research/sources/md/src-agentic-q1-changelog-2025-11-25.md
+  sha256: 2f91b7564c5e492457b90af743b39cdd871c9263b8987b180cc4a91b956684ff
+  bytes: 5999
+  used_in: []
+  claims:
+  - 1. Clarify that servers using stdio transport may use stderr for all types of
+    logging, not just error messages (PR [#670](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/670)).
+    2. Add optional `descript
+  - 1. Enhance authorization server discovery with support for [OpenID Connect Discovery
+    1.0](https://openid.net/specs/openid-connect-discovery-1_0.html). (PR [#797](https://github.com/modelcontextprotocol/modelcontextprotoc
+- id: src-agentic-q1-tasks
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25/basic/utilities/tasks.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-tasks.md
+  raw: docs/research/sources/raw/src-agentic-q1-tasks.md
+  markdown: docs/research/sources/md/src-agentic-q1-tasks.md
+  sha256: 5ddb05da195b2d7e3f90e9cb6b9c744bb36fc62d0be5f42d3cc406c6489e3311
+  bytes: 36925
+  used_in: []
+  claims:
+  - '> [!NOTE] > > With the Streamable HTTP (SSE) transport, servers often close SSE
+    streams after delivering a response message, which can lead to ambiguity regarding
+    the stream used for subsequent task messages. > > Servers'
+  - 1. All requests, notifications, and responses related to a task **MUST** include
+    the `io.modelcontextprotocol/related-task` key in their `_meta` field, with the
+    value set to an object with a `taskId` matching the associa
+- id: src-agentic-q1-pagination
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2025-11-25/server/utilities/pagination.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-pagination.md
+  raw: docs/research/sources/raw/src-agentic-q1-pagination.md
+  markdown: docs/research/sources/md/src-agentic-q1-pagination.md
+  sha256: 6c1e106b5d4eca8dc040871d0f5f3c8f86441c0a344d8793009aabe8a6d62d06
+  bytes: 3057
+  used_in: []
+  claims:
+  - '3. Clients **MUST** treat cursors as opaque tokens: * Don''t make assumptions
+    about cursor format * Don''t attempt to parse or modify cursors * Don''t persist
+    cursors across sessions'
+  - '* The **cursor** is an opaque string token, representing a position in the result
+    set * **Page size** is determined by the server, and clients **MUST NOT** assume
+    a fixed page size'
+- id: src-agentic-q1-sdk
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/docs/2025-11-25/sdk.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-sdk.md
+  raw: docs/research/sources/raw/src-agentic-q1-sdk.md
+  markdown: docs/research/sources/md/src-agentic-q1-sdk.md
+  sha256: 625fc45a182bda1527cf7f8323f5dad52bf047aa95ef951b3dd014017fd69ed6
+  bytes: 3486
+  used_in: []
+  claims:
+  - '| SDK | Repository | Tier | | :- | :- | -: | | [TypeScript](https://ts.sdk.modelcontextprotocol.io)
+    | [modelcontextprotocol/typescript-sdk](https://github.com/modelcontextprotocol/typescript-sdk)
+    | Tier 1 | | [Python](ht'
+  - '--- agent: instructions: Use this search API to find relevant content across
+    this site with keywords or natural-language queries, instead of crawling individual
+    pages. Results are returned in Markdown. endpoint: https://'
+- id: src-agentic-q1-servers-readme
+  stale: false
+  title: Model Context Protocol servers
+  publisher: Model Context Protocol specification project
+  url: https://raw.githubusercontent.com/modelcontextprotocol/servers/main/README.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-servers-readme.md
+  raw: docs/research/sources/raw/src-agentic-q1-servers-readme.md
+  markdown: docs/research/sources/md/src-agentic-q1-servers-readme.md
+  sha256: aa92dbfc1ca3a809be3e4b19f7a0d3314c8d499ebd86893ce074d0bec2dbc6c2
+  bytes: 10844
+  used_in: []
+  claims:
+  - '- **[AWS KB Retrieval](https://github.com/modelcontextprotocol/servers-archived/tree/main/src/aws-kb-retrieval-server)**
+    - Retrieval from AWS Knowledge Base using Bedrock Agent Runtime. - **[Brave Search](https://github.'
+  - '**Every server in this repository serves stdio by default, and every one can
+    also serve Streamable HTTP** on `http://127.0.0.1:3001/mcp` (set `PORT` and `HOST`
+    to move it): [Everything](src/everything) with its `streamab'
+- id: src-agentic-q1-registry-about
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Publisher as stated on page
+  url: https://modelcontextprotocol.io/registry/about.md
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q1-registry-about.md
+  raw: docs/research/sources/raw/src-agentic-q1-registry-about.md
+  markdown: docs/research/sources/md/src-agentic-q1-registry-about.md
+  sha256: 80f82900c3d2918c3fed00264fff8fc631fa795d0dec8d68c5b1cb4c34444e8a
+  bytes: 7368
+  used_in: []
+  claims:
+  - '![The MCP Registry ecosystem](https://mintcdn.com/mcp/TuKtsYL1h-25zu1M/registry/ecosystem-diagram.excalidraw.svg?fit=max\&auto=format\&n=TuKtsYL1h-25zu1M\&q=85\&s=7e700f8b72398e303666dfe17ed3d25b)'
+  - '* **Namespace authentication requirements** — Publishers must verify ownership
+    of their namespace through GitHub, DNS, or HTTP challenges, preventing arbitrary
+    spam submissions. * **Character limits and validation** — Fr'
+- id: src-agentic-q1-registry-readme
+  stale: false
+  title: The MCP registry provides MCP clients with a list of MCP servers, like an
+    app store for MCP servers.
+  publisher: Model Context Protocol specification project
+  url: https://raw.githubusercontent.com/modelcontextprotocol/registry/main/README.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-registry-readme.md
+  raw: docs/research/sources/raw/src-agentic-q1-registry-readme.md
+  markdown: docs/research/sources/md/src-agentic-q1-registry-readme.md
+  sha256: 095d6d095a2ccff110e12791cf9fe931522dd6a438d1d26e376f268fb5562e20
+  bytes: 8750
+  used_in: []
+  claims:
+  - '``` ├── cmd/ # Application entry points │ ├── publisher/ # Server publishing
+    tool │ ├── registry/ # Registry API server │ └── usage-collector/ # Daily usage
+    collector for the hosted instance ├── data/ # Seed data ├── dep'
+  - '**2025-09-08 update**: The registry has launched in preview 🎉 ([announcement
+    blog post](https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/)).
+    While the system is now more stable, this is still a '
+- id: src-agentic-q1-clients
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/clients.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-clients.md
+  raw: docs/research/sources/raw/src-agentic-q1-clients.md
+  markdown: docs/research/sources/md/src-agentic-q1-clients.md
+  sha256: 7ae30b115eb7ad8389ceb57c846fdf2c3144ac6b9e56446d2552563f9667348b
+  bytes: 4182
+  used_in: []
+  claims:
+  - '![Diagram of MCP as a standardized protocol between AI applications (chat interfaces,
+    IDEs and code editors, and other AI applications) and data sources and tools (data
+    and file systems, development tools, and productivi'
+  - '* Agents can access your Google Calendar and Notion, acting as a more personalized
+    AI assistant. * Claude Code can generate an entire web app using a Figma design.
+    * Enterprise chatbots can connect to multiple databases '
+- id: src-agentic-q1-schema-ts
+  stale: false
+  title: /* JSON-RPC types */
+  publisher: Publisher as stated on page
+  url: https://raw.githubusercontent.com/modelcontextprotocol/specification/main/schema/2025-11-25/schema.ts
+  fetched: '2026-12-13'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-agentic-q1-schema-ts.md
+  raw: docs/research/sources/raw/src-agentic-q1-schema-ts.txt
+  markdown: docs/research/sources/md/src-agentic-q1-schema-ts.md
+  sha256: e74b56e73b2e37bdb595f74ba22e428ad7f07aa3519355ba661d681298ed38ac
+  bytes: 66671
+  used_in: []
+  claims:
+  - that can be decoded off the wire, or encoded to be sent. * * @category JSON-RPC
+    */ export type JSONRPCMessage = JSONRPCRequest | JSONRPCNotification | JSONRPCResponse;
+    /** @internal */ export const LATEST_PROTOCOL_VERSIO
+  - '/** * Capabilities that a server may support. Known capabilities are defined
+    here, in this schema, but this is not a closed set: any server can define its
+    own, additional capabilities. * * @category `initialize` */ expor'
+- id: src-agentic-q1-changelog-2026-07-28
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2026-07-28/changelog.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-changelog-2026-07-28.md
+  raw: docs/research/sources/raw/src-agentic-q1-changelog-2026-07-28.md
+  markdown: docs/research/sources/md/src-agentic-q1-changelog-2026-07-28.md
+  sha256: a41c59f828be9aab4540c36626a3e9d12b78e83e61c04ecc69a2da7735c876e9
+  bytes: 12929
+  used_in: []
+  claims:
+  - 1. Add `extensions` field to `ClientCapabilities` and `ServerCapabilities` to
+    support optional [extensions](https://modelcontextprotocol.io/extensions/overview.md)
+    beyond the core protocol. 2. Document OpenTelemetry trac
+  - '2. Make MCP stateless: remove the `initialize`/`notifications/initialized` handshake.
+    Every request now carries its protocol version and client capabilities in `_meta`
+    (`io.modelcontextprotocol/protocolVersion`, `io.mode'
+- id: src-agentic-q1-transports-2026
+  stale: false
+  title: 'instructions: Use this search API to find relevant content across this site
+    with keywords or natural-language queries, instead of crawling individual pages.
+    Results are r'
+  publisher: Model Context Protocol specification project
+  url: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports.md
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-agentic-q1-transports-2026.md
+  raw: docs/research/sources/raw/src-agentic-q1-transports-2026.md
+  markdown: docs/research/sources/md/src-agentic-q1-transports-2026.md
+  sha256: c146222ea437e5ff273b1952ec2d57d79022bfbcf2153b068656f644bdbb9ac2
+  bytes: 5029
+  used_in: []
+  claims:
+  - Custom transports that run over a reliable bidirectional byte stream (e.g., Unix
+    domain sockets or TCP) **SHOULD** reuse the [stdio framing](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio
+  - 'Implementers who choose to support custom transports **MUST** preserve the JSON-RPC
+    message format, the [message patterns](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns.md),
+    and the per-request '
