@@ -7421,6 +7421,9 @@ sources:
   - 1. **Audience validation failures.** When an MCP server doesn't verify that tokens
     were specifically intended for it (for example, via the audience claim, as mentioned
     in [RFC9068](https://www.rfc-editor.org/rfc/rfc9068.
+  - '## Authorization Flow Steps The complete Authorization flow proceeds as follows:
+    ```mermaid theme={null} sequenceDiagram participant B as User-Agent (Browser)
+    participant C as Client participant M as MCP Server (Resource'
 - id: src-agentic-q1-changelog-2025-11-25
   stale: false
   title: 'instructions: Use this search API to find relevant content across this site
@@ -7662,6 +7665,9 @@ sources:
   - '2. Make MCP stateless: remove the `initialize`/`notifications/initialized` handshake.
     Every request now carries its protocol version and client capabilities in `_meta`
     (`io.modelcontextprotocol/protocolVersion`, `io.mode'
+  - The redesigned extension replaces the blocking `tasks/result` method with polling
+    via `tasks/get` and a new `tasks/update` for client-to-server input, removes `tasks/list`,
+    and allows servers to return task handles unsol
 - id: src-agentic-q1-transports-2026
   stale: false
   title: 'instructions: Use this search API to find relevant content across this site
@@ -7711,6 +7717,12 @@ sources:
   - 1. A user authenticates normally through the MCP proxy server to access the third-party
     API 2. During this flow, the third-party authorization server sets a cookie on
     the user agent indicating consent for the static clie
+  - '### Confused Deputy Problem Attackers can exploit MCP proxy servers that connect
+    to third-party APIs, creating "[confused deputy](https://en.wikipedia.org/wiki/Confused_deputy_problem)"
+    vulnerabilities. This attack allow'
+  - 'MCP proxy servers implementing OAuth flows **MUST**: * Generate a cryptographically
+    secure random `state` value for each authorization request * Store the `state`
+    value server-side (in a secure session store or encrypted'
 - id: src-agentic-q2-authorization-2025-06-18
   stale: false
   title: 'instructions: Use this search API to find relevant content across this site
@@ -8608,8 +8620,12 @@ sources:
   bytes: 41366
   used_in: []
   claims:
-  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
-  - '::: {.column .is-narrow .is-full-mobile} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9InByZXNlbnRhdGlvbiIgdmlld2JveD0iMCAwIDYzNS41NzIgODExIj48cGF0aCBkPSJNMTc1LjYgNjc2djI3aC0yN'
+  - MCP-ITP formulates poisoned tool > generation as a black-box optimization problem
+    and employs an > iterative optimization strategy that leverages feedback from
+    both an > evaluation LLM and a detection LLM to maximize Att
+  - '**arXiv:2601.07395** (cs) ::: :::::::: {#content-inner} ::::::: {#abs} ::: dateline
+    \[Submitted on 12 Jan 2026\] ::: # [Title:]{.descriptor}MCP-ITP: An Automated
+    Framework for Implicit Tool Poisoning in MCP {#titlemcp-it'
 - id: src-agentic-q5-semantic-attacks
   stale: false
   title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
@@ -8821,8 +8837,8 @@ sources:
   - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
 - id: src-agentic-q6-mcp-bench
   stale: false
-  title: ':::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-    {#content}'
+  title: 'MCP-Bench: Benchmarking Tool-Using LLM Agents with Complex Real-World Tasks
+    via MCP Servers (full text PDF)'
   publisher: arXiv authors
   url: https://arxiv.org/abs/2508.20453
   fetched: '2026-12-13'
@@ -8831,16 +8847,21 @@ sources:
   publisher_sells: false
   credibility: 0.75
   archive: docs/research/sources/src-agentic-q6-mcp-bench.md
-  raw: docs/research/sources/raw/src-agentic-q6-mcp-bench.html
+  raw: docs/research/sources/raw/src-agentic-q6-mcp-bench.pdf
   markdown: docs/research/sources/md/src-agentic-q6-mcp-bench.md
-  sha256: 31fdc517ba436892abe16da8b0cb6d685de9ac25b0f8772bcf60955401a2e6e7
-  bytes: 42939
+  sha256: 2ed52fd3c98ac51effe3d120beb7004bfd818a3b54436dfbf69f7d187a8c5a55
+  bytes: 1998692
   used_in: []
   claims:
-  - precise parameter > control, and planning/reasoning for solving tasks. Built on
-    the Model > Context Protocol (MCP), MCP-Bench connects LLMs to 28 representative
-    > live MCP servers spanning 250 tools across domains such a
-  - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - And for each driving leg, could you give me the distance, drive time, a rough
+    idea of elevation change, and turn-by-turn directions? I really need actual numbers
+    backed up by real data—no hand-wavy guesses—because I’m sh
+  - Table 3 reports results averaged across settings with single server and multiple
+    servers. We find that schema understanding capabilities remain consistently high
+    for strong models, with o3, gpt-5, gpt-oss-120b, qwen3-235
+  - ③ A robust evaluation framework combining rule-based execution checks with rubric-based
+    LLM-as-a-Judge scoring, enabling comprehensive assessment of execution correctness
+    and strategic reasoning. ④ A large-scale empirica
 - id: src-agentic-q6-mcptoolbench
   stale: false
   title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
@@ -9051,6 +9072,9 @@ sources:
     a web page or > wait. Many agents that read them can only call the server\'s tools.
     In > 150 widely used MCP servers, 949 of 3,001 error messa
   - '::: metatable +-----------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+  - On expired credentials, a terminal > command in the step left 45% of tasks recovered,
+    and the loss it > caused grew from 18 points for GPT-5.5 to 69 for GPT-6 Astra.
+    On a > rate limit, GitHub\'s \"Wait before retrying.\"
 - id: src-agentic-q6-careful-bench
   stale: false
   title: '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
@@ -9195,9 +9219,12 @@ sources:
   claims:
   - ':::::: {.flex .flex-wrap .items-center .gap-6 .text-muted-foreground .text-sm}
     ::: {.flex .items-center .gap-2} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PS'
-  - '::: {.flex .flex-col .gap-3 .px-(--card-spacing) data-slot="card-content"} -
-    [Model Context Protocol (MCP Blog)]{.block .font-semibold .text-zinc-900 .dark:text-zinc-100}[The
-    2026-07-28 Specification![](data:image/svg+xm'
+  - ':::::: {.flex .flex-wrap .items-center .gap-6 .text-muted-foreground .text-sm}
+    ::: {.flex .items-center .gap-2} ![](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PS'
+  notes: Publisher sells transformation services adjacent to, not into, the MCP capability
+    assessed; graded press (0.60) with publisher_sells false on that basis, figures
+    method-stated and md-verified. Independent review 2026-12-13 accepted this grading
+    with the note recorded here.
 - id: src-agentic-q7-npm-downloads
   stale: false
   title: '{"start":"2026-01-01","end":"2026-09-30","package":"@modelcontextprotocol/sdk","downloads":[{"downloads":648488,"day":"2026-01-01"},{"downloads":921567,"day":"2026-01-02"'
