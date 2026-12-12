@@ -1,0 +1,45 @@
+# docs/pfct/architecture-inventory.yaml: the current-state architecture model.
+# Produced by prompts/architecture.md (step 1). Diagrams beside it, as code, under docs/pfct/diagrams/.
+schema_version: 1
+measured_at: "2026-12-12"
+tools: "wc -l; git log --since=90.days; python3 ast (function lengths); radon 6.0 (present) — record what you actually used"
+
+components:
+  - id: C-01
+    name: web app
+    level: container
+    paths: [apps/web]
+    entry_points: ["HTTP server (apps/web/src/index.ts)"]
+    depends_on: [C-02, C-04]
+    stores: [DB-01]
+    disposition: keep           # keep | remove | merge | extract | replace
+    disposition_evidence: "serves jobs J-01..J-04 (target.yaml); mounted in production config"
+
+flows:
+  - id: F-01
+    name: checkout submission
+    source: browser form (apps/web/checkout.tsx)
+    path: [API route, payments service, DB-01 orders, webhook to provider]
+    sink: payment provider (external)
+    data_classes: [identity, financial]
+    trust_boundaries_crossed: [internet->app, app->third-party]
+    diagram: diagrams/flow-checkout.mmd
+
+stores:
+  - id: DB-01
+    kind: postgres
+    schema_source: [migrations/0001_init.sql, src/orders/model.ts]
+    er_diagram: diagrams/er-orders.mmd
+    entities: [orders, order_lines, payments]
+
+dimensioning:
+  - component: C-01
+    sloc: 48210
+    files: 214
+    largest_files: ["apps/web/src/cart.ts (1,240 lines)"]
+    largest_functions: ["apps/web/src/cart.ts:calculateTotals (212 lines, ast)"]
+    complexity: "radon cc: 3 functions >= C(20); tool radon 6.0"
+    coupling: {in: 2, out: 5}
+    churn_hotspot: "apps/web/src/cart.ts — 38 commits / 90d at 1,240 lines"
+    test_adjacency: "cart.ts: none found; api routes: tests/e2e present"
+    dead_candidates: ["src/legacy-pricing.ts — zero references outside its file, last touched 2024-11, replacement: pricing/ (C-03)"]

@@ -99,6 +99,6 @@ Then write `target.yaml`:
 - **Benchmark.** For each job, the best existing product at it, what it does, and an archived source. For a new capability, the benchmark is how people cope today: the spreadsheet, the script, the manual process, with evidence of what it costs them.
 - **Edge.** For each job, what ours will do that the benchmark cannot.
 - **Pain.** The precise problem the product solves: who has it, the moment it bites, what it costs, and a sentence a user actually said, with an archived source.
-- **Architecture.** The target shape: the layers, the owner of each concept, and the rules the code must keep.
+- **Architecture.** The target shape: the layers, the owner of each concept, and the rules the code must keep. Start from step 1's `architecture-inventory.yaml`: every component's keep/remove/merge/extract/replace disposition is either carried into the target shape or reversed here with evidence named. A removed component's jobs, if any survive, name their new owner; a kept dead component with no surviving job is a contradiction the foundation reviewer must name.
 
 `target.yaml` lists the domains (from `$KIT/DISSECTION.md`), and every domain has at least 20 jobs of kind `new`; `score` counts them. Keep the catalog current through the run: when a feature ships, record what shipped and what the check showed.

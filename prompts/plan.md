@@ -11,7 +11,7 @@ Read every failing check, every job in `target.yaml`, the target architecture an
 Before listing work, find what the requirements share:
 
 - the data models, services, interfaces and design tokens several jobs need, so each is designed once, for all of its users;
-- the architecture moves in `target.yaml` that make later work easier, and the code that must move for them;
+- the architecture moves in `target.yaml` that make later work easier, and the code that must move for them — including every remove/merge disposition from the architecture inventory, planned as its own item (prove it unreferenced, delete, suite green) or a recorded keep with the evidence that survives review;
 - the existing code that is in the way, and whether to change it, wrap it or replace it.
 
 For each piece of shared groundwork, consider at least two designs and choose the one that serves the most requirements with the least change. Record the alternatives and why they lost.
@@ -42,7 +42,7 @@ Spend the detail where the risk is. A copy fix needs a line; a migration of prod
 Give a fresh agent this brief, `docs/pfct/plan.md`, `target.yaml`, `catalog.md`, `invariants.yaml` and the repository, and nothing else. It judges:
 
 - **Would it work?** If every item is built as written, does the target follow? Which check, or which feature the catalog says this run will deliver, does no item address?
-- **Is the shape right?** Is the shared groundwork the right groundwork, designed for all its users? Would a different decomposition make later work cheaper?
+- **Is the shape right?** Is the shared groundwork the right groundwork, designed for all its users? Would a different decomposition make later work cheaper? Does every inventory disposition (keep/remove/merge/extract/replace) trace to an item or a recorded reversal, and does any diagram in `docs/pfct/diagrams/` disagree with the code it depicts?
 - **Is it safe?** Does every milestone leave the product working? Can every migration be rolled back? Is anything that moves money, machinery or permissions changed without a test written first?
 - **Is the order right?** Does user value arrive early, and do risky unknowns get resolved early?
 

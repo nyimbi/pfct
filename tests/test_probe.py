@@ -183,5 +183,38 @@ class SecurityPerformanceAdvisoryTest(unittest.TestCase):
 		self.assertFalse(any("invariant" in a for a in report.advisories if "security" in a or "performance" in a), report.advisories)
 
 
+class ArchitectureAdvisoryTest(unittest.TestCase):
+	def setUp(self):
+		tmp = tempfile.TemporaryDirectory()
+		self.addCleanup(tmp.cleanup)
+		self.root = tmp.name
+		os.makedirs(os.path.join(self.root, "docs", "pfct"))
+
+	def probe(self, *entries):
+		body = "invariants:\n" + "".join(
+			ENTRY.format(id=i, severity=s, run=r) for i, s, r in entries
+		)
+		with open(os.path.join(self.root, "docs", "pfct", "invariants.yaml"), "w", encoding="utf-8") as fh:
+			fh.write(body)
+		report = Report(self.root)
+		check_probe(report)
+		return report
+
+	def test_architecture_mentioned_without_inventory_warns(self):
+		with open(os.path.join(self.root, "docs", "pfct", "aim.md"), "w", encoding="utf-8") as fh:
+			fh.write("Target architecture: layered services.")
+		report = self.probe(("A", "P1", "'true'"))
+		self.assertTrue(any("architecture-inventory" in a for a in report.advisories), report.advisories)
+		self.assertEqual(report.failures, [])
+
+	def test_inventory_silences_advisory(self):
+		with open(os.path.join(self.root, "docs", "pfct", "aim.md"), "w", encoding="utf-8") as fh:
+			fh.write("Target architecture: layered services.")
+		with open(os.path.join(self.root, "docs", "pfct", "architecture-inventory.yaml"), "w", encoding="utf-8") as fh:
+			fh.write("schema_version: 1\ncomponents: []\n")
+		report = self.probe(("A", "P1", "'true'"))
+		self.assertFalse(any("architecture-inventory" in a for a in report.advisories), report.advisories)
+
+
 if __name__ == "__main__":
 	unittest.main()

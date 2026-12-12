@@ -114,6 +114,24 @@ def _performance_advisory(r, entries):
 			"set latency budgets at real cardinality and add checks per $KIT/prompts/measure.md (Performance), or record why none is needed")
 
 
+def _architecture_advisory(r, entries):
+	"""A coded repo should carry a current-state architecture model (prompts/architecture.md).
+
+	Advisory only: the warning makes a missing model visible; it never blocks.
+	"""
+	if os.path.isfile(P(r.root, "architecture-inventory.yaml")):
+		return
+	try:
+		with open(os.path.join(r.root, "docs", "pfct", "aim.md"), encoding="utf-8", errors="ignore") as fh:
+			if "architecture" not in fh.read().lower():
+				return
+	except OSError:
+		return
+	r.warn(False, "probe/architecture",
+		"aim.md discusses architecture but docs/pfct/architecture-inventory.yaml is missing; "
+		"run the architecture investigation (prompts/architecture.md in the kit) and record component dispositions, or record why none is needed")
+
+
 def _forms_advisory(r, entries):
 	"""Every form in the tree should be censused and evaluated (design.md 5a).
 
@@ -190,6 +208,7 @@ def check_probe(r):
 		json.dump(ledger, fh, indent=2, sort_keys=True)
 		fh.write("\n")
 	_forms_advisory(r, entries)
+	_architecture_advisory(r, entries)
 	_security_advisory(r, entries)
 	_performance_advisory(r, entries)
 	return results

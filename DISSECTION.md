@@ -131,6 +131,11 @@ Every domain lane documents its shape twice: as mermaid source in the lane, and 
 - `docs/pfct/diagrams/<NN>-<domain>-architecture.mmd` renders to `<NN>-<domain>-architecture.svg`: components, data stores, and cross-domain edges with direction.
 - `docs/pfct/diagrams/<NN>-<domain>-control-flow.mmd` renders to `<NN>-<domain>-control-flow.svg`: the request/data control flow, as a flowchart or sequence diagram per lane.
 - The platform graph is `docs/pfct/diagrams/90-platform.mmd` rendered to `90-platform.svg`, embedded from the same source in `90-architecture.md`.
+- Current-state architecture set (step 1, `$KIT/prompts/architecture.md`): `00-context` (C4 level 1: system, users/agents, external systems), `00-containers` (C4 level 2: deployables, datastores, queues), `<domain>-components` (C4 level 3 where size or coupling warrants), `dataflow-<flow>` per major data flow with trust boundaries drawn, `flow-<name>` sequence/flowchart per critical flow (auth, payment, pipeline, approval), and `er-<store>` entity-relationship diagrams from schema/migrations/ORM. A level/store that genuinely does not exist is recorded in `architecture-inventory.yaml` with its evidence instead of diagrammed.
+
+### Code dimensioning
+
+Dissection's numbers are the dimensioning baseline; the architecture investigation (prompts/architecture.md section 4) extends them per component: SLOC by language/component (counting convention stated), file and function counts, largest files/functions, complexity from a tool already present on the machine (named with version; never install one for a run), in/out coupling from reference searches, churn hotspots (size x recent commits, window stated), test adjacency, and dead-component candidates with reference evidence. The v1 maintainability scorecard below remains the reporting shape; in the current loop it lives in `architecture-inventory.yaml`'s `dimensioning` rows and its worst rows become plan items (removals, extractions, hotspot shrink), not prose observations.
 
 Render with whatever is available, in this order, and record the tool in the lane's Audit status:
 
