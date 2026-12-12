@@ -212,8 +212,37 @@ class ArchitectureAdvisoryTest(unittest.TestCase):
 			fh.write("Target architecture: layered services.")
 		with open(os.path.join(self.root, "docs", "pfct", "architecture-inventory.yaml"), "w", encoding="utf-8") as fh:
 			fh.write("schema_version: 1\ncomponents: []\n")
+		with open(os.path.join(self.root, "docs", "pfct", "architecture.html"), "w", encoding="utf-8") as fh:
+			fh.write("<html><body>dossier</body></html>")
 		report = self.probe(("A", "P1", "'true'"))
-		self.assertFalse(any("architecture-inventory" in a for a in report.advisories), report.advisories)
+		self.assertFalse(any("architecture" in a for a in report.advisories), report.advisories)
+
+
+class ArchitectureDossierAdvisoryTest(unittest.TestCase):
+	def setUp(self):
+		tmp = tempfile.TemporaryDirectory()
+		self.addCleanup(tmp.cleanup)
+		self.root = tmp.name
+		os.makedirs(os.path.join(self.root, "docs", "pfct"))
+		with open(os.path.join(self.root, "docs", "pfct", "architecture-inventory.yaml"), "w", encoding="utf-8") as fh:
+			fh.write("schema_version: 1\ncomponents: []\n")
+
+	def test_inventory_without_dossier_warns(self):
+		with open(os.path.join(self.root, "docs", "pfct", "invariants.yaml"), "w", encoding="utf-8") as fh:
+			fh.write("invariants:\n" + ENTRY.format(id="A", severity="P1", run="'true'"))
+		report = Report(self.root)
+		check_probe(report)
+		self.assertTrue(any("architecture.html" in a for a in report.advisories), report.advisories)
+		self.assertEqual(report.failures, [])
+
+	def test_dossier_silences_advisory(self):
+		with open(os.path.join(self.root, "docs", "pfct", "architecture.html"), "w", encoding="utf-8") as fh:
+			fh.write("<html><body>dossier</body></html>")
+		with open(os.path.join(self.root, "docs", "pfct", "invariants.yaml"), "w", encoding="utf-8") as fh:
+			fh.write("invariants:\n" + ENTRY.format(id="A", severity="P1", run="'true'"))
+		report = Report(self.root)
+		check_probe(report)
+		self.assertFalse(any("architecture.html" in a for a in report.advisories), report.advisories)
 
 
 if __name__ == "__main__":

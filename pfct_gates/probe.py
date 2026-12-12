@@ -120,6 +120,10 @@ def _architecture_advisory(r, entries):
 	Advisory only: the warning makes a missing model visible; it never blocks.
 	"""
 	if os.path.isfile(P(r.root, "architecture-inventory.yaml")):
+		if not os.path.isfile(P(r.root, "architecture.html")):
+			r.warn(False, "probe/architecture",
+				"architecture-inventory.yaml exists but docs/pfct/architecture.html (the standalone dossier) is missing; "
+				"assemble it per prompts/architecture.md section 6, with detailed explanatory text per diagram")
 		return
 	try:
 		with open(os.path.join(r.root, "docs", "pfct", "aim.md"), encoding="utf-8", errors="ignore") as fh:

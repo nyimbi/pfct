@@ -32,6 +32,15 @@ stores:
     er_diagram: diagrams/er-orders.mmd
     entities: [orders, order_lines, payments]
 
+diagrams:
+  - id: D-01
+    kind: context          # context | container | component | dataflow | flow | er | chart
+    source: diagrams/00-context.mmd
+    svg: diagrams/00-context.svg
+    dossier_anchor: "#context"
+    explains: "Purpose: who uses the system and what it depends on outside itself. How to read: boxes are actors/systems, arrows data/control direction. Shows: the payment provider is the only external sink for financial data. Evidence: integration config + webhook routes (paths in flows F-01). Unknown: nightly settlement batch source not in repo. So what: provider is a trust boundary for step 3 security probes."
+    evidence: ["src/main.ts (entry point)", "config/integrations.yaml"]
+
 dimensioning:
   - component: C-01
     sloc: 48210

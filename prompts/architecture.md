@@ -13,7 +13,7 @@ By the end of this step, `docs/pfct/` contains:
 - **diagrams as code** (mermaid source + rendered SVG committed together, per `$KIT/DISSECTION.md` "Diagrams as code"): C4 system context, C4 containers, component diagrams where warranted, data-flow diagrams per major flow, flowcharts/sequence diagrams for critical flows, and an ER diagram per datastore;
 - a **code dimensioning table** per domain/component: lines of code, file and unit counts, largest files/functions, complexity, coupling, churn hotspots, test adjacency, and dead/unnecessary-component candidates with evidence.
 
-Done when a fresh engineer could navigate the system from these artifacts without opening the whole tree, and every removal/consolidation candidate carries the evidence for it.
+Done when a fresh engineer could navigate the system from these artifacts without opening the whole tree, and every removal/consolidation candidate carries the evidence for it. Diagrams are presented as a standalone artifact dossier (section 6), never as bare images: every diagram carries detailed explanatory text a reader can understand without the repository open.
 
 ## 1. Current-state architecture (C4)
 
@@ -64,8 +64,34 @@ Every component ends this step with a disposition in the inventory, decided by e
 
 Removal is a first-class improvement, not a failure to build: deleting a dead component, a duplicate concept, or an unmaintained dependency is planned, tested, and committed like any feature — and a component recorded `keep` with weak evidence is a defect the foundation and plan reviewers must name. Nothing is removed on suspicion alone: the evidence column is what separates optimisation from vandalism.
 
+## 6. Artifact presentation: the architecture dossier
+
+Assemble the investigation into one self-contained HTML artifact at `docs/pfct/architecture.html`, in the style of Claude artifacts: a single file that renders anywhere (browser, preview pane, print) with no network dependencies — inline CSS, inline SVG, system fonts only, no external scripts, stylesheets, or images. It must work offline and print legibly. Responsive behaviour follows the design tokens (light and dark via `prefers-color-scheme`), with a table of contents, anchor-linked sections, and readable typography at 320px and desktop widths.
+
+Every diagram in the dossier is accompanied by detailed explanatory text — never a bare image with a caption. For each diagram, write, in the dossier and mirrored in `architecture-inventory.yaml`'s `diagrams:` entries:
+
+- **Purpose** — the question this diagram answers and the decision it informs;
+- **How to read it** — what boxes, edges, colours, and boundaries mean, and what was deliberately left out;
+- **What it shows** — the findings, named specifically (the god component, the boundary crossing carrying identity data, the hotspot cluster), each tied to inventory ids;
+- **Evidence and unknowns** — source paths and measurements behind the drawing, and what could not be verified;
+- **So what** — the disposition, budget, boundary, or plan consequence the reader should take from it.
+
+The mermaid source and rendered SVG remain the machine-checkable artifacts under `docs/pfct/diagrams/`; the dossier embeds the SVGs and is regenerated whenever any diagram changes, in the same commit. A diagram without its explanation, or an explanation that the code contradicts, is a defect — the reviewer spot-checks both directions.
+
+## 7. Wider visibility: operations, decisions, and change
+
+Architecture visibility is not only structure. Where the evidence supports it, add these views to the dossier (each with the same explanatory treatment; absence recorded with its reason, never invented):
+
+- **Deployment and operations map:** environments, deploy pipelines, containers per environment, scaling and failure behaviour, and the observability surface (logs, metrics, traces, alerts, dashboards) with what each one can and cannot answer during an incident.
+- **Data catalog:** per store/entity — owner, classification, retention, export/deletion path, and the flows that read and write it (the ER diagram plus its stewardship, not structure alone).
+- **Dependency and supply-chain graph:** external systems, packages with known risk, and single points of failure, drawn from lockfiles and configuration.
+- **Decision records:** one short ADR per consequential architecture decision the investigation surfaces (adopted pattern, alternative rejected, evidence, reversal trigger), linked from the component it governs.
+- **Dimensioning charts:** the section-4 numbers as tables and simple charts (volume by component, churn-vs-size hotspot scatter or ranking, coupling in/out) — the dossier's quantitative layer, each chart explained like the diagrams.
+- **Before/after deltas:** once step 2 sets the target architecture, updated dossier views showing disposition deltas (removed/merged systems greyed with their replacement named) so an owner can see the change, not just the end state.
+
 ## Outputs and done criteria
 
 - `docs/pfct/architecture-inventory.yaml` in the schema's shape: components, flows, stores, dimensioning summary, dispositions.
 - Diagrams (`.mmd` + `.svg` pairs) under `docs/pfct/diagrams/`: context, containers, components where warranted, data flows, critical-flow sequence/flowcharts, ER per datastore — each verified against the code it depicts, each naming the run date and source paths it was drawn from.
-- Done when: every entry point and datastore appears on a diagram; every data-carrying flow is listed; every component carries a dimensioning row and a disposition with evidence; and anything you could not inspect is recorded as a gap with the access or tooling it needs. Move on — steps 2-4 consume this model; do not load their briefs yet.
+- `docs/pfct/architecture.html`: the standalone dossier embedding every diagram with its detailed explanation (purpose, how to read, findings, evidence/unknowns, consequence), plus dimensioning charts and whichever section-7 views the evidence supports — self-contained, offline-capable, printable.
+- Done when: every entry point and datastore appears on a diagram; every data-carrying flow is listed; every component carries a dimensioning row and a disposition with evidence; every diagram carries its explanation in the dossier and the inventory; and anything you could not inspect is recorded as a gap with the access or tooling it needs. Move on — steps 2-4 consume this model; do not load their briefs yet.
