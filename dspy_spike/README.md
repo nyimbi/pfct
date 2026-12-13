@@ -70,6 +70,7 @@ training gold.
 
 ```bash
 cd dspy_spike
+uv sync            # creates .venv from pyproject.toml + uv.lock (pinned DSPy)
 .venv/bin/python -m unittest discover -s tests          # offline, no LM
 .venv/bin/python run_spike.py --optimizers miprov2 --out results/run-expanded.json
 .venv/bin/python eval_heldout.py --workers 4            # adoption test on generated cases
