@@ -8,6 +8,51 @@ The manual the kit grew from is in `archive/1-manual.txt`, kept for provenance a
 
 Every point where the kit departs from the archived manual is recorded in [Decisions](#decisions-against-the-archived-manual), with the reason, so a reader can tell a deliberate choice from a drift.
 
+## What PFCT does
+
+PFCT (Platform Completeness and Fitness Test) is an autonomous protocol that turns a coding agent into a hostile-but-fair expert reviewer of a whole repository, then makes it fix what it finds. You point an agent at a repo and say "Do a PFCT on this repo." Nobody supplies inputs: the agent derives the stack, the users and their jobs, the competitors, the security and performance surfaces, and every threshold from the repository itself, records its decisions, and proceeds without asking questions.
+
+A run moves through four movements, each gated by deterministic checks (`pfct-check`, the CLI in `bin/` and on PATH after install) that prove facts while the agent's judgement handles everything mechanical checks cannot:
+
+1. **Measure.** Fingerprint the repo, cut it into domains, inventory users/jobs/pains, research competitors and the capability frontier from archived sources, then examine every domain lane by lane: correctness, security (including post-quantum readiness), performance at production cardinality, every form and page against accessibility and usability floors, and fitness for third-party agents. Every claim traces to a measurement or an archived source; every defect becomes a repeatable invariant.
+2. **Review.** A fresh reviewer that did not build anything does each core job through the real interface as each kind of user (and each wrong kind), measures use by doing rather than by screenshots, judges look blind against the benchmark in both orders, and re-runs the form and page censuses independently.
+3. **Plan.** Every defect at every severity, P3 included, becomes a sequenced work item, grouped by shared root cause, with verification commands. Deferral is not a disposition PFCT allows.
+4. **Build.** On a `pfct/<run-id>` branch, one commit per item, each verified by its invariant before and after. The run ends with a final audit: all gates green, report written, `Run status` declared complete, complete with degradation, or blocked with the reason named.
+
+Failures never stop a run. A missing credential, a failed check, an unreachable service: the protocol records the gap, degrades coverage honestly, plans the remedy, and continues. A run that pauses for a human mid-phase is by definition a protocol defect.
+
+## What it is for
+
+- **Making a platform measurably better than its competitors**, not just fixing the ticket queue: the capability model scores what the product should have against what the best implementations do, and the plan closes the gaps.
+- **Auditing a repo you did not write** (acquisition, handover, open-source adoption): the evidence tree under `docs/pfct/` is the audit trail, with findings traced to commands and archived sources.
+- **Pre-launch hardening across all surfaces at once**: security boundaries probed as the wrong actor, hot paths budgeted at production cardinality, every form and page checked for accessibility, input correctness, and honest error handling.
+- **Evaluating agent readiness**: whether third-party agents can discover what a platform does, authenticate under delegated scoped authority, complete core jobs, ask questions mid-task, and be audited (the eight agentic clusters in `CAPABILITY.md`).
+- **Deep research as a by-product or standalone**: market, competitor, and technology questions are answered under the nine-stage protocol in `DEEP-RESEARCH.md`, with every source archived in the target repo.
+
+It is not for single bugfixes, lint passes, or quick opinions; those are cheaper with a plain review prompt. A PFCT run is long (hours to days of agent time), writes a documentation tree into the target repo, and executes its plan on a branch. If you only want the research without the review machinery, install the `pfct-deep-research` skill alone (below).
+
+## How to use it
+
+1. **Install once** (next section): `./scripts/install.sh` from a PFCT checkout.
+2. **Run it**: in the target repository, tell your agent: 
+
+   > Do a PFCT on this repo.
+
+   That sentence is the whole interface. The skill routes the agent to `prompt.md`, the kit's thin router, which loads exactly one stage brief at a time and derives everything else. The one-sentence version and the manual alternatives are in [Quickstart](#quickstart).
+3. **Read the results** in the target repo: `docs/pfct/` (evidence, findings, capability model, reviews, run log), `docs/research/` (archived sources and topic syntheses), `docs/plans/pfct/` (the plan and, after execution, the per-item record). Source changes land on branch `pfct/<run-id>`, one commit per plan item. The run's final word is `Run status` in `docs/plans/pfct/execution/report.md`.
+4. **Re-run safely**: interrupted runs resume from phase markers and `RUN-LOG.md`; findings keep their ids and history across runs, so a re-run measures regression rather than starting over. Maintainers can check any run's artifacts mechanically at any time: `pfct-check --root /path/to/target all`.
+
+## Connecting your agent
+
+PFCT has no server, daemon, API key, or MCP endpoint of its own. Your agent connects by reading the kit: a skill entry point, the `prompt.md` router, stage briefs under `prompts/`, and the `pfct-check` CLI for mechanical verdicts. The agent needs filesystem and shell access to the target repo and to a PFCT checkout, and `git` in the target.
+
+- **OpenCode**: run `./scripts/install.sh` in the PFCT checkout. It symlinks `skills/pfct` and `skills/pfct-deep-research` into `~/.config/opencode/skill/`, so both skills load automatically. Set `PFCT_KIT` to the checkout path in the environment OpenCode launches from; without it, the deep-research skill resolves the kit root from its own real path. `./scripts/install.sh --apply-agents` additionally appends the PFCT deep-research rule (`integrations/opencode/AGENTS.snippet.md`) to your global OpenCode `AGENTS.md`, so "research X thoroughly" routes to the PFCT protocol in any repo.
+- **Claude Code, pi, or another Agent-Skills harness**: symlink `skills/pfct/` into the harness's skills directory (`~/.claude/skills/pfct`, `~/.pi/agent/skills/pfct`), and `skills/pfct-deep-research/` alongside it if you want the standalone research workflow. Then say "Do a PFCT on this repo."
+- **No skills support**: paste `prompt.md` to the agent (or point it at the file) with `KIT` set to the checkout directory; it loads stage briefs from `$KIT/prompts/` as the run proceeds. This is the fallback every skill ultimately routes to.
+- **Research only**: install just `pfct-deep-research` and ask the agent to research a topic; it runs the nine-stage protocol in the current repo and lands sources, claims, audit trail, and synthesis under `docs/research/<topic>/`.
+
+One distinction worth keeping: how *your agent* connects to PFCT (above, file-based) is separate from how PFCT evaluates whether *the target product* is fit for third-party agents. The second is scored output, defined by the eight clusters in `CAPABILITY.md`; PFCT itself never needs the target to expose an MCP server, API, or CLI to be evaluated.
+
 ## Tree
 
 ```
@@ -35,17 +80,25 @@ Every point where the kit departs from the archived manual is recorded in [Decis
 ├── EXECUTION.md                    the only phase that edits source, and its gates
 ├── GIT.md                          commit checkpoints, message convention, ledger
 ├── CAPABILITY.md                   enumerate the universe, record the frontier, join to the plan
+├── prompt.md                       thin router: loads exactly one stage brief at a time
+├── prompts/                        stage briefs (page.md = per-page evaluation protocol)
+├── scripts/
+│   └── install.sh                  one-command install: skills, vendored llocal-ci, pfct-check
+├── tools/
+│   └── llocal-ci/                  vendored CI runner (see its VENDORED.md)
+├── integrations/opencode/          AGENTS.md snippet for the global deep-research rule
 ├── bin/
 │   └── pfct_check.py               CLI entry point; re-exports the gate API
 ├── pfct_gates/                     the completion checks, one module per kit section
 │   ├── DEBT.md                     over-complex gates still awaiting decomposition
 │   └── cli.py                      gate registry and the --json wrapper
-├── pyproject.toml                  ruff rules for pfct_gates, bin and tests
+├── pyproject.toml                  pfct-gates package: pfct-check entry point + ruff rules
 ├── tests/
 │   ├── test_pfct_check.py          gate regression tests (python3 -m unittest discover -s tests)
 │   └── test_vocabulary_spec.py     spec vocabularies match the code constants
 ├── skills/
-│   └── pfct/SKILL.md                 Agent Skills entry point (progressive disclosure into prompt.md)
+│   ├── pfct/SKILL.md                 PFCT run entry point (progressive disclosure into prompt.md)
+│   │   └── pfct-deep-research/         standalone deep-research skill (nine-stage protocol)
 ├── dspy_spike/                       offline prompt-compilation spike (DSPy signatures + checker-wired metrics;
 │                                     compiled prompts export as text for OpenCode agents; never a runtime dependency)
 ├── schemas/                        annotated, parseable examples of each artifact
