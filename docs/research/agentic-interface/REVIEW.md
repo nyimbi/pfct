@@ -24,9 +24,13 @@ Verdict: **sound with repairs**. No fabricated numbers; the spec core (OPTIONAL 
 11. **Theory section purely qualitative** (gate advisory). **Repair:** worked-instances paragraph added — pass^k as multi-trial probability with tau-bench numbers, confused-deputy conjunction as boolean formula with conjunct-deleting mitigations.
 12. **Discovery SOTA row blended spec eras.** **Repair:** era tags added (2025-11-25 PRM/pagination vs 2026-07-28 server/discover).
 
+## Post-review addendum (2026-12-13)
+
+The Q7-02 residual below was closed the same day by a full coordinator enumeration of the official registry API (348,118 entries / 90,908 unique names incl. c+i shards; `fragments/registry-enumeration-2026-12-13.json`), superseding the researcher-session count. The other residuals stand.
+
 ## Residual caveats (unchanged by repairs)
 
-- Registry totals remain session-sourced (`reported`, Q7-02): no archived census exists and the API exposes no total. No cluster frontier rests on it.
+- Registry totals were session-sourced at review time (`reported`, Q7-02) — closed post-review by full enumeration (see addendum above); the API itself still exposes no total field.
 - Salesforce Hosted MCP primary remains excluded (403 on every lane); vendor-program coverage rests on fetched Google/Cloudflare/AWS/Stripe primaries.
 - VS Code archived page supports input-request existence only; Q4's Autopilot specifics rest on the researcher session log.
 - Single-source load-bearers remain (Q3-01 shortlist study, Q5-08/09 attack benchmarks, Q7-01 secondary registry synthesis) — corroboration scored 1 accordingly; the claims are honestly labelled `reported`.

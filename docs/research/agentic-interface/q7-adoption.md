@@ -175,6 +175,8 @@ All counts carry date + method or are flagged unstated. "Vendor claim" = reporte
 
 Research cost quantity (per `DEEP-RESEARCH.md` §6): this note used ~10 search queries, ~25 direct fetches, 2 PDF extractions, and 1 API enumeration script; token spend unmeasured by the harness for this subagent (recorded as `unmeasured` — no per-tier metering available in this session).
 
+Coordinator addendum (2026-12-13): the c+i exclusion in Finding 1 is closed by full enumeration — GET /v0.1/servers?limit=100 paginated by nextCursor to exhaustion (3,482 pages, 3,482-2 cursor chains, 2026-12-13T07:18Z): 348,118 entries, 90,908 unique names, 90,906 isLatest entries, 89,573 active-latest names. Per-first-letter: c = 51,814 entries / 20,967 names; i = 247,244 / 51,609 (io.github.* dominated); non-c/i subtotal 49,060 / 18,332 vs Finding 1's 48,283 / 18,009 (34/36 shards, 2026-12-12) — consistent with one day of growth. Summary: `fragments/registry-enumeration-2026-12-13.json`. F-AGENTIC-Q7-02 updated accordingly.
+
 ## Decisions
 
 1. **Official-registry count method:** paginate the public API myself (unique `server.name`, `isLatest`) rather than quoting any secondary total, because the API exposes no total field. The Oct 21, 2026 secondary count (47,267 active) is retained as Finding 2 with its date/method, explicitly as corroboration, not as my measurement.

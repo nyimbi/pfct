@@ -2898,11 +2898,16 @@ findings:
   strength: reported
   status: supported
 - id: F-AGENTIC-Q7-02
-  statement: 'Q7 researcher-session enumeration of the official registry API (2026-12-12,
-    session-sourced, not archived; the archived snapshot proves the API exposes no
-    total since metadata.count is page size): 48,283 entries / 18,009 unique names
-    over 34 of 36 first-letter shards excluding c and i — reported as a session-measured
-    lower bound on entries, not comparable to the full-registry name count in F-AGENTIC-Q7-01'
+  statement: 'Official MCP Registry measured by full coordinator enumeration (2026-12-13,
+    GET /v0.1/servers?limit=100 paginated by nextCursor to exhaustion, 3,482 pages):
+    348,118 entries / 90,908 unique server names / 90,906 isLatest entries / 89,573
+    active-latest names; per-first-letter buckets include the two largest shards the
+    Q7 researcher''s session count excluded (c: 51,814 entries / 20,967 names; i:
+    247,244 / 51,609, dominated by io.github.* namespaces). The API exposes no total
+    (metadata.count is page size), so this measured census supersedes the researcher''s
+    2026-12-12 session count (48,283 entries / 18,009 unique names excl. c,i; coordinator
+    non-c/i subtotal 49,060 / 18,332, consistent with one day of registry growth).
+    Summary archived at docs/research/agentic-interface/fragments/registry-enumeration-2026-12-13.json'
   sources:
   - src-agentic-q7-registry-api
   strength: reported

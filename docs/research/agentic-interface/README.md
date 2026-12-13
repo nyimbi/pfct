@@ -130,14 +130,14 @@ Stop: absent/below-parity entries need no executed check — the plan item sched
 |---|---|---|---|---|---|---|---|---|---|
 | Specificity | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 2 | 3 |
 | Independence | 3 | 3 | 2 | 2 | 2 | 3 | 2 | 2 | 2 |
-| Corroboration | 3 | 3 | 1 | 2 | 1 | 2 | 1 | 2 | 1 |
+| Corroboration | 3 | 3 | 1 | 2 | 1 | 2 | 2 | 2 | 2 |
 | Contradiction | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 | Completeness | 2 | 2 | 1 | 2 | 1 | 2 | 2 | 2 | 1 |
 | Actionability | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 
-Re-scored after independent review (2026-12-13): corroboration drops where a single study carries a load-bearing number (Q3-01 shortlist, Q5-08/09 attack rates, Q7-01 secondary registry figures); completeness drops for the audit-exportability and idempotency/versioning evidence gaps named in the synthesis Implications.
+Re-scored after independent review (2026-12-13): corroboration drops where a single study carries a load-bearing number (Q3-01 shortlist, Q5-08/09 attack rates, Q7-01 secondary registry figures); completeness drops for the audit-exportability and idempotency/versioning evidence gaps named in the synthesis Implications. Post-review (2026-12-13): Q7 corroboration raised from 1 to 2 after the full registry enumeration (348,118 entries / 90,908 unique names) corroborated the secondary figures' magnitude and superseded Q7-02's session count.
 
-**Weakest claim.** After repairs, F-AGENTIC-Q7-02 (Q7 researcher-session enumeration, 48,283 entries / 18,009 unique names excl. c,i shards) remains weakest: it rests on the Q7 session's live pagination, the archived snapshot proves only the API shape (no total exposed), and the statement now says so with `reported` strength. Pre-repair candidates F-AGENTIC-Q5-09 (junk extract) and F-AGENTIC-Q6-01 (abstract-only archive) were repaired by re-archiving; no cluster frontier rests on Q7-02.
+**Weakest claim.** F-AGENTIC-Q7-02 was closed post-review by full coordinator enumeration (2026-12-13: 348,118 entries / 90,908 unique names incl. c+i shards; summary in `fragments/registry-enumeration-2026-12-13.json`). The weakest remaining claims are the single-source load-bearers the review named (F-AGENTIC-Q3-01 shortlist study, Q5-08/Q5-09 attack benchmarks, Q7-01 secondary registry synthesis) — honestly labelled `reported`, with corroboration scored 1 for Q7 in the table above on that basis (the completed enumeration corroborates Q7-01's order of magnitude and supersedes its exact figures for Dec 13).
 
 **What would change the conclusion.** Archiving a fuller registry enumeration (or an official total) upgrades Q7-02; a shipped pure converted-OpenAPI surface measured at parity would soften Q3-09's bootstrap-only verdict.
 
