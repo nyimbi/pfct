@@ -1,9 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "pfct-gates"
 version = "0.2.0"
 description = "PFCT artifact gates: the completion checks behind bin/pfct_check.py"
 requires-python = ">=3.10"
 dependencies = ["pyyaml"]
+
+# `pip install -e .` (or scripts/install.sh) puts `pfct-check` on PATH so a
+# run never depends on invoking $KIT/bin/pfct_check.py by relative path.
+[project.scripts]
+pfct-check = "pfct_gates.cli:main"
+
+[tool.setuptools]
+packages = ["pfct_gates"]
 
 [tool.ruff]
 line-length = 120
