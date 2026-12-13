@@ -19,9 +19,15 @@ documents:
       claim_traceability:
         verdict: defect
         evidence: "Market size ($4.2B TAM) carries no source; churn and pricing claims cite archived sources that support them as written."
+      accuracy:
+        verdict: defect
+        evidence: "Year-3 revenue is a top-down +180% growth assertion with no driver build (price x volume x conversion absent); margin above sourced industry band."
       internal_consistency:
         verdict: pass
         evidence: "Summary figures match body; dates order sanely; defined terms (ARR, pilot) used consistently across sections."
+      currency:
+        verdict: pass
+        evidence: "Market figures dated 2026 with named sources; no superseded regulation relied on."
       audience_fit:
         verdict: pass
         evidence: "Ask, instrument, and use of proceeds stated in the summary in the committee's stated criteria terms."
@@ -31,6 +37,12 @@ documents:
       clarity:
         verdict: defect
         evidence: "'Pilot' means paying trial in section 3 and free trial in section 7; the distinction changes the revenue reading."
+      narrative_coherence:
+        verdict: defect
+        evidence: "Summary promises county-wide rollout in year 1; operations section describes a metro-only launch with county expansion unfunded and unscheduled."
+      style_tone:
+        verdict: pass
+        evidence: "One voice throughout; mean sentence 14 words (max 31), paragraphs of at most 4 sentences (measure.md text metrics), jargon defined at first use, no hype in risk passages."
       structure_navigation:
         verdict: pass
         evidence: "Headings reconstruct the argument; financial model is Appendix B and cross-referenced from section 6."
@@ -50,14 +62,28 @@ documents:
         result: defect
         evidence: "Stated revenue exceeds price x volume by 18%; see defect below."
 
-    defects:
+    defects:                     # tier = author action order (critical | high | enhancement); severity floors still govern findings
+      - dimension: accuracy
+        tier: critical
+        statement: "Year-3 growth asserted top-down with no unit drivers; hockey-stick shape without a driver change."
+        finding: F-DOC-PLAN-01-2
       - dimension: internal_consistency
+        tier: critical
         statement: "Year-2 revenue exceeds price x volume by 18% (arithmetic check DOC-PLAN-01-ARITH-2)."
         finding: F-DOC-PLAN-01-1   # findings.yaml id once registered; null while unregistered
       - dimension: completeness
+        tier: high
         statement: "No downside-case or use-of-funds section; genre checklist requires both."
         finding: null
 
-    verdict: defect               # pass | defect — must agree with dimension verdicts and defects (gate-checked)
+    contradictions:               # pairs examined for logical coherence (prompts/document.md 4a); pass requires >=1 pair, zero defect-status (gate-checked)
+      - pair: ["Summary: raise $250k (section 1)", "Use of funds items sum to $310k (section 9)"]
+        status: defect
+        finding: F-DOC-PLAN-01-3
+      - pair: ["Market described as consolidating (section 3)", "Fragmentation cited as entry opportunity (section 3)"]
+        status: consistent
+        resolution: "Both hold at different layers: top-5 share rising while long tail stays fragmented; passages reconciled at section 3.2."
+
+    verdict: defect               # pass | defect — must agree with dimension verdicts, defects, and a defect-free contradiction register (gate-checked)
     evidence_refs: [docs/pfct/aim.md#document-census, docs/pfct/invariants.yaml]
     reviewed: "2026-12-13"

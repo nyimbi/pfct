@@ -476,3 +476,7 @@ Manifest for `docs/research/sources.yaml`, per `RESEARCH.md` section 4. Every so
 | src-doc-q1-govuk-plan | 01259bf8b3cd | 66642 | T1 | regulator | 0.9 | src-doc-q1-govuk-plan.html | src-doc-q1-govuk-plan.md | document-mode research |
 | src-doc-q1-cfi-plan | 7a899906a0ee | 45580 | T2 | review | 0.7 | src-doc-q1-cfi-plan.html | src-doc-q1-cfi-plan.md | document-mode research |
 | src-doc-q3-nsf-merit | 5c3821e959e7 | 20584 | T1 | regulator | 0.9 | src-doc-q3-nsf-merit.html | src-doc-q3-nsf-merit.md | document-mode research |
+| src-doc-q4-advisor-skill | 4bf979f70dfc | 13215 | T3 | review | 0.4 | src-doc-q4-advisor-skill.md | src-doc-q4-advisor-skill.md | document-mode research |
+| src-doc-q4-advisor-financial | bf29d00c3499 | 15179 | T3 | review | 0.4 | src-doc-q4-advisor-financial.md | src-doc-q4-advisor-financial.md | document-mode research |
+| src-doc-q4-advisor-validator | 7b47876112e4 | 18480 | T3 | review | 0.4 | src-doc-q4-advisor-validator.py | src-doc-q4-advisor-validator.md | document-mode research |
+| src-doc-q4-advisor-mistakes | 6103ae583a46 | 20795 | T3 | review | 0.4 | src-doc-q4-advisor-mistakes.md | src-doc-q4-advisor-mistakes.md | document-mode research |

@@ -24,6 +24,10 @@ def _record(did, verdict="pass", claims=None, defects=None):
 			{"statement": "TAM is $4.2B", "sources": ["src-doc-q1-sba-plan"]},
 		],
 		"defects": defects if defects is not None else [],
+		"contradictions": [
+			{"pair": ["Summary revenue $1.0M year 1", "Model revenue $1.0M year 1"],
+			 "status": "consistent"},
+		],
 		"verdict": verdict,
 	}
 
@@ -103,6 +107,42 @@ class DocumentGateTest(unittest.TestCase):
 		self.declare_document_target(aim, [rec])
 		report = self.check()
 		self.assertTrue(any("src-nope-404" in f for f in report.failures), report.failures)
+
+	def test_missing_narrative_dimension_fails(self):
+		aim = "## Document census\n\n- DOC-PLAN-01 | plan.md | business-plan | seed approval | committee\n"
+		rec = _record("DOC-PLAN-01")
+		del rec["dimensions"]["narrative_coherence"]
+		self.declare_document_target(aim, [rec])
+		report = self.check()
+		self.assertTrue(any("narrative_coherence" in f for f in report.failures), report.failures)
+
+	def test_defect_with_invalid_tier_fails(self):
+		aim = "## Document census\n\n- DOC-PLAN-01 | plan.md | business-plan | seed approval | committee\n"
+		rec = _record("DOC-PLAN-01", verdict="defect", defects=[
+			{"dimension": "completeness", "tier": "urgent",
+			 "statement": "Financial projections section is absent from the plan entirely."},
+		])
+		self.declare_document_target(aim, [rec])
+		report = self.check()
+		self.assertTrue(any("tier" in f for f in report.failures), report.failures)
+
+	def test_pass_with_standing_contradiction_fails(self):
+		aim = "## Document census\n\n- DOC-PLAN-01 | plan.md | business-plan | seed approval | committee\n"
+		rec = _record("DOC-PLAN-01")
+		rec["contradictions"].append(
+			{"pair": ["Ask is $250k (section 1)", "Use of funds sums to $310k (section 9)"],
+			 "status": "defect"})
+		self.declare_document_target(aim, [rec])
+		report = self.check()
+		self.assertTrue(any("does not contradict itself" in f for f in report.failures), report.failures)
+
+	def test_pass_without_contradiction_register_fails(self):
+		aim = "## Document census\n\n- DOC-PLAN-01 | plan.md | business-plan | seed approval | committee\n"
+		rec = _record("DOC-PLAN-01")
+		del rec["contradictions"]
+		self.declare_document_target(aim, [rec])
+		report = self.check()
+		self.assertTrue(any("does not contradict itself" in f for f in report.failures), report.failures)
 
 
 if __name__ == "__main__":

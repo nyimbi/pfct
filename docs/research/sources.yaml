@@ -1,5 +1,5 @@
 schema_version: 1
-freshness_sweep: '2026-12-13'
+freshness_sweep: '2026-12-14'
 sources:
 - id: src-anthropic-context
   stale: false
@@ -10186,3 +10186,110 @@ sources:
   - 'The review may be conducted by *ad hoc* reviewers, a panel of experts, or a combination
     of both. 3. Reviewers evaluate the proposal using the two National Science Board-approved
     merit review criteria: intellectual merit '
+- id: src-doc-q4-advisor-skill
+  stale: false
+  title: 'name: business-plan-advisor'
+  publisher: maxvaega/awesome-skills (community skill repo)
+  url: https://github.com/maxvaega/awesome-skills/tree/main/business-plan-advisor
+  fetched: '2026-12-14'
+  tier: T3
+  kind: review
+  publisher_sells: false
+  credibility: 0.4
+  archive: docs/research/sources/src-doc-q4-advisor-skill.md
+  raw: docs/research/sources/raw/src-doc-q4-advisor-skill.md
+  markdown: docs/research/sources/md/src-doc-q4-advisor-skill.md
+  sha256: 4bf979f70dfca8794931226f4fde16584adbe1e60992df2a2a65bb9374927469
+  bytes: 13215
+  used_in: []
+  claims:
+  - 'Appendix (as needed) **For Lean Plans**, use the 9-block canvas format: - Problem,
+    Solution, Key Metrics - Unique Value Proposition, Unfair Advantage - Channels,
+    Customer Segments - Cost Structure, Revenue Streams **Qual'
+  - '### Key Principles **Build Bottom-Up**: Start with unit-level assumptions, not
+    top-down guesses **Use Realistic Assumptions**: Base all numbers on defensible
+    logic and industry benchmarks **Show Your Work**: Document all'
+  - '## Common Mistakes to Avoid Alert users to frequent errors detailed in `references/common_mistakes.md`:
+    - Unrealistic financial projections (hockey-stick growth without justification)
+    - Vague target markets ("product is '
+  notes: Heuristic community guidance, no cited evidence for thresholds; credibility
+    capped 0.4. Adopted items in prompts/document.md are labelled heuristic/review-flag
+    unless independently corroborated.
+- id: src-doc-q4-advisor-financial
+  stale: false
+  title: Financial Projection Methodology
+  publisher: maxvaega/awesome-skills (community skill repo)
+  url: https://github.com/maxvaega/awesome-skills/tree/main/business-plan-advisor
+  fetched: '2026-12-14'
+  tier: T3
+  kind: review
+  publisher_sells: false
+  credibility: 0.4
+  archive: docs/research/sources/src-doc-q4-advisor-financial.md
+  raw: docs/research/sources/raw/src-doc-q4-advisor-financial.md
+  markdown: docs/research/sources/md/src-doc-q4-advisor-financial.md
+  sha256: bf29d00c349970a58263ec2836ce5562aa387ba0092eaf218c19efcac542bdd1
+  bytes: 15179
+  used_in: []
+  claims:
+  - '# Financial Projection Methodology This document provides comprehensive guidance
+    on creating realistic, credible financial projections for business plans. ## Core
+    Principles ### 1. Build Bottom-Up, Not Top-Down **Wrong A'
+  - '### Fixed Costs Costs that don''t vary with sales volume: - Rent - Salaries (core
+    team) - Insurance - Software subscriptions - Utilities ### Variable Costs Costs
+    that increase with each unit sold: - COGS per unit - Sales '
+  notes: Heuristic community guidance, no cited evidence for thresholds; credibility
+    capped 0.4. Adopted items in prompts/document.md are labelled heuristic/review-flag
+    unless independently corroborated.
+- id: src-doc-q4-advisor-validator
+  stale: false
+  title: '!/usr/bin/env python3'
+  publisher: maxvaega/awesome-skills (community skill repo)
+  url: https://github.com/maxvaega/awesome-skills/tree/main/business-plan-advisor
+  fetched: '2026-12-14'
+  tier: T3
+  kind: review
+  publisher_sells: false
+  credibility: 0.4
+  archive: docs/research/sources/src-doc-q4-advisor-validator.md
+  raw: docs/research/sources/raw/src-doc-q4-advisor-validator.py
+  markdown: docs/research/sources/md/src-doc-q4-advisor-validator.md
+  sha256: 7b47876112e4ba4b4801b4005582269d01ac90272517f50607e06064aa7e7b2c
+  bytes: 18480
+  used_in: []
+  claims:
+  - '" "Ensure Year 1 vs Year 5 projections are clearly labeled." )) # Check if funding
+    request is mentioned but not quantified funding_keywords = ["raising", "seeking",
+    "investment", "funding request"] has_funding_mention = '
+  - '" "Ensure Year 1 vs Year 5 projections are clearly labeled." )) # Check if funding
+    request is mentioned but not quantified funding_keywords = ["raising", "seeking",
+    "investment", "funding request"] has_funding_mention = '
+  notes: Heuristic community guidance, no cited evidence for thresholds; credibility
+    capped 0.4. Adopted items in prompts/document.md are labelled heuristic/review-flag
+    unless independently corroborated.
+- id: src-doc-q4-advisor-mistakes
+  stale: false
+  title: Common Business Plan Mistakes and How to Avoid Them
+  publisher: maxvaega/awesome-skills (community skill repo)
+  url: https://github.com/maxvaega/awesome-skills/tree/main/business-plan-advisor
+  fetched: '2026-12-14'
+  tier: T3
+  kind: review
+  publisher_sells: false
+  credibility: 0.4
+  archive: docs/research/sources/src-doc-q4-advisor-mistakes.md
+  raw: docs/research/sources/raw/src-doc-q4-advisor-mistakes.md
+  markdown: docs/research/sources/md/src-doc-q4-advisor-mistakes.md
+  sha256: 6103ae583a46e3f3816f0c5e44046d67586e3c85f415be7ca63182003df7f0a3
+  bytes: 20795
+  used_in: []
+  claims:
+  - '# Common Business Plan Mistakes and How to Avoid Them This document identifies
+    the most frequent errors in business plans and provides guidance on how to avoid
+    them. ## 1. Unrealistic Financial Projections ### The Mistak'
+  - 'She''s active on Instagram and Pinterest, subscribes to parenting blogs, and
+    trusts peer recommendations." **Define Your Beachhead Market**: - Start with a
+    specific, narrow segment - Dominate that segment first - Expand t'
+  notes: Heuristic community guidance, no cited evidence for thresholds; credibility
+    capped 0.4. Adopted items in prompts/document.md are labelled heuristic/review-flag
+    unless independently corroborated.

@@ -20,13 +20,18 @@ from pfct_gates.core import P, load_yaml, require_yaml, text
 DIMENSIONS = (
 	"completeness",
 	"claim_traceability",
+	"accuracy",
 	"internal_consistency",
+	"currency",
 	"audience_fit",
 	"honesty",
 	"clarity",
+	"narrative_coherence",
+	"style_tone",
 	"structure_navigation",
 )
 VERDICTS = ("pass", "defect", "not_applicable")
+TIERS = ("critical", "high", "enhancement")
 ID_RE = re.compile(r"\bDOC-[A-Z]+-\d+\b")
 
 
@@ -86,11 +91,44 @@ def _check_record(r, did, doc, source_ids):
 			f"{did}: defect dimension {defect.get('dimension')!r} not in the document dimensions")
 		r.ok(len(str(defect.get("statement") or "").strip()) >= 20, "document",
 			f"{did}: a defect statement is under 20 chars")
+		if "tier" in defect:
+			r.ok(defect.get("tier") in TIERS, "document",
+				f"{did}: defect tier {defect.get('tier')!r} not one of {', '.join(TIERS)}")
 	has_defect = bool(doc.get("defects")) or any(
 		isinstance(dims.get(d), dict) and dims[d].get("verdict") == "defect" for d in DIMENSIONS
 	)
 	r.ok((doc.get("verdict") == "defect") == has_defect, "document",
 		f"{did}: verdict {doc.get('verdict')!r} disagrees with its defects/dimension verdicts")
+	standing = _check_contradictions(r, did, doc.get("contradictions"))
+	if doc.get("verdict") == "pass":
+		r.ok(standing == 0, "document",
+			f"{did}: pass verdict with {standing} standing contradiction(s) or no contradiction register; "
+			"a passing document does not contradict itself (prompts/document.md 4a)")
+
+def _check_contradictions(r, did, contradictions):
+	"""Validate the contradiction register; return the standing-defect count.
+
+	None (register absent) counts as standing: a pass verdict needs evidence
+	contradictions were hunted, not merely none recorded.
+	"""
+	if not isinstance(contradictions, list) or not contradictions:
+		return 1
+	standing = 0
+	for entry in contradictions:
+		if not isinstance(entry, dict):
+			r.ok(False, "document", f"{did}: a contradiction entry is not a mapping")
+			standing += 1
+			continue
+		pair = entry.get("pair")
+		r.ok(isinstance(pair, list) and len(pair) == 2 and all(str(x).strip() for x in pair),
+			"document", f"{did}: a contradiction entry needs a pair of two non-empty statements")
+		status = entry.get("status")
+		r.ok(status in ("consistent", "defect"), "document",
+			f"{did}: contradiction status {status!r} not consistent|defect")
+		if status == "defect":
+			standing += 1
+	return standing
+
 
 def check_document(r):
 	aim_path = P(r.root, "aim.md")

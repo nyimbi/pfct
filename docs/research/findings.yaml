@@ -3084,3 +3084,57 @@ findings:
   - src-doc-q3-nsf-merit
   strength: reported
   status: supported
+- id: F-DOC-Q4-01
+  statement: Business-plan review practice (community advisor skill, heuristic tier)
+    assesses existing plans on six dimensions including Accuracy (external realism)
+    separate from Consistency (internal), and Currency (data/market conditions up
+    to date) — adopted into PFCT document mode as named dimensions, with the source's
+    thresholds treated as review flags, not gates
+  sources:
+  - src-doc-q4-advisor-skill
+  strength: reported
+  status: supported
+- id: F-DOC-Q4-02
+  statement: 'Financial-projection method heuristics in the same source: build bottom-up
+    from unit economics, document assumptions, benchmark against industry, present
+    conservative/base/aggressive scenarios, check break-even and CLV:CAC >= 3:1 —
+    adopted as review checks and measure.md scenario-presence invariants; the numeric
+    thresholds are unverified practice heuristics (no cited evidence in source)'
+  sources:
+  - src-doc-q4-advisor-financial
+  - src-doc-q4-advisor-skill
+  strength: reported
+  status: supported
+- id: F-DOC-Q4-03
+  statement: 'Cheap text lints catch recurring business-plan defects mechanically:
+    required-section presence, funding mentioned but unquantified, ''no competition''
+    claims, vague market phrases (''huge market'', ''everyone''), superlative frequency,
+    market claims without citation patterns (validator script) — adopted as measure.md
+    document invariants (RG/text checks), severity by gate floors'
+  sources:
+  - src-doc-q4-advisor-validator
+  strength: reported
+  status: supported
+- id: F-DOC-Q4-04
+  statement: 'Named business-plan mistakes recur across the advisor catalogue: unrealistic/hockey-stick
+    projections, vague target market, ignoring competition, weak executive summary,
+    cross-section inconsistency, insufficient market research, missing risk assessment,
+    poor team presentation, unclear use of funds — three (competition denial, team
+    presentation, use-of-funds traceability) added as explicit document.md checks'
+  sources:
+  - src-doc-q4-advisor-mistakes
+  - src-doc-q4-advisor-skill
+  strength: reported
+  status: supported
+- id: F-DOC-Q4-05
+  statement: 'Narrative and style are evaluable document dimensions beyond facts:
+    one through-line with summary promises kept by the body, one voice/register matched
+    to the reader, active voice, short paragraphs (2-4 sentences heuristic), defined
+    jargon, quantified specificity over superlatives (advisor skill writing best practices,
+    heuristic tier) — adopted as narrative_coherence and style_tone dimensions in
+    PFCT document mode, with sentence/paragraph metrics as executed review flags,
+    thresholds recorded per genre in aim.md'
+  sources:
+  - src-doc-q4-advisor-skill
+  strength: reported
+  status: supported

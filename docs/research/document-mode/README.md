@@ -13,10 +13,11 @@ What does it take to evaluate a business plan or a proposal as rigorously as PFC
 | Q1 | What sections must a business plan contain, per primary guidance (SBA, GOV.UK, CFI)? | The completeness dimension and census checklist | answered (q1-genre.md) |
 | Q2 | Which claims in such documents are checkable, and how (traceability, arithmetic articulation of projections)? | Claim-traceability and internal-consistency dimensions; what measure.md executes | answered (q1-genre.md) |
 | Q3 | By what explicit criteria do funders/reviewers judge proposals? | The review dimensions (audience fit, honesty) and both-orders benchmarking | answered (q1-genre.md) |
+| Q4 | What does practitioner evaluation practice (business-plan advisor skill) add beyond the primaries — dimensions, modelling method, lints, narrative/style? | Accuracy/currency split, scenario checks, text lints, narrative_coherence + style_tone dimensions, defect tiers | answered 2026-12-14 (heuristic tier) |
 
 ## Method
 
-Scoped topic, four primary sources fetched centrally 2026-12-13 (SBA business-plan guide, GOV.UK write-a-business-plan, CFI business plan resource, NSF merit review). Archived under `docs/research/sources/` with raw bytes, converted markdown, located extracts, sha256 (`src-doc-q1-*`, `src-doc-q3-*`); claims `F-DOC-Q1-01`, `F-DOC-Q1-02`, `F-DOC-Q3-01` in `docs/research/findings.yaml`. Prior corpus reuse: the deep-research-sota topic's claim/evidence standards and RESEARCH.md citation discharge, cited not refetched.
+Scoped topic, four primary sources fetched centrally 2026-12-13 (SBA business-plan guide, GOV.UK write-a-business-plan, CFI business plan resource, NSF merit review), extended 2026-12-14 with the business-plan-advisor community skill (SKILL.md, financial modelling, validator script, mistakes catalogue) at heuristic tier. Archived under `docs/research/sources/` with raw bytes, converted markdown, located extracts, sha256 (`src-doc-q1-*`, `src-doc-q3-*`, `src-doc-q4-*`); claims `F-DOC-Q1-01` to `F-DOC-Q4-05` in `docs/research/findings.yaml`. Prior corpus reuse: the deep-research-sota topic's claim/evidence standards and RESEARCH.md citation discharge, cited not refetched.
 
 ## Sources
 
@@ -25,13 +26,15 @@ Scoped topic, four primary sources fetched centrally 2026-12-13 (SBA business-pl
 | Q1 genre | src-doc-q1-sba-plan, src-doc-q1-govuk-plan, src-doc-q1-cfi-plan | yes (regulator guidance + finance education) |
 | Q2 traceability/arithmetic | src-doc-q1-cfi-plan (Section 7 projections), src-doc-q1-sba-plan (financial projections) | yes |
 | Q3 decision criteria | src-doc-q3-nsf-merit | yes (funder primaries) |
+| Q4 practitioner heuristics | src-doc-q4-advisor-skill, src-doc-q4-advisor-financial, src-doc-q4-advisor-validator, src-doc-q4-advisor-mistakes | community skill repo — heuristic tier, credibility capped 0.4, thresholds labelled as heuristics in the protocol |
 
 ## Decisions
 
 | Decision | Evidence | Rejected alternative | Reverses if |
 |---|---|---|---|
 | Document mode covers business plans and proposals in v1; other genres reuse the protocol with their own checklist derived the same way | F-DOC-Q1-01 (convergent genre sections) | Genre-agnostic generic document rubric | A genre's checklist proves unstable in practice |
-| Executed invariants cover census, claim-ledger resolution, and structured arithmetic only; rhetoric/audience/honesty stay with review judgement | F-DOC-Q1-02 (projections articulate as statements), F-DOC-Q3-01 (published criteria judged by reviewers) | Prose-quality detectors as gates | A reliable executed clarity metric emerges (none fetched) |
+| Executed invariants cover census, claim-ledger resolution, structured arithmetic, scenario presence, and cheap text lints (vague phrases, superlatives, unquantified funding, citation absence, sentence/paragraph metrics); audience/honesty/narrative judgement stays with review | F-DOC-Q1-02, F-DOC-Q3-01, F-DOC-Q4-03, F-DOC-Q4-05 | Prose-quality detectors as gates; advisor thresholds as hard gates | Independent corroboration of the heuristic thresholds |
+| Accuracy (external realism) and Currency are separate dimensions from Consistency and Traceability; narrative coherence and style/tone are dimensions in their own right | F-DOC-Q4-01 (six-dimension practice taxonomy), F-DOC-Q4-05 (narrative/style heuristics) | Folding realism into traceability and story into clarity | Evaluation shows the split adds no discriminating defects |
 | Scanned/image-only document sets are recorded coverage gaps, not evaluated from OCR guesses | Fetch log 2026-12-13 (text extraction only) | OCR-first evaluation | Extraction quality evidence justifies it |
 
 ## Rejected options
