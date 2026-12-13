@@ -1,6 +1,6 @@
 {
   "lm_model": "unsloth--Qwen3.6-35B-A3B-UD-MLX-4bit",
-  "seconds": 1539.8,
+  "seconds": 10.1,
   "severity": {
     "n": 31,
     "errors": 1,
@@ -9,8 +9,8 @@
       "exact_accuracy": 0.8065
     },
     "compiled": {
-      "mean_score": 0.8065,
-      "exact_accuracy": 0.7419
+      "mean_score": 0.8548,
+      "exact_accuracy": 0.8065
     }
   },
   "review": {
@@ -21,7 +21,7 @@
       "exact_accuracy": 0.5833
     },
     "compiled": {
-      "mean_score": 0.6083,
+      "mean_score": 0.575,
       "exact_accuracy": 0.5
     }
   },
@@ -50,9 +50,9 @@
         "pred": "P1"
       },
       "compiled": {
-        "score": 0.5,
-        "exact": false,
-        "pred": "P0"
+        "score": 1.0,
+        "exact": true,
+        "pred": "P1"
       },
       "gold": "P1"
     },
@@ -190,69 +190,9 @@
         "pred": "P3"
       },
       "compiled": {
-        "score": 0.0,
-        "exact": false,
-        "pred": "P1"
-      },
-      "gold": "P3"
-    },
-    {
-      "kind": "severity",
-      "how": "saved-program",
-      "baseline": {
         "score": 1.0,
         "exact": true,
-        "pred": "P2"
-      },
-      "compiled": {
-        "score": 1.0,
-        "exact": true,
-        "pred": "P2"
-      },
-      "gold": "P2"
-    },
-    {
-      "kind": "severity",
-      "how": "saved-program",
-      "baseline": {
-        "score": 1.0,
-        "exact": true,
-        "pred": "P1"
-      },
-      "compiled": {
-        "score": 1.0,
-        "exact": true,
-        "pred": "P1"
-      },
-      "gold": "P1"
-    },
-    {
-      "kind": "severity",
-      "how": "saved-program",
-      "baseline": {
-        "score": 1.0,
-        "exact": true,
-        "pred": "P0"
-      },
-      "compiled": {
-        "score": 1.0,
-        "exact": true,
-        "pred": "P0"
-      },
-      "gold": "P0"
-    },
-    {
-      "kind": "severity",
-      "how": "saved-program",
-      "baseline": {
-        "score": 0.5,
-        "exact": false,
-        "pred": "P2"
-      },
-      "compiled": {
-        "score": 0.0,
-        "exact": false,
-        "pred": "P1"
+        "pred": "P3"
       },
       "gold": "P3"
     },
@@ -365,6 +305,66 @@
       "kind": "severity",
       "how": "saved-program",
       "baseline": {
+        "score": 0.5,
+        "exact": false,
+        "pred": "P2"
+      },
+      "compiled": {
+        "score": 0.5,
+        "exact": false,
+        "pred": "P2"
+      },
+      "gold": "P3"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P2"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P2"
+      },
+      "gold": "P2"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P1"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P1"
+      },
+      "gold": "P1"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P0"
+      },
+      "compiled": {
+        "score": 1.0,
+        "exact": true,
+        "pred": "P0"
+      },
+      "gold": "P0"
+    },
+    {
+      "kind": "severity",
+      "how": "saved-program",
+      "baseline": {
         "score": 0.0,
         "exact": false,
         "pred": "P1"
@@ -430,9 +430,9 @@
         "pred": "P1"
       },
       "compiled": {
-        "score": 0.5,
+        "score": 0.0,
         "exact": false,
-        "pred": "P2"
+        "pred": "P1"
       },
       "gold": "P3"
     },
@@ -535,9 +535,9 @@
         "pred": "fail"
       },
       "compiled": {
-        "score": 0.65,
+        "score": 0.3,
         "exact": false,
-        "pred": "pass_with_notes"
+        "pred": "fail"
       },
       "gold": "pass"
     },
@@ -580,7 +580,7 @@
         "pred": "fail"
       },
       "compiled": {
-        "score": 0.7,
+        "score": 1.0,
         "exact": true,
         "pred": "fail"
       },
@@ -655,9 +655,9 @@
         "pred": "fail"
       },
       "compiled": {
-        "score": 0.65,
+        "score": 0.3,
         "exact": false,
-        "pred": "pass_with_notes"
+        "pred": "fail"
       },
       "gold": "pass"
     },

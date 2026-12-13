@@ -32,10 +32,19 @@ Metrics (`pfct_dspy/metrics.py`) import the checker's closed sets
   Output: `results/heldout-eval.json`. **Result (2026-12-13): attempt-3
   artifacts do not generalise — severity exact 0.742 vs prose 0.807 (n=31,
   1 adapter error), review exact 0.500 vs 0.583 (n=12). No adoption.**
-  Both over-call severity on floor-only P3 combinations. Recompilation on the
-  expanded train split (`results/run-expanded.json`) is the follow-up; its
-  programs get the same held-out test on the untouched val split before any
-  adoption. GEPA is dropped from the default path: on attempt 3 its
+  Both over-call severity on floor-only P3 combinations. The expanded-train
+  recompilation ran 2026-12-13 (about 6 hours on the local model;
+  `results/run-expanded.json`): severity baseline train 0.887 / val 0.850 and
+  MIPROv2 train 0.887 / val 0.850 (float metric, tied); review baseline train
+  0.722 / val 0.664 vs MIPROv2 train 0.794 / val 0.614 (compiled overfits
+  train, loses val). Same held-out test on the untouched generated cases:
+  severity exact 0.807 vs prose 0.807, mean 0.855 both (n=31, 1 adapter
+  error) — a tie, not a win; review exact 0.500 vs 0.583 (n=12). **No
+  adoption for either module on this model family:** the adoption rule
+  requires an exact-accuracy win, and expanded training closed the severity
+  gap to a tie without crossing it. Prose remains the default; revisit on a
+  model-family change, a larger/different fixture set, or a clustered
+  failure. GEPA is dropped from the default path: on attempt 3 its
   reflection proposer returned bare scores the JSON adapter cannot parse on
   every iteration with this endpoint; revisit only with a fixed adapter.
 

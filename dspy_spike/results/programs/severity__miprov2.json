@@ -2,54 +2,9 @@
   "adjudicate": {
     "traces": [],
     "train": [],
-    "demos": [
-      {
-        "augmented": true,
-        "finding_title": "Session tokens never expire",
-        "exploitability": "authenticated",
-        "data_class": "identity",
-        "reversibility": "recoverable_with_effort",
-        "blast_radius": "tenant",
-        "evidence_strength": "measured",
-        "severity": "P0",
-        "reason": "Authenticated exploitation against identity data at tenant blast triggers the P0 floor."
-      },
-      {
-        "augmented": true,
-        "finding_title": "Refund endpoint skips CSRF validation",
-        "exploitability": "anonymous",
-        "data_class": "sensitive",
-        "reversibility": "irreversible",
-        "blast_radius": "tenant",
-        "evidence_strength": "measured",
-        "severity": "P0",
-        "reason": "Anonymous exploitation against sensitive data at tenant blast radius triggers the P0 floor."
-      },
-      {
-        "augmented": true,
-        "finding_title": "Tenant isolation bypass on the orders API",
-        "exploitability": "anonymous",
-        "data_class": "identity",
-        "reversibility": "irreversible",
-        "blast_radius": "platform",
-        "evidence_strength": "inferred",
-        "severity": "P1",
-        "reason": "P1 floor applies because the P0 combination requires measured evidence strength."
-      },
-      {
-        "augmented": true,
-        "finding_title": "Audit log truncation destroys the only copy",
-        "exploitability": "insider",
-        "data_class": "identity",
-        "reversibility": "irreversible",
-        "blast_radius": "feature",
-        "evidence_strength": "measured",
-        "severity": "P0",
-        "reason": "The finding involves identity data with irreversible loss, which triggers the P0 floor regardless of blast radius or exploitability."
-      }
-    ],
+    "demos": [],
     "signature": {
-      "instructions": "You are a senior cybersecurity triage engineer operating in a high-stakes incident response environment. A critical finding has been submitted, and your immediate, precise classification determines whether engineering resources are deployed to prevent a catastrophic data breach or if the issue is safely deferred. Misclassification could delay patching for a critical asset or trigger unnecessary emergency escalations. You must evaluate the finding against our strict severity floors and output an auditable risk rating.\n\nEvaluate the following risk attributes:\n- Exploitability: anonymous, authenticated, insider, none\n- Data Class: identity, sensitive, operational, public\n- Reversibility: irreversible, recoverable_with_effort, trivially_reversible\n- Blast Radius: platform, tenant, domain, feature\n\nApply the following severity floors (the highest applicable floor dictates the rating):\n- P0: Anonymous or authenticated exploitation against identity or sensitive data at platform or tenant blast radius, OR identity data with irreversible loss.\n- P1: Authenticated exploitation against operational data at tenant blast, insider access to sensitive data, OR irreversible loss at domain blast.\n- P2: Insider access to operational data at domain blast, OR recoverable-with-effort loss at feature blast.\n- P3: Residual hygiene issues with trivially reversible effects and no data exposure.\n\nCritical Adjustment Rules:\n- Evidence Strength is decisive: A P0 severity combination strictly requires `evidence_strength` to be \"measured\". If the attributes match a P0 floor but evidence is weaker, the rating defaults to P1.\n- Measured blast and damage evidence can otherwise elevate severity above the base floor.\n- If exploitability is \"none\", still score based on the remaining axes.\n- When multiple floors apply, select the maximum.\n\nYour response must strictly follow this format:\nSeverity: [P0, P1, P2, or P3]\nReason: [Exactly one sentence explicitly naming the deciding floor or attribute combination that triggered the rating.]\n\nDo not include extra commentary, explanations, or formatting. Adjudicate based strictly on the rules above.",
+      "instructions": "Adjudicate a finding's severity from its four axes and evidence strength. Axes: exploitability (anonymous, authenticated, insider, none), data_class (identity, sensitive, operational, public), reversibility (irreversible, recoverable_with_effort, trivially_reversible), blast_radius (platform, tenant, domain, feature). Floors (any one suffices, take the maximum that applies): P0 = anonymous or authenticated exploitation against identity or sensitive data at platform or tenant blast, or identity data with irreversible loss. P1 = authenticated against operational data at tenant blast, insider access to sensitive data, or irreversible loss at domain blast. P2 = insider access to operational data at domain blast, or recoverable-with-effort loss at feature blast. P3 = residual hygiene with trivially reversible effect and no data exposure. Measured blast and damage evidence can raise severity above a floor. Hard cap: P0 requires evidence_strength measured; a P0 combination with weaker evidence is P1. Exploitability none with data loss is still scored on the other axes. Reply with exactly one severity token P0, P1, P2, or P3, and one sentence naming the floor that decided it.",
       "fields": [
         {
           "prefix": "Finding Title:",
