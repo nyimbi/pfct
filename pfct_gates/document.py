@@ -32,6 +32,14 @@ DIMENSIONS = (
 )
 VERDICTS = ("pass", "defect", "not_applicable")
 TIERS = ("critical", "high", "enhancement")
+NA_FORBIDDEN = ("completeness", "claim_traceability", "honesty")
+CONTRADICTION_CLASSES = ("numeric", "factual", "means_end", "assumption")
+CLASS_DIMENSIONS = {
+	"numeric": ("internal_consistency",),
+	"factual": ("internal_consistency",),
+	"means_end": ("internal_consistency", "narrative_coherence"),
+	"assumption": ("internal_consistency", "narrative_coherence"),
+}
 ID_RE = re.compile(r"\bDOC-[A-Z]+-\d+\b")
 
 
@@ -50,39 +58,75 @@ def _census_ids(aim):
 	return ids
 
 
-def _source_ids(root):
+def _census_rows(aim):
+	"""Map census id -> (path, genre) parsed from pipe rows, when present."""
+	m = re.search(r"(?im)^##\s+Document census\s*$", aim)
+	if not m:
+		return {}
+	rest = aim[m.end():]
+	nxt = re.search(r"(?m)^##\s+", rest)
+	section = rest[:nxt.start()] if nxt else rest
+	rows = {}
+	for line in section.splitlines():
+		found = ID_RE.search(line)
+		if not found or "|" not in line:
+			continue
+		parts = [p.strip().strip("- ").strip() for p in line.split("|")]
+		path = parts[1] if len(parts) > 1 else ""
+		genre = parts[2] if len(parts) > 2 else ""
+		rows[found.group(0)] = (path, genre)
+	return rows
+
+
+def _source_ids(r, root):
+	"""Registered source ids, or None (with a recorded failure) when the
+	registry is missing or malformed. A declared document target without a
+	registry cannot trace claims, so absence fails rather than skips."""
 	path = os.path.join(root, "docs", "research", "sources.yaml")
 	if not os.path.isfile(path):
-		return None
+		r.ok(False, "document",
+			"docs/research/sources.yaml missing on a declared document target; claims cannot be traced")
+		return set()
 	yaml = require_yaml()
 	with open(path, encoding="utf-8") as fh:
-		data = yaml.safe_load(fh) or {}
-	return {s.get("id") for s in data.get("sources") or []}
+		data = yaml.safe_load(fh)
+	if not isinstance(data, dict):
+		r.ok(False, "document", "docs/research/sources.yaml is not a mapping; cannot read the source registry")
+		return set()
+	return {s.get("id") for s in data.get("sources") or [] if isinstance(s, dict)}
 
 
 
 def _check_record(r, did, doc, source_ids):
 	dims = doc.get("dimensions") or {}
+	r.ok(bool(str(doc.get("path") or "").strip()), "document", f"{did}: record lacks path")
+	r.ok(bool(str(doc.get("genre") or "").strip()), "document", f"{did}: record lacks genre")
 	for dim in DIMENSIONS:
 		entry = dims.get(dim)
 		if not isinstance(entry, dict) or entry.get("verdict") not in VERDICTS:
 			r.ok(False, "document",
 				f"{did}: dimension {dim} missing or verdict not one of {', '.join(VERDICTS)}")
 			continue
-		evidence = entry.get("evidence") or entry.get("reason") or ""
-		r.ok(len(str(evidence).strip()) >= 40, "document",
-			f"{did}: dimension {dim} verdict {entry.get('verdict')} carries under 40 chars of evidence/reason")
-	for claim in doc.get("claims") or []:
+		if entry.get("verdict") == "not_applicable" and dim in NA_FORBIDDEN:
+			r.ok(False, "document",
+				f"{did}: dimension {dim} may not be not_applicable on a document target")
+			continue
+		field = "reason" if entry.get("verdict") == "not_applicable" else "evidence"
+		r.ok(len(str(entry.get(field) or "").strip()) >= 40, "document",
+			f"{did}: dimension {dim} verdict {entry.get('verdict')} carries under 40 chars of {field}")
+	claims = doc.get("claims")
+	r.ok(isinstance(claims, list) and bool(claims), "document",
+		f"{did}: claims ledger missing or empty; register every load-bearing claim (prompts/document.md section 3)")
+	for claim in claims or []:
 		if not isinstance(claim, dict):
 			r.ok(False, "document", f"{did}: a claim entry is not a mapping")
 			continue
 		srcs = claim.get("sources") or []
 		r.ok(bool(srcs) or claim.get("assumption") is True, "document",
 			f"{did}: claim {str(claim.get('statement', ''))[:60]!r} has neither sources nor assumption: true")
-		if source_ids is not None:
-			for sid in srcs:
-				r.ok(sid in source_ids, "document",
-					f"{did}: claim source {sid} is not in docs/research/sources.yaml")
+		for sid in srcs:
+			r.ok(sid in source_ids, "document",
+				f"{did}: claim source {sid} is not in docs/research/sources.yaml")
 	for defect in doc.get("defects") or []:
 		if not isinstance(defect, dict):
 			r.ok(False, "document", f"{did}: a defect entry is not a mapping")
@@ -91,21 +135,28 @@ def _check_record(r, did, doc, source_ids):
 			f"{did}: defect dimension {defect.get('dimension')!r} not in the document dimensions")
 		r.ok(len(str(defect.get("statement") or "").strip()) >= 20, "document",
 			f"{did}: a defect statement is under 20 chars")
-		if "tier" in defect:
-			r.ok(defect.get("tier") in TIERS, "document",
-				f"{did}: defect tier {defect.get('tier')!r} not one of {', '.join(TIERS)}")
+		r.ok(defect.get("tier") in TIERS, "document",
+			f"{did}: defect tier {defect.get('tier')!r} not one of {', '.join(TIERS)} (tier is required)")
+		r.ok("finding" in defect, "document",
+			f"{did}: a defect entry lacks the finding key (id or null)")
 	has_defect = bool(doc.get("defects")) or any(
 		isinstance(dims.get(d), dict) and dims[d].get("verdict") == "defect" for d in DIMENSIONS
 	)
+	for dim in DIMENSIONS:
+		if isinstance(dims.get(dim), dict) and dims[dim].get("verdict") == "defect":
+			r.ok(any(isinstance(d, dict) and d.get("dimension") == dim for d in doc.get("defects") or []),
+				"document", f"{did}: dimension {dim} is defect but no defects entry names it")
+	r.ok(doc.get("verdict") in ("pass", "defect"), "document",
+		f"{did}: verdict {doc.get('verdict')!r} not one of pass|defect")
 	r.ok((doc.get("verdict") == "defect") == has_defect, "document",
 		f"{did}: verdict {doc.get('verdict')!r} disagrees with its defects/dimension verdicts")
-	standing = _check_contradictions(r, did, doc.get("contradictions"))
+	standing = _check_contradictions(r, did, doc.get("contradictions"), dims)
 	if doc.get("verdict") == "pass":
 		r.ok(standing == 0, "document",
 			f"{did}: pass verdict with {standing} standing contradiction(s) or no contradiction register; "
 			"a passing document does not contradict itself (prompts/document.md 4a)")
 
-def _check_contradictions(r, did, contradictions):
+def _check_contradictions(r, did, contradictions, dims):
 	"""Validate the contradiction register; return the standing-defect count.
 
 	None (register absent) counts as standing: a pass verdict needs evidence
@@ -120,13 +171,28 @@ def _check_contradictions(r, did, contradictions):
 			standing += 1
 			continue
 		pair = entry.get("pair")
-		r.ok(isinstance(pair, list) and len(pair) == 2 and all(str(x).strip() for x in pair),
-			"document", f"{did}: a contradiction entry needs a pair of two non-empty statements")
+		well_formed = (
+			isinstance(pair, list) and len(pair) == 2
+			and all(str(x).strip() for x in pair)
+			and str(pair[0]).strip() != str(pair[1]).strip()
+		)
+		r.ok(well_formed, "document",
+			f"{did}: a contradiction entry needs a pair of two distinct non-empty statements")
 		status = entry.get("status")
 		r.ok(status in ("consistent", "defect"), "document",
 			f"{did}: contradiction status {status!r} not consistent|defect")
+		cls = entry.get("class")
+		r.ok(cls in CONTRADICTION_CLASSES, "document",
+			f"{did}: contradiction class {cls!r} not one of {', '.join(CONTRADICTION_CLASSES)}")
+		if status == "consistent":
+			r.ok(len(str(entry.get("resolution") or "").strip()) >= 20, "document",
+				f"{did}: a consistent contradiction pair needs a resolution of at least 20 chars")
 		if status == "defect":
 			standing += 1
+			mapped = CLASS_DIMENSIONS.get(cls, ())
+			r.ok(any(isinstance(dims.get(d), dict) and dims[d].get("verdict") == "defect" for d in mapped),
+				"document",
+				f"{did}: standing {cls} contradiction not reflected as a defect on {', '.join(mapped) or 'its mapped dimension'}")
 	return standing
 
 
@@ -136,14 +202,20 @@ def check_document(r):
 	target_path = P(r.root, "target.yaml")
 	aim = text(aim_path) if os.path.isfile(aim_path) else ""
 	target = {}
-	if os.path.isfile(target_path):
-		yaml = require_yaml()
-		with open(target_path, encoding="utf-8") as fh:
-			target = yaml.safe_load(fh) or {}
+	for candidate in (target_path, os.path.join(r.root, "target.yaml")):
+		if os.path.isfile(candidate):
+			yaml = require_yaml()
+			with open(candidate, encoding="utf-8") as fh:
+				loaded = yaml.safe_load(fh)
+			if isinstance(loaded, dict):
+				target = loaded
+				break
+			r.ok(False, "document", f"{os.path.relpath(candidate, r.root)} is not a mapping; cannot read target_type")
 	declared = (
 		os.path.isfile(eval_path)
-		or target.get("target_type") == "document"
+		or str(target.get("target_type") or "").strip().lower() == "document"
 		or "document census" in aim.lower()
+		or re.search(r"(?i)target_type\s*:\s*document", aim) is not None
 	)
 	if not declared:
 		r.ok(True, "document", "no document target declared; document mode not in scope")
@@ -156,17 +228,13 @@ def check_document(r):
 	r.ok(bool(census), "document", "Document census in aim.md lists no DOC- ids")
 
 	data = load_yaml(r, eval_path, "document") if os.path.isfile(eval_path) else None
-	r.ok(data is not None, "document",
-		"document-evaluations.yaml missing; record one evaluation per censused document (prompts/document.md)")
-	if not data:
-		return
-	docs = data.get("documents")
+	docs = data.get("documents") if isinstance(data, dict) else None
 	r.ok(isinstance(docs, list) and bool(docs), "document",
-		"document-evaluations.yaml has no documents list")
-	if not isinstance(docs, list):
+		"document-evaluations.yaml missing or empty; record one evaluation per censused document (prompts/document.md)")
+	if not isinstance(docs, list) or not docs:
 		return
 
-	source_ids = _source_ids(r.root)
+	source_ids = _source_ids(r, r.root)
 	records = {}
 	for doc in docs:
 		did = doc.get("id") if isinstance(doc, dict) else None
@@ -183,3 +251,13 @@ def check_document(r):
 	orphans = [d for d in records if d not in census]
 	r.ok(not orphans, "document",
 		f"evaluation records for documents not in the census: {', '.join(orphans)}")
+	for did, (cpath, cgenre) in _census_rows(aim).items():
+		rec = records.get(did)
+		if rec is None:
+			continue
+		if cpath:
+			r.ok(str(rec.get("path") or "") == cpath, "document",
+				f"{did}: record path {rec.get('path')!r} disagrees with census row path {cpath!r}")
+		if cgenre:
+			r.ok(str(rec.get("genre") or "").strip().lower() == cgenre.strip().lower(), "document",
+				f"{did}: record genre {rec.get('genre')!r} disagrees with census row genre {cgenre!r}")

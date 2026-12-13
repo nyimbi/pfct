@@ -10183,9 +10183,9 @@ sources:
   - 'Typically, NSF program officers identify external reviewers, who are experts
     in the fields represented by the proposal, to review the proposal. The review
     may be conducted by *ad hoc* reviewers, a panel of experts, or a '
-  - 'The review may be conducted by *ad hoc* reviewers, a panel of experts, or a combination
-    of both. 3. Reviewers evaluate the proposal using the two National Science Board-approved
-    merit review criteria: intellectual merit '
+  - 2. Typically, NSF program officers identify external reviewers, who are experts
+    in the fields represented by the proposal, to review the proposal. The review
+    may be conducted by *ad hoc* reviewers, a panel of experts, or
 - id: src-doc-q4-advisor-skill
   stale: false
   title: 'name: business-plan-advisor'
@@ -10212,6 +10212,12 @@ sources:
   - '## Common Mistakes to Avoid Alert users to frequent errors detailed in `references/common_mistakes.md`:
     - Unrealistic financial projections (hockey-stick growth without justification)
     - Vague target markets ("product is '
+  - '**Consistency**: Confirm numbers align across sections and strategy is coherent
+    **Clarity**: Evaluate writing quality and explanation of complex concepts **Currency**:
+    Check if information is up-to-date with current mark'
+  - 'Cover these key areas systematically: **Business Fundamentals** - Business name
+    and products/services offered - Problem being solved and unique value proposition
+    **Business Context** - Legal structure (LLC, Corporation, '
   notes: Heuristic community guidance, no cited evidence for thresholds; credibility
     capped 0.4. Adopted items in prompts/document.md are labelled heuristic/review-flag
     unless independently corroborated.

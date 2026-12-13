@@ -26,7 +26,8 @@ def _record(did, verdict="pass", claims=None, defects=None):
 		"defects": defects if defects is not None else [],
 		"contradictions": [
 			{"pair": ["Summary revenue $1.0M year 1", "Model revenue $1.0M year 1"],
-			 "status": "consistent"},
+			 "class": "numeric", "status": "consistent",
+			 "resolution": "Same quantity, same value; summary rounds the model figure."},
 		],
 		"verdict": verdict,
 	}
@@ -131,7 +132,7 @@ class DocumentGateTest(unittest.TestCase):
 		rec = _record("DOC-PLAN-01")
 		rec["contradictions"].append(
 			{"pair": ["Ask is $250k (section 1)", "Use of funds sums to $310k (section 9)"],
-			 "status": "defect"})
+			 "class": "numeric", "status": "defect"})
 		self.declare_document_target(aim, [rec])
 		report = self.check()
 		self.assertTrue(any("does not contradict itself" in f for f in report.failures), report.failures)
@@ -143,6 +144,45 @@ class DocumentGateTest(unittest.TestCase):
 		self.declare_document_target(aim, [rec])
 		report = self.check()
 		self.assertTrue(any("does not contradict itself" in f for f in report.failures), report.failures)
+
+	def test_bogus_verdict_word_fails(self):
+		aim = "## Document census\n\n- DOC-PLAN-01 | plan.md | business-plan | seed approval | committee\n"
+		rec = _record("DOC-PLAN-01")
+		rec["verdict"] = "banana"
+		self.declare_document_target(aim, [rec])
+		report = self.check()
+		self.assertTrue(any("not one of pass|defect" in f for f in report.failures), report.failures)
+
+	def test_missing_registry_fails_on_declared_target(self):
+		aim = "## Document census\n\n- DOC-PLAN-01 | plan.md | business-plan | seed approval | committee\n"
+		self.declare_document_target(aim, [_record("DOC-PLAN-01")])
+		os.remove(os.path.join(self.root, "docs", "research", "sources.yaml"))
+		report = self.check()
+		self.assertTrue(any("sources.yaml missing" in f for f in report.failures), report.failures)
+
+	def test_na_on_completeness_fails(self):
+		aim = "## Document census\n\n- DOC-PLAN-01 | plan.md | business-plan | seed approval | committee\n"
+		rec = _record("DOC-PLAN-01")
+		rec["dimensions"]["completeness"] = {
+			"verdict": "not_applicable",
+			"reason": "Padding text to reach forty characters in this reason field here ok."}
+		self.declare_document_target(aim, [rec])
+		report = self.check()
+		self.assertTrue(any("may not be not_applicable" in f for f in report.failures), report.failures)
+
+	def test_census_genre_mismatch_fails(self):
+		aim = "## Document census\n\n- DOC-PLAN-01 | plan.md | grant-application | seed approval | committee\n"
+		self.declare_document_target(aim, [_record("DOC-PLAN-01")])
+		report = self.check()
+		self.assertTrue(any("disagrees with census row genre" in f for f in report.failures), report.failures)
+
+	def test_consistent_pair_without_resolution_fails(self):
+		aim = "## Document census\n\n- DOC-PLAN-01 | plan.md | business-plan | seed approval | committee\n"
+		rec = _record("DOC-PLAN-01")
+		del rec["contradictions"][0]["resolution"]
+		self.declare_document_target(aim, [rec])
+		report = self.check()
+		self.assertTrue(any("resolution" in f for f in report.failures), report.failures)
 
 
 if __name__ == "__main__":

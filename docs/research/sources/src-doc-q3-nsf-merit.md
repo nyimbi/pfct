@@ -13,13 +13,11 @@
 > Typically, NSF program officers identify external reviewers, who are experts in the fields represented by the proposal, to review the proposal. The review may be conducted by *ad hoc* reviewers, a panel of experts, or a combination of both. 3. Reviewers evaluate the proposal using the two National Science Board-approved merit review criteria: intellectual merit and broader impacts. These criteria cover both the quality of the research and the project's potential impact on society. Program solicitations may also contain additional review criteria. 4. Input received from reviewers is used by NSF, along with other factors, to make a funding decision. When NSF is developing a portfolio of funded projects, it may consider additional factors such as different approaches to significant research and education questions; potential (with perhaps high risk) for transformational advances in a field; capacity building in a new and promising research area; or achievement of special program objectives.
 
 ## Passage 2
-- locator: "Broader impacts"
+- locator: "Review conduct (ad hoc / panel)"
 
-> The review may be conducted by *ad hoc* reviewers, a panel of experts, or a combination of both. 3. Reviewers evaluate the proposal using the two National Science Board-approved merit review criteria: intellectual merit and broader impacts. These criteria cover both the quality of the research and the project's potential impact on society. Program solicitations may also contain additional review criteria. 4. Input received from reviewers is used by NSF, along with other factors, to make a funding decision. When NSF is developing a portfolio of funded projects, it may consider additional factors such as different approaches to significant research and education questions; potential (with perhaps high risk) for transformational advances in a field; capacity building in a new and promising research area; or achievement of special program objectives.
+> 2. Typically, NSF program officers identify external reviewers, who are experts in the fields represented by the proposal, to review the proposal. The review may be conducted by *ad hoc* reviewers, a panel of experts, or a combination of both. 3. Reviewers evaluate the proposal using the two National Science Board-approved merit review criteria: intellectual merit and broader impacts. These criteria cover both the quality of the research and the project's potential impact on society. Program solicitations may also contain additional review criteria. 4. Input received from reviewers is used by NSF, along with other factors, to make a funding decision.
 
-## Claim
-
-Typically, NSF program officers identify external reviewers, who are experts in the fields represented by the proposal, to review the proposal. The review may be conducted by *ad hoc* reviewers, a panel of experts, or a combination of both. 3. Reviewers evaluate the proposal using the two National Science Board-approve
+## ClaimNSF merit review judges proposals on two National Science Board-approved criteria, intellectual merit and broader impacts; review may be conducted by ad hoc reviewers, a panel of experts, or both, and solicitations may contain additional review criteria.
 
 ## Stop
 

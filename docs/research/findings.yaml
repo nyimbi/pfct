@@ -3053,11 +3053,15 @@ findings:
   strength: reported
   status: supported
 - id: F-DOC-Q1-01
-  statement: 'Business plan genre sections converge across primary guidance (SBA traditional
-    plan; CFI 10-section structure; GOV.UK): executive summary, company/description,
-    market analysis, organisation/management, product/service line, marketing/sales
-    strategy, funding request/financial projections — PFCT document-mode completeness
-    checklists per genre (business plan, proposal) derive from these primaries'
+  statement: 'Business plan genre sections converge across primary guidance with one
+    source-internal discrepancy: SBA calls its list the ''nine most common sections''
+    but the archived text enumerates eight headings (executive summary, company description,
+    market analysis, organisation and management, product line, marketing and sales
+    strategy, funding request, financial projections — no appendix heading occurs);
+    CFI contents list 9 items including title page and its template 8 sections; GOV.UK
+    frames the plan around securing investment or a bank loan. PFCT document-mode
+    completeness checklists per genre derive from these primaries, with PFCT additions
+    (operations plan, risks, milestones) labelled as such in prompts/document.md'
   sources:
   - src-doc-q1-sba-plan
   - src-doc-q1-cfi-plan
@@ -3079,7 +3083,8 @@ findings:
     NSF merit review judges intellectual merit and broader impacts as the two National
     Science Board-approved criteria — a PFCT document review records its criteria
     explicitly (genre checklist + audience fit + honesty) and judges against them,
-    never on unstated taste'
+    never on unstated taste (solicitations may also contain additional review criteria,
+    per the same source)'
   sources:
   - src-doc-q3-nsf-merit
   strength: reported
@@ -3127,14 +3132,27 @@ findings:
   strength: reported
   status: supported
 - id: F-DOC-Q4-05
-  statement: 'Narrative and style are evaluable document dimensions beyond facts:
-    one through-line with summary promises kept by the body, one voice/register matched
-    to the reader, active voice, short paragraphs (2-4 sentences heuristic), defined
-    jargon, quantified specificity over superlatives (advisor skill writing best practices,
-    heuristic tier) — adopted as narrative_coherence and style_tone dimensions in
-    PFCT document mode, with sentence/paragraph metrics as executed review flags,
-    thresholds recorded per genre in aim.md'
+  statement: 'Narrative and style are evaluable document dimensions beyond facts (advisor
+    skill writing best practices, heuristic tier): narrative-driven storytelling,
+    professional-yet-accessible tone, active voice, short paragraphs (2-4 sentences
+    heuristic), defined jargon, quantified specificity over superlatives. PFCT extensions
+    beyond the source, labelled as protocol derivations: the through-line check (summary
+    promises kept by the body), register-matched-to-reader judgement, and sentence/paragraph
+    metrics as executed review flags with per-genre thresholds in aim.md'
   sources:
+  - src-doc-q4-advisor-skill
+  strength: reported
+  status: supported
+- id: F-DOC-Q5-01
+  statement: 'Logical coherence as a pass condition is a PFCT design derivation (prompts/document.md
+    4a), partially grounded in F-DOC-Q4-04 (cross-section inconsistency named a top
+    mistake) and F-DOC-Q4-05 (summary/body agreement): four contradiction classes
+    (numeric, factual, means-end, assumption-cancelling), a per-document contradiction
+    register, and a gate-enforced rule that a pass verdict requires pairs examined
+    and zero standing contradictions. No fetched source states this rule as such;
+    it is protocol design, recorded here so the derivation is visible'
+  sources:
+  - src-doc-q4-advisor-mistakes
   - src-doc-q4-advisor-skill
   strength: reported
   status: supported

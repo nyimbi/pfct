@@ -49,7 +49,7 @@ Not fetched after named attempts (2026-12-13): NIH review-criteria pages (HTTP 4
 ## Citation discharge
 
 ```
-Requirement: a business plan's completeness can be censused against genre sections (executive summary, market analysis, marketing strategy, funding request, financial projections) per primary guidance (src-doc-q1-sba-plan, src-doc-q1-cfi-plan, src-doc-q1-govuk-plan).
+Requirement: a business plan's completeness can be censused against genre sections (SBA's eight enumerated headings: executive summary, company description, market analysis, organisation and management, product line, marketing and sales strategy, funding request, financial projections) per primary guidance (src-doc-q1-sba-plan, src-doc-q1-cfi-plan, src-doc-q1-govuk-plan).
 Conditions: (1) the target declares genre business-plan; (2) the set is text-extractable.
 Discharge: PFCT document-mode runs meet both by declaration + census; missing sections are defects by construction.
 Derivation: prompts/document.md section 2 genre checklist; the document gate enforces record completeness per censused document.
@@ -68,14 +68,14 @@ Stop: prose-only numbers without tables are consistency-checked by review, not e
 
 | Axis | Score | Sentence |
 |---|---|---|
-| Specificity | 3 | Genre sections and projection artifacts are named verbatim from primaries. |
-| Independence | 2 | Regulator guidance dominates by design; no investor-outcome study was fetched. |
-| Corroboration | 2 | SBA/CFI/GOV.UK converge on structure; decision-criteria evidence is single-thread (NSF). |
-| Contradiction | 2 | No fetched source contradicts another on structure; outcome-prediction claims were not made. |
-| Completeness | 1 | Scoped v1 topic (4 sources, 3 questions); NIH criteria unfetchable; no exemplar-document study. |
-| Actionability | 3 | Checklist, ledger, and arithmetic rules are directly encoded in prompts/document.md and the gate. |
+| Specificity | 2 | Most content verbatim-named, but pre-review drafts carried two false counts (CFI "ten", SBA appendix) against the archive; corrected 2026-12-14 with the SBA 9-vs-8 discrepancy registered. |
+| Independence | 1 | Four Q4 sources are one community repo; primaries converge by design; no disagreeing source and no outcome evidence was sought. |
+| Corroboration | 1 | Only genre structure is multi-source; Q3, every Q4 claim, tiers, and page bands are single-thread. |
+| Contradiction | 2 | The one available contradiction (SBA "nine" vs eight headings) is now registered; no outcome-prediction claims are made. |
+| Completeness | 1 | Scoped v1 topic (8 sources incl. heuristic tier, 4 questions + design derivation); NIH criteria unfetchable (403, browser lane reached the restructured page but full-fidelity archival deferred); no exemplar-document study. |
+| Actionability | 2 | Rules are written to be built; gate bypasses found in independent review (2026-12-14) repaired same-day — encoded now matches checked for the pass condition. |
 
-**Weakest claim.** F-DOC-Q3-01 rests on one funder's published criteria (NSF) generalized to proposal review practice; it supports recording criteria explicitly, nothing stronger.
+**Weakest claim.** F-DOC-Q1-01 as originally written contained a false numeral (CFI "ten-section"); corrected to the archived counts (CFI 9 contents/8 template; SBA 8 headings vs "nine" prose). Post-correction weakest is F-DOC-Q3-01 (single-funder NSF generalization, honestly labelled) and the Q4 heuristic thresholds (single community source, capped credibility).
 
 **What would change the conclusion.** Investor/grants outcome studies linking plan features to decisions would let completeness scoring weight sections by evidence instead of convention.
 
@@ -83,7 +83,7 @@ Stop: prose-only numbers without tables are consistency-checked by review, not e
 
 ## Independent review
 
-Pending: an independent spot-check of this scoped topic (claims against archived extracts) is scheduled with the document-mode implementation review; until then the Depth review above is a same-author pass and is labelled as such.
+`REVIEW.md` (2026-12-14): verdict "not sound as shipped (repairable without redoing the research)". 14 claim checks (7 pass, 5 extract-partial, 2 false counts), 17/17 passages verbatim, five gate bypasses confirmed empirically. Repairs applied same-day: CFI/SBA counts corrected with the discrepancy registered, extracts rebuilt (SBA financial section, validator checks, NSF review-conduct, skill tiers/lean band), §4a registered as F-DOC-Q5-01 design derivation, judgment-only rules labelled, heuristic/gate wording reconciled, and the gate hardened (verdict whitelist, empty-file and empty-ledger failures, registry-required resolution, NA policy, defect coverage, contradiction classes with mapped-dimension enforcement, declaration normalisation, census-row cross-checks) with regression tests (16 document tests). Residual: heuristic thresholds single-source; NIH archival deferred; no exemplar corpus yet.
 
 ## Status
 

@@ -23,8 +23,8 @@ documents:
         verdict: defect
         evidence: "Year-3 revenue is a top-down +180% growth assertion with no driver build (price x volume x conversion absent); margin above sourced industry band."
       internal_consistency:
-        verdict: pass
-        evidence: "Summary figures match body; dates order sanely; defined terms (ARR, pilot) used consistently across sections."
+        verdict: defect
+        evidence: "Use-of-funds items sum to $310k against a $250k ask (section 9 vs section 1); summary revenue matches the model, dates order sanely, defined terms (ARR, pilot) consistent."
       currency:
         verdict: pass
         evidence: "Market figures dated 2026 with named sources; no superseded regulation relied on."
@@ -51,7 +51,7 @@ documents:
       - statement: "TAM is $4.2B growing 11% yearly"
         sources: []               # empty + no assumption flag = gate defect
         assumption: true          # author's own estimate, labelled in the document at section 4.1
-      - statement: "Comparable SaaS churn benchmarks at 2.1% monthly"
+      - statement: "A business plan helps secure funding or bring on new business partners"
         sources: [src-doc-q1-sba-plan]   # must resolve in the target's docs/research/sources.yaml
 
     arithmetic_checks:            # executed in the target's invariants.yaml (measure.md); recorded here
@@ -63,6 +63,10 @@ documents:
         evidence: "Stated revenue exceeds price x volume by 18%; see defect below."
 
     defects:                     # tier = author action order (critical | high | enhancement); severity floors still govern findings
+      - dimension: internal_consistency
+        tier: critical
+        statement: "Use-of-funds items sum to $310k against a $250k ask; numeric contradiction standing (register entry 1)."
+        finding: F-DOC-PLAN-01-3
       - dimension: accuracy
         tier: critical
         statement: "Year-3 growth asserted top-down with no unit drivers; hockey-stick shape without a driver change."
@@ -78,9 +82,11 @@ documents:
 
     contradictions:               # pairs examined for logical coherence (prompts/document.md 4a); pass requires >=1 pair, zero defect-status (gate-checked)
       - pair: ["Summary: raise $250k (section 1)", "Use of funds items sum to $310k (section 9)"]
+        class: numeric
         status: defect
         finding: F-DOC-PLAN-01-3
       - pair: ["Market described as consolidating (section 3)", "Fragmentation cited as entry opportunity (section 3)"]
+        class: factual
         status: consistent
         resolution: "Both hold at different layers: top-5 share rising while long tail stays fragmented; passages reconciled at section 3.2."
 
