@@ -61,6 +61,8 @@ Name the stack yourself, from the files in the repository. The table below lists
 | `axum`, `actix-web` | rust-http | `.route(` registrations | `templates/` |
 | `Microsoft.AspNetCore` | dotnet | `MapGet`, `[HttpGet]` | `Pages/`, `Views/` |
 
+If the repository's payload is a document set rather than a running system (business plans, proposals, grant applications, reports as the repository's own content), record `target_type: document` and `genre` in `intake.yaml`/`target.yaml` instead of a stack id: the run then loads `$KIT/prompts/document.md`, censuses documents rather than routes, and executes arithmetic/consistency invariants rather than interface probes. A mixed repository (documents plus the product they describe) records its primary target type and treats the other as a secondary surface with its own brief.
+
 If no fingerprint matches and the stack is still unclear, record your best id with `confidence: inferred`, and enumerate the API surface by route registration rather than by directory. The resulting paths are rung 2 raw material for `DISSECTION.md`, not final domains: Phase 0 normalizes, merges, and reconciles them before anything is counted per domain:
 
 ```bash

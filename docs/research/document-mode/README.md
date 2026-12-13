@@ -1,0 +1,87 @@
+# Document-mode evaluation for PFCT
+
+Audit trail for the research behind PFCT's document mode (`prompts/document.md`, the `document` gate, `schemas/document-evaluation.example.yaml`). Research dates: 2026-12-13. This is a deliberately scoped v1 grounding topic — business plans and proposals only — not a full eight-question protocol cycle; the genre checklists rest on the archived primaries below and the scope boundary is stated in Decisions.
+
+## Question
+
+What does it take to evaluate a business plan or a proposal as rigorously as PFCT evaluates a software platform — completeness against its genre, traceability of every load-bearing claim, and internal consistency that can be executed rather than eyeballed? Hidden assumptions: (1) a document set can be a PFCT target in its own right, with the decision-maker as its user; (2) genre conventions (SBA/CFI business-plan structure, funder merit criteria) are stable enough to census against; (3) financial arithmetic in plans is structured enough for executed invariants. Framings considered: genre-checklist evaluation (chosen), pure rhetoric review (rejected: cannot rank or verify), financial-model-only audit (rejected: misses claims and honesty). Chosen: genre checklist + claim ledger + executed arithmetic, judged by review.
+
+## Sub-questions
+
+| # | Sub-question | What it settles | Status |
+|---|---|---|---|
+| Q1 | What sections must a business plan contain, per primary guidance (SBA, GOV.UK, CFI)? | The completeness dimension and census checklist | answered (q1-genre.md) |
+| Q2 | Which claims in such documents are checkable, and how (traceability, arithmetic articulation of projections)? | Claim-traceability and internal-consistency dimensions; what measure.md executes | answered (q1-genre.md) |
+| Q3 | By what explicit criteria do funders/reviewers judge proposals? | The review dimensions (audience fit, honesty) and both-orders benchmarking | answered (q1-genre.md) |
+
+## Method
+
+Scoped topic, four primary sources fetched centrally 2026-12-13 (SBA business-plan guide, GOV.UK write-a-business-plan, CFI business plan resource, NSF merit review). Archived under `docs/research/sources/` with raw bytes, converted markdown, located extracts, sha256 (`src-doc-q1-*`, `src-doc-q3-*`); claims `F-DOC-Q1-01`, `F-DOC-Q1-02`, `F-DOC-Q3-01` in `docs/research/findings.yaml`. Prior corpus reuse: the deep-research-sota topic's claim/evidence standards and RESEARCH.md citation discharge, cited not refetched.
+
+## Sources
+
+| Question | Sources archived | Independent of vendor? |
+|---|---|---|
+| Q1 genre | src-doc-q1-sba-plan, src-doc-q1-govuk-plan, src-doc-q1-cfi-plan | yes (regulator guidance + finance education) |
+| Q2 traceability/arithmetic | src-doc-q1-cfi-plan (Section 7 projections), src-doc-q1-sba-plan (financial projections) | yes |
+| Q3 decision criteria | src-doc-q3-nsf-merit | yes (funder primaries) |
+
+## Decisions
+
+| Decision | Evidence | Rejected alternative | Reverses if |
+|---|---|---|---|
+| Document mode covers business plans and proposals in v1; other genres reuse the protocol with their own checklist derived the same way | F-DOC-Q1-01 (convergent genre sections) | Genre-agnostic generic document rubric | A genre's checklist proves unstable in practice |
+| Executed invariants cover census, claim-ledger resolution, and structured arithmetic only; rhetoric/audience/honesty stay with review judgement | F-DOC-Q1-02 (projections articulate as statements), F-DOC-Q3-01 (published criteria judged by reviewers) | Prose-quality detectors as gates | A reliable executed clarity metric emerges (none fetched) |
+| Scanned/image-only document sets are recorded coverage gaps, not evaluated from OCR guesses | Fetch log 2026-12-13 (text extraction only) | OCR-first evaluation | Extraction quality evidence justifies it |
+
+## Rejected options
+
+- **Treating the document set as a software repo with docs lanes:** most lanes (runtime probes, CWV, form census) vacuate; the document census, claim ledger, and arithmetic invariants replace them (prompts/document.md).
+- **Scoring persuasiveness as a gate:** no fetched source supports an executed persuasion metric; NSF-style published criteria are judged by reviewers against named criteria instead (F-DOC-Q3-01).
+
+## Negative results
+
+Not fetched after named attempts (2026-12-13): NIH review-criteria pages (HTTP 403 to curl and firecrawl-local on both current and legacy URLs); SBA financial-projections and present-your-plan sub-pages (404 at the expected URLs — their content is covered by the archived SBA guide page). No fetched source measures which plan features predict funding outcomes; genre checklists rest on convergent official guidance, labelled as such.
+
+## Citation discharge
+
+```
+Requirement: a business plan's completeness can be censused against genre sections (executive summary, market analysis, marketing strategy, funding request, financial projections) per primary guidance (src-doc-q1-sba-plan, src-doc-q1-cfi-plan, src-doc-q1-govuk-plan).
+Conditions: (1) the target declares genre business-plan; (2) the set is text-extractable.
+Discharge: PFCT document-mode runs meet both by declaration + census; missing sections are defects by construction.
+Derivation: prompts/document.md section 2 genre checklist; the document gate enforces record completeness per censused document.
+Stop: genres outside the archived primaries need their own checklist derivation before this requirement applies.
+```
+
+```
+Requirement: financial projections must articulate (income, cash-flow, balance statements agree), making arithmetic an executed invariant (src-doc-q1-cfi-plan Section 7; F-DOC-Q1-02).
+Conditions: (1) the document carries structured financial tables; (2) the tables are text-extractable.
+Discharge: measure.md Document census writes recomputation invariants for every structured table; a failing total is backlog with the item named.
+Derivation: prompts/document.md section 4; claims ledger separates sourced figures from labelled assumptions so recomputation targets the author's own model honestly.
+Stop: prose-only numbers without tables are consistency-checked by review, not executed.
+```
+
+## Depth review
+
+| Axis | Score | Sentence |
+|---|---|---|
+| Specificity | 3 | Genre sections and projection artifacts are named verbatim from primaries. |
+| Independence | 2 | Regulator guidance dominates by design; no investor-outcome study was fetched. |
+| Corroboration | 2 | SBA/CFI/GOV.UK converge on structure; decision-criteria evidence is single-thread (NSF). |
+| Contradiction | 2 | No fetched source contradicts another on structure; outcome-prediction claims were not made. |
+| Completeness | 1 | Scoped v1 topic (4 sources, 3 questions); NIH criteria unfetchable; no exemplar-document study. |
+| Actionability | 3 | Checklist, ledger, and arithmetic rules are directly encoded in prompts/document.md and the gate. |
+
+**Weakest claim.** F-DOC-Q3-01 rests on one funder's published criteria (NSF) generalized to proposal review practice; it supports recording criteria explicitly, nothing stronger.
+
+**What would change the conclusion.** Investor/grants outcome studies linking plan features to decisions would let completeness scoring weight sections by evidence instead of convention.
+
+**Not checked.** NIH criteria (403); SBA sub-pages (404); exemplar funded-plan teardown studies; non-English genre conventions.
+
+## Independent review
+
+Pending: an independent spot-check of this scoped topic (claims against archived extracts) is scheduled with the document-mode implementation review; until then the Depth review above is a same-author pass and is labelled as such.
+
+## Status
+
+Implemented 2026-12-13: `prompts/document.md`, `pfct_gates/document.py` (`document` gate), `schemas/document-evaluation.example.yaml`, wiring in prompt.md/measure.md/review.md/plan.md/INTAKE.md/schemas/target.example.yaml, tests in `tests/test_document.py`. Synthesis: `SYNTHESIS.md`.

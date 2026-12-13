@@ -1,5 +1,7 @@
 # docs/pfct/target.yaml: what "much better" means for this product.
 product: AVIS, automated visual inspection for manufacturing lines
+# target_type: document   # optional: set when the target is a document set (business plan, proposal, report);
+# genre: business-plan    # then prompts/document.md governs and the document gate enforces census + records
 min_new: 20  # optional: raise the per-domain floor of capabilities no product offers yet; it cannot go below 20
 
 domains:  # from $KIT/DISSECTION.md; every domain gets at least min_new new capabilities

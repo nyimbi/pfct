@@ -472,3 +472,7 @@ Manifest for `docs/research/sources.yaml`, per `RESEARCH.md` section 4. Every so
 | src-agentic-q8-a2a-discovery | f57f46b894cd | 81760 | T1 | regulator | 0.9 | src-agentic-q8-a2a-discovery.html | src-agentic-q8-a2a-discovery.md | agentic-interface research |
 | src-agentic-q8-fastmcp-openapi | b285977ec8ec | 699397 | T2 | oss | 0.65 | src-agentic-q8-fastmcp-openapi.html | src-agentic-q8-fastmcp-openapi.md | agentic-interface research |
 | src-agentic-q8-agentskills | 33d8d590168f | 145704 | T2 | oss | 0.7 | src-agentic-q8-agentskills.html | src-agentic-q8-agentskills.md | agentic-interface research |
+| src-doc-q1-sba-plan | 4e56dc5513ad | 109104 | T1 | regulator | 0.9 | src-doc-q1-sba-plan.html | src-doc-q1-sba-plan.md | document-mode research |
+| src-doc-q1-govuk-plan | 01259bf8b3cd | 66642 | T1 | regulator | 0.9 | src-doc-q1-govuk-plan.html | src-doc-q1-govuk-plan.md | document-mode research |
+| src-doc-q1-cfi-plan | 7a899906a0ee | 45580 | T2 | review | 0.7 | src-doc-q1-cfi-plan.html | src-doc-q1-cfi-plan.md | document-mode research |
+| src-doc-q3-nsf-merit | 5c3821e959e7 | 20584 | T1 | regulator | 0.9 | src-doc-q3-nsf-merit.html | src-doc-q3-nsf-merit.md | document-mode research |

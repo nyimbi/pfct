@@ -1,0 +1,63 @@
+# Per-document evaluation record (prompts/document.md). One entry per censused
+# document. Copy this shape into docs/pfct/document-evaluations.yaml; the census
+# list itself (id, path, genre, decision, audience) lives in aim.md under
+# Document census. The `document` gate enforces: every censused id has a
+# record, every dimension carries a verdict with >=40 chars of evidence or
+# reason, every claim has sources or assumption: true, verdict agrees with defects.
+
+documents:
+  - id: DOC-PLAN-01
+    path: business-plan.md
+    genre: business-plan          # business-plan | proposal | grant-application | report | <declared genre>
+    decision: "approve a $250k seed investment"
+    decision_maker: "investment committee, regional seed fund"
+
+    dimensions:                   # pass | defect | not_applicable (reason required for not_applicable)
+      completeness:
+        verdict: defect
+        evidence: "Exec summary, market, product, team present; downside risks and use-of-funds sections absent (genre checklist, prompts/document.md section 2)."
+      claim_traceability:
+        verdict: defect
+        evidence: "Market size ($4.2B TAM) carries no source; churn and pricing claims cite archived sources that support them as written."
+      internal_consistency:
+        verdict: pass
+        evidence: "Summary figures match body; dates order sanely; defined terms (ARR, pilot) used consistently across sections."
+      audience_fit:
+        verdict: pass
+        evidence: "Ask, instrument, and use of proceeds stated in the summary in the committee's stated criteria terms."
+      honesty:
+        verdict: pass
+        evidence: "Assumptions labelled in projection footnotes; related-party supplier disclosed; no invented customers or urgency found."
+      clarity:
+        verdict: defect
+        evidence: "'Pilot' means paying trial in section 3 and free trial in section 7; the distinction changes the revenue reading."
+      structure_navigation:
+        verdict: pass
+        evidence: "Headings reconstruct the argument; financial model is Appendix B and cross-referenced from section 6."
+
+    claims:                       # the load-bearing claim ledger (prompts/document.md section 3)
+      - statement: "TAM is $4.2B growing 11% yearly"
+        sources: []               # empty + no assumption flag = gate defect
+        assumption: true          # author's own estimate, labelled in the document at section 4.1
+      - statement: "Comparable SaaS churn benchmarks at 2.1% monthly"
+        sources: [src-doc-q1-sba-plan]   # must resolve in the target's docs/research/sources.yaml
+
+    arithmetic_checks:            # executed in the target's invariants.yaml (measure.md); recorded here
+      - name: "projection articulation (income/cash/balance, years 1-3)"
+        result: pass
+        evidence: "invariants.yaml DOC-PLAN-01-ARITH-1 exits 0 (recomputed from model appendix table)"
+      - name: "unit economics: price x volume = revenue, year 2"
+        result: defect
+        evidence: "Stated revenue exceeds price x volume by 18%; see defect below."
+
+    defects:
+      - dimension: internal_consistency
+        statement: "Year-2 revenue exceeds price x volume by 18% (arithmetic check DOC-PLAN-01-ARITH-2)."
+        finding: F-DOC-PLAN-01-1   # findings.yaml id once registered; null while unregistered
+      - dimension: completeness
+        statement: "No downside-case or use-of-funds section; genre checklist requires both."
+        finding: null
+
+    verdict: defect               # pass | defect — must agree with dimension verdicts and defects (gate-checked)
+    evidence_refs: [docs/pfct/aim.md#document-census, docs/pfct/invariants.yaml]
+    reviewed: "2026-12-13"

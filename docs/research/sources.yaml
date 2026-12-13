@@ -10094,3 +10094,95 @@ sources:
   - '::::::::::::::::::::::::::::::::::::::::::::::: {.flex .flex-row-reverse .gap-12
     .box-border .w-full .pt-[calc(10rem+var(--banner-height,2.5rem))] .lg:pt-10} :::::::
     {#content-side-layout .hidden .xl:flex .self-start .st'
+- id: src-doc-q1-sba-plan
+  stale: false
+  title: '[Skip to content](https://www.sba.gov/counseling/plan-your-business/#wp--skip-link--target)'
+  publisher: U.S. Small Business Administration
+  url: https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-doc-q1-sba-plan.md
+  raw: docs/research/sources/raw/src-doc-q1-sba-plan.html
+  markdown: docs/research/sources/md/src-doc-q1-sba-plan.md
+  sha256: 4e56dc5513ad99d4128e1805aa3cacc11ee185c674ad90648fbbae73e0a81fa1
+  bytes: 109104
+  used_in: []
+  claims:
+  - Instead, use the sections that make the most sense for your business and your
+    needs. Explore the nine most common sections, or download fictional examples of
+    a traditional business plan from Rebecca, who owns a consultin
+  - Your strategy should evolve and change to fit your unique needs. Your goal in
+    this section is to describe how you’ll attract and retain customers. You’ll also
+    describe how a sale will actually happen. You’ll refer to thi
+- id: src-doc-q1-govuk-plan
+  stale: false
+  title: ':::::::::::::::::: {#content .govuk-main-wrapper role="main"}'
+  publisher: UK Government (GOV.UK)
+  url: https://www.gov.uk/write-business-plan
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-doc-q1-govuk-plan.md
+  raw: docs/research/sources/raw/src-doc-q1-govuk-plan.html
+  markdown: docs/research/sources/md/src-doc-q1-govuk-plan.md
+  sha256: 01259bf8b3cd0cf6556fb307dbc34060616d2b978a510d5587b9e15ce4ab93f8
+  bytes: 66642
+  used_in: []
+  claims:
+  - ':::::::::::::::::: {#content .govuk-main-wrapper role="main"} []{#Top} :::::::
+    page-title :::: {.page-title__column .page-title__heading} ::: {.gem-c-heading
+    .govuk-!-margin-bottom-6 dir="ltr"} # Write a business plan {#'
+  - 'You can use it to: - clarify your business idea - spot potential problems - set
+    out your goals - measure your progress You''ll need a business plan if you want
+    to secure investment or a loan from a bank. Read about the [f'
+- id: src-doc-q1-cfi-plan
+  stale: false
+  title: Business Plan Example and Template
+  publisher: Corporate Finance Institute
+  url: https://corporatefinanceinstitute.com/resources/valuation/business-plan/
+  fetched: '2026-12-13'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-doc-q1-cfi-plan.md
+  raw: docs/research/sources/raw/src-doc-q1-cfi-plan.html
+  markdown: docs/research/sources/md/src-doc-q1-cfi-plan.md
+  sha256: 7a899906a0eecef849e7220a2c9f8a6daeebc090b11cbe93c75dd8b93c7d10d5
+  bytes: 45580
+  used_in: []
+  claims:
+  - '- Describe the equipment and machinery requirements, and whether the company
+    will lease or purchase equipment and machinery, and the related costs that the
+    company estimates it will incur. - Provide a list of raw materia'
+  - Some of the information provided in this section includes major competitors, industry
+    trends, and estimated revenues. It also shows the company’s position in the industry
+    and how it will compete in the market against oth
+- id: src-doc-q3-nsf-merit
+  stale: false
+  title: How We Make Funding Decisions
+  publisher: National Science Foundation
+  url: https://www.nsf.gov/funding/merit-review
+  fetched: '2026-12-13'
+  tier: T1
+  kind: regulator
+  publisher_sells: false
+  credibility: 0.9
+  archive: docs/research/sources/src-doc-q3-nsf-merit.md
+  raw: docs/research/sources/raw/src-doc-q3-nsf-merit.html
+  markdown: docs/research/sources/md/src-doc-q3-nsf-merit.md
+  sha256: 5c3821e959e7e3de70419587a1a21e4eb5e10f3e010373aa0660c35271135f9d
+  bytes: 20584
+  used_in: []
+  claims:
+  - 'Typically, NSF program officers identify external reviewers, who are experts
+    in the fields represented by the proposal, to review the proposal. The review
+    may be conducted by *ad hoc* reviewers, a panel of experts, or a '
+  - 'The review may be conducted by *ad hoc* reviewers, a panel of experts, or a combination
+    of both. 3. Reviewers evaluate the proposal using the two National Science Board-approved
+    merit review criteria: intellectual merit '

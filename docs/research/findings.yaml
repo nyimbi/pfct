@@ -3052,3 +3052,35 @@ findings:
   - src-agentic-q8-fastmcp-openapi
   strength: reported
   status: supported
+- id: F-DOC-Q1-01
+  statement: 'Business plan genre sections converge across primary guidance (SBA traditional
+    plan; CFI 10-section structure; GOV.UK): executive summary, company/description,
+    market analysis, organisation/management, product/service line, marketing/sales
+    strategy, funding request/financial projections — PFCT document-mode completeness
+    checklists per genre (business plan, proposal) derive from these primaries'
+  sources:
+  - src-doc-q1-sba-plan
+  - src-doc-q1-cfi-plan
+  - src-doc-q1-govuk-plan
+  strength: reported
+  status: supported
+- id: F-DOC-Q1-02
+  statement: Financial projections in a business plan comprise projected income statement,
+    cash-flow statement and balance sheet (CFI Section 7; SBA financial projections
+    section), making arithmetic cross-footing (income/cash/balance articulation) an
+    executable document invariant rather than a judgement call
+  sources:
+  - src-doc-q1-cfi-plan
+  - src-doc-q1-sba-plan
+  strength: reported
+  status: supported
+- id: F-DOC-Q3-01
+  statement: 'Proposal evaluation by standing review criteria is established practice:
+    NSF merit review judges intellectual merit and broader impacts as the two National
+    Science Board-approved criteria — a PFCT document review records its criteria
+    explicitly (genre checklist + audience fit + honesty) and judges against them,
+    never on unstated taste'
+  sources:
+  - src-doc-q3-nsf-merit
+  strength: reported
+  status: supported

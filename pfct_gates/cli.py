@@ -16,6 +16,7 @@ from pfct_gates.preflight import cmd_preflight
 from pfct_gates.capability import check_capability
 from pfct_gates.core import P, Report, dirty_fingerprint
 from pfct_gates.disclosures import check_disclosures
+from pfct_gates.document import check_document
 from pfct_gates.execution import check_execution
 from pfct_gates.git import check_commits
 from pfct_gates.intake import check_intake
@@ -49,6 +50,7 @@ GATES = (
 	("lengths", check_lengths),
 	("secrets", check_secrets),
 	("disclosures", check_disclosures),
+	("document", check_document),
 )
 COMMANDS = tuple(name for name, _ in GATES) + ("bootstrap", "fingerprint", "preflight", "probe", "score", "all")
 

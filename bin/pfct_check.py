@@ -32,6 +32,9 @@ from pfct_gates.core import (
 from pfct_gates.disclosures import (
 	check_disclosures,
 )
+from pfct_gates.document import (
+	check_document,
+)
 from pfct_gates.execution import (
 	EXEC_STATUS, EXIT_TOKEN, _exit_token_ok, check_execution,
 )
@@ -133,6 +136,7 @@ __all__ = [
 	"check_capability",
 	"check_commits",
 	"check_disclosures",
+	"check_document",
 	"check_execution",
 	"check_intake",
 	"matrix_section",

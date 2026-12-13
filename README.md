@@ -81,7 +81,7 @@ One distinction worth keeping: how *your agent* connects to PFCT (above, file-ba
 ├── GIT.md                          commit checkpoints, message convention, ledger
 ├── CAPABILITY.md                   enumerate the universe, record the frontier, join to the plan
 ├── prompt.md                       thin router: loads exactly one stage brief at a time
-├── prompts/                        stage briefs (page.md = per-page evaluation protocol)
+├── prompts/                        stage briefs (page.md = per-page protocol; document.md = document-set mode)
 ├── scripts/
 │   └── install.sh                  one-command install: skills, vendored llocal-ci, pfct-check
 ├── tools/

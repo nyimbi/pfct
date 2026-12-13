@@ -1,0 +1,109 @@
+import os
+import tempfile
+import unittest
+
+import yaml
+
+from pfct_gates.core import Report
+from pfct_gates.document import DIMENSIONS, check_document
+
+
+def _record(did, verdict="pass", claims=None, defects=None):
+	dims = {}
+	for dim in DIMENSIONS:
+		dims[dim] = {
+			"verdict": "defect" if (verdict == "defect" and dim == "completeness") else "pass",
+			"evidence": f"{dim} checked against the running text on 2026-12-13 with evidence recorded here in full.",
+		}
+	return {
+		"id": did,
+		"path": "plan.md",
+		"genre": "business-plan",
+		"dimensions": dims,
+		"claims": claims if claims is not None else [
+			{"statement": "TAM is $4.2B", "sources": ["src-doc-q1-sba-plan"]},
+		],
+		"defects": defects if defects is not None else [],
+		"verdict": verdict,
+	}
+
+
+class DocumentGateTest(unittest.TestCase):
+	def setUp(self):
+		tmp = tempfile.TemporaryDirectory()
+		self.addCleanup(tmp.cleanup)
+		self.root = tmp.name
+		os.makedirs(os.path.join(self.root, "docs", "pfct"))
+		os.makedirs(os.path.join(self.root, "docs", "research"))
+
+	def write(self, rel, text):
+		path = os.path.join(self.root, rel)
+		os.makedirs(os.path.dirname(path), exist_ok=True)
+		with open(path, "w", encoding="utf-8") as fh:
+			fh.write(text)
+
+	def declare_document_target(self, aim_text, records, source_ids=("src-doc-q1-sba-plan",)):
+		self.write("docs/pfct/aim.md", aim_text)
+		self.write("docs/pfct/target.yaml", "target_type: document\ngenre: business-plan\n")
+		self.write("docs/pfct/document-evaluations.yaml",
+		           yaml.safe_dump({"documents": records}, sort_keys=False))
+		self.write("docs/research/sources.yaml",
+		           yaml.safe_dump({"sources": [{"id": s} for s in source_ids]}, sort_keys=False))
+
+	def check(self):
+		report = Report(self.root)
+		check_document(report)
+		return report
+
+	def test_non_document_target_passes_trivially(self):
+		self.write("docs/pfct/aim.md", "The billing screen has one form.\n")
+		report = self.check()
+		self.assertEqual(report.failures, [])
+
+	def test_missing_census_section_fails(self):
+		self.declare_document_target("No census here.\n", [_record("DOC-PLAN-01")])
+		report = self.check()
+		self.assertTrue(any("Document census" in f for f in report.failures), report.failures)
+
+	def test_complete_record_passes(self):
+		aim = "## Document census\n\n- DOC-PLAN-01 | plan.md | business-plan | seed approval | investment committee\n"
+		self.declare_document_target(aim, [_record("DOC-PLAN-01")])
+		report = self.check()
+		self.assertEqual(report.failures, [], report.failures)
+
+	def test_censused_document_without_record_fails(self):
+		aim = ("## Document census\n\n"
+		       "- DOC-PLAN-01 | plan.md | business-plan | seed approval | committee\n"
+		       "- DOC-PLAN-02 | appendix.md | business-plan | seed approval | committee\n")
+		self.declare_document_target(aim, [_record("DOC-PLAN-01")])
+		report = self.check()
+		self.assertTrue(any("DOC-PLAN-02" in f for f in report.failures), report.failures)
+
+	def test_verdict_disagreeing_with_defects_fails(self):
+		aim = "## Document census\n\n- DOC-PLAN-01 | plan.md | business-plan | seed approval | committee\n"
+		rec = _record("DOC-PLAN-01", verdict="pass")
+		rec["dimensions"]["honesty"] = {
+			"verdict": "defect",
+			"evidence": "Invented customer count on page 2 with no source anywhere in the set at all.",
+		}
+		self.declare_document_target(aim, [rec])
+		report = self.check()
+		self.assertTrue(any("disagrees" in f for f in report.failures), report.failures)
+
+	def test_claim_without_source_or_assumption_fails(self):
+		aim = "## Document census\n\n- DOC-PLAN-01 | plan.md | business-plan | seed approval | committee\n"
+		rec = _record("DOC-PLAN-01", claims=[{"statement": "TAM is $4.2B", "sources": []}])
+		self.declare_document_target(aim, [rec])
+		report = self.check()
+		self.assertTrue(any("neither sources nor assumption" in f for f in report.failures), report.failures)
+
+	def test_claim_with_unknown_source_fails(self):
+		aim = "## Document census\n\n- DOC-PLAN-01 | plan.md | business-plan | seed approval | committee\n"
+		rec = _record("DOC-PLAN-01", claims=[{"statement": "TAM is $4.2B", "sources": ["src-nope-404"]}])
+		self.declare_document_target(aim, [rec])
+		report = self.check()
+		self.assertTrue(any("src-nope-404" in f for f in report.failures), report.failures)
+
+
+if __name__ == "__main__":
+	unittest.main()
