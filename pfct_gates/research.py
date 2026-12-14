@@ -7,7 +7,7 @@ import hashlib
 import os
 import re
 
-from pfct_gates.core import load_yaml, substance, text
+from pfct_gates.core import load_map, substance, text
 from pfct_gates.phases import lane_files
 
 
@@ -38,7 +38,7 @@ def check_research(r):  # noqa: C901, PLR0915
 	if not os.path.isfile(spath):
 		r.warn(False, "research", "no sources.yaml: nothing cited, nothing archived")
 		return
-	d = load_yaml(r, spath, "research") or {}
+	d = load_map(r, spath, "research")
 	srcs = d.get("sources") or []
 	adir = os.path.join(r.root, "docs", "research", "sources")
 	index_path = os.path.join(adir, "INDEX.md")
@@ -132,10 +132,13 @@ def check_research(r):  # noqa: C901, PLR0915
 
 	rpath = os.path.join(r.root, "docs", "research", "findings.yaml")
 	if os.path.isfile(rpath):
-		rd = load_yaml(r, rpath, "research") or {}
+		rd = load_map(r, rpath, "research")
 		known = {s.get("id") for s in srcs}
 		seen = set()
 		for f in rd.get("findings") or []:
+			if not isinstance(f, dict):
+				r.ok(False, "research", f"research finding entry is not a mapping: {f!r}")
+				continue
 			fid = f.get("id")
 			r.ok(fid not in seen, "research", f"duplicate research finding {fid}")
 			seen.add(fid)
@@ -169,7 +172,7 @@ def check_research(r):  # noqa: C901, PLR0915
 	scope_path = os.path.join(r.root, "docs", "pfct", "research-scope.yaml")
 	scope = None
 	if os.path.isfile(scope_path):
-		scope = load_yaml(r, scope_path, "research") or {}
+		scope = load_map(r, scope_path, "research")
 	run_topics = set((scope or {}).get("topics") or [])
 	legacy = {str(x.get("topic")) for x in (scope or {}).get("legacy") or [] if isinstance(x, dict)}
 	notes = sorted(glob.glob(os.path.join(r.root, "docs", "research", "*", "README.md")))

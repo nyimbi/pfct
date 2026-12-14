@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 import re
 
-from pfct_gates.core import P, git_run, load_yaml
+from pfct_gates.core import P, git_run, load_map
 
 
 GIT_POINTS = re.compile(r"^pfct: (intake|phase-[0-7]|plan|rationalization)$")
@@ -21,7 +21,7 @@ def check_commits(r):
 	path = P(r.root, "git.yaml")
 	if not r.ok(os.path.isfile(path), "commits", "missing docs/pfct/git.yaml"):
 		return
-	d = load_yaml(r, path, "commits") or {}
+	d = load_map(r, path, "commits") or {}
 	runs = d.get("runs")
 	if runs:
 		legacy = [{"run_id": x.get("run_id"), "branch": x.get("branch"),
@@ -62,7 +62,7 @@ def check_commits(r):
 				f"{point}: commit carries an attribution footer")
 		todo_path = os.path.join(r.root, "docs", "plans", "pfct", "execution", "todo.yaml")
 		if os.path.isfile(todo_path):
-			td = load_yaml(r, todo_path, "commits") or {}
+			td = load_map(r, todo_path, "commits") or {}
 			for it in td.get("items") or []:
 				if it.get("status") == "done":
 					r.ok(f"item-{it.get('id')}" in points, "commits",

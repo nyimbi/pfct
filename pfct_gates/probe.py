@@ -13,7 +13,7 @@ import os
 import subprocess
 import time
 
-from pfct_gates.core import P, load_yaml
+from pfct_gates.core import P, load_map
 
 SEVERITIES = ("P0", "P1", "P2", "P3")
 DIMENSIONS = ("coverage", "correctness", "architecture", "delight")
@@ -35,7 +35,11 @@ def _run(root, command):
 
 def _entries(r, data):
 	entries, seen = [], set()
-	for item in (data or {}).get("invariants") or []:
+	items = (data or {}).get("invariants")
+	if items is not None and not isinstance(items, list):
+		r.ok(False, "probe", f"invariants must be a list, got {type(items).__name__}")
+		items = []
+	for item in items or []:
 		valid = (
 			isinstance(item, dict)
 			and all(isinstance(item.get(k), str) and item[k].strip() for k in ("id", "statement", "run"))
@@ -199,7 +203,7 @@ def check_probe(r):
 	path = P(r.root, "invariants.yaml")
 	if not r.ok(os.path.isfile(path), "probe", "docs/pfct/invariants.yaml is missing"):
 		return
-	entries = _entries(r, load_yaml(r, path, "probe"))
+	entries = _entries(r, load_map(r, path, "probe"))
 	if not r.ok(bool(entries), "probe", "invariants.yaml lists no valid invariants"):
 		return
 

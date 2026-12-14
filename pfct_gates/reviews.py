@@ -5,7 +5,7 @@ from __future__ import annotations
 import glob
 import os
 
-from pfct_gates.core import P, load_yaml
+from pfct_gates.core import P, load_map
 
 
 def check_reviews(r):
@@ -13,7 +13,7 @@ def check_reviews(r):
 	if not r.ok(os.path.isfile(path), "reviews",
 			"missing docs/pfct/reviews.yaml; no phase was judged, only checked"):
 		return
-	d = load_yaml(r, path, "reviews") or {}
+	d = load_map(r, path, "reviews") or {}
 	entries = {e.get("phase"): e for e in d.get("reviews") or []}
 	markers = sorted(int(os.path.basename(p)[:-5]) for p in glob.glob(P(r.root, "_phases", "*.done"))
 		if os.path.basename(p)[:-5].isdigit())

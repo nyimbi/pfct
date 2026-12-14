@@ -9,7 +9,7 @@ import re
 import shlex
 import subprocess
 
-from pfct_gates.core import EM_DASH, P, expect_ok, load_yaml, text
+from pfct_gates.core import EM_DASH, P, expect_ok, load_map, text
 
 
 # ratchet: complexity debt, to be split into per-section helpers (see pfct_gates/DEBT.md)
@@ -226,63 +226,69 @@ def _changed_paths(before, after):
 	return sorted(p for p in set(before) | set(after) if before.get(p) != after.get(p))
 
 
+def _recheck_one(r, item, regressions, unscored):
+	fid = item.get("id", "?")
+	status = item.get("status")
+	cmd = item.get("verify_cmd")
+	if not cmd or cmd == "manual":
+		print(f"  - {fid}: {status}, manual, skipped")
+		return
+	if DESTRUCTIVE_CMD.search(str(cmd)):
+		# Monotonic safety guard (harness design): a refusal here cannot be
+		# re-allowed by later stages, and the command is never executed.
+		r.ok(False, "recheck/safety",
+			f"{fid}: verify_cmd matches a destructive pattern, refusing to execute it: {str(cmd)[:80]!r}")
+		return
+	before = _tree_stamp(r.root)
+	try:
+		proc = _run_verify_cmd(cmd, cwd=r.root)
+	except subprocess.TimeoutExpired:
+		r.ok(False, "recheck", f"{fid}: verify_cmd exceeded 120s")
+		return
+	changed = _changed_paths(before, _tree_stamp(r.root))
+	if changed:
+		# Defence in depth behind the argument grammar: a verify step is read-only,
+		# so any write it causes makes its verdict untrustworthy.
+		r.ok(False, "recheck/safety",
+			f"{fid}: verify_cmd changed the tree, verdict discarded: {changed[:5]}")
+		return
+	if proc is None:
+		# Allowlist refusal (F20-1): parsed shapes only, nothing executed.
+		r.ok(False, "recheck/safety",
+			f"{fid}: verify_cmd is outside the recheck allowlist, refusing to execute it: {str(cmd)[:80]!r}")
+		return
+	exit0 = proc.returncode == 0
+	met = expect_ok(proc.stdout, item.get("expect"))
+	if met is None and "|" in cmd:
+		unscored.append(fid)
+	if met is False and exit0:
+		verdict = "present"
+	elif met is True and not exit0:
+		verdict = "absent"
+	elif met is None:
+		verdict = "present" if exit0 else "absent"
+	else:
+		verdict = "contradictory"
+	print(f"  - {fid}: {status}, exit={proc.returncode}, verdict={verdict}"
+		f"{'' if met is None else ', expect ' + ('met' if met else 'not met')}")
+	if status == "fixed" and verdict == "present":
+		regressions.append(fid)
+	if verdict == "contradictory":
+		r.warn(False, "findings/status",
+			f"{fid}: verify_cmd and expect disagree (exit {proc.returncode}, "
+			"expect met). The command does not obey 1.5.2; status is unverifiable.")
+
 def check_recheck(r):
-	d = load_yaml(r, P(r.root, "findings.yaml"), "recheck")
+	d = load_map(r, P(r.root, "findings.yaml"), "recheck")
 	if not d:
 		return
 	regressions = []
 	unscored = []
 	for item in d.get("findings") or []:
-		fid = item.get("id", "?")
-		status = item.get("status")
-		cmd = item.get("verify_cmd")
-		if not cmd or cmd == "manual":
-			print(f"  - {fid}: {status}, manual, skipped")
+		if not isinstance(item, dict):
+			r.ok(False, "recheck", f"finding entry is not a mapping: {item!r}")
 			continue
-		if DESTRUCTIVE_CMD.search(str(cmd)):
-			# Monotonic safety guard (harness design): a refusal here cannot be
-			# re-allowed by later stages, and the command is never executed.
-			r.ok(False, "recheck/safety",
-				f"{fid}: verify_cmd matches a destructive pattern, refusing to execute it: {str(cmd)[:80]!r}")
-			continue
-		before = _tree_stamp(r.root)
-		try:
-			proc = _run_verify_cmd(cmd, cwd=r.root)
-		except subprocess.TimeoutExpired:
-			r.ok(False, "recheck", f"{fid}: verify_cmd exceeded 120s")
-			continue
-		changed = _changed_paths(before, _tree_stamp(r.root))
-		if changed:
-			# Defence in depth behind the argument grammar: a verify step is read-only,
-			# so any write it causes makes its verdict untrustworthy.
-			r.ok(False, "recheck/safety",
-				f"{fid}: verify_cmd changed the tree, verdict discarded: {changed[:5]}")
-			continue
-		if proc is None:
-			# Allowlist refusal (F20-1): parsed shapes only, nothing executed.
-			r.ok(False, "recheck/safety",
-				f"{fid}: verify_cmd is outside the recheck allowlist, refusing to execute it: {str(cmd)[:80]!r}")
-			continue
-		exit0 = proc.returncode == 0
-		met = expect_ok(proc.stdout, item.get("expect"))
-		if met is None and "|" in cmd:
-			unscored.append(fid)
-		if met is False and exit0:
-			verdict = "present"
-		elif met is True and not exit0:
-			verdict = "absent"
-		elif met is None:
-			verdict = "present" if exit0 else "absent"
-		else:
-			verdict = "contradictory"
-		print(f"  - {fid}: {status}, exit={proc.returncode}, verdict={verdict}"
-			f"{'' if met is None else ', expect ' + ('met' if met else 'not met')}")
-		if status == "fixed" and verdict == "present":
-			regressions.append(fid)
-		if verdict == "contradictory":
-			r.warn(False, "findings/status",
-				f"{fid}: verify_cmd and expect disagree (exit {proc.returncode}, "
-				"expect met). The command does not obey 1.5.2; status is unverifiable.")
+		_recheck_one(r, item, regressions, unscored)
 	if unscored:
 		r.warn(False, "finding/expect",
 			f"verify_cmd pipes into an unscored command for {unscored}; exit code is "

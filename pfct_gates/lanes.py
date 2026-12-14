@@ -6,7 +6,7 @@ from __future__ import annotations
 import os
 import re
 
-from pfct_gates.core import EM_DASH, FINDINGS_HEADER, P, TECHNIQUE_SECTIONS, WEAK, load_yaml, substance, text
+from pfct_gates.core import EM_DASH, FINDINGS_HEADER, P, TECHNIQUE_SECTIONS, WEAK, load_map, substance, text
 from pfct_gates.phases import lane_files
 
 
@@ -206,7 +206,7 @@ def check_lanes(r):
 	r.ok(bool(files), "lane", "no lane files found under docs/pfct")
 	for n, path in files:
 		check_lane(r, n, path)
-	lanes_doc = load_yaml(r, P(r.root, "03-lanes.yaml"), "lanes") or {}
+	lanes_doc = load_map(r, P(r.root, "03-lanes.yaml"), "lanes") or {}
 	if isinstance(lanes_doc, dict) and lanes_doc:
 		assigned = set()
 		for key in lanes_doc.get("domain") or {}:

@@ -7,7 +7,7 @@ import os
 import re
 from urllib.parse import urlparse
 
-from pfct_gates.core import P, SEARCH_LANES, SOURCE_CEILINGS, load_yaml, text
+from pfct_gates.core import P, SEARCH_LANES, SOURCE_CEILINGS, load_map, text
 from pfct_gates.lanes import AXES
 from pfct_gates.research import SYNTHESIS_HEADINGS
 
@@ -21,7 +21,7 @@ def matrix_section(body):
 
 
 def check_intake(r):  # noqa: C901, PLR0915
-	d = load_yaml(r, P(r.root, "intake.yaml"), "intake")
+	d = load_map(r, P(r.root, "intake.yaml"), "intake")
 	if not d:
 		return
 	need = {"schema_version", "completed_at", "stack", "constraints", "credentials",
@@ -112,7 +112,7 @@ def check_intake(r):  # noqa: C901, PLR0915
 			f"selected list {sorted(selected_list)} != flagged {sorted(flagged)}")
 		k = 5
 		if os.path.isfile(P(r.root, "config", "quality.yaml")):
-			cfg = load_yaml(r, P(r.root, "config", "quality.yaml"), "intake") or {}
+			cfg = load_map(r, P(r.root, "config", "quality.yaml"), "intake") or {}
 			k = cfg.get("competitor_count") or 5
 		admissible = [c for c in cands
 			if (c.get("axes") or {}).get("user_overlap", 0) >= 2
@@ -131,7 +131,7 @@ def check_intake(r):  # noqa: C901, PLR0915
 	src_index = {}
 	spath = os.path.join(r.root, "docs", "research", "sources.yaml")
 	if os.path.isfile(spath):
-		sd = load_yaml(r, spath, "intake") or {}
+		sd = load_map(r, spath, "intake") or {}
 		for s in sd.get("sources") or []:
 			src_index[s.get("id")] = s
 	kinds = set()

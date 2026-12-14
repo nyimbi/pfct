@@ -127,6 +127,23 @@ def load_yaml(report, path, ref):
 		return None
 
 
+def load_map(report, path, ref):
+	"""load_yaml for callers that treat the top level as a mapping.
+
+	A scalar or list at the top level records one failure and yields {}
+	instead of crashing the whole gate run with AttributeError/TypeError:
+	one malformed artifact must not take every other gate down with it.
+	"""
+	data = load_yaml(report, path, ref)
+	if data is None:
+		return {}
+	if not isinstance(data, dict):
+		report.ok(False, ref,
+			f"{os.path.relpath(path, report.root)} must be a mapping at top level, got {type(data).__name__}")
+		return {}
+	return data
+
+
 def is_int(value):
 	return isinstance(value, int) and not isinstance(value, bool)
 

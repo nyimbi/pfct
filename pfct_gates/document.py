@@ -15,7 +15,7 @@ from __future__ import annotations
 import os
 import re
 
-from pfct_gates.core import P, load_yaml, require_yaml, text
+from pfct_gates.core import P, require_yaml, text, load_map
 
 DIMENSIONS = (
 	"completeness",
@@ -243,7 +243,7 @@ def check_document(r):
 	census = census or []
 	r.ok(bool(census), "document", "Document census in aim.md lists no DOC- ids")
 
-	data = load_yaml(r, eval_path, "document") if os.path.isfile(eval_path) else None
+	data = load_map(r, eval_path, "document") if os.path.isfile(eval_path) else None
 	docs = data.get("documents") if isinstance(data, dict) else None
 	r.ok(isinstance(docs, list) and bool(docs), "document",
 		"document-evaluations.yaml missing or empty; record one evaluation per censused document (prompts/document.md)")

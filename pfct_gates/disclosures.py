@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 import re
 
-from pfct_gates.core import P, load_yaml, text
+from pfct_gates.core import P, text, load_map
 
 
 def check_disclosures(r):
@@ -14,7 +14,7 @@ def check_disclosures(r):
 	if not (os.path.isfile(path) and os.path.isfile(fpath)):
 		return
 	body = text(path)
-	fd = load_yaml(r, fpath, "disclosures") or {}
+	fd = load_map(r, fpath, "disclosures") or {}
 	status = {x.get("id"): x.get("status") for x in fd.get("findings") or []}
 	for block in re.split(r"^## ", body, flags=re.M)[1:]:
 		m = re.match(r"(F\d+-\d+)", block.strip())

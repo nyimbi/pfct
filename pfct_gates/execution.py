@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 import re
 
-from pfct_gates.core import P, declared_files, git_run, is_int, load_yaml, text
+from pfct_gates.core import P, declared_files, git_run, is_int, load_map, text
 from pfct_gates.secrets import SECRET_ALLOW, SECRET_PATTERNS
 
 
@@ -26,21 +26,21 @@ def check_execution(r):  # noqa: C901, PLR0915
 	if not r.ok(os.path.isfile(tpath), "execution",
 			"missing docs/plans/pfct/execution/todo.yaml"):
 		return
-	d = load_yaml(r, tpath, "execution") or {}
+	d = load_map(r, tpath, "execution") or {}
 	need = {"schema_version", "run_id", "branch", "items"}
 	missing = need - set(d)
 	r.ok(not missing, "execution", f"todo.yaml missing {sorted(missing)}")
 	r.ok(str(d.get("branch") or "").startswith("pfct/"), "execution",
 		f"branch {d.get('branch')!r} is not pfct/<run-id>")
 
-	plan = load_yaml(r, os.path.join(base, "plan.yaml"), "execution") or {}
+	plan = load_map(r, os.path.join(base, "plan.yaml"), "execution") or {}
 	pitems = plan.get("items") or []
 	plan_ids = {i.get("id") for i in pitems}
 	todo = {i.get("id"): i for i in d.get("items") or []}
 	r.ok(set(todo) == plan_ids, "execution",
 		f"todo ids {sorted(set(todo) - plan_ids)} unknown; missing {sorted(plan_ids - set(todo))}")
 
-	find = load_yaml(r, P(r.root, "findings.yaml"), "execution") or {}
+	find = load_map(r, P(r.root, "findings.yaml"), "execution") or {}
 	fstatus = {x.get("id"): x.get("status") for x in find.get("findings") or []}
 
 	pending_items = [k for k, v in todo.items() if v.get("status") in ("pending", "in_progress")]

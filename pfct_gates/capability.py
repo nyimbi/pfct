@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 import re
 
-from pfct_gates.core import P, is_int, load_yaml
+from pfct_gates.core import P, is_int, load_map
 from pfct_gates.phases import lane_files
 
 
@@ -112,8 +112,8 @@ def check_lane_join(r, tax_keys):
 # ratchet: complexity debt, to be split into per-section helpers (see pfct_gates/DEBT.md)
 def check_capability(r):  # noqa: C901, PLR0915
 	ref = "capability"
-	tax = load_yaml(r, P(r.root, "capability-taxonomy.yaml"), ref) or {}
-	model = load_yaml(r, P(r.root, "capability-model.yaml"), ref) or {}
+	tax = load_map(r, P(r.root, "capability-taxonomy.yaml"), ref) or {}
+	model = load_map(r, P(r.root, "capability-model.yaml"), ref) or {}
 	if not isinstance(tax, dict):
 		tax = {}
 	if not isinstance(model, dict):
@@ -123,7 +123,7 @@ def check_capability(r):  # noqa: C901, PLR0915
 	src_index = {}
 	spath = os.path.join(r.root, "docs", "research", "sources.yaml")
 	if os.path.isfile(spath):
-		sd = load_yaml(r, spath, ref) or {}
+		sd = load_map(r, spath, ref) or {}
 		if not isinstance(sd, dict):
 			sd = {}
 		for s in sd.get("sources") or []:
@@ -134,7 +134,7 @@ def check_capability(r):  # noqa: C901, PLR0915
 	selected_ids = set()
 	ipath = P(r.root, "intake.yaml")
 	if os.path.isfile(ipath):
-		iv = load_yaml(r, ipath, ref) or {}
+		iv = load_map(r, ipath, ref) or {}
 		if not isinstance(iv, dict):
 			iv = {}
 		block = iv.get("competitors") or {}
@@ -179,14 +179,14 @@ def check_capability(r):  # noqa: C901, PLR0915
 	plan_caps = set()
 	plan_path = os.path.join(r.root, "docs", "plans", "pfct", "plan.yaml")
 	if os.path.isfile(plan_path):
-		pd = load_yaml(r, plan_path, ref) or {}
+		pd = load_map(r, plan_path, ref) or {}
 		if not isinstance(pd, dict):
 			pd = {}
 		for it in pd.get("items") or []:
 			if isinstance(it, dict):
 				plan_caps.update(it.get("capabilities") or [])
 	fix_texts = []
-	fd = load_yaml(r, P(r.root, "findings.yaml"), ref) or {}
+	fd = load_map(r, P(r.root, "findings.yaml"), ref) or {}
 	if not isinstance(fd, dict):
 		fd = {}
 	for f in fd.get("findings") or []:
@@ -368,7 +368,7 @@ def check_capability(r):  # noqa: C901, PLR0915
 			f"{dm}: no table_stakes capability recorded; check the obvious requirements were not skipped")
 	lpath = P(r.root, "03-lanes.yaml")
 	if os.path.isfile(lpath):
-		lp = load_yaml(r, lpath, ref) or {}
+		lp = load_map(r, lpath, ref) or {}
 		if isinstance(lp, dict):
 			declared = set()
 			for row in (lp.get("domain") or {}).values():

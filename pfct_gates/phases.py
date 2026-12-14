@@ -6,7 +6,7 @@ import glob
 import os
 import re
 
-from pfct_gates.core import DB_OBJECT, FINDING_AXES, FIX_PATH, P, STATUSES, is_int, load_yaml, require_yaml, substance, text
+from pfct_gates.core import DB_OBJECT, FINDING_AXES, FIX_PATH, P, STATUSES, is_int, load_map, require_yaml, substance, text
 
 
 CC_LANES = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
@@ -17,7 +17,7 @@ def phase0(r):  # noqa: C901, PLR0915
 	md = P(r.root, "00-inventory.md")
 	r.ok(os.path.isfile(md), "phase-0", "missing 00-inventory.md")
 	r.ok(os.path.isfile(P(r.root, "_templates", "lane.md")), "phase-0", "missing _templates/lane.md")
-	d = load_yaml(r, P(r.root, "00-inventory.yaml"), "phase-0")
+	d = load_map(r, P(r.root, "00-inventory.yaml"), "phase-0")
 	if not d:
 		return
 	api = d.get("api") or {}
@@ -87,7 +87,7 @@ def phase0(r):  # noqa: C901, PLR0915
 		if ok_ui:
 			r.ok(sum(ui_domains.values()) == ui["total"], "phase-0",
 				f"ui domain units sum {sum(ui_domains.values())} != ui.total {ui['total']}")
-	users = load_yaml(r, P(r.root, "00-users.yaml"), "phase-0")
+	users = load_map(r, P(r.root, "00-users.yaml"), "phase-0")
 	if users:
 		if not isinstance(users, dict):
 			users = {}
@@ -145,7 +145,7 @@ def phase0(r):  # noqa: C901, PLR0915
 
 
 def phase1(r):
-	d = load_yaml(r, P(r.root, "01-controls.yaml"), "phase-1")
+	d = load_map(r, P(r.root, "01-controls.yaml"), "phase-1")
 	r.ok(os.path.isfile(P(r.root, "01-controls.md")), "phase-1", "missing 01-controls.md")
 	if d:
 		domains = d.get("domains") or {}
@@ -171,7 +171,7 @@ def phase2(r):
 			"no evidence session and 02-prod-evidence.md does not record a degradation")
 		return
 	for path in sessions:
-		s = load_yaml(r, path, "phase-2")
+		s = load_map(r, path, "phase-2")
 		if not s:
 			continue
 		r.ok(s.get("read_only") is True, "phase-2", f"{os.path.basename(path)} read_only is not true")
@@ -184,7 +184,7 @@ def phase2(r):
 def phase3(r):
 	md = P(r.root, "03-lanes.md")
 	r.ok(os.path.isfile(md), "phase-3", "missing 03-lanes.md")
-	d = load_yaml(r, P(r.root, "03-lanes.yaml"), "phase-3")
+	d = load_map(r, P(r.root, "03-lanes.yaml"), "phase-3")
 	if d:
 		r.ok(len(d.get("cross_cutting") or []) == 10, "phase-3", "cross_cutting must list 10 lanes")
 		domains = d.get("domain") or {}
@@ -209,7 +209,7 @@ def phase3(r):
 			r.ok(nums == list(range(20, 20 + len(nums))), "phase-3",
 				f"domain lane numbers are not contiguous from 20: {nums}")
 	if d:
-		inv = load_yaml(r, P(r.root, "00-inventory.yaml"), "phase-3") or {}
+		inv = load_map(r, P(r.root, "00-inventory.yaml"), "phase-3") or {}
 		if isinstance(inv, dict) and inv:
 			inv_domains = set()
 			for sect in ("api", "ui"):
@@ -243,7 +243,7 @@ def phase4(r):
 
 
 def phase5(r):
-	d = load_yaml(r, P(r.root, "03-lanes.yaml"), "phase-5")
+	d = load_map(r, P(r.root, "03-lanes.yaml"), "phase-5")
 	if not d:
 		return
 	for key in sorted(d.get("domain") or {}):
@@ -254,8 +254,8 @@ def phase5(r):
 def phase6(r):
 	for name in ("90-architecture.md", "91-workstreams.md"):
 		r.ok(os.path.isfile(P(r.root, name)), "phase-6", f"missing {name}")
-	services = load_yaml(r, P(r.root, "90-services.yaml"), "phase-6")
-	dedup = load_yaml(r, P(r.root, "90-dedup.yaml"), "phase-6")
+	services = load_map(r, P(r.root, "90-services.yaml"), "phase-6")
+	dedup = load_map(r, P(r.root, "90-dedup.yaml"), "phase-6")
 	if services:
 		items = services.get("services") or []
 		ids = [s.get("id") for s in items]
@@ -293,12 +293,15 @@ def phase7(r):
 	)
 	for name in required:
 		r.ok(os.path.isfile(P(r.root, name)), "phase-7", f"missing {name}")
-	findings = load_yaml(r, P(r.root, "findings.yaml"), "phase-7")
+	findings = load_map(r, P(r.root, "findings.yaml"), "phase-7")
 	manual_body = text(P(r.root, "manual-checks.md"))
 	if findings:
 		items = findings.get("findings")
 		r.ok(isinstance(items, list), "phase-7", "findings.yaml must contain a findings list")
 		for item in items or []:
+			if not isinstance(item, dict):
+				r.ok(False, "phase-7", f"finding entry is not a mapping: {item!r}")
+				continue
 			fid = item.get("id", "<no id>")
 			missing = {"id", "severity", "verify_cmd", "status"} - set(item)
 			r.ok(not missing, "phase-7", f"finding {fid} missing {sorted(missing)}")
@@ -332,7 +335,7 @@ def phase7(r):
 			fix = item.get("required_fix") or ""
 			r.ok(bool(FIX_PATH.search(fix) or DB_OBJECT.search(fix)), "finding/fix",
 				f"finding {fid} required_fix names no file path or database object")
-	report = load_yaml(r, P(r.root, "99-completion-report.yaml"), "phase-7")
+	report = load_map(r, P(r.root, "99-completion-report.yaml"), "phase-7")
 	if report:
 		r.ok(report.get("result") in ("complete", "complete_with_degradation"), "phase-7",
 			f"result {report.get('result')!r} is not complete or complete_with_degradation")

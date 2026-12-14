@@ -6,7 +6,7 @@ import glob
 import os
 import re
 
-from pfct_gates.core import load_yaml, text
+from pfct_gates.core import load_map, text
 
 
 # (glob relative to repo root, label). A markdown artifact must state its content under headings,
@@ -62,7 +62,7 @@ def _legacy_topics(r):
 	path = os.path.join(r.root, "docs", "pfct", "research-scope.yaml")
 	if not os.path.isfile(path):
 		return set()
-	scope = load_yaml(r, path, "length") or {}
+	scope = load_map(r, path, "length")
 	return {str(x.get("topic")) for x in scope.get("legacy") or [] if isinstance(x, dict)}
 
 
@@ -101,7 +101,7 @@ def check_lengths(r):
 	# md/ folder with them but are quote files, so they are not held to the page rule.
 	sources_path = os.path.join(r.root, "docs", "research", "sources.yaml")
 	if os.path.isfile(sources_path):
-		for src in (load_yaml(r, sources_path, "length") or {}).get("sources") or []:
+		for src in load_map(r, sources_path, "length").get("sources") or []:
 			md = str(src.get("markdown") or "")
 			if md and os.path.isfile(os.path.join(r.root, md)):
 				_check_file(r, os.path.join(r.root, md), "stored page", page=True)

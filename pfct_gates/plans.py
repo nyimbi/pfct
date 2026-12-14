@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 import re
 
-from pfct_gates.core import EFFORTS, P, dirty_fingerprint, has_cycle, load_yaml, strip_fences, substance, text
+from pfct_gates.core import EFFORTS, P, dirty_fingerprint, has_cycle, load_map, strip_fences, substance, text
 
 
 ITEM_SECTIONS = (
@@ -42,7 +42,7 @@ def check_plans(r):  # noqa: C901, PLR0915
 	ppath = os.path.join(base, "plan.yaml")
 	if not os.path.isfile(ppath):
 		return
-	d = load_yaml(r, ppath, "plans")
+	d = load_map(r, ppath, "plans")
 	if not d:
 		return
 	items = d.get("items")
@@ -50,15 +50,15 @@ def check_plans(r):  # noqa: C901, PLR0915
 			"plan.yaml must contain a non-empty items list"):
 		return
 
-	fd = load_yaml(r, P(r.root, "findings.yaml"), "plans") or {}
+	fd = load_map(r, P(r.root, "findings.yaml"), "plans") or {}
 	findings = fd.get("findings") or []
 	fids = {x.get("id") for x in findings}
-	td = load_yaml(r, P(r.root, "capability-taxonomy.yaml"), "plans") or {}
+	td = load_map(r, P(r.root, "capability-taxonomy.yaml"), "plans") or {}
 	ckeys = {k.get("key") for k in td.get("keys") or []}
 	src_ids = set()
 	spath = os.path.join(r.root, "docs", "research", "sources.yaml")
 	if os.path.isfile(spath):
-		sd = load_yaml(r, spath, "plans") or {}
+		sd = load_map(r, spath, "plans") or {}
 		if isinstance(sd, dict):
 			src_ids = {s.get("id") for s in sd.get("sources") or [] if isinstance(s, dict)}
 
@@ -152,7 +152,7 @@ def check_plans(r):  # noqa: C901, PLR0915
 		tpath = os.path.join(base, "execution", "todo.yaml")
 		started = False
 		if os.path.isfile(tpath):
-			td = load_yaml(r, tpath, "plans") or {}
+			td = load_map(r, tpath, "plans") or {}
 			started = any(i.get("status") in ("done", "in_progress")
 				for i in td.get("items") or [])
 		if not started:
@@ -160,7 +160,7 @@ def check_plans(r):  # noqa: C901, PLR0915
 			ipath = P(r.root, "intake.yaml")
 			baseline = None
 			if os.path.isfile(ipath):
-				iv = load_yaml(r, ipath, "plans") or {}
+				iv = load_map(r, ipath, "plans") or {}
 				baseline = iv.get("git_baseline")
 			if baseline:
 				recorded = set(iv.get("git_dirty") or [])

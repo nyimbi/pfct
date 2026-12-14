@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 import re
 
-from pfct_gates.core import P, load_yaml, text
+from pfct_gates.core import P, load_map, text
 from pfct_gates.phases import lane_files
 
 
@@ -29,7 +29,7 @@ QC_VERDICTS = {"pass", "fail", "unproven"}
 def check_quality(r):  # noqa: C901, PLR0915
 	cfg = {}
 	if os.path.isfile(P(r.root, "config", "quality.yaml")):
-		cfg = load_yaml(r, P(r.root, "config", "quality.yaml"), "quality") or {}
+		cfg = load_map(r, P(r.root, "config", "quality.yaml"), "quality") or {}
 	competitors = []
 	comp_ids = set()
 	for c in list(cfg.get("competitors") or []):
@@ -38,7 +38,7 @@ def check_quality(r):  # noqa: C901, PLR0915
 		comp_ids.add(c.get("id"))
 		competitors.append(c)
 	if os.path.isfile(P(r.root, "intake.yaml")):
-		iv = load_yaml(r, P(r.root, "intake.yaml"), "quality") or {}
+		iv = load_map(r, P(r.root, "intake.yaml"), "quality") or {}
 		for c in ((iv.get("competitors") or {}).get("candidates") or []):
 			if not c.get("selected") or c.get("id") in comp_ids:
 				continue
@@ -47,7 +47,7 @@ def check_quality(r):  # noqa: C901, PLR0915
 
 	rows = []
 	if os.path.isfile(P(r.root, "benchmarks.yaml")):
-		b = load_yaml(r, P(r.root, "benchmarks.yaml"), "quality") or {}
+		b = load_map(r, P(r.root, "benchmarks.yaml"), "quality") or {}
 		rows = b.get("benchmarks") or []
 	by_id = {}
 	for row in rows:
@@ -70,7 +70,7 @@ def check_quality(r):  # noqa: C901, PLR0915
 
 	q = {}
 	if os.path.isfile(P(r.root, "quality.yaml")):
-		q = load_yaml(r, P(r.root, "quality.yaml"), "quality") or {}
+		q = load_map(r, P(r.root, "quality.yaml"), "quality") or {}
 	caps = q.get("capabilities") or []
 	if caps:
 		r.ok(bool(q.get("axis")), "quality", "quality.yaml has no axis")

@@ -16,7 +16,7 @@ from __future__ import annotations
 import os
 import subprocess
 
-from pfct_gates.core import P, load_yaml, require_yaml
+from pfct_gates.core import P, require_yaml, load_map
 from pfct_gates.probe import check_probe
 
 JOB_FIELDS = ("id", "who", "job", "trigger", "done", "edge")
@@ -104,7 +104,7 @@ def _review(r, jobs, ui, landing):
 		last = _git(r.root, "log", "-1", "--format=%H", "--", f"docs/pfct/{name}").stdout.strip()
 		r.ok(bool(last) and _product_changed_since(r.root, last) is False, "score",
 			f"docs/pfct/{name} predates the latest product change; refresh {what} from the finished product, then review")
-	review = load_yaml(r, path, "score") or {}
+	review = load_map(r, path, "score") or {}
 	_rounds_only_appended(r, path)
 	foundation = review.get("foundation")
 	if _judged(r, foundation, "foundation review of target.yaml"):
@@ -148,7 +148,7 @@ def check_score(r):
 	path = P(r.root, "target.yaml")
 	if not r.ok(os.path.isfile(path), "score", "docs/pfct/target.yaml is missing"):
 		return
-	target = load_yaml(r, path, "score")
+	target = load_map(r, path, "score")
 	jobs = _jobs(r, target, results)
 	if not r.ok(bool(jobs), "score", "target.yaml lists no valid jobs"):
 		return

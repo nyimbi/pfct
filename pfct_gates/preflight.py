@@ -2,7 +2,7 @@
 
 import os
 
-from pfct_gates.core import Report, load_yaml
+from pfct_gates.core import Report, load_map
 
 KIT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATES = os.path.join(KIT, "scaffold", "docs", "pfct", "_templates")
@@ -18,7 +18,7 @@ def required_artifacts(r):
 	]
 	scope_path = os.path.join(r.root, "docs", "pfct", "research-scope.yaml")
 	if os.path.isfile(scope_path):
-		scope = load_yaml(r, scope_path, "preflight") or {}
+		scope = load_map(r, scope_path, "preflight") or {}
 		for topic in scope.get("topics") or []:
 			items.append((f"docs/research/{topic}/README.md", os.path.join(TEMPLATES, "landscape-note.md")))
 			items.append((f"docs/research/{topic}/SYNTHESIS.md", os.path.join(TEMPLATES, "synthesis.md")))
