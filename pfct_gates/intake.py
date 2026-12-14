@@ -60,9 +60,17 @@ def check_intake(r):  # noqa: C901, PLR0915
 		r.ok(bool(re.match(r"^(pass|remote_env|env|kit|repo|platform|local|ci):", source)),
 			"intake", f"credentials source {source!r} names no rung")
 	else:
-		debt = text(P(r.root, "coverage-debt.md")).lower()
-		r.ok("degrad" in debt or "standard" in debt, "intake",
-			f"credentials {status} but coverage-debt.md records no degradation")
+		# A real entry row is required, not the scaffold boilerplate: the
+		# seeded coverage-debt.md comment itself contains 'degradable' and
+		# 'degradation', so a substring check passes on an untouched template
+		# and licenses exactly the wait-for-the-operator stall this prevents.
+		debt_body = re.sub(r"<!--.*?-->", "", text(P(r.root, "coverage-debt.md")), flags=re.S)
+		rows = [ln for ln in debt_body.splitlines()
+			if ln.strip().startswith("|") and "---" not in ln and "Lane" not in ln]
+		r.ok(any(re.search(r"credential", ln, re.I) and re.search(r"standard|degrad", ln, re.I)
+			for ln in rows), "intake",
+			f"credentials {status} but coverage-debt.md has no entry row recording the credential "
+			"degradation (standard coverage, owed access); record it and continue — never wait for the operator")
 		if status == "refused":
 			r.ok(bool(cred.get("reason")), "intake", "credentials refused without a reason")
 	attempts = cred.get("attempts") or []

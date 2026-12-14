@@ -257,6 +257,8 @@ Phase 10 may create objects only under a `pfct-<run-id>` prefix, and only to exe
 
 Stop at the first rung that yields a working, read-only connection. Record every rung attempted in `credentials.attempts`, in order, with its status. A later rung may not be used silently: if rung 1 was locked, `attempts` says so before rung 2.
 
+**The ladder ending is a degradation, not a request.** Exhausting the ladder ends in `status: absent` (or `refused` when a rung was locked/refused), a coverage-debt entry row naming the credential gap and the owed access, and `standard` coverage for everything downstream — recorded and continued from **in the same turn**. Never end a turn awaiting credentials, a deployed URL, IdP/test-user settings, or any other operator input: the run proceeds degraded, the gap is planned as harness/access work in step 4, and `REQUESTS.md` reports the decision afterwards. An intake that records absence without the coverage-debt row fails the `intake` gate; a session that idles for input has failed the brief regardless of gate state.
+
 ### 3.10 Leaks
 
 If `pass`, a `.env` file, or a compose file reveals a credential that is also committed to the repository, that is a finding, not a convenience. Record it in `disclosures.md` with the file and line, and do not use the leaked copy unless it is the only working credential.

@@ -2,6 +2,8 @@ import os
 import tempfile
 import unittest
 
+import yaml
+
 from pfct_gates.cli import GATES as _GATES  # noqa: F401  (registry import smoke)
 from pfct_gates.core import Report
 from pfct_gates.capability import check_capability
@@ -85,6 +87,39 @@ class MalformedArtifactHardeningTest(unittest.TestCase):
 		           check_execution, check_capability, check_reviews, check_lengths):
 			report = Report(self.root)
 			fn(report)  # must not raise
+
+	def _intake_missing_credentials(self, debt_text):
+		self.write("docs/pfct/intake.yaml", yaml.safe_dump({
+			"schema_version": 1, "completed_at": "2026-12-14T00:00:00Z",
+			"stack": {"id": "x", "confidence": "measured", "evidence": "e" * 25},
+			"constraints": {"source": "inferred"},
+			"credentials": {"status": "absent", "source": "", "attempts": []},
+			"market": {}, "competitors": {}, "core_jobs": [], "thresholds": {},
+			"unknowns": [], "prior_research": {"searched_paths": ["docs/research"], "topics": []},
+		}))
+		self.write("docs/pfct/coverage-debt.md", debt_text)
+
+	def test_scaffold_boilerplate_does_not_satisfy_degradation_check(self):
+		# Regression: the seeded coverage-debt.md comment contains 'degradable'
+		# and 'degradation'; a substring gate passed on the untouched template,
+		# letting a run record absent credentials and then idle awaiting the
+		# operator instead of degrading and continuing.
+		boilerplate = ("# Coverage debt\n\n| Lane | Domains | Coverage | Reason | Owed |\n"
+			"|---|---|---|---|---|\n\n<!--\n- a degradable precondition failure at intake\n"
+			"- production evidence unavailable (Phase 2 degradation; VERIFY.md)\n-->\n")
+		self._intake_missing_credentials(boilerplate)
+		report = Report(self.root)
+		check_intake(report)
+		self.assertTrue(any("no entry row" in f for f in report.failures), report.failures)
+
+	def test_real_degradation_entry_row_satisfies_check(self):
+		debt = ("# Coverage debt\n\n| Lane | Domains | Coverage | Reason | Owed |\n"
+			"|---|---|---|---|---|\n"
+			"| 02 | platform | standard | no production credential at any rung | read-only DB credential |\n")
+		self._intake_missing_credentials(debt)
+		report = Report(self.root)
+		check_intake(report)
+		self.assertFalse(any("no entry row" in f for f in report.failures), report.failures)
 
 
 if __name__ == "__main__":
