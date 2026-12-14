@@ -200,6 +200,8 @@ llocal-ci                        # the kit's ci.toml gates (tests/research/secre
 
 The installer is idempotent, `--dry-run` prints every action, and it refuses to overwrite a non-symlink file at a link target (`--force` relinks symlinks pointing elsewhere). `scripts/install.sh --help` lists the flags.
 
+Bad artifacts are prevented at write time, not just caught at phase gates: `bootstrap` also installs the JSON Schemas for every artifact shape (`docs/pfct/schemas/*.schema.json`, generated from the single contract in `pfct_gates/schemas.py`), a `.vscode/settings.json` associating them with the artifact files so editors flag shape errors as you write, and a `.githooks/pre-commit` hook running the fast gates on staged artifact changes (`PFCT_SKIP_HOOK=1` bypasses for a recorded waiver). On demand, `pfct-check validate --root . [--file PATH]` checks artifact shapes in milliseconds; the same contracts back the hardening fuzz tests in `tests/test_hardening.py` and `tests/test_schemas.py`.
+
 | Requirement | Needed for | Absent means |
 |---|---|---|
 | Python >= 3.10 + PyYAML | gates (`pip install -e .` via the installer provides both the dependency and the `pfct-check` command) | nothing runs; the checker exits with the install instruction |

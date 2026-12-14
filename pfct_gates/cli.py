@@ -14,7 +14,8 @@ import sys
 from pfct_gates.bootstrap import cmd_bootstrap
 from pfct_gates.preflight import cmd_preflight
 from pfct_gates.capability import check_capability
-from pfct_gates.core import P, Report, dirty_fingerprint
+from pfct_gates.core import P, Report, dirty_fingerprint, load_yaml
+from pfct_gates.schemas import SPECS, spec_for_path, validate_shape
 from pfct_gates.disclosures import check_disclosures
 from pfct_gates.document import check_document
 from pfct_gates.execution import check_execution
@@ -52,7 +53,13 @@ GATES = (
 	("disclosures", check_disclosures),
 	("document", check_document),
 )
-COMMANDS = tuple(name for name, _ in GATES) + ("bootstrap", "fingerprint", "preflight", "probe", "score", "all")
+COMMANDS = tuple(name for name, _ in GATES) + ("bootstrap", "fingerprint", "preflight", "probe", "score", "validate", "all")
+
+VALIDATE_DEFAULTS = (
+	"docs/pfct/findings.yaml", "docs/pfct/invariants.yaml", "docs/pfct/target.yaml",
+	"docs/pfct/intake.yaml", "docs/pfct/capability-model.yaml", "docs/pfct/reviews.yaml",
+	"docs/pfct/document-evaluations.yaml", "docs/research/sources.yaml", "docs/research/findings.yaml",
+)
 
 
 def _run_intake_prelude(root, force):
@@ -105,6 +112,8 @@ def _main(argv=None):
 		epilog=("intake and all seed a missing scaffold into --root before checking "
 			"(bootstrap): scaffold copy, intake.yaml baseline, git.yaml ledger run."))
 	parser.add_argument("command", choices=COMMANDS)
+	parser.add_argument("--file", action="append", dest="files", metavar="PATH",
+		help="artifact file for the validate command; repeatable (default: the standard artifact set under --root)")
 	parser.add_argument("--root", default=os.getcwd(), help="target repository root")
 	parser.add_argument("--strict", action="store_true", help="treat advisories as failures")
 	parser.add_argument("--json", action="store_true", dest="json_output",
@@ -130,6 +139,17 @@ def _main(argv=None):
 		return 0
 
 	report = Report(root, strict=bool(args.strict))
+	if args.command == "validate":
+		targets = args.files or [os.path.join(root, rel) for rel in VALIDATE_DEFAULTS
+			if os.path.isfile(os.path.join(root, rel))]
+		for path in targets:
+			spec = spec_for_path(path)
+			if spec is None:
+				report.ok(False, "validate", f"{path}: no shape spec for this filename; known: {', '.join(sorted(SPECS))}")
+				continue
+			validate_shape(report, spec, load_yaml(report, os.path.abspath(path), "validate"),
+				os.path.relpath(os.path.abspath(path), root))
+		return _print_report(report, args.strict)
 	if args.command in ("probe", "score"):
 		# Not in `all`: both execute the target repository's own commands.
 		(check_probe if args.command == "probe" else check_score)(report)

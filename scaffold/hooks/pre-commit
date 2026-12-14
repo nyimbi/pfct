@@ -1,0 +1,22 @@
+#!/bin/sh
+# PFCT fast gates on staged artifact changes (installed by bootstrap).
+# Bypass for a deliberate waiver commit: PFCT_SKIP_HOOK=1 git commit ...
+[ -n "${PFCT_SKIP_HOOK:-}" ] && exit 0
+staged=$(git diff --cached --name-only -- docs/pfct docs/research | head -1)
+[ -z "$staged" ] && exit 0
+if command -v pfct-check >/dev/null 2>&1; then
+	CHECK="pfct-check"
+elif [ -n "${PFCT_KIT:-}" ] && [ -f "$PFCT_KIT/bin/pfct_check.py" ]; then
+	CHECK="python3 $PFCT_KIT/bin/pfct_check.py"
+else
+	echo "pre-commit: pfct-check not found (pip install the kit or set PFCT_KIT); skipping PFCT gates" >&2
+	exit 0
+fi
+for gate in verify document research lengths; do
+	# word-splitting of $CHECK is intentional (two-word command form)
+	# shellcheck disable=SC2086
+	$CHECK --root . "$gate" >/dev/null 2>&1 || {
+		echo "pre-commit: pfct-check $gate failed on staged artifacts; fix, or PFCT_SKIP_HOOK=1 git commit" >&2
+		exit 1
+	}
+done

@@ -72,6 +72,24 @@ def cmd_bootstrap(root, force):  # noqa: C901, PLR0915
 	os.makedirs(os.path.join(root, "docs"), exist_ok=True)
 	copy_missing(os.path.join(kit, "scaffold", "docs"), os.path.join(root, "docs"))
 
+	# Shape contracts + editor association + pre-commit hook (prevention at
+	# write time, not just gate time). All copy_missing: never overwrites.
+	schema_dst = P(root, "schemas")
+	os.makedirs(schema_dst, exist_ok=True)
+	for schema_file in sorted(os.listdir(os.path.join(kit, "schemas"))):
+		if schema_file.endswith(".schema.json"):
+			out = os.path.join(schema_dst, schema_file)
+			if not os.path.exists(out):
+				shutil.copy2(os.path.join(kit, "schemas", schema_file), out)
+	copy_missing(os.path.join(kit, "scaffold", "vscode"), os.path.join(root, ".vscode"))
+	copy_missing(os.path.join(kit, "scaffold", "hooks"), os.path.join(root, ".githooks"))
+	hook = os.path.join(root, ".githooks", "pre-commit")
+	if os.path.isfile(hook):
+		os.chmod(hook, 0o755)
+		if not git_run(root, "config", "--get", "core.hooksPath").stdout.strip():
+			git_run(root, "config", "core.hooksPath", ".githooks")
+			notes.append("pre-commit hook installed (.githooks/pfct fast gates; PFCT_SKIP_HOOK=1 bypasses)")
+
 	for marker in ("_incomplete",):
 		path = P(root, marker)
 		if os.path.isfile(path):

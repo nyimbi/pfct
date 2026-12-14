@@ -70,6 +70,9 @@ from pfct_gates.reviews import (
 from pfct_gates.secrets import (
 	SECRET_ALLOW, SECRET_PATTERNS, check_secrets,
 )
+from pfct_gates.schemas import (
+	SPECS as ARTIFACT_SPECS, spec_for_path, validate_shape,
+)
 from pfct_gates.verify import (
 	DESTRUCTIVE_CMD, FIND_SAFE_FLAGS, RG_DENY_LONG, RG_DENY_SHORT, SORT_DENY_LONG, SORT_DENY_SHORT,
 	VERIFY_READ_ONLY_PROGRAMS, VERIFY_REFUSED_TOKENS, _argv_is_read_only, _changed_paths, _parse_verify_cmd, _run_verify_cmd,
@@ -151,6 +154,9 @@ __all__ = [
 	"check_reviews",
 	"check_secrets",
 	"check_verify",
+	"ARTIFACT_SPECS",
+	"spec_for_path",
+	"validate_shape",
 	"cmd_bootstrap",
 	"copy_missing",
 	"declared_files",

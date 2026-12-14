@@ -1,0 +1,12 @@
+{
+	"yaml.schemas": {
+		"docs/pfct/schemas/findings.schema.json": "docs/pfct/findings.yaml",
+		"docs/pfct/schemas/research-findings.schema.json": "docs/research/findings.yaml",
+		"docs/pfct/schemas/invariants.schema.json": "docs/pfct/invariants.yaml",
+		"docs/pfct/schemas/sources.schema.json": "docs/research/sources.yaml",
+		"docs/pfct/schemas/document-evaluations.schema.json": "docs/pfct/document-evaluations.yaml",
+		"docs/pfct/schemas/capability-model.schema.json": "docs/pfct/capability-model.yaml",
+		"docs/pfct/schemas/target.schema.json": "docs/pfct/target.yaml",
+		"docs/pfct/schemas/intake.schema.json": "docs/pfct/intake.yaml"
+	}
+}
