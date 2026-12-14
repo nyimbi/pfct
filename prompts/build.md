@@ -2,6 +2,10 @@
 
 Use this in step 5, after the plan is judged sound. Work through the plan one milestone at a time, one bounded item at a time, until every milestone is done and every check passes. This brief is the worker/coordinator contract for building; the router (`$KIT/prompt.md`) governs paths, autonomy, and global prohibitions, and is not loaded into worker packets beyond the kernel in section 2 below.
 
+## Start from the handoff prompt
+
+If `docs/plans/pfct/IMPLEMENTATION-PROMPT.md` exists, it is your brief: generated from the plan at planning completion (`pfct-check handoff`), it carries the branch, every item with its exit test, and the non-negotiable rules. Read it whole before anything else, then work from it; this brief governs how. If it is stale against `plan.yaml`, regenerate it (`pfct-check handoff --root .`) rather than editing it by hand, and note the regeneration in your first status update. If your run *is* the PFCT run's own execution phase, you generate it at plan completion (prompts/plan.md section 6) and hand it to your workers as their packet's objective.
+
 ## Objective
 
 Build with intelligence, not by mechanical compliance: read each touched surface whole, reason about its edge cases and second-order effects before coding, and treat a green suite over unexamined code as unfinished. Each milestone leaves the product working and better than before: its checks newly pass, nothing that passed regresses, and a user can do something they could not do before. A run that stops after any milestone is still a success.

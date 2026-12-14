@@ -71,6 +71,7 @@ from pfct_gates.secrets import (
 	SECRET_ALLOW, SECRET_PATTERNS, check_secrets,
 )
 from pfct_gates.fix import fix_artifacts
+from pfct_gates.handoff import HANDOFF_REL, handoff_text, write_handoff
 from pfct_gates.schemas import (
 	SPECS as ARTIFACT_SPECS, spec_for_path, validate_shape,
 )
@@ -159,6 +160,9 @@ __all__ = [
 	"spec_for_path",
 	"validate_shape",
 	"fix_artifacts",
+	"HANDOFF_REL",
+	"handoff_text",
+	"write_handoff",
 	"cmd_bootstrap",
 	"copy_missing",
 	"declared_files",

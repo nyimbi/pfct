@@ -16,6 +16,7 @@ from pfct_gates.preflight import cmd_preflight
 from pfct_gates.capability import check_capability
 from pfct_gates.core import P, Report, dirty_fingerprint, load_yaml
 from pfct_gates.fix import fix_artifacts
+from pfct_gates.handoff import write_handoff
 from pfct_gates.schemas import SPECS, spec_for_path, validate_shape
 from pfct_gates.disclosures import check_disclosures
 from pfct_gates.document import check_document
@@ -54,7 +55,7 @@ GATES = (
 	("disclosures", check_disclosures),
 	("document", check_document),
 )
-COMMANDS = tuple(name for name, _ in GATES) + ("bootstrap", "fingerprint", "preflight", "probe", "score", "validate", "fix", "all")
+COMMANDS = tuple(name for name, _ in GATES) + ("bootstrap", "fingerprint", "preflight", "probe", "score", "validate", "fix", "handoff", "all")
 
 VALIDATE_DEFAULTS = (
 	"docs/pfct/findings.yaml", "docs/pfct/invariants.yaml", "docs/pfct/target.yaml",
@@ -122,6 +123,22 @@ def _run_validate(report, root, files, strict):
 			os.path.relpath(os.path.abspath(path), root))
 	return _print_report(report, strict)
 
+
+def _run_fix_handoff(root, command, fix_flag):
+	"""The fix/handoff prelude: returns an exit code to stop with, else None."""
+	if command == "handoff":
+		path, count = write_handoff(root)
+		print(f"handoff: wrote {os.path.relpath(path, root)} ({count} item(s))")
+		return 0
+	if command == "fix" or fix_flag:
+		# Shape damage is repaired, never a stopping condition: fix what is
+		# mechanically fixable (backed up + logged), then carry on. Content
+		# failures the repair cannot judge remain for the gates/run to handle.
+		fix_artifacts(root)
+		if command == "fix":
+			return 0
+	return None
+
 def _main(argv=None):
 	parser = argparse.ArgumentParser(description="Validate a PFCT artifact tree against the kit",
 		epilog=("intake and all seed a missing scaffold into --root before checking "
@@ -155,13 +172,9 @@ def _main(argv=None):
 			print(p, file=sys.stderr)
 		return 0
 
-	if args.command == "fix" or args.fix:
-		# Shape damage is repaired, never a stopping condition: fix what is
-		# mechanically fixable (backed up + logged), then carry on. Content
-		# failures the repair cannot judge remain for the gates/run to handle.
-		fix_artifacts(root)
-		if args.command == "fix":
-			return 0
+	prelude = _run_fix_handoff(root, args.command, args.fix)
+	if prelude is not None:
+		return prelude
 	report = Report(root, strict=bool(args.strict))
 	if args.command == "validate":
 		return _run_validate(report, root, args.files, args.strict)

@@ -6,6 +6,7 @@ import os
 import re
 
 from pfct_gates.core import EFFORTS, P, dirty_fingerprint, has_cycle, load_map, strip_fences, substance, text
+from pfct_gates.handoff import HANDOFF_REL, handoff_text
 
 
 ITEM_SECTIONS = (
@@ -49,6 +50,15 @@ def check_plans(r):  # noqa: C901, PLR0915
 	if not r.ok(isinstance(items, list) and len(items) >= 1, "plans",
 			"plan.yaml must contain a non-empty items list"):
 		return
+
+	# The plan ends by leaving a generated implementation prompt for the
+	# implementing agent; freshness is gate-checked so it cannot go stale.
+	handoff_path = os.path.join(r.root, HANDOFF_REL)
+	if r.ok(os.path.isfile(handoff_path), "plans",
+			f"missing {HANDOFF_REL}; leave the implementing agent a prompt: pfct-check handoff --root ."):
+		with open(handoff_path, encoding="utf-8") as fh:
+			r.ok(fh.read() == handoff_text(r.root), "plans",
+				f"{HANDOFF_REL} is stale against plan.yaml; regenerate with pfct-check handoff --root .")
 
 	fd = load_map(r, P(r.root, "findings.yaml"), "plans") or {}
 	findings = fd.get("findings") or []

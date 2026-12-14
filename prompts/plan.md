@@ -46,7 +46,7 @@ Give a fresh agent this brief, `docs/pfct/plan.md`, `target.yaml`, `catalog.md`,
 - **Is it safe?** Does every milestone leave the product working? Can every migration be rolled back? Is anything that moves money, machinery or permissions changed without a test written first?
 - **Is the order right?** Does user value arrive early, and do risky unknowns get resolved early?
 
-It records `plan` in `docs/pfct/review.yaml` with `verdict` (`sound` or `not yet`) and `why`, specific enough to act on. Revise until it is `sound`.
+It records `plan` in `docs/pfct/review.yaml` with `verdict` (`sound` or `not yet`) and `why`, specific enough to act on. Revise until it is `sound`. The moment the plan is sound, leave the implementing agent its prompt: run `pfct-check handoff --root .`, which generates `docs/plans/pfct/IMPLEMENTATION-PROMPT.md` from plan.yaml (items, exit tests, branch, rules) — never hand-write or hand-edit it; regenerate after any plan change. The `plans` gate fails a stale or missing handoff, so a run that stops before execution still leaves the next agent a complete, current assignment.
 
 ## 7. Keep it true
 
