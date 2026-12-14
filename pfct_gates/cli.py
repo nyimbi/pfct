@@ -15,6 +15,7 @@ from pfct_gates.bootstrap import cmd_bootstrap
 from pfct_gates.preflight import cmd_preflight
 from pfct_gates.capability import check_capability
 from pfct_gates.core import P, Report, dirty_fingerprint, load_yaml
+from pfct_gates.fix import fix_artifacts
 from pfct_gates.schemas import SPECS, spec_for_path, validate_shape
 from pfct_gates.disclosures import check_disclosures
 from pfct_gates.document import check_document
@@ -53,7 +54,7 @@ GATES = (
 	("disclosures", check_disclosures),
 	("document", check_document),
 )
-COMMANDS = tuple(name for name, _ in GATES) + ("bootstrap", "fingerprint", "preflight", "probe", "score", "validate", "all")
+COMMANDS = tuple(name for name, _ in GATES) + ("bootstrap", "fingerprint", "preflight", "probe", "score", "validate", "fix", "all")
 
 VALIDATE_DEFAULTS = (
 	"docs/pfct/findings.yaml", "docs/pfct/invariants.yaml", "docs/pfct/target.yaml",
@@ -107,6 +108,20 @@ def _print_report(report, strict):
 	return 0
 
 
+
+def _run_validate(report, root, files, strict):
+	targets = files or [os.path.join(root, rel) for rel in VALIDATE_DEFAULTS
+		if os.path.isfile(os.path.join(root, rel))]
+	for path in targets:
+		spec = spec_for_path(path)
+		if spec is None:
+			report.ok(False, "validate",
+				f"{path}: no shape spec for this filename; known: {', '.join(sorted(SPECS))}")
+			continue
+		validate_shape(report, spec, load_yaml(report, os.path.abspath(path), "validate"),
+			os.path.relpath(os.path.abspath(path), root))
+	return _print_report(report, strict)
+
 def _main(argv=None):
 	parser = argparse.ArgumentParser(description="Validate a PFCT artifact tree against the kit",
 		epilog=("intake and all seed a missing scaffold into --root before checking "
@@ -120,6 +135,8 @@ def _main(argv=None):
 		help="emit machine-readable gate results as JSON (harness interface; see main wrapper)")
 	parser.add_argument("--force", action="store_true",
 		help="remove _phases/*.done and write _resumable before checking (3.6)")
+	parser.add_argument("--fix", action="store_true",
+		help="repair malformed artifact shapes in place (backed up, logged) before checking; pfct-check fix does this standalone")
 	args = parser.parse_args(argv)
 
 	root = os.path.abspath(args.root)
@@ -138,18 +155,16 @@ def _main(argv=None):
 			print(p, file=sys.stderr)
 		return 0
 
+	if args.command == "fix" or args.fix:
+		# Shape damage is repaired, never a stopping condition: fix what is
+		# mechanically fixable (backed up + logged), then carry on. Content
+		# failures the repair cannot judge remain for the gates/run to handle.
+		fix_artifacts(root)
+		if args.command == "fix":
+			return 0
 	report = Report(root, strict=bool(args.strict))
 	if args.command == "validate":
-		targets = args.files or [os.path.join(root, rel) for rel in VALIDATE_DEFAULTS
-			if os.path.isfile(os.path.join(root, rel))]
-		for path in targets:
-			spec = spec_for_path(path)
-			if spec is None:
-				report.ok(False, "validate", f"{path}: no shape spec for this filename; known: {', '.join(sorted(SPECS))}")
-				continue
-			validate_shape(report, spec, load_yaml(report, os.path.abspath(path), "validate"),
-				os.path.relpath(os.path.abspath(path), root))
-		return _print_report(report, args.strict)
+		return _run_validate(report, root, args.files, args.strict)
 	if args.command in ("probe", "score"):
 		# Not in `all`: both execute the target repository's own commands.
 		(check_probe if args.command == "probe" else check_score)(report)

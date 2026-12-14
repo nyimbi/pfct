@@ -290,6 +290,7 @@ Findings measure harm. They do not measure quality. `QUALITY.md` defines the bar
 
 ## Failure handling
 
+0. **Shape damage is repaired first, never a stopping condition.** When a gate or loader reports a malformed artifact (wrong top-level type, scalar for a list, entries missing keys, unparseable YAML), run `pfct-check fix --root <target>` (or any gate command with `--fix`): it mechanically repairs what is safely repairable — wrapping bare lists, skeleton-filling, dropping non-mapping entries, null-filling missing keys — with the original bytes backed up beside the file (`.pfct-bak`) and every repair logged to `docs/pfct/fix-log.yaml`. Then continue the run; content failures the repair deliberately leaves (null-filled keys, skeleton contents) are handled by steps 1-3 below as ordinary defects. Never stop a run, and never hand-edit a broken artifact without the backup fix would have made.
 1. Record the command, exit code, and stderr in `RUN-LOG.md`.
 2. If the phase section marks the failure degradable, apply the degradation and continue.
 3. Otherwise decide, and record the decision:
