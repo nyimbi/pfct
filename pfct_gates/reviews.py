@@ -14,7 +14,10 @@ def check_reviews(r):
 			"missing docs/pfct/reviews.yaml; no phase was judged, only checked"):
 		return
 	d = load_map(r, path, "reviews") or {}
-	entries = {e.get("phase"): e for e in d.get("reviews") or []}
+	_raw_entries = d.get("reviews") or []
+	r.ok(all(isinstance(e, dict) for e in _raw_entries), "reviews",
+		"reviews.yaml entries must all be mappings")
+	entries = {e.get("phase"): e for e in _raw_entries if isinstance(e, dict)}
 	markers = sorted(int(os.path.basename(p)[:-5]) for p in glob.glob(P(r.root, "_phases", "*.done"))
 		if os.path.basename(p)[:-5].isdigit())
 	defects = 0

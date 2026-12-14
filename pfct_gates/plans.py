@@ -52,9 +52,9 @@ def check_plans(r):  # noqa: C901, PLR0915
 
 	fd = load_map(r, P(r.root, "findings.yaml"), "plans") or {}
 	findings = fd.get("findings") or []
-	fids = {x.get("id") for x in findings}
+	fids = {x.get("id") for x in findings if isinstance(x, dict)}
 	td = load_map(r, P(r.root, "capability-taxonomy.yaml"), "plans") or {}
-	ckeys = {k.get("key") for k in td.get("keys") or []}
+	ckeys = {k.get("key") for k in td.get("keys") or [] if isinstance(k, dict)}
 	src_ids = set()
 	spath = os.path.join(r.root, "docs", "research", "sources.yaml")
 	if os.path.isfile(spath):
@@ -62,10 +62,13 @@ def check_plans(r):  # noqa: C901, PLR0915
 		if isinstance(sd, dict):
 			src_ids = {s.get("id") for s in sd.get("sources") or [] if isinstance(s, dict)}
 
-	ids = [it.get("id") for it in items]
+	ids = [it.get("id") for it in items if isinstance(it, dict)]
 	r.ok(len(ids) == len(set(ids)), "plans", "plan item ids are not unique")
 	graph = {}
 	for it in items:
+		if not isinstance(it, dict):
+			r.ok(False, "plans", f"plan item is not a mapping: {it!r}")
+			continue
 		pid = it.get("id")
 		need = {"id", "title", "workstream", "effort", "exit_test", "owner"}
 		missing = need - set(it)
@@ -139,9 +142,9 @@ def check_plans(r):  # noqa: C901, PLR0915
 		r.ok(not unknown, "plans", f"{pid} depends on unknown items {unknown}")
 	r.ok(not has_cycle(graph), "plans", "dependency cycle in plan.yaml")
 
-	covered = {x for it in items for x in (it.get("findings") or [])}
+	covered = {x for it in items if isinstance(it, dict) for x in (it.get("findings") or [])}
 	required_planned = {x.get("id") for x in findings
-						if x.get("status") not in ("fixed", "disputed", "unverifiable")}
+						if isinstance(x, dict) and x.get("status") not in ("fixed", "disputed", "unverifiable")}
 	uncovered = sorted(required_planned - covered)
 	r.ok(not uncovered, "plans",
 		f"findings with no plan item: {uncovered}; every finding that needs development is planned at every "

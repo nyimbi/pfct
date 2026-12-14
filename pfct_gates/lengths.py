@@ -102,6 +102,8 @@ def check_lengths(r):
 	sources_path = os.path.join(r.root, "docs", "research", "sources.yaml")
 	if os.path.isfile(sources_path):
 		for src in load_map(r, sources_path, "length").get("sources") or []:
+			if not isinstance(src, dict):
+				continue
 			md = str(src.get("markdown") or "")
 			if md and os.path.isfile(os.path.join(r.root, md)):
 				_check_file(r, os.path.join(r.root, md), "stored page", page=True)

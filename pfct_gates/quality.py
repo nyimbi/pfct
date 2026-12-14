@@ -33,14 +33,16 @@ def check_quality(r):  # noqa: C901, PLR0915
 	competitors = []
 	comp_ids = set()
 	for c in list(cfg.get("competitors") or []):
-		if c.get("id") in comp_ids:
+		if not isinstance(c, dict) or c.get("id") in comp_ids:
 			continue
 		comp_ids.add(c.get("id"))
 		competitors.append(c)
 	if os.path.isfile(P(r.root, "intake.yaml")):
 		iv = load_map(r, P(r.root, "intake.yaml"), "quality") or {}
-		for c in ((iv.get("competitors") or {}).get("candidates") or []):
-			if not c.get("selected") or c.get("id") in comp_ids:
+		_block = iv.get("competitors")
+		_candidates = (_block if isinstance(_block, dict) else {}).get("candidates") or []
+		for c in _candidates:
+			if not isinstance(c, dict) or not c.get("selected") or c.get("id") in comp_ids:
 				continue
 			comp_ids.add(c.get("id"))
 			competitors.append(c)

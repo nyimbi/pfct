@@ -35,7 +35,9 @@ def check_intake(r):  # noqa: C901, PLR0915
 	r.ok(not re.search(r"(?i)(password|secret|api[_-]?key)\s*[:=]\s*[A-Za-z0-9+/_-]{12,}", raw),
 		"intake", "intake.yaml contains something that looks like a credential value")
 
-	stack = d.get("stack") or {}
+	stack = d.get("stack")
+	if not isinstance(stack, dict):
+		stack = {}
 	# No closed list of frameworks: the agent names the stack and cites the files that show it.
 	r.ok(bool(str(stack.get("id") or "").strip()), "intake", "stack id is empty")
 	r.ok(len(str(stack.get("evidence") or "").strip()) >= 20, "intake",
@@ -43,10 +45,13 @@ def check_intake(r):  # noqa: C901, PLR0915
 	r.ok(stack.get("confidence") in ("measured", "inferred"), "intake",
 		f"stack confidence {stack.get('confidence')!r} not measured or inferred")
 
-	r.ok((d.get("constraints") or {}).get("source") in ("inferred", "config"), "intake",
+	_constraints = d.get("constraints")
+	r.ok(((_constraints if isinstance(_constraints, dict) else {}).get("source")) in ("inferred", "config"), "intake",
 		"constraints source not inferred or config")
 
-	cred = d.get("credentials") or {}
+	cred = d.get("credentials")
+	if not isinstance(cred, dict):
+		cred = {}
 	status = cred.get("status")
 	r.ok(status in ("ok", "absent", "refused"), "intake", f"credentials status {status!r} invalid")
 	source = str(cred.get("source") or "")
@@ -79,22 +84,32 @@ def check_intake(r):  # noqa: C901, PLR0915
 			r.ok(not succeeded, "intake",
 				"an attempt succeeded but credentials status is not ok")
 
-	market = d.get("market") or {}
+	market = d.get("market")
+	if not isinstance(market, dict):
+		market = {}
 	for field in ("category", "buyer", "job", "deployment", "source"):
 		r.ok(bool(market.get(field)), "intake", f"market.{field} is empty")
 
-	block = d.get("competitors") or {}
-	cands = block.get("candidates") or []
+	block = d.get("competitors")
+	if not isinstance(block, dict):
+		block = {}
+	_raw_cands = block.get("candidates") or []
+	if not isinstance(_raw_cands, list):
+		_raw_cands = []
+	cands = [c for c in _raw_cands if isinstance(c, dict)]
+	r.ok(len(cands) == len(_raw_cands), "intake", "competitor candidate entries must all be mappings")
 	selected_list = block.get("selected") or []
 	if cands:
 		r.ok(bool(block.get("selection_rule")), "intake", "competitors.selection_rule is empty")
 		r.ok(len(cands) >= 3, "intake",
 			f"only {len(cands)} candidate(s) evaluated; 3 required before selecting")
-	ids = [c.get("id") for c in cands]
+	ids = [c.get("id") for c in cands if isinstance(c, dict)]
 	r.ok(len(ids) == len(set(ids)), "intake", "duplicate competitor id")
 	for c in cands:
 		cid = c.get("id")
-		ax = c.get("axes") or {}
+		ax = c.get("axes")
+		if not isinstance(ax, dict):
+			ax = {}
 		gone = set(AXES) - set(ax)
 		r.ok(not gone, "intake", f"{cid}: axes missing {sorted(gone)}")
 		if not gone:
@@ -115,7 +130,8 @@ def check_intake(r):  # noqa: C901, PLR0915
 			cfg = load_map(r, P(r.root, "config", "quality.yaml"), "intake") or {}
 			k = cfg.get("competitor_count") or 5
 		admissible = [c for c in cands
-			if (c.get("axes") or {}).get("user_overlap", 0) >= 2
+			if isinstance(c.get("axes"), dict)
+			and (c.get("axes") or {}).get("user_overlap", 0) >= 2
 			and (c.get("axes") or {}).get("job_overlap", 0) >= 2]
 		k = min(k, len(admissible))
 		order = sorted(admissible, key=lambda c: (
@@ -133,7 +149,8 @@ def check_intake(r):  # noqa: C901, PLR0915
 	if os.path.isfile(spath):
 		sd = load_map(r, spath, "intake") or {}
 		for s in sd.get("sources") or []:
-			src_index[s.get("id")] = s
+			if isinstance(s, dict):
+				src_index[s.get("id")] = s
 	kinds = set()
 	for c in cands:
 		cid = c.get("id")
@@ -183,7 +200,9 @@ def check_intake(r):  # noqa: C901, PLR0915
 			f"competitor evidence has no independent source: {sorted(kinds)} found, but every one "
 			"is vendor-authored, sells into the list, or shares a host with a candidate")
 
-	research = d.get("research") or {}
+	research = d.get("research")
+	if not isinstance(research, dict):
+		research = {}
 	note_rel = str(research.get("note") or "docs/research/competitive-landscape/README.md")
 	note = os.path.join(r.root, note_rel)
 	if cands:
@@ -244,9 +263,15 @@ def check_intake(r):  # noqa: C901, PLR0915
 			for heading in SYNTHESIS_HEADINGS:
 				r.ok(heading in sbody, "intake", f"{rel_synth} missing {heading!r}")
 
-	jobs = d.get("core_jobs") or []
+	jobs = d.get("core_jobs")
+	if not isinstance(jobs, list):
+		r.ok(False, "intake", "core_jobs must be a list")
+		jobs = []
 	r.ok(1 <= len(jobs) <= 5, "intake", f"{len(jobs)} core jobs; 1 to 5 required")
 	for j in jobs:
+		if not isinstance(j, dict):
+			r.ok(False, "intake", f"core job entry is not a mapping: {j!r}")
+			continue
 		gone = {"id", "name", "entry"} - set(j)
 		r.ok(not gone, "intake", f"core job {j.get('id')} missing {sorted(gone)}")
 
@@ -259,6 +284,9 @@ def check_intake(r):  # noqa: C901, PLR0915
 	if fleet is not None:
 		r.ok(isinstance(fleet, list), "intake", "fleet_services must be a list")
 		for entry in fleet or []:
+			if not isinstance(entry, dict):
+				r.ok(False, "intake", f"fleet service entry is not a mapping: {entry!r}")
+				continue
 			svc = entry.get("service")
 			r.ok(svc in ("keycloak", "openbao", "spicedb"), "intake",
 				f"fleet service {svc!r} not in keycloak, openbao, spicedb")
@@ -271,23 +299,35 @@ def check_intake(r):  # noqa: C901, PLR0915
 			r.ok(not re.search(r"://[^/\s\"']+:[^@\s\"']+@", endpoint), "intake",
 				f"{svc}: endpoint carries credentials")
 
-	research = d.get("research") or {}
+	research = d.get("research")
+	if not isinstance(research, dict):
+		research = {}
 	lanes = research.get("search_lanes") or []
+	if not isinstance(lanes, list):
+		lanes = []
 	if cands:
 		r.ok(bool(lanes), "intake",
 			"no research.search_lanes recorded; search availability is unproven")
 		r.ok(any(row.get("status") == "ok" for row in lanes), "intake",
 			"no working search lane recorded; a market ranked without search is unproven")
 	for lane in lanes:
+		if not isinstance(lane, dict):
+			r.ok(False, "intake", f"search lane entry is not a mapping: {lane!r}")
+			continue
 		r.ok(lane.get("lane") in SEARCH_LANES, "intake",
 			f"search lane {lane.get('lane')!r} not native, ollama, or corpus")
 		r.ok(lane.get("status") in ("ok", "failed", "absent"), "intake",
 			f"{lane.get('lane')}: status {lane.get('status')!r} not ok, failed, or absent")
 
-	r.ok((d.get("thresholds") or {}).get("source") in ("defaults", "repo"), "intake",
+	_thresholds = d.get("thresholds")
+	r.ok(((_thresholds if isinstance(_thresholds, dict) else {}).get("source")) in ("defaults", "repo"), "intake",
 		"thresholds source not defaults or repo")
 
-	for u in d.get("unknowns") or []:
+	_unknowns = d.get("unknowns")
+	for u in _unknowns if isinstance(_unknowns, list) else []:
+		if not isinstance(u, dict):
+			r.ok(False, "intake", f"unknown entry is not a mapping: {u!r}")
+			continue
 		r.ok(bool(u.get("default_taken")), "intake",
 			f"unknown {u.get('id')} records no default taken")
 

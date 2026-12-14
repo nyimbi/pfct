@@ -35,13 +35,13 @@ def check_execution(r):  # noqa: C901, PLR0915
 
 	plan = load_map(r, os.path.join(base, "plan.yaml"), "execution") or {}
 	pitems = plan.get("items") or []
-	plan_ids = {i.get("id") for i in pitems}
-	todo = {i.get("id"): i for i in d.get("items") or []}
+	plan_ids = {i.get("id") for i in pitems if isinstance(i, dict)}
+	todo = {i.get("id"): i for i in d.get("items") or [] if isinstance(i, dict)}
 	r.ok(set(todo) == plan_ids, "execution",
 		f"todo ids {sorted(set(todo) - plan_ids)} unknown; missing {sorted(plan_ids - set(todo))}")
 
 	find = load_map(r, P(r.root, "findings.yaml"), "execution") or {}
-	fstatus = {x.get("id"): x.get("status") for x in find.get("findings") or []}
+	fstatus = {x.get("id"): x.get("status") for x in find.get("findings") or [] if isinstance(x, dict)}
 
 	pending_items = [k for k, v in todo.items() if v.get("status") in ("pending", "in_progress")]
 	r.warn(not pending_items, "execution",
@@ -111,6 +111,8 @@ def check_execution(r):  # noqa: C901, PLR0915
 					f"run status is blocked but {done} item(s) are done; a run is blocked only when no item can be completed")
 
 	for it in pitems:
+		if not isinstance(it, dict):
+			continue
 		if todo.get(it.get("id"), {}).get("status") != "done":
 			continue
 		for dep in it.get("depends_on") or []:
@@ -129,6 +131,8 @@ def check_execution(r):  # noqa: C901, PLR0915
 				f"{pid}: cannot verify scope, no declared files in items/{pid}.md"):
 			continue
 		for item in pitems:
+			if not isinstance(item, dict):
+				continue
 			if todo.get(item.get("id"), {}).get("status") != "done":
 				continue
 			for fid in item.get("findings") or []:

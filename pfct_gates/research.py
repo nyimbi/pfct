@@ -48,6 +48,9 @@ def check_research(r):  # noqa: C901, PLR0915
 	lanes = {n for n, _ in lane_files(r.root)}
 
 	for s in srcs:
+		if not isinstance(s, dict):
+			r.ok(False, "research", f"source entry is not a mapping: {s!r}")
+			continue
 		sid = s.get("id")
 		need = {"id", "tier", "url", "fetched", "archive"}
 		missing = need - set(s)
@@ -133,7 +136,7 @@ def check_research(r):  # noqa: C901, PLR0915
 	rpath = os.path.join(r.root, "docs", "research", "findings.yaml")
 	if os.path.isfile(rpath):
 		rd = load_map(r, rpath, "research")
-		known = {s.get("id") for s in srcs}
+		known = {s.get("id") for s in srcs if isinstance(s, dict)}
 		seen = set()
 		for f in rd.get("findings") or []:
 			if not isinstance(f, dict):

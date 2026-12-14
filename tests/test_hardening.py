@@ -4,9 +4,16 @@ import unittest
 
 from pfct_gates.cli import GATES as _GATES  # noqa: F401  (registry import smoke)
 from pfct_gates.core import Report
+from pfct_gates.capability import check_capability
+from pfct_gates.execution import check_execution
+from pfct_gates.intake import check_intake
+from pfct_gates.lengths import check_lengths
 from pfct_gates.phases import run_phases
+from pfct_gates.plans import check_plans
+from pfct_gates.quality import check_quality
 from pfct_gates.probe import check_probe
 from pfct_gates.research import check_research
+from pfct_gates.reviews import check_reviews
 from pfct_gates.verify import check_recheck
 
 
@@ -56,6 +63,28 @@ class MalformedArtifactHardeningTest(unittest.TestCase):
 		report = Report(self.root)
 		check_research(report)  # must not raise
 		self.assertTrue(report.failures)
+
+	def test_entry_level_wrong_types_do_not_crash_any_gate(self):
+		# Regression for the 2026-12-14 whole-kit review: non-mapping entries
+		# inside otherwise well-shaped lists crashed eight gates.
+		self.write("docs/pfct/target.yaml",
+			"product: X\ndomains:\n  - 7\njobs:\n  - 9\n")
+		self.write("docs/pfct/intake.yaml",
+			"schema_version: 1\ncompleted_at: x\nstack: 5\nconstraints: [1]\n"
+			"credentials: nope\nmarket: 3\ncompetitors: 4\ncore_jobs: 5\n"
+			"thresholds: 6\nunknowns: 7\nprior_research: 8\n")
+		self.write("docs/pfct/findings.yaml", "findings:\n  - 7\n")
+		self.write("docs/pfct/capability-model.yaml",
+			"capabilities:\n  - 7\n  - id: C1\n    class: bogus\n    importance: agentic\n")
+		self.write("docs/pfct/capability-taxonomy.yaml", "capabilities:\n  - 5\n")
+		self.write("docs/pfct/reviews.yaml", "reviews:\n  - 9\n")
+		self.write("docs/plans/pfct/plan.yaml", "items:\n  - 13\n")
+		self.write("docs/plans/pfct/execution/todo.yaml", "items:\n  - 17\n")
+		self.write("docs/research/sources.yaml", "sources:\n  - 3\n")
+		for fn in (check_intake, check_quality, check_plans, check_research,
+		           check_execution, check_capability, check_reviews, check_lengths):
+			report = Report(self.root)
+			fn(report)  # must not raise
 
 
 if __name__ == "__main__":

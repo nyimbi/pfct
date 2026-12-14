@@ -137,7 +137,9 @@ def check_capability(r):  # noqa: C901, PLR0915
 		iv = load_map(r, ipath, ref) or {}
 		if not isinstance(iv, dict):
 			iv = {}
-		block = iv.get("competitors") or {}
+		block = iv.get("competitors")
+		if not isinstance(block, dict):
+			block = {}
 		selected_ids = set(block.get("selected") or [])
 		if not selected_ids:
 			selected_ids = {c.get("id") for c in block.get("candidates") or []
