@@ -28,6 +28,7 @@ Failures never stop a run. A missing credential, a failed check, an unreachable 
 - **Pre-launch hardening across all surfaces at once**: security boundaries probed as the wrong actor, hot paths budgeted at production cardinality, every form and page checked for accessibility, input correctness, and honest error handling.
 - **Evaluating agent readiness**: whether third-party agents can discover what a platform does, authenticate under delegated scoped authority, complete core jobs, ask questions mid-task, and be audited (the eight agentic clusters in `CAPABILITY.md`).
 - **Deep research as a by-product or standalone**: market, competitor, and technology questions are answered under the nine-stage protocol in `DEEP-RESEARCH.md`, with every source archived in the target repo.
+- **Evaluating a document set** (business plan, proposal, grant application) instead of a running system: declare `target_type: document` and the same machinery runs in document mode — genre completeness, claim traceability, executed arithmetic, logical coherence as a pass condition (`prompts/document.md`).
 
 It is not for single bugfixes, lint passes, or quick opinions; those are cheaper with a plain review prompt. A PFCT run is long (hours to days of agent time), writes a documentation tree into the target repo, and executes its plan on a branch. If you only want the research without the review machinery, install the `pfct-deep-research` skill alone (below).
 
@@ -38,7 +39,7 @@ It is not for single bugfixes, lint passes, or quick opinions; those are cheaper
 
    > Do a PFCT on this repo.
 
-   That sentence is the whole interface. The skill routes the agent to `prompt.md`, the kit's thin router, which loads exactly one stage brief at a time and derives everything else. The one-sentence version and the manual alternatives are in [Quickstart](#quickstart).
+   That sentence is the whole interface. The skill routes the agent to `prompt.md`, the kit's thin router, which loads exactly one stage brief at a time and derives everything else. For a document-set target, declare `target_type: document` with its `genre` in `target.yaml` and say "Do a PFCT on this document set" — the router then loads `prompts/document.md` and the run censuses documents instead of routes. The one-sentence version and the manual alternatives are in [Quickstart](#quickstart).
 3. **Read the results** in the target repo: `docs/pfct/` (evidence, findings, capability model, reviews, run log), `docs/research/` (archived sources and topic syntheses), `docs/plans/pfct/` (the plan and, after execution, the per-item record). Source changes land on branch `pfct/<run-id>`, one commit per plan item. The run's final word is `Run status` in `docs/plans/pfct/execution/report.md`.
 4. **Re-run safely**: interrupted runs resume from phase markers and `RUN-LOG.md`; findings keep their ids and history across runs, so a re-run measures regression rather than starting over. Maintainers can check any run's artifacts mechanically at any time: `pfct-check --root /path/to/target all`.
 

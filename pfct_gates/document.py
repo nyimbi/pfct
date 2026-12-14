@@ -79,7 +79,7 @@ def _census_rows(aim):
 
 
 def _source_ids(r, root):
-	"""Registered source ids, or None (with a recorded failure) when the
+	"""Registered source ids; a recorded failure plus an empty set when the
 	registry is missing or malformed. A declared document target without a
 	registry cannot trace claims, so absence fails rather than skips."""
 	path = os.path.join(root, "docs", "research", "sources.yaml")
@@ -88,8 +88,12 @@ def _source_ids(r, root):
 			"docs/research/sources.yaml missing on a declared document target; claims cannot be traced")
 		return set()
 	yaml = require_yaml()
-	with open(path, encoding="utf-8") as fh:
-		data = yaml.safe_load(fh)
+	try:
+		with open(path, encoding="utf-8") as fh:
+			data = yaml.safe_load(fh)
+	except Exception as exc:
+		r.ok(False, "document", f"docs/research/sources.yaml is unparseable ({exc}); cannot read the source registry")
+		return set()
 	if not isinstance(data, dict):
 		r.ok(False, "document", "docs/research/sources.yaml is not a mapping; cannot read the source registry")
 		return set()
@@ -121,6 +125,8 @@ def _check_record(r, did, doc, source_ids):
 		if not isinstance(claim, dict):
 			r.ok(False, "document", f"{did}: a claim entry is not a mapping")
 			continue
+		r.ok(len(str(claim.get("statement") or "").strip()) >= 20, "document",
+			f"{did}: a claim statement is under 20 chars; the ledger entry must say what is claimed")
 		srcs = claim.get("sources") or []
 		r.ok(bool(srcs) or claim.get("assumption") is True, "document",
 			f"{did}: claim {str(claim.get('statement', ''))[:60]!r} has neither sources nor assumption: true")
@@ -150,13 +156,13 @@ def _check_record(r, did, doc, source_ids):
 		f"{did}: verdict {doc.get('verdict')!r} not one of pass|defect")
 	r.ok((doc.get("verdict") == "defect") == has_defect, "document",
 		f"{did}: verdict {doc.get('verdict')!r} disagrees with its defects/dimension verdicts")
-	standing = _check_contradictions(r, did, doc.get("contradictions"), dims)
+	standing = _check_contradictions(r, did, doc.get("contradictions"), dims, doc.get("defects") or [])
 	if doc.get("verdict") == "pass":
 		r.ok(standing == 0, "document",
 			f"{did}: pass verdict with {standing} standing contradiction(s) or no contradiction register; "
 			"a passing document does not contradict itself (prompts/document.md 4a)")
 
-def _check_contradictions(r, did, contradictions, dims):
+def _check_contradictions(r, did, contradictions, dims, defects):
 	"""Validate the contradiction register; return the standing-defect count.
 
 	None (register absent) counts as standing: a pass verdict needs evidence
@@ -193,6 +199,11 @@ def _check_contradictions(r, did, contradictions, dims):
 			r.ok(any(isinstance(dims.get(d), dict) and dims[d].get("verdict") == "defect" for d in mapped),
 				"document",
 				f"{did}: standing {cls} contradiction not reflected as a defect on {', '.join(mapped) or 'its mapped dimension'}")
+			fid = entry.get("finding")
+			r.ok(bool(fid) and any(isinstance(d, dict) and d.get("finding") == fid for d in defects),
+				"document",
+				f"{did}: standing contradiction finding {fid!r} has no matching defects entry; "
+				"an unrelated defect on the mapped dimension does not discharge it")
 	return standing
 
 
@@ -205,8 +216,13 @@ def check_document(r):
 	for candidate in (target_path, os.path.join(r.root, "target.yaml")):
 		if os.path.isfile(candidate):
 			yaml = require_yaml()
-			with open(candidate, encoding="utf-8") as fh:
-				loaded = yaml.safe_load(fh)
+			try:
+				with open(candidate, encoding="utf-8") as fh:
+					loaded = yaml.safe_load(fh)
+			except Exception as exc:
+				r.ok(False, "document",
+					f"{os.path.relpath(candidate, r.root)} is unparseable ({exc}); cannot read target_type")
+				continue
 			if isinstance(loaded, dict):
 				target = loaded
 				break

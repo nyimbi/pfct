@@ -10,7 +10,7 @@ Before judging any document, list every document in `aim.md` under **Document ce
 
 Each genre has a checklist of sections a competent submission contains, derived from the archived primaries in the document-mode synthesis (SBA and CFI structures for business plans; solicitation requirements and merit criteria for proposals):
 
-- **Business plan:** executive summary; company and product description; market analysis (including competition explicitly addressed — a "no competitors" claim is itself a defect, since substitutes always exist); products/services; organisation and management (team presented against the venture's specific risks, not biographies); operations plan (how the thing runs day to day); marketing and sales strategy; funding request with use of funds itemised enough to trace each tranche to its purpose; financial projections (projected income, cash-flow, and balance statements); risks; milestones.
+- **Business plan:** executive summary; company description; market analysis (including competition explicitly addressed — a "no competitors" claim is itself a defect, since substitutes always exist); products and services; organisation and management (team presented against the venture's specific risks, not biographies); marketing and sales strategy; funding request with use of funds itemised enough to trace each tranche to its purpose; financial projections (projected income, cash-flow, and balance statements). PFCT additions beyond SBA's eight enumerated headings, labelled as such: operations plan (how the thing runs day to day; CFI Operating Plan support), risks, and milestones.
 - **Format subtypes:** state the format in the census. Traditional plans run long (15-25 pages plus appendix is the usual band); lean plans (9-block canvas: problem, solution, key metrics, value proposition, unfair advantage, channels, segments, cost structure, revenue streams) are complete at 1-10 pages. Length outside the band for its format is a review flag (heuristic), not a gate failure — substance over page count, always.
 - **Proposal / grant application:** responsiveness to the solicitation itself (every stated requirement, deadline, format, and eligibility rule answered), technical approach, team capability, budget with justification, timeline, evaluation criteria as published by the funder.
 
@@ -64,7 +64,7 @@ No invented numbers, testimonials, credentials, or urgency; no hidden costs, ris
 
 ## Boundaries
 
-This protocol evaluates the document: its completeness, evidence, consistency, and honesty. It does not certify legal compliance (flag unsubstantiated regulated claims; counsel certifies), does not advise whether to fund or approve (it tests whether the document earns the decision it asks for), and does not rewrite the author's voice beyond named defects.
+This protocol evaluates the document: its completeness, evidence, accuracy, consistency, coherence, honesty, and style. It does not certify legal compliance (flag unsubstantiated regulated claims; counsel certifies), does not advise whether to fund or approve (it tests whether the document earns the decision it asks for), and does not rewrite the author's voice beyond named defects.
 
 ## Record and verdict
 

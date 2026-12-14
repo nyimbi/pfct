@@ -21,7 +21,7 @@ def _record(did, verdict="pass", claims=None, defects=None):
 		"genre": "business-plan",
 		"dimensions": dims,
 		"claims": claims if claims is not None else [
-			{"statement": "TAM is $4.2B", "sources": ["src-doc-q1-sba-plan"]},
+			{"statement": "TAM is $4.2B growing 11% yearly", "sources": ["src-doc-q1-sba-plan"]},
 		],
 		"defects": defects if defects is not None else [],
 		"contradictions": [
@@ -183,6 +183,44 @@ class DocumentGateTest(unittest.TestCase):
 		self.declare_document_target(aim, [rec])
 		report = self.check()
 		self.assertTrue(any("resolution" in f for f in report.failures), report.failures)
+
+	def test_malformed_target_yaml_fails_without_crashing(self):
+		aim = "## Document census\n\n- DOC-PLAN-01 | plan.md | business-plan | seed approval | committee\n"
+		self.declare_document_target(aim, [_record("DOC-PLAN-01")])
+		self.write("docs/pfct/target.yaml", "target_type: [unclosed\n")
+		report = self.check()
+		self.assertTrue(any("unparseable" in f for f in report.failures), report.failures)
+
+	def test_malformed_sources_yaml_fails_without_crashing(self):
+		aim = "## Document census\n\n- DOC-PLAN-01 | plan.md | business-plan | seed approval | committee\n"
+		self.declare_document_target(aim, [_record("DOC-PLAN-01")])
+		self.write("docs/research/sources.yaml", "sources: [unclosed\n")
+		report = self.check()
+		self.assertTrue(any("unparseable" in f for f in report.failures), report.failures)
+
+	def test_masked_standing_contradiction_fails(self):
+		aim = "## Document census\n\n- DOC-PLAN-01 | plan.md | business-plan | seed approval | committee\n"
+		rec = _record("DOC-PLAN-01", verdict="defect", defects=[
+			{"dimension": "internal_consistency", "tier": "high",
+			 "statement": "Unrelated wording inconsistency in appendix B note.",
+			 "finding": "F-OTHER-1"},
+		])
+		rec["dimensions"]["internal_consistency"] = {
+			"verdict": "defect",
+			"evidence": "An unrelated inconsistency exists somewhere in the text here."}
+		rec["contradictions"] = [
+			{"pair": ["Ask is $250k (section 1)", "Use of funds sums to $310k (section 9)"],
+			 "class": "numeric", "status": "defect", "finding": "F-CONTRADICTION-9"}]
+		self.declare_document_target(aim, [rec])
+		report = self.check()
+		self.assertTrue(any("no matching defects entry" in f for f in report.failures), report.failures)
+
+	def test_empty_claim_statement_fails(self):
+		aim = "## Document census\n\n- DOC-PLAN-01 | plan.md | business-plan | seed approval | committee\n"
+		rec = _record("DOC-PLAN-01", claims=[{"statement": "", "sources": ["src-doc-q1-sba-plan"]}])
+		self.declare_document_target(aim, [rec])
+		report = self.check()
+		self.assertTrue(any("under 20 chars" in f for f in report.failures), report.failures)
 
 
 if __name__ == "__main__":

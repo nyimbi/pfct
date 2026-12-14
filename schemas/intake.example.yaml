@@ -6,6 +6,8 @@ schema_version: 1
 completed_at: 2026-12-10T18:40:00Z
 invocation: "do a PFCT on this repo"
 
+# target_type: document   # uncomment instead of stack when the payload is a document set;
+# genre: business-plan      # prompts/document.md governs; see INTAKE.md Step 2
 stack:
   id: nextjs
   confidence: measured
