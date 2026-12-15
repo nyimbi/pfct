@@ -88,14 +88,14 @@ class MalformedArtifactHardeningTest(unittest.TestCase):
 			report = Report(self.root)
 			fn(report)  # must not raise
 
-	def _intake_missing_credentials(self, debt_text):
+	def _intake_missing_credentials(self, debt_text, unknowns=None):
 		self.write("docs/pfct/intake.yaml", yaml.safe_dump({
 			"schema_version": 1, "completed_at": "2026-12-14T00:00:00Z",
 			"stack": {"id": "x", "confidence": "measured", "evidence": "e" * 25},
 			"constraints": {"source": "inferred"},
 			"credentials": {"status": "absent", "source": "", "attempts": []},
 			"market": {}, "competitors": {}, "core_jobs": [], "thresholds": {},
-			"unknowns": [], "prior_research": {"searched_paths": ["docs/research"], "topics": []},
+			"unknowns": unknowns or [], "prior_research": {"searched_paths": ["docs/research"], "topics": []},
 		}))
 		self.write("docs/pfct/coverage-debt.md", debt_text)
 
@@ -120,6 +120,26 @@ class MalformedArtifactHardeningTest(unittest.TestCase):
 		report = Report(self.root)
 		check_intake(report)
 		self.assertFalse(any("no entry row" in f for f in report.failures), report.failures)
+
+	def test_requests_row_awaiting_operator_fails(self):
+		debt = ("# Coverage debt\n\n| Lane | Domains | Coverage | Reason | Owed |\n"
+			"|---|---|---|---|---|\n"
+			"| 02 | platform | standard | no production credential at any rung | read-only DB credential |\n")
+		self._intake_missing_credentials(debt)
+		self.write("docs/pfct/REQUESTS.md",
+			"# Requests\n\n| id | question | default taken | provisional artifacts | resolved |\n"
+			"|---|---|---|---|---|\n"
+			"| R1 | licensed standards | awaiting the operator to provide EN 1995 PDFs | standards claims | |\n")
+		report = Report(self.root)
+		check_intake(report)
+		self.assertTrue(any("awaiting the operator" in f for f in report.failures), report.failures)
+
+	def test_unknowns_without_debt_row_fail(self):
+		unknowns = [{"id": "U1", "question": "device lab access", "default_taken": "unexecuted entries"}]
+		self._intake_missing_credentials("# Coverage debt\n", unknowns=unknowns)
+		report = Report(self.root)
+		check_intake(report)
+		self.assertTrue(any("no entry row" in f for f in report.failures), report.failures)
 
 
 if __name__ == "__main__":

@@ -20,6 +20,18 @@ def matrix_section(body):
 	return body.split("## Capability matrix", 1)[1].split("\n## ", 1)[0]
 
 
+def _debt_rows(r):
+	"""Coverage-debt entry rows (comment boilerplate stripped).
+
+	The seeded template's guidance comments contain words like 'degradable'
+	that must never satisfy a degradation check by themselves; only real
+	table rows count.
+	"""
+	body = re.sub(r"<!--.*?-->", "", text(P(r.root, "coverage-debt.md")), flags=re.S)
+	return [ln for ln in body.splitlines()
+		if ln.strip().startswith("|") and "---" not in ln and "Lane" not in ln]
+
+
 def check_intake(r):  # noqa: C901, PLR0915
 	d = load_map(r, P(r.root, "intake.yaml"), "intake")
 	if not d:
@@ -64,9 +76,7 @@ def check_intake(r):  # noqa: C901, PLR0915
 		# seeded coverage-debt.md comment itself contains 'degradable' and
 		# 'degradation', so a substring check passes on an untouched template
 		# and licenses exactly the wait-for-the-operator stall this prevents.
-		debt_body = re.sub(r"<!--.*?-->", "", text(P(r.root, "coverage-debt.md")), flags=re.S)
-		rows = [ln for ln in debt_body.splitlines()
-			if ln.strip().startswith("|") and "---" not in ln and "Lane" not in ln]
+		rows = _debt_rows(r)
 		r.ok(any(re.search(r"credential", ln, re.I) and re.search(r"standard|degrad", ln, re.I)
 			for ln in rows), "intake",
 			f"credentials {status} but coverage-debt.md has no entry row recording the credential "
@@ -332,6 +342,11 @@ def check_intake(r):  # noqa: C901, PLR0915
 		"thresholds source not defaults or repo")
 
 	_unknowns = d.get("unknowns")
+	if isinstance(_unknowns, list) and _unknowns:
+		r.ok(bool(_debt_rows(r)), "intake",
+			"unknowns recorded but coverage-debt.md has no entry row; record each "
+			"degradation (licensed standards, interviews, translations, device/a11y "
+			"labs, credentials) and continue — never wait for the operator")
 	for u in _unknowns if isinstance(_unknowns, list) else []:
 		if not isinstance(u, dict):
 			r.ok(False, "intake", f"unknown entry is not a mapping: {u!r}")
@@ -373,3 +388,8 @@ def check_intake(r):  # noqa: C901, PLR0915
 			cells = [c.strip() for c in line.strip().strip("|").split("|")]
 			r.ok(len(cells) >= 3 and bool(cells[2]), "intake",
 				f"REQUESTS.md:{i} records no decision in the 'default taken' column")
+			r.ok(not re.search(r"(?i)awaiting|waiting (on|for)|please provide|needs you|"
+				r"need(ed)? from (you|the operator)|blocked on (you|the operator)", " ".join(cells)),
+				"intake",
+				f"REQUESTS.md:{i} is phrased as awaiting the operator; convert it to a decision "
+				"taken with its degradation (coverage-debt row) and continue this turn")
