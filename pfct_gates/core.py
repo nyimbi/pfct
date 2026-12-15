@@ -4,6 +4,7 @@ that more than one gate reads."""
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import importlib
 import os
@@ -73,11 +74,63 @@ def P(root, *parts):
 	return os.path.join(root, "docs", "pfct", *parts)
 
 
+# Same-invocation read cache: gates re-read the same artifacts many times
+# (phases re-load inventory per phase; research and lengths both read every
+# stored page). Keyed by (path, mtime_ns, size) so a file changed mid-run
+# (fix/bootstrap writes between gate passes in one process) is re-read.
+_TEXT_CACHE = {}
+_YAML_CACHE = {}
+
+
+def _cache_key(path):
+	st = os.stat(path)
+	return (path, st.st_mtime_ns, st.st_size)
+
+
+def parallel_workers():
+	"""Worker count for command execution pools (PFCT_PARALLEL, default 4)."""
+	try:
+		return max(1, min(16, int(os.environ.get("PFCT_PARALLEL", "4"))))
+	except ValueError:
+		return 4
+
+
+def git_existing_shas(root, shas):
+	"""Which of shas resolve to objects, via one cat-file --batch-check.
+
+	One subprocess for any number of shas instead of one per commit
+	(the commits/execution gates were spawning git per ledger entry).
+	"""
+
+	want = [s for s in dict.fromkeys(str(s) for s in shas if s)]
+	if not want:
+		return set()
+	proc = subprocess.run(["git", "cat-file", "--batch-check"], input="\n".join(want) + "\n",
+		check=False, cwd=root, capture_output=True, text=True)
+	found = set()
+	# batch-check answers in input order, printing the RESOLVED sha: callers
+	# may hold abbreviated shas, so record both the input token and the
+	# resolved object name for each hit.
+	for want_sha, line in zip(want, proc.stdout.splitlines(), strict=False):
+		parts = line.split()
+		if len(parts) >= 2 and parts[1] != "missing":
+			found.add(want_sha)
+			found.add(parts[0])
+	return found
+
+
 def text(path):
 	if not os.path.isfile(path):
 		return ""
+	key = _cache_key(path)
+	if key in _TEXT_CACHE:
+		return _TEXT_CACHE[key]
 	with open(path, encoding="utf-8") as fh:
-		return fh.read()
+		body = fh.read()
+	if len(_TEXT_CACHE) > 1024:
+		_TEXT_CACHE.clear()
+	_TEXT_CACHE[key] = body
+	return body
 
 
 class Report:
@@ -119,12 +172,19 @@ def load_yaml(report, path, ref):
 	if not os.path.isfile(path):
 		report.failures.append(f"[{ref}] missing {os.path.relpath(path, report.root)}")
 		return None
+	key = _cache_key(path)
+	if key in _YAML_CACHE:
+		return copy.deepcopy(_YAML_CACHE[key])
 	try:
 		with open(path, encoding="utf-8") as fh:
-			return yaml.safe_load(fh)
+			data = yaml.safe_load(fh)
 	except Exception as exc:
 		report.failures.append(f"[{ref}] unparseable {os.path.relpath(path, report.root)}: {exc}")
 		return None
+	if len(_YAML_CACHE) > 1024:
+		_YAML_CACHE.clear()
+	_YAML_CACHE[key] = copy.deepcopy(data)
+	return data
 
 
 def load_map(report, path, ref):

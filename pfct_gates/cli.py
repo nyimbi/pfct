@@ -154,9 +154,13 @@ def _main(argv=None):
 		help="remove _phases/*.done and write _resumable before checking (3.6)")
 	parser.add_argument("--fix", action="store_true",
 		help="repair malformed artifact shapes in place (backed up, logged) before checking; pfct-check fix does this standalone")
+	parser.add_argument("--frontier-only", action="store_true",
+		help="phases gate: stop after the first failing phase instead of checking later phases (mid-run checkpoints; never for milestone/final gates)")
 	args = parser.parse_args(argv)
 
 	root = os.path.abspath(args.root)
+	if args.frontier_only:
+		os.environ["PFCT_FRONTIER_ONLY"] = "1"
 	if args.force:
 		_force_reset(root)
 	if args.command == "bootstrap":

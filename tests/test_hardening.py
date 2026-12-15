@@ -5,7 +5,7 @@ import unittest
 import yaml
 
 from pfct_gates.cli import GATES as _GATES  # noqa: F401  (registry import smoke)
-from pfct_gates.core import Report
+from pfct_gates.core import Report, text as core_text
 from pfct_gates.capability import check_capability
 from pfct_gates.execution import check_execution
 from pfct_gates.intake import check_intake
@@ -140,6 +140,24 @@ class MalformedArtifactHardeningTest(unittest.TestCase):
 		report = Report(self.root)
 		check_intake(report)
 		self.assertTrue(any("no entry row" in f for f in report.failures), report.failures)
+
+	def test_read_cache_invalidates_on_file_change(self):
+		self.write("docs/pfct/target.yaml", "one\n")
+		path = os.path.join(self.root, "docs", "pfct", "target.yaml")
+		self.assertEqual(core_text(path), "one\n")
+		self.write("docs/pfct/target.yaml", "two-two-two\n")
+		self.assertEqual(core_text(path), "two-two-two\n")
+
+	def test_frontier_only_stops_after_first_failing_phase(self):
+		os.environ["PFCT_FRONTIER_ONLY"] = "1"
+		try:
+			report = Report(self.root)
+			run_phases(report)
+		finally:
+			del os.environ["PFCT_FRONTIER_ONLY"]
+		self.assertTrue(any("[phase-0]" in f for f in report.failures), report.failures)
+		self.assertFalse(any("[phase-1]" in f or "[phase-2]" in f for f in report.failures), report.failures)
+		self.assertTrue(any("frontier-only" in a for a in report.advisories), report.advisories)
 
 
 if __name__ == "__main__":

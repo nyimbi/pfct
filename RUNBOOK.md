@@ -153,6 +153,19 @@ Progress is in `docs/plans/pfct/execution/todo.yaml`. Read `execution/report.md`
 | `docs/plans/pfct/milestones.md` | Delivery phases in dependency order. |
 | `docs/plans/pfct/W-<nn>.md` | One workstream expanded into tasks. |
 
+## Checking at the right tier (performance without less depth)
+
+Full `all` re-verifies everything, including executing every invariant and finding verify_cmd. That is the milestone/final gate, not the per-change loop. During a run, check at the cheapest tier that can catch the current defect class:
+
+| Tier | Command | When |
+|---|---|---|
+| One gate | `pfct-check --root . <gate>` | after editing that gate's artifacts |
+| Frontier-only phases | `pfct-check --root . phases --frontier-only` | between checkpoints mid-run (later phases are not due; final gates never use this) |
+| Shape only | `pfct-check validate --root .` | after writing/editing artifacts, before any gate |
+| Full | `pfct-check --root . all` | milestone ends, resume after interruption, final audit |
+
+Execution pools: `probe` and `recheck` run their commands in parallel (`PFCT_PARALLEL`, default 4, clamp 1-16; set 1 for strictly sequential debugging). Results and ledger order are identical either way. Research fetches are the other long pole: fetch independent sources concurrently (researchers per sub-question already parallelise by question; coordinator archiving should batch independent URLs, and large enumerations should shard by prefix across workers rather than paginate serially).
+
 ## Local gates
 
 Run `llocal-ci` from the kit root before every push; it runs the research gate, the tests gate, and the secrets gate declared in `ci.toml`, each with a falsification mutation that must fail before the pass counts. Invocation cadence: `llocal-ci --tier fast` during development (research and secrets), the full `llocal-ci` run before pushing. The research gate is therefore the archive integrity cadence: every push re-verifies all 29 archived sources against their sha256 registry values, and no separate schedule exists or is needed.

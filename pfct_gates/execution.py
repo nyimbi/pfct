@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 import re
 
-from pfct_gates.core import P, declared_files, git_run, is_int, load_map, text
+from pfct_gates.core import P, declared_files, git_existing_shas, git_run, is_int, load_map, text
 from pfct_gates.secrets import SECRET_ALLOW, SECRET_PATTERNS
 
 
@@ -121,6 +121,8 @@ def check_execution(r):  # noqa: C901, PLR0915
 				f"{it.get('id')} is done while dependency {dep} is {ds}")
 
 	is_repo = os.path.isdir(os.path.join(r.root, ".git"))
+	# One batched sha resolution for every done item (was one cat-file per item).
+	existing_shas = git_existing_shas(r.root, [it.get("commit") for it in todo.values()]) if is_repo else set()
 	checked = set()
 	for pid, it in todo.items():
 		if it.get("status") != "done":
@@ -146,15 +148,16 @@ def check_execution(r):  # noqa: C901, PLR0915
 		if not is_repo:
 			continue
 		sha = it.get("commit")
-		if not r.ok(git_run(r.root, "cat-file", "-e", f"{sha}^{{commit}}").returncode == 0,
-				"execution", f"{pid}: commit {sha} does not exist"):
+		if not r.ok(str(sha) in existing_shas, "execution", f"{pid}: commit {sha} does not exist"):
 			continue
-		changed = [line for line in git_run(r.root, "show", "--name-only", "--format=", sha).stdout.splitlines()
-			if line.strip()]
+		diff_text = git_run(r.root, "show", "--format=", "--unified=0", sha).stdout
+		# Changed files come from the diff headers (+++ b/<path>) already being
+		# scanned for slop below: one git show per item, not two.
+		changed = sorted({line[6:].strip() for line in diff_text.splitlines()
+			if line.startswith("+++ b/")})
 		extra = [p for p in changed if p not in allowed and not p.startswith("docs/plans/pfct/")]
 		r.ok(not extra, "execution",
 			f"{pid}: commit {sha} touched undeclared files {extra[:5]}")
-		diff_text = git_run(r.root, "show", "--format=", "--unified=0", sha).stdout
 		slop_hits = []
 		secret_hits = []
 		added_asserts = removed_asserts = 0

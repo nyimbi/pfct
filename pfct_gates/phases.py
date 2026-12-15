@@ -399,10 +399,17 @@ def run_phases(r):
 	checks = [(0, phase0), (1, phase1), (2, phase2), (3, phase3),
 		(4, phase4), (5, phase5), (6, phase6), (7, phase7)]
 	results = []
+	frontier_only = os.environ.get("PFCT_FRONTIER_ONLY") == "1"
 	for n, fn in checks:
 		sub = type(r)(r.root, strict=r.strict)
 		fn(sub)
 		results.append((n, sub))
+		if frontier_only and sub.failures:
+			# Mid-run fast path (--frontier-only / PFCT_FRONTIER_ONLY=1): later
+			# phases are not due yet, so do not pay to check them. Milestone
+			# and final gates always run the full set.
+			r.advisories.append(f"[phases] frontier-only: stopped after phase {n}; later phases not run")
+			break
 	frontier = next((n for n, sub in results if sub.failures), None)
 	for n, sub in results:
 		r.passed += sub.passed

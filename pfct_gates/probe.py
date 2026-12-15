@@ -8,12 +8,13 @@ that later fails is a regression, and an invariant cannot quietly disappear.
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 import subprocess
 import time
 
-from pfct_gates.core import P, load_map
+from pfct_gates.core import P, load_map, parallel_workers
 
 SEVERITIES = ("P0", "P1", "P2", "P3")
 DIMENSIONS = ("coverage", "correctness", "architecture", "delight")
@@ -198,6 +199,37 @@ def _forms_advisory(r, entries):
 		f"{', '.join(files[:5])}")
 
 
+def _record_result(r, item, result, ledger, scores, results):
+	key, label = item["id"], f"{item['id']} {item['severity']}: {item['statement']}"
+	first = ledger.get(key, {})
+	# A changed command must prove itself again, but the baseline stays: it describes the product at the start.
+	before = first if first.get("run") == item["run"] else {}
+	now = {
+		"baseline": first.get("baseline", result),
+		"run": item["run"],
+		"seen_fail": before.get("seen_fail", False) or result == "fail",
+		"seen_pass": before.get("seen_pass", False) or result == "pass",
+	}
+	ledger[key] = now
+	results[key] = {
+		"dimension": item.get("dimension", "correctness"),
+		"result": result,
+		"baseline": now["baseline"],
+		"proven": now["seen_fail"],
+	}
+	score = scores.setdefault(item.get("dimension", "correctness"), [0, 0, 0])
+	score[0] += result == "pass"
+	score[1] += now["baseline"] == "pass"
+	score[2] += 1
+	if result == "error":
+		r.ok(False, "probe", f"{label} (could not run: {item['run']})")
+	elif result == "fail":
+		r.ok(False, "probe", f"{label} ({'regression' if now['seen_pass'] else 'does not hold'})")
+	else:
+		r.ok(True, "probe", label)
+		r.warn(now["seen_fail"], "probe", f"{key} has never been seen to fail; break the code once to prove the check works")
+
+
 def check_probe(r):
 	"""Run every invariant; return {id: {dimension, result, baseline}}."""
 	path = P(r.root, "invariants.yaml")
@@ -218,36 +250,18 @@ def check_probe(r):
 
 	scores, results = {}, {}
 	started = time.monotonic()
-	for item in sorted(entries, key=lambda e: e["severity"]):
-		key, label = item["id"], f"{item['id']} {item['severity']}: {item['statement']}"
-		first = ledger.get(key, {})
-		# A changed command must prove itself again, but the baseline stays: it describes the product at the start.
-		before = first if first.get("run") == item["run"] else {}
-		result = _run(r.root, item["run"])
-		now = {
-			"baseline": first.get("baseline", result),
-			"run": item["run"],
-			"seen_fail": before.get("seen_fail", False) or result == "fail",
-			"seen_pass": before.get("seen_pass", False) or result == "pass",
-		}
-		ledger[key] = now
-		results[key] = {
-			"dimension": item.get("dimension", "correctness"),
-			"result": result,
-			"baseline": now["baseline"],
-			"proven": now["seen_fail"],
-		}
-		score = scores.setdefault(item.get("dimension", "correctness"), [0, 0, 0])
-		score[0] += result == "pass"
-		score[1] += now["baseline"] == "pass"
-		score[2] += 1
-		if result == "error":
-			r.ok(False, "probe", f"{label} (could not run: {item['run']})")
-		elif result == "fail":
-			r.ok(False, "probe", f"{label} ({'regression' if now['seen_pass'] else 'does not hold'})")
-		else:
-			r.ok(True, "probe", label)
-			r.warn(now["seen_fail"], "probe", f"{key} has never been seen to fail; break the code once to prove the check works")
+	ordered = sorted(entries, key=lambda e: e["severity"])
+	# Invariant commands are read-only by contract (verify grammar), so they
+	# run in a pool; results are consumed below in the original sorted order,
+	# keeping ledger and report output identical to sequential execution.
+	workers = parallel_workers()
+	if workers > 1 and len(ordered) > 1:
+		with ThreadPoolExecutor(max_workers=workers) as pool:
+			run_results = list(pool.map(lambda it: _run(r.root, it["run"]), ordered))
+	else:
+		run_results = [_run(r.root, it["run"]) for it in ordered]
+	for item, result in zip(ordered, run_results, strict=True):
+		_record_result(r, item, result, ledger, scores, results)
 
 	print(f"ran {len(entries)} checks in {time.monotonic() - started:.0f}s")
 	for name in DIMENSIONS:

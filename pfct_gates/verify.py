@@ -8,8 +8,9 @@ import os
 import re
 import shlex
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 
-from pfct_gates.core import EM_DASH, P, expect_ok, load_map, text
+from pfct_gates.core import EM_DASH, P, expect_ok, load_map, parallel_workers, text
 
 
 # ratchet: complexity debt, to be split into per-section helpers (see pfct_gates/DEBT.md)
@@ -226,32 +227,33 @@ def _changed_paths(before, after):
 	return sorted(p for p in set(before) | set(after) if before.get(p) != after.get(p))
 
 
-def _recheck_one(r, item, regressions, unscored):
+def _recheck_filter(r, item):
+	"""Return the runnable verify_cmd, or None after handling skip/refusal."""
 	fid = item.get("id", "?")
-	status = item.get("status")
 	cmd = item.get("verify_cmd")
 	if not cmd or cmd == "manual":
-		print(f"  - {fid}: {status}, manual, skipped")
-		return
+		print(f"  - {fid}: {item.get('status')}, manual, skipped")
+		return None
 	if DESTRUCTIVE_CMD.search(str(cmd)):
 		# Monotonic safety guard (harness design): a refusal here cannot be
 		# re-allowed by later stages, and the command is never executed.
 		r.ok(False, "recheck/safety",
 			f"{fid}: verify_cmd matches a destructive pattern, refusing to execute it: {str(cmd)[:80]!r}")
-		return
-	before = _tree_stamp(r.root)
+		return None
+	return cmd
+
+
+def _run_timed(cmd, root):
 	try:
-		proc = _run_verify_cmd(cmd, cwd=r.root)
+		return _run_verify_cmd(cmd, cwd=root)
 	except subprocess.TimeoutExpired:
-		r.ok(False, "recheck", f"{fid}: verify_cmd exceeded 120s")
-		return
-	changed = _changed_paths(before, _tree_stamp(r.root))
-	if changed:
-		# Defence in depth behind the argument grammar: a verify step is read-only,
-		# so any write it causes makes its verdict untrustworthy.
-		r.ok(False, "recheck/safety",
-			f"{fid}: verify_cmd changed the tree, verdict discarded: {changed[:5]}")
-		return
+		return "timeout"
+
+
+def _recheck_verdict(r, item, proc, regressions, unscored):
+	fid = item.get("id", "?")
+	status = item.get("status")
+	cmd = item.get("verify_cmd")
 	if proc is None:
 		# Allowlist refusal (F20-1): parsed shapes only, nothing executed.
 		r.ok(False, "recheck/safety",
@@ -284,11 +286,36 @@ def check_recheck(r):
 		return
 	regressions = []
 	unscored = []
+	runnable = []
 	for item in d.get("findings") or []:
 		if not isinstance(item, dict):
 			r.ok(False, "recheck", f"finding entry is not a mapping: {item!r}")
 			continue
-		_recheck_one(r, item, regressions, unscored)
+		cmd = _recheck_filter(r, item)
+		if cmd is not None:
+			runnable.append((item, cmd))
+	# Verification commands are read-only by grammar, so they run in a pool;
+	# the tree stamp is taken once around the batch instead of per command.
+	# Any write during the batch discards every verdict in it (fail-safe:
+	# stricter than per-item attribution, never more permissive).
+	workers = parallel_workers()
+	before = _tree_stamp(r.root)
+	if workers > 1 and len(runnable) > 1:
+		with ThreadPoolExecutor(max_workers=workers) as pool:
+			procs = list(pool.map(lambda pair: _run_timed(pair[1], r.root), runnable))
+	else:
+		procs = [_run_timed(cmd, r.root) for _item, cmd in runnable]
+	changed = _changed_paths(before, _tree_stamp(r.root))
+	for (item, _cmd), proc in zip(runnable, procs, strict=True):
+		fid = item.get("id", "?")
+		if changed:
+			r.ok(False, "recheck/safety",
+				f"{fid}: verify_cmd changed the tree, verdict discarded: {changed[:5]}")
+			continue
+		if proc == "timeout":
+			r.ok(False, "recheck", f"{fid}: verify_cmd exceeded 120s")
+			continue
+		_recheck_verdict(r, item, proc, regressions, unscored)
 	if unscored:
 		r.warn(False, "finding/expect",
 			f"verify_cmd pipes into an unscored command for {unscored}; exit code is "
