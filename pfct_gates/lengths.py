@@ -56,6 +56,42 @@ ARTIFACTS = (
 SECTION_FLOOR = 40
 RESEARCH_TOPIC = re.compile(r"docs/research/([^/]+)/")
 
+# Completed-topic README floors (non-space chars, comments stripped). A topic
+# claims completion by having SYNTHESIS.md, a notes/ folder with files, or
+# fragments/; its README's completion sections must then carry the executed
+# audit trail, not the pre-search plan. Floors sit below the smallest
+# legitimate topic in the kit corpus and above plan-only placeholder text
+# (measured 2026-12-16: karibu-platform-completion plan README vs kit topics).
+TOPIC_SECTION_FLOORS = {
+	"Sources": 300,
+	"Decisions": 200,
+	"Rejected options": 200,
+	"Negative results": 120,
+	"Citation discharge": 250,
+	"Depth review": 200,
+	"Search lanes": 80,
+}
+PLACEHOLDER_PHRASES = (
+	"populated after execution",
+	"filled after synthesis",
+	"will be populated",
+	"summarised here after execution",
+	"summarized here after execution",
+	"to be filled after",
+	"filled in after execution",
+)
+
+
+def _topic_completed(r, readme_path):
+	topic_dir = os.path.dirname(readme_path)
+	if os.path.isfile(os.path.join(topic_dir, "SYNTHESIS.md")):
+		return True
+	for sub in ("notes", "fragments"):
+		extra = os.path.join(topic_dir, sub)
+		if os.path.isdir(extra) and any(os.path.isfile(os.path.join(extra, f)) for f in os.listdir(extra)):
+			return True
+	return False
+
 
 def _legacy_topics(r):
 	"""Topics the research scope lists as legacy: reported elsewhere, not held to the rules here."""
@@ -75,7 +111,7 @@ def _sections(body):
 	return out
 
 
-def _check_file(r, path, label, page=False):
+def _check_file(r, path, label, page=False, topic_completed=False):
 	rel = os.path.relpath(path, r.root)
 	body = text(path)
 	if path.endswith(".md") and not page:
@@ -85,6 +121,17 @@ def _check_file(r, path, label, page=False):
 			size = len(re.sub(r"\s", "", re.sub(r"<!--.*?-->", "", content, flags=re.S)))
 			r.ok(size >= SECTION_FLOOR, "length",
 				f"{rel}: section {head!r} has {size} non-space chars; a section needs at least {SECTION_FLOOR}")
+			if topic_completed and head in TOPIC_SECTION_FLOORS:
+				floor = TOPIC_SECTION_FLOORS[head]
+				r.ok(size >= floor, "length",
+					f"{rel}: completed-topic section {head!r} has {size} non-space chars; "
+					f"the audit trail needs at least {floor} (DEEP-RESEARCH.md section 8 completion contract)")
+		if topic_completed:
+			lowered = body.lower()
+			for phrase in PLACEHOLDER_PHRASES:
+				r.ok(phrase not in lowered, "length",
+					f"{rel}: contains plan placeholder {phrase!r}; a completed topic's README records "
+					"what was executed, not what will be populated after execution")
 	else:
 		r.ok(bool(body.strip()), "length", f"{rel}: empty; a {label} must carry content")
 
@@ -96,7 +143,9 @@ def check_lengths(r):
 			topic = RESEARCH_TOPIC.search(os.path.relpath(path, r.root))
 			if topic and topic.group(1) in legacy:
 				continue
-			_check_file(r, path, label)
+			is_topic_readme = bool(topic) and os.path.basename(path) == "README.md"
+			_check_file(r, path, label,
+				topic_completed=is_topic_readme and _topic_completed(r, path))
 	# A stored page is a full copy, named by the source's `markdown` field. Extracts share the
 	# md/ folder with them but are quote files, so they are not held to the page rule.
 	sources_path = os.path.join(r.root, "docs", "research", "sources.yaml")

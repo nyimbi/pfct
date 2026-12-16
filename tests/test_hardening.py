@@ -159,6 +159,50 @@ class MalformedArtifactHardeningTest(unittest.TestCase):
 		self.assertFalse(any("[phase-1]" in f or "[phase-2]" in f for f in report.failures), report.failures)
 		self.assertTrue(any("frontier-only" in a for a in report.advisories), report.advisories)
 
+	def _write_topic(self, completed, body):
+		self.write("docs/research/demo-topic/README.md", body)
+		if completed:
+			self.write("docs/research/demo-topic/SYNTHESIS.md", "# Synthesis\n\nEvidence gathered and archived.\n")
+
+	def test_completed_topic_placeholder_readme_fails(self):
+		# Regression (karibu-platform-completion): a README left at its
+		# pre-search plan state passed the 40-char floor while its completion
+		# sections held only instructions to a future author.
+		body = ("# Topic\n\n## Sources\n\nPopulated after execution. Registry pointer here.\n\n"
+			"## Citation discharge\n\nOne block per claim. Populated in SYNTHESIS.md and summarised here after execution.\n\n"
+			"## Depth review\n\nFilled after synthesis with six axis scores and the weakest claim.\n")
+		self._write_topic(completed=True, body=body)
+		report = Report(self.root)
+		check_lengths(report)
+		self.assertTrue(any("placeholder" in f for f in report.failures), report.failures)
+		self.assertTrue(any("completed-topic section" in f for f in report.failures), report.failures)
+
+	def test_plan_only_topic_is_exempt_from_completion_floors(self):
+		body = ("# Topic\n\n## Sources\n\nPopulated after execution. Registry pointer here.\n\n"
+			"## Citation discharge\n\nOne block per claim, summarised here after execution.\n")
+		self._write_topic(completed=False, body=body)
+		report = Report(self.root)
+		check_lengths(report)
+		self.assertFalse(any("placeholder" in f or "completed-topic" in f for f in report.failures),
+			report.failures)
+
+	def test_completed_topic_with_substance_passes(self):
+		def sect(n):
+			return ("evidence recorded here with sources and dates " * 40)[:n]
+		body = ("# Topic\n\n"
+			f"## Sources\n\n{sect(400)}\n\n"
+			f"## Decisions\n\n{sect(300)}\n\n"
+			f"## Negative results\n\n{sect(200)}\n\n"
+			f"## Citation discharge\n\n{sect(400)}\n\n"
+			f"## Depth review\n\n{sect(300)}\n\n"
+			f"## Search lanes\n\n{sect(150)}\n\n"
+			f"## Rejected options\n\n{sect(300)}\n")
+		self._write_topic(completed=True, body=body)
+		report = Report(self.root)
+		check_lengths(report)
+		self.assertFalse(any("placeholder" in f or "completed-topic" in f for f in report.failures),
+			report.failures)
+
 
 if __name__ == "__main__":
 	unittest.main()
