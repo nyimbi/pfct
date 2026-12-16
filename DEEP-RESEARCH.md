@@ -28,7 +28,7 @@ Write two or three framings and choose one. For a guard-management platform, "se
 
 ## 2. Decompose
 
-A market question decomposes into sub-questions that can each be answered or recorded as unanswered. A deep-research topic decomposes into at least eight such sub-questions (editorial protocol choice to prevent thin decompositions, not evidence-derived; the market-landscape table below is the genre minimum, deep-research topics go deeper). A deep-research topic decomposes into at least eight such sub-questions (editorial protocol choice to prevent thin decompositions, not evidence-derived; the market-landscape table below is the genre minimum, deep-research topics go deeper). A deep-research topic decomposes into at least eight such sub-questions; fewer is a framing failure unless the note records why the question genuinely has fewer unknowns (split by facet, entity, source class, method, perspective, or time period rather than padding).
+A market question decomposes into sub-questions that can each be answered or recorded as unanswered. A deep-research topic decomposes into at least eight such sub-questions (editorial protocol choice to prevent thin decompositions, not evidence-derived; the market-landscape table below is the genre minimum, deep-research topics go deeper). A deep-research topic decomposes into at least eight such sub-questions; fewer is a framing failure unless the note records why the question genuinely has fewer unknowns (split by facet, entity, source class, method, perspective, or time period rather than padding).
 
 | Sub-question | What it settles |
 |---|---|
@@ -127,6 +127,26 @@ Five outputs, each required:
 | `## Gaps` | capabilities nobody ships |
 | `## Limitations` | what the method could not settle |
 | `## Depth review` | stage 9: six scores, the weakest claim, what would change it, what was not checked, what was fixed |
+
+**Prefatory table.** Both documents open with a prefatory table immediately under the title, before any prose: README carries Topic slug, Research date(s), Decision this informs, and Status/Revision; SYNTHESIS.md carries Topic, Research dates, Audit trail pointer, and Claims pointer. Prefatory matter as bold lines or prose paragraphs is not the format — a reader (or a later lane with bounded context) must be able to scan slug, dates, decision, and status in four rows without reading a sentence.
+
+### README completion contract
+
+The README is written in two passes: framing before searching (Market definition, Sub-questions, Method), and the audit trail after execution. **A completed topic's README contains no plan placeholder text in its completion sections** — the `lengths` gate fails a topic that claims completion (SYNTHESIS.md present, or notes/fragments executed) while any of these sections still reads as instructions to a future author ("populated after execution", "filled after synthesis", and kin), or falls under its substance floor. Plan-only text is legitimate only before execution begins, and only in the framing sections.
+
+What each completion section must contain (the gate floors are contractual minimums, not quality targets):
+
+| Section | Required content | Floor (non-space chars) |
+|---|---|---|
+| `## Sources` | per-question source counts, class and credibility-band breakdown, PRISMA screening numbers, pointer to the registry rows | 300 |
+| `## Decisions` | one row per decision: evidence, rejected alternative, reversal condition | 200 |
+| `## Rejected options` | each rejected option with the evidence or reasoning that killed it | 200 |
+| `## Negative results` | named attempts (lane, query or URL, outcome) for everything not fetched or downgraded | 120 |
+| `## Citation discharge` | full discharge blocks (requirement, conditions, discharge, derivation, stop) for each load-bearing claim group | 250 |
+| `## Depth review` | six scored axes each with a sentence, the weakest claim, what would change it, what was not checked, what was fixed during research | 200 |
+| `## Search lanes` | lanes actually used, with dates and what each lane returned or refused | 80 |
+
+Floors are calibrated below the smallest legitimate completed topic in the kit corpus; they catch stubs and plan-masquerading-as-completion, never thin-but-real sections. Quality beyond the floor is judged at stage 9: a section that meets its floor with generic prose ("sources were gathered and assessed") fails the depth review on specificity even though the gate passes it.
 
 ## The synthesis document
 
