@@ -62,6 +62,7 @@ def check_research(r):  # noqa: C901, PLR0915
 				f"{sid}: archive {arc!r} is not under docs/research/sources/"):
 			continue
 		ap = os.path.join(r.root, arc)
+		quotes = []
 		if r.ok(os.path.isfile(ap), "research", f"{sid}: archive {arc} does not exist"):
 			size = os.path.getsize(ap)
 			r.ok(size >= 200, "research", f"{sid}: archive is a stub ({size} bytes)")

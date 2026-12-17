@@ -2452,3 +2452,41 @@ class PhaseFrontierTest(unittest.TestCase):
 		self.assertEqual(report.failures[0].split("]")[0], "[phase-3")
 		clean = self.run_with(failing=set())
 		self.assertEqual(clean.failures, [])
+
+
+class ResearchQuoteScopeTest(unittest.TestCase):
+	"""A source's quotes are checked against its own stored markdown, never another source's."""
+
+	def setUp(self):
+		self.tmp = tempfile.mkdtemp(prefix="pfct-quotes-")
+		self.addCleanup(shutil.rmtree, self.tmp, True)
+
+	def source(self, sid, with_archive, quote):
+		page = f"# {sid}\n\n" + ("Body text of the stored page, long enough to be a page. " * 30) + f"\n\n{quote}\n"
+		_wt(self.tmp, f"docs/research/sources/md/{sid}.md", page)
+		if with_archive:
+			_wt(self.tmp, f"docs/research/sources/{sid}.md",
+				f"# {sid}\n\n- locator: section 1\n\n> {quote}\n\n- locator: section 2\n\n> {quote}\n")
+		return {"id": sid, "tier": "T2", "url": f"https://{sid}.example/", "fetched": "2026-12-18",
+			"archive": f"docs/research/sources/{sid}.md", "archive_exception": "scrape_markdown"}
+
+	def run_gate(self, sources):
+		_wy(self.tmp, "docs/research/sources.yaml", {"schema_version": 1, "sources": sources})
+		_wt(self.tmp, "docs/research/sources/INDEX.md",
+			"| " + " | ".join(f"{s['id']}.md" for s in sources) + " |\n")
+		report = checker.Report(self.tmp)
+		checker.check_research(report)
+		return report
+
+	def test_missing_archive_is_not_checked_against_the_previous_sources_quotes(self):
+		quote_a = "Alpha passage that only the first source quotes, " * 4
+		a = self.source("src-a", True, quote_a)
+		b = self.source("src-b", False, "Beta page text that differs entirely from alpha. " * 4)
+		report = self.run_gate([a, b])
+		self.assertFalse(failures_about(report, "src-b: quoted passage is not in the stored markdown"), report.failures)
+		self.assertTrue(failures_about(report, "src-b: archive docs/research/sources/src-b.md does not exist"))
+
+	def test_first_source_with_missing_archive_does_not_crash(self):
+		b = self.source("src-b", False, "Beta page text. " * 10)
+		report = self.run_gate([b])
+		self.assertTrue(failures_about(report, "src-b: archive docs/research/sources/src-b.md does not exist"))
