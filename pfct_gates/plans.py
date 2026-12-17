@@ -24,22 +24,13 @@ OPEN_QUESTIONS = re.compile(
 	r"if needed|figure out|work out)\b", re.I)
 
 
-# ratchet: complexity debt, to be split into per-section helpers (see pfct_gates/DEBT.md)
-def check_plans(r):  # noqa: C901, PLR0915
+def check_plans(r):
 	base = os.path.join(r.root, "docs", "plans", "pfct")
 	r.ok(os.path.isdir(base), "plans", "missing docs/plans/pfct")
 	for name in ("README.md", "plan.yaml", "milestones.md"):
 		r.ok(os.path.isfile(os.path.join(base, name)), "plans",
 			f"missing docs/plans/pfct/{name}")
-	rat_path = os.path.join(base, "rationalization.md")
-	rat_body = text(rat_path) if os.path.isfile(rat_path) else ""
-	if r.strict:
-		r.ok(os.path.isfile(rat_path), "plans",
-			"missing docs/plans/pfct/rationalization.md; Phase 9 rationalization is required before execution (plans --strict)")
-	if rat_body:
-		for heading in ("## Completeness", "## Correctness", "## Implementability",
-						"## Reliability", "## Robustness", "## Detail"):
-			substance(r, rat_body, "rationalization.md", heading, 100, "plans")
+	_plans_rationalization(r, base)
 	ppath = os.path.join(base, "plan.yaml")
 	if not os.path.isfile(ppath):
 		return
@@ -50,7 +41,27 @@ def check_plans(r):  # noqa: C901, PLR0915
 	if not r.ok(isinstance(items, list) and len(items) >= 1, "plans",
 			"plan.yaml must contain a non-empty items list"):
 		return
+	_plans_handoff(r)
+	findings, fids, ckeys, src_ids = _plans_joins(r)
+	graph = _plans_items(r, items, base, fids, ckeys, src_ids)
+	_plans_dependencies(r, graph)
+	_plans_coverage(r, items, findings)
+	_plans_fingerprint(r, base)
 
+
+def _plans_rationalization(r, base):
+	rat_path = os.path.join(base, "rationalization.md")
+	rat_body = text(rat_path) if os.path.isfile(rat_path) else ""
+	if r.strict:
+		r.ok(os.path.isfile(rat_path), "plans",
+			"missing docs/plans/pfct/rationalization.md; Phase 9 rationalization is required before execution (plans --strict)")
+	if rat_body:
+		for heading in ("## Completeness", "## Correctness", "## Implementability",
+						"## Reliability", "## Robustness", "## Detail"):
+			substance(r, rat_body, "rationalization.md", heading, 100, "plans")
+
+
+def _plans_handoff(r):
 	# The plan ends by leaving a generated implementation prompt for the
 	# implementing agent; freshness is gate-checked so it cannot go stale.
 	handoff_path = os.path.join(r.root, HANDOFF_REL)
@@ -60,6 +71,8 @@ def check_plans(r):  # noqa: C901, PLR0915
 			r.ok(fh.read() == handoff_text(r.root), "plans",
 				f"{HANDOFF_REL} is stale against plan.yaml; regenerate with pfct-check handoff --root .")
 
+
+def _plans_joins(r):
 	fd = load_map(r, P(r.root, "findings.yaml"), "plans") or {}
 	findings = fd.get("findings") or []
 	fids = {x.get("id") for x in findings if isinstance(x, dict)}
@@ -71,7 +84,10 @@ def check_plans(r):  # noqa: C901, PLR0915
 		sd = load_map(r, spath, "plans") or {}
 		if isinstance(sd, dict):
 			src_ids = {s.get("id") for s in sd.get("sources") or [] if isinstance(s, dict)}
+	return findings, fids, ckeys, src_ids
 
+
+def _plans_items(r, items, base, fids, ckeys, src_ids):
 	ids = [it.get("id") for it in items if isinstance(it, dict)]
 	r.ok(len(ids) == len(set(ids)), "plans", "plan item ids are not unique")
 	graph = {}
@@ -79,79 +95,99 @@ def check_plans(r):  # noqa: C901, PLR0915
 		if not isinstance(it, dict):
 			r.ok(False, "plans", f"plan item is not a mapping: {it!r}")
 			continue
-		pid = it.get("id")
-		need = {"id", "title", "workstream", "effort", "exit_test", "owner"}
-		missing = need - set(it)
-		r.ok(not missing, "plans", f"plan item {pid} missing {sorted(missing)}")
-		r.ok(it.get("effort") in EFFORTS, "plans",
-			f"{pid}: effort {it.get('effort')!r} not in {list(EFFORTS)}")
-		r.warn(it.get("effort") != "xl", "plans", f"{pid} is XL and must be split before scheduling")
-		r.ok(len(str(it.get("exit_test") or "")) >= 8, "plans",
-			f"{pid}: exit_test is empty or too short to be runnable")
-		f = it.get("findings") or []
-		c = it.get("capabilities") or []
-		r.ok(bool(f) or bool(c), "plans", f"{pid} cites no finding and no capability")
-		r.ok(len(c) <= 3, "plans",
-			f"{pid} cites {len(c)} capabilities; an item closes at most 3. A larger set is a programme, "
-			"and a programme scheduled as one item is a block waiting to happen")
-		r.ok(len(f) <= 4, "plans",
-			f"{pid} cites {len(f)} findings; split it so each fix has its own exit test")
-		unknown_f = [x for x in f if x not in fids]
-		r.ok(not unknown_f, "plans", f"{pid} cites findings not in findings.yaml: {unknown_f}")
-		unknown_c = [x for x in c if x not in ckeys]
-		r.ok(not unknown_c, "plans", f"{pid} cites capabilities not in the taxonomy: {unknown_c}")
-		ws = it.get("workstream")
-		r.ok(bool(ws) and os.path.isfile(os.path.join(base, f"{ws}.md")), "plans",
-			f"{pid}: workstream {ws!r} has no docs/plans/pfct/{ws}.md")
-		graph[pid] = list(it.get("depends_on") or [])
+		_plan_item(r, it, base, fids, ckeys, src_ids, graph)
+	return graph
 
-		ipath = os.path.join(base, "items", f"{pid}.md")
-		if not r.ok(os.path.isfile(ipath), "plans",
-				f"{pid}: missing docs/plans/pfct/items/{pid}.md"):
+
+def _plan_item(r, it, base, fids, ckeys, src_ids, graph):
+	pid = it.get("id")
+	need = {"id", "title", "workstream", "effort", "exit_test", "owner"}
+	missing = need - set(it)
+	r.ok(not missing, "plans", f"plan item {pid} missing {sorted(missing)}")
+	r.ok(it.get("effort") in EFFORTS, "plans",
+		f"{pid}: effort {it.get('effort')!r} not in {list(EFFORTS)}")
+	r.warn(it.get("effort") != "xl", "plans", f"{pid} is XL and must be split before scheduling")
+	r.ok(len(str(it.get("exit_test") or "")) >= 8, "plans",
+		f"{pid}: exit_test is empty or too short to be runnable")
+	f = it.get("findings") or []
+	c = it.get("capabilities") or []
+	r.ok(bool(f) or bool(c), "plans", f"{pid} cites no finding and no capability")
+	r.ok(len(c) <= 3, "plans",
+		f"{pid} cites {len(c)} capabilities; an item closes at most 3. A larger set is a programme, "
+		"and a programme scheduled as one item is a block waiting to happen")
+	r.ok(len(f) <= 4, "plans",
+		f"{pid} cites {len(f)} findings; split it so each fix has its own exit test")
+	unknown_f = [x for x in f if x not in fids]
+	r.ok(not unknown_f, "plans", f"{pid} cites findings not in findings.yaml: {unknown_f}")
+	unknown_c = [x for x in c if x not in ckeys]
+	r.ok(not unknown_c, "plans", f"{pid} cites capabilities not in the taxonomy: {unknown_c}")
+	ws = it.get("workstream")
+	r.ok(bool(ws) and os.path.isfile(os.path.join(base, f"{ws}.md")), "plans",
+		f"{pid}: workstream {ws!r} has no docs/plans/pfct/{ws}.md")
+	graph[pid] = list(it.get("depends_on") or [])
+	_plan_item_document(r, pid, base, it, f, c, src_ids)
+
+
+def _plan_item_document(r, pid, base, it, f, c, src_ids):
+	ipath = os.path.join(base, "items", f"{pid}.md")
+	if not r.ok(os.path.isfile(ipath), "plans",
+			f"{pid}: missing docs/plans/pfct/items/{pid}.md"):
+		return
+	body = text(ipath)
+	for heading in ITEM_SECTIONS:
+		substance(r, body, f"{pid} item", heading, 100, "plans")
+	_plan_item_decisions(r, pid, body)
+	sections = {}
+	for heading in ITEM_SECTIONS:
+		sections[heading] = body.split(heading, 1)[-1].split("\n## ", 1)[0]
+	if f or c:
+		ctx = sections.get("## Context and evidence", "")
+		r.ok(any(x in ctx for x in f) or any(x in ctx for x in c), "plans",
+			f"{pid}: ## Context and evidence cites neither its findings {f} "
+			f"nor its capabilities {c}")
+	_plan_item_files(r, pid, sections.get("## Files touched", ""))
+	alg = sections.get("## Algorithm and complexity", "")
+	r.ok("docs/research/sources/" in alg or any(sid and sid in alg for sid in src_ids), "plans",
+		f"{pid}: ## Algorithm and complexity cites no archived source")
+	acc = " ".join(sections.get("## Acceptance", "").split())
+	et = " ".join(str(it.get("exit_test") or "").split())
+	r.ok(bool(et) and et in acc, "plans",
+		f"{pid}: ## Acceptance does not contain the plan.yaml exit_test")
+
+
+def _plan_item_decisions(r, pid, body):
+	sec = body.split("## Decisions closed", 1)[-1].split("\n## ", 1)[0]
+	rows = [row for row in sec.splitlines()
+		if row.startswith("| ") and "---" not in row and not row.startswith("| Decision")]
+	r.ok(len(rows) >= 2, "plans",
+		f"{pid}: {len(rows)} decision(s) closed; two is the floor for a non-trivial item")
+	for m in OPEN_QUESTIONS.finditer(strip_fences(body)):
+		r.ok(False, "plans",
+			f"{pid}: open decision phrase {m.group(0)!r}; close it before the item is scheduled")
+
+
+def _plan_item_files(r, pid, files_section):
+	seen_paths = set()
+	for line in files_section.splitlines():
+		m = re.search(r"`([^`]+)`", line)
+		if not m or m.group(1) in seen_paths:
 			continue
-		body = text(ipath)
-		for heading in ITEM_SECTIONS:
-			substance(r, body, f"{pid} item", heading, 100, "plans")
-		sec = body.split("## Decisions closed", 1)[-1].split("\n## ", 1)[0]
-		rows = [row for row in sec.splitlines()
-			if row.startswith("| ") and "---" not in row and not row.startswith("| Decision")]
-		r.ok(len(rows) >= 2, "plans",
-			f"{pid}: {len(rows)} decision(s) closed; two is the floor for a non-trivial item")
-		for m in OPEN_QUESTIONS.finditer(strip_fences(body)):
-			r.ok(False, "plans",
-				f"{pid}: open decision phrase {m.group(0)!r}; close it before the item is scheduled")
-		sections = {}
-		for heading in ITEM_SECTIONS:
-			sections[heading] = body.split(heading, 1)[-1].split("\n## ", 1)[0]
-		if f or c:
-			ctx = sections.get("## Context and evidence", "")
-			r.ok(any(x in ctx for x in f) or any(x in ctx for x in c), "plans",
-				f"{pid}: ## Context and evidence cites neither its findings {f} "
-				f"nor its capabilities {c}")
-		seen_paths = set()
-		for line in sections.get("## Files touched", "").splitlines():
-			m = re.search(r"`([^`]+)`", line)
-			if not m or m.group(1) in seen_paths:
-				continue
-			seen_paths.add(m.group(1))
-			tpath = m.group(1)
-			if "/" not in tpath or "*" in tpath or tpath.endswith("/"):
-				continue
-			r.ok(os.path.exists(os.path.join(r.root, tpath)) or "new" in line.lower(), "plans",
-				f"{pid}: touched path {tpath!r} does not exist and is not marked new")
-		alg = sections.get("## Algorithm and complexity", "")
-		r.ok("docs/research/sources/" in alg or any(sid and sid in alg for sid in src_ids), "plans",
-			f"{pid}: ## Algorithm and complexity cites no archived source")
-		acc = " ".join(sections.get("## Acceptance", "").split())
-		et = " ".join(str(it.get("exit_test") or "").split())
-		r.ok(bool(et) and et in acc, "plans",
-			f"{pid}: ## Acceptance does not contain the plan.yaml exit_test")
+		seen_paths.add(m.group(1))
+		tpath = m.group(1)
+		if "/" not in tpath or "*" in tpath or tpath.endswith("/"):
+			continue
+		r.ok(os.path.exists(os.path.join(r.root, tpath)) or "new" in line.lower(), "plans",
+			f"{pid}: touched path {tpath!r} does not exist and is not marked new")
 
+
+def _plans_dependencies(r, graph):
 	for pid, deps in graph.items():
 		unknown = [x for x in deps if x not in graph]
 		r.ok(not unknown, "plans", f"{pid} depends on unknown items {unknown}")
 	r.ok(not has_cycle(graph), "plans", "dependency cycle in plan.yaml")
 
+
+def _plans_coverage(r, items, findings):
 	covered = {x for it in items if isinstance(it, dict) for x in (it.get("findings") or [])}
 	required_planned = {x.get("id") for x in findings
 						if isinstance(x, dict) and x.get("status") not in ("fixed", "disputed", "unverifiable")}
@@ -161,27 +197,32 @@ def check_plans(r):  # noqa: C901, PLR0915
 		"severity, P3 included: deferral is not a disposition (fix it, dispute it with evidence, or mark it "
 		"unverifiable with named manual checks instead)")
 
-	if os.path.isdir(os.path.join(r.root, ".git")):
-		tpath = os.path.join(base, "execution", "todo.yaml")
-		started = False
-		if os.path.isfile(tpath):
-			td = load_map(r, tpath, "plans") or {}
-			started = any(i.get("status") in ("done", "in_progress")
-				for i in td.get("items") or [])
-		if not started:
-			current, paths = dirty_fingerprint(r.root)
-			ipath = P(r.root, "intake.yaml")
-			baseline = None
-			if os.path.isfile(ipath):
-				iv = load_map(r, ipath, "plans") or {}
-				baseline = iv.get("git_baseline")
-			if baseline:
-				recorded = set(iv.get("git_dirty") or [])
-				new_paths = sorted(set(paths) - recorded)
-				if current != baseline:
-					changed = new_paths or sorted(recorded & set(paths))
-					r.ok(False, "plans",
-						f"tree changed outside the docs roots since intake, contents or status "
-						f"in: {changed[:5]}")
-			else:
-				r.ok(not paths, "plans", f"source modified before execution: {paths[:5]}")
+
+def _plans_fingerprint(r, base):
+	if not os.path.isdir(os.path.join(r.root, ".git")):
+		return
+	tpath = os.path.join(base, "execution", "todo.yaml")
+	started = False
+	if os.path.isfile(tpath):
+		td = load_map(r, tpath, "plans") or {}
+		started = any(i.get("status") in ("done", "in_progress")
+			for i in td.get("items") or [])
+	if started:
+		return
+	current, paths = dirty_fingerprint(r.root)
+	ipath = P(r.root, "intake.yaml")
+	baseline = None
+	iv = {}
+	if os.path.isfile(ipath):
+		iv = load_map(r, ipath, "plans") or {}
+		baseline = iv.get("git_baseline")
+	if baseline:
+		recorded = set(iv.get("git_dirty") or [])
+		new_paths = sorted(set(paths) - recorded)
+		if current != baseline:
+			changed = new_paths or sorted(recorded & set(paths))
+			r.ok(False, "plans",
+				f"tree changed outside the docs roots since intake, contents or status "
+				f"in: {changed[:5]}")
+	else:
+		r.ok(not paths, "plans", f"source modified before execution: {paths[:5]}")
