@@ -109,8 +109,7 @@ def check_lane_join(r, tax_keys):
 			f"{key}: introduced_by lane {lane} never declares it (no **capability:** line in that lane)")
 
 
-# ratchet: complexity debt, to be split into per-section helpers (see pfct_gates/DEBT.md)
-def check_capability(r):  # noqa: C901, PLR0915
+def check_capability(r):
 	ref = "capability"
 	tax = load_map(r, P(r.root, "capability-taxonomy.yaml"), ref) or {}
 	model = load_map(r, P(r.root, "capability-model.yaml"), ref) or {}
@@ -118,8 +117,26 @@ def check_capability(r):  # noqa: C901, PLR0915
 		tax = {}
 	if not isinstance(model, dict):
 		model = {}
+	src_index = _capability_source_index(r, ref)
+	selected_ids = _capability_selected_ids(r, ref)
+	tax_keys = _capability_taxonomy(r, tax, ref)
+	plan_caps, fix_texts = _capability_joins(r, ref)
 
-	# Source registry: frontier and standard citations must resolve against it.
+	def joined(cid):
+		if cid in plan_caps:
+			return True
+		pat = re.compile(r"(?<![A-Za-z0-9_.])" + re.escape(cid) + r"(?![A-Za-z0-9_.])")
+		return any(pat.search(t) for t in fix_texts)
+
+	caps = model.get("capabilities") or []
+	r.ok(isinstance(caps, list), ref, "capability-model.yaml has no capabilities list")
+	state = _capability_model_entries(r, caps if isinstance(caps, list) else [],
+		tax_keys, src_index, selected_ids, joined)
+	_capability_model_summary(r, caps, tax_keys, state)
+
+
+def _capability_source_index(r, ref):
+	"""Frontier and standard citations resolve against this registry."""
 	src_index = {}
 	spath = os.path.join(r.root, "docs", "research", "sources.yaml")
 	if os.path.isfile(spath):
@@ -129,8 +146,11 @@ def check_capability(r):  # noqa: C901, PLR0915
 		for s in sd.get("sources") or []:
 			if isinstance(s, dict) and s.get("id"):
 				src_index[s["id"]] = s
+	return src_index
 
-	# Selected competitors, for the table_stakes evidence rule.
+
+def _capability_selected_ids(r, ref):
+	"""Selected competitors, for the table_stakes evidence rule."""
 	selected_ids = set()
 	ipath = P(r.root, "intake.yaml")
 	if os.path.isfile(ipath):
@@ -144,40 +164,50 @@ def check_capability(r):  # noqa: C901, PLR0915
 		if not selected_ids:
 			selected_ids = {c.get("id") for c in block.get("candidates") or []
 				if isinstance(c, dict) and c.get("selected")}
+	return selected_ids
 
-	# Taxonomy: unique dotted keys, each with an owning lane (CAPABILITY.md "The join").
+
+def _capability_taxonomy(r, tax, ref):
+	"""Unique dotted keys, each with an owning lane (CAPABILITY.md "The join")."""
 	tax_entries = tax.get("keys") or []
 	r.ok(isinstance(tax_entries, list), ref, "capability-taxonomy.yaml has no keys list")
 	tax_keys = {}
 	lane_numbers = {n for n, _ in lane_files(r.root)}
 	for i, entry in enumerate(tax_entries if isinstance(tax_entries, list) else []):
-		if isinstance(entry, str):
-			entry = {"key": entry}
-		if not isinstance(entry, dict):
-			r.ok(False, ref, f"taxonomy entry {i} is not a mapping")
-			continue
-		key = entry.get("key")
-		r.ok(isinstance(key, str) and bool(key), ref, f"taxonomy entry {i} has no key")
-		if not isinstance(key, str) or not key:
-			continue
-		r.ok(key not in tax_keys, ref, f"duplicate taxonomy key {key}")
-		r.ok(bool(CAP_KEY.match(key)), ref,
-			f"taxonomy key {key!r} is not a dotted capability key (prefix.name)")
-		missing = {"owner_service", "introduced_by", "description"} - set(entry)
-		r.ok(not missing, ref, f"taxonomy key {key} missing {sorted(missing)}")
-		introduced = entry.get("introduced_by")
-		r.ok(is_int(introduced), ref, f"{key}: introduced_by {introduced!r} is not a lane number")
-		if is_int(introduced) and lane_numbers:
-			r.ok(introduced in lane_numbers, ref,
-				f"{key}: introduced_by lane {introduced} has no lane file; a key with no lane is untracked")
-		tax_keys[key] = entry
+		_capability_taxonomy_entry(r, i, entry, tax_keys, lane_numbers, ref)
 	ordered = [e.get("key") if isinstance(e, dict) else e for e in tax_entries]
 	r.warn(all(isinstance(x, str) for x in ordered) and ordered == sorted(ordered), ref,
 		"taxonomy keys are not sorted; the registry is sorted")
 	if lane_numbers:
 		check_lane_join(r, tax_keys)
+	return tax_keys
 
-	# Plan and finding joins, resolved once.
+
+def _capability_taxonomy_entry(r, i, entry, tax_keys, lane_numbers, ref):
+	if isinstance(entry, str):
+		entry = {"key": entry}
+	if not isinstance(entry, dict):
+		r.ok(False, ref, f"taxonomy entry {i} is not a mapping")
+		return
+	key = entry.get("key")
+	r.ok(isinstance(key, str) and bool(key), ref, f"taxonomy entry {i} has no key")
+	if not isinstance(key, str) or not key:
+		return
+	r.ok(key not in tax_keys, ref, f"duplicate taxonomy key {key}")
+	r.ok(bool(CAP_KEY.match(key)), ref,
+		f"taxonomy key {key!r} is not a dotted capability key (prefix.name)")
+	missing = {"owner_service", "introduced_by", "description"} - set(entry)
+	r.ok(not missing, ref, f"taxonomy key {key} missing {sorted(missing)}")
+	introduced = entry.get("introduced_by")
+	r.ok(is_int(introduced), ref, f"{key}: introduced_by {introduced!r} is not a lane number")
+	if is_int(introduced) and lane_numbers:
+		r.ok(introduced in lane_numbers, ref,
+			f"{key}: introduced_by lane {introduced} has no lane file; a key with no lane is untracked")
+	tax_keys[key] = entry
+
+
+def _capability_joins(r, ref):
+	"""Plan and finding joins, resolved once."""
 	plan_caps = set()
 	plan_path = os.path.join(r.root, "docs", "plans", "pfct", "plan.yaml")
 	if os.path.isfile(plan_path):
@@ -194,198 +224,227 @@ def check_capability(r):  # noqa: C901, PLR0915
 	for f in fd.get("findings") or []:
 		if isinstance(f, dict) and f.get("required_fix"):
 			fix_texts.append(str(f["required_fix"]))
+	return plan_caps, fix_texts
 
-	def joined(cid):
-		if cid in plan_caps:
-			return True
-		pat = re.compile(r"(?<![A-Za-z0-9_.])" + re.escape(cid) + r"(?![A-Za-z0-9_.])")
-		return any(pat.search(t) for t in fix_texts)
 
-	caps = model.get("capabilities") or []
-	r.ok(isinstance(caps, list), ref, "capability-model.yaml has no capabilities list")
-	seen_ids = set()
-	hygiene_seen = set()
-	agentic_seen = set()
-	management_seen = set()
-	per_domain = {}
-	per_importance = {}
+def _capability_model_entries(r, caps, tax_keys, src_index, selected_ids, joined):
+	state = {"ids": set(), "hygiene": set(), "management": set(), "agentic": set(),
+		"per_domain": {}, "per_importance": {}}
+	for entry in caps:
+		_capability_model_entry(r, entry, tax_keys, src_index, selected_ids, joined, state)
+	return state
 
-	for entry in caps if isinstance(caps, list) else []:
-		if not isinstance(entry, dict):
-			r.ok(False, ref, "capability-model entry is not a mapping")
-			continue
-		cid = entry.get("id")
-		r.ok(isinstance(cid, str) and bool(cid), ref, "capability-model entry has no id")
-		if not isinstance(cid, str) or not cid:
-			continue
-		r.ok(cid not in seen_ids, ref, f"duplicate capability-model id {cid}")
-		seen_ids.add(cid)
-		if entry.get("orphaned") is True:
-			continue
-		r.ok(cid in tax_keys, ref,
-			f"{cid}: model entry with no taxonomy key; the join is broken at the first link")
-		tax_row = tax_keys.get(cid) or {}
 
-		missing = {"domain", "statement", "importance", "class", "enumerations"} - set(entry)
-		r.ok(not missing, ref, f"{cid}: missing {sorted(missing)}")
-		importance = entry.get("importance")
-		r.ok(importance in CAP_IMPORTANCE, ref,
-			f"{cid}: importance {importance!r} not in {sorted(CAP_IMPORTANCE)}")
-		klass = entry.get("class")
-		r.ok(klass in CAP_CLASSES, ref, f"{cid}: class {klass!r} not in {sorted(CAP_CLASSES)}")
-		r.ok(bool(str(entry.get("statement") or "").strip()), ref, f"{cid}: no statement")
+def _capability_model_entry(r, entry, tax_keys, src_index, selected_ids, joined, state):
+	ref = "capability"
+	if not isinstance(entry, dict):
+		r.ok(False, ref, "capability-model entry is not a mapping")
+		return
+	cid = entry.get("id")
+	r.ok(isinstance(cid, str) and bool(cid), ref, "capability-model entry has no id")
+	if not isinstance(cid, str) or not cid:
+		return
+	r.ok(cid not in state["ids"], ref, f"duplicate capability-model id {cid}")
+	state["ids"].add(cid)
+	if entry.get("orphaned") is True:
+		return
+	r.ok(cid in tax_keys, ref,
+		f"{cid}: model entry with no taxonomy key; the join is broken at the first link")
+	tax_row = tax_keys.get(cid) or {}
 
-		enums = entry.get("enumerations") or {}
-		gone = set(CAP_ENUMERATIONS) - set(enums if isinstance(enums, dict) else {})
-		r.ok(not gone, ref, f"{cid}: enumerations missing {sorted(gone)}; record all four, even as false")
-		if isinstance(enums, dict):
-			for name in CAP_ENUMERATIONS:
-				if name in enums:
-					r.ok(isinstance(enums[name], bool), ref,
-						f"{cid}: enumerations.{name} {enums[name]!r} is not true or false")
-			hits = sum(1 for name in CAP_ENUMERATIONS if enums.get(name) is True)
-			r.warn(hits >= 3, ref,
-				f"{cid}: found by {hits} of 4 enumerations; fewer than 3 is thin evidence "
-				"for a capability claims-making entry")
-			if enums and not any(enums.get(name) is True for name in CAP_ENUMERATIONS):
-				r.ok(False, ref,
-					f"{cid}: found by none of the four enumerations; remove it from the model or evidence it "
-					"from an enumeration: an unevidenced preference is not planned work, and optional "
-					"importance with a deferral reason does not excuse it")
+	missing = {"domain", "statement", "importance", "class", "enumerations"} - set(entry)
+	r.ok(not missing, ref, f"{cid}: missing {sorted(missing)}")
+	importance = entry.get("importance")
+	r.ok(importance in CAP_IMPORTANCE, ref,
+		f"{cid}: importance {importance!r} not in {sorted(CAP_IMPORTANCE)}")
+	klass = entry.get("class")
+	r.ok(klass in CAP_CLASSES, ref, f"{cid}: class {klass!r} not in {sorted(CAP_CLASSES)}")
+	r.ok(bool(str(entry.get("statement") or "").strip()), ref, f"{cid}: no statement")
 
-		# Platform capabilities are introduced by lane 10; hygiene and management live there.
-		if entry.get("domain") == "platform" and tax_row:
-			r.ok(tax_row.get("introduced_by") == 10, ref,
-				f"{cid}: platform capability introduced_by {tax_row.get('introduced_by')!r}, "
-				"not lane 10; lane 10 owns hygiene and management")
+	_capability_enumerations(r, cid, entry)
+	# Platform capabilities are introduced by lane 10; hygiene and management live there.
+	if entry.get("domain") == "platform" and tax_row:
+		r.ok(tax_row.get("introduced_by") == 10, ref,
+			f"{cid}: platform capability introduced_by {tax_row.get('introduced_by')!r}, "
+			"not lane 10; lane 10 owns hygiene and management")
+	_capability_clusters(r, cid, entry, importance, state)
 
-		# Hygiene and management clusters: exact sets, platform domain only.
-		cluster = entry.get("cluster")
-		if importance == "hygiene":
-			r.ok(entry.get("domain") == "platform", ref,
-				f"{cid}: hygiene capability scoped to domain {entry.get('domain')!r}, not platform")
-			r.ok(cluster in HYGIENE_CLUSTERS, ref,
-				f"{cid}: cluster {cluster!r} not in the eight hygiene clusters")
-			if cluster in HYGIENE_CLUSTERS:
-				hygiene_seen.add(cluster)
-		elif importance == "management":
-			r.ok(entry.get("domain") == "platform", ref,
-				f"{cid}: management capability scoped to domain {entry.get('domain')!r}, not platform")
-			r.ok(cluster in MANAGEMENT_CLUSTERS, ref,
-				f"{cid}: cluster {cluster!r} not in the eight management clusters")
-			if cluster in MANAGEMENT_CLUSTERS:
-				management_seen.add(cluster)
-		elif importance == "agentic":
-			r.ok(entry.get("domain") == "platform", ref,
-				f"{cid}: agentic capability scoped to domain {entry.get('domain')!r}, not platform")
-			r.ok(cluster in AGENTIC_CLUSTERS, ref,
-				f"{cid}: cluster {cluster!r} not in the eight agentic clusters")
-			if cluster in AGENTIC_CLUSTERS:
-				agentic_seen.add(cluster)
-		elif cluster:
-			r.warn(False, ref, f"{cid}: carries cluster {cluster!r} but importance is {importance!r}")
+	na_reason = str(entry.get("not_applicable_reason") or "").strip()
+	if na_reason:
+		r.ok(klass == "parity", ref,
+			f"{cid}: not_applicable_reason with class {klass!r}; a cluster that does not apply "
+			"is recorded class parity with the reason")
 
-		na_reason = str(entry.get("not_applicable_reason") or "").strip()
-		if na_reason:
-			r.ok(klass == "parity", ref,
-				f"{cid}: not_applicable_reason with class {klass!r}; a cluster that does not apply "
-				"is recorded class parity with the reason")
+	frontier_evidence, standard_evidence, offering = _capability_evidence(r, cid, entry, src_index)
+	_capability_requirements(r, cid, entry, importance, klass,
+		frontier_evidence, standard_evidence, offering, selected_ids, na_reason, joined)
 
-		# Frontier and alternative evidence.
-		frontier_evidence = False
-		if entry.get("frontier") is not None:
-			frontier_evidence = _cap_frontier(r, cid, entry.get("frontier"), src_index)
-		standard = str(entry.get("standard") or "")
-		standard_evidence = False
-		if standard:
-			standard_evidence = standard in src_index
-			r.ok(standard_evidence, ref,
-				f"{cid}: standard {standard!r} is not a source id in sources.yaml; "
-				"an unevidenced standard is 'obviously every product has this'")
-		offering = entry.get("competitors_offering") or []
+	domain = entry.get("domain")
+	state["per_domain"][domain] = state["per_domain"].get(domain, 0) + 1
+	state["per_importance"][domain] = state["per_importance"].setdefault(domain, {})
+	state["per_importance"][domain][importance] = state["per_importance"][domain].get(importance, 0) + 1
 
-		if importance == "differentiating":
-			r.ok(frontier_evidence, ref,
-				f"{cid}: differentiating without a valid frontier; the frontier is the claim")
-			if klass == "parity":
-				r.ok(bool(str(entry.get("parity_justification") or "").strip()), ref,
-					f"{cid}: parity on a differentiating capability needs a parity_justification")
-		elif importance == "table_stakes":
-			distinct = {x for x in offering if isinstance(x, str)}
-			if selected_ids and distinct:
-				unknown = sorted(distinct - selected_ids)
-				r.ok(not unknown, ref,
-					f"{cid}: competitors_offering {unknown} are not selected competitors")
-			if not (standard_evidence or frontier_evidence):
-				r.ok(len(distinct) >= 2, ref,
-					f"{cid}: table_stakes needs competitors_offering naming at least two selected "
-					"competitors, or a standard source, or a frontier")
-		elif importance == "critical":
-			r.ok(frontier_evidence or standard_evidence, ref,
-				f"{cid}: critical needs a frontier or a standard source; absence is a defect, "
-				"so the requirement must be citable")
-		elif importance in ("hygiene", "management", "agentic"):
-			r.ok(frontier_evidence or standard_evidence or bool(na_reason), ref,
-				f"{cid}: {importance} needs a frontier or a standard source, "
-				"or a not_applicable_reason at parity")
-		elif importance == "optional" and klass not in ("frontier", "beyond"):
-			r.ok(joined(cid), ref,
-				f"{cid}: optional capability below frontier reaches no plan item and no finding required_fix; "
-				"sequence it in the plan like any other needed work: deferral is not a disposition")
+	_capability_plan_join(r, cid, importance, klass, joined)
 
-		domain = entry.get("domain")
-		per_domain[domain] = per_domain.get(domain, 0) + 1
-		per_importance[domain] = per_importance.setdefault(domain, {})
-		per_importance[domain][importance] = per_importance[domain].get(importance, 0) + 1
 
-		# The join to work: plan item, or a finding whose fix names the key.
-		if importance in CAP_PLAN_REQUIRED:
-			r.ok(joined(cid), ref,
-				f"{cid}: {importance} capability reaches no plan item and no finding required_fix; "
-				"discovery that stops at the model is a wish list")
-		elif importance in ("hygiene", "management", "agentic") and klass in ("absent", "partial"):
-			r.ok(joined(cid), ref,
-				f"{cid}: {importance} below parity (class {klass}) reaches no plan item and no "
-				"finding; at partial it is a finding with domain-critical weight")
+def _capability_enumerations(r, cid, entry):
+	ref = "capability"
+	enums = entry.get("enumerations") or {}
+	gone = set(CAP_ENUMERATIONS) - set(enums if isinstance(enums, dict) else {})
+	r.ok(not gone, ref, f"{cid}: enumerations missing {sorted(gone)}; record all four, even as false")
+	if not isinstance(enums, dict):
+		return
+	for name in CAP_ENUMERATIONS:
+		if name in enums:
+			r.ok(isinstance(enums[name], bool), ref,
+				f"{cid}: enumerations.{name} {enums[name]!r} is not true or false")
+	hits = sum(1 for name in CAP_ENUMERATIONS if enums.get(name) is True)
+	r.warn(hits >= 3, ref,
+		f"{cid}: found by {hits} of 4 enumerations; fewer than 3 is thin evidence "
+		"for a capability claims-making entry")
+	if enums and not any(enums.get(name) is True for name in CAP_ENUMERATIONS):
+		r.ok(False, ref,
+			f"{cid}: found by none of the four enumerations; remove it from the model or evidence it "
+			"from an enumeration: an unevidenced preference is not planned work, and optional "
+			"importance with a deferral reason does not excuse it")
 
+
+def _capability_clusters(r, cid, entry, importance, state):
+	"""Hygiene and management clusters: exact sets, platform domain only."""
+	ref = "capability"
+	cluster = entry.get("cluster")
+	if importance == "hygiene":
+		r.ok(entry.get("domain") == "platform", ref,
+			f"{cid}: hygiene capability scoped to domain {entry.get('domain')!r}, not platform")
+		r.ok(cluster in HYGIENE_CLUSTERS, ref,
+			f"{cid}: cluster {cluster!r} not in the eight hygiene clusters")
+		if cluster in HYGIENE_CLUSTERS:
+			state["hygiene"].add(cluster)
+	elif importance == "management":
+		r.ok(entry.get("domain") == "platform", ref,
+			f"{cid}: management capability scoped to domain {entry.get('domain')!r}, not platform")
+		r.ok(cluster in MANAGEMENT_CLUSTERS, ref,
+			f"{cid}: cluster {cluster!r} not in the eight management clusters")
+		if cluster in MANAGEMENT_CLUSTERS:
+			state["management"].add(cluster)
+	elif importance == "agentic":
+		r.ok(entry.get("domain") == "platform", ref,
+			f"{cid}: agentic capability scoped to domain {entry.get('domain')!r}, not platform")
+		r.ok(cluster in AGENTIC_CLUSTERS, ref,
+			f"{cid}: cluster {cluster!r} not in the eight agentic clusters")
+		if cluster in AGENTIC_CLUSTERS:
+			state["agentic"].add(cluster)
+	elif cluster:
+		r.warn(False, ref, f"{cid}: carries cluster {cluster!r} but importance is {importance!r}")
+
+
+def _capability_evidence(r, cid, entry, src_index):
+	"""Frontier and alternative evidence. Returns (frontier, standard, offering)."""
+	ref = "capability"
+	frontier_evidence = False
+	if entry.get("frontier") is not None:
+		frontier_evidence = _cap_frontier(r, cid, entry.get("frontier"), src_index)
+	standard = str(entry.get("standard") or "")
+	standard_evidence = False
+	if standard:
+		standard_evidence = standard in src_index
+		r.ok(standard_evidence, ref,
+			f"{cid}: standard {standard!r} is not a source id in sources.yaml; "
+			"an unevidenced standard is 'obviously every product has this'")
+	offering = entry.get("competitors_offering") or []
+	return frontier_evidence, standard_evidence, offering
+
+
+def _capability_requirements(r, cid, entry, importance, klass,
+		frontier_evidence, standard_evidence, offering, selected_ids, na_reason, joined):
+	ref = "capability"
+	if importance == "differentiating":
+		r.ok(frontier_evidence, ref,
+			f"{cid}: differentiating without a valid frontier; the frontier is the claim")
+		if klass == "parity":
+			r.ok(bool(str(entry.get("parity_justification") or "").strip()), ref,
+				f"{cid}: parity on a differentiating capability needs a parity_justification")
+	elif importance == "table_stakes":
+		distinct = {x for x in offering if isinstance(x, str)}
+		if selected_ids and distinct:
+			unknown = sorted(distinct - selected_ids)
+			r.ok(not unknown, ref,
+				f"{cid}: competitors_offering {unknown} are not selected competitors")
+		if not (standard_evidence or frontier_evidence):
+			r.ok(len(distinct) >= 2, ref,
+				f"{cid}: table_stakes needs competitors_offering naming at least two selected "
+				"competitors, or a standard source, or a frontier")
+	elif importance == "critical":
+		r.ok(frontier_evidence or standard_evidence, ref,
+			f"{cid}: critical needs a frontier or a standard source; absence is a defect, "
+			"so the requirement must be citable")
+	elif importance in ("hygiene", "management", "agentic"):
+		r.ok(frontier_evidence or standard_evidence or bool(na_reason), ref,
+			f"{cid}: {importance} needs a frontier or a standard source, "
+			"or a not_applicable_reason at parity")
+	elif importance == "optional" and klass not in ("frontier", "beyond"):
+		r.ok(joined(cid), ref,
+			f"{cid}: optional capability below frontier reaches no plan item and no finding required_fix; "
+			"sequence it in the plan like any other needed work: deferral is not a disposition")
+
+
+def _capability_plan_join(r, cid, importance, klass, joined):
+	"""The join to work: plan item, or a finding whose fix names the key."""
+	ref = "capability"
+	if importance in CAP_PLAN_REQUIRED:
+		r.ok(joined(cid), ref,
+			f"{cid}: {importance} capability reaches no plan item and no finding required_fix; "
+			"discovery that stops at the model is a wish list")
+	elif importance in ("hygiene", "management", "agentic") and klass in ("absent", "partial"):
+		r.ok(joined(cid), ref,
+			f"{cid}: {importance} below parity (class {klass}) reaches no plan item and no "
+			"finding; at partial it is a finding with domain-critical weight")
+
+
+def _capability_model_summary(r, caps, tax_keys, state):
+	ref = "capability"
 	r.warn(any(e.get("importance") == "differentiating"
 		for e in caps if isinstance(e, dict) and e.get("orphaned") is not True), ref,
 		"no differentiating capability in the model; a model with nothing to win on is a list, "
 		"unless the market evidence says the platform is already at the frontier")
+	_capability_second_link(r, tax_keys, state["ids"])
+	_require_clusters(r, "hygiene", HYGIENE_CLUSTERS, state["hygiene"])
+	_capability_domain_coverage(r, state)
+	_require_clusters(r, "management", MANAGEMENT_CLUSTERS, state["management"])
+	_require_clusters(r, "agentic", AGENTIC_CLUSTERS, state["agentic"])
 
+
+def _capability_second_link(r, tax_keys, seen_ids):
 	for key, row in sorted(tax_keys.items()):
 		if row.get("orphaned") is True:
 			continue
-		r.ok(key in seen_ids, ref,
+		r.ok(key in seen_ids, "capability",
 			f"{key}: taxonomy key with no capability-model entry; untracked at the second link")
 
-	missing_hygiene = [c for c in HYGIENE_CLUSTERS if c not in hygiene_seen]
-	r.ok(not missing_hygiene, ref,
-		f"hygiene clusters missing from capability-model.yaml: {missing_hygiene}; "
+
+def _require_clusters(r, label, expected, seen):
+	missing = [c for c in expected if c not in seen]
+	r.ok(not missing, "capability",
+		f"{label} clusters missing from capability-model.yaml: {missing}; "
 		"the gate checks the full set, because a sampled checklist gets skipped")
+
+
+def _capability_domain_coverage(r, state):
+	per_domain = state["per_domain"]
+	per_importance = state["per_importance"]
 	for dm in sorted(x for x in per_importance if isinstance(x, str)):
 		if dm == "platform":
 			continue
-		r.warn(per_importance[dm].get("table_stakes", 0) >= 1, ref,
+		r.warn(per_importance[dm].get("table_stakes", 0) >= 1, "capability",
 			f"{dm}: no table_stakes capability recorded; check the obvious requirements were not skipped")
 	lpath = P(r.root, "03-lanes.yaml")
 	if os.path.isfile(lpath):
-		lp = load_map(r, lpath, ref) or {}
+		lp = load_map(r, lpath, "capability") or {}
 		if isinstance(lp, dict):
 			declared = set()
 			for row in (lp.get("domain") or {}).values():
 				if isinstance(row, dict):
 					declared.update(row.get("domains") or [])
 			thin = sorted(dm for dm in declared if per_domain.get(dm, 0) < 5)
-			r.warn(not thin, ref,
+			r.warn(not thin, "capability",
 				f"domains with fewer than 5 modelled capabilities: {thin}")
-
-	missing_management = [c for c in MANAGEMENT_CLUSTERS if c not in management_seen]
-	r.ok(not missing_management, ref,
-		f"management clusters missing from capability-model.yaml: {missing_management}; "
-		"the gate checks the full set, because a sampled checklist gets skipped")
-
-	missing_agentic = [c for c in AGENTIC_CLUSTERS if c not in agentic_seen]
-	r.ok(not missing_agentic, ref,
-		f"agentic clusters missing from capability-model.yaml: {missing_agentic}; "
-		"the gate checks the full set, because a sampled checklist gets skipped")
