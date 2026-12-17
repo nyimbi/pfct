@@ -1,13 +1,12 @@
 # Complexity debt
 
-Seven gate functions exceed the project limits (cyclomatic complexity 15, 50 statements).
+Six gate functions exceed the project limits (cyclomatic complexity 15, 50 statements).
 Each carries a `# noqa` with a ratchet reason, so `ruff check` passes today and fails for any
 new function over the limit. Removing a `noqa` is the signal that a function has been split.
 
 | Function | Module | Complexity | Statements |
 |---|---|---|---|
 | `check_quality` | quality | 35 | 100 |
-| `check_research` | research | 28 | 104 |
 | `phase0` | phases | 28 | 94 |
 | `check_execution` | execution | 30 | 93 |
 | `check_lane` | lanes | 20 | 92 |
@@ -17,4 +16,4 @@ new function over the limit. Removing a `noqa` is the signal that a function has
 Plan: each gate becomes a list of named section functions, each taking the report and
 returning nothing. The gate function then only calls them in order. Split one gate per
 change, keep the baseline gate outputs identical, and remove that gate's noqa.
-Start with `check_research`, since it is tied for the most statements and has no cross-gate callers.
+Start with `check_quality`, since it now has the most statements and the highest complexity.
