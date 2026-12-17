@@ -223,9 +223,13 @@ Tier 3 (specialized):
 
 ### Innovation analysis
 
-Ground innovation in `00-users.yaml` pains, not in novelty for its own sake. Formulate the top pain as a TRIZ contradiction (improving one parameter worsens another), resolve it with a named TRIZ principle or an Ideal Final Result statement, and classify each proposed feature with Kano (basic, performance, excitement) plus any ERRC (eliminate, reduce, raise, create) move the domain makes against the market. A domain whose honest conclusion is "no innovation warranted, evidence is X" writes that here with the pains it checked; it does not invent a framework answer.
+Run every lens in `prompts/innovation.md`, one researcher per lens, against this domain's research. Every lens generates; none only cuts. Record the whole pool as one table: at least 40 candidates, at least 20 kept (floors, not caps). A candidate the evidence check turns away is recorded as rejected with its reason and replaced by generating more. A lens that found nothing gets a line `- No candidate from <lens>: <what was searched and why nothing survived>`. Merge candidates several lenses reached and keep every lens on the row.
 
-<Pain from 00-users.yaml, the contradiction in TRIZ form (parameter A improves, parameter B worsens), the resolving principle or IFR, and the Kano/ERRC classification of each resulting feature.>
+<One paragraph: the sharpest pain from 00-users.yaml, its TRIZ contradiction and resolution, and the Ideal Final Result.>
+
+| Candidate | Pain | Lenses | Evidence | Kano | Verdict |
+|---|---|---|---|---|---|
+| <What it is> | <P-n or J-n from 00-users.yaml> | <Every lens that produced it> | <src-, F- or finding ids; the workaround observed> | <must-be, performance or delighter> | <kept; rejected because ...; or assumption: how it will be tested> |
 
 ### AI-native analysis
 

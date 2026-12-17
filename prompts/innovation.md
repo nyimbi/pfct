@@ -7,8 +7,9 @@ Use this for research question 5, what should exist that no product offers yet, 
 1. **One lens per researcher.** Give each researcher a domain's research and one lens, in its own context. Agents that see each other's ideas converge on them; separate lenses find different things.
 2. **Same form for every candidate:** whose pain it removes, at which step of which job; what they do today instead; the evidence they would value it; why no one has built it; and which lens produced it.
 3. **Merge.** Different lenses often reach the same idea from different directions. Merge those into one candidate and keep every lens that found it: convergence is a strong signal.
-4. **Filter by evidence.** A candidate with no evidence of real pain is dropped, or kept as a named assumption with a way to test it. Lenses such as TRIZ produce clever ideas nobody needs; the filter is what keeps the pool honest.
-5. **Find the state of the art** for every survivor (`prompts/research.md`), and use the Ideal Final Result and the evolution trends to say where beyond it the capability should aim.
+4. **Check the evidence.** A candidate with no evidence of real pain is rejected with its reason, or kept as a named assumption with a way to test it. Lenses such as TRIZ produce clever ideas nobody needs; the evidence check keeps the pool honest. It never lowers the total: generate more to replace what it turns away.
+5. **Refill to the floor.** Generate more until the pool and the kept candidates meet the floors in "Floors, not caps"; classify each kept candidate with Kano.
+6. **Find the state of the art** for every survivor (`prompts/research.md`), and use the Ideal Final Result and the evolution trends to say where beyond it the capability should aim.
 
 Record the whole pool, with each candidate's lenses, in the domain's research note, including the rejected candidates and why they lost.
 
@@ -90,11 +91,54 @@ Source: `docs/research/services-autopilot/` (a venture investor's thesis; its fr
 
 ### Kano
 
-Classify candidates by how users would react, from the evidence: must-be (absence is unacceptable, presence goes unnoticed), performance (more is better) and delighters (unexpected, and loved). Delighters differentiate; missing must-bes disqualify. Delighters decay into must-bes over time, so today's delighters in adjacent products are tomorrow's must-bes here.
+As a generator: list the must-bes of the domain and of adjacent products; every one this product lacks is a candidate, and so is every delighter in an adjacent product, because delighters become expected. As a classification: sort candidates by how users would react, from the evidence: must-be (absence is unacceptable, presence goes unnoticed), performance (more is better) and delighters (unexpected, and loved). Delighters differentiate; missing must-bes disqualify. Delighters decay into must-bes over time, so today's delighters in adjacent products are tomorrow's must-bes here.
 
 ### Inversion and pre-mortem
 
 Ask how the domain fails its users worst, and what would guarantee that failure: a missed recall, an unprovable decision, an alert nobody saw. Invert each answer into a capability. Then imagine the product has failed in the market a year from now and write why; each reason is a capability or a risk.
+
+### Lead users and workarounds
+
+Find the users who have already built their own fix: spreadsheets kept beside the product, scripts and cron jobs, browser extensions, Zapier or n8n chains, plugins, forks, and forum threads where someone shares a recipe. Users who build for themselves are usually ahead of a trend and expect a large benefit from solving it, and what they build is often worth turning into a product (von Hippel). A workaround shows both the need and a design that works, so its candidate arrives with evidence. Record the workaround, where it was found, how many users show it, and what the product would do instead. Treat the count with care: public forums over-represent vocal users.
+
+### Non-consumption
+
+Look for the people who need the job done and use no product at all. Something blocks them: time, access, skill or money (Christensen). Name the barrier and who it blocks, then ask what version of the product would remove it: no setup, no expert, a price per outcome, an offline or low-bandwidth mode, an agent that does the job for them. Incumbents ignore these people because they are not anyone's customers, which is why a product that serves them faces little competition at first.
+
+### Morphological analysis
+
+Break the solution into its parameters, for example what triggers it, what input it takes, who or what acts, what it outputs, where it runs and how it is paid for. List the possible values of each parameter. The field holds every combination: six parameters with three or four values each give thousands. Prune it by marking pairs of values that cannot coexist and removing every combination that contains one (Zwicky; Ritchey's cross-consistency assessment). Then look through what is left for combinations no product uses. This is cheap for an agent and tedious for a person, so do it in full rather than sampling. Pruning removes impossible combinations, not bad ones, so the survivors still go through the evidence check.
+
+### Business model patterns
+
+Every other lens changes the product; this one changes how it creates and captures value. Go through the St. Gallen catalogue of recurring patterns (subscription, freemium, pay per use, razor and blade, performance-based contracting, crowdsourcing, data as a by-product, aikido and the rest) and ask which fits a job and its evidence better than the benchmarks' models do. Outcome pricing pairs with the autopilot lens. A pattern counts only where a job and a buyer support it.
+
+### The 10x forcing question
+
+For each important job, ask what the product would have to be if the job had to be done ten times faster, ten times cheaper, or with no training at all. A tenfold target cannot be met by refining what exists, so it pushes towards new approaches (Teller, Google X) and towards the Ideal Final Result from the cost and speed side. Write down what would have to be true for each answer; those conditions are the candidates. The principle comes from one lab's practice, not from a measured result, so it opens the search but does not justify a candidate.
+
+### Working backwards
+
+Write the launch press release for the domain as it should be in a year: who it is for, what it now does for them, why it matters now. Then write the ten hardest questions a user or buyer would ask, with honest answers (Vogels, Amazon). Every question without a good answer is a candidate: the capability that would answer it. Then do the same for each kept candidate. A release no user would care about, or an FAQ full of weak answers, means the candidate needs reworking, and the questions say how.
+
+## Floors, not caps
+
+Every lens generates. None exists to shrink the pool.
+
+- **The pool holds at least 40 candidates per domain, and at least 20 are kept** (`prompts/research.md`, question 5). These are floors with no ceiling: every candidate that passes the evidence check is kept and goes into the plan, however many there are.
+- **Every lens contributes.** Each lens produces at least one candidate, or the lane writes `- No candidate from <lens>: <why>`, naming what was searched.
+- **The evidence check turns candidates away; it does not reduce the total.** When a candidate fails it, record it as rejected with the reason, and generate more, starting with the lenses that have produced the most kept candidates, until the floor of kept candidates is met.
+- **Kano is also a classification.** Every kept candidate carries its Kano class.
+
+## Recording the pool
+
+Each domain lane's Innovation analysis section holds the whole pool as one table, kept and rejected candidates alike:
+
+| Candidate | Pain | Lenses | Evidence | Kano | Verdict |
+|---|---|---|---|---|---|
+| What it is, in a phrase | The pain or job id from `00-users.yaml` | Every lens that produced it | Source or finding ids, or the workaround observed | must-be, performance or delighter | kept, rejected because ..., or assumption: how it will be tested |
+
+The lane gate checks the facts: at least 40 rows and 20 kept, the pain id exists, each row names a lens, every lens produced a candidate or a stated reason, each kept row cites evidence and a Kano class, and each rejected row says why. Whether a candidate is any good is for the reviewer to judge.
 
 ## What good looks like
 

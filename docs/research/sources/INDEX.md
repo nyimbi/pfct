@@ -480,3 +480,9 @@ Manifest for `docs/research/sources.yaml`, per `RESEARCH.md` section 4. Every so
 | src-doc-q4-advisor-financial | bf29d00c3499 | 15179 | T3 | review | 0.4 | src-doc-q4-advisor-financial.md | src-doc-q4-advisor-financial.md | document-mode research |
 | src-doc-q4-advisor-validator | 7b47876112e4 | 18480 | T3 | review | 0.4 | src-doc-q4-advisor-validator.py | src-doc-q4-advisor-validator.md | document-mode research |
 | src-doc-q4-advisor-mistakes | 6103ae583a46 | 20795 | T3 | review | 0.4 | src-doc-q4-advisor-mistakes.md | src-doc-q4-advisor-mistakes.md | document-mode research |
+| src-innov-vonhippel-lead-users | 17b196203df6 | 1467467 | T1 | review | 0.85 | src-innov-vonhippel-lead-users.pdf | src-innov-vonhippel-lead-users.md | innovation lenses |
+| src-innov-christensen-nonconsumption | 8a405bbec5c8 | 326892 | T2 | review | 0.65 | src-innov-christensen-nonconsumption.html | src-innov-christensen-nonconsumption.md | innovation lenses |
+| src-innov-ritchey-gma | 332476203d04 | 493163 | T2 | review | 0.65 | src-innov-ritchey-gma.pdf | src-innov-ritchey-gma.md | innovation lenses |
+| src-innov-vogels-working-backwards | 30d8c9ee7c76 | 16414 | T2 | vendor_blog | 0.6 | src-innov-vogels-working-backwards.html | src-innov-vogels-working-backwards.md | innovation lenses |
+| src-innov-bmi-patterns | b73e8f92a4ae | 216455 | T2 | vendor | 0.55 | src-innov-bmi-patterns.html | src-innov-bmi-patterns.md | innovation lenses |
+| src-innov-teller-10x | 64d44fdd2722 | 435550 | T3 | vendor_blog | 0.45 | src-innov-teller-10x.html | src-innov-teller-10x.md | innovation lenses |

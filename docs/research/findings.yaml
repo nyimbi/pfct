@@ -3156,3 +3156,51 @@ findings:
   - src-doc-q4-advisor-skill
   strength: reported
   status: supported
+- id: F-INNOV-01
+  statement: Users who build their own solutions are disproportionately lead users,
+    ahead of an important trend and expecting high benefit, and their solutions are
+    often judged commercially attractive; a user-built workaround is evidence of
+    both the need and a working design
+  sources:
+  - src-innov-vonhippel-lead-users
+  strength: measured
+  status: supported
+- id: F-INNOV-02
+  statement: New-market disruption competes with nonconsumption, people blocked from
+    any product by time, access, skill or money, and incumbents do not react because
+    these are not their customers
+  sources:
+  - src-innov-christensen-nonconsumption
+  strength: reported
+  status: supported
+- id: F-INNOV-03
+  statement: General Morphological Analysis enumerates every configuration of a problem's
+    parameters, then removes configurations containing incompatible pairs (cross-consistency
+    assessment) to leave a solution space small enough to examine
+  sources:
+  - src-innov-ritchey-gma
+  strength: reported
+  status: supported
+- id: F-INNOV-04
+  statement: Working Backwards settles the customer case first by writing the launch
+    press release and FAQ before implementation documents
+  sources:
+  - src-innov-vogels-working-backwards
+  strength: reported
+  status: supported
+- id: F-INNOV-05
+  statement: The St. Gallen navigator catalogues 55 recurring business model patterns
+    as templates to recombine; its claim that they explain most successful businesses
+    is promotional and not evidenced in the archived source
+  sources:
+  - src-innov-bmi-patterns
+  strength: reported
+  status: supported
+- id: F-INNOV-06
+  statement: A 10x target forces new approaches because it cannot be met by refining
+    existing tools and assumptions; the source is a practitioner principle, not a
+    measured result
+  sources:
+  - src-innov-teller-10x
+  strength: reported
+  status: supported

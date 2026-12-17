@@ -10299,3 +10299,111 @@ sources:
   notes: Heuristic community guidance, no cited evidence for thresholds; credibility
     capped 0.4. Adopted items in prompts/document.md are labelled heuristic/review-flag
     unless independently corroborated.
+- id: src-innov-vonhippel-lead-users
+  stale: false
+  title: 'Democratizing Innovation (full book, CC BY-NC-ND 2.0)'
+  publisher: 'Eric von Hippel, MIT Press (2005), author-hosted'
+  url: https://web.mit.edu/evhippel/www/books/DI/DemocInn.pdf
+  fetched: '2026-12-18'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.85
+  archive: docs/research/sources/src-innov-vonhippel-lead-users.md
+  raw: docs/research/sources/raw/src-innov-vonhippel-lead-users.pdf
+  markdown: docs/research/sources/md/src-innov-vonhippel-lead-users.md
+  sha256: 17b196203df6c05c74cc5971aae68dfdabc2b3f5e1cf1a7bb1c563c32cc0fccd
+  bytes: 1467467
+  used_in: []
+  claims:
+  - 'Users who innovate for their own use are disproportionately lead users: ahead of an important market trend and expecting high benefit from a solution. Their self-built solutions are often commercially attractive, so finding them is a direct route to proven needs and working prototypes.'
+- id: src-innov-christensen-nonconsumption
+  stale: false
+  title: 'Thursday Theory: Tips on creating new markets'
+  publisher: 'Clayton Christensen Institute'
+  url: https://christenseninstitute.org/blog/thursday-theory-tips-on-creating-new-markets
+  fetched: '2026-12-18'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.65
+  archive: docs/research/sources/src-innov-christensen-nonconsumption.md
+  raw: docs/research/sources/raw/src-innov-christensen-nonconsumption.html
+  markdown: docs/research/sources/md/src-innov-christensen-nonconsumption.md
+  sha256: 8a405bbec5c8e1f043a44b37e85d690d6e472412e18ad15e76d9df23ed0cad2a
+  bytes: 326892
+  used_in: []
+  claims:
+  - 'Nonconsumption, people who need the job done but cannot use any product because of time, access, skill or money, is the target of new-market disruption, and incumbents do not see the threat because these are not their customers.'
+- id: src-innov-ritchey-gma
+  stale: false
+  title: 'General Morphological Analysis: A general method for non-quantified modelling (2002, revised 2013)'
+  publisher: 'Tom Ritchey, Swedish Morphological Society'
+  url: https://www.swemorph.com/pdf/gma.pdf
+  fetched: '2026-12-18'
+  tier: T2
+  kind: review
+  publisher_sells: true
+  credibility: 0.65
+  archive: docs/research/sources/src-innov-ritchey-gma.md
+  raw: docs/research/sources/raw/src-innov-ritchey-gma.pdf
+  markdown: docs/research/sources/md/src-innov-ritchey-gma.md
+  sha256: 332476203d040c2d35d46032bb3fda28bdff092ef8c8b9d7a7f3b2247e629bab
+  bytes: 493163
+  used_in: []
+  claims:
+  - 'General Morphological Analysis lays out every parameter of a problem with its possible values, so the field holds every configuration, then removes pairs of values that cannot coexist (cross-consistency assessment) to leave a smaller solution space worth examining.'
+- id: src-innov-vogels-working-backwards
+  stale: false
+  title: 'Working Backwards (2006)'
+  publisher: 'Werner Vogels, All Things Distributed'
+  url: https://allthingsdistributed.com/2006/11/working_backwards.html
+  fetched: '2026-12-18'
+  tier: T2
+  kind: vendor_blog
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-innov-vogels-working-backwards.md
+  raw: docs/research/sources/raw/src-innov-vogels-working-backwards.html
+  markdown: docs/research/sources/md/src-innov-vogels-working-backwards.md
+  sha256: 30d8c9ee7c76e172dc82953791f2ee52668aba7ebf7807ab1a8124515ce3619a
+  bytes: 16414
+  used_in: []
+  claims:
+  - 'Amazon defines a product by first writing the launch press release and an FAQ, then the customer experience and user manual, so the customer-facing case is settled before implementation starts.'
+- id: src-innov-bmi-patterns
+  stale: false
+  title: 'Business Model Navigator: explore the 55 business model patterns'
+  publisher: 'BMI Lab (St. Gallen Business Model Navigator)'
+  url: https://businessmodelnavigator.com/explore
+  fetched: '2026-12-18'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.55
+  archive: docs/research/sources/src-innov-bmi-patterns.md
+  raw: docs/research/sources/raw/src-innov-bmi-patterns.html
+  markdown: docs/research/sources/md/src-innov-bmi-patterns.md
+  sha256: b73e8f92a4ae559a19d6660c77fadba3b16efb4eb6865060deb662e9d74232f5
+  bytes: 216455
+  used_in: []
+  claims:
+  - 'The St. Gallen navigator catalogues 55 recurring business model patterns, each a template for how value is created and captured, meant to be recombined to design new business models.'
+- id: src-innov-teller-10x
+  stale: false
+  title: 'We choose to go to the moon: lessons from X (2019)'
+  publisher: 'Astro Teller, Google (The Keyword)'
+  url: https://www.blog.google/perspectives/astro-teller/we-choose-go-moon-lessons-x-spirit-original-moonshot/
+  fetched: '2026-12-18'
+  tier: T3
+  kind: vendor_blog
+  publisher_sells: false
+  credibility: 0.45
+  archive: docs/research/sources/src-innov-teller-10x.md
+  raw: docs/research/sources/raw/src-innov-teller-10x.html
+  markdown: docs/research/sources/md/src-innov-teller-10x.md
+  sha256: 64d44fdd27226c5b713e6ce53d4ce62b8dc813567a5a425f89936b932e9276e6
+  bytes: 435550
+  used_in: []
+  claims:
+  - 'X''s practice is to aim for 10x rather than 10 percent improvements because a 10x target cannot be reached by refining existing methods and forces new approaches.'
