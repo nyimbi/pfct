@@ -30,7 +30,7 @@ Audit trail for the research behind PFCT's deep-research protocol (`DEEP-RESEARC
 | Q5 | What do open-source deep-research implementations (STORM, GPT-Researcher, Open Deep Research, SmolAgents) do in code, and what failure lessons are documented? | Mechanism detail and anti-patterns | Q1-Q4 |
 | Q6 | What does deep research cost (tokens, latency, price per task), and when is it worth more than plain search or single-shot RAG, per published measurements? | Economics and the worth-it threshold | Q1, Q2 |
 | Q7 | How do systems coordinate researchers and humans (supervisor patterns, user-approved plans, clarification, stopping decisions), and what evidence exists on coordination failure modes? | Coordination and oversight rules | Q1, Q5 |
-| Q8 | How did the field move from RAG (2023) through agentic search (2024) to deep-research products and benchmarks (2025-2026) — what changed technically, and what is convergence vs fashion? | Trajectory; which practices are durable | Q1-Q5 |
+| Q8 | How did the field move from RAG (2023) through agentic search (2024) to deep-research products and benchmarks (2025-2026): what changed technically, and what is convergence vs fashion? | Trajectory; which practices are durable | Q1-Q5 |
 
 Q6 to Q8 were added 2026-12-12 under the new eight-question floor (DEEP-RESEARCH.md stage 2; pfct-deep-research skill), which the initial five-question decomposition did not meet.
 
@@ -50,7 +50,7 @@ Plan written before searching. One researcher per sub-question (eight after the 
 | Q2 | Peer-reviewed / arXiv benchmark and citation-accuracy papers (BrowseComp, DeepResearch Bench, FACTS grounding, VeriScore-class), benchmark leaderboards with stated method |
 | Q3 | Recent arXiv/conference work on agentic search and query reformulation, search-infrastructure providers' technical docs treated as vendor claims |
 | Q4 | Papers on citation verification, self-critique/revision loops, and report generation in research agents; systems' own verification descriptions as vendor claims |
-| Q5 | The projects' own repositories and papers (STORM, GPT-Researcher, Open Deep Research, SmolAgents) — primary code/docs |
+| Q5 | The projects' own repositories and papers (STORM, GPT-Researcher, Open Deep Research, SmolAgents): primary code/docs |
 
 **Inclusion.** Primary sources with stated method; papers with stated evaluation; system cards and engineering blogs treated as vendor claims (scored as such). Published 2024 onward for systems/benchmarks, foundational work labelled as such. **Exclusion.** Listicles and SEO roundups as evidence; vendor quality claims without a benchmark behind them; any single source used alone for a protocol change.
 
@@ -84,7 +84,7 @@ PRISMA (this topic): 70 candidate URLs fetched centrally from researchers' lists
 | Eight-question floor adopted here (Q6-Q8 added mid-run): economics, coordination, trajectory join architectures/evaluation/retrieval/verification/implementations | F-DEEPRES-Q6-01, F-DEEPRES-Q7-01, F-DEEPRES-Q8-01 (the added questions carried load-bearing findings) | Original five-question decomposition | Two consecutive topics where questions 6-8 produce no load-bearing claim |
 | Retrieval discipline added to DEEP-RESEARCH stage 4: iterate conditioned on derivations; reformulation as budgeted selection; rerank before reasoning spend; coordinate parallel search against duplication | F-DEEPRES-Q3-01 to Q3-04 | One-shot search per sub-question; unbounded reformulation | A replication shows one-shot matching iterative on multi-hop research tasks |
 | Claim-level verification added to synthesis stage: decompose claims, entailment-check against extracts, keep support/correctness/completeness separate, revision needs external feedback | F-DEEPRES-Q4-01 to Q4-06, F-DEEPRES-Q2-02 | Depth review alone as the verification step | A checker study shows frontier judges reliably exceeding the measured agreement rates |
-| Delegation packets must carry objective + output format + tool guidance + boundaries (anti-duplication) | F-DEEPRES-Q7-02, F-DEEPRES-Q7-04 | Question-only packets | — (mechanism, not a measured bet) |
+| Delegation packets must carry objective + output format + tool guidance + boundaries (anti-duplication) | F-DEEPRES-Q7-02, F-DEEPRES-Q7-04 | Question-only packets |: (mechanism, not a measured bet) |
 | Cost recorded per topic (tokens/dollars where measurable); routing expensive work to cheaper tiers; no turn budgets | F-DEEPRES-Q6-01, F-DEEPRES-Q6-02 | Fixed tool-call caps (removed 2026-12-12); ignoring cost | Measured cost tables stop being published |
 | Vendor benchmark numbers always dated, scoped, and kind-downgraded (BrowseComp/OpenAI, FACTS/Google); no cross-benchmark score trends | F-DEEPRES-Q2-01 to Q2-04, F-DEEPRES-Q8-03, F-DEEPRES-Q1-04 | Treating vendor tables as neutral measurement | Independent replications confirm the specific numbers |
 
@@ -97,7 +97,7 @@ PRISMA (this topic): 70 candidate URLs fetched centrally from researchers' lists
 
 ## Negative results
 
-Not fetched after named attempts (2026-12-12): Perplexity Sonar announcement (no canonical post located; slug guesses 404); OpenAI API deep-research post (redirects to general guide); Perplexity pricing page content (JS shell, 77-char markdown — dropped from archive); Brave marketing-page numbers (fetched variant lacks the FreshQA/$18 claims — dropped, claim recorded as vendor-unconfirmed); BrowseComp-Plus via arXiv API (429s; fetched via abs page under Q8 instead); live December 2026 leaderboards (none fetched — all numbers are dated paper snapshots); any independent Tavily/Exa/Brave benchmark (none found); any production deep-research system's own citation existence-audit (none published in fetched set).
+Not fetched after named attempts (2026-12-12): Perplexity Sonar announcement (no canonical post located; slug guesses 404); OpenAI API deep-research post (redirects to general guide); Perplexity pricing page content (JS shell, 77-char markdown, dropped from archive); Brave marketing-page numbers (fetched variant lacks the FreshQA/$18 claims, dropped, claim recorded as vendor-unconfirmed); BrowseComp-Plus via arXiv API (429s; fetched via abs page under Q8 instead); live December 2026 leaderboards (none fetched: all numbers are dated paper snapshots); any independent Tavily/Exa/Brave benchmark (none found); any production deep-research system's own citation existence-audit (none published in fetched set).
 
 ## Citation discharge
 
@@ -148,7 +148,7 @@ Stop: open-ended judged-quality writing (Self-Refine's tasks) is the boundary wh
 
 ## Independent review
 
-`REVIEW.md` (2026-12-12): verdict "not sound as archived", repaired to sound. The hostile spot-check verified registry linkage, 136/136 verbatim quotes, and the LangChain cost arithmetic, but found the core defect that the archive held arXiv abstract pages while researchers read full texts — Bench II percentages, BrowseComp calibration, FACTS judge spread, ALCE agreement, Huang degradation numbers, and all MAST rates were in neither extract nor markdown. Repairs applied: 14 papers re-archived as full texts (HTML, or PDF via pdftotext for FACTS/ALCE/VeriScore) with extracts rebuilt around the cited numbers, Perplexity product page archived for the 36.4% figure, phantom stage-9 amendment actually added, skill packet contradiction and missing cost rule fixed, eight-question floor labelled editorial, log-law and strength-label overstatements corrected, timeline rows pointed at claims. Residual: Q1 remains vendor-only inside its note (discharged by Q2), cost rests on one measured table, MAST transfer stays labelled inference.
+`REVIEW.md` (2026-12-12): verdict "not sound as archived", repaired to sound. The hostile spot-check verified registry linkage, 136/136 verbatim quotes, and the LangChain cost arithmetic, but found the core defect that the archive held arXiv abstract pages while researchers read full texts: Bench II percentages, BrowseComp calibration, FACTS judge spread, ALCE agreement, Huang degradation numbers, and all MAST rates were in neither extract nor markdown. Repairs applied: 14 papers re-archived as full texts (HTML, or PDF via pdftotext for FACTS/ALCE/VeriScore) with extracts rebuilt around the cited numbers, Perplexity product page archived for the 36.4% figure, phantom stage-9 amendment actually added, skill packet contradiction and missing cost rule fixed, eight-question floor labelled editorial, log-law and strength-label overstatements corrected, timeline rows pointed at claims. Residual: Q1 remains vendor-only inside its note (discharged by Q2), cost rests on one measured table, MAST transfer stays labelled inference.
 
 ## Status
 

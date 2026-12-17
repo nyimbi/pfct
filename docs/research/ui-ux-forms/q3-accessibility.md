@@ -1,4 +1,4 @@
-# Q3: Accessible forms — labels, errors, focus, input modes
+# Q3: Accessible forms: labels, errors, focus, input modes
 
 ## Question and framing
 
@@ -8,7 +8,7 @@ What must a form do to be accessible (labels tied to fields, error announcements
 
 - Direct fetch (2026-12-12): WebAIM accessible forms; USWDS form guidance (order, fieldset/legend, disabled states); GOV.UK error summary (focus/announcement behaviour, fetched under Q2).
 - Prior corpus reuse: src-wcag22 (labels 3.3.2/4.1.2, error identification 3.3.1, suggestions 3.3.3, input assistance 3.3.5/3.3.8 target size minimum).
-- Attempted and failed: W3C APG forms pattern URLs (404 at pattern index and example guesses, 2026-12-12); recorded as negative — WebAIM + USWDS + WCAG carry Q3.
+- Attempted and failed: W3C APG forms pattern URLs (404 at pattern index and example guesses, 2026-12-12); recorded as negative: WebAIM + USWDS + WCAG carry Q3.
 
 ## Findings
 
@@ -20,7 +20,7 @@ What must a form do to be accessible (labels tied to fields, error announcements
 
 ## Theory
 
-Form accessibility reduces to three decidable properties. (1) Association: every control's accessible name comes from a programmatically tied label (WCAG 4.1.2/1.3.1); visual adjacency does not count because assistive technology navigates the accessibility tree, not pixels. (2) Order equivalence: DOM order = tab order = visual order; USWDS's "don't control element order with CSS" is the contrapositive — any visual reordering without DOM reorder breaks the equivalence and SR users meet a different form than sighted users. (3) Error audibility: errors must be text (3.3.1), announced (summary read first on submit, GOV.UK pattern), and associated (aria-describedby/errormessage linking message to field). Each property is checkable by DOM inspection — no user study needed to verify conformance, which is why Q3 rules enter the brief as executed checks.
+Form accessibility reduces to three decidable properties. (1) Association: every control's accessible name comes from a programmatically tied label (WCAG 4.1.2/1.3.1); visual adjacency does not count because assistive technology navigates the accessibility tree, not pixels. (2) Order equivalence: DOM order = tab order = visual order; USWDS's "don't control element order with CSS" is the contrapositive, any visual reordering without DOM reorder breaks the equivalence and SR users meet a different form than sighted users. (3) Error audibility: errors must be text (3.3.1), announced (summary read first on submit, GOV.UK pattern), and associated (aria-describedby/errormessage linking message to field). Each property is checkable by DOM inspection, no user study needed to verify conformance, which is why Q3 rules enter the brief as executed checks.
 
 ## Contradictions
 

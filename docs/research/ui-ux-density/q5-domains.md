@@ -1,4 +1,4 @@
-# Q5: Density per domain and job — consoles, dashboards, admin, reading surfaces
+# Q5: Density per domain and job: consoles, dashboards, admin, reading surfaces
 
 ## Question and framing
 
@@ -14,12 +14,12 @@ How should density fit the domain and the job (night-shift plant console vs anal
 
 | ID | Claim | Sources |
 |---|---|---|
-| F-DENSITY-Q5-01 | Operational dashboards present continuously updating data for immediate deviation-spotting; analytical dashboards support later reflection — density and cadence follow the distinction | src-uiviz-q5-nng-dashboards |
+| F-DENSITY-Q5-01 | Operational dashboards present continuously updating data for immediate deviation-spotting; analytical dashboards support later reflection: density and cadence follow the distinction | src-uiviz-q5-nng-dashboards |
 | F-DENSITY-Q5-02 | Domain-specific fatigue evidence for night-shift/high-stakes consoles was not located in the fetched corpus; guidance there rests on general Q1-Q4 evidence | src-uidensity-q1-aao-computers, src-uidensity-q1-nng-overload |
 
 ## Theory
 
-Density selection is a compound decision: glance budget (Q5 viz: preattentive state encoding for deviation-spotting) × time-on-task (Q1 ocular/grouping costs, accumulating over a shift) × audience captivity (Q3: captive experts amortize learning, transient users do not). A night-shift console maximizes time-on-task and consequence while minimizing staffing redundancy — the fetched corpus supports the first two factors qualitatively (AAO symptoms over hours; overload editing) but contains no console-specific measurement, so the brief must not invent console numbers. The honest rule is compositional: derive density from mode + captivity + consequence using Q1-Q4 components, and label the composition as extrapolation where no domain primary exists (F-DENSITY-Q5-02).
+Density selection is a compound decision: glance budget (Q5 viz: preattentive state encoding for deviation-spotting) × time-on-task (Q1 ocular/grouping costs, accumulating over a shift) × audience captivity (Q3: captive experts amortize learning, transient users do not). A night-shift console maximizes time-on-task and consequence while minimizing staffing redundancy: the fetched corpus supports the first two factors qualitatively (AAO symptoms over hours; overload editing) but contains no console-specific measurement, so the brief must not invent console numbers. The honest rule is compositional: derive density from mode + captivity + consequence using Q1-Q4 components, and label the composition as extrapolation where no domain primary exists (F-DENSITY-Q5-02).
 
 ## Contradictions
 
@@ -39,7 +39,7 @@ None corpus-measured for Q5; exemplars (server availability, patient vitals, fli
 
 ## Rejected options
 
-- Copying Bloomberg/air-traffic density folklore into the brief as numbers: rejected — no fetched primary supports console-specific figures (F-DENSITY-Q5-02).
+- Copying Bloomberg/air-traffic density folklore into the brief as numbers: rejected: no fetched primary supports console-specific figures (F-DENSITY-Q5-02).
 - One density for all Operate surfaces: rejected by the captivity/consequence composition above.
 
 ## Negative results
@@ -48,4 +48,4 @@ Night-shift console fatigue primaries and alarm-standard texts: not located in f
 
 ## Depth review
 
-Specificity 2 (compositional rules, no console numbers); Independence 2 (NN/g dashboards + this topic's Q1-Q4); Corroboration 2; Contradiction 3 (learner/expert resolved by captivity); Completeness 1 (domain primaries absent — scored 1 deliberately); Actionability 2 (extrapolation labelled). Weakest claim: F-DENSITY-Q5-02 is an absence claim about the corpus, by construction. What would change it: fetching ISA/EEMUA or console field studies. Fixed during this pass: none — gap disclosed as the finding.
+Specificity 2 (compositional rules, no console numbers); Independence 2 (NN/g dashboards + this topic's Q1-Q4); Corroboration 2; Contradiction 3 (learner/expert resolved by captivity); Completeness 1 (domain primaries absent, scored 1 deliberately); Actionability 2 (extrapolation labelled). Weakest claim: F-DENSITY-Q5-02 is an absence claim about the corpus, by construction. What would change it: fetching ISA/EEMUA or console field studies. Fixed during this pass: none, gap disclosed as the finding.

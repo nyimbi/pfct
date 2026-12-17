@@ -90,7 +90,7 @@ PRISMA (this topic): identified 14 candidate URLs; screened out 3 at fetch (wron
 
 ## Negative results
 
-Not fetched after named attempts (2026-12-12): Rosenholtz-class visual-clutter primaries (PMC eutils searches returned off-topic records; Wikipedia lookalike was urban pollution, discarded); night-shift console / alarm-standard primaries (none located in the fetched corpus); Material data-tables (m3 404, m2 JS shell — dropped); MUI density slug (404 — dropped). DuckDuckGo anomaly-blocked after one query; Firecrawl cloud search requires sign-in (not used).
+Not fetched after named attempts (2026-12-12): Rosenholtz-class visual-clutter primaries (PMC eutils searches returned off-topic records; Wikipedia lookalike was urban pollution, discarded); night-shift console / alarm-standard primaries (none located in the fetched corpus); Material data-tables (m3 404, m2 JS shell, dropped); MUI density slug (404, dropped). DuckDuckGo anomaly-blocked after one query; Firecrawl cloud search requires sign-in (not used).
 
 ## Citation discharge
 
@@ -129,7 +129,7 @@ Stop: inline, spacing, and equivalent-target exceptions in WCAG 2.5.8 may apply 
 | Completeness | 1 | 2 | 2 | 2 | 1 | 2 |
 | Actionability | 2 | 3 | 3 | 3 | 2 | 3 |
 
-**Weakest claim.** F-DENSITY-Q1-02 is an absence claim about one fetched page, and F-DENSITY-Q5-02 is an absence claim about the corpus — both honest, both narrow. The load-bearing density rules (Q4) rest on NN/g task studies plus design-system norms, not on measured throughput.
+**Weakest claim.** F-DENSITY-Q1-02 is an absence claim about one fetched page, and F-DENSITY-Q5-02 is an absence claim about the corpus: both honest, both narrow. The load-bearing density rules (Q4) rest on NN/g task studies plus design-system norms, not on measured throughput.
 
 **What would change the conclusion.** A fetchable clutter/density throughput study (Rosenholtz-class) or console field evidence would let the brief price density instead of composing it.
 
@@ -139,7 +139,7 @@ Stop: inline, spacing, and equivalent-target exceptions in WCAG 2.5.8 may apply 
 
 ## Independent review
 
-`REVIEW.md` (2026-12-12): verdict "not sound as written", sound after repairs. The two load-bearing prompt rules — persisted density/layout stability and the power law of practice — had no fetched source and are now labelled author practice rules by analogy, unmeasured in this corpus, in the synthesis and both prompts; Carbon scale corrected to five sizes including 64px xl; F-pattern heading rule labelled extrapolation; safety-hidden rule labelled author norm; Cowan registered on F-DENSITY-Q4-01. The AAO 20-20-20 absence was independently re-verified. Residual: density-vs-throughput and console evidence remain open (F-DENSITY-Q1-02, F-DENSITY-Q5-02 unresolved).
+`REVIEW.md` (2026-12-12): verdict "not sound as written", sound after repairs. The two load-bearing prompt rules, persisted density/layout stability and the power law of practice, had no fetched source and are now labelled author practice rules by analogy, unmeasured in this corpus, in the synthesis and both prompts; Carbon scale corrected to five sizes including 64px xl; F-pattern heading rule labelled extrapolation; safety-hidden rule labelled author norm; Cowan registered on F-DENSITY-Q4-01. The AAO 20-20-20 absence was independently re-verified. Residual: density-vs-throughput and console evidence remain open (F-DENSITY-Q1-02, F-DENSITY-Q5-02 unresolved).
 
 ## Status
 

@@ -2,7 +2,7 @@
 
 `src/llocal_ci/`, `pyproject.toml`, `README.md`, and `LICENSE` here are a vendored snapshot of the
 llocal-ci project (version 0.1.0, GPL-3.0-or-later), taken 2026-12-13 so that PFCT's
-`ci.toml` gates run from this repository alone — no sibling checkout on the machine.
+`ci.toml` gates run from this repository alone: no sibling checkout on the machine.
 
 Install from this copy (see `scripts/install.sh`):
 

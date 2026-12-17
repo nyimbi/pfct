@@ -59,7 +59,7 @@ Write the plan first, because criteria chosen after the results are rationalisat
 
 Every finding is archived (`RESEARCH.md` 4) and scored. The score is not a vibe; it is the following sum, capped at 1.0.
 
-Retrieval discipline (reported, F-DEEPRES-Q3-01 to Q3-04; Q3-03/Q3-04 rest partly on 2026 single-study preprints): iterate — the next query is conditioned on prior findings, because one-shot retrieval caps recall whenever hop-2 entities appear only in hop-1 evidence (up to +21 retrieval / +15 QA points IRCoT across four datasets; Search-R1 +41% Qwen2.5-7B / +20% 3B relative over RAG baselines). Treat reformulation as budgeted selection under a fixed rerank budget, not generation volume (drift grows with variants; nDCG-optimal is not answer-optimal). Spend on reranking before additional reasoning tokens. Coordinate parallel search against a missing-evidence partition, or parallel workers duplicate evidence and returns diminish.
+Retrieval discipline (reported, F-DEEPRES-Q3-01 to Q3-04; Q3-03/Q3-04 rest partly on 2026 single-study preprints): iterate: the next query is conditioned on prior findings, because one-shot retrieval caps recall whenever hop-2 entities appear only in hop-1 evidence (up to +21 retrieval / +15 QA points IRCoT across four datasets; Search-R1 +41% Qwen2.5-7B / +20% 3B relative over RAG baselines). Treat reformulation as budgeted selection under a fixed rerank budget, not generation volume (drift grows with variants; nDCG-optimal is not answer-optimal). Spend on reranking before additional reasoning tokens. Coordinate parallel search against a missing-evidence partition, or parallel workers duplicate evidence and returns diminish.
 
 <!-- vocab: SOURCE_KINDS regulator analyst review review_platform vendor_blog press oss vendor comparison repo -->
 | Kind | Base | Adjustment |
@@ -97,7 +97,7 @@ Numbers with units and dates, or an explicit `unknown` with the reason.
 
 A vendor's customer count is a claim, not a measurement. Mark it `reported` and do not let it carry a scale score above 2 without independent confirmation.
 
-Research cost is a quantity too: record tokens and estimated dollars per research task here (`C_task = Σ_s (T_in,s·p_in,s + T_out,s·p_out,s) + N_search·p_search`, F-DEEPRES-Q6-02). Returns diminish in the one measured open system — one config change bought +0.8% relative RACE for 3.57× tokens while another config in the same table bought +14.7% relative, so model tier, not token count, is the supported lever; never fit a log law to two uncontrolled points (F-DEEPRES-Q6-01/02). Route expensive tokens to cheaper tiers before buying volume, label percentages relative, and never let a count (turns, searches, tokens) substitute for information sufficiency as the stopping rule.
+Research cost is a quantity too: record tokens and estimated dollars per research task here (`C_task = Σ_s (T_in,s·p_in,s + T_out,s·p_out,s) + N_search·p_search`, F-DEEPRES-Q6-02). Returns diminish in the one measured open system: one config change bought +0.8% relative RACE for 3.57× tokens while another config in the same table bought +14.7% relative, so model tier, not token count, is the supported lever; never fit a log law to two uncontrolled points (F-DEEPRES-Q6-01/02). Route expensive tokens to cheaper tiers before buying volume, label percentages relative, and never let a count (turns, searches, tokens) substitute for information sufficiency as the stopping rule.
 
 ## 7. Synthesize
 
@@ -107,7 +107,7 @@ Five outputs, each required:
 2. **Contradictions**: vendor claims against independent evidence, with both sides cited.
 3. **Gaps**: capabilities the buyer needs and no selected competitor ships. This is the input to `CAPABILITY.md`.
 4. **Variation**: temporal (what changed in two years) and geographic (what differs by jurisdiction).
-5. **Verification**: decompose the synthesis's load-bearing claims and entailment-check each against its archived extracts (support precision/recall in the ALCE sense, F-DEEPRES-Q4-01). Keep three quantities separate — support, correctness, completeness/rubric recall never substitute for one another (F-DEEPRES-Q2-01, F-DEEPRES-Q2-02). Revision requires external feedback (entailment checks, judge ensembles, or a fresh-context reviewer): intrinsic self-correction without external feedback measurably degrades verifiable claims (F-DEEPRES-Q4-04), and single-judge scores carry position/self-preference bias (F-DEEPRES-Q2-04).
+5. **Verification**: decompose the synthesis's load-bearing claims and entailment-check each against its archived extracts (support precision/recall in the ALCE sense, F-DEEPRES-Q4-01). Keep three quantities separate: support, correctness, completeness/rubric recall never substitute for one another (F-DEEPRES-Q2-01, F-DEEPRES-Q2-02). Revision requires external feedback (entailment checks, judge ensembles, or a fresh-context reviewer): intrinsic self-correction without external feedback measurably degrades verifiable claims (F-DEEPRES-Q4-04), and single-judge scores carry position/self-preference bias (F-DEEPRES-Q2-04).
 
 ## 8. Report
 
@@ -128,11 +128,11 @@ Five outputs, each required:
 | `## Limitations` | what the method could not settle |
 | `## Depth review` | stage 9: six scores, the weakest claim, what would change it, what was not checked, what was fixed |
 
-**Prefatory table.** Both documents open with a prefatory table immediately under the title, before any prose: README carries Topic slug, Research date(s), Decision this informs, and Status/Revision; SYNTHESIS.md carries Topic, Research dates, Audit trail pointer, and Claims pointer. Prefatory matter as bold lines or prose paragraphs is not the format — a reader (or a later lane with bounded context) must be able to scan slug, dates, decision, and status in four rows without reading a sentence.
+**Prefatory table.** Both documents open with a prefatory table immediately under the title, before any prose: README carries Topic slug, Research date(s), Decision this informs, and Status/Revision; SYNTHESIS.md carries Topic, Research dates, Audit trail pointer, and Claims pointer. Prefatory matter as bold lines or prose paragraphs is not the format: a reader (or a later lane with bounded context) must be able to scan slug, dates, decision, and status in four rows without reading a sentence.
 
 ### README completion contract
 
-The README is written in two passes: framing before searching (Market definition, Sub-questions, Method), and the audit trail after execution. **A completed topic's README contains no plan placeholder text in its completion sections** — the `lengths` gate fails a topic that claims completion (SYNTHESIS.md present, or notes/fragments executed) while any of these sections still reads as instructions to a future author ("populated after execution", "filled after synthesis", and kin), or falls under its substance floor. Plan-only text is legitimate only before execution begins, and only in the framing sections.
+The README is written in two passes: framing before searching (Market definition, Sub-questions, Method), and the audit trail after execution. **A completed topic's README contains no plan placeholder text in its completion sections**: the `lengths` gate fails a topic that claims completion (SYNTHESIS.md present, or notes/fragments executed) while any of these sections still reads as instructions to a future author ("populated after execution", "filled after synthesis", and kin), or falls under its substance floor. Plan-only text is legitimate only before execution begins, and only in the framing sections.
 
 What each completion section must contain (the gate floors are contractual minimums, not quality targets):
 
@@ -166,7 +166,7 @@ The synthesis is designed for maximum information per context token, in layers a
 Design rules for the document itself:
 
 - **Standalone**: usable by a reader with none of the raw sources at hand; every load-bearing claim carries its status (established / contested / speculative) and a pointer to its archived source id or claims-ledger id.
-- **Inline URLs alongside the archive:** in the synthesis, load-bearing claims carry inline markdown links to their source URLs (`[source-id](url)`) next to the claim, resolved from the `sources.yaml` registry. The archive remains authoritative (raw bytes, sha256, located extracts); inline links are a reading affordance layered on top, never a replacement, and a URL may only be inlined if its source id is in the registry.
+- **Inline URLs alongside the archive:** in the synthesis, load-bearing claims carry inline markdown links to their source URLs (`[source-id](url)`) next to the claim, resolved from the `sources.yaml` registry. The archive remains authoritative (raw bytes, sha256, located extracts); inline links are a reading affordance layered on top, never a replacement, and a URL may only be inlined if its source id is in the registry. <!-- docs-qa: ignore LINK001 (placeholder link syntax in a code span) -->
 - **Tables over prose** for comparisons, timelines, and claim-evidence maps; prose for argument. One claim per row wherever a lane may later cite it.
 - **Negative knowledge is content**: dead ends, rejected framings, and null results are recorded with the same prominence as positive findings, because they prevent expensive re-derivation.
 - **Bounded**: written to be consumed in one sitting by an orchestrator deciding what to do next; depth lives behind pointers into the audit note and sources, not by inflating the synthesis.
@@ -196,7 +196,7 @@ Then answer four questions in writing:
 3. **What did I not check, and why?**
 4. **What did I fix after asking the first three?**
 
-A review that finds nothing is not a clean review, it is an unfinished one. "Good enough" is too little: the interrogation is intelligence at work, not a scoring ritual — it hunts the unexamined framing, the single-source claim dressed as consensus, the number without a date or unit, the negative result nobody recorded, and records each as a repair or a named gap with its re-review trigger. A depth score without the reasoning behind it is a number, not a judgement.
+A review that finds nothing is not a clean review, it is an unfinished one. "Good enough" is too little: the interrogation is intelligence at work, not a scoring ritual: it hunts the unexamined framing, the single-source claim dressed as consensus, the number without a date or unit, the negative result nobody recorded, and records each as a repair or a named gap with its re-review trigger. A depth score without the reasoning behind it is a number, not a judgement.
 
 Judge-based scores are checker-relative: name the judge, its agreement evidence, and its known biases (position, self-preference) beside any score that rests on one (MT-Bench vs FACTS spread, F-DEEPRES-Q2-04).
 

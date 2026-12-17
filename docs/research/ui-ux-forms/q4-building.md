@@ -1,4 +1,4 @@
-# Q4: Building forms in code — native validation first, programmatic surface, patterns
+# Q4: Building forms in code: native validation first, programmatic surface, patterns
 
 ## Question and framing
 
@@ -7,7 +7,7 @@ What is the state of the art in building forms in code (HTML5 pitfalls, validati
 ## Search lanes
 
 - Direct fetch (2026-12-12): MDN form validation tutorial, MDN ValidityState reference, USWDS form component guidance.
-- Attempted and failed: MDN Constraint_validation_API legacy slug (404; the live surface is ValidityState + the validation tutorial, both fetched); WHATWG forms spec not fetched (oversized single page; MDN + GOV.UK cover the used surface — recorded as a scoping decision, not a search failure).
+- Attempted and failed: MDN Constraint_validation_API legacy slug (404; the live surface is ValidityState + the validation tutorial, both fetched); WHATWG forms spec not fetched (oversized single page; MDN + GOV.UK cover the used surface: recorded as a scoping decision, not a search failure).
 
 ## Findings
 
@@ -18,7 +18,7 @@ What is the state of the art in building forms in code (HTML5 pitfalls, validati
 
 ## Theory
 
-Native validation is a constraint system: each control carries constraints (required, pattern, type, min/max, step), the browser computes a ValidityState vector per control, and submission is blocked iff any flag is set (other than valid). Custom validation enters through exactly one door: setCustomValidity(non-empty) sets customError, after which the native reporting machinery (reportValidity, :invalid styling hooks, submit blocking) treats the field as invalid with the custom message. Design consequence: client validation is a *mirror* of server validation, never the enforcement — the server must re-derive the same constraint set, because client state is user-controlled. Cost model: native checks are O(constraints) in the browser with zero authored code; every custom rule added in JS is a rule that must be duplicated server-side, so the custom surface should be minimized to rules native constraints cannot express (cross-field checks, server lookups), which is the engineering form of F-FORMS-Q4-01's "begin with robust HTML features".
+Native validation is a constraint system: each control carries constraints (required, pattern, type, min/max, step), the browser computes a ValidityState vector per control, and submission is blocked iff any flag is set (other than valid). Custom validation enters through exactly one door: setCustomValidity(non-empty) sets customError, after which the native reporting machinery (reportValidity:invalid styling hooks, submit blocking) treats the field as invalid with the custom message. Design consequence: client validation is a *mirror* of server validation, never the enforcement: the server must re-derive the same constraint set, because client state is user-controlled. Cost model: native checks are O(constraints) in the browser with zero authored code; every custom rule added in JS is a rule that must be duplicated server-side, so the custom surface should be minimized to rules native constraints cannot express (cross-field checks, server lookups), which is the engineering form of F-FORMS-Q4-01's "begin with robust HTML features".
 
 ## Contradictions
 
@@ -38,7 +38,7 @@ None measured; constraint-count cost is argued asymptotically (O(constraints), m
 
 ## Rejected options
 
-- JS-only validation with native attributes omitted: rejected — loses free native blocking/reporting and duplicates the constraint system by hand.
+- JS-only validation with native attributes omitted: rejected: loses free native blocking/reporting and duplicates the constraint system by hand.
 - Client-only enforcement: rejected on principle stated in Theory (client state is adversary-controlled).
 
 ## Negative results

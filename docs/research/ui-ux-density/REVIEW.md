@@ -2,7 +2,7 @@
 
 Date: 2026-12-12. Reviewer: separate agent session (hostile spot-check; read-only). Method: 13 synthesis claims checked against archived extracts and converted markdown; AAO negative result independently re-verified (0 hits for the 20-20-20 numbers in fetched markdown).
 
-Verdict: **not sound as written** — the load-bearing prompt rules on persisted density/layout stability and the power law rested on no fetched source while being presented as established. Sound after the repairs below, which relabel those rules as author practice pending primaries. The Carbon scale, table adjacency, virtualization, progressive disclosure, and the AAO negative result were verified sound.
+Verdict: **not sound as written**: the load-bearing prompt rules on persisted density/layout stability and the power law rested on no fetched source while being presented as established. Sound after the repairs below, which relabel those rules as author practice pending primaries. The Carbon scale, table adjacency, virtualization, progressive disclosure, and the AAO negative result were verified sound.
 
 ## Defects found and repairs applied
 

@@ -1,4 +1,4 @@
-# Q2: Validation — when, where, how worded, and how to recover
+# Q2: Validation: when, where, how worded, and how to recover
 
 ## Question and framing
 
@@ -21,7 +21,7 @@ What does research say about validation: when to validate (on input, blur, submi
 
 ## Theory
 
-Validation timing is a feedback-loop problem: validating on every keystroke (input event) fires while the user's intended value is still incomplete, producing certain false errors — the recovery cost is paid by the user as re-reading and re-trusting. Blur/submit timing trades immediacy for accuracy; inline-on-blur with success indication for complex fields is the NN/g equilibrium (F-FORMS-Q2-01/02). Error placement has a search-cost model: an error shown at distance d from its field costs reorientation proportional to d (and, for screen-magnifier users, literal travel), which is why per-field messages sit next to the field and the summary exists only as navigation (GOV.UK pattern: summary links focus the answer). Wording is a constraint-satisfaction problem: a message must encode (what is wrong, why, what to do) in one short plain sentence — GOV.UK's banned list (jargon, forbidden/illegal/you forgot, please, sorry) is exactly the set of phrasings that fail one of the three slots.
+Validation timing is a feedback-loop problem: validating on every keystroke (input event) fires while the user's intended value is still incomplete, producing certain false errors, the recovery cost is paid by the user as re-reading and re-trusting. Blur/submit timing trades immediacy for accuracy; inline-on-blur with success indication for complex fields is the NN/g equilibrium (F-FORMS-Q2-01/02). Error placement has a search-cost model: an error shown at distance d from its field costs reorientation proportional to d (and, for screen-magnifier users, literal travel), which is why per-field messages sit next to the field and the summary exists only as navigation (GOV.UK pattern: summary links focus the answer). Wording is a constraint-satisfaction problem: a message must encode (what is wrong, why, what to do) in one short plain sentence, GOV.UK's banned list (jargon, forbidden/illegal/you forgot, please, sorry) is exactly the set of phrasings that fail one of the three slots.
 
 ## Contradictions
 

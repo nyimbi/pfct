@@ -1,4 +1,4 @@
-# Q5: Forms per job and surface — onboarding, daily entry, admin, checkout, gated capture
+# Q5: Forms per job and surface: onboarding, daily entry, admin, checkout, gated capture
 
 ## Question and framing
 
@@ -6,8 +6,8 @@ How should forms fit the job and surface (first-run onboarding vs daily operatio
 
 ## Search lanes
 
-- Direct fetch (2026-12-12): NN/g forms-vs-applications (form vs app boundary, intranet case); NN/g content-behind-forms (gated capture, progressive profiling) — both located via the NN/g sitemap after slug guesses 404'd.
-- Baymard checkout/validation articles: unfetchable (paywall shell via curl and firecrawl-local Chrome scrape) — recorded under Q1 negatives; Q5 therefore rests on NN/g instead of Baymard's checkout-specific measurements.
+- Direct fetch (2026-12-12): NN/g forms-vs-applications (form vs app boundary, intranet case); NN/g content-behind-forms (gated capture, progressive profiling): both located via the NN/g sitemap after slug guesses 404'd.
+- Baymard checkout/validation articles: unfetchable (paywall shell via curl and firecrawl-local Chrome scrape): recorded under Q1 negatives; Q5 therefore rests on NN/g instead of Baymard's checkout-specific measurements.
 
 ## Findings
 
@@ -18,7 +18,7 @@ How should forms fit the job and surface (first-run onboarding vs daily operatio
 
 ## Theory
 
-Form fitness is a dialogue-depth threshold: each decision point (branch, dependent field, conditional rule) multiplies the state space the user must model, while plain entry is linear. The forms-vs-applications case (a single intranet form that turned out to sit inside a multi-step workflow with cart/checkout-class complexity) shows the failure signature: a "form" that is secretly an application inherits form affordances (stacked boxes, submit-at-end) for a job that needs dialogue (feedback, branching, undo). Progressive profiling is the capture-side dual: splitting questions across touchpoints converts one multiplicative completion risk Π p_i (Q1 theory) into a sequence of independent small asks, each with its own high p_i — the same serial model, applied over time instead of over fields.
+Form fitness is a dialogue-depth threshold: each decision point (branch, dependent field, conditional rule) multiplies the state space the user must model, while plain entry is linear. The forms-vs-applications case (a single intranet form that turned out to sit inside a multi-step workflow with cart/checkout-class complexity) shows the failure signature: a "form" that is secretly an application inherits form affordances (stacked boxes, submit-at-end) for a job that needs dialogue (feedback, branching, undo). Progressive profiling is the capture-side dual: splitting questions across touchpoints converts one multiplicative completion risk Π p_i (Q1 theory) into a sequence of independent small asks, each with its own high p_i: the same serial model, applied over time instead of over fields.
 
 ## Contradictions
 
@@ -30,7 +30,7 @@ Checkout-specific abandonment measurements (Baymard) not fetched; daily operatio
 
 ## Quantities
 
-The forms-vs-apps article cites a surrounding workflow with 32 documented usability guidelines (checkout-class complexity) — used here as an existence marker for the complexity threshold, not as a measured cutoff.
+The forms-vs-apps article cites a surrounding workflow with 32 documented usability guidelines (checkout-class complexity): used here as an existence marker for the complexity threshold, not as a measured cutoff.
 
 ## Decisions
 
@@ -39,7 +39,7 @@ The forms-vs-apps article cites a surrounding workflow with 32 documented usabil
 ## Rejected options
 
 - One mega-form for onboarding ("complete your profile"): rejected by the serial-completion model (Q1 Theory) and F-FORMS-Q5-02.
-- Treating NN/g's single-form case anecdote as a measured threshold: rejected — used as existence proof of the misfit class only.
+- Treating NN/g's single-form case anecdote as a measured threshold: rejected: used as existence proof of the misfit class only.
 
 ## Negative results
 

@@ -1,4 +1,4 @@
-# Q4: Building dense operational surfaces — tables, virtualization, density tokens, keyboard
+# Q4: Building dense operational surfaces: tables, virtualization, density tokens, keyboard
 
 ## Question and framing
 
@@ -7,7 +7,7 @@ What is the state of the art in building dense operational surfaces in code (tab
 ## Search lanes
 
 - Direct fetch (2026-12-12): NN/g data tables (find/compare/edit tasks, adjacency); Carbon data-table usage (density sizes); TanStack Virtual docs landing (virtualization mechanics).
-- Attempted and failed: Material data-tables pages (m3 URL 404; m2 URL 200 but JS-shell markdown of 34 chars — dropped from archive); MUI data-grid density page (404 at guessed slug — dropped). Carbon + NN/g carry the density-token and table-task claims.
+- Attempted and failed: Material data-tables pages (m3 URL 404; m2 URL 200 but JS-shell markdown of 34 chars, dropped from archive); MUI data-grid density page (404 at guessed slug, dropped). Carbon + NN/g carry the density-token and table-task claims.
 
 ## Findings
 
@@ -20,19 +20,19 @@ What is the state of the art in building dense operational surfaces in code (tab
 
 ## Theory
 
-Table comparison cost is a memory argument: with adjacent related columns, comparison operands are co-visible, so working-memory load is ~0 chunks for the operand pair; with cards or scattered columns, operands must be held in memory (bounded ~4 chunks, ui-ux Q2) or re-fixated serially. Row height binds against target size: WCAG 2.5.8 AA minimum is 24x24 CSS px (src-wcag22), which is exactly Carbon's xs row height (24px) — the densest token still satisfies AA for row targets, but interactive elements inside the row (buttons, checkboxes) must independently meet 24px or qualify for exceptions, so density tokens and target checks are separate executed checks, not one. Virtualization cost identity: DOM nodes drop from O(rows) to O(viewport rows + overscan), paid for with estimation error in scroll positions until measured — the scroll-contract tradeoff TanStack documents.
+Table comparison cost is a memory argument: with adjacent related columns, comparison operands are co-visible, so working-memory load is ~0 chunks for the operand pair; with cards or scattered columns, operands must be held in memory (bounded ~4 chunks, ui-ux Q2) or re-fixated serially. Row height binds against target size: WCAG 2.5.8 AA minimum is 24x24 CSS px (src-wcag22), which is exactly Carbon's xs row height (24px), the densest token still satisfies AA for row targets, but interactive elements inside the row (buttons, checkboxes) must independently meet 24px or qualify for exceptions, so density tokens and target checks are separate executed checks, not one. Virtualization cost identity: DOM nodes drop from O(rows) to O(viewport rows + overscan), paid for with estimation error in scroll positions until measured, the scroll-contract tradeoff TanStack documents.
 
 ## Contradictions
 
-Density vs target size: xs rows (24px) sit exactly at the AA target floor, and row height is not a target size — inline controls inside the row need independent 24px checks; the resolution is per-element target checks inside dense rows, not row-height inflation (synthesis version governs).
+Density vs target size: xs rows (24px) sit exactly at the AA target floor, and row height is not a target size: inline controls inside the row need independent 24px checks; the resolution is per-element target checks inside dense rows, not row-height inflation (synthesis version governs).
 
 ## Gaps
 
-Sticky-header and column-control behaviour not separately fetched (Carbon usage page covers toolbar/batch patterns partially); long-list performance budgets (frame-time for scroll) not measured in this corpus — TanStack mechanics are documented, magnitudes are not.
+Sticky-header and column-control behaviour not separately fetched (Carbon usage page covers toolbar/batch patterns partially); long-list performance budgets (frame-time for scroll) not measured in this corpus: TanStack mechanics are documented, magnitudes are not.
 
 ## Quantities
 
-Carbon sizes in px/rem (24/1.5, 32/2, 40/2.5, 48/3) — normative token values from the design system, quoted as such.
+Carbon sizes in px/rem (24/1.5, 32/2, 40/2.5, 48/3): normative token values from the design system, quoted as such.
 
 ## Decisions
 
@@ -45,7 +45,7 @@ Carbon sizes in px/rem (24/1.5, 32/2, 40/2.5, 48/3) — normative token values f
 
 ## Negative results
 
-Material data-tables (m3 404; m2 JS shell, 34-char markdown — dropped). MUI density slug guess (404). Both recorded 2026-12-12.
+Material data-tables (m3 404; m2 JS shell, 34-char markdown: dropped). MUI density slug guess (404). Both recorded 2026-12-12.
 
 ## Depth review
 

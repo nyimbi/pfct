@@ -1,4 +1,4 @@
-# Q1: Density, clutter, and screen-work evidence — what holds and what is folklore
+# Q1: Density, clutter, and screen-work evidence: what holds and what is folklore
 
 ## Question and framing
 
@@ -7,7 +7,7 @@ What does research on information density, visual clutter, and screen work say a
 ## Search lanes
 
 - Direct fetch (2026-12-12): AAO computer-usage tips page; NN/g white-space article (located via sitemap: form-design-white-space); NN/g coping-with-information-overload (sitemap).
-- Attempted and failed: Rosenholtz visual-clutter primaries — PubMed Central eutils searches returned off-topic records (2026-12-12); the Wikipedia "Visual clutter" URL resolves to urban visual pollution (wrong topic, discarded). Recorded as negative; clutter evidence in this topic rests on NN/g proximity/overload articles plus the ui-ux complexity corpus.
+- Attempted and failed: Rosenholtz visual-clutter primaries: PubMed Central eutils searches returned off-topic records (2026-12-12); the Wikipedia "Visual clutter" URL resolves to urban visual pollution (wrong topic, discarded). Recorded as negative; clutter evidence in this topic rests on NN/g proximity/overload articles plus the ui-ux complexity corpus.
 - Prior corpus reuse: ui-ux Q2/Q5 complexity and aesthetics sources (sha-verified by the research gate); not refetched.
 
 ## Findings
@@ -22,7 +22,7 @@ What does research on information density, visual clutter, and screen work say a
 
 ## Theory
 
-Two separable costs were conflated in the popular claims this question set out to test. (1) Ocular fatigue from sustained close accommodation: AAO's symptom list (blur, ache, dryness, tearing, stinging after hours of device use) is the fetched evidence; the famous remedy's numbers (20 feet / 20 seconds / every 20 minutes) are **absent** from the fetched AAO page — a clean negative result, recorded rather than repeated as advice. (2) Cognitive grouping cost: Gestalt proximity is the mechanism NN/g cites for whitespace effects — items placed closer are perceived as one object, so a dense screen's parsing cost is governed by grouping structure, not raw item count. Information-theoretic framing: overload arrives when arrival rate exceeds editing/filtering throughput; the NN/g growth example (traffic growing 170%/year vs membership 118%/year in the early 1990s) shows unedited streams crossing the reader's stop-reading threshold by arithmetic, not by density choice. Boundary: none of the fetched Q1 sources measures expert task throughput vs density directly — that evidence load is carried by Q2/Q4 practice sources, disclosed here.
+Two separable costs were conflated in the popular claims this question set out to test. (1) Ocular fatigue from sustained close accommodation: AAO's symptom list (blur, ache, dryness, tearing, stinging after hours of device use) is the fetched evidence; the famous remedy's numbers (20 feet / 20 seconds / every 20 minutes) are **absent** from the fetched AAO page, a clean negative result, recorded rather than repeated as advice. (2) Cognitive grouping cost: Gestalt proximity is the mechanism NN/g cites for whitespace effects, items placed closer are perceived as one object, so a dense screen's parsing cost is governed by grouping structure, not raw item count. Information-theoretic framing: overload arrives when arrival rate exceeds editing/filtering throughput; the NN/g growth example (traffic growing 170%/year vs membership 118%/year in the early 1990s) shows unedited streams crossing the reader's stop-reading threshold by arithmetic, not by density choice. Boundary: none of the fetched Q1 sources measures expert task throughput vs density directly: that evidence load is carried by Q2/Q4 practice sources, disclosed here.
 
 ## Contradictions
 
@@ -43,13 +43,13 @@ Overload example quantities (170%/year traffic vs 118%/year membership, 1990-199
 
 ## Rejected options
 
-- Repeating 20-20-20 as AAO-backed fact: rejected — the fetched AAO page does not contain the numbers (F-DENSITY-Q1-02).
-- Wikipedia visual-clutter/pollution material: rejected — wrong topic (urban pollution), discarded at fetch.
+- Repeating 20-20-20 as AAO-backed fact: rejected: the fetched AAO page does not contain the numbers (F-DENSITY-Q1-02).
+- Wikipedia visual-clutter/pollution material: rejected: wrong topic (urban pollution), discarded at fetch.
 
 ## Negative results
 
-Rosenholtz clutter primaries: not located (PMC eutils returned off-topic records; two query shapes tried, 2026-12-12). AAO 20-20-20 text: absent from fetched page (searched for "20-20-20", "20 feet", "20 minutes" — none present; "look up from the screen" present without numbers).
+Rosenholtz clutter primaries: not located (PMC eutils returned off-topic records; two query shapes tried, 2026-12-12). AAO 20-20-20 text: absent from fetched page (searched for "20-20-20", "20 feet", "20 minutes" none present; "look up from the screen" present without numbers).
 
 ## Depth review
 
-Specificity 2 (mechanisms named, magnitudes dated or absent); Independence 2 (AAO + NN/g); Corroboration 1 (clutter claim single-threaded through NN/g); Contradiction 3 (folklore falsified against its supposed source); Completeness 1 (no throughput study fetched — scored 1 deliberately); Actionability 2 (rules are qualitative by necessity). Weakest claim: F-DENSITY-Q1-02's absence claim is page-specific (this AAO URL, this date). What would change it: an AAO page version or study stating the numbers with evidence. Fixed during this pass: wrong-topic Wikipedia fetch deleted from the archive.
+Specificity 2 (mechanisms named, magnitudes dated or absent); Independence 2 (AAO + NN/g); Corroboration 1 (clutter claim single-threaded through NN/g); Contradiction 3 (folklore falsified against its supposed source); Completeness 1 (no throughput study fetched: scored 1 deliberately); Actionability 2 (rules are qualitative by necessity). Weakest claim: F-DENSITY-Q1-02's absence claim is page-specific (this AAO URL, this date). What would change it: an AAO page version or study stating the numbers with evidence. Fixed during this pass: wrong-topic Wikipedia fetch deleted from the archive.

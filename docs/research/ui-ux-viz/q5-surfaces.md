@@ -1,4 +1,4 @@
-# Q5: Visualisations per surface and job — operational vs analytical vs persuasive vs AI-explained
+# Q5: Visualisations per surface and job: operational vs analytical vs persuasive vs AI-explained
 
 ## Question and framing
 
@@ -18,11 +18,11 @@ How should visualisations fit the surface and job (operational dashboard vs repo
 
 ## Theory
 
-Preattentive processing parallelizes channel pop-out: hue, orientation, size, and motion differences are detected in parallel across the visual field in O(1) glances (within display limits), while serial search over position-encoded items costs O(n) fixations. The operational-dashboard consequence: deviation-spotting (the Q5-01 job) should be encoded preattentively (colour/state/shape change) so the glance budget is spent on confirmation by position/length reading, not on search. This composes with ui-ux findings on surface modes (src-uiux synthesis: Operate surfaces prioritize speed and calm) and with the density topic's scan-pattern evidence. Boundary: preattentive channels saturate — beyond roughly a handful of distinct hues/shapes, pop-out collapses into serial search; the claim is ordinal, not a magic number.
+Preattentive processing parallelizes channel pop-out: hue, orientation, size, and motion differences are detected in parallel across the visual field in O(1) glances (within display limits), while serial search over position-encoded items costs O(n) fixations. The operational-dashboard consequence: deviation-spotting (the Q5-01 job) should be encoded preattentively (colour/state/shape change) so the glance budget is spent on confirmation by position/length reading, not on search. This composes with ui-ux findings on surface modes (src-uiux synthesis: Operate surfaces prioritize speed and calm) and with the density topic's scan-pattern evidence. Boundary: preattentive channels saturate: beyond roughly a handful of distinct hues/shapes, pop-out collapses into serial search; the claim is ordinal, not a magic number.
 
 ## Contradictions
 
-Analytical surfaces invert the priority: exact comparison over glanceability, favouring aligned position encodings and tables. The contradiction is resolved by surface mode (ui-ux Operate vs Read/analyse), which the brief already decides per surface — charts inherit the mode's ranking rather than carrying their own.
+Analytical surfaces invert the priority: exact comparison over glanceability, favouring aligned position encodings and tables. The contradiction is resolved by surface mode (ui-ux Operate vs Read/analyse), which the brief already decides per surface: charts inherit the mode's ranking rather than carrying their own.
 
 ## Gaps
 
@@ -39,7 +39,7 @@ None measured in this corpus for Q5; the operational/analytical distinction is q
 
 ## Rejected options
 
-- One chart style for all surfaces (the airy marketing default): rejected — Q5-01's operational/analytical split shows cadence and consequence change the encoding answer.
+- One chart style for all surfaces (the airy marketing default): rejected: Q5-01's operational/analytical split shows cadence and consequence change the encoding answer.
 - GOV.UK guidance as exemplar: rejected on availability (URL guess 404); NN/g carries the surface distinction with archived text.
 
 ## Negative results

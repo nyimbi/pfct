@@ -4,15 +4,15 @@ Audit trail for the research behind PFCT's PQC evaluation (`prompts/measure.md` 
 
 ## Market definition
 
-**Question.** What does a platform need to do, by when, to be post-quantum ready — and how should PFCT's security inspection evaluate cryptographic inventory, quantum exposure by data lifetime, crypto-agility, and migration progress without inventing dates or mandating premature cutovers?
+**Question.** What does a platform need to do, by when, to be post-quantum ready: and how should PFCT's security inspection evaluate cryptographic inventory, quantum exposure by data lifetime, crypto-agility, and migration progress without inventing dates or mandating premature cutovers?
 
 **Hidden assumptions.**
 - Cryptographically relevant quantum computers are a when-not-if planning horizon for long-lived confidential data; the operative risk today is harvest-now-decrypt-later, not imminent decryption.
 - Migration is multi-year and dependency-bound (libraries, HSMs, certificate authorities, protocols), so enablement means inventory + agility + sequenced migration, not a flag flip.
-- Standards and timelines now exist in primary form (NIST FIPS 203/204/205 finalized; CNSA 2.0; EU coordinated roadmap; NIST IR 8547 transition guidance) — the research pins what they actually say, with dates, rather than folklore versions.
+- Standards and timelines now exist in primary form (NIST FIPS 203/204/205 finalized; CNSA 2.0; EU coordinated roadmap; NIST IR 8547 transition guidance): the research pins what they actually say, with dates, rather than folklore versions.
 
 **Framings considered.**
-1. *Standards first:* what NIST standardized and what remains draft. Necessary but insufficient — standards say nothing about sequencing a real platform.
+1. *Standards first:* what NIST standardized and what remains draft. Necessary but insufficient: standards say nothing about sequencing a real platform.
 2. *Risk and timelines:* HNDL exposure by data lifetime (Mosca's theorem) plus regulatory/standards-body migration deadlines. Decides urgency per data class.
 3. *Deployment evidence:* what hybrid TLS, PQC certificates, and library support measurably do today (sizes, latency, failure modes). Decides what is adoptable now vs planned.
 
@@ -37,14 +37,14 @@ Q9, synthesis: dated PQC thresholds for PFCT's measure.md security inspection an
 
 Plan written before searching. One researcher per sub-question, given this README, `DEEP-RESEARCH.md`, `RESEARCH.md`, and its question only. Researchers write notes only (`q1-standards.md` to `q8-costs.md`); the coordinator archives sources centrally into `docs/research/sources/` and merges registers (single-writer rule).
 
-**Prior corpus first.** `docs/research/ui-ux/` Q4 (executed floors), `deep-research-sota/` Q6 (cost identity), and the measure.md security inspection this topic grounds. The archived OWASP source (`src-owasp-llm01`) is the only crypto-adjacent prior source; reuse by id after sha verification by the research gate. No PQC-specific source exists in the archive yet — that absence is this topic's reason to exist.
+**Prior corpus first.** `docs/research/ui-ux/` Q4 (executed floors), `deep-research-sota/` Q6 (cost identity), and the measure.md security inspection this topic grounds. The archived OWASP source (`src-owasp-llm01`) is the only crypto-adjacent prior source; reuse by id after sha verification by the research gate. No PQC-specific source exists in the archive yet: that absence is this topic's reason to exist.
 
 **Source classes per sub-question** (at least one independent of any vendor):
 
 | Sub-question | Classes |
 |---|---|
 | Q1 | NIST CSRC primaries (FIPS 203/204/205 pages/PDFs), NIST selection announcements for FN-DSA/HQC status |
-| Q2 | NSA CNSA 2.0 suite page, NIST IR 8547, European Commission coordinated roadmap, NCSC guidance — primaries with dates read off the page |
+| Q2 | NSA CNSA 2.0 suite page, NIST IR 8547, European Commission coordinated roadmap, NCSC guidance: primaries with dates read off the page |
 | Q3 | Mosca's theorem primary (paper/talk), peer-reviewed HNDL analyses, standards-body risk guidance |
 | Q4 | IETF RFCs/drafts (RFC 9370 et al.), browser/vendor deployment measurements (Cloudflare, Google, Chrome status) labelled vendor where self-reported |
 | Q5 | NIST signature standards (shared with Q1, different facet), CA/Browser Forum / IETF LAMPS drafts, HSM vendor support statements labelled vendor |
@@ -58,13 +58,13 @@ Plan written before searching. One researcher per sub-question, given this READM
 
 ## Search lanes
 
-Lane 1 (this session): direct known-URL fetches (curl; NIST CSRC, rfc-editor.org, NSA, EC, NCSC, IETF datatracker) and `firecrawl-local scrape` for JS pages. Built-in websearch and Firecrawl cloud search unavailable 2026-12-12/13 (keyless/sign-in walls, logged in ui-ux-viz negatives); keyless RustXNG search was restored and may be used, with snippets treated as leads only — load-bearing claims rest on fetched full text. Each researcher logs queries and fetches verbatim in its note.
+Lane 1 (this session): direct known-URL fetches (curl; NIST CSRC, rfc-editor.org, NSA, EC, NCSC, IETF datatracker) and `firecrawl-local scrape` for JS pages. Built-in websearch and Firecrawl cloud search unavailable 2026-12-12/13 (keyless/sign-in walls, logged in ui-ux-viz negatives); keyless RustXNG search was restored and may be used, with snippets treated as leads only: load-bearing claims rest on fetched full text. Each researcher logs queries and fetches verbatim in its note.
 
 ## Sources
 
 86 new archived sources (raw bytes, converted markdown, located extracts, sha256 in `docs/research/sources.yaml` and `docs/research/sources/INDEX.md`, ids `src-pqc-q1-*` to `src-pqc-q8-*`). Prior corpus reuse: none load-bearing (no PQC source existed in the archive; OWASP LLM source is adjacent only). Per-question register rows are in `fragments/`; findings `F-PQC-Q1-01` to `F-PQC-Q8-04` (38 claims) are in `docs/research/findings.yaml`.
 
-PRISMA (this topic): 88 candidate URLs fetched centrally from researchers' lists; excluded 2 at screening (NSA CNSA suite page and NSA Dec-2026 press page, HTTP 403 on curl and firecrawl-local — CNSA-dated claims re-scoped to fetched IR 8547/NCSC restatements and capped in F-PQC-Q2-05 `unresolved`); archived 86. Researcher-level negatives (wrong arXiv IDs discarded on title-check, Springer/BugHunters stubs recovered via firecrawl-local, EU PDFs recovered by pdftotext after extension mislabel) are logged in q-notes.
+PRISMA (this topic): 88 candidate URLs fetched centrally from researchers' lists; excluded 2 at screening (NSA CNSA suite page and NSA Dec-2026 press page, HTTP 403 on curl and firecrawl-local: CNSA-dated claims re-scoped to fetched IR 8547/NCSC restatements and capped in F-PQC-Q2-05 `unresolved`); archived 86. Researcher-level negatives (wrong arXiv IDs discarded on title-check, Springer/BugHunters stubs recovered via firecrawl-local, EU PDFs recovered by pdftotext after extension mislabel) are logged in q-notes.
 
 | Question | Sources archived | Independent of vendor? |
 |---|---|---|
@@ -82,20 +82,20 @@ PRISMA (this topic): 88 candidate URLs fetched centrally from researchers' lists
 | Decision | Evidence | Rejected alternative | Reverses if |
 |---|---|---|---|
 | Dated reference horizons in measure.md: discovery/inventory 2028-class, high-risk (≥10-yr confidentiality) hybrid key establishment on the 2030 horizon, deprecated after 2030 / disallowed after 2035 completion (IR 8547 final) | F-PQC-Q2-01 to Q2-04, F-PQC-Q3-03 | Undated "plan your migration" advice | NIST/EU/NCSC publish revised dates (named re-review trigger) |
-| CNSA-specific dates recorded `unresolved` (snippet-verified only) — NSA primaries blocked (403) on curl, firecrawl-local and read_page; claims rest on fetched IR 8547/NCSC restatements for the shared 2030/2035 horizons | F-PQC-Q2-05 | Citing NSA snippets as archived primaries; dropping CNSA entirely | Primary bytes archived (browser/manual capture), then status upgrades |
+| CNSA-specific dates recorded `unresolved` (snippet-verified only): NSA primaries blocked (403) on curl, firecrawl-local and read_page; claims rest on fetched IR 8547/NCSC restatements for the shared 2030/2035 horizons | F-PQC-Q2-05 | Citing NSA snippets as archived primaries; dropping CNSA entirely | Primary bytes archived (browser/manual capture), then status upgrades |
 | Symmetric guidance: no transition expected for AES/SHA at ≥128-bit classical (IR 8547); CNSA AES-256/SHA-384 treated as NSS margin, not a universal requirement; SHA-1/224-bit flagged as current classical findings | F-PQC-Q6-01, F-PQC-Q6-04 | Mandating AES-256 everywhere "for quantum" | NIST guidance changes |
 | Hybrid-first sequencing as the evaluation expectation (key establishment hybrid now where long-lived data flows; certificates via parallel chains, not composite-by-default given the SUF-CMA reduction and 10 kB cliff) | F-PQC-Q4-03, F-PQC-Q5-03, F-PQC-Q8-01, F-PQC-Q8-02 | Big-bang PQC-only cutover; composite certificates as default | Pure-PQ TLS defaults ship (none fetched) |
 | CBOM as the inventory schema (variant-level, provides≠uses, lifecycle + provider pin + owner path); validate family↔primitive↔OID when consuming CBOMs (guide's own example mislabels ML-KEM-768) | F-PQC-Q7-01, F-PQC-Q7-02 | Free-text crypto lists | CycloneDX supersedes the model |
 
 ## Rejected options
 
-- **RFC 9370 as "the TLS hybrid RFC":** it is IKEv2 (May 2023); TLS authority is RFC 9954/10024 — citing 9370 for TLS would be a category error the review brief must not inherit (F-PQC-Q4-01).
-- **Composite certificates as the default hybrid shape:** RFC 10073 states no quantum SUF-CMA, and the 10 kB congestion cliff punishes single-chain size — parallel chains / related-certificates binding are the recorded alternatives (F-PQC-Q5-03, F-PQC-Q8-01).
-- **AES-128 panic:** the Grover iteration headline understates fault-tolerant cost by 22–54 bits in fetched costings; AES-128 is not a quantum finding (F-PQC-Q6-02).
+- **RFC 9370 as "the TLS hybrid RFC":** it is IKEv2 (May 2023); TLS authority is RFC 9954/10024: citing 9370 for TLS would be a category error the review brief must not inherit (F-PQC-Q4-01).
+- **Composite certificates as the default hybrid shape:** RFC 10073 states no quantum SUF-CMA, and the 10 kB congestion cliff punishes single-chain size: parallel chains / related-certificates binding are the recorded alternatives (F-PQC-Q5-03, F-PQC-Q8-01).
+- **AES-128 panic:** the Grover iteration headline understates fault-tolerant cost by 22-54 bits in fetched costings; AES-128 is not a quantum finding (F-PQC-Q6-02).
 
 ## Negative results
 
-Not fetched after named attempts (2026-12-13): NSA CNSA suite page and press page (403 to curl, firecrawl-local; PDFs non-text to read_page) — CNSA-dated claims capped `unresolved` (F-PQC-Q2-05); OpenID Cross-App Access normative spec (curl empty + scrape timeout; XAA claims vendor-reported only, Q2 note); no fetched source measures actual adversary harvest archives, a complete quantum Argon2/scrypt/bcrypt circuit, wild rug-pull-style PQC failure rates, or any pure-PQ TLS default deployment. EU PDFs initially mis-saved as .html (0-char conversions) and recovered via pdftotext; Springer and BugHunters stubs recovered via firecrawl-local. Search lanes: direct canonical fetches + firecrawl-local; keyless RustXNG used for discovery only.
+Not fetched after named attempts (2026-12-13): NSA CNSA suite page and press page (403 to curl, firecrawl-local; PDFs non-text to read_page): CNSA-dated claims capped `unresolved` (F-PQC-Q2-05); OpenID Cross-App Access normative spec (curl empty + scrape timeout; XAA claims vendor-reported only, Q2 note); no fetched source measures actual adversary harvest archives, a complete quantum Argon2/scrypt/bcrypt circuit, wild rug-pull-style PQC failure rates, or any pure-PQ TLS default deployment. EU PDFs initially mis-saved as .html (0-char conversions) and recovered via pdftotext; Springer and BugHunters stubs recovered via firecrawl-local. Search lanes: direct canonical fetches + firecrawl-local; keyless RustXNG used for discovery only.
 
 ## Citation discharge
 
@@ -140,7 +140,7 @@ Stop: Z is a policy band, not a prediction; the test orders work, it does not da
 
 **Not checked.** OpenID XAA normative spec (unfetchable); complete quantum KDF circuits (none exist in fetched literature); adversary archive measurements (none published); HSM firmware beyond fetched vendor pages.
 
-**Fixed during research.** EU Recommendation date corrected (11 Apr 2024, not Oct 2024 — hypothesis falsified by EUR-Lex text); RFC 9370 re-scoped from TLS to IKEv2 after title-check; RFC 9881's internal 2592-vs-2602 size inconsistency recorded and cited at 2592; CBOM guide's own ML-KEM-768 family mislabel caught and recorded as a consumption-validation rule.
+**Fixed during research.** EU Recommendation date corrected (11 Apr 2024, not Oct 2024: hypothesis falsified by EUR-Lex text); RFC 9370 re-scoped from TLS to IKEv2 after title-check; RFC 9881's internal 2592-vs-2602 size inconsistency recorded and cited at 2592; CBOM guide's own ML-KEM-768 family mislabel caught and recorded as a consumption-validation rule.
 
 ## Independent review
 

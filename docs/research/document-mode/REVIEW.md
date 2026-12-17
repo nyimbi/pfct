@@ -19,13 +19,13 @@ Trace gaps:
 8. **Heuristic-to-gate upgrades reconciled**: scenario-presence labelled heuristic-derived in measure.md; §6 lint wording now distinguishes load-bearing defects (verdict-relevant) from review flags; tier vocabulary noted as gate-validated form, not evidence, in §Record.
 
 Gate bypasses (all were green before repair):
-9. Bogus verdict word (`banana`) passed — verdict now whitelisted `pass|defect` with a regression test.
-10. Empty `{}` evaluations file passed — empty/missing documents list now fails.
-11. Empty claims ledger and missing sources registry passed with invented citations — claims must be non-empty; a missing/malformed registry on a declared target now fails instead of skipping resolution.
-12. NA padding on completeness passed a pass verdict; missing path/genre passed; defect verdict with empty defects list passed — NA now forbidden on completeness/claim_traceability/honesty, path+genre required, evidence-vs-reason enforced per verdict, every defect dimension requires a defects entry, and defect entries require tier + finding key.
-13. Contradiction-register games (identical pair statements, classless entries, standing contradiction masked by an unrelated defect) passed — entries now require a class (numeric/factual/means_end/assumption), distinct pair statements, resolution for consistent pairs, and standing contradictions must coincide with a defect verdict on the mapped dimension.
-14. Declaration bypasses (target_type only in aim prose, capitalised `Document`, root-level target.yaml) passed; list-shaped sources.yaml crashed the gate — aim prose now declares, case normalised, root target.yaml recognised, and registry/target parsing is isinstance-guarded with recorded failures.
-15. Census rows were parsed for ids only — pipe fields now parsed and cross-checked against record path/genre.
+9. Bogus verdict word (`banana`) passed: verdict now whitelisted `pass|defect` with a regression test.
+10. Empty `{}` evaluations file passed: empty/missing documents list now fails.
+11. Empty claims ledger and missing sources registry passed with invented citations: claims must be non-empty; a missing/malformed registry on a declared target now fails instead of skipping resolution.
+12. NA padding on completeness passed a pass verdict; missing path/genre passed; defect verdict with empty defects list passed: NA now forbidden on completeness/claim_traceability/honesty, path+genre required, evidence-vs-reason enforced per verdict, every defect dimension requires a defects entry, and defect entries require tier + finding key.
+13. Contradiction-register games (identical pair statements, classless entries, standing contradiction masked by an unrelated defect) passed: entries now require a class (numeric/factual/means_end/assumption), distinct pair statements, resolution for consistent pairs, and standing contradictions must coincide with a defect verdict on the mapped dimension.
+14. Declaration bypasses (target_type only in aim prose, capitalised `Document`, root-level target.yaml) passed; list-shaped sources.yaml crashed the gate: aim prose now declares, case normalised, root target.yaml recognised, and registry/target parsing is isinstance-guarded with recorded failures.
+15. Census rows were parsed for ids only: pipe fields now parsed and cross-checked against record path/genre.
 
 Internal consistency:
 16. Schema example violated §4a (numeric standing contradiction with internal_consistency: pass and no defects entry). Example fixed: internal_consistency defect + matching critical defects entry, contradiction classes added.
@@ -34,6 +34,6 @@ Internal consistency:
 ## Residual caveats
 
 - Q4 thresholds (ratios, scenario percentages, page bands) remain single-source heuristics, capped credibility; protocol labels them heuristics and gates only their presence/form, never their numeric truth.
-- NSF criteria generalization (F-DOC-Q3-01) remains single-funder; NIH criteria page was reached via browser lane 2026-12-14 (standardized NOFO criteria, 9-point scale) but full-fidelity archival deferred — no claim rests on it.
+- NSF criteria generalization (F-DOC-Q3-01) remains single-funder; NIH criteria page was reached via browser lane 2026-12-14 (standardized NOFO criteria, 9-point scale) but full-fidelity archival deferred: no claim rests on it.
 - No benchmark exemplar documents archived yet, so both-orders document review has no corpus; recorded as next research step in SYNTHESIS gaps.
 - Census cross-checks path/genre only for pipe rows that carry them; free-text census rows are review-checked (gate docstring behaviour unchanged for id-only rows).

@@ -32,15 +32,15 @@ Q4, synthesis: what PFCT's prompts change, derived from Q1-Q3.
 
 Plan written before searching (this section). Searches run 2026-12-12 through the modern-web-guidance skill CLI (`npx modern-web-guidance search`, skill-version 2026_11_26-0b45137d): "modal dialog", "responsive data table", "form validation errors", "web performance budgets", "dark mode color scheme", "container query layout"; guides retrieved for dialog, responsive-table, forms, validate-input-after-interaction, accessible-error-announcement (read in retrieved output), performance, dark-mode, color, size-aware-styling, accessibility. Archived here: the six guides that carry load-bearing claims (performance, forms, dialog, responsive-table, dark-mode, validate-input-after-interaction). Prior corpus first: `src-uiux-q4-cwv` (web.dev vitals thresholds) and `src-wcag22` (reconverted 2026-12-12) reused by id after sha verification by the research gate; ui-ux Q4 already established the CWV numbers and native-first stance.
 
-**Inclusion.** GoogleChrome/modern-web-guidance guides (primary, vendor-produced but standards-track), web.dev vitals (already archived), WCAG 2.2 (already archived). **Exclusion.** Guide topics with no decidable surface in scope (built-in AI, wasm, PWA specifics) — excluded by the decidability filter, not by quality.
+**Inclusion.** GoogleChrome/modern-web-guidance guides (primary, vendor-produced but standards-track), web.dev vitals (already archived), WCAG 2.2 (already archived). **Exclusion.** Guide topics with no decidable surface in scope (built-in AI, wasm, PWA specifics): excluded by the decidability filter, not by quality.
 
-**Archiving.** `RESEARCH.md` section 4. Single researcher for this topic, so register rows were merged directly (no fragments split); `fragments/` is retained empty-by-design note only — see Status. Cloud search (`firecrawl-local search`) was attempted during the same session and refused for missing sign-in; the skill's own search (local guide catalog) was the lane used, logged verbatim above.
+**Archiving.** `RESEARCH.md` section 4. Single researcher for this topic, so register rows were merged directly (no fragments split); `fragments/` is retained empty-by-design note only: see Status. Cloud search (`firecrawl-local search`) was attempted during the same session and refused for missing sign-in; the skill's own search (local guide catalog) was the lane used, logged verbatim above.
 
 ## Sources
 
 6 new archived sources (`src-mwg-perf-*` style ids `src-mwg-performance`, `src-mwg-forms`, `src-mwg-dialog`, `src-mwg-responsive-table`, `src-mwg-dark-mode`, `src-mwg-validate-after-interaction`), raw markdown guide files with sha256 in `docs/research/sources.yaml`/`INDEX.md`; reused `src-uiux-q4-cwv` and `src-wcag22`. Findings `F-MWG-01` to `F-MWG-08` in `docs/research/findings.yaml`.
 
-PRISMA (this topic): identified 10 guides via 6 searches; screened in 6 (decidable, surface-relevant), held 4 as background read-but-not-archived (accessible-error-announcement, color, size-aware-styling, accessibility — read in retrieved output, claims resting on them are cited through the archived six or WCAG); archived 6.
+PRISMA (this topic): identified 10 guides via 6 searches; screened in 6 (decidable, surface-relevant), held 4 as background read-but-not-archived (accessible-error-announcement, color, size-aware-styling, accessibility: read in retrieved output, claims resting on them are cited through the archived six or WCAG); archived 6.
 
 ## Decisions
 
@@ -59,7 +59,7 @@ PRISMA (this topic): identified 10 guides via 6 searches; screened in 6 (decidab
 
 ## Negative results
 
-Not used: `firecrawl-local search` (cloud refused: sign-in required from this IP, 2026-12-12) — the skill's local catalog search covered the need. DuckDuckGo search was anomaly-blocked in the same session (see ui-ux-viz negatives); Bing returned noise. No guide contradicting the adopted subset was found in the retrieved corpus; the guides' own fallback sections are the recorded counterweight to unconditional adoption (F-MWG-06).
+Not used: `firecrawl-local search` (cloud refused: sign-in required from this IP, 2026-12-12): the skill's local catalog search covered the need. DuckDuckGo search was anomaly-blocked in the same session (see ui-ux-viz negatives); Bing returned noise. No guide contradicting the adopted subset was found in the retrieved corpus; the guides' own fallback sections are the recorded counterweight to unconditional adoption (F-MWG-06).
 
 ## Citation discharge
 

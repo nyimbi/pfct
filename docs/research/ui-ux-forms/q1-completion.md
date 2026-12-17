@@ -1,4 +1,4 @@
-# Q1: What makes people finish a form — length, defaults, labels, elimination
+# Q1: What makes people finish a form: length, defaults, labels, elimination
 
 ## Question and framing
 
@@ -7,7 +7,7 @@ What does research and large-scale testing say makes people finish a form: lengt
 ## Search lanes
 
 - Direct fetch (2026-12-12): NN/g web form design, NN/g placeholders, NN/g EAS framework (all via article URLs; two guessed NN/g slugs 404'd and the sitemap at nngroup.com/sitemap.xml supplied the real ones: form-design-placeholders, eas-framework-simplify-forms).
-- Attempted: Baymard form-field article — curl returned a JS application shell (no article text); firecrawl-local scrape with local Chrome (2026-12-12) returned only navigation/testimonial shell (article body is account-gated). Recorded as negative; NN/g carries Q1 instead.
+- Attempted: Baymard form-field article: curl returned a JS application shell (no article text); firecrawl-local scrape with local Chrome (2026-12-12) returned only navigation/testimonial shell (article body is account-gated). Recorded as negative; NN/g carries Q1 instead.
 
 ## Findings
 
@@ -20,11 +20,11 @@ What does research and large-scale testing say makes people finish a form: lengt
 
 ## Theory
 
-Completion is serial: a form with fields f1..fn completes with probability P = Π p_i where p_i is the probability of successfully clearing field i (understand, enter, validate). Two consequences bite numerically. First, length costs multiplicatively, not additively: ten fields at p=0.95 each yield 0.60 completion, while cutting three fields yields 0.70 at the same per-field rate — and elimination usually also raises the remaining p_i (less fatigue/confusion), compounding the gain. Second, the cheapest field is the one never asked (p=1 by construction: derive, infer, defer, or reuse account data), which is exactly the EAS ordering. Placeholder-as-label attacks p_i twice: it removes the persistent label (raising misunderstanding) and disappears on input (removing the check-against-label step before submit). Working-memory bound reused from ui-ux Q2: at most ~4 chunks unrehearsed (src-uiux-q2-cowan2001), so a field whose instruction vanishes on typing exceeds the bound precisely when the user needs it.
+Completion is serial: a form with fields f1..fn completes with probability P = Π p_i where p_i is the probability of successfully clearing field i (understand, enter, validate). Two consequences bite numerically. First, length costs multiplicatively, not additively: ten fields at p=0.95 each yield 0.60 completion, while cutting three fields yields 0.70 at the same per-field rate: and elimination usually also raises the remaining p_i (less fatigue/confusion), compounding the gain. Second, the cheapest field is the one never asked (p=1 by construction: derive, infer, defer, or reuse account data), which is exactly the EAS ordering. Placeholder-as-label attacks p_i twice: it removes the persistent label (raising misunderstanding) and disappears on input (removing the check-against-label step before submit). Working-memory bound reused from ui-ux Q2: at most ~4 chunks unrehearsed (src-uiux-q2-cowan2001), so a field whose instruction vanishes on typing exceeds the bound precisely when the user needs it.
 
 ## Contradictions
 
-"Ask for everything up front" (single-page completeness) vs progressive capture: the completion evidence favours short-first, but account-creation contexts sometimes need identity fields early for security. The brief resolves by job (Q5), not by a universal field count — no fetched source supports a magic maximum (compare ui-ux Q2's rejection of fixed option caps).
+"Ask for everything up front" (single-page completeness) vs progressive capture: the completion evidence favours short-first, but account-creation contexts sometimes need identity fields early for security. The brief resolves by job (Q5), not by a universal field count: no fetched source supports a magic maximum (compare ui-ux Q2's rejection of fixed option caps).
 
 ## Gaps
 
@@ -32,7 +32,7 @@ Baymard's field-level test data was not fetchable (paywall shell, above); per-fi
 
 ## Quantities
 
-One priced comparison is in the corpus: Seckler et al. CHI 2014 via NN/g — guideline-compliant forms reached 78% one-try submissions vs 42% for violating forms (guideline compliance overall, not field deletion alone; Passage 3 of the form-design extract). The multiplicative model in Theory is computed here from stated per-field probabilities as an illustration under a per-fiend independence assumption, labelled as arithmetic, not measurement.
+One priced comparison is in the corpus: Seckler et al. CHI 2014 via NN/g: guideline-compliant forms reached 78% one-try submissions vs 42% for violating forms (guideline compliance overall, not field deletion alone; Passage 3 of the form-design extract). The multiplicative model in Theory is computed here from stated per-field probabilities as an illustration under a per-fiend independence assumption, labelled as arithmetic, not measurement.
 
 ## Decisions
 
@@ -42,7 +42,7 @@ One priced comparison is in the corpus: Seckler et al. CHI 2014 via NN/g — gui
 ## Rejected options
 
 - Placeholder-only labelling (space-saving): rejected on F-FORMS-Q1-03's seven documented failure modes.
-- Baymard field-type tables as the Q1 backbone: rejected on availability — unfetchable 2026-12-12 despite curl + local-Chrome scrape.
+- Baymard field-type tables as the Q1 backbone: rejected on availability: unfetchable 2026-12-12 despite curl + local-Chrome scrape.
 
 ## Negative results
 
@@ -50,4 +50,4 @@ Baymard Institute form articles: paywall/JS shell via curl (183,904-byte app she
 
 ## Depth review
 
-Specificity 2 (directional findings, no corpus percentages); Independence 2 (NN/g studies + framework, one research house); Corroboration 2 (form-design and EAS articles converge); Contradiction 2 (universal-cap rejection stated); Completeness 2 (Baymard gap disclosed); Actionability 3 (EAS order is directly briefable). Weakest claim: per-field completion magnitudes are unmeasured in this corpus. What would change it: fetchable Baymard-class field-level data. Fixed during this pass: none — NN/g carries Q1 with the gap named.
+Specificity 2 (directional findings, no corpus percentages); Independence 2 (NN/g studies + framework, one research house); Corroboration 2 (form-design and EAS articles converge); Contradiction 2 (universal-cap rejection stated); Completeness 2 (Baymard gap disclosed); Actionability 3 (EAS order is directly briefable). Weakest claim: per-field completion magnitudes are unmeasured in this corpus. What would change it: fetchable Baymard-class field-level data. Fixed during this pass: none: NN/g carries Q1 with the gap named.

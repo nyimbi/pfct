@@ -91,7 +91,7 @@ PRISMA (this topic): identified 17 candidate URLs; screened out 2 at fetch (Baym
 
 ## Negative results
 
-Not fetched after named attempts (2026-12-12): Baymard form corpus (paywall shell via curl, 183,904-byte app shell, and via firecrawl-local Chrome scrape — navigation only); W3C APG forms pattern/examples (404 at three URLs); MDN legacy Constraint_validation_API slug (404, superseded paths fetched instead); NN/g guessed slugs for placeholder/inline-validation (404, real slugs found via sitemap). DuckDuckGo anomaly-blocked after one query; Bing returned noise; Firecrawl cloud search requires sign-in (not used).
+Not fetched after named attempts (2026-12-12): Baymard form corpus (paywall shell via curl, 183,904-byte app shell, and via firecrawl-local Chrome scrape: navigation only); W3C APG forms pattern/examples (404 at three URLs); MDN legacy Constraint_validation_API slug (404, superseded paths fetched instead); NN/g guessed slugs for placeholder/inline-validation (404, real slugs found via sitemap). DuckDuckGo anomaly-blocked after one query; Bing returned noise; Firecrawl cloud search requires sign-in (not used).
 
 ## Citation discharge
 
