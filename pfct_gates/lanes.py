@@ -220,6 +220,7 @@ GENERATOR_LENSES = (
 )
 POOL_COLUMNS = ("candidate", "pain", "lenses", "evidence", "kano", "verdict")
 KANO_CLASSES = r"must-be|must be|basic|performance|delighter|excitement|attractive|indifferent"
+KEPT = re.compile(r"(kept|keep|adopt|build|chosen)")
 INNOVATION_MIN_POOL = 40
 INNOVATION_MIN_KEPT = 20
 
@@ -229,7 +230,7 @@ def _lenses_in(cell):
 	return {lid for lid, pat in GENERATOR_LENSES if re.search(pat, low)}
 
 
-def _innovation_pool(sec):
+def innovation_pool(sec):
 	"""Parse the candidate pool table into dicts keyed by POOL_COLUMNS (None when there is no such table)."""
 	lines = [ln.strip() for ln in sec.splitlines() if ln.strip().startswith("|")]
 	for i, ln in enumerate(lines):
@@ -246,6 +247,14 @@ def _innovation_pool(sec):
 	return None
 
 
+def kept_candidates(body):
+	"""The kept candidates' names from a lane's Innovation analysis pool (empty when it has none)."""
+	if "### Innovation analysis" not in body:
+		return []
+	sec = body.split("### Innovation analysis", 1)[-1].split("\n### ", 1)[0].split("\n## ", 1)[0]
+	return [row["candidate"] for row in innovation_pool(sec) or [] if KEPT.match(row["verdict"].lower())]
+
+
 def _lane_innovation(r, body, name):
 	"""Check the candidate pool's facts: floors, lens coverage, pains, evidence, verdicts. Quality is the reviewer's."""
 	sec = ""
@@ -253,7 +262,7 @@ def _lane_innovation(r, body, name):
 		sec = body.split("### Innovation analysis", 1)[-1].split("\n### ", 1)[0].split("\n## ", 1)[0]
 	users = P(r.root, "00-users.yaml")
 	known = set(re.findall(r"id:\s*([JP]-\d+)", text(users))) if os.path.isfile(users) else set()
-	pool = _innovation_pool(sec) or []
+	pool = innovation_pool(sec) or []
 	if not r.ok(bool(pool), "lane/innovation",
 			f"{name}: Innovation analysis has no candidate pool table with columns {', '.join(POOL_COLUMNS)} "
 			"(prompts/innovation.md, Recording the pool)"):
@@ -271,7 +280,7 @@ def _lane_innovation(r, body, name):
 			f"{name}: candidate {label!r} names no lens from prompts/innovation.md")
 		lenses |= found
 		verdict = row["verdict"].lower()
-		if re.match(r"(kept|keep|adopt|build|chosen)", verdict):
+		if KEPT.match(verdict):
 			kept += 1
 			r.ok(bool(re.search(r"src-[a-z0-9-]+|\bF[-\w]*\d|\bKC-\d+|`[^`]+\.\w+`", row["evidence"])),
 				"lane/innovation",

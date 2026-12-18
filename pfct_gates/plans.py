@@ -7,6 +7,8 @@ import re
 
 from pfct_gates.core import EFFORTS, P, dirty_fingerprint, has_cycle, load_map, strip_fences, substance, text
 from pfct_gates.handoff import HANDOFF_REL, handoff_text
+from pfct_gates.lanes import kept_candidates
+from pfct_gates.phases import lane_files
 
 
 ITEM_SECTIONS = (
@@ -46,6 +48,7 @@ def check_plans(r):
 	graph = _plans_items(r, items, base, fids, ckeys, src_ids)
 	_plans_dependencies(r, graph)
 	_plans_coverage(r, items, findings)
+	_plans_candidates(r, items)
 	_plans_fingerprint(r, base)
 
 
@@ -111,7 +114,8 @@ def _plan_item(r, it, base, fids, ckeys, src_ids, graph):
 		f"{pid}: exit_test is empty or too short to be runnable")
 	f = it.get("findings") or []
 	c = it.get("capabilities") or []
-	r.ok(bool(f) or bool(c), "plans", f"{pid} cites no finding and no capability")
+	cands = it.get("candidates") or []
+	r.ok(bool(f) or bool(c) or bool(cands), "plans", f"{pid} cites no finding, no capability and no candidate")
 	r.ok(len(c) <= 3, "plans",
 		f"{pid} cites {len(c)} capabilities; an item closes at most 3. A larger set is a programme, "
 		"and a programme scheduled as one item is a block waiting to happen")
@@ -196,6 +200,25 @@ def _plans_coverage(r, items, findings):
 		f"findings with no plan item: {uncovered}; every finding that needs development is planned at every "
 		"severity, P3 included: deferral is not a disposition (fix it, dispute it with evidence, or mark it "
 		"unverifiable with named manual checks instead)")
+
+
+def _plans_candidates(r, items):
+	"""Every kept innovation candidate is planned: a plan item lists it, however many there are."""
+	def norm(c):
+		return " ".join(str(c).split())
+	planned = {norm(c): it.get("id") for it in items if isinstance(it, dict) for c in it.get("candidates") or []}
+	pooled = {}
+	for n, path in lane_files(r.root):
+		if n >= 20:
+			for c in kept_candidates(text(path)):
+				pooled[norm(c)] = n
+	for c, n in pooled.items():
+		r.ok(c in planned, "plans",
+			f"lane {n}: kept candidate {c[:70]!r} has no plan item; every kept candidate is planned, "
+			"there is no cap (list it under `candidates:` on the item that implements it)")
+	for c, pid in planned.items():
+		r.ok(c in pooled, "plans",
+			f"{pid}: lists candidate {c[:70]!r} that is in no lane's kept pool; copy the lane's text exactly")
 
 
 def _plans_fingerprint(r, base):

@@ -685,6 +685,33 @@ class PlansGateTest(unittest.TestCase):
 		self.build()
 		self.assertEqual(failures_about(self.run_plans(), "P-001"), [])
 
+	POOL = (
+		"### Innovation analysis\n\n| Candidate | Pain | Lenses | Evidence | Kano | Verdict |\n|---|---|---|---|---|---|\n"
+		"| Signed refund webhooks | P-1 | Wardley | F20-1 | performance | kept |\n"
+		"| Refund leaderboard | P-1 | ERRC | - | - | rejected because it rewards volume |\n")
+
+	def build_with_pool(self, candidates):
+		self.build()
+		_wt(self.tmp, "docs/pfct/20-billing.md", "# Lane 20\n\n" + self.POOL + "\n### AI-native analysis\n")
+		d = {"schema_version": 1, "items": [{
+			"id": "P-001", "title": "Scope refunds by tenant", "workstream": "W-01", "effort": "low",
+			"exit_test": "rg -q needle src", "findings": ["F20-1"], "capabilities": [], "depends_on": [],
+			"owner": "unassigned", "candidates": candidates}]}
+		_wy(self.tmp, "docs/plans/pfct/plan.yaml", d)
+
+	def test_kept_candidate_without_a_plan_item_fails(self):
+		self.build_with_pool([])
+		self.assertTrue(failures_about(self.run_plans(), "has no plan item"))
+
+	def test_kept_candidate_listed_on_an_item_passes(self):
+		self.build_with_pool(["Signed refund webhooks"])
+		self.assertFalse(failures_about(self.run_plans(), "kept candidate"))
+		self.assertFalse(failures_about(self.run_plans(), "kept pool"))
+
+	def test_item_listing_a_candidate_no_lane_kept_fails(self):
+		self.build_with_pool(["Signed refund webhooks", "Refund leaderboard"])
+		self.assertTrue(failures_about(self.run_plans(), "kept pool"))
+
 	def test_touched_path_must_exist_or_be_new(self):
 		files = "| Path | Change |\n|---|---|\n| `src/missing.py` | modified |\n"
 		self.build(plan_item_body(files))
