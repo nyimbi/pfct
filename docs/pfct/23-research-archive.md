@@ -203,7 +203,58 @@ F23-2 first (rule plus flag convention, no data movement), F23-1 second (budget 
 
 ### Innovation analysis
 
-Pain P-2 (prior work re-bought) at archive scale: re-deriving evidence costs tokens every run. TRIZ contradiction: keeping everything (parameter: completeness) worsens retrieval cost and staleness risk (parameter: trust). Resolution by separation: integrity verification moves to the gate (machines re-check hashes free), freshness judgement stays human/agent with recorded sweeps. Kano: sha verification is must-be, stale marking is performance, automated refresh scheduling would be excitement nobody has proven a need for.
+Every lens in `prompts/innovation.md` was run against this domain's research, one lens at a time. The sharpest pain is P-2: prior evidence is re-bought, or silently relied on after it has aged. As a TRIZ contradiction, keeping everything (completeness) worsens retrieval cost and staleness risk (trust). Separation on condition resolves it: machines re-verify hashes for free on every gate run, while freshness is judged only where a source is past its kind's half-life and a claim is sensitive to age. The Ideal Final Result is an archive that tells you when it is wrong and refreshes itself. Of 48 candidates, 28 are kept, 14 are rejected with reasons and 6 are kept as assumptions with a test. Where lenses converged, the row keeps every lens that found it.
+
+| Candidate | Pain | Lenses | Evidence | Kano | Verdict |
+|---|---|---|---|---|---|
+| Stale flag computed at gate time from fetched date, source kind and claim sensitivity | P-2 | TRIZ contradiction (separation on condition), Kano | F23-2, `pfct_gates/research.py` | performance | kept |
+| Recorded raw-corpus size budget with the measured total, gate warns when exceeded | P-2 | TRIZ contradiction (segmentation), working backwards | F23-1, `docs/research/sources.yaml` | performance | kept |
+| Content-addressed dedupe: sources with equal sha256 share one raw blob | P-2 | TRIZ resources (sha256 already recorded), SIT subtraction | F23-1, `docs/research/sources.yaml` | performance | kept |
+| Claims auto-downgrade to unresolved when a supporting source goes stale or fails its sha | P-1 | TRIZ Ideal Final Result, SIT attribute dependency | F23-2, `docs/research/findings.yaml` | delighter | kept |
+| Generated reverse index: source id to every note, lane and claim that cites it | P-2 | TRIZ resources (citations already in text), Wardley (indexing is a commodity) | `docs/research/sources/INDEX.md`, F-KIT-33 | performance | kept |
+| Unused-source report: registered sources no note or claim cites | P-2 | SIT subtraction, TRIZ evolution trends (trimming) | F23-1, `docs/research/sources.yaml` | performance | kept |
+| Reuse lookup command: topic keyword returns ids, age, sha status and the located passage | P-2 | outcome-driven JTBD, working backwards (FAQ: how do I find what exists), Kano | F-KIT-33, `docs/research/sources/INDEX.md` | must-be | kept |
+| Retrieval-cost benchmark: tokens per reuse against a fresh search, recorded per run | P-2 | Blue Ocean ERRC (create a retrieval-cost factor), 10x question | src-harness-effect, `docs/research/README.md` | performance | kept |
+| Gate canary fixtures: flipped byte, missing quote and wrong-document quote must each fail the research gate | P-1 | inversion (pre-mortem: a gate that never fails), Kano | F-KIT-38, `pfct_gates/research.py` | must-be | kept |
+| Access exceptions carry a retry date and the gate warns once it passes | P-2 | TRIZ evolution trends (manual to self-directed), Kano | `RESEARCH.md`, F-KIT-03 | performance | kept |
+| Negative-result index: queries that found nothing are archived so reruns skip dead searches | P-2 | TRIZ resources (history of dead ends), analogy (lab notebooks record failed experiments) | `RESEARCH.md`, F-KIT-33 | delighter | kept |
+| Scheduled refresh agent re-fetches stale sources, reruns quote checks and files a finding on drift | P-2 | autopilot, working backwards | F23-2, src-innov-vogels-working-backwards | delighter | kept |
+| Override log: every human or agent change to a credibility score is stored with its reason | P-1 | autopilot (judgement stays with a person, recorded), Kano | src-judge-bias, src-dr-position-bias | delighter | kept |
+| Wayback snapshot URL stored beside each raw source | P-1 | lead users (maintainers hand-archived pages before F-KIT-14), analogy (web archives) | F-KIT-14, `docs/research/sources.yaml` | performance | kept |
+| Gate failures name the source id, the failed check and the exact repair command | P-1 | outcome-driven JTBD, Kano | F-KIT-38, `pfct_gates/research.py` | performance | kept |
+| Synthesis gate lists every figure or claim sentence that carries no KC or src id | P-1 | Kano (must-be in adjacent research tools), analogy (ALCE citation scoring) | src-dr-alce, F-KIT-37 | performance | kept |
+| Converter name and version recorded per markdown conversion so reconversion is reproducible | P-1 | morphological analysis (fetch method by converter by extract style), TRIZ evolution trends | `docs/research/sources.yaml`, F-KIT-38 | performance | kept |
+| Research cost ledger per run: tokens, fetches, reused ids | P-2 | 10x question, outcome-driven JTBD, business model patterns (pay per use metering) | src-dr-o3-deep-research-pricing, `DEEP-RESEARCH.md` | performance | kept |
+| Stage checkpoints for the nine deep-research stages so a dead session resumes at stage n | P-4 | TRIZ resources (stage outputs already files), inversion (pre-mortem: session dies in stage 6) | `DEEP-RESEARCH.md`, F-KIT-31 | must-be | kept |
+| Archive diff report on every commit: sources added, kind, ceiling, bytes | P-1 | SIT division (report split from pass or fail), Kano | F23-1, `pfct_gates/research.py` | performance | kept |
+| Stale-source flags propagate to the plan items whose claims depend on them | J-3 | TRIZ evolution trends (open to closed loop), SIT task unification (claims ledger also invalidates plans) | F-KIT-05, `docs/research/findings.yaml` | delighter | kept |
+| Located extracts generated from the quoted spans, ending hand-maintained extracts | P-2 | SIT subtraction, TRIZ Ideal Final Result | F-KIT-38, `docs/research/sources/INDEX.md` | performance | kept |
+| Default half-life per source kind, in the registry schema | P-2 | morphological analysis (kind by sensitivity by age), TRIZ contradiction | F-KIT-03, F23-2 | must-be | kept |
+| Generated research index: per topic claim count, oldest source and status in one table | J-1 | outcome-driven JTBD, Wardley | `docs/research/README.md`, src-dr-storm-paper | performance | kept |
+| Sentence-level check that each atomic claim is entailed by its archived extract | P-1 | technology push, analogy (FActScore and VeriScore atomic claims) | src-dr-factscore, src-dr-veriscore, F-KIT-38 | delighter | kept |
+| Locator precision: a quote must resolve to a page or heading anchor, vague locators fail | P-1 | outcome-driven JTBD (verify a claim in one step), Kano | src-dr-longcite, F-KIT-38 | performance | kept |
+| Contradiction surfacing: claims citing opposed sources are flagged for the ledger | P-1 | inversion (pre-mortem: two lanes cite opposite facts), TRIZ contradiction | `docs/research/findings.yaml`, F-KIT-33 | performance | kept |
+| Verifier ensemble: second model checks a claim, disagreement goes to a person | P-1 | technology push, autopilot (judgement escalated and recorded) | src-judge-bias, src-dr-verifastscore | delighter | kept |
+| Local embedding retrieval over extracts with sha-verified passage return | P-2 | technology push, 10x question (a tenth of the tokens per reuse) | - | - | assumption: measure hit rate and tokens on a 20-question eval set against lookup by id |
+| Archive eval set of questions with known answers from archived sources | P-2 | outcome-driven JTBD, working backwards | - | - | assumption: write 20 questions, run them against the archive, probe how often the right id is found |
+| Quote-drift detector: re-fetch each live URL and diff passages against the archived markdown | P-1 | TRIZ evolution trends (open to closed loop), analogy (conditional GET revalidation) | - | - | assumption: re-fetch the 29 sources once and measure the share whose quoted passages changed |
+| Cross-repo shared archive: sha-addressed store that other repos link into | P-2 | business model patterns (network effect), non-consumption (repos with no research), Wardley (content-addressed storage is a commodity) | - | - | assumption: probe with two repos and measure how many ids the second run reuses |
+| Seeded starter archive of vetted high-reuse sources shipped with the kit | P-2 | non-consumption (first-run repos with an empty archive), Blue Ocean ERRC (eliminate the cold start) | - | - | assumption: probe a fresh target repo and count how many of its citations a seed would cover |
+| Stale-claim impact count: how many KC claims rest on sources past their half-life | P-1 | 10x question, inversion | - | - | assumption: measure on the current 24 claims once half-lives exist |
+| Blockchain timestamping of sha256 values | P-1 | technology push | - | - | rejected because git history already timestamps and no finding shows tampering beyond bit-rot |
+| Hosted vector store as required archive infrastructure | P-2 | technology push | - | - | rejected because a hosted service adds a dependency and 29 sources fit in a local lookup |
+| Auto-delete sources uncited for 90 days | P-2 | SIT subtraction | - | - | rejected because the raw-bytes-immutable rule forbids it and F-KIT-18 shows silent removal loses evidence |
+| Redact credential-shaped strings inside raw vendor pages | P-1 | inversion | - | - | rejected because raw bytes are immutable and F-KIT-16 already solved it with a raw exemption |
+| Public crowd-sourced source registry | P-2 | business model patterns | - | - | rejected because foreign entries cannot be held to kind ceilings and no source shows demand |
+| LLM-only credibility scoring replacing kind ceilings | P-1 | autopilot | src-judge-bias | - | rejected because judge bias evidence makes unseen scoring untrustworthy for a trust root |
+| Recursive archive of every link on every cited page | P-2 | Blue Ocean ERRC (raise) | F23-1 | - | rejected because it breaks the size budget and archives pages nobody cited |
+| Web UI for browsing the archive | P-2 | Kano | - | - | rejected because the surface is Markdown read on GitHub and no user in 00-users.yaml asked for one |
+| Machine translation of archived sources | P-2 | non-consumption | - | - | rejected because no run has cited a non-English source |
+| Mandatory daily freshness cron | P-2 | inversion (pre-mortem: a job nobody runs) | F-KIT-29 | - | rejected because the kit has no scheduler and its CI never ran, so gate-time computation replaces it |
+| Paid access to paywalled sources | P-2 | business model patterns | - | - | rejected because it contradicts the paywall rule that caps claims at reported strength |
+| Merkle tree over passages of each source | P-1 | TRIZ evolution trends (macro to micro) | - | - | rejected because verbatim quote checks already pin passages and no failure it would catch exists |
+| One merged mega-context file of the whole archive | P-2 | 10x question | src-anthropic-context | - | rejected because loading everything each run defeats the token saving the archive exists for |
+| Rank sources by citation count | P-1 | Blue Ocean ERRC | - | - | rejected because popularity is not credibility and per-kind ceilings already encode credibility |
 
 ### AI-native analysis
 
