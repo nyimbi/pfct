@@ -203,7 +203,55 @@ F21-1 first (template and contract sentence, bundled with the next scaffold touc
 
 ### Innovation analysis
 
-Pain P-4 (long runs die and restart) in TRIZ form: improving persistence (parameter: recovery) worsens context size (parameter: burden) when full history is carried. Resolution by segmentation: carry markers, summaries, and ledgers as the durable state and treat the conversation as disposable (prior action: checkpointing before exhaustion). Kano: provenance header is must-be, token accounting is performance, compiled prompts are currently excitement pending measured deltas.
+Pain P-4 (long runs die and restart) in TRIZ form: improving persistence (parameter: recovery) worsens context size (parameter: burden) when full history is carried. Resolution by segmentation: carry markers, summaries, and ledgers as the durable state and treat the conversation as disposable (prior action: checkpointing before exhaustion). The Ideal Final Result is a bundle that proves its own economics and activation. Every lens in `prompts/innovation.md` was run against this domain; the pool holds 45 candidates: 27 kept, 14 rejected, 4 assumed.
+
+| Candidate | Pain | Lenses | Evidence | Kano | Verdict |
+|---|---|---|---|---|---|
+| Per-run token spend line in the RUN-LOG template, filled by the orchestrator | J-2 | TRIZ resources (RUN-LOG header already carries routing), outcome-driven JTBD | F21-1, `AGENTS.md` | performance | kept |
+| Skill activation fixtures: operator phrasings run against the skill description, asserted in the bundle test | J-1 | Kano (must-be in adjacent skill registries), working backwards (FAQ: will it trigger?) | F21-2, src-agentskills-spec | must-be | kept |
+| Resumable lane packets: every worker brief starts with skip-if-gate-passes, so a restart redoes only what failed | P-4 | TRIZ evolution trends (open loop to closed loop), morphological analysis (trigger restart, actor worker, state gate verdict) | F-KIT-31, `AGENTS.md` | performance | kept |
+| Document claims generated from the registry: counts of briefs, stages, write roots rendered into prose and asserted | P-1 | autopilot, TRIZ evolution trends (manual to automated) | F-KIT-15, F-KIT-25 | must-be | kept |
+| Contradiction linter: flags two documents that state different rules for one gate or path | P-1 | inversion (pre-mortem: the bundle contradicts its own gates), technology push | F-KIT-25, F-KIT-15 | performance | kept |
+| Prompt-to-gate-pass benchmark: replay a brief on a fixture repo and score by gate outcome | J-2 | analogy (ML eval harnesses), Wardley (evaluation harnesses now a commodity) | src-eval-framework, F-KIT-13 | delighter | kept |
+| Compiled per-model prompt variants selected by routing, prose stays the portable source | J-2 | technology push, TRIZ evolution trends (rigid to learned) | F-KIT-23, src-dspy-gepa | delighter | kept |
+| Brief ablation: delete each sentence, keep it only if the gate outcome changes | J-2 | SIT subtraction, Blue Ocean ERRC (eliminate) | F-KIT-28, src-unhobbling | performance | kept |
+| Every MUST sentence names the finding or policy that justifies it | P-1 | Kano, inversion (stale rule nobody can remove) | F-KIT-28, `VERIFY.md` | performance | kept |
+| Injection canary fixture: a target repo with planted instructions, run to confirm kit authority holds | J-2 | inversion, analogy (penetration testing) | src-owasp-llm01, `AGENTS.md` | must-be | kept |
+| Token ceiling per document and per brief, asserted in the bundle test | J-2 | TRIZ contradiction (completeness against context size, resolved by separation on condition), Kano | src-anthropic-context, F21-1 | performance | kept |
+| Read-first manifest per lane with file and line ranges, loaded by reference not copy | J-2 | TRIZ resources (file-by-file table already lists scope), SIT division | src-anthropic-context, `LANES.md` | performance | kept |
+| Preflight estimate: expected stages, time and token cost shown before the run starts | J-1 | working backwards (FAQ: how long and how much?), non-consumption (operators who never start) | F21-1, `RUNBOOK.md` | delighter | kept |
+| Gate failure to remedy index: each failure id points at the document section to reread | J-2 | analogy (compiler error explain codes), Kano | F-KIT-26, `PROMPTS.md` | delighter | kept |
+| Single-source skill packaging emitted for each harness convention | J-1 | Wardley (agent skills now a standard), morphological analysis (harness x entry file x trigger) | F-KIT-34, src-agentskills-spec | performance | kept |
+| Judge diversity rule: judgement briefs require a second reviewer from a different model family, disagreement recorded | P-1 | analogy (aviation crew resource management), inversion | F-KIT-22, src-judge-bias | performance | kept |
+| Done-when line in every brief names its gate command, asserted by the bundle test | P-1 | outcome-driven JTBD, SIT task unification (Standard section and gate command merge) | F-KIT-25, `PROMPTS.md` | must-be | kept |
+| Prompt change shadow run: a prompt edit reruns the fixture and reports the gate delta in the commit | J-2 | SIT multiplication, 10x question (a tenth of the review effort) | src-eval-framework, `PROMPTS.md` | delighter | kept |
+| Dry-run on a tiny fixture repo proving the kit works in the operator's harness before real spend | J-1 | non-consumption, 10x question (first result in a minute) | F-KIT-34, `README.md` | delighter | kept |
+| Gate rule to document map: a test fails when a gate rule changes without a diff in the sentence that cites it | P-1 | autopilot, SIT attribute dependency (doc review depth depends on gate change) | F-KIT-25, F-KIT-15 | must-be | kept |
+| Verdict sentence lists the advisory gates that did not run to completion | P-1 | inversion (pre-mortem: green-looking report), outcome-driven JTBD | F-KIT-01, F-KIT-31 | must-be | kept |
+| Lane worker handoff capped to a fixed condensed packet shape, never raw transcripts | P-4 | TRIZ contradiction (persistence against context burden), analogy (clinical shift handover) | src-anthropic-multiagent, `AGENTS.md` | performance | kept |
+| Durable run state in markers and ledgers only, conversation treated as disposable | P-4 | TRIZ Ideal Final Result (restart costs nothing), working backwards | F-KIT-31, `HANDOFF.md` | must-be | kept |
+| Prior-research inventory brief reused by id with sha check, never re-searched | P-2 | lead users (maintainer reuse by id), TRIZ resources | F-KIT-33, `RESEARCH.md` | performance | kept |
+| Execution brief carries a slop checklist drawn from measured erosion patterns | P-3 | technology push, Kano (delighter in code-review products) | src-slopcodebench, F-KIT-17 | performance | kept |
+| Prompt economics report per run: tokens by stage against gate passes | J-2 | Blue Ocean ERRC (create a cost-per-verdict factor), TRIZ resources | F21-1, src-model-routing | delighter | kept |
+| Operator quickstart verified weekly by executing its commands | J-1 | working backwards, lead users (workaround: manual README re-read each release) | `README.md`, F-KIT-29 | must-be | kept |
+| Rewrite all briefs as XML or JSON schemas | J-2 | technology push | - | - | rejected because prose is the portable source and no measured gate delta favours structure |
+| Translate protocol documents | J-1 | non-consumption | - | - | rejected because no operator in 00-users.yaml needs it and English-only is a recorded limitation |
+| Onboarding chat wizard for operators | J-1 | Blue Ocean ERRC (create) | - | - | rejected because J-1 is already one sentence and a wizard adds an interactive step |
+| Shrink AGENTS.md to one page | J-2 | SIT subtraction | - | - | rejected because its tables are cited by gates and cutting them reopens the F-KIT-25 drift |
+| Live self-tuning prompts during a run | J-2 | TRIZ evolution trends | - | - | rejected because a prompt that changes mid-run makes runs incomparable (F-KIT-23 provenance) |
+| Paid prompt pack marketplace | J-1 | business model patterns | - | - | rejected because no buyer evidence and the kit is a method, not a catalogue |
+| Token dashboard web UI | J-2 | 10x question | - | - | rejected because no visual surface exists and a RUN-LOG line gives the same data |
+| Voice invocation of a PFCT run | J-1 | technology push | - | - | rejected because operators already invoke in one typed sentence |
+| Signed document ledger for provenance | P-1 | analogy, technology push | - | - | rejected because git history is the versioning record and a ledger adds cost without advantage |
+| Version numbers inside documents | P-1 | morphological analysis | - | - | rejected because versioning is by git and the README Decisions table, and numbers drift |
+| One mega-prompt replacing the bundle | J-2 | SIT task unification | - | - | rejected because it defeats progressive disclosure and inflates every worker's context |
+| Capitals and repeated warnings to raise compliance | P-1 | lead users (users add shouting to prompts) | - | - | rejected because intensifiers are not policy and src-unhobbling shows bounded prohibitions work better |
+| One skill per phase | J-1 | SIT division | - | - | rejected because thirteen competing descriptions worsen activation accuracy that F21-2 shows is unmeasured |
+| Per-model forked copies of every document | J-2 | morphological analysis | - | - | rejected because forks diverge silently, so compilation from one source is the safe form |
+| Compiled variants raise gate pass rate on weaker models | J-2 | technology push, 10x question | - | - | assumption: experiment on the lane 24 fixtures, measure pass rate against the prose baseline |
+| Brief ablation removes at least a fifth of brief tokens with no gate change | J-2 | SIT subtraction, Blue Ocean ERRC (reduce) | - | - | assumption: measure token count and gate outcome on three briefs before adopting |
+| A shortened lane brief lets a cheaper model write lanes that pass | J-2 | 10x question, autopilot | - | - | assumption: experiment by running one lane on the cheaper tier and probe gate failures |
+| Outcome-priced hosted PFCT runs find buyers | J-1 | business model patterns (performance-based contracting), autopilot | - | - | assumption: probe five operators on willingness to pay per verdict and test price points |
 
 ### AI-native analysis
 
