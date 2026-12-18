@@ -1,6 +1,6 @@
 # Handoff
 
-Status as of 2026-12-18, branch `main`, pushed, head `dd23824`. Tree clean apart from untracked `.DS_Store` files.
+Status as of 2026-12-18, branch `main`, pushed, head see `git log`. Tree clean apart from untracked `.DS_Store` files.
 
 ## Done: innovation lenses and the innovation gate
 
@@ -17,7 +17,7 @@ Checks at head: ruff clean, 342 tests OK, `pfct-check --root . all` exit 0, docs
 
 ### Follow-ups worth doing
 
-1. **The backfilled pools are the kit's new backlog** (about 135 kept candidates across lanes 20 to 24). They are not yet in `docs/plans/pfct/plan.yaml`. Turn them into plan items, or record why a candidate waits.
+1. **Plan items are written, not built.** The 141 kept candidates are 123 pending items, P-101 to P-127 (lane 20, W-05), P-201 to P-226 (21, W-06), P-301 to P-326 (22, W-07), P-401 to P-425 (23, W-08), P-501 to P-519 (24, W-09). Each has a ten-section document under `docs/plans/pfct/items/`, and the plans gate (F-KIT-41) fails if a kept candidate has no item. Their taxonomy keys are not in `capability-taxonomy.yaml` yet: the capability gate also needs a `**capability:**` line in the lane and a model entry, so items cite candidates, not capabilities. Build them in dependency order per `plan.yaml`; P-112 splits the six DEBT gates.
 2. **A quality check beyond the gate.** The gate verifies shape: ids exist, lenses are named, floors are met. Whether a candidate is any good is the reviewer's job (`prompts/review.md`). Consider adding pool quality to the foundation reviewer's brief.
 3. **Lens coverage keywords** in `GENERATOR_LENSES` match on phrases. A row that names a lens in unusual words will not count. If real lanes hit this, add the phrasing rather than loosening the rule.
 

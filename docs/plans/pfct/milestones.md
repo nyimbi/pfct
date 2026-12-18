@@ -15,3 +15,23 @@ README.md Decisions records the monolith decision and the test-file decision wit
 ## M4: Coverage tail (P-005, P-006, P-007, P-012, P-014, P-015, P-017)
 
 Schema smoke covers every example, spike pins and offline tests land, preflight probes setup before baselines, TECHNIQUES commands resolve against --help, the metrics fallback is loud, RUNBOOK.md records the llocal-ci cadence and the inventory-only rendered-review trigger. Evidence: SchemaSmokeTest and spike suite green, llocal-ci --doctor clean.
+
+## M5: Lane 20 innovation backlog (P-101 to P-127)
+
+30 kept candidates from lane 20 (gate engine) land as 27 items in dependency order. Evidence: each item's exit_test exits 0 and the full suite stays green.
+
+## M7: Lane 22 innovation backlog (P-301 to P-326)
+
+29 kept candidates from lane 22 (templates and schemas) land as 26 items in dependency order. Evidence: each item's exit_test exits 0 and the full suite stays green.
+
+## M6: Lane 21 innovation backlog (P-201 to P-226)
+
+27 kept candidates from lane 21 (protocol documents) land as 26 items in dependency order. Evidence: each item's exit_test exits 0 and the full suite stays green.
+
+## M9: Lane 24 innovation backlog (P-501 to P-519)
+
+27 kept candidates from lane 24 (DSPy spike) land as 19 items in dependency order. Evidence: each item's exit_test exits 0 and the full suite stays green.
+
+## M8: Lane 23 innovation backlog (P-401 to P-425)
+
+28 kept candidates from lane 23 (research archive) land as 25 items in dependency order. Evidence: each item's exit_test exits 0 and the full suite stays green.
