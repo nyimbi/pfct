@@ -212,7 +212,57 @@ F20-1 first because it bounds inherited-ledger execution for every future run; F
 
 ### Innovation analysis
 
-Pain P-1 (success reported on weak evidence) is the driver. TRIZ contradiction: making verification stricter (parameter: assurance) worsens token and time cost (parameter: cost), while loosening it (cost) weakens assurance. Resolution by prior action: move checks into the deterministic kernel where they cost milliseconds instead of model turns, which is the separation principle, the work is done by the tool layer before the model is asked to judge. Kano: deterministic verdicts are must-be; JSON parity is performance; compiled prompts for the reviewer module are excitement (measured in the DSPy spike, not yet adopted because optimizer results are pending).
+Pain P-1 (success reported on weak evidence) is the driver. TRIZ contradiction: making verification stricter (parameter: assurance) worsens token and time cost (parameter: cost), while loosening it weakens assurance. Resolution by prior action: move checks into the deterministic kernel where they cost milliseconds instead of model turns, which is the separation principle: the tool layer does the work before the model is asked to judge. Every lens in `prompts/innovation.md` was run against this domain. The pool below holds 47 candidates: 30 kept, 11 rejected with reasons, 6 assumptions with a test. Where lenses converged on one idea, the row lists each. Open items F20-1 and F20-2 remain the first two kept rows.
+
+| Candidate | Pain | Lenses | Evidence | Kano | Verdict |
+|---|---|---|---|---|---|
+| Recheck executes only commands matching permitted-command shapes, refusing the rest before any subprocess | P-1 | TRIZ contradiction (strictness versus ledger reuse), inversion, pre-mortem (inherited hostile ledger) | F20-1, F-KIT-27, src-owasp-llm01 | must-be | kept |
+| Recheck runs argv lists with shell=False for allowlisted shapes; shell strings only behind an explicit flag recorded in the run header | P-1 | SIT attribute dependency (shell semantics depend on a flag) | F20-1, `pfct_gates/verify.py` | must-be | kept |
+| Recheck subprocess in a scrubbed environment: minimal env, process-group kill on timeout, output size cap | P-1 | analogy (browser and CI sandboxes), pre-mortem (command hangs or floods output) | F20-1, F-KIT-27 | performance | kept |
+| Exit evidence parsed for a recorded exit code token on every done item | P-1 | outcome-driven JTBD (minimize time to decide whether evidence is real) | F20-2, F-KIT-20 | must-be | kept |
+| Execution gate re-runs the done item's verification command and compares exit code with the claimed one | P-1 | autopilot (the kernel does what the agent only claims), inversion | F-KIT-20, `pfct_gates/execution.py` | performance | kept |
+| Append-only verdict journal per run: gate, check id, result, tree fingerprint, so any green is replayable | P-4 | TRIZ evolution trends (stateless checks to event-sourced record), working backwards (the audit asks which run passed this) | F-KIT-31, src-deepseek-harness-analysis | delighter | kept |
+| Gate result cache keyed by git blob hashes so unchanged artifacts are not re-parsed | P-4 | 10x question (hook-speed gates), TRIZ resources (git already computes content hashes) | `pfct_gates/git.py`, F-KIT-31 | performance | kept |
+| `all` resumes at the first unmet gate after a dead session instead of restarting | P-4 | TRIZ contradiction (full re-verify cost versus trust in prior green), Kano | F-KIT-31, `pfct_gates/phases.py` | must-be | kept |
+| Every failure prints a single next command or file edit that would clear it | J-2 | Kano (every mature linter does this, absence is a must-be), outcome-driven JTBD | `pfct_gates/core.py`, F-KIT-03 | delighter | kept |
+| Selftest subcommand mutates a golden tree and proves each gate fails on its defect class | P-1 | inversion (assume the gate is silently dead), working backwards | F-KIT-29, `ci.toml` | must-be | kept |
+| Gate x defect-class mutation grid generated from the check registry and run against the suite | P-1 | morphological analysis (gate by mutation operator), SIT multiplication (one fixture copied per mutation) | `tests/test_pfct_check.py`, F-KIT-30 | performance | kept |
+| Advisory warnings persisted across runs; a warning seen in N consecutive runs promotes to failure | P-1 | Blue Ocean ERRC (raise the cost of ignoring a warning) | F-KIT-30, F-KIT-18 | performance | kept |
+| Gate registry: gates self-register with metadata and the CLI command list derives from it | J-2 | Wardley (plugin kernel is a commodity pattern), TRIZ evolution trends (monolith to registry) | `pfct_gates/cli.py`, src-deepseek-harness-analysis | performance | kept |
+| Burn down the six noqa-guarded gate functions into named section helpers, one gate per change | P-3 | pre-mortem (a 35-complexity gate hides the next F-KIT-01), Kano | `pfct_gates/DEBT.md`, F-KIT-21 | performance | kept |
+| Gates read a Tree object so any git revision is verifiable without checkout | P-1 | analogy (functional core with imperative shell), technology push | `pfct_gates/git.py`, F-KIT-17 | delighter | kept |
+| An `explain` command, given a check id, prints the spec section, the rule's reason and a passing and failing example | J-1 | working backwards (the PR-FAQ answer to why did this fail), Kano | F-KIT-03, `pfct_gates/core.py` | delighter | kept |
+| SARIF and JUnit output next to JSON so CI systems annotate failures inline | J-2 | analogy (ruff, semgrep), Wardley (CI report formats are commodity) | F-KIT-26, `pfct_gates/cli.py` | performance | kept |
+| Pre-commit mode runs only the gates whose input files changed | P-3 | lead users (agents re-running the whole suite per step), workaround | F-KIT-17, `pfct_gates/git.py` | performance | kept |
+| Published JSON Schema for the report plus a contract test pinning exit codes 0, 1 and 2 | J-2 | outcome-driven JTBD (harness parses without guessing) | F-KIT-26, `pfct_gates/cli.py` | must-be | kept |
+| Determinism self-proof: run every gate twice under varied env and locale and byte-compare reports | P-1 | TRIZ Ideal Final Result (the gate proves it cannot be nondeterministic) | `pfct_gates/core.py`, F-KIT-30 | must-be | kept |
+| Run header records tool version, git sha and a hash of the gate sources | P-1 | analogy (SLSA build provenance), Kano | F-KIT-23, `pfct_gates/handoff.py` | performance | kept |
+| Replace overreaching regex checks with parsed markdown structure (headings, tables, fences) | P-1 | technology push (markdown parser), inversion (where did regex already misfire) | F-KIT-30, F-KIT-37 | performance | kept |
+| Weakened-test detection by Python ast diff: removed asserts, added skips, loosened comparisons | P-3 | inversion (how would an agent cheat past the diff gate), pre-mortem | F-KIT-17, src-slopcodebench | performance | kept |
+| `next` subcommand prints the one unmet gate and the exact command to run | P-4 | autopilot, outcome-driven JTBD | F-KIT-31, `pfct_gates/phases.py` | delighter | kept |
+| Capped failure digest: first N failures with counts and a full flag, sized for model context | P-4 | TRIZ contradiction (detail versus token cost, separation in scale), 10x question | `pfct_gates/core.py`, src-anthropic-context | performance | kept |
+| One declarative schema table drives every artifact validator, rejecting unknown keys | P-1 | SIT task unification (one validator does many jobs), Kano | F-KIT-04, `pfct_gates/schemas.py` | must-be | kept |
+| Lane Verification gates blocks executed through the allowlist by the lanes gate | P-1 | lead users (reviewers hand-run the lane's rg lines), workaround | `docs/pfct/20-gate-engine.md`, F-KIT-37 | performance | kept |
+| Package the engine as an installable `pfct-check` so target repos pin a version | J-2 | business model patterns (distribute the kernel, charge nothing), Wardley | F-KIT-34, `pfct_gates/__init__.py` | performance | kept |
+| Degraded no-git mode: fingerprint from file hashes when the target is not a repository | J-1 | non-consumption (repos without git cannot use PFCT) | `pfct_gates/git.py`, F-KIT-35 | performance | kept |
+| Audit every warn call: promote it to failure or delete it, recorded per call | P-1 | SIT subtraction (remove the advisory tier where it carries no signal) | F-KIT-28, F-KIT-30 | performance | kept |
+| Parallel gate execution inside `all` | P-4 | 10x question (wall time under a second) | - | - | assumption: measure `all` wall time sequential versus concurrent.futures on three repos; adopt only if at least 2x and verdicts stay byte-identical |
+| Watch mode keeping parsed artifacts warm between agent edits | P-4 | TRIZ evolution trends (batch to continuous), lead users | - | - | assumption: probe cold versus incremental latency on this repo; worthwhile only if cold exceeds 2s |
+| Gate runtime budget enforced as a regression check | P-1 | Wardley, Kano | - | - | assumption: measure run-to-run variance of each gate over 20 runs; a budget is viable only if noise is under 20 percent |
+| Model-reviewed advisory sidecar that comments on lane quality beside deterministic verdicts | P-1 | technology push, autopilot | - | - | assumption: probe agreement against held-out human verdicts and check judge bias per src-judge-bias before any use |
+| Fuzzing the YAML and markdown loaders for tracebacks | P-1 | pre-mortem (malformed artifact crashes a gate), inversion | - | - | assumption: test by running 10000 generated malformed inputs and counting tracebacks; keep if any appear |
+| Localized messages for non-English operators | J-1 | non-consumption (operators who do not read English) | - | - | assumption: probe whether any user in 00-users.yaml needs it across the next three intakes |
+| Rewrite the engine in Rust or Go | J-2 | technology push | - | - | rejected because gates run in 0.17s and stdlib plus PyYAML is the portability feature (SOTA requirement 15) |
+| Hosted gate service with dashboards | J-2 | business model patterns (SaaS) | - | - | rejected because verification must work offline (requirement 15) and no source shows demand |
+| LLM judge replacing structural gates | P-1 | autopilot, technology push | - | - | rejected because verdicts must be deterministic (requirement 1) and judges carry bias (src-judge-bias) |
+| Delete the --strict mode | J-2 | SIT subtraction | - | - | rejected because the advisory versus failure split is requirement 12 and the final audit depends on it |
+| Cryptographically signed verdicts | P-1 | analogy (signed build attestations) | - | - | rejected because the only adversary is the agent holding the same key, so signatures add no assurance locally |
+| SQLite ledger replacing findings YAML | J-2 | analogy (build system databases), morphological analysis | - | - | rejected because additive YAML diffs are reviewed in git and no migration pays for itself |
+| Colour TUI dashboard for gate runs | J-2 | Blue Ocean ERRC (eliminate visual surface) | - | - | rejected because the CLI is pipe-safe by design and no user job needs a dashboard |
+| Third-party gate plugins from a marketplace | J-2 | business model patterns (platform) | - | - | rejected because running third-party gate code reopens the F20-1 code-execution hole |
+| User-tunable gate floors in a config file | P-1 | 10x question, Kano | - | - | rejected because tunable floors invite weakening, the pattern F-KIT-28 removed |
+| Auto-closing findings when recheck passes | P-3 | autopilot | - | - | rejected because closing a finding is a review judgement, not a command exit |
+| Anonymous gate usage telemetry | J-2 | business model patterns (usage data) | - | - | rejected because no network is required to verify a run (requirement 15) |
 
 ### AI-native analysis
 
