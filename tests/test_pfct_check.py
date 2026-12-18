@@ -991,6 +991,54 @@ class DomainLaneDeepeningTest(unittest.TestCase):
 		body = self.exemplar.replace("### Innovation analysis", "### Future ideas")
 		self.assertTrue(failures_about(self.run_lane(body), "Innovation"))
 
+	def innovation_rows(self, body):
+		sec = body.split("### Innovation analysis", 1)[1].split("\n### ", 1)[0]
+		return [ln for ln in sec.splitlines() if ln.startswith("| ") and not ln.startswith("| Candidate")]
+
+	def test_framework_names_without_a_pool_fail(self):
+		# The old gate passed any section that mentioned TRIZ or Kano.
+		sec = self.exemplar.split("### Innovation analysis", 1)[1].split("\n### ", 1)[0]
+		body = self.exemplar.replace(sec, "\n\nTRIZ contradiction resolved; Kano says delighter; ERRC raise.\n\n")
+		self.assertTrue(failures_about(self.run_lane(body), "candidate pool table"))
+
+	def test_pool_below_floor_fails(self):
+		body = self.exemplar
+		for row in self.innovation_rows(body)[22:]:
+			body = body.replace(row + "\n", "", 1)
+		self.assertTrue(failures_about(self.run_lane(body), "at least 40"))
+
+	def test_kept_below_floor_fails_and_rejection_does_not_lower_it(self):
+		body = self.exemplar
+		for row in [r for r in self.innovation_rows(self.exemplar) if r.endswith("| kept |")][:3]:
+			body = body.replace(row, row.replace("| kept |", "| rejected because it was turned away |"), 1)
+		self.assertTrue(failures_about(self.run_lane(body), "at least 20 per domain"))
+
+	def test_silent_lens_fails_and_a_stated_reason_passes(self):
+		rows = [r for r in self.innovation_rows(self.exemplar) if "Wardley" in r]
+		body = self.exemplar
+		for row in rows:
+			body = body.replace(row, row.replace("Wardley (webhooks now a commodity), ", "").replace("Wardley", "analogy"), 1)
+		self.assertTrue(failures_about(self.run_lane(body), "wardley"))
+		reason = "\n- No candidate from Wardley mapping: every component in the refund chain is already a product or commodity.\n"
+		body = body.replace("| Candidate | Pain |", reason.strip() + "\n\n| Candidate | Pain |", 1)
+		self.assertFalse(failures_about(self.run_lane(body), "wardley"))
+
+	def test_kept_candidate_without_evidence_fails(self):
+		row = next(r for r in self.innovation_rows(self.exemplar) if r.endswith("| kept |"))
+		cells = row.split("|")
+		cells[4] = " a hunch "
+		body = self.exemplar.replace(row, "|".join(cells), 1)
+		self.assertTrue(failures_about(self.run_lane(body), "cites no source"))
+
+	def test_rejected_candidate_without_reason_fails(self):
+		row = next(r for r in self.innovation_rows(self.exemplar) if "| rejected because" in r)
+		body = self.exemplar.replace(row, row.split("| rejected because")[0] + "| rejected |", 1)
+		self.assertTrue(failures_about(self.run_lane(body), "gives no reason"))
+
+	def test_pain_id_must_exist_in_users_file(self):
+		_wt(self.tmp, "docs/pfct/00-users.yaml", "pains:\n  - id: P-1\njobs:\n  - id: J-1\n")
+		self.assertTrue(failures_about(self.run_lane(self.exemplar), "J-2, not in 00-users.yaml"))
+
 	def test_files_in_scope_must_match_table(self):
 		body = self.exemplar.replace("files_in_scope: 6", "files_in_scope: 99")
 		self.assertTrue(failures_about(self.run_lane(body), "files_in_scope"))

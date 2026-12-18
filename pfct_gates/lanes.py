@@ -112,13 +112,7 @@ def check_lane(r, n, path):  # noqa: C901, PLR0915
 	ui_sec = body.split("## UI/UX analysis", 1)[-1].split("\n## ", 1)[0] if "## UI/UX analysis" in body else ""
 	r.ok("```" in ui_sec or "\n| " in ui_sec or ui_sec.lstrip().startswith("|"), "lane/domain",
 		f"{name}: UI/UX analysis carries no table or command output; surface, state, WCAG, and i18n claims need a table")
-	inn_sec = ""
-	if "### Innovation analysis" in body:
-		inn_sec = body.split("### Innovation analysis", 1)[-1].split("\n### ", 1)[0].split("\n## ", 1)[0]
-	r.ok(any(k in inn_sec.lower() for k in ("triz", "kano", "errc", "jobs-to-be-done", "jtbd", "contradiction")),
-		"lane/domain",
-		f"{name}: Innovation analysis names no framework (TRIZ contradiction, Kano, ERRC, JTBD); "
-		"innovation by adjective is not innovation")
+	_lane_innovation(r, body, name)
 	theory_sec = body.split("## Theoretical underpinnings", 1)[-1].split("\n## ", 1)[0] if "## Theoretical underpinnings" in body else ""
 	r.ok("\n| " in theory_sec or theory_sec.lstrip().startswith("|"), "lane/domain",
 		f"{name}: Theoretical underpinnings carries no conformance table; theory, implemented behaviour, and conformance verdict belong in rows")
@@ -199,6 +193,119 @@ def check_lane(r, n, path):  # noqa: C901, PLR0915
 	for row in re.findall(r"^\| F\d+-\d+ \|.*$", body, re.M):
 		r.warn("exp:" in row and "blast:" in row, "severity",
 			f"{name} finding row without the four-axis annotation: {row[:60]}...")
+
+
+# Lenses from prompts/innovation.md, every one a generator: each pattern maps a mention
+# in a pool row's Lenses cell to one lens, so coverage counts lenses, not words.
+GENERATOR_LENSES = (
+	("triz-contradiction", r"contradiction|separation principle|inventive principle"),
+	("triz-ifr", r"ideal final result|\bifr\b"),
+	("triz-trends", r"evolution trend|trends? of evolution"),
+	("triz-resources", r"triz[:\s]+resources?|\bresources lens"),
+	("jtbd", r"\bjtbd\b|jobs[- ]to[- ]be[- ]done|outcome[- ]driven"),
+	("errc", r"blue ocean|\berrc\b|strategy canvas"),
+	("wardley", r"wardley"),
+	("sit", r"systematic inventive|\bsit\b|subtraction|task unification|attribute dependency"),
+	("analogy", r"analog"),
+	("technology-push", r"technology push|tech push"),
+	("autopilot", r"autopilot"),
+	("inversion", r"inversion|pre-?mortem"),
+	("lead-users", r"lead[- ]users?|workaround"),
+	("non-consumption", r"non-?consum"),
+	("morphological", r"morphological|zwicky"),
+	("business-model", r"business[- ]model"),
+	("10x", r"\b10x\b|forcing question"),
+	("kano", r"\bkano\b"),
+	("working-backwards", r"working backwards|pr[/-]?faq|press release"),
+)
+POOL_COLUMNS = ("candidate", "pain", "lenses", "evidence", "kano", "verdict")
+KANO_CLASSES = r"must-be|must be|basic|performance|delighter|excitement|attractive|indifferent"
+INNOVATION_MIN_POOL = 40
+INNOVATION_MIN_KEPT = 20
+
+
+def _lenses_in(cell):
+	low = cell.lower()
+	return {lid for lid, pat in GENERATOR_LENSES if re.search(pat, low)}
+
+
+def _innovation_pool(sec):
+	"""Parse the candidate pool table into dicts keyed by POOL_COLUMNS (None when there is no such table)."""
+	lines = [ln.strip() for ln in sec.splitlines() if ln.strip().startswith("|")]
+	for i, ln in enumerate(lines):
+		header = [c.strip().lower() for c in ln.strip("|").split("|")]
+		if all(col in header for col in POOL_COLUMNS):
+			idx = {col: header.index(col) for col in POOL_COLUMNS}
+			rows = []
+			for row in lines[i + 1:]:
+				cells = [c.strip() for c in row.strip("|").split("|")]
+				if set("".join(cells)) <= set("-: "):
+					continue
+				rows.append({col: cells[j] if j < len(cells) else "" for col, j in idx.items()})
+			return rows
+	return None
+
+
+def _lane_innovation(r, body, name):
+	"""Check the candidate pool's facts: floors, lens coverage, pains, evidence, verdicts. Quality is the reviewer's."""
+	sec = ""
+	if "### Innovation analysis" in body:
+		sec = body.split("### Innovation analysis", 1)[-1].split("\n### ", 1)[0].split("\n## ", 1)[0]
+	users = P(r.root, "00-users.yaml")
+	known = set(re.findall(r"id:\s*([JP]-\d+)", text(users))) if os.path.isfile(users) else set()
+	pool = _innovation_pool(sec) or []
+	if not r.ok(bool(pool), "lane/innovation",
+			f"{name}: Innovation analysis has no candidate pool table with columns {', '.join(POOL_COLUMNS)} "
+			"(prompts/innovation.md, Recording the pool)"):
+		return
+	lenses, kept = set(), 0
+	for row in pool:
+		label = row["candidate"][:40] or "unnamed candidate"
+		ids = re.findall(r"\b[JP]-\d+\b", row["pain"])
+		r.ok(bool(ids), "lane/innovation", f"{name}: candidate {label!r} names no pain or job id")
+		missing = [i for i in ids if known and i not in known]
+		r.ok(not missing, "lane/innovation",
+			f"{name}: candidate {label!r} cites {', '.join(missing)}, not in 00-users.yaml")
+		found = _lenses_in(row["lenses"])
+		r.ok(bool(found), "lane/innovation",
+			f"{name}: candidate {label!r} names no lens from prompts/innovation.md")
+		lenses |= found
+		verdict = row["verdict"].lower()
+		if re.match(r"(kept|keep|adopt|build|chosen)", verdict):
+			kept += 1
+			r.ok(bool(re.search(r"src-[a-z0-9-]+|\bF[-\w]*\d|\bKC-\d+|`[^`]+\.\w+`", row["evidence"])),
+				"lane/innovation",
+				f"{name}: kept candidate {label!r} cites no source, finding or file as evidence")
+			r.ok(bool(re.search(KANO_CLASSES, row["kano"].lower())), "lane/innovation",
+				f"{name}: kept candidate {label!r} has no Kano class")
+		elif re.match(r"(rejected|reject|dropped|cut)", verdict):
+			r.ok(len(verdict.split()) >= 4, "lane/innovation",
+				f"{name}: rejected candidate {label!r} gives no reason")
+		elif re.match(r"assum", verdict):
+			r.ok(bool(re.search(r"test|measure|probe|experiment", verdict)), "lane/innovation",
+				f"{name}: assumption {label!r} says nothing about how it will be tested")
+		else:
+			r.ok(False, "lane/innovation",
+				f"{name}: candidate {label!r} verdict {row['verdict'][:30]!r} is not kept, rejected or assumption")
+	r.ok(len(pool) >= INNOVATION_MIN_POOL, "lane/innovation",
+		f"{name}: candidate pool has {len(pool)} candidates; at least {INNOVATION_MIN_POOL} before choosing "
+		"(prompts/research.md, question 5)")
+	r.ok(kept >= INNOVATION_MIN_KEPT, "lane/innovation",
+		f"{name}: {kept} kept candidates; at least {INNOVATION_MIN_KEPT} per domain. A rejected candidate is "
+		"replaced by generating more, not subtracted from the total")
+	silent = []
+	for lid, pat in GENERATOR_LENSES:
+		if lid in lenses:
+			continue
+		why = [ln for ln in sec.splitlines()
+			if re.match(r"\s*- no candidate from ", ln, re.I) and re.search(pat, ln.lower()) and len(ln.split()) >= 10]
+		if not why:
+			silent.append(lid)
+	r.ok(not silent, "lane/innovation",
+		f"{name}: lens(es) produced no candidate and no stated reason: {', '.join(silent)}; every lens "
+		"generates, or the lane writes '- No candidate from <lens>: <why>'")
+	r.warn(any(re.match(r"(rejected|reject|dropped|cut)", row["verdict"].lower()) for row in pool), "lane/innovation",
+		f"{name}: candidate pool records no rejected candidate; show what the evidence check turned away")
 
 
 def check_lanes(r):

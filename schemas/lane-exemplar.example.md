@@ -209,7 +209,50 @@ Ship attribution first because it is a one-writer change at `apps/billing/refund
 
 ### Innovation analysis
 
-The sharpest pain in `00-users.yaml` for this domain is P-1: finance cannot attribute nightly refunds, so reconciliation before close means manually matching 221 unattributed rows. Formulated as a TRIZ contradiction: making refunds safer to audit (more approval friction, parameter: control) worsens reconciliation speed (parameter: time), and the inverse: automating attribution (speed) weakens the approval control. The TRIZ resolution used by the target architecture is prior action plus segmentation: attribution is captured at creation by every producer including the job (the control costs no operator time), and the approval threshold applies only above a finance-owned amount, so routine refunds keep their speed. The Ideal Final Result is a refund ledger that explains itself: every row names its creator and its approver with no operator effort. Kano classification: operator attribution is basic (its absence blocks close), idempotent retry safety is performance (buyers notice it when a retry goes wrong), and ledger replay from events is excitement (no selected competitor documents it). ERRC move: eliminate the manual matching step for finance, raise nightly attribution to parity with console refunds.
+Every lens in `prompts/innovation.md` was run against this domain's research, one researcher per lens. The sharpest pain is P-1: finance cannot attribute nightly refunds, so closing the books means matching 221 unattributed rows by hand. As a TRIZ contradiction, more approval friction improves control and worsens reconciliation time. Prior action plus separation on condition resolves it: capture attribution at creation for every producer, and require approval only above a finance-owned amount. The Ideal Final Result is a refund ledger that explains itself. The pool below holds 40 candidates: 22 kept, 14 rejected with reasons, 4 kept as assumptions with a test. Where lenses converged, the row keeps every lens that found it.
+
+| Candidate | Pain | Lenses | Evidence | Kano | Verdict |
+|---|---|---|---|---|---|
+| Attribution captured at creation by every refund producer | P-1 | TRIZ contradiction (prior action), inversion | F20-1, src-refund-reason-codes | must-be | kept |
+| Approval required only above a finance-owned amount | P-1 | TRIZ contradiction (separation on condition) | src-card-scheme-refunds | performance | kept |
+| Self-explaining ledger: creator, approver and reason on every row | P-1 | TRIZ Ideal Final Result | F20-1 | must-be | kept |
+| Idempotency keys on all nine refund handlers | J-2 | inversion, analogy (payment APIs) | F20-2, src-payments-idempotency | must-be | kept |
+| Ledger replay from refund events | P-1 | TRIZ evolution trends (open to closed loop), Wardley | src-event-sourced-billing | delighter | kept |
+| Nightly reconciliation that matches refunds to settlements without finance | P-1 | autopilot, lead users (finance's matching spreadsheet), Blue Ocean ERRC (eliminate) | F20-1, src-ledger-partial-refunds | performance | kept |
+| Remaining refundable balance on every partial refund response | J-1 | outcome-driven JTBD | src-competitor-refund-docs, src-ledger-partial-refunds | must-be | kept |
+| Refund reason codes mapped to scheme dispute codes | J-1 | analogy (card disputes), Kano (must-be in adjacent products) | src-refund-reason-codes, src-card-scheme-refunds | must-be | kept |
+| Signed webhook per refund state change | J-2 | Wardley (webhooks now a commodity), Kano | src-webhook-contracts | performance | kept |
+| VAT credit note issued with each refund | J-2 | working backwards (FAQ: does it issue the credit note?) | src-vat-refund-records | must-be | kept |
+| Integer minor-unit money with currency on every amount | J-1 | inversion (pre-mortem: EUR tenant sees USD) | src-money-representation | must-be | kept |
+| Tenant fence on every refund query | J-1 | inversion (pre-mortem: cross-tenant refund) | src-incident-cross-tenant | must-be | kept |
+| Guard: refunds never exceed captured minus refunded | P-1 | inversion, TRIZ resources (captured amount already stored) | src-incident-double-payout | must-be | kept |
+| Safe resume of a half-finished provider refund | J-2 | analogy (idempotent provider recovery) | src-idempotent-provider-recovery | performance | kept |
+| One-step audit export for finance | P-1 | Blue Ocean ERRC (raise audit readiness), working backwards | F20-1 | performance | kept |
+| Confirm dialog that previews fees, balance and customer notice | J-1 | SIT task unification | src-competitor-refund-docs | performance | kept |
+| Refund from the order page in one keyboard interaction | J-1 | 10x question (a tenth of the time), outcome-driven JTBD | src-competitor-refund-docs | performance | kept |
+| Model-drafted refund reason from the ticket, operator confirms | J-1 | technology push, autopilot (judgement stays with the operator) | src-refund-reason-codes | delighter | kept |
+| Alert when an operator's refund rate departs from baseline | P-1 | TRIZ resources (attribution data), SIT attribute dependency | F20-1 | delighter | kept |
+| Shadow run of a refund-policy change against last month | P-1 | SIT multiplication | src-event-sourced-billing | delighter | kept |
+| Incident bulk refund with one approval and per-row audit | J-1 | morphological analysis (trigger incident, actor system, approval once) | src-incident-double-payout, F20-2 | performance | kept |
+| Refund as store credit where the merchant allows it | J-1 | business model patterns (customer loyalty), morphological analysis | src-competitor-refund-docs | performance | kept |
+| Customer self-service refund portal | J-1 | non-consumption (customers who cannot reach support) | - | - | rejected because operators in 00-users.yaml need control and no source shows demand |
+| Refunds in stablecoin | J-1 | technology push | - | - | rejected because no tenant settles in crypto and no source shows demand |
+| Per-refund pricing for the billing module | J-2 | business model patterns (pay per use) | - | - | rejected because buyers pay per seat and no source shows pull |
+| Blockchain ledger for refund immutability | P-1 | technology push, analogy | - | - | rejected because an append-only event table gives the same guarantee at no new cost |
+| Operator refund leaderboard | J-1 | Blue Ocean ERRC (create) | - | - | rejected because rewarding refund volume invites abuse |
+| Remove the approval step | P-1 | SIT subtraction | - | - | rejected because scheme rules require dual control above a threshold (src-card-scheme-refunds) |
+| Voice-driven refunds | J-1 | technology push, morphological analysis | - | - | rejected because operators work in a typed ticket flow and nothing shows the need |
+| Refund insurance for merchants | J-2 | business model patterns, non-consumption | - | - | rejected because it is a regulated financial product outside this domain |
+| In-house card processing | J-2 | Wardley | - | - | rejected because processing is a commodity and building it adds risk without advantage |
+| Real-time refund wall dashboard | P-1 | TRIZ evolution trends | - | - | rejected because finance reconciles once a day and no pain asks for real time |
+| Predict refunds and pre-reserve funds | P-1 | 10x question, technology push | - | - | rejected because reserves are the merchant's decision and per-tenant data is too sparse |
+| Merchant-to-merchant refund marketplace | J-2 | business model patterns | - | - | rejected because no job in 00-users.yaml involves another merchant |
+| Duplicate-refund flag copied from finance's macro | P-1 | lead users (the macro) | F20-2 | - | rejected because idempotency keys remove the duplicates the macro flags |
+| Report showing who changed the refund policy | P-1 | TRIZ Ideal Final Result | - | - | rejected because policy changes are already in the config audit log |
+| Automatic refunds under a small amount for merchants without a support team | J-1 | non-consumption, autopilot | - | - | assumption: test against refund logs whether small refunds are ever disputed |
+| Press release promise that refunds land within 24 hours | J-1 | working backwards | - | - | assumption: measure processor settlement times before promising |
+| Offline refund queue for processor outages | J-2 | inversion, morphological analysis | - | - | assumption: probe processor outage history for frequency |
+| Customer refund explanation in the customer's language | J-1 | Kano (delighter in adjacent products) | - | - | assumption: test in support tickets whether customers ask why an amount differs |
 
 ### AI-native analysis
 
