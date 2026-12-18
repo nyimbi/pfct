@@ -205,7 +205,52 @@ F24-2 first (protects the metric), F24-1 second (pins the toolchain), then attem
 
 ### Innovation analysis
 
-Pain P-1 (success on weak evidence) at prompt level: TRIZ contradiction between prompt stability (parameter: consistency) and model turnover (parameter: adaptability) resolves by separation in time: compile per model generation, keep prose as the portable source. Kano: held-out adoption criteria are must-be, compiled prompts are performance where measured, self-improving harnesses would be excitement the spike explicitly does not claim yet.
+Pain P-1 (success on weak evidence) at prompt level: TRIZ contradiction between prompt stability (parameter: consistency) and model turnover (parameter: adaptability) resolves by separation in time: compile per model generation, keep prose as the portable source. Every lens in `prompts/innovation.md` was run against this domain. The pool holds 42 candidates: 27 kept, 10 rejected with reasons, 5 assumptions with a test. Kano: held-out adoption criteria are must-be, compiled prompts are performance where measured, self-maintaining harnesses are delighters the spike does not yet claim.
+
+| Candidate | Pain | Lenses | Evidence | Kano | Verdict |
+|---|---|---|---|---|---|
+| Preflight probe: three cases through each optimizer at tiny budget before a full run | P-4 | TRIZ Ideal Final Result (the failure costs nothing), inversion | F-KIT-13, `dspy_spike/run_spike.py` | must-be | kept |
+| Lockfile hash and dspy version written into run.json provenance | P-1 | TRIZ resources (uv.lock already exists) | F24-1, `dspy_spike/uv.lock` | must-be | kept |
+| Adoption gate: pfct_check refuses a compiled prompt in PROMPTS.md unless held-out delta exceeds measured variance | P-1 | TRIZ contradiction (separation on condition), Kano | F-KIT-13, `PROMPTS.md` | must-be | kept |
+| Bootstrap confidence interval on held-out deltas, because an 8-case val set ties at its ceiling | P-1 | SIT multiplication (resample the val set) | F-KIT-13, `dspy_spike/results/heldout-eval.json` | must-be | kept |
+| Grow the review val set from mined candidates, operator-confirmed | P-1 | lead users (hand-labelled cases are the workaround), morphological analysis | `dspy_spike/mine_cases.py`, `dspy_spike/results/mined-candidates.json` | performance | kept |
+| Metric labels derived from lanes.py floors so fixtures cannot drift from gates | P-1 | TRIZ resources (gate constants already imported) | `dspy_spike/pfct_dspy/metrics.py`, F24-2 | must-be | kept |
+| Per-model compiled prompt registry keyed by model id, prose as fallback | J-2 | Wardley (models commoditise, prompts are the custom layer), TRIZ evolution trends (one prompt to per-model prompts) | F-KIT-23, src-model-routing | performance | kept |
+| Routing table measured: cheapest model tier meeting the held-out floor per role | J-2 | outcome-driven JTBD (minimise cost to reach a trusted verdict) | src-model-routing, F-KIT-23 | performance | kept |
+| Cost per completed compiled prompt across all rollouts in run.json | J-2 | Blue Ocean ERRC (raise cost visibility) | src-harness-effect, `dspy_spike/results/run.json` | performance | kept |
+| Reasoning-token budget calibrator: probe measures thinking length and sets max_tokens | P-4 | analogy (TCP slow start), inversion (pre-mortem: truncation again) | src-unhobbling, `dspy_spike/results/run_attempt1.log` | must-be | kept |
+| Cross-family judge for rubric-graded prompt quality, with position-swap | P-1 | technology push (cheap local judges), Kano | src-judge-bias, src-eval-framework | performance | kept |
+| Compile more roles: source credibility classifier and candidate-evidence checker | J-2 | non-consumption (roles never compiled), morphological analysis (role by optimizer by model) | F-KIT-13, `pfct_gates/lanes.py` | performance | kept |
+| GEPA feedback strings built from real gate failure messages | P-1 | analogy (compiler diagnostics as training signal), TRIZ resources | src-dspy-gepa, src-gepa-compare | delighter | kept |
+| Nightly recompilation on kit change, delivered as a diff the operator accepts | J-2 | autopilot, working backwards (FAQ: who reviews the new prompt?) | src-gepa-compare, F-KIT-28 | delighter | kept |
+| Compiled artifact header carries a hash of its source prose brief; stale on mismatch | P-2 | SIT attribute dependency (validity depends on the brief), inversion | F-KIT-25, `PROMPTS.md` | must-be | kept |
+| Prose-wins ledger: when baseline ties or beats a compiler, delete the compiled variant | P-3 | SIT subtraction, Blue Ocean ERRC (eliminate unproven scaffolding) | F-KIT-28, F-KIT-13 | performance | kept |
+| Offline replay of recorded LM responses so adapter parsing is tested in seconds | P-4 | 10x question (a run in seconds not hours) | F24-2, `dspy_spike/tests/test_spike.py` | must-be | kept |
+| One verify command: baseline, preflight, held-out eval, report | J-2 | SIT task unification | `dspy_spike/run_spike.py`, `dspy_spike/eval_heldout.py` | performance | kept |
+| Few-shot bank drawn from PFCT's own past lane failures | P-3 | lead users (maintainers already paste failures into briefs), analogy (bug-trained linters) | `dspy_spike/results/mined-candidates.json`, F-KIT-22 | delighter | kept |
+| Contamination guard: near-duplicate train and val cases fail the fixture test | P-1 | inversion (pre-mortem: val leaks into train) | F24-2, `dspy_spike/pfct_dspy/fixtures.py` | must-be | kept |
+| Seed, temperature and endpoint validated by schema before a run is accepted | P-1 | Kano | `dspy_spike/results/run.json`, F-KIT-23 | must-be | kept |
+| Compile provenance linked to the RUN-LOG model record of each target run | P-4 | business model patterns (local-first with metered hosted escalation) | F-KIT-23, `AGENTS.md` | performance | kept |
+| Failure taxonomy auto-assigned in run.json: dependency, type, truncation | P-4 | morphological analysis, working backwards | `dspy_spike/results/run.json`, `dspy_spike/results/run_attempt1.log` | performance | kept |
+| Prompt-size metric: reject compiled prompts that grow context with no held-out gain | P-4 | TRIZ contradiction (accuracy against context cost), 10x question | src-harness-effect, F-KIT-28 | performance | kept |
+| Shadow run: compiled reviewer beside prose reviewer on a real lane, findings diffed | P-1 | working backwards, SIT multiplication | `VERIFY.md`, F-KIT-13 | delighter | kept |
+| Rotating held-out set refreshed from new PFCT runs against overfitting | P-1 | TRIZ evolution trends (static to dynamic), Wardley | `dspy_spike/mine_cases.py`, F-KIT-13 | performance | kept |
+| Metamorphic tests: paraphrased fixtures must keep their verdict | P-1 | analogy (metamorphic testing), 10x question | src-eval-framework, F24-2 | delighter | kept |
+| Compile and ship a sub-1B local model for reviewer duty | J-2 | technology push | - | - | rejected because 32 labelled fixtures cannot train or validate a model that small and the held-out set is already near ceiling |
+| DSPy inside PFCT target runs | J-3 | autopilot | - | - | rejected because the lane security contract forbids DSPy at runtime and it would add a dependency to every target repository |
+| Hosted frontier model as default compiler | J-2 | business model patterns | - | - | rejected because local-first is the stated default and spend plus data egress need an explicit operator choice |
+| Joint optimisation of all 19 prompt briefs | J-2 | 10x question | - | - | rejected because most briefs have no checker-wired metric, so the search would optimise noise |
+| LLM judge as the only review-quality metric | P-1 | technology push | - | - | rejected because the judge-bias literature in src-judge-bias shows position and self-preference effects that a deterministic checker metric avoids |
+| Auto-merge compiled prompts when held-out wins | P-1 | autopilot | - | - | rejected because eight-case val sets are too small to trust without an operator reading the diff |
+| Temperature as an optimiser search dimension | J-2 | morphological analysis | - | - | rejected because temperature is a recorded constant for reproducibility and no measurement shows a gain |
+| Embedding similarity replaces exact metrics | P-1 | analogy (retrieval evaluation) | - | - | rejected because checker-wired metrics are deterministic and free while embeddings add noise and a model dependency |
+| Prompt-evolution dashboard for the spike | J-1 | non-consumption | - | - | rejected because one operator reads run.json directly and no source shows another consumer |
+| Sell compiled prompt packs per model | J-2 | business model patterns | - | - | rejected because PFCT ships as a repository and no source shows buyers for prompts |
+| Compiled severity prompt transfers across model generations | P-1 | TRIZ contradiction, Wardley | - | - | assumption: test by recompiling on a second local model and measure the held-out delta against the first |
+| GEPA review tie comes from the 8-case val ceiling, not the method | P-1 | inversion | - | - | assumption: experiment with an expanded 24-case val set and measure whether GEPA separates from baseline |
+| Mined candidate labels are clean against the AGENTS.md floors | P-1 | lead users | - | - | assumption: probe 20 mined cases by hand against the floors and measure the disagreement rate |
+| A compiled small model matches a larger model on prose | J-2 | 10x question, technology push | - | - | assumption: measure held-out scores of the smaller compiled model against the larger prose baseline |
+| Verdicts survive paraphrase of the fixture text | P-1 | analogy (field testing) | - | - | assumption: test ten paraphrases per fixture and measure the verdict flip rate |
 
 ### AI-native analysis
 
