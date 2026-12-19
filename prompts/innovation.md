@@ -134,9 +134,15 @@ Every lens generates. None exists to shrink the pool.
 
 Each domain lane's Innovation analysis section holds the whole pool as one table, kept and rejected candidates alike:
 
-| Candidate | Pain | Lenses | Evidence | Kano | Verdict |
-|---|---|---|---|---|---|
-| What it is, in a phrase | The pain or job id from `00-users.yaml` | Every lens that produced it | Source or finding ids, or the workaround observed | must-be, performance or delighter | kept, rejected because ..., or assumption: how it will be tested |
+| Candidate | Pain | Lenses | Evidence | Kano | Verdict | Must-be-true | First test | Risk |
+|---|---|---|---|---|---|---|---|---|
+| What it is, in a phrase | The pain or job id from `00-users.yaml` | Every lens that produced it | Source or finding ids, or the workaround observed | must-be, performance or delighter | kept, rejected because ..., or assumption: how it will be tested | The condition under which it works (a fact, a capability, a legal premise) | The cheapest test that would show it working | What could make it fail or hurt |
+
+The three deepened columns are the standard for every kept candidate: a
+candidate is not documented until a reader can see what must be true for it,
+how it would first be tested, and what could go wrong. They are recommended
+rather than required by the gate (an existing pool stays valid), but a kept
+candidate without them is thin and gets an advisory.
 
 The lane gate checks the facts: at least 40 rows and 20 kept, the pain id exists, each row names a lens, every lens produced a candidate or a stated reason, each kept row cites evidence and a Kano class, and each rejected row says why. Whether a candidate is any good is for the reviewer to judge.
 

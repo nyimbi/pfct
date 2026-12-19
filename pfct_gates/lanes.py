@@ -219,6 +219,9 @@ GENERATOR_LENSES = (
 	("working-backwards", r"working backwards|pr[/-]?faq|press release"),
 )
 POOL_COLUMNS = ("candidate", "pain", "lenses", "evidence", "kano", "verdict")
+# The deepened standard (prompts/innovation.md): recommended, not required, so
+# an existing pool stays valid - but a kept candidate without them is thin.
+DEEP_COLUMNS = ("must-be-true", "first-test", "risk")
 KANO_CLASSES = r"must-be|must be|basic|performance|delighter|excitement|attractive|indifferent"
 KEPT = re.compile(r"(kept|keep|adopt|build|chosen)")
 INNOVATION_MIN_POOL = 40
@@ -234,15 +237,19 @@ def innovation_pool(sec):
 	"""Parse the candidate pool table into dicts keyed by POOL_COLUMNS (None when there is no such table)."""
 	lines = [ln.strip() for ln in sec.splitlines() if ln.strip().startswith("|")]
 	for i, ln in enumerate(lines):
-		header = [c.strip().lower() for c in ln.strip("|").split("|")]
+		# "First test" and "first-test" are the same column name.
+		header = [c.strip().lower().replace(" ", "-") for c in ln.strip("|").split("|")]
 		if all(col in header for col in POOL_COLUMNS):
 			idx = {col: header.index(col) for col in POOL_COLUMNS}
+			deep = {col: header.index(col) for col in DEEP_COLUMNS if col in header}
 			rows = []
 			for row in lines[i + 1:]:
 				cells = [c.strip() for c in row.strip("|").split("|")]
 				if set("".join(cells)) <= set("-: "):
 					continue
-				rows.append({col: cells[j] if j < len(cells) else "" for col, j in idx.items()})
+				parsed = {col: cells[j] if j < len(cells) else "" for col, j in idx.items()}
+				parsed.update({col: cells[j] if j < len(cells) else "" for col, j in deep.items()})
+				rows.append(parsed)
 			return rows
 	return None
 
@@ -302,6 +309,12 @@ def _lane_innovation(r, body, name):
 	r.ok(kept >= INNOVATION_MIN_KEPT, "lane/innovation",
 		f"{name}: {kept} kept candidates; at least {INNOVATION_MIN_KEPT} per domain. A rejected candidate is "
 		"replaced by generating more, not subtracted from the total")
+	thin = [row["candidate"][:40] for row in pool
+	        if KEPT.match(row["verdict"].lower())
+	        and any(not row.get(col) for col in DEEP_COLUMNS)]
+	r.warn(not thin, "lane/innovation",
+		f"{name}: {len(thin)} kept candidate(s) lack the deepened columns ({', '.join(DEEP_COLUMNS)}) - "
+		"record what must be true, the first test and the risk for each (prompts/innovation.md)")
 	silent = []
 	for lid, pat in GENERATOR_LENSES:
 		if lid in lenses:

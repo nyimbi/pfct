@@ -1010,6 +1010,28 @@ class DomainLaneDeepeningTest(unittest.TestCase):
 	def test_exemplar_passes_with_deepening_sections(self):
 		self.assertEqual(self.run_lane(self.exemplar).failures, [])
 
+	def test_deepening_columns_are_advised_not_required(self):
+		# A pool with the six required columns stays valid, with one advisory.
+		report = self.run_lane(self.exemplar)
+		self.assertEqual(report.failures, [])
+		self.assertTrue(any('deepened columns' in a for a in report.advisories),
+		                report.advisories)
+		# Fill the three columns on every row: no advisory.
+		sec = self.exemplar.split("### Innovation analysis", 1)[1].split("\n### ", 1)[0]
+		out = []
+		for ln in sec.splitlines():
+			if ln.startswith("| Candidate | Pain |"):
+				out.append(ln.rstrip().rstrip("|").rstrip() + " | Must-be-true | First test | Risk |")
+			elif ln.startswith("| ") and "---" not in ln and not ln.startswith("| Candidate"):
+				out.append(ln.rstrip().rstrip("|").rstrip() + " | stated | cheap test | low |")
+			else:
+				out.append(ln)
+		body = self.exemplar.replace(sec, "\n".join(out))
+		report = self.run_lane(body)
+		self.assertEqual(report.failures, [])
+		self.assertFalse(any('deepened columns' in a for a in report.advisories),
+		                 report.advisories)
+
 	def test_missing_uiux_section_fails(self):
 		body = self.exemplar.replace("## UI/UX analysis", "## Interface notes")
 		self.assertTrue(failures_about(self.run_lane(body), "UI/UX"))
