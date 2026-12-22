@@ -39,8 +39,11 @@ SEARCH_LANES = ("native", "ollama", "corpus")
 SOURCE_CEILINGS = {
 	"regulator": 0.90, "analyst": 0.90, "review": 0.80, "review_platform": 0.80,
 	"vendor_blog": 0.35, "press": 0.60, "oss": 0.70, "vendor": 0.60,
-	"comparison": 0.40, "repo": 0.30,
+	"comparison": 0.40, "repo": 0.30, "paper": 0.85,
 }
+# A paper is capped by how well its result was tested, not by where it appeared (docs/sota.md).
+PAPER_CEILINGS = {"reproduced": 0.85, "shared_benchmark": 0.75, "self_reported": 0.55, "asserted": 0.35}
+SOTA_FIELDS = ("task", "metric", "compared_with", "measured_by", "as_of", "noise", "cost")
 
 
 FINDINGS_HEADER = re.compile(

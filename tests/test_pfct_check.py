@@ -1570,6 +1570,45 @@ class SynthesisGateTest(unittest.TestCase):
 		self.assertTrue(failures_about(self.run_research(), "Historical"))
 
 
+class PaperAndSotaGateTest(unittest.TestCase):
+	setUp = SynthesisGateTest.setUp
+	run_research = SynthesisGateTest.run_research
+
+	PAPER = {"id": "src-p", "kind": "paper", "tier": "T2", "url": "https://arxiv.org/abs/1", "fetched": "2026-12-22",
+		"archive": "docs/research/sources/p.md", "tested": "self_reported", "credibility": 0.55,
+		"tested_note": "The authors' own evaluation on their data.", "publisher_sells": False}
+	SOTA = {k: "not reported" for k in ("task", "metric", "compared_with", "measured_by", "as_of", "noise", "cost")}
+
+	def failures(self, source=None, sota=None):
+		_wy(self.tmp, "docs/research/sources.yaml", {"schema_version": 1, "sources": [source] if source else []})
+		if sota is not None:
+			_wy(self.tmp, "docs/research/findings.yaml", {"schema_version": 1, "findings": [
+				{"id": "F-1", "status": "unresolved", "sources": ["src-p"], "sota": sota}]})
+		return self.run_research().failures
+
+	def about(self, word, **kw):
+		return [f for f in self.failures(**kw) if word in f]
+
+	def test_graded_paper_passes(self):
+		for word in ("tested", "ceiling", "publisher_sells"):
+			self.assertEqual(self.about(word, source=self.PAPER), [])
+
+	def test_paper_needs_grade_note_and_seller_flag(self):
+		for key in ("tested", "tested_note", "publisher_sells"):
+			source = {k: v for k, v in self.PAPER.items() if k != key}
+			self.assertTrue(self.about(f"src-p: paper needs {key}", source=source), key)
+
+	def test_grade_caps_credibility(self):
+		self.assertTrue(self.about("ceiling", source={**self.PAPER, "credibility": 0.7}))
+		self.assertEqual(self.about("ceiling", source={**self.PAPER, "credibility": 0.7, "tested": "shared_benchmark"}), [])
+
+	def test_sota_claim_needs_every_field(self):
+		self.assertEqual(self.about("sota", source=self.PAPER, sota=self.SOTA), [])
+		for bad in ({**self.SOTA, "noise": ""}, {k: v for k, v in self.SOTA.items() if k != "noise"}):
+			self.assertTrue(self.about("F-1: sota claim is missing ['noise']", source=self.PAPER, sota=bad))
+		self.assertTrue(self.about("F-1: sota must be a mapping", source=self.PAPER, sota="best"))
+
+
 SLOP_PARAGRAPH = (
 	"The implementation follows the item steps in order, reuses the existing helper from the shared module, "
 	"and keeps the change inside the declared files with tests pinning exact expected values for every case named."

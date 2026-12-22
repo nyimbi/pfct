@@ -8,7 +8,7 @@ import os
 import re
 
 from pfct_gates.report import check_topic_reports
-from pfct_gates.core import load_map, substance, text
+from pfct_gates.core import PAPER_CEILINGS, SOTA_FIELDS, load_map, substance, text
 from pfct_gates.phases import lane_files
 
 
@@ -79,6 +79,23 @@ def _research_source(r, s, index_body, lanes):
 	_source_raw(r, s, sid, exc, index_body)
 	_source_markdown(r, s, sid, exc, quotes, index_body)
 	_source_lanes(r, s, sid, lanes)
+	if s.get("kind") == "paper":
+		_source_paper(r, s, sid)
+
+
+def _source_paper(r, s, sid):
+	grade = s.get("tested")
+	if not r.ok(grade in PAPER_CEILINGS, "research",
+			f"{sid}: paper needs tested, one of {sorted(PAPER_CEILINGS)}; got {grade!r}"):
+		return
+	r.ok(bool(str(s.get("tested_note") or "").strip()), "research",
+		f"{sid}: paper needs tested_note saying who tested it and where")
+	r.ok(isinstance(s.get("publisher_sells"), bool), "research",
+		f"{sid}: paper needs publisher_sells true or false")
+	cred = s.get("credibility")
+	if isinstance(cred, (int, float)):
+		r.ok(cred <= PAPER_CEILINGS[grade], "research",
+			f"{sid}: credibility {cred} exceeds the {grade} ceiling {PAPER_CEILINGS[grade]}")
 
 
 def _source_extract(r, s, sid, arc):
@@ -187,6 +204,11 @@ def _research_findings(r, srcs):
 		r.ok(bool(cites), "research", f"{fid}: cites no source")
 		unknown = [x for x in cites if x not in known]
 		r.ok(not unknown, "research", f"{fid}: cites unknown sources {unknown}")
+		if "sota" in f:
+			sota = f["sota"]
+			if r.ok(isinstance(sota, dict), "research", f"{fid}: sota must be a mapping"):
+				empty = [k for k in SOTA_FIELDS if not str(sota.get(k) or "").strip()]
+				r.ok(not empty, "research", f"{fid}: sota claim is missing {empty}")
 		if f.get("status") == "contradicted":
 			r.ok(len(cites) >= 2, "research",
 				f"{fid}: contradicted needs at least two sources, both sides")

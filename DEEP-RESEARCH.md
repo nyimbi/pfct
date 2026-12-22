@@ -68,7 +68,7 @@ Every finding is archived (`RESEARCH.md` 4) and scored. The score is not a vibe;
 
 Retrieval discipline (reported, F-DEEPRES-Q3-01 to Q3-04; Q3-03/Q3-04 rest partly on 2026 single-study preprints): iterate: the next query is conditioned on prior findings, because one-shot retrieval caps recall whenever hop-2 entities appear only in hop-1 evidence (up to +21 retrieval / +15 QA points IRCoT across four datasets; Search-R1 reports relative gains over RAG baselines of 24% or 41% on Qwen2.5-7B, the paper giving both, and 20% on 3B). Treat reformulation as budgeted selection under a fixed rerank budget, not generation volume (drift grows with variants; nDCG-optimal is not answer-optimal). Try reranking search results before buying more reasoning tokens: a lead from one preprint that compared the two on one benchmark, not a settled rule. Coordinate parallel search against a missing-evidence partition, or parallel workers duplicate evidence and returns diminish.
 
-<!-- vocab: SOURCE_KINDS regulator analyst review review_platform vendor_blog press oss vendor comparison repo -->
+<!-- vocab: SOURCE_KINDS regulator analyst review review_platform vendor_blog press oss vendor comparison repo paper -->
 | Kind | Base | Adjustment |
 |---|---|---|
 | `regulator` | 0.90 | none |
@@ -81,6 +81,14 @@ Retrieval discipline (reported, F-DEEPRES-Q3-01 to Q3-04; Q3-03/Q3-04 rest partl
 | `vendor` | 0.50 | +0.10 if the claim is verifiable in the product, not the brochure |
 | `comparison` | 0.40 | -0.15 if the publisher sells into the list; a third-party comparison table, never a ranking source on its own |
 | `repo` | 0.30 | none; a repository README or issue thread, never used to rank a market |
+| `paper` | by grade | the grade below sets the ceiling; `tested`, `tested_note` and `publisher_sells` are mandatory |
+
+<!-- vocab: EVIDENCE_GRADES reproduced shared_benchmark self_reported asserted -->
+**Papers are graded by how well the result was tested, not by venue.** An arXiv preprint and a conference paper with the same experiment carry the same weight until someone else checks it. `reproduced` (0.85): someone other than the authors got the result. `shared_benchmark` (0.75): run on a benchmark others control, against named systems. `self_reported` (0.55): the authors' own evaluation. `asserted` (0.35): no experiment supports it. `tested_note` says in a sentence who tested it and where. A seller's paper about its own product is not independent.
+
+**Evidence must be able to settle the claim.** Which method performs best: independent head-to-head tests first, then authors' results. What holds in production: code, changelogs, engineering write-ups, post-mortems. What users need: their complaints and behaviour. What is required: standards and regulators.
+
+**A state-of-the-art claim is specific.** A finding that calls something best carries `sota:` with `task`, `metric`, `compared_with`, `measured_by`, `as_of`, `noise` and `cost`; write "not reported" where the source is silent. A claim that cannot fill them is written as promising.
 
 `review`, `review_platform` and `vendor_blog` sources record `publisher_sells` true or false.
 
