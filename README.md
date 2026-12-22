@@ -10,16 +10,30 @@ Every point where the kit departs from the archived manual is recorded in [Decis
 
 ## What PFCT does
 
-PFCT (Platform Completeness and Fitness Test) is an autonomous protocol that turns a coding agent into a hostile-but-fair expert reviewer of a whole repository, then makes it fix what it finds. You point an agent at a repo and say "Do a PFCT on this repo." Nobody supplies inputs: the agent derives the stack, the users and their jobs, the competitors, the security and performance surfaces, and every threshold from the repository itself, records its decisions, and proceeds without asking questions.
+PFCT (Platform Completeness and Fitness Test) is an autonomous protocol that directs a coding agent to make a repository measurably better: to cover its whole domain, beat the best product in it, be well built and be a pleasure to use. You tell an agent "Do a PFCT on this repo." The agent derives the users and their jobs, the competitors and the thresholds itself, records its decisions, and works without asking questions. Its job is to build until the improvement is measurably true, not to write about it.
 
-A run moves through four movements, each gated by deterministic checks (`pfct-check`, the CLI in `bin/` and on PATH after install) that prove facts while the agent's judgement handles everything mechanical checks cannot:
+The work is a loop of six steps (`prompt.md`), on a `pfct/` branch:
 
-1. **Measure.** Fingerprint the repo, cut it into domains, inventory users/jobs/pains, research competitors and the capability frontier from archived sources, then examine every domain lane by lane: correctness, security (including post-quantum readiness), performance at production cardinality, every form and page against accessibility and usability floors, and fitness for third-party agents. Every claim traces to a measurement or an archived source; every defect becomes a repeatable invariant.
-2. **Review.** A fresh reviewer that did not build anything does each core job through the real interface as each kind of user (and each wrong kind), measures use by doing rather than by screenshots, judges look blind against the benchmark in both orders, and re-runs the form and page censuses independently.
-3. **Plan.** Every defect at every severity, P3 included, becomes a sequenced work item, grouped by shared root cause, with verification commands. Deferral is not a disposition PFCT allows.
-4. **Build.** On a `pfct/<run-id>` branch, one commit per item, each verified by its invariant before and after. The run ends with a final audit: all gates green, report written, `Run status` declared complete, complete with degradation, or blocked with the reason named.
+1. **Understand.** Research users and their pain, domain requirements, the best products job by job, what this product does today (measured by running it), its architecture, and what should exist that no product offers yet.
+2. **Aim.** Set the target: jobs, features, benchmarks, design direction and architecture. A reviewer that did not do the work judges whether it follows from the evidence.
+3. **Measure.** Turn the target into checks that execute, and record the baseline with `score` before changing any product code.
+4. **Plan.** Plan the whole change in dependency order, with milestones that each leave the product working. A fresh reviewer judges the plan.
+5. **Build.** One plan item at a time: tests first, verify, one commit per change.
+6. **Judge.** A fresh reviewer does each job in the running product and compares it blind, in both orders, with the benchmarks. Defects and missing jobs go back into the loop.
 
-Failures never stop a run. A missing credential, a failed check, an unreachable service: the protocol records the gap, degrades coverage honestly, plans the remedy, and continues. A run that pauses for a human mid-phase is by definition a protocol defect.
+The run is done when `score` exits 0: target and plan judged sound, every job working, every check passing, and a review of the latest code preferring this product to each benchmark while adding nothing new. If two build-and-judge rounds in a row make no progress, it stops and reports what is left and why.
+
+Facts are executed; quality is judged. A check proves a job works. It cannot say the job is done well, so that verdict comes from a reviewer with a fresh context who gives reasons.
+
+The run also learns from you: it records what you change in its target, catalog and aim, and writes the lessons to `~/.config/pfct/judgement.md`, which later runs read before they aim.
+
+## Innovation
+
+Step 1 generates new ideas through 19 lenses (`prompts/innovation.md`): TRIZ contradictions, Ideal Final Result, evolution trends and resources; outcome-driven jobs; Blue Ocean; Wardley mapping; Systematic Inventive Thinking; analogy; technology push; autopilot; inversion; lead users; non-consumption; morphological analysis; business model patterns; the 10x question; Kano; and working backwards. Each lens runs in its own context so that they do not converge on each other.
+
+Every domain needs at least 40 candidates in its pool and at least 20 kept. These are floors, not caps. A candidate without evidence of pain is rejected with its reason, or kept as a named assumption with a way to test it.
+
+Each lens's work is written up as a narrative: method, process, analysis, options, considerations, outcomes, discussion, and a diagram in that framework's own form. A README per domain covers the merge, evidence check, refill and selection. They live in `docs/pfct/innovation/<lane>/` in the target repository (spec: `docs/innovation-narratives.md`). The `lanes` gate checks that each file and section exists and that outcomes match the candidate pool. It cannot judge the thinking, and it applies only where domain lanes are written; `score` does not check narratives.
 
 ## What it is for
 
@@ -40,8 +54,8 @@ It is not for single bugfixes, lint passes, or quick opinions; those are cheaper
    > Do a PFCT on this repo.
 
    That sentence is the whole interface. The skill routes the agent to `prompt.md`, the kit's thin router, which loads exactly one stage brief at a time and derives everything else. For a document-set target, declare `target_type: document` with its `genre` in `target.yaml` and say "Do a PFCT on this document set" the router then loads `prompts/document.md` and the run censuses documents instead of routes. The one-sentence version and the manual alternatives are in [Quickstart](#quickstart).
-3. **Read the results** in the target repo: `docs/pfct/` (evidence, findings, capability model, reviews, run log), `docs/research/` (archived sources and topic syntheses), `docs/plans/pfct/` (the plan and, after execution, the per-item record). Source changes land on branch `pfct/<run-id>`, one commit per plan item. The run's final word is `Run status` in `docs/plans/pfct/execution/report.md`.
-4. **Re-run safely**: interrupted runs resume from phase markers and `RUN-LOG.md`; findings keep their ids and history across runs, so a re-run measures regression rather than starting over. Maintainers can check any run's artifacts mechanically at any time: `pfct-check --root /path/to/target all`.
+3. **Read the results** in the target repository, under `docs/pfct/`. `catalog.md` and `aim.md` show the jobs, features and benchmarks the run chose; `changes.md` says what it will change and why. Source changes land on a `pfct/` branch.
+4. **Steer and re-run**: edit `target.yaml`, `catalog.md` or `aim.md` to redirect the run, and say why in the commit message. A new session resumes from the files and revises what exists. Check progress at any time with `pfct-check --root /path/to/target score`.
 
 ## Connecting your agent
 
@@ -61,6 +75,8 @@ One distinction worth keeping: how *your agent* connects to PFCT (above, file-ba
 ├── archive/1-manual.txt            source material, not part of a run
 ├── docs/                           kit maintainers' research and findings register (never copied to targets)
 │   ├── research/                   prompting/agents/DSPy, dissection, domain-depth research notes
+│   ├── innovation-narratives.md    spec for the innovation narratives
+│   ├── pfct/                       the kit's own PFCT run on itself
 │   └── findings.md                 defects found in the kit itself, with evidence and disposition
 ├── README.md                       this file
 ├── AGENTS.md                       operating contract for the executing agent
@@ -163,12 +179,22 @@ One sentence. Nothing to fill in.
 
 > Do a PFCT on this repo.
 
-The agent runs intake (`INTAKE.md`), dissection and users research, then phases 0 to 7 (review), 8 to 9 (plan and rationalization), and 10 (execution), validating itself at every stage:
+or, spelled out:
+
+```
+Do a PFCT on this repo.
+
+Read <pfct checkout>/prompt.md and follow it exactly.
+Make every decision yourself. Ask me nothing and wait for nothing.
+```
+
+`score` is the definition of done:
 
 ```bash
-python3 bin/pfct_check.py --root /path/to/target intake   # initiation complete, Phase 0 may start
-python3 bin/pfct_check.py --root /path/to/target all      # run complete
+python3 bin/pfct_check.py --root /path/to/target score
 ```
+
+The earlier document pipeline (intake, phases 0 to 10, lanes, plans) is archived in `archive/prompt-v1.md`. Its gates still run under `pfct_check.py all`, and its documents remain useful references for research, credentials and dissection.
 
 Every input is derived: stack, credentials, constraints, competitors, core jobs, thresholds, domains/components/subcomponents, users/jobs/pains. Three overrides exist and all are optional:
 
@@ -219,11 +245,13 @@ To deploy as a skill instead of pasting the prompt, symlink `skills/pfct/` into 
 
 1. **No em dash (U+2014) anywhere under `docs/pfct/`.** Every lane check fails on it. This README, the templates, and the schemas follow the same rule so that copying them cannot fail a later check.
 2. **Templates satisfy their own structural checks.** `_templates/lane.md` and `_templates/cross-cutting.md` pass every check that applies to a blank template: the section list, the heading list, the findings table header, the capability triplet shape, `coverage:`, `signoff:`, and the em-dash prohibition. Substance floors fail on their placeholders, by design: a template that passed them would be teaching padding. Technique sections are per-lane (see `LANES.md`) and are hard failures when missing or unmeasured; templates omit them because the lane number chooses them. A template that cannot pass its own structural check teaches drift.
-3. **Checks are mechanical, not editorial.** `bin/pfct_check.py` asserts structure only. It cannot judge whether a finding is true. That stays with the deepening pass (`LANES.md`).
+3. **Checks are mechanical, not editorial.** A gate can assert that an artifact has its shape, or execute a command and report what happened. It cannot judge whether a finding is true or a design is good. That stays with a reviewer.
 
 ## Validator
 
 ```bash
+python3 bin/pfct_check.py score      # is the product done? jobs, checks and independent verdicts
+python3 bin/pfct_check.py probe      # run the target's invariants and keep them from regressing
 python3 bin/pfct_check.py phases     # sections 4.7 to 11.10, in order
 python3 bin/pfct_check.py lanes      # 8.3 (10 to 19) and 9.6 (20 to 59)
 python3 bin/pfct_check.py verify     # the five checks in 11.9
@@ -241,6 +269,8 @@ python3 bin/pfct_check.py markers     # every _phases/*.done and _complete carri
 python3 bin/pfct_check.py secrets     # credential-shaped strings in authored artifacts (archived raw bytes excluded by design)
 python3 bin/pfct_check.py disclosures # disclosure status vs findings ledger consistency
 python3 bin/pfct_check.py lengths     # every document above its non-whitespace floor
+python3 bin/pfct_check.py handoff    # render the implementation prompt from the plan
+python3 bin/pfct_check.py fix        # repair malformed artifact shapes, with a backup
 python3 bin/pfct_check.py all
 python3 bin/pfct_check.py --root /path/to/target all
 python3 bin/pfct_check.py --root /path/to/target --force all
@@ -254,7 +284,7 @@ The kit is developed against its own gates:
 
 ```bash
 llocal-ci --tier fast                        # inner loop: research + secrets gates
-llocal-ci                                    # full: + the 100+ test regression suite
+llocal-ci                                    # full: + the regression suite
 python3 -m unittest discover -s tests        # the same suite, direct
 dspy_spike/.venv/bin/python dspy_spike/run_spike.py --optimizers miprov2,gepa   # offline prompt compilation
 ```
@@ -344,6 +374,7 @@ Provenance, not authority. Each row records a place where the kit departs from `
 | 49 | Rerun by overwrite vs rerun by reconciliation | Re-runs regenerated artifacts by overwriting, but superseded lane files from a prior partition accumulated on disk and passed gates as current evidence; item identity across regenerations was unstated | Reruns now reconcile: the `lanes` gate fails stale lane files not assigned in the current `03-lanes.yaml` (delete them with their diagrams), plan item IDs are stable by finding/capability trace, `closing` items map to `skipped` todo entries, and the fingerprint baseline resets per run by design |
 | 50 | Monolith decision (F10-1): single-file checker retained | bin/pfct_check.py is 2,872 lines at 2026-12-10 (24 gate/phase functions; largest check_intake at 301 lines by AST walk; lane 10 census method), suite 1,886 lines. | Decision: the single-file CLI stays until a trigger fires: the file passes 3,500 lines, a third F-KIT-01-class gate escape ships, or a second programmatic consumer of gate functions appears. Revisit by re-running the lane 10 census. |
 | 51 | Test-file decision (F10-2): single test file retained | tests/test_pfct_check.py is 1,886 lines at 2026-12-10 (32 test classes, 158 test methods by rg census), suite wall time about 3 seconds. | Decision: one test file stays while the checker is monolithic (P-003), organized one class per gate area; split by gate area when the file passes 2,500 lines or the suite passes 60 seconds (time python3 -m unittest discover -s tests). |
+| 52 | Monolith decision (row 50) superseded | Row 50 kept the checker in one file until a trigger fired. | The engine has since been split into `pfct_gates/`, one module per kit section; `bin/pfct_check.py` is a shim over it. Row 51's size trigger has also been met (the test file is past 2,500 lines) and is open as F-KIT-45. |
 
 ## Scope note
 
