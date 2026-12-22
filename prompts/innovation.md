@@ -166,7 +166,7 @@ List functional requirements and the design parameters that satisfy them. The in
 Every lens generates. None exists to shrink the pool.
 
 - **The pool holds at least 15 candidates per domain and 5 kept in a normal run, 40 and 20 in a deep one** (`prompts/research.md`, question 5). These are floors with no ceiling: every candidate that passes the evidence check is kept and goes into the plan, however many there are.
-- **Every lens in the mode contributes.** A normal run applies jtbd, lead-users, triz-contradiction, autopilot, inversion and kano, with two researchers per domain; a deep run applies all 19. Each lens applied produces at least one candidate, or the lane writes `- No candidate from <lens>: <why>`, naming what was searched.
+- **Every lens in the mode contributes.** A normal run applies jtbd, lead-users, triz-contradiction, autopilot, inversion and kano, with two researchers per domain; a deep run applies all 29. Each lens applied produces at least one candidate, or the lane writes `- No candidate from <lens>: <why>`, naming what was searched.
 - **The evidence check turns candidates away; it does not reduce the total.** When a candidate fails it, record it as rejected with the reason, and generate more, starting with the lenses that have produced the most kept candidates, until the floor of kept candidates is met.
 - **Kano is also a classification.** Every kept candidate carries its Kano class.
 
@@ -226,6 +226,16 @@ Write it while the analysis runs, and mark it `**Provenance:** recorded`. One wr
 | 10x | target, constraint, route | flowchart | 10x |
 | kano | candidates by class | quadrantChart, flowchart, mindmap | must-be, performance, delighter |
 | working-backwards | press release to questions to work | flowchart, sequenceDiagram | release |
+| quality-attributes | characteristics and the product against them | flowchart, mindmap | characteristic |
+| six-paths | boundaries crossed to factors created | flowchart | alternative |
+| constraints-waste | bottleneck and wastes to removed steps | flowchart | bottleneck |
+| threat-model | threats to controls to candidates | flowchart, mindmap | threat |
+| mechanism-design | parties and interests to designed rule | sequenceDiagram, flowchart | incentive |
+| ck-theory | concept expansion and knowledge to learn | flowchart | concept, knowledge |
+| adoption | attributes and behaviour terms to features | stateDiagram, flowchart | trial |
+| triz-sufield | Su-Field model to standard solution | flowchart | substance, field |
+| vsm | five subsystems and the missing channel | flowchart, mindmap | subsystem |
+| axiomatic-dsm | requirements, couplings, modules | quadrantChart, flowchart | coupling |
 | README | lenses to pool to verdicts | flowchart, sankey | kept, rejected |
 
 `score` and the lanes gate check that the files, sections, provenance and diagram are there and that the outcomes agree with the pool. The reviewer judges whether the thinking is any good.
