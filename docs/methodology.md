@@ -115,6 +115,114 @@ Stage 3 also requires an implementation search for every method under study: Git
 
 **Archive what you read (stage 4).** The archived bytes are the document the claim came from: raw bytes, a converted markdown copy, an extract with at least two located passages, and a sha256. An abstract is not a paper. Licensed standards and paywalled books are recorded with an exception and a substitute summary, marked as such. `RESEARCH.md` carries the staleness rules: vendor and press claims are re-verified after 180 days, and every source carries the date it was fetched.
 
+### 4.1 The stages, drawn
+
+The protocol as a whole, then each stage's own process. The diagrams are the process, not an illustration of it: each arrow is a step whose output the next needs.
+
+```mermaid
+flowchart LR
+  Q[Question] --> O[Orient]
+  O --> D[Decompose]
+  D --> P[Plan]
+  P --> E[Execute and archive]
+  E --> G[Ground]
+  G --> N[Quantify]
+  N --> S[Synthesize]
+  S --> R[Report]
+  R --> I[Interrogate]
+  I -->|Score of 1 or less| F[Repair]
+  F --> E
+```
+
+#### Stage 1: Interpret
+
+```mermaid
+flowchart LR
+  B[Broad reading: survey, standard, regulator] --> V[Vocabulary and actors]
+  V --> Q[Question and its assumptions]
+  Q --> F[Two or three framings]
+  F --> C[Chosen frame, rejected ones recorded]
+```
+
+#### Stage 2: Decompose
+
+```mermaid
+flowchart LR
+  T[Topic] --> U[Unknowns]
+  U --> S[Sub-question DAG]
+  S --> A[Each answered or marked unanswered]
+```
+
+#### Stage 3: Plan
+
+```mermaid
+flowchart LR
+  P[Prior corpus re-verified] --> C[Source classes per sub-question]
+  C --> Q[Boolean queries]
+  Q --> I[Implementation search on code hosts]
+  I --> L[Coverage list]
+  L --> X[Inclusion and exclusion criteria fixed]
+```
+
+#### Stage 4: Execute
+
+```mermaid
+flowchart LR
+  Q[Query] --> F[Fetch]
+  F --> A[Archive: raw, markdown, extract, hash]
+  A --> K[Kind and grade]
+  K --> S[Credibility score]
+  S --> D[Finding: supported, contradicted or unresolved]
+```
+
+#### Stage 5: Ground
+
+```mermaid
+flowchart LR
+  D[Discipline] --> S[Standards and regulators]
+  S --> T[Table stakes]
+  T --> B[Boundary and what they do not cover]
+```
+
+#### Stage 6: Quantify
+
+```mermaid
+flowchart LR
+  Q[Quantity] --> V[Value, unit and date, or unknown with reason]
+  V --> M[Measured or reported]
+```
+
+#### Stage 7: Synthesize
+
+```mermaid
+flowchart LR
+  F[Findings] --> P[Patterns, contradictions, gaps, variation]
+  P --> E[Entailment check against the archive]
+  E --> S[Synthesis]
+```
+
+#### Stage 8: Report
+
+```mermaid
+flowchart LR
+  A[Audit note] --> R[Report]
+  S[Synthesis] --> R
+  R --> P[Prefatory tables]
+  P --> V[Reader review]
+  V --> H[Verdict tied to the report hash]
+```
+
+#### Stage 9: Interrogate
+
+```mermaid
+flowchart LR
+  A[Six axes scored] --> Q[Four questions answered]
+  Q --> S{Score of 1 or less}
+  S -->|Yes| R[Repair the note]
+  R --> D[Record before and after]
+  S -->|No| D
+```
+
 ## 5. Three documents, three readers
 
 | Document | Reader | What it is for |
@@ -161,71 +269,303 @@ The 29 lenses fall into six families. The families exist because they generate f
 
 **Outcome-driven jobs to be done.** Theory: Clayton Christensen's jobs framing and Tony Ulwick's outcome-driven method; people hire products to make progress, and the outcomes that matter most and are worst served are the targets. In our runs: the job maps from the product research are read, and the poorly served outcomes become candidates. Output: capabilities aimed at a specific job step, with the underserved outcome named. Tweaks: the lens generates rather than justifies an existing roadmap, and every candidate carries a job id so the plan can trace it.
 
+```mermaid
+flowchart LR
+  J[Job map] --> O[Outcomes scored]
+  O --> W[Worst served outcomes]
+  W --> C[Candidate]
+```
+
 **Kano.** Theory: Noriaki Kano (1984); satisfaction is not linear in functionality. Must-bes are expected, performance attributes scale, delighters surprise and then decay. In our runs: as a generator, list the must-bes of the domain and of adjacent products, and every one this product lacks is a candidate; so is every delighter an adjacent product already has. As a classifier, every pool row gets a class. Output: candidate plus class. Tweaks: most methods use Kano only on finished features; we use it before the feature exists, which is why the prompt insists every lens, Kano included, generates.
+
+```mermaid
+flowchart LR
+  M[Must-bes in the domain] --> G{Absent here}
+  G -->|Yes| C[Candidate]
+  A[Delighters in adjacent products] --> C
+  C --> K[Kano class]
+```
 
 **Lead users and workarounds.** Theory: Eric von Hippel; users at the leading edge innovate for themselves, and their solutions are often commercially attractive. In our runs: find spreadsheets kept beside the product, scripts and cron jobs, browser extensions, automation chains, forks and forum recipes. Record what the workaround is, where it was found, how many users show it, and what the product would do instead. Output: a candidate that arrives with evidence, because the workaround proves the need and sketches the design. Tweaks: the count is treated with care, since public forums over-represent vocal users; a workaround seen once is a lead, not a market.
 
+```mermaid
+flowchart LR
+  F[Forums, scripts, spreadsheets] --> W[Observed workaround]
+  W --> N[How many users show it]
+  N --> P[What the product would do]
+  P --> C[Candidate with evidence]
+```
+
 **Non-consumption.** Theory: Christensen; new markets come from people blocked by time, access, skill or money, not from customers of incumbents. In our runs: name the barrier and who it blocks, then design the version that removes it: no setup, no expert, price per outcome, offline mode, an agent that does the work. Output: a candidate with a named blocked population. Tweaks: a barrier is not demand; the candidate still needs evidence that the blocked people would pay or switch.
+
+```mermaid
+flowchart LR
+  B[Blocked people] --> R[Barrier: time, access, skill, money]
+  R --> V[Version that removes it]
+  V --> C[Candidate]
+```
 
 **Blue Ocean: eliminate, reduce, raise, create.** Theory: Kim and Mauborgne (2005); value innovation comes from changing the factors of competition, not from beating rivals on them. In our runs: draw the strategy canvas of the factors the domain competes on, score the benchmarks, then decide what to eliminate, reduce, raise and create. Output: candidates in the "create" column especially, since those are dimensions no product offers. Tweaks: ERRC shapes the output; on its own it is a frame, not a generator, which is why the six paths lens sits beside it.
 
+```mermaid
+flowchart LR
+  S[Strategy canvas] --> E[Eliminate]
+  S --> R[Reduce]
+  S --> U[Raise]
+  S --> C[Create]
+  E --> N[New value curve]
+```
+
 **Blue Ocean: six paths.** Theory: the generative half of the same framework. In our runs: look across six boundaries (alternative industries, strategic groups, the chain of buyers, complementary offerings, functional versus emotional appeal, time) and name a factor for each. Output: factors no competitor comparison finds. Tweaks: added in 2026-12-22 when the kit had ERRC but not the half that generates its inputs; the lens widens search and proves nothing about demand.
+
+```mermaid
+flowchart LR
+  X[Six boundaries] --> F[Factors named]
+  F --> E[ERRC decisions]
+  E --> C[Candidate]
+```
 
 **Wardley mapping.** Theory: Simon Wardley; components evolve from genesis through custom-built and product to commodity, and strategy follows from where they sit. In our runs: map the chain that serves a user need, place each component, and generate two kinds of candidate: build on what has just become a commodity, and invest where a component is still in genesis and could become a moat. Output: candidates about timing and position, which demand lenses cannot see. Tweaks: the map is a hypothesis about evolution, not evidence; a candidate from it still needs a pain or a job.
 
+```mermaid
+flowchart LR
+  N[User need] --> V[Value chain]
+  V --> P[Place each component]
+  P --> B[Build on a commodity]
+  P --> M[Invest in genesis]
+```
+
 **Business model patterns.** Theory: the St. Gallen catalogue (Gassmann, Frankenberger and Csik) of recurring ways to create and capture value. In our runs: walk the catalogue (subscription, freemium, pay per use, razor and blade, performance contracting, crowdsourcing, data as a by-product and the rest) against the jobs and their evidence. Output: candidates that change capture rather than the product. Tweaks: a pattern counts only where a job and a buyer support it; the catalogue's promotional claim that 55 patterns explain most successes is not used as evidence.
+
+```mermaid
+flowchart LR
+  J[Job and buyer] --> C[Pattern catalogue]
+  C --> F[Fit to job and evidence]
+  F --> N[Capture change]
+```
 
 **The 10x forcing question.** Theory: Astro Teller's account of Google X; a tenfold target cannot be met by refining what exists. In our runs: ask what the product would have to be if the job had to be done ten times faster, ten times cheaper, or with no training, and write what would have to be true for each answer. Output: the conditions, which become candidates. Tweaks: treated as a question, never as evidence that 10x targets succeed.
 
+```mermaid
+flowchart LR
+  J[Job] --> T[Ten times faster, cheaper, no training]
+  T --> W[What must be true]
+  W --> C[Candidate]
+```
+
 **Working backwards.** Theory: Amazon's practice (Werner Vogels); write the launch press release and the hardest FAQ before building. In our runs: write the release for the domain as it should be in a year, then the ten hardest questions a buyer would ask, honestly answered; every question without a good answer is a candidate. Then repeat for each kept candidate. Output: capabilities that survive a buyer's questions. Tweaks: a weak FAQ is a warning about the candidate, not a writing problem.
 
+```mermaid
+flowchart LR
+  R[Launch release] --> Q[Ten hardest questions]
+  Q --> U[Question without a good answer]
+  U --> C[Candidate]
+  C --> R2[Repeat for the candidate]
+```
+
 **Autopilot: sell the work, not the tool.** Theory: the services thesis that software increasingly delivers the outcome rather than helping a person do the work. In our runs: split each job step into intelligence (rules applied correctly) and judgement (taste and exceptions); ask who does it today, the user, an in-house team or an outsourced firm. Intelligence steps become autopilot candidates; judgement steps stay with a person, and the product records the decision, override and reason as data. Start where the work is already outsourced, because the budget and the switch already exist. Output: candidates that remove the tool from the loop. Tweaks: the benchmark is the person or firm doing the work today and their labour cost, and the candidate carries its trust artifacts (evidence per result, confidence, hand-off, audit record), because an autopilot is only bought if its work can be trusted unseen.
+
+```mermaid
+flowchart LR
+  S[Job step] --> D{Intelligence or judgement}
+  D -->|Intelligence| A[Autopilot candidate]
+  D -->|Judgement| P[Person decides, record kept]
+  A --> T[Evidence, confidence, hand-off, audit]
+```
 
 ### 8.2 Inventing: resolving the problem as stated
 
 **TRIZ: contradictions.** Theory: Genrich Altshuller, from 1946; most inventive problems are contradictions, and the 40 inventive principles plus separation in time, space, condition or scale resolve them. In our runs: state each major pain as a technical contradiction (improving one parameter worsens another) or a physical one (a property and its opposite), then refuse the trade-off and resolve it. Output: candidates that break a compromise competitors have settled for. Tweaks: separation principles are used first because they are concrete, and the matrix is a guide to principles rather than an oracle; a resolved contradiction is treated as a hypothesis until it is tested.
 
+```mermaid
+flowchart LR
+  P[Pain] --> C{Technical or physical contradiction}
+  C --> S[Separate in time, space, condition, scale]
+  S --> I[Inventive principle]
+  I --> R[Resolved candidate]
+```
+
 **TRIZ: Ideal Final Result.** Theory: state the outcome with no added system, cost, effort or harm, then approach it with resources already present. In our runs: write the ideal in the domain's own terms ("the audit trail writes itself") and ask what gets closest. Output: a direction past today's best product, used to aim beyond the state of the art rather than match it. Tweaks: the IFR is a direction, not a plan; it never excuses a missing test.
+
+```mermaid
+flowchart LR
+  J[Job] --> I[Ideal result with no added system, cost, effort or harm]
+  I --> R[Resources already present]
+  R --> C[Direction past the current best]
+```
 
 **TRIZ: trends of evolution.** Theory: Altshuller's lines of engineering system evolution: rigid to flexible to field-driven, manual to assisted to automated to self-directed, one to many to a system that folds many back into one, macro to micro, open to closed loop, and trimming. In our runs: place each product function on each trend and take the next stage as a candidate. Output: functions that are behind a trend, especially where the whole market is behind. Tweaks: the trend is a prompt for the next stage, not a law; the candidate still needs a pain or a job.
 
+```mermaid
+flowchart LR
+  F[Function] --> P[Place on the trend]
+  P --> N[Next stage]
+  N --> C[Candidate]
+```
+
 **TRIZ: resources.** Theory: systems contain unused substances, fields, time, space and information, and inventions that use them are cheap and hard to copy. In our runs: list data the product collects and ignores, idle capacity, existing sensors, by-products of user behaviour, and the history of past decisions. Output: capabilities only this product can build, because only it has these resources. Tweaks: the resource must exist today; a resource the product would have to start collecting is a different candidate, with its own cost.
+
+```mermaid
+flowchart LR
+  D[Ignored data] --> R[Resource inventory]
+  T[Idle time and capacity] --> R
+  S[Sensors and by-products] --> R
+  R --> C[Cheap candidate only this product can build]
+```
 
 **TRIZ: substance-field analysis and the standard solutions.** Theory: Altshuller's modelling method: two substances and a field, and 76 standard solutions classed by what is wrong with the model (incomplete, not working, harmful). In our runs: model the problem as S1, S2 and F, then apply the class that matches: class 1 builds or destroys the Su-Field, later classes develop it, move to the micro level, measure, or combine systems. Function trimming sits beside it: remove a component and redistribute its function. Output: structural alternatives where the contradiction lens treats a trade-off. Tweaks: added in 2026-12-22 to complete the TRIZ family; the prompt says to use the class that matches the model rather than the whole list, because the catalogue is large and most of it will not apply.
 
+```mermaid
+flowchart LR
+  P[Problem] --> M[S1, S2, F model]
+  M --> C{Which class of standard solution}
+  C --> S[Structural change]
+  S --> X[Candidate]
+```
+
 **Systematic Inventive Thinking.** Theory: a TRIZ-derived method (Ginat and Horowitz) that works inside a closed world of existing components with five templates. In our runs: subtract an essential part, divide a function in space or time, multiply a component and change the copy, unify two tasks in one part, or make one attribute depend on another. Output: candidates with a short path to a prototype. Tweaks: the closed-world rule is kept strictly, because the templates are only disciplined when the components are fixed.
+
+```mermaid
+flowchart LR
+  C[Closed world of components] --> T[Subtract, divide, multiply, unify, depend]
+  T --> X[Candidate]
+```
 
 **Analogy across fields.** Theory: analogical transfer, where a solution from one domain maps onto a problem in another once the problem is stated abstractly. In our runs: state the problem without its domain words ("many signals, few of which matter, and missing one is costly"), then search aviation alarms, clinical triage, financial audit, logistics traceability, air traffic control. Output: a borrowed solution plus the evidence from the source field. Tweaks: the mapping must be argued, not asserted; a surface resemblance is not an analogy, and the candidate records where the mapping could break.
 
+```mermaid
+flowchart LR
+  P[Problem in domain words] --> A[Abstract statement]
+  A --> F[Source field]
+  F --> M[Mapping and where it breaks]
+  M --> C[Candidate]
+```
+
 **Technology push.** Theory: the linear model of innovation, used critically: new capability creates possibility, but only a pain makes it a product. In our runs: cross the frontier capabilities of the moment with every step of every job map; each crossing that removes a real pain is a candidate. Output: candidates that could not have existed two years ago. Tweaks: no candidate survives on novelty; the crossing with a pain is the test, and the lens moves with the frontier rather than resting on a fixed list.
 
+```mermaid
+flowchart LR
+  C[Frontier capability] --> X[Cross with each job step]
+  X --> P{Pain removed}
+  P -->|Yes| K[Candidate]
+  P -->|No| N[Record as no candidate]
+```
+
 **Inversion and pre-mortem.** Theory: Jacobi's "invert, always invert" and Gary Klein's pre-mortem. In our runs: ask how the domain fails users worst and what would guarantee that failure, then invert each answer into a capability; then imagine the product failed a year from now and write why. Output: must-be candidates and risks, often the ones no positive lens finds. Tweaks: a pre-mortem reason that cannot be turned into a capability becomes a recorded risk, not a discarded note.
+
+```mermaid
+flowchart LR
+  W[Worst failure] --> G[What guarantees it]
+  G --> I[Invert]
+  I --> C[Candidate]
+  F[Failure a year from now] --> R[Reasons]
+  R --> D[Candidate or recorded risk]
+```
 
 ### 8.3 Systems: completeness of the product itself
 
 **Quality attributes (ISO/IEC 25010).** Theory: the SQuaRE product quality model names the characteristics a product is judged on (functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability) and their sub-characteristics (recoverability, operability, learnability, testability and so on). In our runs: for each characteristic, ask what the product does today and what a user would notice if it failed; every unaddressed characteristic is a candidate. Output: completeness capabilities that no user asks for by name. Tweaks: added in 2026-12-22 because the lens set was demand-only; the ISO text is licensed, so the archived source is the ISO 25000 portal's summary and the claim says so.
 
+```mermaid
+flowchart LR
+  C[Eight characteristics] --> Q[What the product does today]
+  Q --> A{Addressed}
+  A -->|No| X[Candidate]
+  A -->|Yes| E[Evidence recorded]
+```
+
 **Threat model (STRIDE and OWASP ASVS).** Theory: STRIDE enumerates six threat classes (spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege); ASVS is a catalogue of verifiable security requirements at three assurance levels. In our runs: each threat with no control is a candidate, and so is each ASVS requirement the product fails. Output: security and privacy capability, generated rather than only checked. Tweaks: added in 2026-12-22. A threat model states what an attacker would do, not how likely it is, so the prompt ranks by exposure of real data rather than by threat count.
+
+```mermaid
+flowchart LR
+  S[Endpoints, roles, records, logs] --> T[STRIDE threats]
+  T --> C{Control covers it}
+  C -->|No| X[Candidate]
+  A[ASVS requirements] --> F{Fails}
+  F -->|Yes| X
+```
 
 **Constraints and waste.** Theory: Goldratt's theory of constraints (throughput is set by the system constraint) and the Toyota Production System's account of waste and overburden (Ohno). In our runs: find the step where work queues, then walk the eight wastes (transport, inventory, motion, waiting, overproduction, overprocessing, defects, unused talent) over the same workflow; each instance is a step to remove. Output: throughput and cycle-time candidates. Tweaks: added in 2026-12-22, completing the cost side of the 10x question; the lens assumes a repeatable process with a measurable rate and yields nothing for a one-off task, which the prompt says.
 
+```mermaid
+flowchart LR
+  W[User workflow] --> B[Bottleneck]
+  B --> R[Capability that raises throughput]
+  W --> X[Eight wastes]
+  X --> S[Step removed]
+  S --> C[Candidate]
+```
+
 **Viable System Model.** Theory: Stafford Beer's model of organisational viability: operations, coordination, control, intelligence and policy, with algedonic alerts that carry local failure straight to policy. In our runs: diagnose the product or the organisation around it against the five, and each missing or starved subsystem is a candidate, including the unglamorous ones (audit, escalation, health). Output: completeness candidates for platforms, not features. Tweaks: added in 2026-12-22; the source is an encyclopaedia summary of Beer's books, labelled tertiary. Viability is not desirability, so a candidate still needs demand evidence.
+
+```mermaid
+flowchart LR
+  F[Five subsystems] --> M{Missing or starved}
+  M -->|Operations| C1[Candidate]
+  M -->|Coordination, control, intelligence, policy| C2[Candidate]
+  M -->|Algedonic channel| C3[Candidate]
+```
 
 **Morphological analysis.** Theory: Fritz Zwicky's method, with Ritchey's cross-consistency assessment: enumerate the parameters of a solution and their values, then prune pairs that cannot coexist. In our runs: agents enumerate the full field because it is cheap for them, prune incompatible pairs, then look for combinations no product uses. Output: combinations no human would have listed. Tweaks: the prompt requires the full enumeration rather than sampling, and pruning removes impossible combinations, not unattractive ones.
 
+```mermaid
+flowchart LR
+  P[Parameters and values] --> F[Full field]
+  F --> R[Remove impossible pairs]
+  R --> S[Scan combinations no product uses]
+  S --> C[Candidate]
+```
+
 **Axiomatic design and the design structure matrix.** Theory: Nam Suh's two axioms (independence: each requirement met by its own parameter; information: prefer the design with less information content) and Steward's DSM, which exposes dependency cycles and clusters. In our runs: list functional requirements and parameters, mark couplings, and read cycles as work that cannot proceed in parallel and clusters as candidate modules. Output: architecture candidates: a boundary to move, an interface to narrow, a service to split. Tweaks: added in 2026-12-22 as a lens for the architecture lane, with the cost of change already being paid as its evidence; it does not produce user-facing features.
+
+```mermaid
+flowchart LR
+  R[Functional requirements] --> P[Design parameters]
+  P --> M[Coupling matrix]
+  M --> C{Cycles or clusters}
+  C --> S[Split, narrow or move the boundary]
+  S --> X[Architecture candidate]
+```
 
 ### 8.4 Transactions: designing the rules
 
 **Mechanism design.** Theory: Hurwicz, Maskin and Myerson, and Roth's market design practice: the rules of a transaction are the design object, and a rule that makes truthful reporting the best strategy reaches outcomes no cleverer rule can improve on (the revelation principle). In our runs: find where interests conflict (seller wants volume, buyer wants fit; reviewer wants speed, reader wants accuracy), then design the rule that makes the useful behaviour the profitable one: an auction, a matching market, a reputation bond, payment on outcome, a published commitment. Output: pricing, matching and incentive capabilities. Tweaks: added in 2026-12-22; the theory assumes self-interested parties acting on information, so the prompt requires testing the rule on real behaviour.
 
+```mermaid
+sequenceDiagram
+  participant B as Buyer
+  participant P as Platform
+  participant S as Seller
+  B->>P: states the need
+  S->>P: states the offer
+  P->>B: rule
+  P->>S: rule
+  Note over B,S: misalignment found, rule redesigned so truthful reporting pays
+```
+
 ### 8.5 Behaviour and adoption
 
 **Adoption (Rogers and the behaviour model).** Theory: Rogers' five attributes (relative advantage, compatibility, complexity, trialability, observability) and Fogg's model (behaviour happens when motivation, ability and a prompt converge). In our runs: for each attribute, ask what the product must show for a user to perceive it; for each Fogg element, name a feature. Output: activation and retention capability, which Kano classifies but does not invent. Tweaks: added in 2026-12-22, with the Rogers source archived as a tertiary summary and Fogg's site as a vendor blog; both are descriptive models, so a candidate still needs a funnel observation as evidence.
 
+```mermaid
+flowchart LR
+  R[Rogers attributes] --> S[What the product must show]
+  F[Fogg: motivation, ability, prompt] --> E[Feature per element]
+  S --> C[Candidate]
+  E --> C
+```
+
 ### 8.6 Design reasoning: what must become known
 
 **C-K theory.** Theory: Hatchuel and Weil (2003); design is the joint expansion of a space of concepts (propositions with no logical status) and a space of knowledge. In our runs: take a kept candidate and add a property that is currently impossible, then ask what must become known for it to be decided; each unknown is a capability candidate, each known a constraint. Output: genuinely novel capabilities rather than refinements. Tweaks: added in 2026-12-22 and graded `asserted`, since the paper's cases are worked design examples, not a controlled test; it pairs with the must-be-true column.
+
+```mermaid
+flowchart LR
+  C[Concept] --> P[Add a property currently impossible]
+  P --> U{Undecidable}
+  U --> K[Knowledge to learn] --> X[Candidate]
+  U --> E[Knowledge that settles it] --> L[Constraint]
+```
 
 ---
 
