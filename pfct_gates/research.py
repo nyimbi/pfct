@@ -81,6 +81,18 @@ def _research_source(r, s, index_body, lanes):
 	_source_lanes(r, s, sid, lanes)
 	if s.get("kind") == "paper":
 		_source_paper(r, s, sid)
+	elif s.get("kind") == "benchmark":
+		_source_benchmark(r, s, sid)
+
+
+def _source_benchmark(r, s, sid):
+	sells = s.get("publisher_sells")
+	if not r.ok(isinstance(sells, bool), "research",
+			f"{sid}: benchmark needs publisher_sells: true when those who run it also compete on it"):
+		return
+	cred, ceiling = s.get("credibility"), 0.75 if sells else 0.85
+	if isinstance(cred, (int, float)):
+		r.ok(cred <= ceiling, "research", f"{sid}: credibility {cred} exceeds the benchmark ceiling {ceiling}")
 
 
 def _source_paper(r, s, sid):

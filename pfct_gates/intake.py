@@ -249,7 +249,7 @@ def _source_citation(r, cid, sid, src_index, kinds):
 	r.ok(kind in SOURCE_CEILINGS, "intake",
 		f"{sid}: kind {kind!r} is not a source class")
 	kinds.add(kind)
-	if kind in ("review", "vendor_blog", "review_platform", "paper"):
+	if kind in ("review", "vendor_blog", "review_platform", "paper", "benchmark"):
 		r.ok(isinstance(src_index[sid].get("publisher_sells"), bool), "intake",
 			f"{sid}: {kind} must record publisher_sells true or false")
 	cred = src_index[sid].get("credibility")
@@ -265,7 +265,7 @@ def _source_citation(r, cid, sid, src_index, kinds):
 
 def _independent_competitor_evidence(r, cands, src_index, kinds):
 	cand_hosts = {urlparse(str(c.get("url") or "")).netloc for c in cands}
-	ind_kinds = {"analyst", "review", "review_platform", "oss", "press", "regulator", "paper"}
+	ind_kinds = {"analyst", "review", "review_platform", "oss", "press", "regulator", "paper", "benchmark"}
 	independent = set()
 	for sid in {x for c in cands for x in (c.get("sources") or []) if isinstance(x, str)}:
 		src = src_index.get(sid) or {}

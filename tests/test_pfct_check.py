@@ -1577,7 +1577,9 @@ class PaperAndSotaGateTest(unittest.TestCase):
 	PAPER = {"id": "src-p", "kind": "paper", "tier": "T2", "url": "https://arxiv.org/abs/1", "fetched": "2026-12-22",
 		"archive": "docs/research/sources/p.md", "tested": "self_reported", "credibility": 0.55,
 		"tested_note": "The authors' own evaluation on their data.", "publisher_sells": False}
-	SOTA = {k: "not reported" for k in ("task", "metric", "compared_with", "measured_by", "as_of", "noise", "cost")}
+	SOTA = {k: "not reported" for k in ("task", "metric", "compared_with", "measured_by", "as_of", "noise", "cost",
+		"conditions", "licence", "recheck_by")}
+	BOARD = {**{k: v for k, v in PAPER.items() if k not in ("tested", "tested_note")}, "kind": "benchmark", "credibility": 0.85}
 
 	def failures(self, source=None, sota=None):
 		_wy(self.tmp, "docs/research/sources.yaml", {"schema_version": 1, "sources": [source] if source else []})
@@ -1601,6 +1603,15 @@ class PaperAndSotaGateTest(unittest.TestCase):
 	def test_grade_caps_credibility(self):
 		self.assertTrue(self.about("ceiling", source={**self.PAPER, "credibility": 0.7}))
 		self.assertEqual(self.about("ceiling", source={**self.PAPER, "credibility": 0.7, "tested": "shared_benchmark"}), [])
+
+	def test_benchmark_is_capped_lower_when_its_runners_compete(self):
+		self.assertEqual(self.about("ceiling", source=self.BOARD), [])
+		self.assertTrue(self.about("ceiling", source={**self.BOARD, "publisher_sells": True}))
+		self.assertEqual(self.about("ceiling", source={**self.BOARD, "publisher_sells": True, "credibility": 0.75}), [])
+
+	def test_benchmark_must_say_whether_its_runners_compete(self):
+		source = {k: v for k, v in self.BOARD.items() if k != "publisher_sells"}
+		self.assertTrue(self.about("src-p: benchmark needs publisher_sells", source=source))
 
 	def test_sota_claim_needs_every_field(self):
 		self.assertEqual(self.about("sota", source=self.PAPER, sota=self.SOTA), [])

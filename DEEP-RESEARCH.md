@@ -69,7 +69,7 @@ Every finding is archived (`RESEARCH.md` 4) and scored. The score is not a vibe;
 
 Retrieval discipline (reported, F-DEEPRES-Q3-01 to Q3-04; Q3-03/Q3-04 rest partly on 2026 single-study preprints): iterate: the next query is conditioned on prior findings, because one-shot retrieval caps recall whenever hop-2 entities appear only in hop-1 evidence (up to +21 retrieval / +15 QA points IRCoT across four datasets; Search-R1 reports relative gains over RAG baselines of 24% or 41% on Qwen2.5-7B, the paper giving both, and 20% on 3B). Treat reformulation as budgeted selection under a fixed rerank budget, not generation volume (drift grows with variants; nDCG-optimal is not answer-optimal). Try reranking search results before buying more reasoning tokens: a lead from one preprint that compared the two on one benchmark, not a settled rule. Coordinate parallel search against a missing-evidence partition, or parallel workers duplicate evidence and returns diminish.
 
-<!-- vocab: SOURCE_KINDS regulator analyst review review_platform vendor_blog press oss vendor comparison repo paper -->
+<!-- vocab: SOURCE_KINDS regulator analyst review review_platform vendor_blog press oss vendor comparison repo paper benchmark -->
 | Kind | Base | Adjustment |
 |---|---|---|
 | `regulator` | 0.90 | none |
@@ -82,6 +82,7 @@ Retrieval discipline (reported, F-DEEPRES-Q3-01 to Q3-04; Q3-03/Q3-04 rest partl
 | `vendor` | 0.50 | +0.10 if the claim is verifiable in the product, not the brochure |
 | `comparison` | 0.40 | -0.15 if the publisher sells into the list; a third-party comparison table, never a ranking source on its own |
 | `repo` | 0.30 | none; a repository README or issue thread, never used to rank a market |
+| `benchmark` | 0.85, or 0.75 | a live leaderboard or evaluation others submit to; `publisher_sells: true` (cap 0.75) when those running it also compete on it |
 | `paper` | by grade | the grade below sets the ceiling; `tested`, `tested_note` and `publisher_sells` are mandatory |
 
 <!-- vocab: EVIDENCE_GRADES reproduced shared_benchmark self_reported asserted -->
@@ -89,7 +90,9 @@ Retrieval discipline (reported, F-DEEPRES-Q3-01 to Q3-04; Q3-03/Q3-04 rest partl
 
 **Evidence must be able to settle the claim.** Which method performs best: independent head-to-head tests first, then authors' results. What holds in production: code, changelogs, engineering write-ups, post-mortems. What users need: their complaints and behaviour. What is required: standards and regulators.
 
-**A state-of-the-art claim is specific.** A finding that calls something best carries `sota:` with `task`, `metric`, `compared_with`, `measured_by`, `as_of`, `noise` and `cost`; write "not reported" where the source is silent. A claim that cannot fill them is written as promising.
+**For a fast-moving method, start at the live evidence.** Find the leaderboard or benchmark data and check its last change date before reading surveys, which can be months stale; fetch the raw data, since search may not surface the current leaders. Text written by a search tool is a lead, never a source. Read each benchmark's competing-interests statement. A claim newer than the last independent test is `untested`, not supported or contradicted. When the answer turns on something only the owner knows, give a decision table with the conditions that flip it, and say what to trial on their own data.
+
+**A state-of-the-art claim is specific.** A finding that calls something best carries `sota:` with `task`, `metric`, `compared_with`, `measured_by`, `as_of`, `noise`, `cost`, `conditions` (data size, hardware, split or load it holds under), `licence` and `recheck_by` (a date); write "not reported" where the source is silent. A claim that cannot fill them is written as promising.
 
 `review`, `review_platform` and `vendor_blog` sources record `publisher_sells` true or false.
 

@@ -8,7 +8,7 @@ A claim that a method is the best says how well that was tested, so a reader can
 
 ### Measured before
 
-`SOURCE_CEILINGS` has ten kinds, all built for market research. No kind fits a research paper: 145 arXiv sources in the kit registry are filed as `review` (ceiling 0.80), a kind whose adjustment is about sample size. A finding can call something best without naming a metric, a comparison or a date.
+Before this change `SOURCE_CEILINGS` had ten kinds, all built for market research. No kind fits a research paper: 145 arXiv sources in the kit registry are filed as `review` (ceiling 0.80), a kind whose adjustment is about sample size. A finding can call something best without naming a metric, a comparison or a date.
 
 ### Behaviour
 
@@ -21,7 +21,9 @@ A source of kind `paper` records `tested`, `tested_note` (who tested it and wher
 | `self_reported` | the authors' own evaluation | 0.55 |
 | `asserted` | no experiment supports it | 0.35 |
 
-A finding that claims a state of the art carries a `sota` mapping with `task`, `metric`, `compared_with`, `measured_by`, `as_of`, `noise` and `cost`. "not reported" is a valid value; a missing field is not. A claim that cannot fill them is written as promising.
+A finding that claims a state of the art carries a `sota` mapping with `task`, `metric`, `compared_with`, `measured_by`, `as_of`, `noise`, `cost`, `conditions`, `licence` and `recheck_by`.
+
+A source of kind `benchmark` (a live leaderboard) records `publisher_sells`, true when those running it also compete on it; the ceiling is then 0.75, otherwise 0.85. "not reported" is a valid value; a missing field is not. A claim that cannot fill them is written as promising.
 
 ### Acceptance
 
@@ -35,3 +37,4 @@ Regrading the 145 existing entries (grading needs each paper read). Detecting an
 
 1. A grade with no reason behind it would be a box ticked: added `tested_note`.
 2. Vendors publish preprints about their own products: `publisher_sells` is required, and a seller's paper does not count as independent evidence.
+3. A known-answer run (`docs/research/sota-backtest/`) had no kind for a live leaderboard and no field for licence or conditions: added `benchmark`, `conditions`, `licence`, `recheck_by`.
