@@ -42,7 +42,7 @@ Every task given to the agent, in the kit or in a prompt, carries four things:
 1. **The question**, in the domain's own terms, not the document's.
 2. **The proof**: the command, the query, or the source that settles it.
 3. **The consequence**: what changes downstream if the answer is one way or the other.
-4. **The reader**: who will act on this, and what they need in order to act.
+4. **The reader**: who will act on this, and what they need to act.
 
 A task without the proof is an invitation to guess. A task without the consequence is an invitation to pad. A task without the reader is an invitation to write for the gate.
 

@@ -62,7 +62,7 @@ A capability that is necessary, adjacent, or useful belongs in the model even wh
 
 ## Hygiene, management, and agentic access are always in scope
 
-Product and platform hygiene, and the management surfaces that operate it, are not domain optionalities and not deferrable. Every run models them explicitly, at platform level, against a world-class bar. Their absence is a defect in every domain at once.
+Product and platform hygiene, and the management surfaces that operate it, are not domain optionalities and not deferrable. Every run models them explicitly, at platform level, against a demanding bar. Their absence is a defect in every domain at once.
 
 The bar is not "present". It is match or beat the best selected competitor on the axis, with the comparison archived. A hygiene capability sitting at `partial` is a finding with the same weight as a domain-critical one, never a roadmap item for later.
 
