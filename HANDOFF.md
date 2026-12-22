@@ -19,9 +19,8 @@ Checks at head: ruff clean, 342 tests OK, `pfct-check --root . all` exit 0, docs
 
 Adds three optional pool columns (Must-be-true, First test, Risk). `innovation_pool` parses them when present and `_lane_innovation` raises one advisory per lane when kept rows lack them; nothing fails. Reviewed 2026-12-22: ruff clean, 346 tests OK, `all` exit 0, the backward-compat test covers both directions. Consequences:
 
-- All five kit lanes (20 to 24, 141 kept rows) now carry the advisory. `--strict` already failed on unrelated advisories (phases, finding/expect pipes, research SYNTHESIS theory sections), so this is not a new strict blocker, but it is new noise.
+- Backfilled 2026-12-22: all 141 kept rows in lanes 20 to 24 carry Must-be-true, First test and Risk (written from the item documents; the first tests are proposals, none was run), so the advisory no longer fires on the kit. Before that, all five lanes carried it. `--strict` already failed on unrelated advisories (phases, finding/expect pipes, research SYNTHESIS theory sections), so this is not a new strict blocker, but it is new noise.
 - Done 2026-12-22: both template copies and the exemplar carry the nine-column header, the exemplar's 22 kept rows have real Must-be-true, First test and Risk cells, and the tests that assumed a six-column row now select kept rows by cell. New lanes no longer start with the advisory.
-- Backfilling the three columns on 141 rows is real analysis work, not mechanical; the 123 item documents already hold much of it (decisions, tests, rollback), so mine them.
 
 ### Follow-ups worth doing
 
