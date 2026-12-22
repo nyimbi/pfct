@@ -26,6 +26,8 @@ Use these headings, in this order. Sections take as much room as the domain need
 
 - Explain before you use. A term, acronym or formula appears only after plain words have said what it means.
 - Write connected prose. Tables are for comparisons and numbers; a page of bullets explains nothing.
+- Every number gets a scale and a comparison: out of what, against what, measured on what, judged by whom. Name the system behind "the best". A figure the source does not explain is reported as unexplained.
+- Cover what the reader risks by acting: what they disclose by using the thing, and how it can be fed false input.
 - Every idea gets an example. "Alarm fatigue" is a phrase; an operator silencing the fortieth false alarm of the shift is something a reader understands.
 - Say how you know. Mark what is established, what is contested and what is your own inference.
 - Cite in place with an ordinary link in plain words, `[the 2024 audit](URL)`, using a URL recorded in `docs/research/sources.yaml`. Link only archived sources. No claim ids, source ids or protocol jargon in the text. <!-- docs-qa: ignore LINK001 (placeholder link syntax in a code span) -->
