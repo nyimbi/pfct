@@ -276,6 +276,8 @@ def _independent_competitor_evidence(r, cands, src_index, kinds):
 		if urlparse(str(src.get("url") or "")).netloc in cand_hosts:
 			continue
 		independent.add(sid)
+	r.ok(len(kinds) >= 3, "intake",
+		f"competitor evidence spans {len(kinds)} source classes {sorted(kinds)}; three required")
 	r.ok(bool(independent), "intake",
 		f"competitor evidence has no independent source: {sorted(kinds)} found, but every one "
 		"is vendor-authored, sells into the list, or shares a host with a candidate")

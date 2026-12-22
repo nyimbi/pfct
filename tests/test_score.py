@@ -14,6 +14,7 @@ import yaml
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from narrative_fixtures import write_domain
+from report_fixtures import SOURCES, write_report
 from pfct_gates import lanes as lanes_module
 from pfct_gates.core import Report
 from pfct_gates import score as score_module
@@ -49,6 +50,9 @@ class ScoreTest(unittest.TestCase):
 			self.addCleanup(setattr, lanes_module, name, getattr(lanes_module, name))
 			setattr(lanes_module, name, 1)
 		write_domain(self.root, "batches", rows=1, kept=1)
+		write_report(self.root, "docs/research")
+		with open(os.path.join(self.root, "docs", "research", "sources.yaml"), "w", encoding="utf-8") as fh:
+			yaml.safe_dump({"sources": SOURCES}, fh)
 		with open(os.path.join(self.root, ".gitignore"), "w", encoding="utf-8") as fh:
 			fh.write("built\n")
 		self.git("init", "-q")

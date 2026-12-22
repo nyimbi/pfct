@@ -7,6 +7,7 @@ import hashlib
 import os
 import re
 
+from pfct_gates.report import check_topic_reports
 from pfct_gates.core import load_map, substance, text
 from pfct_gates.phases import lane_files
 
@@ -33,6 +34,7 @@ SYNTHESIS_HEADINGS = (
 
 
 def check_research(r):
+	check_topic_reports(r)
 	spath = os.path.join(r.root, "docs", "research", "sources.yaml")
 	if not os.path.isfile(spath):
 		r.warn(False, "research", "no sources.yaml: nothing cited, nothing archived")

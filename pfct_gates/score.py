@@ -23,6 +23,7 @@ from pfct_gates.core import P, require_yaml, load_map, text
 from pfct_gates.document import _census_ids, check_document
 from pfct_gates.lanes import check_pool
 from pfct_gates.probe import check_probe
+from pfct_gates.report import check_report, registry
 
 JOB_FIELDS = ("id", "who", "job", "trigger", "done", "edge")
 JOB_KINDS = ("improve", "gap", "new")
@@ -221,6 +222,7 @@ def check_score(r):
 		return
 	target = load_map(r, path, "score")
 	check_document(r)  # does nothing unless the target is a document set
+	check_report(r, "docs/research", registry(r))
 	jobs = _jobs(r, target, results)
 	if not r.ok(bool(jobs), "score", "target.yaml lists no valid jobs"):
 		return
