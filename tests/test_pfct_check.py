@@ -1029,6 +1029,57 @@ class Phase3ReconcileTest(unittest.TestCase):
 
 
 
+class LedgerCheckCanaryTest(unittest.TestCase):
+	"""A check on a fixed finding must still report the defect when it comes back."""
+
+	def setUp(self):
+		self.tmp = tempfile.mkdtemp(prefix="pfct-canary-")
+		self.addCleanup(shutil.rmtree, self.tmp, True)
+		for d in ("bin", "pfct_gates"):
+			shutil.copytree(os.path.join(KIT, d), os.path.join(self.tmp, d),
+				ignore=shutil.ignore_patterns("__pycache__"))
+		shutil.copyfile(os.path.join(KIT, "README.md"), os.path.join(self.tmp, "README.md"))
+		with open(os.path.join(KIT, "docs", "pfct", "findings.yaml"), encoding="utf-8") as fh:
+			self.cmds = {f["id"]: f.get("verify_cmd") for f in yaml.safe_load(fh)["findings"]}
+
+	def defect_present(self, fid):
+		if KIT not in sys.path:
+			sys.path.insert(0, KIT)
+		from pfct_gates.verify import _run_verify_cmd  # noqa: PLC0415
+
+		proc = _run_verify_cmd(self.cmds[fid], cwd=self.tmp)
+		self.assertIsNotNone(proc, f"{fid}: verify_cmd is outside the recheck grammar")
+		self.assertIn(proc.returncode, (0, 1), f"{fid}: verify_cmd errored")
+		return proc.returncode == 0
+
+	def edit(self, rel, fn):
+		path = os.path.join(self.tmp, rel)
+		body = ""
+		if os.path.isfile(path):
+			with open(path, encoding="utf-8") as fh:
+				body = fh.read()
+		new = fn(body)
+		self.assertNotEqual(new, body)
+		with open(path, "w", encoding="utf-8") as fh:
+			fh.write(new)
+
+	def assert_canary(self, fid, rel, fn):
+		self.assertFalse(self.defect_present(fid), f"{fid}: reported on the current tree")
+		self.edit(rel, fn)
+		self.assertTrue(self.defect_present(fid), f"{fid}: check cannot fail")
+
+	def test_monolith_check_sees_an_oversized_gate_module(self):
+		self.assert_canary("F10-1", "pfct_gates/big.py", lambda _b: "x = 1\n" * 2001)
+
+	def test_shell_check_sees_a_shell_in_recheck(self):
+		self.assert_canary("F20-1", "pfct_gates/verify.py",
+			lambda b: b + "subprocess.run(cmd, shell=True)\n")
+
+	def test_exit_token_check_sees_the_gate_drop_the_token(self):
+		self.assert_canary("F20-2", "pfct_gates/execution.py",
+			lambda b: b.replace("r.ok(_exit_token_ok(", "r.ok(bool("))
+
+
 class DomainLaneDeepeningTest(unittest.TestCase):
 	def setUp(self):
 		self.tmp = tempfile.mkdtemp(prefix="pfct-deepen-")

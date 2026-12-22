@@ -10,8 +10,8 @@ findings:
     data_class: operational
     reversibility: recoverable_with_effort
     blast_radius: domain
-  verify_cmd: 'rg -U -q ''(.*\n){2001}'' bin/pfct_check.py && ! rg -qi ''monolith decision'' README.md'
-  expect: 2000 or fewer lines, or the recorded decision cites the current census
+  verify_cmd: 'rg -U -q -g ''*.py'' ''(.*\n){2001}'' bin pfct_gates'
+  expect: no gate module over 2000 lines
   last_verified: '2026-12-10T12:30:00Z'
   status: fixed
   history:
@@ -30,6 +30,10 @@ findings:
     status: fixed
     note: 'P-003: monolith decision recorded in README.md Decisions row 50 with 2026-12-10
       census (2,872 lines) and numeric revisit triggers'
+  - date: '2026-12-22T12:00:00Z'
+    status: fixed
+    note: 'verify_cmd repointed at the split engine (pfct_gates/);
+      it searched the bin/pfct_check.py shim and could not fail. Canary in tests/test_pfct_check.py (F-KIT-43)'
   required_fix: bin/pfct_check.py split into gate modules behind the same CLI, or
     a monolith decision recorded in README.md Decisions with the size census and a
     revisit trigger
@@ -339,7 +343,7 @@ findings:
     data_class: operational
     reversibility: recoverable_with_effort
     blast_radius: domain
-  verify_cmd: rg -n 'shell=True' bin/pfct_check.py
+  verify_cmd: rg -n -g '*.py' -g '!probe.py' 'shell=True' bin pfct_gates
   expect: no match
   last_verified: '2026-12-10T12:30:00Z'
   status: fixed
@@ -351,6 +355,10 @@ findings:
     status: fixed
     note: 'P-001: recheck executes parsed allowlist segments without a shell; shell=True
       gone from bin/pfct_check.py (rg exit 1)'
+  - date: '2026-12-22T12:00:00Z'
+    status: fixed
+    note: 'verify_cmd repointed at the split engine (pfct_gates/);
+      it searched the bin/pfct_check.py shim and could not fail. Canary in tests/test_pfct_check.py (F-KIT-43)'
   required_fix: bin/pfct_check.py recheck execution requires allowlist-shaped commands
     or explicit opt-in recorded in run header
   evidence_ids:
@@ -365,7 +373,7 @@ findings:
     data_class: operational
     reversibility: trivially_reversible
     blast_radius: feature
-  verify_cmd: '! rg -q ''_exit_token_ok'' bin/pfct_check.py'
+  verify_cmd: '! rg -q ''r\.ok\(_exit_token_ok\('' pfct_gates'
   expect: present
   last_verified: '2026-12-10T12:30:00Z'
   status: fixed
@@ -377,6 +385,10 @@ findings:
     status: fixed
     note: 'P-002: _exit_token_ok requires exit=N token in done exit_output; fixture
       and examples updated'
+  - date: '2026-12-22T12:00:00Z'
+    status: fixed
+    note: 'verify_cmd repointed at the split engine (pfct_gates/);
+      it searched the bin/pfct_check.py shim and could not fail. Canary in tests/test_pfct_check.py (F-KIT-43)'
   required_fix: bin/pfct_check.py parses an exit= token from done items' exit_output
   evidence_ids:
   - docs/pfct/20-gate-engine.md
