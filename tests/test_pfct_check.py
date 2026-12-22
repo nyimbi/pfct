@@ -17,6 +17,8 @@ from unittest import mock
 
 import yaml
 
+from narrative_fixtures import write_narratives
+
 KIT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHECKER = os.path.join(KIT, "bin", "pfct_check.py")
 
@@ -419,7 +421,7 @@ class TemplateInvariantTest(unittest.TestCase):
 		dst = os.path.join(dst_dir, "20-billing.md")
 		shutil.copyfile(src, dst)
 		with open(src, encoding="utf-8") as fh:
-			_write_narratives(tmp, "20-billing", fh.read())
+			write_narratives(tmp, "20-billing", fh.read())
 		_wt(tmp, "docs/pfct/diagrams/20-billing-architecture.svg", _svg_bytes("architecture"))
 		_wt(tmp, "docs/pfct/diagrams/20-billing-control-flow.svg", _svg_bytes("control-flow"))
 		report = checker.Report(tmp)
@@ -446,48 +448,6 @@ def _wy(root, relpath, data):
 	with open(path, "w", encoding="utf-8") as fh:
 		yaml.safe_dump(data, fh, sort_keys=False)
 	return path
-
-
-def _write_narratives(root, slug, body):
-	"""A valid narrative set for the lane body's candidate pool."""
-	if KIT not in sys.path:
-		sys.path.insert(0, KIT)
-	from pfct_gates.lanes import GENERATOR_LENSES, _lenses_in, innovation_pool  # noqa: PLC0415
-	from pfct_gates.narratives import LENS_DIAGRAMS, SECTIONS  # noqa: PLC0415
-
-	sec = body.split("### Innovation analysis", 1)[-1].split("\n### ", 1)[0].split("\n## ", 1)[0]
-	pool = innovation_pool(sec) or []
-	words = " ".join(["observed"] * 30)
-
-	def doc(key, outcomes, extra=""):
-		kinds, terms = LENS_DIAGRAMS[key]
-		out = [f"# Narrative: {key}", "", "**Provenance:** recorded", ""]
-		for name in SECTIONS:
-			out += [f"## {name}", ""]
-			if name == "Outcomes":
-				out += [outcomes, ""]
-			elif name == "Diagram":
-				out += ["```mermaid", kinds[0] + " LR", "  " + " ".join(terms), "```", ""]
-			else:
-				out += [words, ""]
-		return "\n".join(out) + extra
-
-	base = f"docs/pfct/innovation/{slug}"
-	for lid, _pat in GENERATOR_LENSES:
-		rows = [r for r in pool if lid in _lenses_in(r["lenses"])]
-		if rows:
-			table = "| Candidate | Verdict |\n|---|---|\n" + "".join(
-				f"| {r['candidate']} | {r['verdict']} |\n" for r in rows)
-		else:
-			table = "No candidate came from this lens because the lane has no case for it."
-		_wt(root, f"{base}/{lid}.md", doc(lid, table))
-	verdicts = [r["verdict"].lower() for r in pool]
-	rejected = sum(v.startswith(("rejected", "reject", "dropped", "cut")) for v in verdicts)
-	assumed = sum(v.startswith("assum") for v in verdicts)
-	counts = (f"**Pool:** {len(pool)} candidates, {len(pool) - rejected - assumed} kept, "
-		f"{rejected} rejected, {assumed} assumptions")
-	links = "\n\n" + "\n".join(f"- [{lid}]({lid}.md)" for lid, _pat in GENERATOR_LENSES) + "\n"
-	_wt(root, f"{base}/README.md", doc("README", counts, links))
 
 
 def _wt(root, relpath, body):
@@ -1094,7 +1054,7 @@ class DomainLaneDeepeningTest(unittest.TestCase):
 			fh.write(body)
 		_wt(self.tmp, "docs/pfct/diagrams/20-billing-architecture.svg", _svg_bytes("architecture"))
 		_wt(self.tmp, "docs/pfct/diagrams/20-billing-control-flow.svg", _svg_bytes("control-flow"))
-		_write_narratives(self.tmp, "20-billing", body)
+		write_narratives(self.tmp, "20-billing", body)
 		return path
 
 	def run_lane(self, body):
@@ -1304,7 +1264,7 @@ class DomainDocumentationTest(unittest.TestCase):
 			fh.write(body)
 		for kind in svgs:
 			_wt(self.tmp, f"docs/pfct/diagrams/20-billing-{kind}.svg", _svg_bytes(kind))
-		_write_narratives(self.tmp, "20-billing", body)
+		write_narratives(self.tmp, "20-billing", body)
 		return path
 
 	def run_lane(self, body, svgs=("architecture", "control-flow")):
@@ -1444,7 +1404,7 @@ class AiNativeTest(unittest.TestCase):
 		os.makedirs(os.path.join(self.tmp, "docs", "pfct", "diagrams"), exist_ok=True)
 		with open(os.path.join(KIT, "schemas", "lane-exemplar.example.md"), encoding="utf-8") as fh:
 			self.exemplar = fh.read()
-		_write_narratives(self.tmp, "20-billing", self.exemplar)
+		write_narratives(self.tmp, "20-billing", self.exemplar)
 		_wt(self.tmp, "docs/pfct/diagrams/20-billing-architecture.svg", _svg_bytes("architecture"))
 		_wt(self.tmp, "docs/pfct/diagrams/20-billing-control-flow.svg", _svg_bytes("control-flow"))
 
@@ -1488,7 +1448,7 @@ class UnitRegistryTest(unittest.TestCase):
 		os.makedirs(os.path.join(self.tmp, "docs", "pfct", "diagrams"), exist_ok=True)
 		with open(os.path.join(KIT, "schemas", "lane-exemplar.example.md"), encoding="utf-8") as fh:
 			self.exemplar = fh.read()
-		_write_narratives(self.tmp, "20-billing", self.exemplar)
+		write_narratives(self.tmp, "20-billing", self.exemplar)
 		_wt(self.tmp, "docs/pfct/diagrams/20-billing-architecture.svg", _svg_bytes("architecture"))
 		_wt(self.tmp, "docs/pfct/diagrams/20-billing-control-flow.svg", _svg_bytes("control-flow"))
 
@@ -1797,7 +1757,7 @@ class FileDispositionTraceTest(unittest.TestCase):
 		os.makedirs(os.path.join(self.tmp, "docs", "pfct", "diagrams"), exist_ok=True)
 		with open(os.path.join(KIT, "schemas", "lane-exemplar.example.md"), encoding="utf-8") as fh:
 			self.exemplar = fh.read()
-		_write_narratives(self.tmp, "20-billing", self.exemplar)
+		write_narratives(self.tmp, "20-billing", self.exemplar)
 		_wt(self.tmp, "docs/pfct/diagrams/20-billing-architecture.svg", _svg_bytes("architecture"))
 		_wt(self.tmp, "docs/pfct/diagrams/20-billing-control-flow.svg", _svg_bytes("control-flow"))
 

@@ -132,7 +132,7 @@ Every lens generates. None exists to shrink the pool.
 
 ## Recording the pool
 
-Each domain lane's Innovation analysis section holds the whole pool as one table, kept and rejected candidates alike:
+For each domain in `target.yaml`, `docs/pfct/innovation/<domain-id>/pool.md` holds the whole pool as one table, kept and rejected candidates alike. A run that writes domain lanes may also hold it in the lane's Innovation analysis section; `score` still needs `pool.md`.
 
 | Candidate | Pain | Lenses | Evidence | Kano | Verdict | Must-be-true | First test | Risk |
 |---|---|---|---|---|---|---|---|---|
@@ -144,11 +144,13 @@ how it would first be tested, and what could go wrong. They are recommended
 rather than required by the gate (an existing pool stays valid), but a kept
 candidate without them is thin and gets an advisory.
 
-The lane gate checks the facts: at least 40 rows and 20 kept, the pain id exists, each row names a lens, every lens produced a candidate or a stated reason, each kept row cites evidence and a Kano class, and each rejected row says why. Whether a candidate is any good is for the reviewer to judge.
+A pain id is a job or pain id (`J-01`, `P-02`). Evidence is a source id, a finding id, or a file path in backticks.
+
+`score` (and the lanes gate, for lane pools) checks the facts: at least 40 rows and 20 kept, the pain id exists, each row names a lens, every lens produced a candidate or a stated reason, each kept row cites evidence and a Kano class, and each rejected row says why. Whether a candidate is any good is for the reviewer to judge.
 
 ## The narrative
 
-The pool row says what was found. The narrative says how, so a reader can follow and challenge the work without the session that did it. For each domain lane write `docs/pfct/innovation/<lane-file-stem>/`: one `<lens-id>.md` per lens and a `README.md` for the steps across lenses (merge, evidence check, refill, selection). Copy `docs/pfct/_templates/innovation-narrative.md`.
+The pool row says what was found. The narrative says how, so a reader can follow and challenge the work without the session that did it. For each domain write `docs/pfct/innovation/<domain-id>/` (for a lane pool, `<lane-file-stem>/`): one `<lens-id>.md` per lens and a `README.md` for the steps across lenses (merge, evidence check, refill, selection). Copy `docs/pfct/_templates/innovation-narrative.md`.
 
 Write it while the analysis runs, and mark it `**Provenance:** recorded`. One written afterwards is marked `**Provenance:** reconstructed YYYY-MM-DD` and says what is not known. Never narrate work that did not happen: apply the framework now and report what it shows, including ideas the pool lacks.
 
@@ -186,7 +188,7 @@ Write it while the analysis runs, and mark it `**Provenance:** recorded`. One wr
 | working-backwards | press release to questions to work | flowchart, sequenceDiagram | release |
 | README | lenses to pool to verdicts | flowchart, sankey | kept, rejected |
 
-The lanes gate checks that the files, sections, provenance and diagram are there and that the outcomes agree with the pool. The reviewer judges whether the thinking is any good.
+`score` and the lanes gate check that the files, sections, provenance and diagram are there and that the outcomes agree with the pool. The reviewer judges whether the thinking is any good.
 
 ## What good looks like
 

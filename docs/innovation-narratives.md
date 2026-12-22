@@ -80,3 +80,34 @@ Rollback: revert the gate commit; the narratives are inert documents.
 
 - Round 1: the writers run the framework against the lane now instead of inventing a history, and report ideas the pool lacks in Discussion.
 - Round 2: diagram rendering is verified outside the gate (`mmdc` is not a kit dependency); the gate stays standard-library.
+
+## Addendum: `score` requires the narratives
+
+### Added requirement
+
+The requirement above was enforced only by the `lanes` gate. The current build loop ends at `score` and need not write lanes, so a run could skip the narratives and finish.
+
+- For every domain in `target.yaml`, `docs/pfct/innovation/<domain-id>/` holds `pool.md` (the candidate pool table, with any `No candidate from` lines), 19 lens narratives and a `README.md`.
+- `score` fails when the pool is missing, or when the pool or a narrative fails the checks the `lanes` gate applies, floors included (40 candidates, 20 kept).
+- A domain id must be a plain directory name. One that is not fails, and nothing is read for it.
+
+Non-goals: tying each `new` job to a pool row; judging insight; migrating lane pools, which keep their lane-named directories.
+
+Review log:
+
+- Round 1: a narrative check without the pool checks would pass a one-row pool, so `score` applies both.
+- Round 2: skipping the pool must fail, not skip the check; added the domain id rule, since the id becomes a path.
+
+### Steps
+
+1. Failing tests in `tests/test_score.py`; the fixture writer moves to `tests/narrative_fixtures.py`, shared with `tests/test_pfct_check.py` and `tests/simulate_run.sh`.
+2. `lanes.check_pool(r, name, sec, base)` takes the body of `_lane_innovation`; `check_narratives(r, base, attributed, pool)` takes the directory instead of a lane path.
+3. `score` calls `check_pool` once per domain.
+4. Update `prompts/innovation.md`, `prompts/research.md`, `prompt.md` and `README.md`.
+
+Plan review log:
+
+- Round 1: one checker for both gates, so their rules cannot drift.
+- Round 2: the simulated run must write real pools at the real floors, or it stops proving that a run can finish.
+
+Rollback: revert the commit.

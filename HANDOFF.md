@@ -11,6 +11,13 @@ lanes have all 100, marked reconstructed. Open from that work: F-KIT-44 and
 F-KIT-45 (F-KIT-43 is fixed) in `docs/findings.md`. Ideas the writers marked "Not in the pool" sit
 in the narratives' Discussion sections and have not been added to any pool.
 
+## Done: `score` requires the narratives
+
+Each `target.yaml` domain needs `docs/pfct/innovation/<domain-id>/` with
+`pool.md` (40 candidates, 20 kept) and the lens narratives (F-KIT-46).
+`lanes.check_pool` serves both gates. A repository already mid-run will fail
+`score` until it writes them.
+
 ## Done: innovation lenses and the innovation gate
 
 The owner's rulings, which still govern any follow-up: every lens generates ideas and none only cuts (Kano and working backwards generate too); floors, never caps, so at least 40 candidates and 20 kept per domain with no ceiling, and every candidate that passes the evidence check goes into the plan; the kit's own lanes get real pools, not a legacy exemption.

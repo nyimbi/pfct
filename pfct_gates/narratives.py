@@ -1,6 +1,6 @@
 """Innovation narratives: how each innovation step was carried out and what it produced.
 
-A lane with a candidate pool keeps docs/pfct/innovation/<lane-stem>/ holding one file per
+Each candidate pool has a directory, docs/pfct/innovation/<lane-stem or domain-id>/, holding one file per
 lens and a README.md across them (spec: docs/innovation-narratives.md). The gate checks
 facts: files, sections, provenance, a diagram of the framework's own form, and outcomes
 that agree with the pool. Whether the narrative is insightful is the reviewer's to judge.
@@ -109,10 +109,9 @@ def _outcome_rows(section: str) -> dict[str, str]:
 	return rows
 
 
-def check_narratives(r, lane_path: str, attributed: dict[str, list[dict]], pool: list[dict]) -> None:
-	"""Check the narrative set of one lane. `attributed` maps every lens id to its pool rows."""
-	stem = os.path.splitext(os.path.basename(lane_path))[0]
-	base = os.path.join(os.path.dirname(lane_path), "innovation", stem)
+def check_narratives(r, base: str, attributed: dict[str, list[dict]], pool: list[dict]) -> None:
+	"""Check the narrative set in `base`. `attributed` maps every lens id to its pool rows."""
+	stem = os.path.basename(base)
 	for lid, rows in attributed.items():
 		where = f"innovation/{stem}/{lid}.md"
 		sections = _check_file(r, os.path.join(base, f"{lid}.md"), where, lid)

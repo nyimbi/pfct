@@ -12,6 +12,8 @@ import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from narrative_fixtures import write_domain
+from pfct_gates import lanes as lanes_module
 from pfct_gates.core import Report
 from pfct_gates import score as score_module
 from pfct_gates.score import check_score
@@ -36,6 +38,10 @@ class ScoreTest(unittest.TestCase):
 		self.target_extra = {}
 		self.addCleanup(setattr, score_module, "MIN_NEW", score_module.MIN_NEW)
 		score_module.MIN_NEW = 1
+		for name in ("INNOVATION_MIN_POOL", "INNOVATION_MIN_KEPT"):
+			self.addCleanup(setattr, lanes_module, name, getattr(lanes_module, name))
+			setattr(lanes_module, name, 1)
+		write_domain(self.root, "batches", rows=1, kept=1)
 		with open(os.path.join(self.root, ".gitignore"), "w", encoding="utf-8") as fh:
 			fh.write("built\n")
 		self.git("init", "-q")
@@ -112,6 +118,26 @@ class ScoreTest(unittest.TestCase):
 		self.touch("built")
 		_, out = self.score()
 		self.assertIn("jobs working  1/1 (baseline 0/1)", out)
+
+	def innovation(self, name):
+		return os.path.join(self.root, "docs", "pfct", "innovation", "batches", name)
+
+	def test_each_domain_needs_a_candidate_pool(self):
+		os.remove(self.innovation("pool.md"))
+		self.assert_fails_with("innovation/batches/pool.md is missing")
+
+	def test_each_lens_needs_its_narrative(self):
+		os.remove(self.innovation("wardley.md"))
+		self.assert_fails_with("innovation/batches/wardley.md is missing")
+
+	def test_the_pool_meets_the_floors(self):
+		lanes_module.INNOVATION_MIN_POOL = 2
+		self.assert_fails_with("candidate pool has 1 candidates")
+
+	def test_a_domain_id_cannot_leave_the_innovation_directory(self):
+		self.job["domain"] = "../batches"
+		self.target_extra = {"domains": [{"id": "../batches", "name": "x"}]}
+		self.assert_fails_with("is not a plain directory name")
 
 	def test_job_needs_a_coverage_check(self):
 		self.job["checks"] = ["D-1"]
@@ -203,6 +229,10 @@ class ScoreTest(unittest.TestCase):
 		score_module.MIN_NEW = 2
 		self.assert_fails_with("domain batches has 1 new capabilities; this run must deliver at least 2")
 		score_module.MIN_NEW = 1
+		for name in ("INNOVATION_MIN_POOL", "INNOVATION_MIN_KEPT"):
+			self.addCleanup(setattr, lanes_module, name, getattr(lanes_module, name))
+			setattr(lanes_module, name, 1)
+		write_domain(self.root, "batches", rows=1, kept=1)
 		self.job["kind"] = "improve"
 		self.assert_fails_with("has 0 new capabilities")
 
@@ -327,6 +357,8 @@ class ScoreTest(unittest.TestCase):
 		for source in re.findall(r"source: (\S+)", open(os.path.join(kit, "schemas", "target.example.yaml"), encoding="utf-8").read()):
 			os.makedirs(os.path.join(self.root, os.path.dirname(source)), exist_ok=True)
 			self.touch(source)
+		for domain in ("disposition", "analytics"):
+			write_domain(self.root, domain, rows=1, kept=1)
 		report = Report(self.root)
 		with contextlib.redirect_stdout(io.StringIO()):
 			check_score(report)

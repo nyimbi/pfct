@@ -9,14 +9,18 @@ sold through a landing page also needs the reviewer to prefer our page.
 Before any of that counts, a separate reviewer must have judged the target
 itself sound: that its jobs, benchmarks and pain follow from the evidence,
 and that the plan to build it would work, safely, in a sensible order.
+Every domain also keeps its candidate pool and a narrative of how each
+innovation lens was applied: facts about the record, not a grade of it.
 """
 
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 
-from pfct_gates.core import P, require_yaml, load_map
+from pfct_gates.core import P, require_yaml, load_map, text
+from pfct_gates.lanes import check_pool
 from pfct_gates.probe import check_probe
 
 JOB_FIELDS = ("id", "who", "job", "trigger", "done", "edge")
@@ -54,6 +58,19 @@ def _jobs(r, target, results):
 		r.ok("coverage" in dimensions, "score", f"{jid} has no coverage check, so nothing shows a user can do it")
 		jobs.append(job)
 	return jobs
+
+
+def _innovation(r, domain):
+	"""The domain's candidate pool and the narratives of how each lens was applied."""
+	if not r.ok(bool(re.fullmatch(r"[A-Za-z0-9][\w.-]*", domain)), "score",
+			f"domain id {domain!r} is not a plain directory name, so it cannot hold its innovation narratives"):
+		return
+	base = P(r.root, "innovation", domain)
+	rel = f"innovation/{domain}/pool.md"
+	path = os.path.join(base, "pool.md")
+	if r.ok(os.path.isfile(path), "score", f"docs/pfct/{rel} is missing: no record of how new capabilities were found "
+			"(prompts/innovation.md)"):
+		check_pool(r, rel, text(path), base)
 
 
 def _judged(r, verdict, label):
@@ -156,6 +173,8 @@ def check_score(r):
 	domains = [d.get("id") for d in target.get("domains") or [] if isinstance(d, dict) and _filled(d, ("id", "name"))]
 	if not r.ok(bool(domains), "score", "target.yaml lists no domains (id and name): cut the product into domains, components or modules first"):
 		return
+	for domain in domains:
+		_innovation(r, domain)
 	for job in jobs:
 		r.ok(job.get("domain") in domains, "score", f"{job['id']} names no domain from target.yaml: {job.get('domain')!r}")
 	r.warn(len(domains) <= 10, "score",

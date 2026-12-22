@@ -16,6 +16,7 @@ invariants:
   - {id: S-001, dimension: correctness, severity: P0, statement: unknown batches are refused, run: "python3 -c 'import app'"}
 EOF
 printf 'product: p\nui: true\ndomains:\n  - {id: batches, name: batch disposition}\njobs:\n' > docs/pfct/target.yaml
+python3 $K/tests/narrative_fixtures.py . batches
 JOBS=""
 for i in $(seq -w 1 20); do
   echo "  - {id: J-$i, kind: new, domain: batches, sota: {method: m, source: docs/research/rival.md}, who: manager, job: job $i, trigger: t, done: d, edge: e, checks: [C-J01], benchmark: {product: Rival, does: d, source: docs/research/rival.md}}" >> docs/pfct/target.yaml

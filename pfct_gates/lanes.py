@@ -265,15 +265,20 @@ def kept_candidates(body):
 
 def _lane_innovation(r, body, path):
 	"""Check the candidate pool's facts: floors, lens coverage, pains, evidence, verdicts. Quality is the reviewer's."""
-	name = os.path.basename(path)
 	sec = ""
 	if "### Innovation analysis" in body:
 		sec = body.split("### Innovation analysis", 1)[-1].split("\n### ", 1)[0].split("\n## ", 1)[0]
+	stem = os.path.splitext(os.path.basename(path))[0]
+	check_pool(r, os.path.basename(path), sec, os.path.join(os.path.dirname(path), "innovation", stem))
+
+
+def check_pool(r, name, sec, base):
+	"""One candidate pool and its narratives in `base`: the lanes and score gates share this."""
 	users = P(r.root, "00-users.yaml")
 	known = set(re.findall(r"id:\s*([JP]-\d+)", text(users))) if os.path.isfile(users) else set()
 	pool = innovation_pool(sec) or []
 	if not r.ok(bool(pool), "lane/innovation",
-			f"{name}: Innovation analysis has no candidate pool table with columns {', '.join(POOL_COLUMNS)} "
+			f"{name}: no candidate pool table with columns {', '.join(POOL_COLUMNS)} "
 			"(prompts/innovation.md, Recording the pool)"):
 		return
 	lenses, kept = set(), 0
@@ -331,7 +336,7 @@ def _lane_innovation(r, body, path):
 	r.warn(any(re.match(r"(rejected|reject|dropped|cut)", row["verdict"].lower()) for row in pool), "lane/innovation",
 		f"{name}: candidate pool records no rejected candidate; show what the evidence check turned away")
 	attributed = {lid: [row for row in pool if lid in _lenses_in(row["lenses"])] for lid, _pat in GENERATOR_LENSES}
-	check_narratives(r, path, attributed, pool)
+	check_narratives(r, base, attributed, pool)
 
 
 def check_lanes(r):
