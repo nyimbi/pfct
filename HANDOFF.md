@@ -1,6 +1,6 @@
 # Handoff
 
-Status as of 2026-12-18, branch `main`, pushed, head see `git log`. Tree clean apart from untracked `.DS_Store` files.
+Status as of 2026-12-22, branch `main`, pushed, head `8010e82`. Tree clean apart from untracked `.DS_Store` and `uv.lock` (origin unknown, not mine; decide whether to commit or ignore it).
 
 ## Done: innovation lenses and the innovation gate
 
@@ -14,6 +14,14 @@ The owner's rulings, which still govern any follow-up: every lens generates idea
 | `dd23824` | `_lane_innovation` in `pfct_gates/lanes.py` replaces the keyword check (F-KIT-40); 40-row exemplar; seven regression tests, each seen to fail against the old gate |
 
 Checks at head: ruff clean, 342 tests OK, `pfct-check --root . all` exit 0, docs-qa 0 errors.
+
+### Commit 8010e82 (19 Dec, not from the innovation session): deepened candidate standard
+
+Adds three optional pool columns (Must-be-true, First test, Risk). `innovation_pool` parses them when present and `_lane_innovation` raises one advisory per lane when kept rows lack them; nothing fails. Reviewed 2026-12-22: ruff clean, 346 tests OK, `all` exit 0, the backward-compat test covers both directions. Consequences:
+
+- All five kit lanes (20 to 24, 141 kept rows) now carry the advisory. `--strict` already failed on unrelated advisories (phases, finding/expect pipes, research SYNTHESIS theory sections), so this is not a new strict blocker, but it is new noise.
+- `docs/pfct/_templates/lane.md`, its scaffold copy and `schemas/lane-exemplar.example.md` still show the six-column header, so new lanes start with the advisory. Update the two template copies (keep them identical) and the exemplar.
+- Backfilling the three columns on 141 rows is real analysis work, not mechanical; the 123 item documents already hold much of it (decisions, tests, rollback), so mine them.
 
 ### Follow-ups worth doing
 
