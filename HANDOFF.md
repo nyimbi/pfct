@@ -2,6 +2,15 @@
 
 Status as of 2026-12-22, branch `main`, pushed, head `8010e82`. Tree clean apart from untracked `.DS_Store` and `uv.lock` (origin unknown, not mine; decide whether to commit or ignore it).
 
+## Done: innovation narratives
+
+Every innovation step now needs a written narrative with a framework diagram
+(`docs/innovation-narratives.md`, `pfct_gates/narratives.py`). Domain lanes keep
+`docs/pfct/innovation/<lane>/`: one file per lens plus a README. The kit's five
+lanes have all 100, marked reconstructed. Open from that work: F-KIT-43 and
+F-KIT-44 in `docs/findings.md`. Ideas the writers marked "Not in the pool" sit
+in the narratives' Discussion sections and have not been added to any pool.
+
 ## Done: innovation lenses and the innovation gate
 
 The owner's rulings, which still govern any follow-up: every lens generates ideas and none only cuts (Kano and working backwards generate too); floors, never caps, so at least 40 candidates and 20 kept per domain with no ceiling, and every candidate that passes the evidence check goes into the plan; the kit's own lanes get real pools, not a legacy exemption.
