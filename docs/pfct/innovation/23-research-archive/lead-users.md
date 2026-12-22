@@ -14,7 +14,7 @@ I searched the lane and F-KIT-14 in docs/findings.md for evidence of hand-built 
 
 ## Analysis
 
-The pool credits this lens with one observation: maintainers hand-archived pages before F-KIT-14. F-KIT-14 as I read it says something narrower: the kit's own research was not archived at all per its protocol, sources were cited from snippets, and it lived only in chat history until 2026-12-10, after which `docs/research/sources/` gained raw files, extracts and hashes. So the workaround evidenced in the finding is citation by live link and memory, and the fix was manual archiving after the fact. Either way the need it shows is the same: a citation that survives the page changing or vanishing. Our own raw copy covers "what did we read", but a reader outside the repository may doubt a copy we hold ourselves. A third-party snapshot URL beside each raw source gives an independent witness without moving any bytes. None of the 482 rows carries one today. The count is one repository and one team, which is the weakest base of any lens here.
+The pool credits this lens with one observation: research kept only in chat before F-KIT-14. The finding says the kit's own research was not archived at all per its protocol, sources were cited from snippets, and it lived only in chat history until 2026-12-10, after which `docs/research/sources/` gained raw files, extracts and hashes. So the workaround evidenced in the finding is citation by live link and memory, and the fix was manual archiving after the fact. Either way the need it shows is the same: a citation that survives the page changing or vanishing. Our own raw copy covers "what did we read", but a reader outside the repository may doubt a copy we hold ourselves. A third-party snapshot URL beside each raw source gives an independent witness without moving any bytes. None of the 482 rows carries one today. The count is one repository and one team, which is the weakest base of any lens here.
 
 ## Options considered
 
@@ -22,7 +22,7 @@ Weighed: browser extension style capture tools (no evidence anyone here used one
 
 ## Considerations
 
-The pool row's phrase "hand-archived" goes further than the finding text supports, and I could not find another record of it. Snapshot services can refuse pages, and saved URLs for existing rows would have to be gathered later or left unknown.
+The pool row first said maintainers had hand-archived pages, which the finding text does not support; the row now cites research kept only in chat. Snapshot services can refuse pages, and saved URLs for existing rows would have to be gathered later or left unknown.
 
 ## Outcomes
 

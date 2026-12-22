@@ -16,7 +16,7 @@ I read the pool table in `docs/pfct/22-templates-schemas.md`, counted its rows, 
 
 Merge. Many rows carry two or more lenses. Exported shape constants joins TRIZ contradiction, trends and Wardley; the error hint joins TRIZ resources and jobs to be done; the upgrade report joins working backwards, lead users and task unification. Agreement between lenses raises my confidence that a gap is real, but the lenses were applied by one team to one tree, so it is not independent evidence.
 
-Evidence check. Kept rows cite a finding, a file or an archived source, which is what the gate tests. It cannot test that the citation supports the claim. Two points weakened on rereading: the schema smoke row describes work that `SchemaSmokeTest` partly does already, and the lead user wording about rows seen in runs has no file behind it that I opened.
+Evidence check. Kept rows cite a finding, a file or an archived source, which is what the gate tests. It cannot test that the citation supports the claim. Two points weakened on rereading: the schema smoke row describes work that `SchemaSmokeTest` partly does already, and the lead user wording claimed exemplar rows had been seen in runs with no file behind it; the pool row now says this is assumed.
 
 Refill and floors. The pool holds 46 rows against a floor of 40, and 29 kept against 20. No record shows whether any rows were added to reach a floor.
 
