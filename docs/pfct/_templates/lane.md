@@ -227,9 +227,9 @@ Run every lens in `prompts/innovation.md`, one researcher per lens, against this
 
 <One paragraph: the sharpest pain from 00-users.yaml, its TRIZ contradiction and resolution, and the Ideal Final Result.>
 
-| Candidate | Pain | Lenses | Evidence | Kano | Verdict |
-|---|---|---|---|---|---|
-| <What it is> | <P-n or J-n from 00-users.yaml> | <Every lens that produced it> | <src-, F- or finding ids; the workaround observed> | <must-be, performance or delighter> | <kept; rejected because ...; or assumption: how it will be tested> |
+| Candidate | Pain | Lenses | Evidence | Kano | Verdict | Must-be-true | First test | Risk |
+|---|---|---|---|---|---|---|---|---|
+| <What it is> | <P-n or J-n from 00-users.yaml> | <Every lens that produced it> | <src-, F- or finding ids; the workaround observed> | <must-be, performance or delighter> | <kept; rejected because ...; or assumption: how it will be tested> | <What must be true for it to work> | <The cheapest test that would show it working> | <What could make it fail or hurt> |
 
 ### AI-native analysis
 

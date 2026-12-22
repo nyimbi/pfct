@@ -1011,26 +1011,21 @@ class DomainLaneDeepeningTest(unittest.TestCase):
 		self.assertEqual(self.run_lane(self.exemplar).failures, [])
 
 	def test_deepening_columns_are_advised_not_required(self):
-		# A pool with the six required columns stays valid, with one advisory.
+		# The exemplar carries all nine columns: no advisory.
 		report = self.run_lane(self.exemplar)
 		self.assertEqual(report.failures, [])
-		self.assertTrue(any('deepened columns' in a for a in report.advisories),
-		                report.advisories)
-		# Fill the three columns on every row: no advisory.
+		self.assertFalse(any('deepened columns' in a for a in report.advisories), report.advisories)
+		# Drop the three deepened columns: still valid, with one advisory.
 		sec = self.exemplar.split("### Innovation analysis", 1)[1].split("\n### ", 1)[0]
 		out = []
 		for ln in sec.splitlines():
-			if ln.startswith("| Candidate | Pain |"):
-				out.append(ln.rstrip().rstrip("|").rstrip() + " | Must-be-true | First test | Risk |")
-			elif ln.startswith("| ") and "---" not in ln and not ln.startswith("| Candidate"):
-				out.append(ln.rstrip().rstrip("|").rstrip() + " | stated | cheap test | low |")
-			else:
-				out.append(ln)
-		body = self.exemplar.replace(sec, "\n".join(out))
-		report = self.run_lane(body)
+			if ln.startswith("|"):
+				cells = ln.strip().strip("|").split("|")
+				ln = "|" + "|".join(cells[:6]) + "|"
+			out.append(ln)
+		report = self.run_lane(self.exemplar.replace(sec, "\n".join(out)))
 		self.assertEqual(report.failures, [])
-		self.assertFalse(any('deepened columns' in a for a in report.advisories),
-		                 report.advisories)
+		self.assertTrue(any('deepened columns' in a for a in report.advisories), report.advisories)
 
 	def test_missing_uiux_section_fails(self):
 		body = self.exemplar.replace("## UI/UX analysis", "## Interface notes")
@@ -1058,8 +1053,8 @@ class DomainLaneDeepeningTest(unittest.TestCase):
 
 	def test_kept_below_floor_fails_and_rejection_does_not_lower_it(self):
 		body = self.exemplar
-		for row in [r for r in self.innovation_rows(self.exemplar) if r.endswith("| kept |")][:3]:
-			body = body.replace(row, row.replace("| kept |", "| rejected because it was turned away |"), 1)
+		for row in [r for r in self.innovation_rows(self.exemplar) if r.split("|")[6].strip() == "kept"][:3]:
+			body = body.replace(row, row.replace("| kept |", "| rejected because it was turned away |", 1), 1)
 		self.assertTrue(failures_about(self.run_lane(body), "at least 20 per domain"))
 
 	def test_silent_lens_fails_and_a_stated_reason_passes(self):
@@ -1073,7 +1068,7 @@ class DomainLaneDeepeningTest(unittest.TestCase):
 		self.assertFalse(failures_about(self.run_lane(body), "wardley"))
 
 	def test_kept_candidate_without_evidence_fails(self):
-		row = next(r for r in self.innovation_rows(self.exemplar) if r.endswith("| kept |"))
+		row = next(r for r in self.innovation_rows(self.exemplar) if r.split("|")[6].strip() == "kept")
 		cells = row.split("|")
 		cells[4] = " a hunch "
 		body = self.exemplar.replace(row, "|".join(cells), 1)
