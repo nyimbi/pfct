@@ -4,23 +4,27 @@
 
 Adapted from the PersonalOS advanced research protocol. A competitive landscape built from three search results and one vendor comparison is not research, it is a first impression with citations. This file defines the depth a PFCT run owes before it may rank a market or call a capability state of the art.
 
+Deep research ends in a report its owner can learn the domain from (`prompts/report.md`). The audit trail and the synthesis support that report; neither replaces it. The protocol serves any topic. Where a stage gives market examples (buyers, competitors, pricing), a technical or scientific topic substitutes its own actors, approaches and costs.
+
 ## Nine stages
 
 Each stage has an output that the next stage consumes. Skipping one is visible in the report.
 
 | # | Stage | Output | Failure it prevents |
 |---|---|---|---|
-| 1 | Interpret | the question, its assumptions, two or three framings, the one chosen and why | researching the wrong market |
+| 1 | Interpret | an orientation pass, then the question, its assumptions, two or three framings, the one chosen and why | researching the wrong question |
 | 2 | Decompose | a DAG of sub-questions, one per unknown | a single query standing in for a market |
 | 3 | Plan | source class per sub-question, Boolean queries, inclusion and exclusion criteria, written before searching | criteria invented after the results to justify them |
 | 4 | Execute | findings, each archived, each scored for credibility | links without excerpts, excerpts without provenance |
 | 5 | Ground | the standards and regulation that define the discipline | capability claims with no external reference |
 | 6 | Quantify | market size, pricing bands, adoption counts, with units and dates | adjectives where numbers belong |
-| 7 | Synthesize | patterns, contradictions, gaps, temporal and geographic variation | a list of vendors pretending to be an analysis |
-| 8 | Report | audit note (PRISMA flow, methodology, limitations, capability matrix) **and** the synthesis document (below) | a conclusion nobody can reproduce, or a bibliography nobody can use |
-| 9 | Interrogate | depth review: six axis scores, weakest claim, what would change it, repairs made | self-graded research nobody challenged |
+| 7 | Synthesize | patterns, contradictions, gaps, temporal and geographic variation, verification | a list of sources pretending to be an analysis |
+| 8 | Report | audit note, synthesis, and the domain report the owner reads (below) | a conclusion nobody can reproduce, or research its owner cannot understand |
+| 9 | Interrogate | depth review: six axis scores, weakest claim, what would change it, repairs made; a reader's verdict on the report | self-graded research nobody challenged |
 
 ## 1. Interpret
+
+Orient first. Before framing, read a few broad sources (a survey, a standard, a textbook chapter, a regulator's overview) to learn the field's own vocabulary, its main actors and the questions it argues about. A frame written without them asks the outsider's question. Record what changed between your first wording of the question and the chosen one.
 
 State the question in one sentence. List the assumptions it hides: whose market, which buyer, which deployment, which geography, which decade.
 
@@ -28,7 +32,7 @@ Write two or three framings and choose one. For a guard-management platform, "se
 
 ## 2. Decompose
 
-A market question decomposes into sub-questions that can each be answered or recorded as unanswered. A deep-research topic decomposes into at least eight such sub-questions (editorial protocol choice to prevent thin decompositions, not evidence-derived; the market-landscape table below is the genre minimum, deep-research topics go deeper). A deep-research topic decomposes into at least eight such sub-questions; fewer is a framing failure unless the note records why the question genuinely has fewer unknowns (split by facet, entity, source class, method, perspective, or time period rather than padding).
+A topic decomposes into sub-questions that can each be answered or recorded as unanswered. A deep-research topic decomposes into at least eight such sub-questions (an editorial choice against thin decompositions, not evidence-derived). Fewer is a framing failure unless the note records why the question genuinely has fewer unknowns (split by facet, entity, source class, method, perspective, or time period rather than padding). The table is the market-landscape version; other topics ask what the thing is, how it works, how it got here, who does it, what the best methods are, what they cost, where experts disagree and what is unknown.
 
 | Sub-question | What it settles |
 |---|---|
@@ -39,8 +43,7 @@ A market question decomposes into sub-questions that can each be answered or rec
 | Who is winning, and by what evidence? | scale and momentum |
 | What do buyers complain about? | the gap list |
 | What does regulation require? | table stakes |
-| What does it cost, and when is deep research worth it over plain search? | economics and the worth-it threshold |
-| What does it cost, and when is deep research worth it over plain search? | economics and the worth-it threshold |
+| What does it cost to do this job today, with or without software? | economics and the size of the opportunity |
 
 The capability matrix in stage 8 answers row three. A landscape with no matrix has not decomposed the question.
 
@@ -52,6 +55,7 @@ Write the plan first, because criteria chosen after the results are rationalisat
 - **Source classes** per sub-question. At minimum: one analyst or review platform, one vendor primary source per candidate, one regulatory or standards body, one press or OSS source. A class that yields nothing is recorded as a negative result.
 - **Boolean queries**, one line each, with the engine named.
 - **Delegation packets.** When sub-agents or parallel researchers are used, each packet carries objective, required output format, tool guidance, and explicit task boundaries (non-overlapping subtopics). Vague packets measurably duplicate work: two subagents given short instructions performed the exact same searches (Anthropic, F-DEEPRES-Q7-02); coordination failure modes are quantified in MAST on general multi-agent traces (F-DEEPRES-Q7-04; transfer to research delegation is inference, and duplication from vague partitioning is kept distinct from sequential step repetition). The coordinator re-checks overlap at synthesis.
+- **Stop rule.** A sub-question is finished when it is answered with corroboration, or when further searches return nothing new and the gap is written down with what would close it. A count of searches, turns or tokens is never the reason to stop.
 - **Inclusion criteria**: serves this buyer, this job, this deployment, still sold, public evidence exists.
 - **Exclusion criteria**: wrong segment, defunct, no public evidence, vendor-authored comparison used as the only source.
 
@@ -72,10 +76,12 @@ Retrieval discipline (reported, F-DEEPRES-Q3-01 to Q3-04; Q3-03/Q3-04 rest partl
 | `press` | 0.60 | -0.10 if the outlet is paid placement |
 | `oss` | 0.60 | +0.10 if commits are recent |
 | `vendor` | 0.50 | +0.10 if the claim is verifiable in the product, not the brochure |
-| `comparison` | 0.40 | none; a third-party comparison table, never a ranking source on its own |
-| `repo` | 0.30 | none; a repository README or issue thread, never a ranking source on its own |
-| `comparison` | 0.40 | -0.15 if the publisher sells into the list |
-| `repo` | 0.30 | never used to rank a market |
+| `comparison` | 0.40 | -0.15 if the publisher sells into the list; a third-party comparison table, never a ranking source on its own |
+| `repo` | 0.30 | none; a repository README or issue thread, never used to rank a market |
+
+`review`, `review_platform` and `vendor_blog` sources record `publisher_sells` true or false.
+
+**Archive what you read.** The archived bytes are the document the claim came from. An abstract page, a landing page or a search result is not the paper: a claim read in the full text is archived as the full text, and a claim taken from an abstract says so and is marked `reported`.
 
 Corroboration raises the ceiling: a claim confirmed by two independent kinds scores `max(kind scores) + 0.10`. A claim contradicted by an independent source is not resolved by averaging; it goes in the contradictions register.
 
@@ -87,7 +93,7 @@ Record the seminal or normative works, their boundary conditions, and what they 
 
 ## 6. Quantify
 
-Numbers with units and dates, or an explicit `unknown` with the reason.
+Numbers with units and dates, or an explicit `unknown` with the reason. A market topic quantifies at least these:
 
 | Quantity | Unit | Source | Date |
 |---|---|---|---|
@@ -103,7 +109,7 @@ Research cost is a quantity too: record tokens and estimated dollars per researc
 
 Five outputs, each required:
 
-1. **Patterns**: what the market converges on.
+1. **Patterns**: what the field converges on.
 2. **Contradictions**: vendor claims against independent evidence, with both sides cited.
 3. **Gaps**: capabilities the buyer needs and no selected competitor ships. This is the input to `CAPABILITY.md`.
 4. **Variation**: temporal (what changed in two years) and geographic (what differs by jurisdiction).
@@ -111,7 +117,9 @@ Five outputs, each required:
 
 ## 8. Report
 
-`docs/research/competitive-landscape/README.md`, with these sections in order:
+Three documents, each for a different reader. The audit note records that the work can be re-run. `SYNTHESIS.md` is the compact digest later lanes and agents consume. `REPORT.md` is what the owner reads to understand the domain (see *The domain report*).
+
+For a competitive landscape the audit note is `docs/research/competitive-landscape/README.md`, with these sections in order:
 
 | Section | Content |
 |---|---|
@@ -150,7 +158,7 @@ Floors are calibrated below the smallest legitimate completed topic in the kit c
 
 ## The synthesis document
 
-Deep research always produces two documents per topic folder. `README.md` is the audit trail: sources, searches, decisions, citation discharges, the record that the work can be re-run. `SYNTHESIS.md` beside it is the knowledge product: the integrated answer a reader (or a later lane, or an orchestrator with bounded context) consumes *without* reopening the sources. A research topic with an audit trail and no synthesis has been documented, not synthesised; the `research` gate fails it.
+Every topic folder carries `README.md`, the audit trail (sources, searches, decisions, citation discharges), and beside it `SYNTHESIS.md`, the integrated answer a later lane or an orchestrator with bounded context consumes *without* reopening the sources. A research topic with an audit trail and no synthesis has been documented, not synthesised; the `research` gate fails it.
 
 The synthesis is designed for maximum information per context token, in layers a reader can stop at:
 
@@ -160,8 +168,8 @@ The synthesis is designed for maximum information per context token, in layers a
 4. **Theoretical underpinnings**: the formal models that govern the topic, their core claims and boundary conditions, and their maturity (established, contested, emerging). Identification is not enough: the theory must be *explicated mathematically* wherever it admits formalisation, definitions, invariants stated as equations, bounds (complexity classes, probabilities, cost identities), and at least one worked numeric instance showing the theory biting on a real case. A theory that genuinely does not formalise is recorded as qualitative with the reason stated, never silently left in prose. Design sections downstream consume these statements as conformance targets: a lane can only claim conformance to a theory whose terms are written down.
 5. **SOTA synthesis**: frontier practice versus common practice versus vendor claims, in tables with quantified deltas where sources allow, each row traced to archived sources. Patterns across sources come before source-by-source summary.
 6. **Contested and open questions**: genuinely unsettled points with both sides, and the specific evidence that would settle each. Negative results belong here as knowledge, not as omissions.
-8. **Implications for design**: derived principles, per-module consequences, anti-patterns, and capability implications with taxonomy keys where the synthesis creates them. Every implication names the claim it derives from.
-9. **Gaps and next research**: unknowns, monitoring triggers (dates, events, measurements), and the re-review condition for this document.
+7. **Implications for design**: derived principles, per-module consequences, anti-patterns, and capability implications with taxonomy keys where the synthesis creates them. Every implication names the claim it derives from.
+8. **Gaps and next research**: unknowns, monitoring triggers (dates, events, measurements), and the re-review condition for this document.
 
 Design rules for the document itself:
 
@@ -169,10 +177,18 @@ Design rules for the document itself:
 - **Inline URLs alongside the archive:** in the synthesis, load-bearing claims carry inline markdown links to their source URLs (`[source-id](url)`) next to the claim, resolved from the `sources.yaml` registry. The archive remains authoritative (raw bytes, sha256, located extracts); inline links are a reading affordance layered on top, never a replacement, and a URL may only be inlined if its source id is in the registry. <!-- docs-qa: ignore LINK001 (placeholder link syntax in a code span) -->
 - **Tables over prose** for comparisons, timelines, and claim-evidence maps; prose for argument. One claim per row wherever a lane may later cite it.
 - **Negative knowledge is content**: dead ends, rejected framings, and null results are recorded with the same prominence as positive findings, because they prevent expensive re-derivation.
-- **Bounded**: written to be consumed in one sitting by an orchestrator deciding what to do next; depth lives behind pointers into the audit note and sources, not by inflating the synthesis.
+- **Bounded**: written to be consumed in one sitting by an orchestrator deciding what to do next; depth lives behind pointers into the audit note and sources. Explanation for a human who is new to the field belongs in the report, not here.
 - **Dated and owned**: the synthesis carries its research date range and the decisions it informs, so staleness is visible and re-review is schedulable.
 
 Stage 9 interrogates the synthesis as well as the audit note: a framing that was never challenged, a history with no dead ends, or theory cited as decoration fails completeness however tidy the audit trail is.
+
+## The domain report
+
+`REPORT.md` teaches the domain to a person who knows nothing about it. After reading it, they can explain how the domain works to someone else, follow a conversation between practitioners, judge a claim a vendor makes, and decide what to do, without opening a source. The full brief is `prompts/report.md`; its sections are In short; The domain and why it matters; Vocabulary; How it works; How it got here; Who is who; The state of the art; What the numbers say; Disputes and unknowns; What to do; Further reading.
+
+A topic researched on its own carries `docs/research/<topic>/REPORT.md`. A PFCT run researches one domain through several topics, so it writes a single `docs/research/REPORT.md` across all of them.
+
+It is judged by a reader who has nothing else: a fresh agent or person who records `REPORT-REVIEW.md` beside it with what they can now explain, what they still cannot, and a verdict tied to the report's sha256. Questions they cannot answer are repaired in the report, and it is reviewed again. The `report` checks (inside `research` and `score`) prove only that the report and review exist, that the sections carry text, that every web link is an archived source, and that the verdict is about the current bytes.
 
 ## 9. Interrogate
 
@@ -200,8 +216,6 @@ A review that finds nothing is not a clean review, it is an unfinished one. "Goo
 
 Judge-based scores are checker-relative: name the judge, its agreement evidence, and its known biases (position, self-preference) beside any score that rests on one (MT-Bench vs FACTS spread, F-DEEPRES-Q2-04).
 
-Judge-based scores are checker-relative: name the judge, its agreement evidence, and its known biases (position, self-preference) beside any score that rests on one (MT-Bench vs FACTS spread, F-DEEPRES-Q2-04).
-
 **A score of 1 or less is a work order, not a note.** Go and fix it: add the independent source, collect the missing corroboration, measure the thing you called a category, and rebuild the matrix. The `## Depth review` records the score before the repair and what changed after it. Writing "independence: 1" and continuing is the failure this stage exists to prevent. Every market has a claim held together by one source and a plausible story; naming it is the work.
 
 Where the harness allows a separate reviewer pass, run it and take its objections seriously. A second model reading your note is worth more than any check I can write.
@@ -219,4 +233,4 @@ A landscape is admissible when all of these hold:
 - PRISMA counts that add up, with exclusion reasons;
 - a contradictions section that is either evidenced or explicitly empty after named searches.
 
-`pfct_check.py intake` enforces these. A note that fails them is a first impression, and the run says so instead of ranking a market on it.
+`pfct_check.py intake` checks the source classes, the sources per competitor, `kind` and `credibility`, the matrix size, the PRISMA counts and that contradictions are discussed. Whether exclusion reasons and named searches are there is judged at stage 9. A note that fails them is a first impression, and the run says so instead of ranking a market on it.

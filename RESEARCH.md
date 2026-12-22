@@ -176,7 +176,8 @@ The `Stop` line is the part that keeps a review honest. It says what the citatio
 - every `used_in` lane resolves to a lane file;
 - `docs/research/findings.yaml` exists, statuses are in the closed set, every claim cites known sources, and a contradicted claim cites at least two;
 - every domain lane has a research note carrying the seven sections of section 2, each above its substance floor;
-- every research topic folder (`docs/research/*/README.md`) has a sibling `SYNTHESIS.md` carrying the eight synthesis sections of `DEEP-RESEARCH.md`, each above its substance floor.
+- every research topic folder (`docs/research/*/README.md`) has a sibling `SYNTHESIS.md` carrying the eight synthesis sections of `DEEP-RESEARCH.md`, each above its substance floor;
+- where there is no PFCT run, every topic also has a `REPORT.md` and a passing `REPORT-REVIEW.md` (`prompts/report.md`), unless listed in `docs/research/report-exempt.yaml`. A PFCT run owes one `docs/research/REPORT.md`, which `score` checks.
 
 The `secrets` gate scans everything the run authored (extracts, conversions, registries, lanes) but not the archived raw bytes under `sources/raw/`: those are fetched evidence held byte-identical by sha256, and a credential-shaped string inside vendor page script is the vendor's publication, not a secret this run wrote or can rotate. Redacting raw bytes would break the evidence chain the archive exists to provide.
 

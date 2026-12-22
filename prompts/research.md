@@ -63,4 +63,5 @@ Before you finish, take your three most important conclusions and look for the s
 
 - `docs/research/<topic>/README.md` for each question: the framing, the plan, what was found with its sources, what could not be established, and the challenge above.
 - `docs/research/SYNTHESIS.md`: what the five answers mean together for this product, in a page.
+- `docs/research/REPORT.md`: the detailed report the owner reads to understand the domain, with the reader's `REPORT-REVIEW.md` beside it (`$KIT/prompts/report.md`). `score` fails without them.
 - Then `docs/pfct/target.yaml`, where every job, benchmark and pain statement cites the research that supports it.
