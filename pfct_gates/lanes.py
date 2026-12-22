@@ -7,6 +7,7 @@ import os
 import re
 
 from pfct_gates.core import EM_DASH, FINDINGS_HEADER, P, TECHNIQUE_SECTIONS, WEAK, load_map, substance, text
+from pfct_gates.narratives import check_narratives
 from pfct_gates.phases import lane_files
 
 
@@ -112,7 +113,7 @@ def check_lane(r, n, path):  # noqa: C901, PLR0915
 	ui_sec = body.split("## UI/UX analysis", 1)[-1].split("\n## ", 1)[0] if "## UI/UX analysis" in body else ""
 	r.ok("```" in ui_sec or "\n| " in ui_sec or ui_sec.lstrip().startswith("|"), "lane/domain",
 		f"{name}: UI/UX analysis carries no table or command output; surface, state, WCAG, and i18n claims need a table")
-	_lane_innovation(r, body, name)
+	_lane_innovation(r, body, path)
 	theory_sec = body.split("## Theoretical underpinnings", 1)[-1].split("\n## ", 1)[0] if "## Theoretical underpinnings" in body else ""
 	r.ok("\n| " in theory_sec or theory_sec.lstrip().startswith("|"), "lane/domain",
 		f"{name}: Theoretical underpinnings carries no conformance table; theory, implemented behaviour, and conformance verdict belong in rows")
@@ -262,8 +263,9 @@ def kept_candidates(body):
 	return [row["candidate"] for row in innovation_pool(sec) or [] if KEPT.match(row["verdict"].lower())]
 
 
-def _lane_innovation(r, body, name):
+def _lane_innovation(r, body, path):
 	"""Check the candidate pool's facts: floors, lens coverage, pains, evidence, verdicts. Quality is the reviewer's."""
+	name = os.path.basename(path)
 	sec = ""
 	if "### Innovation analysis" in body:
 		sec = body.split("### Innovation analysis", 1)[-1].split("\n### ", 1)[0].split("\n## ", 1)[0]
@@ -328,6 +330,8 @@ def _lane_innovation(r, body, name):
 		"generates, or the lane writes '- No candidate from <lens>: <why>'")
 	r.warn(any(re.match(r"(rejected|reject|dropped|cut)", row["verdict"].lower()) for row in pool), "lane/innovation",
 		f"{name}: candidate pool records no rejected candidate; show what the evidence check turned away")
+	attributed = {lid: [row for row in pool if lid in _lenses_in(row["lenses"])] for lid, _pat in GENERATOR_LENSES}
+	check_narratives(r, path, attributed, pool)
 
 
 def check_lanes(r):

@@ -11,7 +11,7 @@ Use this for research question 5, what should exist that no product offers yet, 
 5. **Refill to the floor.** Generate more until the pool and the kept candidates meet the floors in "Floors, not caps"; classify each kept candidate with Kano.
 6. **Find the state of the art** for every survivor (`prompts/research.md`), and use the Ideal Final Result and the evolution trends to say where beyond it the capability should aim.
 
-Record the whole pool, with each candidate's lenses, in the domain's research note, including the rejected candidates and why they lost.
+Write each step's narrative ("The narrative" below) as you go. Record the whole pool, with each candidate's lenses, in the domain's research note, including the rejected candidates and why they lost.
 
 ## The lenses
 
@@ -145,6 +145,48 @@ rather than required by the gate (an existing pool stays valid), but a kept
 candidate without them is thin and gets an advisory.
 
 The lane gate checks the facts: at least 40 rows and 20 kept, the pain id exists, each row names a lens, every lens produced a candidate or a stated reason, each kept row cites evidence and a Kano class, and each rejected row says why. Whether a candidate is any good is for the reviewer to judge.
+
+## The narrative
+
+The pool row says what was found. The narrative says how, so a reader can follow and challenge the work without the session that did it. For each domain lane write `docs/pfct/innovation/<lane-file-stem>/`: one `<lens-id>.md` per lens and a `README.md` for the steps across lenses (merge, evidence check, refill, selection). Copy `docs/pfct/_templates/innovation-narrative.md`.
+
+Write it while the analysis runs, and mark it `**Provenance:** recorded`. One written afterwards is marked `**Provenance:** reconstructed YYYY-MM-DD` and says what is not known. Never narrate work that did not happen: apply the framework now and report what it shows, including ideas the pool lacks.
+
+| Section | What it holds |
+|---|---|
+| Method | The framework, its source, and how it is applied to this domain |
+| Process | The steps actually taken, with the inputs read |
+| Analysis | The framework worked through on this domain's facts |
+| Options considered | Every direction weighed, including the ones dropped |
+| Considerations | Constraints, evidence gaps, assumptions, trade-offs |
+| Outcomes | Lens file: a `Candidate` / `Verdict` table of exactly the pool rows naming this lens (names verbatim), or `No candidate` and why. README: `**Pool:** N candidates, K kept, R rejected, A assumptions` and a link to every lens file |
+| Discussion | What the lens showed that others did not, where it was weak, what to run next |
+| Diagram | One mermaid block in the framework's own form |
+
+| Lens | Diagram | Mermaid type | Must show |
+|---|---|---|---|
+| triz-contradiction | improving parameter, worsening parameter, principle | flowchart | improve, worsen |
+| triz-ifr | today, intermediate, ideal | flowchart | today, ideal |
+| triz-trends | stages of each trend, current and next | flowchart, timeline | next |
+| triz-resources | unused resources by kind | mindmap, flowchart | resource |
+| jtbd | job steps with satisfaction scores | journey, flowchart | job |
+| errc | ERRC grid | flowchart, quadrantChart | eliminate, reduce, raise, create |
+| wardley | value chain by evolution | quadrantChart | genesis, commodity |
+| sit | five templates applied | flowchart | subtraction |
+| analogy | source domain to this domain | flowchart | source |
+| technology-push | new capability to jobs it unlocks | flowchart | capability |
+| autopilot | levels of autonomy, current and target | flowchart, stateDiagram | human |
+| inversion | failure to cause to counter | flowchart | failure |
+| lead-users | workaround to product capability | flowchart | workaround |
+| non-consumption | barriers that keep people out | flowchart | barrier |
+| morphological | dimensions and chosen options | flowchart, mindmap | dimension |
+| business-model | value flow between parties | flowchart, sequenceDiagram | value |
+| 10x | target, constraint, route | flowchart | 10x |
+| kano | candidates by class | quadrantChart, flowchart, mindmap | must-be, performance, delighter |
+| working-backwards | press release to questions to work | flowchart, sequenceDiagram | release |
+| README | lenses to pool to verdicts | flowchart, sankey | kept, rejected |
+
+The lanes gate checks that the files, sections, provenance and diagram are there and that the outcomes agree with the pool. The reviewer judges whether the thinking is any good.
 
 ## What good looks like
 
