@@ -515,3 +515,5 @@ Manifest for `docs/research/sources.yaml`, per `RESEARCH.md` section 4. Every so
 | src-dr-storm-full | 514555406dce | 498668 | T1 | review | 0.75 | src-dr-storm-full.html | src-dr-storm-full.md | deep-research-sota report |
 | src-dr-verifastscore-full | e4f36dfcb036 | 315095 | T1 | review | 0.75 | src-dr-verifastscore-full.html | src-dr-verifastscore-full.md | deep-research-sota report |
 | src-dr-veriscore-full | 038b8ba0a796 | 564986 | T1 | review | 0.75 | src-dr-veriscore-full.html | src-dr-veriscore-full.md | deep-research-sota report |
+| src-dr-dpr-full | 008a9e2cb2af | 219206 | T1 | review | 0.75 | src-dr-dpr-full.html | src-dr-dpr-full.md | deep-research-sota report |
+| src-dr-webgpt-full | ce2b14b598b5 | 315724 | T1 | review | 0.75 | src-dr-webgpt-full.html | src-dr-webgpt-full.md | deep-research-sota report |

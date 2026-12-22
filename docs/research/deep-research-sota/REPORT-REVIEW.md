@@ -1,24 +1,33 @@
 # Reader review
 
-Report sha256: 1763285e14abb32b8c7945bf18a941e69c87a203d7717ba394f58c7e30ac6d9c
-Verdict: understandable
+Report sha256: 38ffbbbe46c6bffa79178c41a58bbe2d42ee197c29ca87cafbfbca57fb524ba3
 
 ## What I can now explain
 
-A deep research tool is a language model run in a loop. It splits a question into parts, searches, reads, notes what is still missing, searches again using what it just learned, and then writes a cited report. The loop matters because some searches cannot be written until an earlier one has turned up a name. The same loop can also compound an early mistake. Some products hand the work to parallel helpers, which reads more but costs far more tokens and wastes effort when the helpers get thin instructions.
+**The object.** A deep research agent is a language model in a loop: it issues searches, reads results, conditions the next query on them, decides when to stop and writes a cited report. ReAct adds free text ("thoughts") to the action space, so the policy is the model sampling the next action from the history of observations and actions.
 
-A footnote only shows that a source was pointed at. Whether the source supports the sentence, whether it is right, and whether the report found the facts that matter are three different questions. The tools tested in late 2025 wrote well and missed a lot (the best scored about 89 on presentation and 40 on expected facts). Citations were right roughly 78 to 90 percent of the time, as judged by another model. A model rereading its own draft with nothing new can make facts worse, so checking has to use the source text, another reviewer or a test.
+**The decision problem (the author's framing).** Choose a policy and stopping time to maximise expected report utility minus priced cumulative action cost. The one-step rule fails on multi-hop questions because a search can be worthless alone and valuable only through the search it enables.
 
-When practitioners talk, I can follow planner, orchestrator and subagents, context window, retrieval, reranking, multi-hop, grounding, citation precision and recall, rubric and LLM judge. I know a benchmark score means little without the test, the judge and the date, and that live web scores and fixed collection scores cannot be lined up.
+**Retrieval.** BM25 sums a saturating, length-normalised term frequency times a relevance weight that reduces to an IDF without judgements. ColBERT sums, over query tokens, the best dot product with any document token. Reciprocal rank fusion sums 1/(k + rank). DPR trains two encoders with a softmax contrastive loss. A reranker rescores the head of the list. RAG marginalises over top-k passages per output (sum of products) or per token (product of sums).
 
-To test a vendor, I would give each tool about five real questions whose answers I know, run each twice, and count wrong statements, missed facts and unsupported citations separately, then ask what was measured, on what, by whom and who judged. To decide, I would use these tools for gathering and first drafts, open the source for every claim my decision rests on, keep confidential material out until I have read the provider's terms, and be careful about connecting private files while the tool reads the open web.
+**Control and training.** IRCoT retrieves after each reasoning sentence, FLARE when a drafted token falls below a probability threshold, Adaptive-RAG by a routing classifier, Self-RAG through critique tokens. Search-R1 maximises exact-match reward minus a KL penalty and masks retrieved tokens out of the loss.
+
+**Scoring.** FActScore is atomic-fact precision. SAFE's F1@K combines precision with recall against a quota, and K times F1@K tends to 2S. ALCE uses entailment for citation recall and precision. RACE scores a report as its share of the sum of its own and a reference report's weighted judge scores. Bench II is the share of binary rubrics passed, and pooling its per-dimension rates by rubric count recovers the overall score closely.
+
+**Evidence and limits.** Attribution, truth and coverage differ. The best Bench II system passes about 40% of recall items. Comparisons lack intervals: for pass or fail items at n = 100 an unpaired difference has a 95% half width near 14 points. Judges show position and self-preference bias, and agreement with people is not the same as stability under order swap. Intrinsic self-correction hurt 2023 models on reasoning tasks.
 
 ## What I could not understand or answer
 
-1. What to do, judging a vendor's claim (minor). "More than one unsupported or wrong statement in ten checked is evidence against that claim" does not say it is weak evidence on a small sample: a tool that really is 90 percent accurate would show two or more errors in ten checks about one time in four. It also mixes wrong statements with unsupported citations. Fix: say how many statements to check before the rate means much, and which count applies to which claim.
-2. The state of the art, Finding things (minor). "Spend on reranking before letting the model think longer" gives the reranker's gain but no figure for what longer thinking achieved, and does not say what "think longer" is as a setting. Fix: add the comparison or drop the clause.
-3. How it works (minor). "The last check, from report back to search" does not match the diagram, where the check comes before the report. Fix: "from the claim check back to search".
-4. What to do, If you are building one (minor). "About five searches" is set against "ten rounds", and a round holds a set of searches, so the two units do not compare directly. Fix: say the prompt's soft target is well below the code's ceiling, in one unit.
-5. The state of the art, Checking what was written (minor). "In the open systems we read" never says which systems were read for code. Fix: name them once.
-6. How it works, Why the loop matters (minor, the report says the sources are summaries only). The Search-R1 gains of 41 and 20 percent have no named measure. Fix: none without the full paper.
-7. What to do (minor, the report says this was not collected or changes often). There is no subscription price range and nothing on how providers handle entered data. Fix: a later round could collect both.
+No blocking items. The arithmetic I rechecked (BrowseComp rates, Bench II pooling and rubric total, standard errors, the RACE inversions, 0.9^5, the rule of three) holds.
+
+### Minor
+
+1. "Rerank Before You Reason": ETC is defined, but no ETC value and no value of $\alpha$ or $\beta$ is shown, so "moderate reranking is often the cheaper route" rests on attribution alone. Only the two accuracies are visible.
+2. "What to do" still places "verify claims against passages with a component other than the writer" in a list ordered by "evidential support". The table now calls a separate verifier "my recommendation", and no experiment shown compares it with the writer checking against the same sources.
+3. RACE reference: "a high-quality report chosen for the task" does not say who or what wrote it, so the level that 0.5 represents is still unclear. The sentence also carries two parentheses back to back.
+4. Search-R1: the metric and the baselines behind "24%" and "41%" are not given.
+5. PPO and GRPO are expanded but how a policy-gradient method updates the policy is not explained.
+6. Not explained or only named: "Natural Questions", "gpt-oss-120b", "reasoning effort", "inverted index" (used inside another definition), "evidence graphs".
+7. Declared or source-limited gaps: the RACE score scale, the BrowseComp calibration statistic, the MAST denominator, the Argus comparator and metric, value of information and optimal stopping.
+
+Verdict: understandable

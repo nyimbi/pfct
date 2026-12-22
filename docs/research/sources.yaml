@@ -10902,3 +10902,37 @@ sources:
   bytes: 564986
   used_in: []
   claims: []
+- id: src-dr-dpr-full
+  stale: false
+  title: Dense Passage Retrieval for Open-Domain Question Answering
+  publisher: paper authors
+  url: https://arxiv.org/html/2004.04906
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-dpr-full.md
+  raw: docs/research/sources/raw/src-dr-dpr-full.html
+  markdown: docs/research/sources/md/src-dr-dpr-full.md
+  sha256: 008a9e2cb2af86a615c03c7c6a4205f9f66513baa597cb0a5b031ec0506fc96c
+  bytes: 219206
+  used_in: []
+  claims: []
+- id: src-dr-webgpt-full
+  stale: false
+  title: 'WebGPT: Browser-assisted question-answering with human feedback'
+  publisher: paper authors
+  url: https://arxiv.org/html/2112.09332
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-webgpt-full.md
+  raw: docs/research/sources/raw/src-dr-webgpt-full.html
+  markdown: docs/research/sources/md/src-dr-webgpt-full.md
+  sha256: ce2b14b598b5e97eb906c1b855666c246f035e2d42dd89f547b0e78caa711837
+  bytes: 315724
+  used_in: []
+  claims: []
