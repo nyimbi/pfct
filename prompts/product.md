@@ -47,9 +47,9 @@ For each underserved outcome, consider several ways to serve it, including chang
 - **Autopilot or copilot.** Whether the product does the job itself (autopilot) or helps a person do it (copilot), decided step by step from the intelligence and judgement in the job (`prompts/innovation.md`). For an autopilot, the specification includes how its work earns trust unseen: the evidence behind each result, a confidence the user can read, when and how it hands off to a person, and the audit record. For a copilot step, what decision data it records so that the step can become autopilot later.
 - **Technical view.** The interfaces and data it needs or changes; the non-functional requirements (speed, scale, availability, security, privacy, accessibility, offline behaviour); its dependencies on other features or services; how it ships safely (feature flag, migration, staged rollout); what is logged and measured so the team can see it working; and the main technical risk.
 
-## 4. Choose at least 20 new capabilities per domain
+## 4. Choose the new capabilities per domain
 
-For every domain, component and module, choose at least 20 new capabilities that no product offers yet, from the research pool of 40 or more. Each must be:
+For every domain, component and module, choose at least 5 new capabilities that no product offers yet in a normal run, 20 in a deep one (`$KIT/prompt.md`, Choose the mode), from the research pool. These are floors, never caps. Each must be:
 
 - **high value:** it serves an important, poorly served outcome, with evidence that real users would value it, and moves an input of the north star;
 - **new:** no benchmark offers it, checked against the competitors' documentation, not assumed;
@@ -57,7 +57,7 @@ For every domain, component and module, choose at least 20 new capabilities that
 - **state of the art:** built with the best method known today, named in `target.yaml` as `sota` with its archived source, not with the first method that works. Where the frontier is an AI technique, use the current best models and methods, and say why they beat the alternatives for this job;
 - **buildable in this run:** specified well enough to plan, with a check that would prove a user can do it.
 
-Twenty clever but unwanted features are worse than none, so if a domain cannot reach 20 with evidence behind each, say so in the catalog with what the research found, rather than padding. The foundation reviewer will reject padding.
+Clever but unwanted features are worse than none, so if a domain cannot reach its floor with evidence behind each, say so in the catalog with what the research found, rather than padding. The foundation reviewer will reject padding.
 
 ## 5. Prioritise and scope
 
@@ -92,13 +92,13 @@ Then every feature the product has or will have, one entry each, grouped by the 
 
 For each new capability, the entry is a full specification: the problem with its evidence, the user and the moment, the experience step by step including edge cases and failure states, acceptance criteria, the metric and target, non-goals, the technical design, and open questions.
 
-Then write `target.yaml`:
+Then write `target.yaml`, with its `mode`:
 
-- **Domains.** The product cut into the areas its users experience, usually 3 to 8, each large enough to carry 20 distinct new capabilities. These are product domains, not code directories: map the code domains from `$KIT/DISSECTION.md` into them, and merge any area too small to sustain 20 capabilities without padding into its neighbour. The foundation reviewer judges the cut.
-- **Jobs.** The jobs this run will deliver, as scoped in the catalog, each with its `kind` and `domain`, and the checks that will prove them. Every domain gets at least 20 brand-new, high-value capabilities that no product offers, that do not overlap one another, and that are built with the state-of-the-art method for each, named with its archived source; `score` counts them per domain, and the foundation reviewer rejects padding. The catalog holds everything users need; the target holds what this run commits to, and the run is not done until every job in it is better than its benchmark. Three kinds, and the target needs all three: jobs the product does today and must do better, jobs competitors do that this product lacks, and new capabilities that no product offers yet. The third kind is where the product becomes better than the state of the art rather than equal to it. Use `$KIT/USERS.md` for evidence about users.
+- **Domains.** The product cut into the areas its users experience, usually 3 to 8, each large enough to carry the mode's floor of distinct new capabilities. These are product domains, not code directories: map the code domains from `$KIT/DISSECTION.md` into them, and merge any area too small to sustain 20 capabilities without padding into its neighbour. The foundation reviewer judges the cut.
+- **Jobs.** The jobs this run will deliver, as scoped in the catalog, each with its `kind` and `domain`, and the checks that will prove them. Every domain gets at least 5 (deep: 20) brand-new, high-value capabilities that no product offers, that do not overlap one another, and that are built with the state-of-the-art method for each, named with its archived source; `score` counts them per domain, and the foundation reviewer rejects padding. The catalog holds everything users need; the target holds what this run commits to, and the run is not done until every job in it is better than its benchmark. Three kinds, and the target needs all three: jobs the product does today and must do better, jobs competitors do that this product lacks, and new capabilities that no product offers yet. The third kind is where the product becomes better than the state of the art rather than equal to it. Use `$KIT/USERS.md` for evidence about users.
 - **Benchmark.** For each job, the best existing product at it, what it does, and an archived source. For a new capability, the benchmark is how people cope today: the spreadsheet, the script, the manual process, with evidence of what it costs them.
 - **Edge.** For each job, what ours will do that the benchmark cannot.
 - **Pain.** The precise problem the product solves: who has it, the moment it bites, what it costs, and a sentence a user actually said, with an archived source.
 - **Architecture.** The target shape: the layers, the owner of each concept, and the rules the code must keep. Start from step 1's `architecture-inventory.yaml`: every component's keep/remove/merge/extract/replace disposition is either carried into the target shape or reversed here with evidence named. A removed component's jobs, if any survive, name their new owner; a kept dead component with no surviving job is a contradiction the foundation reviewer must name.
 
-`target.yaml` lists the domains (from `$KIT/DISSECTION.md`), and every domain has at least 20 jobs of kind `new`; `score` counts them. Keep the catalog current through the run: when a feature ships, record what shipped and what the check showed.
+`target.yaml` lists the domains (from `$KIT/DISSECTION.md`), and every domain has at least 5 jobs of kind `new` (deep: 20); `score` counts them. Keep the catalog current through the run: when a feature ships, record what shipped and what the check showed.

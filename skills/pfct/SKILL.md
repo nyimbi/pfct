@@ -13,6 +13,10 @@ The kit is the specification. This skill finds it and starts the run.
 - **KIT**: the directory holding `bin/pfct_check.py` and `prompt.md`. Try two levels above this skill's folder, then `~/src/pjs/tooling/pfct`. If neither has it, stop.
 - Read `$KIT/prompt.md` in full (it is the router/kernel) and follow it exactly. Load exactly one stage prompt from `$KIT/prompts/` at a time, when you reach that stage; do not preload later stages.
 
+## Mode
+
+Normal unless the request says deep. Deep means `mode: deep` in `docs/pfct/target.yaml`: 20 new capabilities per domain from all 19 innovation lenses, against 5 from six in normal. The owner chooses; see `$KIT/prompt.md`.
+
 ## The loop
 
 1. **Understand.** Deep research: users and their pain, the domain's standards, the best products, what this product does today, and what should exist that nobody offers.

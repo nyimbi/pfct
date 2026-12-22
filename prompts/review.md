@@ -84,6 +84,7 @@ Append one round to `docs/pfct/review.yaml` in the format of `schemas/review.exa
 - `jobs`: for each job, `use` (from the measured record of step 2, with the steps, decisions, errors, recoveries, failure points and time you recorded) and (for a screen) `look` (from the both-orders, rubric-scored protocol of step 3), each `ours`, `theirs` or `even`, and `why`. `even` is not a pass.
 - `landing`: `verdict` and `why`, when there is a landing page.
 - `architecture`: `sound` or `not yet`, and `why`.
+- `documents` (document targets only, instead of `use` and `look` per job): for each censused `DOC-` id, `verdict` `sound` or `not yet`, and `why`. `sound` means the named decision-maker could act on it as it stands.
 
 Also say in `why` where `docs/pfct/catalog.md` or `docs/pfct/changes.md` claims something the product does not do. Those documents are what people read, so they must be true.
 

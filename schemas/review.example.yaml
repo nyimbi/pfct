@@ -36,3 +36,5 @@ rounds:
         use: ours
         look: even
         why: against the spreadsheet workaround the cause appears within the hour instead of a week, and the staged change was named first; the cause panel buries the confidence figure below the fold, so a manager cannot tell a strong lead from a guess
+    # documents:  # document targets only, instead of jobs
+    #   DOC-PLAN-01: {verdict: sound, why: every market figure traces to an archived source}

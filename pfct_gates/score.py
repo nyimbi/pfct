@@ -20,15 +20,18 @@ import re
 import subprocess
 
 from pfct_gates.core import P, require_yaml, load_map, text
-from pfct_gates.document import check_document
+from pfct_gates.document import _census_ids, check_document
 from pfct_gates.lanes import check_pool
 from pfct_gates.probe import check_probe
 
 JOB_FIELDS = ("id", "who", "job", "trigger", "done", "edge")
 JOB_KINDS = ("improve", "gap", "new")
 # The owner's floor: in every domain, a run delivers at least this many high-value
-# capabilities no product offers yet. target.yaml may raise it with min_new; never lower it.
+# capabilities no product offers yet, fewer in a normal run than a deep one
+# (docs/modes.md). target.yaml may raise it with min_new; never lower it.
 MIN_NEW = 20
+NORMAL_MIN_NEW = 5
+MODES = ("normal", "deep")
 BENCHMARK_FIELDS = ("product", "does", "source")
 
 
@@ -61,7 +64,7 @@ def _jobs(r, target, results):
 	return jobs
 
 
-def _innovation(r, domain):
+def _innovation(r, domain, mode):
 	"""The domain's candidate pool and the narratives of how each lens was applied."""
 	if not r.ok(bool(re.fullmatch(r"[A-Za-z0-9][\w.-]*", domain)), "score",
 			f"domain id {domain!r} is not a plain directory name, so it cannot hold its innovation narratives"):
@@ -71,7 +74,7 @@ def _innovation(r, domain):
 	path = os.path.join(base, "pool.md")
 	if r.ok(os.path.isfile(path), "score", f"docs/pfct/{rel} is missing: no record of how new capabilities were found "
 			"(prompts/innovation.md)"):
-		check_pool(r, rel, text(path), base)
+		check_pool(r, rel, text(path), base, mode)
 
 
 def _judged(r, verdict, label):
@@ -94,22 +97,30 @@ def _git(root, *args):
 	return subprocess.run(["git", "-C", root, *args], check=False, capture_output=True, text=True)
 
 
+def _committed(root, rel):
+	"""Every committed version of a run file as (commit, data), since `reset` last archived it."""
+	yaml = require_yaml()
+	versions = []
+	for commit in _git(root, "log", "--reverse", "--format=%H", "--", rel).stdout.split():
+		shown = _git(root, "show", f"{commit}:{rel}")
+		if shown.returncode != 0:
+			# The file is gone here. Only `reset`, which archives it, starts the history again.
+			added = _git(root, "diff-tree", "--no-commit-id", "-r", "--no-renames", "--name-only",
+				"--diff-filter=A", commit, "--", "docs/pfct-runs").stdout.split()
+			if any(name.endswith("/" + os.path.basename(rel)) for name in added):
+				versions = []
+			continue
+		versions.append((commit[:12], yaml.safe_load(shown.stdout) or {}))
+	return versions
+
+
 def _rounds_only_appended(r, path):
 	"""Each review round must read today exactly as it was first committed, and none may be removed."""
 	yaml = require_yaml()
-	rel = os.path.relpath(path, r.root)
 	first = {}
-	for commit in _git(r.root, "log", "--reverse", "--format=%H", "--", rel).stdout.split():
-		shown = _git(r.root, "show", f"{commit}:{rel}")
-		if shown.returncode != 0:
-			# The file is gone here. Only `reset`, which archives it, starts the comparison again.
-			added = _git(r.root, "diff-tree", "--no-commit-id", "-r", "--no-renames", "--name-only",
-				"--diff-filter=A", commit, "--", "docs/pfct-runs").stdout.split()
-			if any(name.endswith("/review.yaml") for name in added):
-				first = {}
-			continue
-		for i, round_ in enumerate((yaml.safe_load(shown.stdout) or {}).get("rounds") or []):
-			first.setdefault(i, (commit[:12], round_))
+	for commit, data in _committed(r.root, os.path.relpath(path, r.root)):
+		for i, round_ in enumerate(data.get("rounds") or []):
+			first.setdefault(i, (commit, round_))
 	with open(path, encoding="utf-8") as fh:
 		now = (yaml.safe_load(fh) or {}).get("rounds") or []
 	for i, (commit, original) in sorted(first.items()):
@@ -117,7 +128,41 @@ def _rounds_only_appended(r, path):
 			f"review round {i + 1} differs from the reviewer's original in {commit}; restore it, since only the reviewer writes rounds")
 
 
-def _review(r, jobs, ui, landing):
+def _is_document(target):
+	return str(target.get("target_type") or "").strip().lower() == "document"
+
+
+def _mode(r, target, path):
+	"""The run's mode and whether it targets documents; a committed run may not quietly make either easier."""
+	mode = target.get("mode") or "normal"
+	r.ok(mode in MODES, "score", f"mode must be normal or deep, not {mode!r}")
+	document = _is_document(target)
+	history = _committed(r.root, os.path.relpath(path, r.root))
+	deep = next((c for c, was in history if was.get("mode") == "deep"), None)
+	r.ok(mode == "deep" or deep is None, "score",
+		f"target.yaml was committed as deep in {deep}; keep mode: deep, or `reset` the run")
+	product = next((c for c, was in history if not _is_document(was)), None)
+	r.ok(not document or product is None, "score",
+		f"target.yaml was committed as a product in {product}; it cannot become a document target without `reset`")
+	return ("deep" if mode == "deep" else "normal"), document
+
+
+def _documents(r, verdicts):
+	"""A document set is done when every record reads pass and the reviewer judges each document sound."""
+	aim = P(r.root, "aim.md")
+	census = _census_ids(text(aim)) if os.path.isfile(aim) else None
+	evals = P(r.root, "document-evaluations.yaml")
+	data = load_map(r, evals, "score") if os.path.isfile(evals) else None
+	records = {d.get("id"): d for d in (data or {}).get("documents") or [] if isinstance(d, dict)}
+	for did in census or []:
+		r.ok((records.get(did) or {}).get("verdict") == "pass", "score",
+			f"{did} does not read pass in document-evaluations.yaml")
+		verdict = (verdicts or {}).get(did)
+		if _judged(r, verdict, did):
+			r.ok(verdict.get("verdict") == "sound", "score", f"{did} is not yet judged sound: {verdict['why']}")
+
+
+def _review(r, jobs, ui, landing, document):
 	path = P(r.root, "review.yaml")
 	if not r.ok(os.path.isfile(path), "score", "docs/pfct/review.yaml is missing: no independent review yet"):
 		return
@@ -153,6 +198,9 @@ def _review(r, jobs, ui, landing):
 		page = last.get("landing")
 		if _judged(r, page, "landing page"):
 			r.ok(page.get("verdict") == "ours", "score", f"the landing page is not yet more persuasive than the benchmarks': {page['why']}")
+	if document:
+		_documents(r, last.get("documents"))
+		return
 	verdicts = last.get("jobs") or {}
 	for job in jobs:
 		jid, rival = job["id"], (job.get("benchmark") or {}).get("product", "the benchmark")
@@ -176,12 +224,14 @@ def check_score(r):
 	jobs = _jobs(r, target, results)
 	if not r.ok(bool(jobs), "score", "target.yaml lists no valid jobs"):
 		return
-	floor = max(MIN_NEW, int(target.get("min_new") or 0))
+	mode, document = _mode(r, target, path)
+	floor = 0 if document else max(MIN_NEW if mode == "deep" else NORMAL_MIN_NEW, int(target.get("min_new") or 0))
+	print(f"mode          {mode}{' (document)' if document else ''}")
 	domains = [d.get("id") for d in target.get("domains") or [] if isinstance(d, dict) and _filled(d, ("id", "name"))]
 	if not r.ok(bool(domains), "score", "target.yaml lists no domains (id and name): cut the product into domains, components or modules first"):
 		return
-	for domain in domains:
-		_innovation(r, domain)
+	for domain in [] if document else domains:
+		_innovation(r, domain, mode)
 	for job in jobs:
 		r.ok(job.get("domain") in domains, "score", f"{job['id']} names no domain from target.yaml: {job.get('domain')!r}")
 	r.warn(len(domains) <= 10, "score",
@@ -206,4 +256,4 @@ def check_score(r):
 	now = sum(working(j, "result") for j in jobs)
 	before = sum(working(j, "baseline") for j in jobs)
 	print(f"jobs working  {now}/{len(jobs)} (baseline {before}/{len(jobs)})")
-	_review(r, jobs, bool(target.get("ui")), bool(target.get("landing")))
+	_review(r, jobs, bool(target.get("ui")), bool(target.get("landing")), document)

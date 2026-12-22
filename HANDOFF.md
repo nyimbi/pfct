@@ -66,10 +66,13 @@ Adds three optional pool columns (Must-be-true, First test, Risk). `innovation_p
 
 F-KIT-47 to 49 in `docs/findings.md` are fixed. The briefs now call the kit by path, not by a `pfct-check` that may not be installed. Checked by running `handoff` and `score` on a throwaway repository; a full loop on a real product has not been run.
 
-Open for the owner:
+Both questions raised there (cost, and floors on document targets) are answered by the run modes below.
 
-1. Cost. 19 lenses per domain, at least 20 new capabilities per domain, and a final review of every job is several hundred agent tasks on a five-domain product.
-2. Document targets (`target_type: document`) still need 20 new capabilities per domain and `use` verdicts, which suits software better than a business plan.
+## Done: normal and deep modes
+
+Spec and plan in `docs/modes.md`. `target.yaml` `mode` is `normal` (default) or `deep`; document targets drop the new-capability floor and need `pass` records plus a `documents` verdict from the reviewer. `tests/test_score.py` covers the five acceptance items, and the history reset was checked against the real `reset` command.
+
+A run started before this change has no `mode`, so it is now judged as normal. Set `mode: deep` in its `target.yaml` to keep the old floors. The normal-mode lens set and floors are judgement, not measured.
 
 ## Working notes
 

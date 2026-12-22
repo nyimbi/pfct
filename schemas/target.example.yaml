@@ -2,7 +2,8 @@
 product: AVIS, automated visual inspection for manufacturing lines
 # target_type: document   # optional: set when the target is a document set (business plan, proposal, report);
 # genre: business-plan    # then prompts/document.md governs and the document gate enforces census + records
-min_new: 20  # optional: raise the per-domain floor of capabilities no product offers yet; it cannot go below 20
+mode: normal  # normal (default) or deep; the owner chooses (prompt.md, Choose the mode)
+min_new: 5  # optional: raise the per-domain floor of capabilities no product offers yet; it cannot go below the mode's (5, deep 20)
 
 domains:  # from $KIT/DISSECTION.md; every domain gets at least min_new new capabilities
   - {id: disposition, name: batch disposition and release}

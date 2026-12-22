@@ -125,8 +125,8 @@ Write the launch press release for the domain as it should be in a year: who it 
 
 Every lens generates. None exists to shrink the pool.
 
-- **The pool holds at least 40 candidates per domain, and at least 20 are kept** (`prompts/research.md`, question 5). These are floors with no ceiling: every candidate that passes the evidence check is kept and goes into the plan, however many there are.
-- **Every lens contributes.** Each lens produces at least one candidate, or the lane writes `- No candidate from <lens>: <why>`, naming what was searched.
+- **The pool holds at least 15 candidates per domain and 5 kept in a normal run, 40 and 20 in a deep one** (`prompts/research.md`, question 5). These are floors with no ceiling: every candidate that passes the evidence check is kept and goes into the plan, however many there are.
+- **Every lens in the mode contributes.** A normal run applies jtbd, lead-users, triz-contradiction, autopilot, inversion and kano, with two researchers per domain; a deep run applies all 19. Each lens applied produces at least one candidate, or the lane writes `- No candidate from <lens>: <why>`, naming what was searched.
 - **The evidence check turns candidates away; it does not reduce the total.** When a candidate fails it, record it as rejected with the reason, and generate more, starting with the lenses that have produced the most kept candidates, until the floor of kept candidates is met.
 - **Kano is also a classification.** Every kept candidate carries its Kano class.
 
@@ -146,11 +146,11 @@ candidate without them is thin and gets an advisory.
 
 A pain id is a pain or job id (`P-02`, `J-01`): number the pains `P-01` upward in the users research note, and jobs take their `J` ids in step 2. Evidence is a source id, a finding id, or a file path in backticks.
 
-`score` (and the lanes gate, for lane pools) checks the facts: at least 40 rows and 20 kept, each row names a pain or job id (a lane pool's must exist in `00-users.yaml`) and a lens, every lens produced a candidate or a stated reason, each kept row cites evidence and a Kano class, and each rejected row says why. Whether a candidate is any good is for the reviewer to judge.
+`score` (and the lanes gate, for lane pools) checks the facts: at least 15 rows and 5 kept (40 and 20 deep; lane pools always 40 and 20), each row names a pain or job id (a lane pool's must exist in `00-users.yaml`) and a lens, every lens in the mode produced a candidate or a stated reason, each kept row cites evidence and a Kano class, and each rejected row says why. Whether a candidate is any good is for the reviewer to judge.
 
 ## The narrative
 
-The pool row says what was found. The narrative says how, so a reader can follow and challenge the work without the session that did it. For each domain write `docs/pfct/innovation/<domain-id>/` (for a lane pool, `<lane-file-stem>/`): one `<lens-id>.md` per lens and a `README.md` for the steps across lenses (merge, evidence check, refill, selection). Copy `$KIT/docs/pfct/_templates/innovation-narrative.md`.
+The pool row says what was found. The narrative says how, so a reader can follow and challenge the work without the session that did it. For each domain write `docs/pfct/innovation/<domain-id>/` (for a lane pool, `<lane-file-stem>/`): in a deep run, one `<lens-id>.md` per lens; in both modes, a `README.md` for the steps across lenses (merge, evidence check, refill, selection). Copy `$KIT/docs/pfct/_templates/innovation-narrative.md`.
 
 Write it while the analysis runs, and mark it `**Provenance:** recorded`. One written afterwards is marked `**Provenance:** reconstructed YYYY-MM-DD` and says what is not known. Never narrate work that did not happen: apply the framework now and report what it shows, including ideas the pool lacks.
 
@@ -161,7 +161,7 @@ Write it while the analysis runs, and mark it `**Provenance:** recorded`. One wr
 | Analysis | The framework worked through on this domain's facts |
 | Options considered | Every direction weighed, including the ones dropped |
 | Considerations | Constraints, evidence gaps, assumptions, trade-offs |
-| Outcomes | Lens file: a `Candidate` / `Verdict` table of exactly the pool rows naming this lens (names verbatim), or `No candidate` and why. README: `**Pool:** N candidates, K kept, R rejected, A assumptions` and a link to every lens file |
+| Outcomes | Lens file: a `Candidate` / `Verdict` table of exactly the pool rows naming this lens (names verbatim), or `No candidate` and why. README: `**Pool:** N candidates, K kept, R rejected, A assumptions` and, in a deep run, a link to every lens file |
 | Discussion | What the lens showed that others did not, where it was weak, what to run next |
 | Diagram | One mermaid block in the framework's own form |
 

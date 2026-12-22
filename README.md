@@ -21,19 +21,32 @@ The work is a loop of six steps (`prompt.md`), on a `pfct/` branch:
 5. **Build.** One plan item at a time: tests first, verify, one commit per change.
 6. **Judge.** A fresh reviewer does each job in the running product and compares it blind, in both orders, with the benchmarks. Defects and missing jobs go back into the loop.
 
-The run is done when `score` exits 0: every domain's candidate pool and lens narratives on record, target and plan judged sound, every job working, every check passing, and a review of the latest code preferring this product to each benchmark while adding nothing new. If two build-and-judge rounds in a row make no progress, it stops and reports what is left and why.
+The run is done when `score` exits 0: every domain's candidate pool and narratives on record, target and plan judged sound, every job working, every check passing, and a review of the latest code preferring this product to each benchmark while adding nothing new. If two build-and-judge rounds in a row make no progress, it stops and reports what is left and why.
 
 Facts are executed; quality is judged. A check proves a job works. It cannot say the job is done well, so that verdict comes from a reviewer with a fresh context who gives reasons.
 
 The run also learns from you: it records what you change in its target, catalog and aim, and writes the lessons to `~/.config/pfct/judgement.md`, which later runs read before they aim.
 
+## Normal and deep
+
+A run is normal unless you ask for a deep one ("do a deep PFCT on this repo"). Both hold the same standard of proof; deep looks for far more that is new.
+
+| Per domain | Normal | Deep |
+|---|---|---|
+| New capabilities, at least | 5 | 20 |
+| Candidates / kept, at least | 15 / 5 | 40 / 20 |
+| Innovation lenses | 6 | all 19 |
+| Narratives | one | one per lens, plus a summary |
+
+`score` prints the mode. A run committed as deep cannot turn normal without `reset`.
+
 ## Innovation
 
-Step 1 generates new ideas through 19 lenses (`prompts/innovation.md`): TRIZ contradictions, Ideal Final Result, evolution trends and resources; outcome-driven jobs; Blue Ocean; Wardley mapping; Systematic Inventive Thinking; analogy; technology push; autopilot; inversion; lead users; non-consumption; morphological analysis; business model patterns; the 10x question; Kano; and working backwards. Each lens runs in its own context so that they do not converge on each other.
+Step 1 generates new ideas through up to 19 lenses (`prompts/innovation.md`): TRIZ contradictions, Ideal Final Result, evolution trends and resources; outcome-driven jobs; Blue Ocean; Wardley mapping; Systematic Inventive Thinking; analogy; technology push; autopilot; inversion; lead users; non-consumption; morphological analysis; business model patterns; the 10x question; Kano; and working backwards. Each lens runs in its own context so that they do not converge on each other.
 
-Every domain needs at least 40 candidates in its pool and at least 20 kept. These are floors, not caps. A candidate without evidence of pain is rejected with its reason, or kept as a named assumption with a way to test it.
+The pool and kept counts above are floors, not caps. A candidate without evidence of pain is rejected with its reason, or kept as a named assumption with a way to test it.
 
-Each lens's work is written up as a narrative: method, process, analysis, options, considerations, outcomes, discussion, and a diagram in that framework's own form. A README per domain covers the merge, evidence check, refill and selection. They live beside the pool in `docs/pfct/innovation/<domain-id>/` in the target repository (spec: `docs/innovation-narratives.md`). `score` fails unless every domain has its pool there, meeting both floors, with a narrative for every lens whose outcomes match the pool. It cannot judge the thinking; that is the reviewer's job.
+Each lens's work is written up as a narrative: method, process, analysis, options, considerations, outcomes, discussion, and a diagram in that framework's own form. A README per domain covers the merge, evidence check, refill and selection. They live beside the pool in `docs/pfct/innovation/<domain-id>/` in the target repository (spec: `docs/innovation-narratives.md`). `score` fails unless every domain has its pool there, meeting both floors, with the narratives its mode requires. It cannot judge the thinking; that is the reviewer's job.
 
 ## What it is for
 

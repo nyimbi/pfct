@@ -227,6 +227,10 @@ KANO_CLASSES = r"must-be|must be|basic|performance|delighter|excitement|attracti
 KEPT = re.compile(r"(kept|keep|adopt|build|chosen)")
 INNOVATION_MIN_POOL = 40
 INNOVATION_MIN_KEPT = 20
+# A normal run (target.yaml mode, docs/modes.md) looks for fewer ideas through fewer lenses.
+NORMAL_MIN_POOL = 15
+NORMAL_MIN_KEPT = 5
+NORMAL_LENSES = ("jtbd", "lead-users", "triz-contradiction", "autopilot", "inversion", "kano")
 
 
 def _lenses_in(cell):
@@ -272,8 +276,11 @@ def _lane_innovation(r, body, path):
 	check_pool(r, os.path.basename(path), sec, os.path.join(os.path.dirname(path), "innovation", stem))
 
 
-def check_pool(r, name, sec, base):
+def check_pool(r, name, sec, base, mode="deep"):
 	"""One candidate pool and its narratives in `base`: the lanes and score gates share this."""
+	deep = mode == "deep"
+	min_pool = INNOVATION_MIN_POOL if deep else NORMAL_MIN_POOL
+	min_kept = INNOVATION_MIN_KEPT if deep else NORMAL_MIN_KEPT
 	users = P(r.root, "00-users.yaml")
 	known = set(re.findall(r"id:\s*([JP]-\d+)", text(users))) if os.path.isfile(users) else set()
 	pool = innovation_pool(sec) or []
@@ -310,11 +317,11 @@ def check_pool(r, name, sec, base):
 		else:
 			r.ok(False, "lane/innovation",
 				f"{name}: candidate {label!r} verdict {row['verdict'][:30]!r} is not kept, rejected or assumption")
-	r.ok(len(pool) >= INNOVATION_MIN_POOL, "lane/innovation",
-		f"{name}: candidate pool has {len(pool)} candidates; at least {INNOVATION_MIN_POOL} before choosing "
+	r.ok(len(pool) >= min_pool, "lane/innovation",
+		f"{name}: candidate pool has {len(pool)} candidates; at least {min_pool} before choosing "
 		"(prompts/research.md, question 5)")
-	r.ok(kept >= INNOVATION_MIN_KEPT, "lane/innovation",
-		f"{name}: {kept} kept candidates; at least {INNOVATION_MIN_KEPT} per domain. A rejected candidate is "
+	r.ok(kept >= min_kept, "lane/innovation",
+		f"{name}: {kept} kept candidates; at least {min_kept} per domain. A rejected candidate is "
 		"replaced by generating more, not subtracted from the total")
 	thin = [row["candidate"][:40] for row in pool
 	        if KEPT.match(row["verdict"].lower())
@@ -324,7 +331,7 @@ def check_pool(r, name, sec, base):
 		"record what must be true, the first test and the risk for each (prompts/innovation.md)")
 	silent = []
 	for lid, pat in GENERATOR_LENSES:
-		if lid in lenses:
+		if lid in lenses or not (deep or lid in NORMAL_LENSES):
 			continue
 		why = [ln for ln in sec.splitlines()
 			if re.match(r"\s*- no candidate from ", ln, re.I) and re.search(pat, ln.lower()) and len(ln.split()) >= 10]
@@ -335,7 +342,8 @@ def check_pool(r, name, sec, base):
 		"generates, or the lane writes '- No candidate from <lens>: <why>'")
 	r.warn(any(re.match(r"(rejected|reject|dropped|cut)", row["verdict"].lower()) for row in pool), "lane/innovation",
 		f"{name}: candidate pool records no rejected candidate; show what the evidence check turned away")
-	attributed = {lid: [row for row in pool if lid in _lenses_in(row["lenses"])] for lid, _pat in GENERATOR_LENSES}
+	# No lens attribution means only the README.md narrative is checked.
+	attributed = {} if not deep else {lid: [row for row in pool if lid in _lenses_in(row["lenses"])] for lid, _pat in GENERATOR_LENSES}
 	check_narratives(r, base, attributed, pool)
 
 

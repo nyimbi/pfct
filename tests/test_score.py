@@ -3,6 +3,7 @@ import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -36,6 +37,12 @@ class ScoreTest(unittest.TestCase):
 		self.touch("app.py")
 		self.proven = True
 		self.target_extra = {}
+		self.mode = "deep"
+		self.addCleanup(setattr, score_module, "NORMAL_MIN_NEW", score_module.NORMAL_MIN_NEW)
+		score_module.NORMAL_MIN_NEW = 1
+		for name in ("NORMAL_MIN_POOL", "NORMAL_MIN_KEPT"):
+			self.addCleanup(setattr, lanes_module, name, getattr(lanes_module, name))
+			setattr(lanes_module, name, 1)
 		self.addCleanup(setattr, score_module, "MIN_NEW", score_module.MIN_NEW)
 		score_module.MIN_NEW = 1
 		for name in ("INNOVATION_MIN_POOL", "INNOVATION_MIN_KEPT"):
@@ -95,7 +102,8 @@ class ScoreTest(unittest.TestCase):
 				json.dump(ledger, fh)
 			self.proven = False
 		target = {"product": "p", "ui": ui, "landing": landing, "domains": [{"id": "batches", "name": "batch disposition"}], "jobs": [self.job]}
-		self.dump("target.yaml", {**target, **self.target_extra})
+		mode = {"mode": self.mode} if self.mode else {}
+		self.dump("target.yaml", {**target, **mode, **self.target_extra})
 		if self.review is not None:
 			self.dump("review.yaml", self.review)
 		report = Report(self.root)
@@ -142,6 +150,87 @@ class ScoreTest(unittest.TestCase):
 	def test_a_document_target_runs_the_document_gate(self):
 		self.dump("aim.md", "## Document census\n\nDOC-BP-1 plan.md\n")
 		self.assert_fails_with("[document")
+
+	def commit(self, message):
+		self.git("add", "-A")
+		self.git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", message)
+
+	def only_readme_narrative(self):
+		base = os.path.join(self.root, "docs", "pfct", "innovation", "batches")
+		for name in os.listdir(base):
+			if name not in ("README.md", "pool.md"):
+				os.remove(os.path.join(base, name))
+
+	def test_normal_is_the_default_and_needs_only_the_readme_narrative(self):
+		self.touch("built")
+		self.mode = None
+		self.only_readme_narrative()
+		report, out = self.score()
+		self.assertEqual(report.failures, [])
+		self.assertIn("mode          normal", out)
+		self.mode = "deep"
+		self.assert_fails_with("kano.md is missing")
+
+	def test_normal_floors_are_lower_than_deep(self):
+		self.touch("built")
+		score_module.NORMAL_MIN_NEW, score_module.MIN_NEW = 1, 2
+		self.mode = None
+		self.assertEqual(self.score()[0].failures, [])
+		self.mode = "deep"
+		self.assert_fails_with("must deliver at least 2")
+
+	def test_an_unknown_mode_fails(self):
+		self.touch("built")
+		self.mode = "thorough"
+		self.assert_fails_with("mode must be normal or deep")
+
+	def test_a_deep_run_cannot_become_normal_without_a_reset(self):
+		self.touch("built")
+		self.score()
+		self.commit("deep")
+		self.mode = "normal"
+		self.score()
+		self.commit("normal")
+		self.assert_fails_with("was committed as deep")
+		archive = os.path.join(self.root, "docs", "pfct-runs", "one")
+		os.makedirs(archive)
+		os.rename(os.path.join(self.root, "docs", "pfct", "target.yaml"), os.path.join(archive, "target.yaml"))
+		self.commit("reset")
+		report, _ = self.score()
+		self.assertFalse([f for f in report.failures if "committed as" in f], report.failures)
+
+	def document_target(self, record="pass", reviewed=True):
+		self.target_extra = {"target_type": "document"}
+		shutil.rmtree(os.path.join(self.root, "docs", "pfct", "innovation"), ignore_errors=True)
+		self.dump("aim.md", "")
+		with open(os.path.join(self.root, "docs", "pfct", "aim.md"), "w", encoding="utf-8") as fh:
+			fh.write("## Document census\n\n- DOC-PLAN-01 | plan.md | business-plan\n")
+		self.dump("document-evaluations.yaml", {"documents": [{"id": "DOC-PLAN-01", "verdict": record}]})
+		self.review["rounds"][-1]["jobs"] = {}
+		if reviewed:
+			self.review["rounds"][-1]["documents"] = {"DOC-PLAN-01": {"verdict": "sound", "why": "claims trace"}}
+
+	def document_failures(self, **kwargs):
+		self.document_target(**kwargs)
+		report, _ = self.score()
+		# The record's own completeness is the document gate's business (test_document.py).
+		return [f for f in report.failures if not f.startswith("[document")]
+
+	def test_a_document_target_needs_no_pool_or_job_verdicts(self):
+		self.touch("built")
+		self.assertEqual(self.document_failures(), [])
+
+	def test_a_document_target_needs_passing_records_and_a_reviewer(self):
+		self.touch("built")
+		self.assertTrue(any("DOC-PLAN-01 does not read pass" in f for f in self.document_failures(record="defect")))
+		del self.review["rounds"][-1]["documents"]
+		self.assertTrue(any("DOC-PLAN-01: no verdict" in f for f in self.document_failures(reviewed=False)))
+
+	def test_a_product_target_cannot_become_a_document_target(self):
+		self.touch("built")
+		self.score()
+		self.commit("product")
+		self.assertTrue(any("committed as a product" in f for f in self.document_failures()))
 
 	def test_job_needs_a_coverage_check(self):
 		self.job["checks"] = ["D-1"]

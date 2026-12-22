@@ -27,6 +27,20 @@ git -C "$REPO" branch --show-current | grep -q '^pfct/' || git -C "$REPO" switch
 
 **Starting again.** Only when the owner asks for a fresh run: `python3 "$KIT/bin/pfct_check.py" --root "$REPO" reset` shows what would happen, and `--yes` does it. It archives `docs/pfct/` to `docs/pfct-runs/<timestamp>/` in one commit and keeps product code and `docs/research/`. Never reset to get past a failing check or an unfavourable review.
 
+### Choose the mode
+
+The owner chooses it, not you. If the request asks for a deep PFCT (or says "deep"), put `mode: deep` in `target.yaml`; otherwise the run is `mode: normal`. Say which in your first message. Never switch a deep run to normal.
+
+| Per domain | Normal | Deep |
+|---|---|---|
+| New capabilities (at least; never a cap) | 5 | 20 |
+| Candidate pool / kept (at least) | 15 / 5 | 40 / 20 |
+| Lenses | jtbd, lead-users, triz-contradiction, autopilot, inversion, kano | all 19 |
+| Narratives | the domain's `README.md` | `README.md` and one per lens |
+| Lens researchers | 2 | one per lens |
+
+Everything else is the same in both: the research on users, pain and competitors, checks seen to fail, fresh reviewers, and the bar each job must clear. A document target (`target_type: document`) has no new-capability floor and no pool in either mode (`$KIT/prompts/document.md`).
+
 ### Set a goal first (where supported)
 
 If your harness supports persistent goals (`/goal`), set one before step 1, and close the goal only when `score` exits 0 or the stopping rule below applies:
@@ -37,7 +51,7 @@ If your harness supports persistent goals (`/goal`), set one before step 1, and 
 
 ### Working at scale
 
-A run builds a lot: every job in the target, including at least 20 new capabilities per domain. No single context can hold that, so act as the coordinator and delegate. The stage prompts carry the details; the rules that hold at every stage are:
+A run builds a lot: every job in the target, including at least 5 new capabilities per domain (20 in a deep run). No single context can hold that, so act as the coordinator and delegate. The stage prompts carry the details; the rules that hold at every stage are:
 
 - **Compiled adjudication modules, where adopted.** Repeated judgement surfaces (severity classification, per-pair review) may run under compiled prompts compiled per model family in `$KIT/dspy_spike/results/compiled_prompts.md`, recorded in the header as `prompts: severity=compiled(<family>), review=prose` (per module). Adoption requires held-out wins on cases the compiler never saw (dspy_spike/README.md); the prose floors/rubrics in AGENTS.md remain normative on conflict, and no adopted module exists for a family until its eval passes. Stage prompts themselves stay prose.
 - **One bounded job per worker.** Research: one researcher per question (at least eight sub-questions, `$KIT/prompts/research.md`). Build: one worker per plan item, or per small group touching the same code (`$KIT/prompts/build.md`). Judge: one fresh reviewer per gate (`$KIT/prompts/review.md`).
