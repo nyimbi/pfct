@@ -9,7 +9,7 @@
 
 A PFCT run answers two questions before it changes any code: what is true in this domain, and what should exist that does not. The first is research. The second is innovation. They use different methods because they answer different questions. Research converges on what the evidence supports. Innovation deliberately diverges, then lets the evidence decide what survives.
 
-The two are joined by a single rule: a generated idea is a candidate, not a feature. It becomes work only when a real pain, a source, and a test support it.
+One rule connects them: a generated idea is a candidate, not a feature. It becomes work only when a real pain, a source, and a test support it.
 
 ```mermaid
 flowchart LR
@@ -334,7 +334,7 @@ What you get, in order of reading:
 
 # Part IV: Limits
 
-The method has four honest weaknesses.
+The method has four weaknesses worth stating.
 
 **No measured comparison of lenses.** No archived source measures one ideation method against another by the value of the ideas it produces. The kit's rule that every lens contributes rests on the argument that separate lenses find different things, not on an experiment. Each lens in Part II is defended by its mechanism; none is defended by a yield measurement.
 
