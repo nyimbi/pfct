@@ -15,7 +15,7 @@ The kit is the specification. This skill finds it and starts the run.
 
 ## Mode
 
-Normal unless the request says deep. Deep means `mode: deep` in `docs/pfct/target.yaml`: 20 new capabilities per domain from all 19 innovation lenses, against 5 from six in normal. The owner chooses; see `$KIT/prompt.md`.
+Normal unless the request asks for a deep PFCT or a deep run ("deep research" alone does not count). Deep means `mode: deep` in `docs/pfct/target.yaml`: 20 new capabilities per domain from all 19 innovation lenses, against 5 from six in normal. The owner chooses; see `$KIT/prompt.md`.
 
 ## The loop
 

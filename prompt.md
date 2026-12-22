@@ -29,7 +29,7 @@ git -C "$REPO" branch --show-current | grep -q '^pfct/' || git -C "$REPO" switch
 
 ### Choose the mode
 
-The owner chooses it, not you. If the request asks for a deep PFCT (or says "deep"), put `mode: deep` in `target.yaml`; otherwise the run is `mode: normal`. Say which in your first message. Never switch a deep run to normal.
+The owner chooses it, not you. If the request asks for a deep PFCT or a deep run, put `mode: deep` in `target.yaml`; otherwise the run is `mode: normal`. The word "deep" about something else, such as deep research, does not count. Say which in your first message. Never switch a deep run to normal.
 
 | Per domain | Normal | Deep |
 |---|---|---|

@@ -23,7 +23,7 @@ A run costs what its owner asked for. Deep is the loop as it was: at least 20 ne
 | Narratives | `README.md` | `README.md` and one per lens |
 | Lens researchers | 2 | one per lens |
 
-The owner chooses. A request that says "deep" sets `mode: deep`; anything else is normal. `score` prints the mode. Once a committed `target.yaml` says deep, a later one that does not fails `score`, until `reset` archives the run.
+The owner chooses. A request for a deep PFCT or a deep run sets `mode: deep`; anything else, including a request for deep research, is normal. `score` prints the mode. Once a committed `target.yaml` says deep, a later one that does not fails `score`, until `reset` archives the run.
 
 A document target (`target_type: document`), in either mode:
 
