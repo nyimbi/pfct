@@ -307,7 +307,7 @@ The gates prove facts: files, counts, ids, hashes, agreement between tables. The
 
 Start with the PFCT prompt and say whether the run is deep. The run then, per domain: researches users, the domain, competitors and the product today; writes the synthesis and report; generates candidates through the lenses in the mode; checks the evidence, merges duplicates, classifies Kano and finds the state of the art for the survivors; writes the pool and the narratives; turns every kept candidate into a plan item; builds against the exit tests; and reviews with a separate reader.
 
-A normal run is a working week of agent time for a small product and produces a report, a pool per domain with five kept capabilities, and a plan. A deep run multiplies the research, the lenses and the narratives, and produces at least 20 new capabilities per domain. Neither number is a ceiling; they are floors, and the run keeps generating while candidates pass the evidence check.
+A normal run takes hours to days of agent time for a small product and produces a report, a pool per domain with five kept capabilities, and a plan. A deep run multiplies the research, the lenses and the narratives, and produces at least 20 new capabilities per domain. Neither number is a ceiling; they are floors, and the run keeps generating while candidates pass the evidence check.
 
 What you get, in order of reading:
 
