@@ -16,7 +16,7 @@ Read on 2026-12-22.
 
 ## Behaviour
 
-1. A third document, `REPORT.md`, is written for a person who knows nothing about the domain. The brief is `prompts/report.md`.
+1. A third document, `REPORT.md`, is written at post-doctoral level for review by a near expert, with core ideas stated mathematically where possible and every term of art explained once. The brief is `prompts/report.md`.
 2. Where it lives: `docs/research/<topic>/REPORT.md` for a standalone topic. A PFCT run has many topics and one domain, so it writes one `docs/research/REPORT.md`.
 3. A reader who has only the report judges it and records `REPORT-REVIEW.md` beside it: what they can now explain, what they still cannot, and a verdict, bound to the report by its sha256. An edit after the review voids it.
 4. Gates check facts only: the report and review exist, the sections are there and are not stubs, every web link is an archived source, the review's verdict is `understandable` and its hash matches. Whether the report teaches is the reader's judgement.
@@ -62,3 +62,7 @@ Round 2 changed:
 API: `check_report(r, rel_dir, sources)` validates one folder's report and review; `required_topic_reports(r)` lists the folders that must have one. Plan review 1 moved the topic check ahead of the early return `check_research` takes when `sources.yaml` is absent. Plan review 2 found that `tests/test_score.py` would fail without a report in its fixture.
 
 Rollback: revert the commits. No stored data changes.
+
+## Revision 2026-12-22: audience
+
+The owner replaced the newcomer audience with a near expert reviewing post-doc level work. Changes: the writing rules and the reader's role in `prompts/report.md`, the audience line in `DEEP-RESEARCH.md`, and a rewrite of the example report from the full text of its papers, since abstract pages carry no equations. The gates do not change: level and mathematics are the reader's judgement, and a gate that counted equations would reward decoration.

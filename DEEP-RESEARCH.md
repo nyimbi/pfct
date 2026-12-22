@@ -184,7 +184,7 @@ Stage 9 interrogates the synthesis as well as the audit note: a framing that was
 
 ## The domain report
 
-`REPORT.md` teaches the domain to a person who knows nothing about it. After reading it, they can explain how the domain works to someone else, follow a conversation between practitioners, judge a claim a vendor makes, and decide what to do, without opening a source. The full brief is `prompts/report.md`; its sections are In short; The domain and why it matters; Vocabulary; How it works; How it got here; Who is who; The state of the art; What the numbers say; Disputes and unknowns; What to do; Further reading.
+`REPORT.md` is written at post-doctoral level for review by a near expert: someone fluent in mathematics and papers who does not yet know this domain. It states core ideas formally where it can and explains every term of art at least once. After reading it, they can state those ideas precisely, argue with a practitioner, judge whether a claimed result follows from its evidence, and decide what to do, without opening a source. The full brief is `prompts/report.md`; its sections are In short; The domain and why it matters; Vocabulary; How it works; How it got here; Who is who; The state of the art; What the numbers say; Disputes and unknowns; What to do; Further reading.
 
 A topic researched on its own carries `docs/research/<topic>/REPORT.md`. A PFCT run researches one domain through several topics, so it writes a single `docs/research/REPORT.md` across all of them.
 
