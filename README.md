@@ -56,6 +56,7 @@ It is not for single bugfixes, lint passes, or quick opinions; those are cheaper
    That sentence is the whole interface. The skill routes the agent to `prompt.md`, the kit's thin router, which loads exactly one stage brief at a time and derives everything else. For a document-set target, declare `target_type: document` with its `genre` in `target.yaml` and say "Do a PFCT on this document set" the router then loads `prompts/document.md` and the run censuses documents instead of routes. The one-sentence version and the manual alternatives are in [Quickstart](#quickstart).
 3. **Read the results** in the target repository, under `docs/pfct/`. `catalog.md` and `aim.md` show the jobs, features and benchmarks the run chose; `changes.md` says what it will change and why. Source changes land on a `pfct/` branch.
 4. **Steer and re-run**: edit `target.yaml`, `catalog.md` or `aim.md` to redirect the run, and say why in the commit message. A new session resumes from the files and revises what exists. Check progress at any time with `pfct-check --root /path/to/target score`.
+5. **Start again** when you want a fresh run rather than a resumed one: `python3 bin/pfct_check.py --root /path/to/target reset` shows what would happen, and adding `--yes` does it. The old run is committed under `docs/pfct-runs/<timestamp>/`. Product code and the archived research in `docs/research/` stay (spec: `docs/reset.md`).
 
 ## Connecting your agent
 
@@ -251,6 +252,7 @@ To deploy as a skill instead of pasting the prompt, symlink `skills/pfct/` into 
 
 ```bash
 python3 bin/pfct_check.py score      # is the product done? jobs, checks and independent verdicts
+python3 bin/pfct_check.py reset      # archive the previous run so the next starts fresh (--yes to do it)
 python3 bin/pfct_check.py probe      # run the target's invariants and keep them from regressing
 python3 bin/pfct_check.py phases     # sections 4.7 to 11.10, in order
 python3 bin/pfct_check.py lanes      # 8.3 (10 to 19) and 9.6 (20 to 59)

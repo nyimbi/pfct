@@ -31,6 +31,7 @@ from pfct_gates.probe import check_probe
 from pfct_gates.quality import check_quality
 from pfct_gates.research import check_research
 from pfct_gates.score import check_score
+from pfct_gates.reset import cmd_reset
 from pfct_gates.reviews import check_reviews
 from pfct_gates.secrets import check_secrets
 from pfct_gates.verify import check_recheck, check_verify
@@ -55,7 +56,7 @@ GATES = (
 	("disclosures", check_disclosures),
 	("document", check_document),
 )
-COMMANDS = tuple(name for name, _ in GATES) + ("bootstrap", "fingerprint", "preflight", "probe", "score", "validate", "fix", "handoff", "all")
+COMMANDS = tuple(name for name, _ in GATES) + ("bootstrap", "fingerprint", "preflight", "probe", "score", "validate", "fix", "handoff", "reset", "all")
 
 VALIDATE_DEFAULTS = (
 	"docs/pfct/findings.yaml", "docs/pfct/invariants.yaml", "docs/pfct/target.yaml",
@@ -139,6 +140,27 @@ def _run_fix_handoff(root, command, fix_flag):
 			return 0
 	return None
 
+def _run_standalone(command, root, args):
+	"""Commands that run no gates: their exit code, else None."""
+	if command == "reset":
+		return cmd_reset(root, args.yes)
+	if args.force:
+		_force_reset(root)
+	if command == "bootstrap":
+		return cmd_bootstrap(root, args.force)
+	if command == "preflight":
+		return cmd_preflight(root)
+	if command == "fingerprint":
+		if not os.path.isdir(os.path.join(root, ".git")):
+			sys.exit("fingerprint: not a git working tree")
+		value, paths = dirty_fingerprint(root)
+		print(value)
+		for p in paths:
+			print(p, file=sys.stderr)
+		return 0
+	return None
+
+
 def _main(argv=None):
 	parser = argparse.ArgumentParser(description="Validate a PFCT artifact tree against the kit",
 		epilog=("intake and all seed a missing scaffold into --root before checking "
@@ -152,6 +174,8 @@ def _main(argv=None):
 		help="emit machine-readable gate results as JSON (harness interface; see main wrapper)")
 	parser.add_argument("--force", action="store_true",
 		help="remove _phases/*.done and write _resumable before checking (3.6)")
+	parser.add_argument("--yes", action="store_true",
+		help="reset: do it; without this, reset only says what it would do")
 	parser.add_argument("--fix", action="store_true",
 		help="repair malformed artifact shapes in place (backed up, logged) before checking; pfct-check fix does this standalone")
 	parser.add_argument("--frontier-only", action="store_true",
@@ -159,23 +183,9 @@ def _main(argv=None):
 	args = parser.parse_args(argv)
 
 	root = os.path.abspath(args.root)
-	if args.frontier_only:
-		os.environ["PFCT_FRONTIER_ONLY"] = "1"
-	if args.force:
-		_force_reset(root)
-	if args.command == "bootstrap":
-		return cmd_bootstrap(root, args.force)
-	if args.command == "preflight":
-		return cmd_preflight(root)
-	if args.command == "fingerprint":
-		if not os.path.isdir(os.path.join(root, ".git")):
-			sys.exit("fingerprint: not a git working tree")
-		value, paths = dirty_fingerprint(root)
-		print(value)
-		for p in paths:
-			print(p, file=sys.stderr)
-		return 0
-
+	code = _run_standalone(args.command, root, args)
+	if code is not None:
+		return code
 	prelude = _run_fix_handoff(root, args.command, args.fix)
 	if prelude is not None:
 		return prelude

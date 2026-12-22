@@ -83,7 +83,7 @@ def _judged(r, verdict, label):
 def _product_changed_since(root, commit):
 	"""True if anything outside docs/pfct differs from commit, None if commit is unknown."""
 	done = subprocess.run(
-		["git", "-C", root, "diff", "--quiet", commit, "--", ".", ":(exclude)docs/pfct"],
+		["git", "-C", root, "diff", "--quiet", commit, "--", ".", ":(exclude)docs/pfct", ":(exclude)docs/pfct-runs"],
 		check=False, capture_output=True,
 	)
 	return {0: False, 1: True}.get(done.returncode)
@@ -101,6 +101,11 @@ def _rounds_only_appended(r, path):
 	for commit in _git(r.root, "log", "--reverse", "--format=%H", "--", rel).stdout.split():
 		shown = _git(r.root, "show", f"{commit}:{rel}")
 		if shown.returncode != 0:
+			# The file is gone here. Only `reset`, which archives it, starts the comparison again.
+			added = _git(r.root, "diff-tree", "--no-commit-id", "-r", "--no-renames", "--name-only",
+				"--diff-filter=A", commit, "--", "docs/pfct-runs").stdout.split()
+			if any(name.endswith("/review.yaml") for name in added):
+				first = {}
 			continue
 		for i, round_ in enumerate((yaml.safe_load(shown.stdout) or {}).get("rounds") or []):
 			first.setdefault(i, (commit[:12], round_))

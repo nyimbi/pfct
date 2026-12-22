@@ -25,6 +25,8 @@ git -C "$REPO" branch --show-current | grep -q '^pfct/' || git -C "$REPO" switch
 
 **Resuming.** If `docs/pfct/` already exists, this is a resumed run. Read the state files that exist, run `score`, and load the prompt for the first step whose output is missing or no longer true. Never start the research or the plan again from scratch when they exist; revise them.
 
+**Starting again.** Only when the owner asks for a fresh run: `python3 "$KIT/bin/pfct_check.py" --root "$REPO" reset` shows what would happen, and `--yes` does it. It archives `docs/pfct/` to `docs/pfct-runs/<timestamp>/` in one commit and keeps product code and `docs/research/`. Never reset to get past a failing check or an unfavourable review.
+
 ### Set a goal first (where supported)
 
 If your harness supports persistent goals (`/goal`), set one before step 1, and close the goal only when `score` exits 0 or the stopping rule below applies:

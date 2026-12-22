@@ -11,6 +11,11 @@ lanes have all 100, marked reconstructed. Open from that work: F-KIT-44 and
 F-KIT-45 (F-KIT-43 is fixed) in `docs/findings.md`. Ideas the writers marked "Not in the pool" sit
 in the narratives' Discussion sections and have not been added to any pool.
 
+## Done: reset
+
+`pfct-check reset --yes` archives a target's run to `docs/pfct-runs/` so the
+next starts at step 1 (`docs/reset.md`).
+
 ## Done: `score` requires the narratives
 
 Each `target.yaml` domain needs `docs/pfct/innovation/<domain-id>/` with
