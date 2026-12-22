@@ -139,6 +139,10 @@ class ScoreTest(unittest.TestCase):
 		self.target_extra = {"domains": [{"id": "../batches", "name": "x"}]}
 		self.assert_fails_with("is not a plain directory name")
 
+	def test_a_document_target_runs_the_document_gate(self):
+		self.dump("aim.md", "## Document census\n\nDOC-BP-1 plan.md\n")
+		self.assert_fails_with("[document")
+
 	def test_job_needs_a_coverage_check(self):
 		self.job["checks"] = ["D-1"]
 		self.assert_fails_with("J-01 has no coverage check")

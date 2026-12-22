@@ -271,7 +271,7 @@ python3 bin/pfct_check.py markers     # every _phases/*.done and _complete carri
 python3 bin/pfct_check.py secrets     # credential-shaped strings in authored artifacts (archived raw bytes excluded by design)
 python3 bin/pfct_check.py disclosures # disclosure status vs findings ledger consistency
 python3 bin/pfct_check.py lengths     # every document above its non-whitespace floor
-python3 bin/pfct_check.py handoff    # render the implementation prompt from the plan
+python3 bin/pfct_check.py handoff    # write the prompt that resumes building from the plan
 python3 bin/pfct_check.py fix        # repair malformed artifact shapes, with a backup
 python3 bin/pfct_check.py all
 python3 bin/pfct_check.py --root /path/to/target all

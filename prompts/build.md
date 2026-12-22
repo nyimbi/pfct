@@ -2,9 +2,9 @@
 
 Use this in step 5, after the plan is judged sound. Work through the plan one milestone at a time, one bounded item at a time, until every milestone is done and every check passes. This brief is the worker/coordinator contract for building; the router (`$KIT/prompt.md`) governs paths, autonomy, and global prohibitions, and is not loaded into worker packets beyond the kernel in section 2 below.
 
-## Start from the handoff prompt
+## Start from the plan
 
-If `docs/plans/pfct/IMPLEMENTATION-PROMPT.md` exists, it is your brief: generated from the plan at planning completion (`pfct-check handoff`), it carries the branch, every item with its exit test, and the non-negotiable rules. Read it whole before anything else, then work from it; this brief governs how. If it is stale against `plan.yaml`, regenerate it (`pfct-check handoff --root .`) rather than editing it by hand, and note the regeneration in your first status update. If your run *is* the PFCT run's own execution phase, you generate it at plan completion (prompts/plan.md section 6) and hand it to your workers as their packet's objective.
+`docs/pfct/plan.md` is the assignment: its items, their order, and their status. Read it whole before anything else, with `target.yaml`, `aim.md`, `invariants.yaml` and `review.yaml` beside it. `docs/pfct/IMPLEMENTATION-PROMPT.md` only points a new session at these files; if it is missing, write it with `python3 "$KIT/bin/pfct_check.py" --root "$REPO" handoff`.
 
 ## Objective
 

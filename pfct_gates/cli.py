@@ -129,7 +129,11 @@ def _run_fix_handoff(root, command, fix_flag):
 	"""The fix/handoff prelude: returns an exit code to stop with, else None."""
 	if command == "handoff":
 		path, count = write_handoff(root)
-		print(f"handoff: wrote {os.path.relpath(path, root)} ({count} item(s))")
+		if path is None:
+			print("handoff: no plan to hand over (docs/pfct/plan.md)")
+			return 1
+		items = "" if count is None else f" ({count} item(s))"
+		print(f"handoff: wrote {os.path.relpath(path, root)}{items}")
 		return 0
 	if command == "fix" or fix_flag:
 		# Shape damage is repaired, never a stopping condition: fix what is

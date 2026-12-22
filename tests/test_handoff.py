@@ -61,5 +61,31 @@ class HandoffTest(unittest.TestCase):
 		self.assertTrue(any("stale against plan.yaml" in f for f in report2.failures), report2.failures)
 
 
+class LoopHandoffTest(unittest.TestCase):
+	"""The current loop: docs/pfct/plan.md, done when score exits 0."""
+
+	def setUp(self):
+		tmp = tempfile.TemporaryDirectory()
+		self.addCleanup(tmp.cleanup)
+		self.root = tmp.name
+		os.makedirs(os.path.join(self.root, "docs", "pfct"))
+		self.plan = os.path.join(self.root, "docs", "pfct", "plan.md")
+
+	def test_points_at_the_loop_plan_and_score(self):
+		with open(self.plan, "w", encoding="utf-8") as fh:
+			fh.write("# Plan\n")
+		self.assertEqual(_main(["handoff", "--root", self.root]), 0)
+		with open(os.path.join(self.root, "docs", "pfct", "IMPLEMENTATION-PROMPT.md"), encoding="utf-8") as fh:
+			text = fh.read()
+		self.assertIn("docs/pfct/plan.md", text)
+		self.assertIn("score", text)
+		self.assertNotIn("plan.yaml", text)
+		self.assertFalse(os.path.exists(os.path.join(self.root, HANDOFF_REL)))
+
+	def test_refuses_when_there_is_no_plan(self):
+		self.assertEqual(_main(["handoff", "--root", self.root]), 1)
+		self.assertFalse(os.path.exists(os.path.join(self.root, HANDOFF_REL)))
+
+
 if __name__ == "__main__":
 	unittest.main()

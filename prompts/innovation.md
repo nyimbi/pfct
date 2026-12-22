@@ -11,7 +11,7 @@ Use this for research question 5, what should exist that no product offers yet, 
 5. **Refill to the floor.** Generate more until the pool and the kept candidates meet the floors in "Floors, not caps"; classify each kept candidate with Kano.
 6. **Find the state of the art** for every survivor (`prompts/research.md`), and use the Ideal Final Result and the evolution trends to say where beyond it the capability should aim.
 
-Write each step's narrative ("The narrative" below) as you go. Record the whole pool, with each candidate's lenses, in the domain's research note, including the rejected candidates and why they lost.
+Write each step's narrative ("The narrative" below) as you go. Record the whole pool, with each candidate's lenses, in `docs/pfct/innovation/<domain-id>/pool.md`, including the rejected candidates and why they lost.
 
 ## The lenses
 
@@ -136,7 +136,7 @@ For each domain in `target.yaml`, `docs/pfct/innovation/<domain-id>/pool.md` hol
 
 | Candidate | Pain | Lenses | Evidence | Kano | Verdict | Must-be-true | First test | Risk |
 |---|---|---|---|---|---|---|---|---|
-| What it is, in a phrase | The pain or job id from `00-users.yaml` | Every lens that produced it | Source or finding ids, or the workaround observed | must-be, performance or delighter | kept, rejected because ..., or assumption: how it will be tested | The condition under which it works (a fact, a capability, a legal premise) | The cheapest test that would show it working | What could make it fail or hurt |
+| What it is, in a phrase | The pain or job id from the users research note (research question 1) | Every lens that produced it | Source or finding ids, or the workaround observed | must-be, performance or delighter | kept, rejected because ..., or assumption: how it will be tested | The condition under which it works (a fact, a capability, a legal premise) | The cheapest test that would show it working | What could make it fail or hurt |
 
 The three deepened columns are the standard for every kept candidate: a
 candidate is not documented until a reader can see what must be true for it,
@@ -144,13 +144,13 @@ how it would first be tested, and what could go wrong. They are recommended
 rather than required by the gate (an existing pool stays valid), but a kept
 candidate without them is thin and gets an advisory.
 
-A pain id is a job or pain id (`J-01`, `P-02`). Evidence is a source id, a finding id, or a file path in backticks.
+A pain id is a pain or job id (`P-02`, `J-01`): number the pains `P-01` upward in the users research note, and jobs take their `J` ids in step 2. Evidence is a source id, a finding id, or a file path in backticks.
 
-`score` (and the lanes gate, for lane pools) checks the facts: at least 40 rows and 20 kept, the pain id exists, each row names a lens, every lens produced a candidate or a stated reason, each kept row cites evidence and a Kano class, and each rejected row says why. Whether a candidate is any good is for the reviewer to judge.
+`score` (and the lanes gate, for lane pools) checks the facts: at least 40 rows and 20 kept, each row names a pain or job id (a lane pool's must exist in `00-users.yaml`) and a lens, every lens produced a candidate or a stated reason, each kept row cites evidence and a Kano class, and each rejected row says why. Whether a candidate is any good is for the reviewer to judge.
 
 ## The narrative
 
-The pool row says what was found. The narrative says how, so a reader can follow and challenge the work without the session that did it. For each domain write `docs/pfct/innovation/<domain-id>/` (for a lane pool, `<lane-file-stem>/`): one `<lens-id>.md` per lens and a `README.md` for the steps across lenses (merge, evidence check, refill, selection). Copy `docs/pfct/_templates/innovation-narrative.md`.
+The pool row says what was found. The narrative says how, so a reader can follow and challenge the work without the session that did it. For each domain write `docs/pfct/innovation/<domain-id>/` (for a lane pool, `<lane-file-stem>/`): one `<lens-id>.md` per lens and a `README.md` for the steps across lenses (merge, evidence check, refill, selection). Copy `$KIT/docs/pfct/_templates/innovation-narrative.md`.
 
 Write it while the analysis runs, and mark it `**Provenance:** recorded`. One written afterwards is marked `**Provenance:** reconstructed YYYY-MM-DD` and says what is not known. Never narrate work that did not happen: apply the framework now and report what it shows, including ideas the pool lacks.
 

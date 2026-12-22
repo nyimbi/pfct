@@ -62,6 +62,15 @@ Adds three optional pool columns (Must-be-true, First test, Risk). `innovation_p
 3. **Add a docs-qa gate to `ci.toml`** (closes F-KIT-39). It needs a `falsify` mutation and no hard-coded machine path (F-KIT-34).
 4. **Final close-out:** full suite, `llocal-ci`, `pfct-check --root . all`, docs-qa, and update `docs/findings.md`.
 
+## Done: end-to-end examination of the loop
+
+F-KIT-47 to 49 in `docs/findings.md` are fixed. The briefs now call the kit by path, not by a `pfct-check` that may not be installed. Checked by running `handoff` and `score` on a throwaway repository; a full loop on a real product has not been run.
+
+Open for the owner:
+
+1. Cost. 19 lenses per domain, at least 20 new capabilities per domain, and a final review of every job is several hundred agent tasks on a five-domain product.
+2. Document targets (`target_type: document`) still need 20 new capabilities per domain and `use` verdicts, which suits software better than a business plan.
+
 ## Working notes
 
 - Never `git add -A`. Stage explicit paths and check `git diff --cached --stat`.

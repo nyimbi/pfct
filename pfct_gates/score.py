@@ -20,6 +20,7 @@ import re
 import subprocess
 
 from pfct_gates.core import P, require_yaml, load_map, text
+from pfct_gates.document import check_document
 from pfct_gates.lanes import check_pool
 from pfct_gates.probe import check_probe
 
@@ -171,6 +172,7 @@ def check_score(r):
 	if not r.ok(os.path.isfile(path), "score", "docs/pfct/target.yaml is missing"):
 		return
 	target = load_map(r, path, "score")
+	check_document(r)  # does nothing unless the target is a document set
 	jobs = _jobs(r, target, results)
 	if not r.ok(bool(jobs), "score", "target.yaml lists no valid jobs"):
 		return
