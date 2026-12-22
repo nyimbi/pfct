@@ -1667,7 +1667,8 @@ findings:
   status: supported
 - id: F-DEEPRES-Q3-01
   statement: Iterative retrieval conditioned on intermediate derivations beats one-shot
-    retrieval (+21 retrieval / +15 QA points IRCoT; Search-R1 +41%/+20% over RAG baselines)
+    retrieval (+21 retrieval / +15 QA points IRCoT; Search-R1 over RAG baselines +24% or +41% on 7B,
+    the paper giving both, and +20% on 3B)
     because hop-2 entities are revealed by hop-1 evidence
   sources:
   - src-dr-ircot
@@ -1687,8 +1688,8 @@ findings:
   strength: reported
   status: supported
 - id: F-DEEPRES-Q3-03
-  statement: 'Moderate reranking spend beats additional reasoning spend: Rerank Before
-    You Reason on BrowseComp-Plus, and SOARS per-step reranking raising accuracy 73.9%
+  statement: 'Reranking can be a cheaper route than more reasoning (one preprint comparing
+    the two, Rerank Before You Reason on BrowseComp-Plus), and SOARS per-step reranking raising accuracy 73.9%
     to 84.7% while cutting search calls 23 to 14'
   sources:
   - src-dr-rerank-before-reason

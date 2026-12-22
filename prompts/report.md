@@ -36,6 +36,10 @@ Use these headings, in this order. Sections take as much room as the domain need
 - Cite in place with an ordinary link in plain words, `[the 2024 audit](URL)`, using a URL recorded in `docs/research/sources.yaml`. Link only archived sources. No claim ids, source ids or protocol jargon in the text. <!-- docs-qa: ignore LINK001 (placeholder link syntax in a code span) -->
 - Put each point where the reader needs it. Do not write "see above".
 
+## The source check
+
+The reader below sees only the report, so they can catch bad logic but not a misquoted paper. Before that review, give the report and the archived full texts to a fresh agent or person who did not write it. For every number, definition, equation and claim attributed to a source, they open that source's full text and mark it supported, wrong, or not found, quoting the passage. Repair or remove everything not supported. Record in `REVIEW.md` in the topic folder who checked, how many claims, what failed and what was not checked. If only a sample was checked, say so in the report.
+
 ## The reader's review
 
 Give the report, and nothing else, to a fresh agent or person who did not do the research. Ask them to read as a sceptical near expert: check the mathematics and whether each conclusion follows. Ask them to answer in `REPORT-REVIEW.md` beside it:
