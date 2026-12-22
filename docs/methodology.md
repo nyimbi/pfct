@@ -22,6 +22,32 @@ flowchart LR
   I --> B["Build, review, score"]
 ```
 
+## How to read this document
+
+This is a tutorial as well as a reference. It teaches the method by walking one small product through it, then explains each lens, then shows how the output becomes a plan. Read it in one of three ways.
+
+| If you are | Read | Then |
+|---|---|---|
+| Starting a run | Sections 1 and 2, the worked example in 4.2, then section 14 | You will know what to ask for and what you will get |
+| Reviewing a run | Section 13 and 13.1, then the checklists in 16 | You can audit a run in half an hour and know what to send back |
+| Maintaining the method | Parts I to IV in order, then the protocol files | You can change a rule and predict which gate and test it touches |
+
+Three conventions run through the document. Diagrams are process, not decoration: each arrow is a step whose output the next needs. Words such as "must" and "fails" describe what a gate enforces; "advises" and "judges" describe what a reviewer does. Ids are real: `P-1` is a pain, `J-1` a job, `F20-1` a finding, `src-` a source, `P-101` a plan item. Where a worked example uses numbers, they are illustrative unless a source is named.
+
+### The running example
+
+The worked examples use one product: a refunds feature inside a billing platform used by mid-market merchants. Finance teams cannot attribute a refund to its cause, so they cannot price the problem or stop it recurring. Operators refund from an order page; customers wait; the ledger and the payment provider drift apart.
+
+| | |
+|---|---|
+| Buyer | Finance lead at a merchant |
+| Users | Finance analysts (J-1) and support operators (J-2) |
+| Pain | P-1: refunds cannot be attributed to a cause |
+| Domains | `20-billing`, later `21-refunds` |
+| Mode | Normal for the tutorial, because it keeps the pages short |
+
+Nothing in the method depends on this example. Substitute your own product and the steps hold.
+
 ## 1. Two halves, one standard of proof
 
 Research asks: what is the best method today, who uses it, what does it cost, what does regulation require, and what do buyers complain about? Its output is a synthesis a later lane can consume without reopening sources, an audit trail that lets someone re-run the search, and a report a near expert can read to understand the domain.
@@ -84,6 +110,28 @@ Corroboration raises a claim's ceiling to the highest kind score plus 0.10. A cl
 | `asserted` | no experiment supports it | 0.35 |
 
 `tested_note` says in one sentence who tested it and where. A seller's paper about its own product is not independent evidence.
+
+### 3.1 Scoring a source, worked
+
+Scoring is arithmetic, and the arithmetic is written down next to the finding so a reader can redo it. Take one sub-question from the running example: what do competitors charge, and on what basis?
+
+| Source | Kind | Adjustment | Score |
+|---|---|---|---|
+| Payment scheme rulebook | `regulator` | none | 0.90 |
+| Analyst report dated 2025-11 | `analyst` | +0.05, within 24 months of the run | 0.90 |
+| Review of six refund tools, sample of 40 finance teams stated | `review` | +0.10, sample stated | 0.80 |
+| Competitor A pricing page | `vendor` | +0.10, price verifiable in the product | 0.60 |
+| Competitor A launch blog | `vendor_blog` | never independent | 0.35 |
+| Paper on idempotent recovery, authors' own evaluation | `paper` | `self_reported` | 0.55 |
+
+Two traps catch most first attempts.
+
+The first is a review platform whose publisher also sells into the list. Its star ratings feel like independent evidence, but the protocol scores it as `vendor_blog`, 0.35, and it can never be the independent source a market ranking needs.
+
+The second is corroboration done wrong. Two pages that repeat the same vendor sentence are one source. Two independent vendors documenting the same interface detail are two, and the claim moves to the higher score plus 0.10: 0.60 + 0.10 = 0.70. Corroboration raises a claim, never a source's own score.
+
+Write the finding as a sentence plus its arithmetic: "Four of six tools require the operator to leave the tool to find the original reason; four vendor pages, 0.60 each, corroborated to 0.70; supported." A reader can now disagree with the number instead of with the conclusion.
+
 
 **A state-of-the-art claim is specific.** Calling something best requires `task`, `metric`, `compared_with`, `measured_by`, `as_of`, `noise`, `cost`, `conditions` (data size, hardware, split, load), `licence` and `recheck_by`. Where the source is silent, the field says "not reported"; a missing field fails the gate. A claim that cannot fill them is written as promising, which is a different and honest word.
 
@@ -223,6 +271,51 @@ flowchart LR
   S -->|No| D
 ```
 
+### 4.2 One sub-question, worked through the stages
+
+Follow one sub-question from framing to finding. The question is the running example's: which refund tooling should this billing product build?
+
+**Stage 1, interpret.** The first wording was "what refund features do competitors have". Reading two analyst overviews and the scheme rulebook changed it: features were not the gap, attribution was. The final question: "For a mid-market merchant on card rails in the EU, which refund capability would remove the finance team's attribution pain, and what does the market charge for it?" Assumptions recorded: mid-market (not enterprise), card refunds (not bank transfer), the operator works in finance, the merchant is in the EU.
+
+| Framing | Why it lost or won |
+|---|---|
+| A payment-provider feature | The provider owns the rails, not the ledger; the buyer is not the provider |
+| A finance operations tool | Chosen: the buyer is finance and the pain is attribution |
+| A developer API | The operator, not a developer, performs the job |
+
+**Stage 2, decompose.** Five sub-questions, each answerable or markable unanswered: who serves finance today; which tools refund end to end; what each charges and on what basis; what finance teams complain about; what the scheme rules require of a refund record.
+
+**Stage 3, plan.** One row per sub-question, written before searching:
+
+| Sub-question | Source classes | Query |
+|---|---|---|
+| What finance teams complain about | review, review_platform, press | `("refund" OR "chargeback") AND ("reconcil" OR "attribut") AND (forum OR review)` |
+| What the scheme rules require | regulator | `site:eur-lex.europa.eu refund record requirements` |
+
+Inclusion: serves a mid-market merchant, still sold, public evidence exists. Exclusion: enterprise-only, defunct, no public evidence, a vendor comparison used alone. Coverage list: standings, per-tool capability, pricing basis, complaints, scheme requirements, cost of the manual job. The implementation search adds code hosts: search each tool's public repository and package for a refund resume path.
+
+**Stage 4, execute.** One finding, as it is written in the ledger:
+
+```
+F20-4  Four of six refund tools make the operator leave the tool to find
+       the original reason; four vendor documentation pages, 0.60 each,
+       corroborated to 0.70; status supported.
+       Archive: docs/research/sources/src-refund-reason-codes.md
+```
+
+The archive holds raw bytes, a markdown copy, two located passages and a sha256. The extract is what makes the claim checkable later; the link alone is not evidence.
+
+**Stages 5 to 8, briefly.** Ground adds what the scheme rulebook requires of a refund record, which turns "a reason field would be nice" into a table stake. Quantify records the operator minutes per refund and the price per seat, each with a date, and marks vendor customer counts as reported rather than measured. Synthesize turns the findings into a pattern (attribution is missing across the market), a contradiction (vendors claim one-click refunds while their docs show two screens), and a gap (a refund that carries its cause from the first click). Report writes the domain report and a fresh reader reviews it.
+
+Stop and check before moving to innovation:
+
+- The question changed after orientation, and the change is recorded.
+- Every sub-question has a source class and a query, written before the first search.
+- One finding has an archive, a kind, a score and a status.
+- The synthesis names one contradiction with both sides and one gap a competitor could build.
+- The coverage list has an entry for every subject a near expert would raise.
+
+If any of these is missing, innovation will generate candidates against a hole.
 ## 5. Three documents, three readers
 
 | Document | Reader | What it is for |
@@ -569,6 +662,24 @@ flowchart LR
 
 ---
 
+### 8.7 Two lenses worked, and one applied badly
+
+**TRIZ contradictions, worked.** The pain is P-1, attribution. The current control is an approval step: finance must approve a refund, which protects the ledger but delays the customer. Written as a technical contradiction: improving control worsens speed. Written as a physical contradiction: the approval must exist and must not exist.
+
+Neither trade-off is accepted. Separation on condition: approval is required only above an amount finance owns, where the risk justifies the delay. Separation in time: small refunds are approved after the fact, with the record written anyway. Separation between whole and part: the refund is immediate, the batch is reviewed. The candidate that results is "approval required only above a finance-owned amount", with the threshold as its must-be-true and a two-week shadow run as its first test.
+
+A weak application of the same lens looks like this: "add an approval workflow to improve control". It restates the trade-off, names no contradiction, resolves nothing, and would have been proposed without reading the research.
+
+**Quality attributes, worked.** Under reliability and its sub-characteristic recoverability, ask what happens when the provider times out mid-refund. The observation from the incident and the code: the refund is left pending, and the operator cannot resume it without risking a duplicate. The characteristic is unaddressed, so it yields a candidate: "refund retried from stored state after a provider timeout". Its row:
+
+| Candidate | Pain | Lenses | Evidence | Kano | Verdict | Must-be-true | First test | Risk |
+|---|---|---|---|---|---|---|---|---|
+| Refund retried from stored state after a provider timeout | P-1 | quality attributes (recoverability) | F20-2, src-idempotent-provider-recovery | must-be | kept | A pending refund can be resumed from what is stored | Kill the provider mid-call and resume | A retry duplicates the payout without the idempotency key |
+
+**The same row applied badly.** A candidate with no lens and no evidence reads: "Make refunds more reliable." It names no characteristic, no observation, no source, and no falsifier. The gate would let it through if a lens name and a finding id were attached; a reviewer should not.
+
+Three tests separate a lens applied from a heading filled in. Did it produce something the other lenses did not? Does the candidate name an observation or a source? Can its first test be run this week? If any answer is no, the lens was restated, not applied.
+
 # Part III: Integration
 
 ## 9. From research to candidates
@@ -608,6 +719,27 @@ When a reviewer challenges a plan item, the chain lets them go back to the pool 
 
 Sequencing follows the Kano classes and the tests. Must-bes come first, because their absence disqualifies the product whatever else is built. Performance attributes are scheduled where the evidence shows users notice. Delighters are built where they differentiate and tested before they are invested in. A candidate whose first test is cheap is tested before it is built; a candidate whose test is expensive needs a sharper must-be-true first.
 
+### 10.1 A candidate becomes a plan item, worked
+
+The kept row from 8.7 becomes one plan item. Nothing is copied by hand: the item's `candidates` list carries the candidate name, and the plan gate fails when a kept candidate is missing.
+
+```yaml
+- id: P-114
+  title: Resume a refund from stored state after a provider timeout
+  workstream: W-03
+  effort: m
+  owner: unassigned
+  candidates:
+  - Refund retried from stored state after a provider timeout
+  findings: [F20-2]
+  depends_on: [P-102]
+  exit_test: pytest -q tests/test_refund_resume.py::test_timeout_resumes_without_duplicate
+```
+
+Three details make the item executable. The `exit_test` is a command a person can run, not a statement of intent: "refunds are resilient" cannot be run, and "the resume path does not duplicate a payout" can. The dependency records what must exist first, here the idempotency key on the provider handler. The effort is sized so a reviewer can see whether the test fits the work.
+
+Read the item back through the chain: candidate, pain P-1, finding F20-2, source `src-idempotent-provider-recovery`, archived bytes. If any hop is missing, the item is a hunch with an id.
+
 ## 11. Narratives: how the thinking is recorded
 
 In a deep run, each domain's `docs/pfct/innovation/<domain-id>/` holds one file per lens plus a `README.md`. Each file carries a provenance line (`recorded` during the run, or `reconstructed YYYY-MM-DD` afterwards, saying what is not known) and eight sections: Method, Process, Analysis, Options considered, Considerations, Outcomes, Discussion, Diagram.
@@ -643,6 +775,18 @@ The gates prove facts: files, counts, ids, hashes, agreement between tables. The
 
 **The plan.** Every kept candidate should have an item, and every item an exit test you could run. If a candidate you care about is missing, the traceability chain is broken and worth reporting as a defect.
 
+### 13.1 A 30-minute review
+
+A run produces a lot of artifacts. This pass finds the defects that matter, in five steps.
+
+1. **Report, 10 minutes.** Read In short, The state of the art and What to do. Mark every number without a date, every "best" without a comparison, and every claim you cannot check. Those marks are your questions, not necessarily defects.
+2. **Synthesis, 5 minutes.** Open one contested claim and one state-of-the-art row. Check the status and the source id; the archive should open.
+3. **Pool, 10 minutes.** Sample ten rows across lenses. Trace the evidence column: a source id, a finding id or a file. Count how many lenses appear; a pool drawing on two is shallow whatever its size.
+4. **Plan, 3 minutes.** Pick three exit tests and ask whether you could run them. If they are sentences rather than commands, the build is unverifiable.
+5. **Narratives, 2 minutes.** Read Options considered in two lens files. If no alternative was weighed, the framework was not applied.
+
+Send back the smallest set of fixes that would change your decision, not the longest list. "This state-of-the-art claim has no licence field, and the licences decide our choice" is useful. "More detail needed" is not.
+
 ## 14. Running it, and what to expect
 
 Start with the PFCT prompt and say whether the run is deep. The run then, per domain: researches users, the domain, competitors and the product today; writes the synthesis and report; generates candidates through the lenses in the mode; checks the evidence, merges duplicates, classifies Kano and finds the state of the art for the survivors; writes the pool and the narratives; turns every kept candidate into a plan item; builds against the exit tests; and reviews with a separate reader.
@@ -671,6 +815,24 @@ What you get, in order of reading:
 | A kept candidate with no plan item | The plan gate was bypassed | Add the item or reject the candidate, in writing |
 
 ---
+
+## 16. Exercises: learn the method on your own repo
+
+Each exercise takes 15 to 30 minutes and can be done on a repository you already know. What good looks like is stated so you can mark yourself.
+
+**Exercise 1, score five sources.** Pick one question you care about and five sources you would use to answer it. Classify each, apply the adjustment, write the score and the arithmetic. Accept when: no source exceeds its ceiling, the independent one is marked, and you can name one source you would have over-rated before reading section 3.1.
+
+**Exercise 2, write a contradiction.** Take the product's most expensive pain and state it twice, as a technical contradiction and as a physical one. Resolve each with one separation principle. Accept when: the resolution is not a trade-off, and you can write the candidate row with its must-be-true and first test.
+
+**Exercise 3, run quality attributes.** List the eight ISO/IEC 25010 characteristics, mark each addressed or unaddressed by observed behaviour, and produce one candidate for an unaddressed one. Accept when: the candidate names the characteristic and the observation, and its first test could run this week.
+
+**Exercise 4, fill a state-of-the-art claim.** Take a claim you rely on ("X is the best method for Y"). Fill the eleven fields. Accept when: every field holds a value or "not reported", and if you cannot fill `compared_with`, `measured_by` and `noise`, you have downgraded the claim to promising.
+
+**Exercise 5, audit a pool.** Take an existing pool or write ten rows. Count the lenses, check each kept row's evidence and Kano class, and mark any row whose first test is not runnable. Accept when: you can say which rows you would build, which you would test first, and which you would reject, with a reason for each.
+
+**Exercise 6, apply one lens badly, then well.** Write a "candidate" from a lens that restates an existing feature. Then apply the same lens to the same facts properly. Accept when: you can name the difference in one sentence, usually that the second version names an observation and a falsifier.
+
+Run exercises 1 to 3 before starting a run, and 4 to 6 before reviewing one.
 
 # Part IV: Limits
 
