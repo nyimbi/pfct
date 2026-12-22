@@ -253,6 +253,18 @@ Pain P-4 (long runs die and restart) in TRIZ form: improving persistence (parame
 | A shortened lane brief lets a cheaper model write lanes that pass | J-2 | 10x question, autopilot | - | - | assumption: experiment by running one lane on the cheaper tier and probe gate failures | - | - | - |
 | Outcome-priced hosted PFCT runs find buyers | J-1 | business model patterns (performance-based contracting), autopilot | - | - | assumption: probe five operators on willingness to pay per verdict and test price points | - | - | - |
 
+Retrospective lenses added 2026-12-22, after this lane's pool was built:
+- No candidate from quality attributes (ISO/IEC 25010): the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from six paths: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from constraints and waste: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from the threat model: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from mechanism design: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from C-K theory: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from TRIZ Su-Field: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from the Viable System Model: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from axiomatic design and DSM: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from adoption: the lens postdates this lane's pool; the next run of this lane applies it.
+
 ### AI-native analysis
 
 This domain is the prompt supply chain itself, so its AI-native analysis is reflexively the compiled-prompt program: prose stays the portable source, compiled variants are per-model artifacts measured by the spike, and routing decides which model reads which form. Intelligence embedded in the documents' own production (agent-drafted briefs) is already the mechanism; the gap is measuring its cost (F21-1).

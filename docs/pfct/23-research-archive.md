@@ -256,6 +256,18 @@ Every lens in `prompts/innovation.md` was run against this domain's research, on
 | One merged mega-context file of the whole archive | P-2 | 10x question | src-anthropic-context | - | rejected because loading everything each run defeats the token saving the archive exists for | - | - | - |
 | Rank sources by citation count | P-1 | Blue Ocean ERRC | - | - | rejected because popularity is not credibility and per-kind ceilings already encode credibility | - | - | - |
 
+Retrospective lenses added 2026-12-22, after this lane's pool was built:
+- No candidate from quality attributes (ISO/IEC 25010): the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from six paths: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from constraints and waste: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from the threat model: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from mechanism design: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from C-K theory: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from adoption: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from TRIZ Su-Field: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from the Viable System Model: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from axiomatic design and DSM: the lens postdates this lane's pool; the next run of this lane applies it.
+
 ### AI-native analysis
 
 The archive is the context supply chain's cache layer: retrieval by id with sha verification replaces re-fetching and re-reading web sources per lane, which is the largest single token saving available to long runs. Intelligence embedded here is none by design (deterministic verification); the AI-native surface is lanes citing archived passages instead of re-researching (lane 20/21 notes already do).

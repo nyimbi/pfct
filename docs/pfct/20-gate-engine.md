@@ -264,6 +264,18 @@ Pain P-1 (success reported on weak evidence) is the driver. TRIZ contradiction: 
 | Auto-closing findings when recheck passes | P-3 | autopilot | - | - | rejected because closing a finding is a review judgement, not a command exit | - | - | - |
 | Anonymous gate usage telemetry | J-2 | business model patterns (usage data) | - | - | rejected because no network is required to verify a run (requirement 15) | - | - | - |
 
+Retrospective lenses added 2026-12-22, after this lane's pool was built:
+- No candidate from quality attributes (ISO/IEC 25010): the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from six paths: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from constraints and waste: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from the threat model: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from mechanism design: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from C-K theory: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from adoption: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from TRIZ Su-Field: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from the Viable System Model: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from axiomatic design and DSM: the lens postdates this lane's pool; the next run of this lane applies it.
+
 ### AI-native analysis
 
 | Component | Intelligence embedded | User value | Token and context strategy | Guardrail and evaluation | Verdict |

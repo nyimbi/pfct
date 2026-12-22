@@ -252,6 +252,18 @@ Pain P-2 (prior work re-bought or contradicted) applies at artifact level: templ
 | Secret-pattern scan over all schema examples | P-1 | lead users | - | - | rejected because the secrets gate already scans the tree (F-KIT-16, F-KIT-20) and adds no coverage | - | - | - |
 | Real-time dashboard of template drift across targets | J-1 | TRIZ evolution trends | - | - | rejected because runs are episodic and the drift report on demand answers the question | - | - | - |
 
+Retrospective lenses added 2026-12-22, after this lane's pool was built:
+- No candidate from quality attributes (ISO/IEC 25010): the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from six paths: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from constraints and waste: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from the threat model: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from mechanism design: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from C-K theory: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from adoption: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from TRIZ Su-Field: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from the Viable System Model: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from axiomatic design and DSM: the lens postdates this lane's pool; the next run of this lane applies it.
+
 ### AI-native analysis
 
 Templates are the deterministic layer of the prompt supply chain: they encode structure once so model tokens are spent on content, not form. The AI-native opportunity is measured prompt compilation (lane 20/24), not smarter templates; template text itself should stay boring, stable, and prefix-cache friendly.

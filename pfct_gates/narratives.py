@@ -43,6 +43,16 @@ LENS_DIAGRAMS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
 	"10x": (_FLOW, ("10x",)),
 	"kano": (("quadrantChart", *_FLOW, "mindmap"), ("must-be", "performance", "delighter")),
 	"working-backwards": ((*_FLOW, "sequenceDiagram"), ("release",)),
+	"quality-attributes": ((*_FLOW, "mindmap"), ("characteristic",)),
+	"six-paths": (_FLOW, ("alternative",)),
+	"constraints-waste": (_FLOW, ("bottleneck",)),
+	"threat-model": ((*_FLOW, "mindmap"), ("threat",)),
+	"mechanism-design": (("sequenceDiagram", *_FLOW), ("incentive",)),
+	"ck-theory": (_FLOW, ("concept", "knowledge")),
+	"adoption": (("stateDiagram", *_FLOW), ("trial",)),
+	"triz-sufield": (_FLOW, ("substance", "field")),
+	"vsm": ((*_FLOW, "mindmap"), ("subsystem",)),
+	"axiomatic-dsm": (("quadrantChart", *_FLOW), ("coupling",)),
 	"README": ((*_FLOW, "sankey"), ("kept", "rejected")),
 }
 
@@ -113,6 +123,10 @@ def check_narratives(r, base: str, attributed: dict[str, list[dict]], pool: list
 	"""Check the narrative set in `base`. `attributed` maps every lens id to its pool rows."""
 	stem = os.path.basename(base)
 	for lid, rows in attributed.items():
+		if not rows:
+			# A lens that found nothing records one line in pool.md; a full narrative
+			# with no outcome to describe is boilerplate (docs/innovation-narratives.md).
+			continue
 		where = f"innovation/{stem}/{lid}.md"
 		sections = _check_file(r, os.path.join(base, f"{lid}.md"), where, lid)
 		if sections is None or "Outcomes" not in sections:
@@ -142,5 +156,5 @@ def check_narratives(r, base: str, attributed: dict[str, list[dict]], pool: list
 		f"{classes.count('rejected')} rejected, {classes.count('assumption')} assumptions")
 	r.ok(counts in sections.get("Outcomes", ""), REF, f"{where}: Outcomes must carry the line '{counts}'")
 	body = text(path)
-	unlinked = [lid for lid in attributed if f"]({lid}.md)" not in body]
+	unlinked = [lid for lid, rows in attributed.items() if rows and f"]({lid}.md)" not in body]
 	r.ok(not unlinked, REF, f"{where}: does not link {', '.join(unlinked)}")

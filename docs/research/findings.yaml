@@ -3205,3 +3205,87 @@ findings:
   - src-innov-teller-10x
   strength: reported
   status: supported
+- id: F-INNOV-07
+  statement: 'The ISO/IEC 25010 quality model names the characteristics a software product''s quality is judged on (functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability), each with sub-characteristics; a product is incomplete against any characteristic it does not address. The ISO text itself is licensed, so this summary is archived instead.'
+  sources:
+  - src-innov-quality-attributes
+  strength: reported
+  status: supported
+- id: F-INNOV-08
+  statement: 'The six paths framework generates new market space by looking across alternative industries, strategic groups, buyer groups, complementary offerings, functional versus emotional orientation, and time. It is the generative half of the framework whose output ERRC shapes.'
+  sources:
+  - src-innov-six-paths
+  strength: reported
+  status: supported
+- id: F-INNOV-09
+  statement: 'A system''s throughput is limited by its constraint; improving anything other than the bottleneck does not raise output, so the capability that raises the bottleneck''s throughput is worth more than any improvement elsewhere.'
+  sources:
+  - src-innov-toc
+  strength: reported
+  status: supported
+- id: F-INNOV-10
+  statement: 'The Toyota Production System defines production improvement as the elimination of waste (muda), inconsistency and overburden, and shortens lead time by removing work rather than speeding it up. The eight waste categories are the checklist this lens applies to a user''s workflow.'
+  sources:
+  - src-innov-tps
+  strength: reported
+  status: supported
+- id: F-INNOV-11
+  statement: 'STRIDE enumerates six threat classes (spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege); each threat against the product that no control covers is a security capability candidate.'
+  sources:
+  - src-innov-stride
+  strength: reported
+  status: supported
+- id: F-INNOV-12
+  statement: 'ASVS is a catalogue of verifiable application security requirements at three assurance levels; each requirement the product fails is a candidate, and the catalogue bounds the security search so it is not left to imagination.'
+  sources:
+  - src-innov-asvs
+  strength: reported
+  status: supported
+- id: F-INNOV-13
+  statement: 'Market design treats the rules of a transaction as the design object: a matching is stable when no pair would rather be matched to each other, and a rule that makes truthful reporting the best strategy reaches outcomes no cleverer rule can improve on (the revelation principle). Each rule that removes an incentive to misreport is a platform capability.'
+  sources:
+  - src-innov-roth
+  strength: reported
+  status: supported
+- id: F-INNOV-14
+  statement: 'C-K theory separates a space of concepts (propositions with no logical status) from a space of knowledge; design is their joint expansion through four operators, so a concept is elaborated by adding properties and asking what must become known for it to be decided. Each unknown is a capability candidate and each known a constraint.'
+  sources:
+  - src-innov-ck-theory
+  strength: reported
+  status: supported
+- id: F-INNOV-15
+  statement: 'A behaviour occurs when motivation, ability and a prompt converge at the same moment; each element names a feature (raise motivation, lower effort, place the prompt where the user already is). The model describes behaviour, it does not predict that a feature will work.'
+  sources:
+  - src-innov-fogg
+  strength: reported
+  status: supported
+- id: F-INNOV-16
+  statement: 'Adoption is judged on relative advantage, compatibility, complexity, trialability and observability; each attribute the product does not make visible is an adoption capability candidate. This is a tertiary summary; Rogers'' book is not archived.'
+  sources:
+  - src-innov-rogers
+  strength: reported
+  status: supported
+- id: F-INNOV-17
+  statement: 'Su-Field analysis models a problem as two substances and a field, and the 76 standard solutions are classed by what is wrong with the model: class 1 builds or destroys Su-Fields (incomplete, not working, harmful), later classes develop them, move to the micro level, measure, and combine. Each applicable standard is a structural alternative to the current design.'
+  sources:
+  - src-innov-sufield
+  strength: reported
+  status: supported
+- id: F-INNOV-18
+  statement: 'A viable system has five interacting subsystems (operations, coordination, control, intelligence, policy), and algedonic alerts carry local failure straight to policy; a product or the organisation around it that lacks one of the five or the alerting channel is incomplete. This is a tertiary summary; Beer''s books are not archived.'
+  sources:
+  - src-innov-vsm
+  strength: reported
+  status: supported
+- id: F-INNOV-19
+  statement: 'A design structure matrix lists system elements against themselves and marks dependencies; ordering the matrix exposes cycles (work that cannot proceed in parallel) and clusters (candidate modules), so each cycle and each unwanted coupling is an architecture capability or refactor candidate.'
+  sources:
+  - src-innov-dsm
+  strength: reported
+  status: supported
+- id: F-INNOV-20
+  statement: 'Axiomatic design maps functional requirements to design parameters and asks that the mapping be independent: where one parameter serves several requirements the design is coupled and a change propagates. The second axiom prefers the design with less information content, that is, the one more likely to meet its requirement. This is a tertiary summary; Suh''s book is not archived.'
+  sources:
+  - src-innov-axiomatic
+  strength: reported
+  status: supported

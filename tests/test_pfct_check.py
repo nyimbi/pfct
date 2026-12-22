@@ -692,7 +692,10 @@ class PlansGateTest(unittest.TestCase):
 	POOL = (
 		"### Innovation analysis\n\n| Candidate | Pain | Lenses | Evidence | Kano | Verdict |\n|---|---|---|---|---|---|\n"
 		"| Signed refund webhooks | P-1 | Wardley | F20-1 | performance | kept |\n"
-		"| Refund leaderboard | P-1 | ERRC | - | - | rejected because it rewards volume |\n")
+		"| Refund leaderboard | P-1 | ERRC | - | - | rejected because it rewards volume |\n"
+		+ "".join(f"- No candidate from {lid}: the fixture pool is small on purpose.\n"
+			for lid in ("quality-attributes", "six-paths", "constraints-waste", "threat-model",
+				"mechanism-design", "ck-theory", "adoption", "triz-sufield", "vsm", "axiomatic-dsm")))
 
 	def build_with_pool(self, candidates):
 		self.build()
@@ -1040,6 +1043,21 @@ class LedgerCheckCanaryTest(unittest.TestCase):
 			lambda b: b.replace("r.ok(_exit_token_ok(", "r.ok(bool("))
 
 
+class LensRegistryTest(unittest.TestCase):
+	def test_every_lens_has_a_narrative_diagram(self):
+		from pfct_gates.lanes import GENERATOR_LENSES
+		from pfct_gates.narratives import LENS_DIAGRAMS
+		missing = [lid for lid, _ in GENERATOR_LENSES if lid not in LENS_DIAGRAMS]
+		self.assertEqual(missing, [])
+		self.assertEqual(len({lid for lid, _ in GENERATOR_LENSES}), len(GENERATOR_LENSES))
+
+	def test_every_lens_has_a_prompt_section(self):
+		from pfct_gates.lanes import GENERATOR_LENSES
+		body = open(os.path.join(KIT, "prompts", "innovation.md"), encoding="utf-8").read().lower()
+		for lid, pat in GENERATOR_LENSES:
+			self.assertTrue(re.search(pat, body), lid)
+
+
 class DomainLaneDeepeningTest(unittest.TestCase):
 	def setUp(self):
 		self.tmp = tempfile.mkdtemp(prefix="pfct-deepen-")
@@ -1153,7 +1171,8 @@ class DomainLaneDeepeningTest(unittest.TestCase):
 
 	def test_kept_below_floor_fails_and_rejection_does_not_lower_it(self):
 		body = self.exemplar
-		for row in [r for r in self.innovation_rows(self.exemplar) if r.split("|")[6].strip() == "kept"][:3]:
+		kept = [r for r in self.innovation_rows(self.exemplar) if r.split("|")[6].strip() == "kept"]
+		for row in kept[:len(kept) - 19]:
 			body = body.replace(row, row.replace("| kept |", "| rejected because it was turned away |", 1), 1)
 		self.assertTrue(failures_about(self.run_lane(body), "at least 20 per domain"))
 

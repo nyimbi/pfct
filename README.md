@@ -35,14 +35,14 @@ A run is normal unless you ask for a deep one ("do a deep PFCT on this repo"). B
 |---|---|---|
 | New capabilities, at least | 5 | 20 |
 | Candidates / kept, at least | 15 / 5 | 40 / 20 |
-| Innovation lenses | 6 | all 19 |
+| Innovation lenses | 6 | all 29 |
 | Narratives | one | one per lens, plus a summary |
 
 `score` prints the mode. A run committed as deep cannot turn normal without `reset`.
 
 ## Innovation
 
-Step 1 generates new ideas through up to 19 lenses (`prompts/innovation.md`): TRIZ contradictions, Ideal Final Result, evolution trends and resources; outcome-driven jobs; Blue Ocean; Wardley mapping; Systematic Inventive Thinking; analogy; technology push; autopilot; inversion; lead users; non-consumption; morphological analysis; business model patterns; the 10x question; Kano; and working backwards. Each lens runs in its own context so that they do not converge on each other.
+Step 1 generates new ideas through up to 29 lenses (`prompts/innovation.md`): TRIZ contradictions, Ideal Final Result, evolution trends and resources; outcome-driven jobs; Blue Ocean; Wardley mapping; Systematic Inventive Thinking; analogy; technology push; autopilot; inversion; lead users; non-consumption; morphological analysis; business model patterns; the 10x question; Kano; and working backwards. Each lens runs in its own context so that they do not converge on each other.
 
 The pool and kept counts above are floors, not caps. A candidate without evidence of pain is rejected with its reason, or kept as a named assumption with a way to test it.
 

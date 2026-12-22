@@ -4,11 +4,11 @@
 
 ### Goal
 
-A run costs what its owner asked for. Deep is the loop as it was: at least 20 new capabilities per domain from all 19 lenses. Normal, the default, looks for fewer new ideas and holds the same standard of proof.
+A run costs what its owner asked for. Deep is the loop as it was: at least 20 new capabilities per domain from all 29 lenses. Normal, the default, looks for fewer new ideas and holds the same standard of proof.
 
 ### Measured before
 
-`score.py` fixes `MIN_NEW = 20`; `lanes.check_pool` fixes a pool of 40 with 20 kept, all 19 lenses, and one narrative per lens. A five-domain product means 95 lens narratives and at least 100 new capabilities. A document target gets the same floors and a per-job "better to use" verdict. The `document` gate accepts a record whose verdict is `defect`.
+`score.py` fixes `MIN_NEW = 20`; `lanes.check_pool` fixes a pool of 40 with 20 kept, all 29 lenses, and one narrative per lens. A five-domain product means 95 lens narratives and at least 100 new capabilities. A document target gets the same floors and a per-job "better to use" verdict. The `document` gate accepts a record whose verdict is `defect`.
 
 ### Behaviour
 
@@ -19,7 +19,7 @@ A run costs what its owner asked for. Deep is the loop as it was: at least 20 ne
 | New capabilities (floor, never a cap; `min_new` may raise it) | 5 | 20 |
 | Candidates in the pool | 15 | 40 |
 | Candidates kept | 5 | 20 |
-| Lenses that must produce a candidate or a reason | jtbd, lead-users, triz-contradiction, autopilot, inversion, kano | all 19 |
+| Lenses that must produce a candidate or a reason | jtbd, lead-users, triz-contradiction, autopilot, inversion, kano | all 29 |
 | Narratives | `README.md` | `README.md` and one per lens |
 | Lens researchers | 2 | one per lens |
 

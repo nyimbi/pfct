@@ -121,6 +121,46 @@ For each important job, ask what the product would have to be if the job had to 
 
 Write the launch press release for the domain as it should be in a year: who it is for, what it now does for them, why it matters now. Then write the ten hardest questions a user or buyer would ask, with honest answers (Vogels, Amazon). Every question without a good answer is a candidate: the capability that would answer it. Then do the same for each kept candidate. A release no user would care about, or an FAQ full of weak answers, means the candidate needs reworking, and the questions say how.
 
+### Quality attributes (ISO/IEC 25010)
+
+Take the standard's product quality characteristics (functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability) and their sub-characteristics (for example recoverability, operability, learnability, testability). For each, ask what the product does today and what a user would notice if it failed: an import that cannot be retried, an export in the old format nobody can read, a degraded network the product assumes away. Every characteristic the product does not address is a candidate. Demand-side lenses cannot find these, because no user asks for recoverability by name. The evidence is the product's own behaviour: an observed failure, a support thread, a gap between the claimed and the actual characteristic. The ISO text is licensed; the summary used is `docs/research/sources/src-innov-quality-attributes.md`.
+
+### Blue Ocean: six paths
+
+The ERRC frame shapes the output; this is the half that generates it. Look across six boundaries and name a factor for each: alternative industries (what the buyer would otherwise do), strategic groups (the high and low ends of the trade), the chain of buyers (who pays, who uses, who decides), complementary offerings (what is used before, during and after), functional versus emotional appeal, and time (what the trend will make ordinary). Each path produces factors to eliminate, reduce, raise or create. It widens the search and proves nothing about demand.
+
+### Constraints and waste
+
+Find the bottleneck in the user's own workflow, the step where work waits; throughput is set there, so a capability that raises the bottleneck beats any improvement elsewhere. Then walk the eight wastes over the same workflow: transport, inventory, motion, waiting, overproduction, overprocessing, defects, unused talent. Each instance is a step to remove, and the capability that removes it is the candidate. This assumes a repeatable process with a measurable rate; for a one-off task there is no bottleneck and the lens yields nothing.
+
+### Threat model (STRIDE and OWASP ASVS)
+
+Enumerate threats against the product with STRIDE: spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege. Each threat with no control is a candidate, and so is each ASVS requirement the product fails. This generates security and privacy capability that no job map names. Evidence is the product's own surface: an endpoint, a role, a record, a log. A threat model states what an attacker would do, not how likely it is; rank by exposure of real data, not by threat count.
+
+### Mechanism design
+
+Design the rules of the transaction rather than the interface: who pays whom, when, for what, and what each party gains by telling the truth. Find where interests conflict (a seller wants volume, a buyer wants fit; a reviewer wants speed, a reader wants accuracy) and ask which rule makes the useful behaviour the profitable one: an auction, a matching market, a reputation bond, payment on outcome, a published commitment. A rule that makes truthful reporting the best strategy reaches outcomes no cleverer rule can improve on. Evidence is the observed misalignment. The theory assumes self-interested parties acting on information; users are not always, so test the rule on real behaviour.
+
+### C-K theory
+
+Separate concepts from knowledge. A concept is a proposition with no logical status yet ("a report that writes itself"); knowledge is what is already established. Design is their joint expansion: add a property to a concept, and the design becomes undecidable until knowledge shows it possible or impossible. Generate by taking a kept candidate and adding a property that is currently impossible, then asking what must become known for it to be decided. Each unknown is a capability candidate; each known is a constraint. This pairs with the `must-be-true` column. Its cases are worked design examples, not a controlled test.
+
+### Adoption (Rogers and the behaviour model)
+
+Rogers: adoption is judged on relative advantage, compatibility, complexity, trialability and observability. For each, ask what the product must show for a user to perceive it: a side-by-side comparison, a trial that needs no data migration, a visible result a colleague can see. Fogg: a behaviour happens when motivation, ability and a prompt converge, so each element names a feature (raise motivation, lower effort, place the prompt where the user already is). The output is activation and retention capability, which Kano classifies but does not invent. The evidence is a drop-off step in an observed funnel. Both models describe behaviour; neither predicts that a feature will work.
+
+### TRIZ: substance-field analysis and the standard solutions
+
+Model the problem as two substances and a field: S1 the thing acted on, S2 the tool, F the interaction (mechanical, thermal, chemical, electrical, information). When the model is incomplete, not working, or harmful, apply the 76 standard solutions by class: class 1 builds or destroys the Su-Field, later classes develop it, move to the micro level, measure, and combine. Function trimming sits beside it: remove a component and redistribute its function to what remains, so the system does more with less. This is the structural half of TRIZ, where the contradiction lens treats a trade-off; use the class that matches the model rather than the whole list.
+
+### Viable System Model
+
+A viable system has five interacting subsystems: operations, coordination, control, intelligence (the outside) and policy (identity). Diagnose the product, or the organisation around it, against the five; each missing or starved subsystem is a candidate: an operations view nobody has, coordination that lives in one person's head, no intelligence about what competitors changed, no channel by which a local failure reaches policy (the algedonic alert, an alarm that bypasses the hierarchy). Beer's model tests viability, not desirability; a candidate it finds still needs demand evidence.
+
+### Axiomatic design and the design structure matrix
+
+List functional requirements and the design parameters that satisfy them. The independence axiom: each requirement should be met by its own parameter, so a change to one does not disturb another; where parameters couple, either decouple them or accept a designed sequence. The design structure matrix shows the same couplings as a matrix of dependencies, where clusters are candidate modules and cycles are work that cannot proceed in parallel. Each coupling is an architecture candidate: a boundary to move, an interface to narrow, a service to split. This is a lens for the architecture lane, not for user-facing features, and its evidence is the cost of change already being paid.
+
 ## Floors, not caps
 
 Every lens generates. None exists to shrink the pool.

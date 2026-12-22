@@ -13,7 +13,9 @@ from pfct_gates.narratives import LENS_DIAGRAMS, SECTIONS  # noqa: E402
 # One cell naming every lens, so each lens is credited with every candidate.
 ALL_LENSES = ("contradiction, IFR, evolution trend, resources lens, JTBD, ERRC, Wardley, SIT, analogy, "
 	"technology push, autopilot, inversion, lead users, non-consumption, morphological, "
-	"business model, 10x, Kano, working backwards")
+	"business model, 10x, Kano, working backwards, quality attributes, six paths, "
+	"constraints and waste, threat model, mechanism design, C-K theory, adoption, "
+	"Su-Field, viable system, axiomatic design and DSM")
 
 
 def _write(root, relpath, body):

@@ -10936,3 +10936,257 @@ sources:
   bytes: 315724
   used_in: []
   claims: []
+- id: src-innov-quality-attributes
+  stale: false
+  title: 'ISO/IEC 25010 product quality model, as summarised by iso25000.com'
+  publisher: 'iso25000.com (ISO 25000 portal)'
+  url: https://iso25000.com/index.php/en/iso-25000-standards/iso-25010
+  fetched: '2026-12-22'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.6
+  archive: docs/research/sources/src-innov-quality-attributes.md
+  raw: docs/research/sources/raw/src-innov-quality-attributes.html
+  markdown: docs/research/sources/md/src-innov-quality-attributes.md
+  sha256: f6c346299a9d4f6cf1fec2564607dbb478495d2993d3cacedfdba0ca5f22c626
+  bytes: 28410
+  used_in: []
+  claims:
+  - 'The ISO/IEC 25010 quality model names the characteristics a software product''s quality is judged on (functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability), each with sub-characteristics; a product is incomplete against any characteristic it does not address. The ISO text itself is licensed, so this summary is archived instead.'
+- id: src-innov-six-paths
+  stale: false
+  title: 'Six Paths Framework (Blue Ocean Strategy tools)'
+  publisher: 'Blue Ocean Strategy (Chan Kim and Mauborgne''s method owner)'
+  url: https://www.blueoceanstrategy.com/tools/six-paths-framework/
+  fetched: '2026-12-22'
+  tier: T2
+  kind: vendor
+  publisher_sells: true
+  credibility: 0.5
+  archive: docs/research/sources/src-innov-six-paths.md
+  raw: docs/research/sources/raw/src-innov-six-paths.html
+  markdown: docs/research/sources/md/src-innov-six-paths.md
+  sha256: 413bceb3ed8129b32f22d7c4f878a3550797307dbeee31db4fb4e4a08b069c1f
+  bytes: 174203
+  used_in: []
+  claims:
+  - 'The six paths framework generates new market space by looking across alternative industries, strategic groups, buyer groups, complementary offerings, functional versus emotional orientation, and time. It is the generative half of the framework whose output ERRC shapes.'
+- id: src-innov-toc
+  stale: false
+  title: 'Theory of Constraints of Eliyahu M. Goldratt'
+  publisher: 'Theory of Constraints Institute'
+  url: https://www.tocinstitute.org/theory-of-constraints.html
+  fetched: '2026-12-22'
+  tier: T3
+  kind: review
+  publisher_sells: true
+  credibility: 0.5
+  archive: docs/research/sources/src-innov-toc.md
+  raw: docs/research/sources/raw/src-innov-toc.html
+  markdown: docs/research/sources/md/src-innov-toc.md
+  sha256: c0835371c53ba4a9b96b1fd451d88477a432b5720500b628ed2e6c36c87cd2d8
+  bytes: 69475
+  used_in: []
+  claims:
+  - 'A system''s throughput is limited by its constraint; improving anything other than the bottleneck does not raise output, so the capability that raises the bottleneck''s throughput is worth more than any improvement elsewhere.'
+- id: src-innov-tps
+  stale: false
+  title: 'Toyota Production System'
+  publisher: 'Toyota Motor Corporation'
+  url: https://global.toyota/en/company/vision-and-philosophy/production-system/
+  fetched: '2026-12-22'
+  tier: T2
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.5
+  archive: docs/research/sources/src-innov-tps.md
+  raw: docs/research/sources/raw/src-innov-tps.html
+  markdown: docs/research/sources/md/src-innov-tps.md
+  sha256: 3238a410498b86e013dce87adb9c1e5a4fd79b91267acc69faef6ab99197124f
+  bytes: 27296
+  used_in: []
+  claims:
+  - 'The Toyota Production System defines production improvement as the elimination of waste (muda), inconsistency and overburden, and shortens lead time by removing work rather than speeding it up. The eight waste categories are the checklist this lens applies to a user''s workflow.'
+- id: src-innov-stride
+  stale: false
+  title: 'Threats, Microsoft Threat Modeling Tool (STRIDE)'
+  publisher: 'Microsoft'
+  url: https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats
+  fetched: '2026-12-22'
+  tier: T1
+  kind: vendor
+  publisher_sells: false
+  credibility: 0.65
+  archive: docs/research/sources/src-innov-stride.md
+  raw: docs/research/sources/raw/src-innov-stride.html
+  markdown: docs/research/sources/md/src-innov-stride.md
+  sha256: 45d53db6c8a094ed2184ea66201f16a2721d20700db7a7a0cf57f9a9eee7b24c
+  bytes: 50677
+  used_in: []
+  claims:
+  - 'STRIDE enumerates six threat classes (spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege); each threat against the product that no control covers is a security capability candidate.'
+- id: src-innov-asvs
+  stale: false
+  title: 'OWASP Application Security Verification Standard'
+  publisher: 'OWASP Foundation'
+  url: https://github.com/OWASP/ASVS
+  fetched: '2026-12-22'
+  tier: T1
+  kind: oss
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-innov-asvs.md
+  raw: docs/research/sources/raw/src-innov-asvs.txt
+  markdown: docs/research/sources/md/src-innov-asvs.md
+  sha256: a8a03a36f12cb6e1d45ac7a534814ed7bebf9651f80d430ea94e240dc914ed41
+  bytes: 11579
+  used_in: []
+  claims:
+  - 'ASVS is a catalogue of verifiable application security requirements at three assurance levels; each requirement the product fails is a candidate, and the catalogue bounds the security search so it is not left to imagination.'
+- id: src-innov-roth
+  stale: false
+  title: 'The Theory and Practice of Market Design (Nobel Prize lecture, 2012)'
+  publisher: 'Alvin E. Roth, Nobel Foundation'
+  url: https://www.nobelprize.org/uploads/2018/06/roth-lecture.pdf
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.7
+  archive: docs/research/sources/src-innov-roth.md
+  raw: docs/research/sources/raw/src-innov-roth.txt
+  markdown: docs/research/sources/md/src-innov-roth.md
+  sha256: 02bbc2301ac4be8ea8774e0eca10d5dd96946a7a026602fc7ccd7d04cdca1079
+  bytes: 66211
+  used_in: []
+  claims:
+  - 'Market design treats the rules of a transaction as the design object: a matching is stable when no pair would rather be matched to each other, and a rule that makes truthful reporting the best strategy reaches outcomes no cleverer rule can improve on (the revelation principle). Each rule that removes an incentive to misreport is a platform capability.'
+- id: src-innov-ck-theory
+  stale: false
+  title: 'A New Approach of Innovative Design: an Introduction to C-K Theory (ICED 03)'
+  publisher: 'Armand Hatchuel and Benoit Weil, Design Society'
+  url: https://www.designsociety.org/publication/24204/a_new_approach_of_innovative_design_an_introduction_to_c-k_theory
+  fetched: '2026-12-22'
+  tier: T1
+  kind: paper
+  publisher_sells: false
+  tested: asserted
+  tested_note: 'A theory paper with worked design cases, not an experiment: nothing was measured against a control.'
+  credibility: 0.35
+  archive: docs/research/sources/src-innov-ck-theory.md
+  raw: docs/research/sources/raw/src-innov-ck-theory.txt
+  markdown: docs/research/sources/md/src-innov-ck-theory.md
+  sha256: b9f0a9c056ae33ac0650cac2d9202c1a28dd63e3ccd7a08fc0ed9ae64931623a
+  bytes: 51259
+  used_in: []
+  claims:
+  - 'C-K theory separates a space of concepts (propositions with no logical status) from a space of knowledge; design is their joint expansion through four operators, so a concept is elaborated by adding properties and asking what must become known for it to be decided. Each unknown is a capability candidate and each known a constraint.'
+- id: src-innov-fogg
+  stale: false
+  title: 'The Fogg Behavior Model'
+  publisher: 'BJ Fogg, behaviormodel.org'
+  url: https://www.behaviormodel.org/
+  fetched: '2026-12-22'
+  tier: T3
+  kind: vendor_blog
+  publisher_sells: true
+  credibility: 0.35
+  archive: docs/research/sources/src-innov-fogg.md
+  raw: docs/research/sources/raw/src-innov-fogg.html
+  markdown: docs/research/sources/md/src-innov-fogg.md
+  sha256: cb9abd8523a38d43c883261922153b316439007915a3ad2ba72644e34225676a
+  bytes: 280278
+  used_in: []
+  claims:
+  - 'A behaviour occurs when motivation, ability and a prompt converge at the same moment; each element names a feature (raise motivation, lower effort, place the prompt where the user already is). The model describes behaviour, it does not predict that a feature will work.'
+- id: src-innov-rogers
+  stale: false
+  title: 'Diffusion of innovations (encyclopaedia summary of Rogers, 1962)'
+  publisher: 'Wikipedia'
+  url: https://en.wikipedia.org/wiki/Diffusion_of_innovations
+  fetched: '2026-12-22'
+  tier: T3
+  kind: review
+  publisher_sells: false
+  credibility: 0.4
+  archive: docs/research/sources/src-innov-rogers.md
+  raw: docs/research/sources/raw/src-innov-rogers.html
+  markdown: docs/research/sources/md/src-innov-rogers.md
+  sha256: d7f2adb397c1ea53ba8651caa275c0d143e41339d3a8f77a447dfae54ecb76a7
+  bytes: 596767
+  used_in: []
+  claims:
+  - 'Adoption is judged on relative advantage, compatibility, complexity, trialability and observability; each attribute the product does not make visible is an adoption capability candidate. This is a tertiary summary; Rogers'' book is not archived.'
+- id: src-innov-sufield
+  stale: false
+  title: '76 standard inventive solutions (Altshuller''s standard solutions, classed by Su-Field)'
+  publisher: 'MATRIZ (International TRIZ Association)'
+  url: https://matriz.org/wp-content/uploads/2025/09/Altshuller_76-standard-inventive-solutions_en.pdf
+  fetched: '2026-12-22'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-innov-sufield.md
+  raw: docs/research/sources/raw/src-innov-sufield.txt
+  markdown: docs/research/sources/md/src-innov-sufield.md
+  sha256: 8a1eca9161822b336c59f8e43b91dcaa4decca58efbb887add90861c981934a6
+  bytes: 35072
+  used_in: []
+  claims:
+  - 'Su-Field analysis models a problem as two substances and a field, and the 76 standard solutions are classed by what is wrong with the model: class 1 builds or destroys Su-Fields (incomplete, not working, harmful), later classes develop them, move to the micro level, measure, and combine. Each applicable standard is a structural alternative to the current design.'
+- id: src-innov-vsm
+  stale: false
+  title: 'Viable system model (encyclopaedia summary of Beer)'
+  publisher: 'Wikipedia'
+  url: https://en.wikipedia.org/wiki/Viable_system_model
+  fetched: '2026-12-22'
+  tier: T3
+  kind: review
+  publisher_sells: false
+  credibility: 0.4
+  archive: docs/research/sources/src-innov-vsm.md
+  raw: docs/research/sources/raw/src-innov-vsm.html
+  markdown: docs/research/sources/md/src-innov-vsm.md
+  sha256: ea722c4482cd99a97103f3965c1c8cc0b0a4b270c90492023893cf98a2a5e618
+  bytes: 138009
+  used_in: []
+  claims:
+  - 'A viable system has five interacting subsystems (operations, coordination, control, intelligence, policy), and algedonic alerts carry local failure straight to policy; a product or the organisation around it that lacks one of the five or the alerting channel is incomplete. This is a tertiary summary; Beer''s books are not archived.'
+- id: src-innov-dsm
+  stale: false
+  title: 'Introduction to the Design Structure Matrix'
+  publisher: 'DSM Web (dependency and structure modelling community)'
+  url: https://dsmweb.org/introduction-to-dsm/
+  fetched: '2026-12-22'
+  tier: T2
+  kind: review
+  publisher_sells: false
+  credibility: 0.55
+  archive: docs/research/sources/src-innov-dsm.md
+  raw: docs/research/sources/raw/src-innov-dsm.html
+  markdown: docs/research/sources/md/src-innov-dsm.md
+  sha256: 59c8761a8efeb1b8c61b7cf9a5a581280b1daf6bcff09a07afee6411b2db477e
+  bytes: 166124
+  used_in: []
+  claims:
+  - 'A design structure matrix lists system elements against themselves and marks dependencies; ordering the matrix exposes cycles (work that cannot proceed in parallel) and clusters (candidate modules), so each cycle and each unwanted coupling is an architecture capability or refactor candidate.'
+- id: src-innov-axiomatic
+  stale: false
+  title: 'Axiomatic design (encyclopaedia summary of Suh)'
+  publisher: 'Wikipedia'
+  url: https://en.wikipedia.org/wiki/Axiomatic_design
+  fetched: '2026-12-22'
+  tier: T3
+  kind: review
+  publisher_sells: false
+  credibility: 0.4
+  archive: docs/research/sources/src-innov-axiomatic.md
+  raw: docs/research/sources/raw/src-innov-axiomatic.html
+  markdown: docs/research/sources/md/src-innov-axiomatic.md
+  sha256: 1e7557a6df7a76b38a7d3fa2d703de96ffa6a849c3d7cd0a1f59db43196c4a87
+  bytes: 136503
+  used_in: []
+  claims:
+  - 'Axiomatic design maps functional requirements to design parameters and asks that the mapping be independent: where one parameter serves several requirements the design is coupled and a change propagates. The second axiom prefers the design with less information content, that is, the one more likely to meet its requirement. This is a tertiary summary; Suh''s book is not archived.'

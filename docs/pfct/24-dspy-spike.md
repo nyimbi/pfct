@@ -252,6 +252,18 @@ Pain P-1 (success on weak evidence) at prompt level: TRIZ contradiction between 
 | A compiled small model matches a larger model on prose | J-2 | 10x question, technology push | - | - | assumption: measure held-out scores of the smaller compiled model against the larger prose baseline | - | - | - |
 | Verdicts survive paraphrase of the fixture text | P-1 | analogy (field testing) | - | - | assumption: test ten paraphrases per fixture and measure the verdict flip rate | - | - | - |
 
+Retrospective lenses added 2026-12-22, after this lane's pool was built:
+- No candidate from quality attributes (ISO/IEC 25010): the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from six paths: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from constraints and waste: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from the threat model: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from mechanism design: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from C-K theory: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from TRIZ Su-Field: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from the Viable System Model: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from axiomatic design and DSM: the lens postdates this lane's pool; the next run of this lane applies it.
+- No candidate from adoption: the lens postdates this lane's pool; the next run of this lane applies it.
+
 ### AI-native analysis
 
 This domain is the AI-native machinery itself: signatures are the intelligence contract, metrics are the guardrail, and the runner's token spend is the cost the harness design must justify per completed compiled prompt. Deterministic-by-design parts (fixture validation, metric wrappers) stay code; model calls are reserved for proposals and evaluations whose outputs the metrics can score.

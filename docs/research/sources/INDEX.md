@@ -517,3 +517,17 @@ Manifest for `docs/research/sources.yaml`, per `RESEARCH.md` section 4. Every so
 | src-dr-veriscore-full | 038b8ba0a796 | 564986 | T1 | review | 0.75 | src-dr-veriscore-full.html | src-dr-veriscore-full.md | deep-research-sota report |
 | src-dr-dpr-full | 008a9e2cb2af | 219206 | T1 | review | 0.75 | src-dr-dpr-full.html | src-dr-dpr-full.md | deep-research-sota report |
 | src-dr-webgpt-full | ce2b14b598b5 | 315724 | T1 | review | 0.75 | src-dr-webgpt-full.html | src-dr-webgpt-full.md | deep-research-sota report |
+| src-innov-quality-attributes | f6c346299a9d | 28410 | T2 | review | 0.6 | src-innov-quality-attributes.html | src-innov-quality-attributes.md | innovation lenses |
+| src-innov-six-paths | 413bceb3ed81 | 174203 | T2 | vendor | 0.5 | src-innov-six-paths.html | src-innov-six-paths.md | innovation lenses |
+| src-innov-toc | c0835371c53b | 69475 | T3 | review | 0.5 | src-innov-toc.html | src-innov-toc.md | innovation lenses |
+| src-innov-tps | 3238a410498b | 27296 | T2 | vendor | 0.5 | src-innov-tps.html | src-innov-tps.md | innovation lenses |
+| src-innov-stride | 45d53db6c8a0 | 50677 | T1 | vendor | 0.65 | src-innov-stride.html | src-innov-stride.md | innovation lenses |
+| src-innov-asvs | a8a03a36f12c | 11579 | T1 | oss | 0.7 | src-innov-asvs.txt | src-innov-asvs.md | innovation lenses |
+| src-innov-roth | 02bbc2301ac4 | 66211 | T1 | review | 0.7 | src-innov-roth.txt | src-innov-roth.md | innovation lenses |
+| src-innov-ck-theory | b9f0a9c056ae | 51259 | T1 | paper | 0.35 | src-innov-ck-theory.txt | src-innov-ck-theory.md | innovation lenses |
+| src-innov-fogg | cb9abd8523a3 | 280278 | T3 | vendor_blog | 0.35 | src-innov-fogg.html | src-innov-fogg.md | innovation lenses |
+| src-innov-rogers | d7f2adb397c1 | 596767 | T3 | review | 0.4 | src-innov-rogers.html | src-innov-rogers.md | innovation lenses |
+| src-innov-sufield | 8a1eca916182 | 35072 | T2 | review | 0.55 | src-innov-sufield.txt | src-innov-sufield.md | innovation lenses |
+| src-innov-vsm | ea722c4482cd | 138009 | T3 | review | 0.4 | src-innov-vsm.html | src-innov-vsm.md | innovation lenses |
+| src-innov-dsm | 59c8761a8efe | 166124 | T2 | review | 0.55 | src-innov-dsm.html | src-innov-dsm.md | innovation lenses |
+| src-innov-axiomatic | 1e7557a6df7a | 136503 | T3 | review | 0.4 | src-innov-axiomatic.html | src-innov-axiomatic.md | innovation lenses |

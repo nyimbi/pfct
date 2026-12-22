@@ -218,6 +218,18 @@ GENERATOR_LENSES = (
 	("10x", r"\b10x\b|forcing question"),
 	("kano", r"\bkano\b"),
 	("working-backwards", r"working backwards|pr[/-]?faq|press release"),
+	# Structure-side generators (2026-12-22): candidates from the product's own
+	# qualities, threats, couplings and rules rather than from demand.
+	("quality-attributes", r"iso[/ ]?iec 25010|quality attribute|non-?functional requirement|quality characteristic"),
+	("six-paths", r"six paths|alternative industries|strategic group|chain of buyers|complementary offerings"),
+	("constraints-waste", r"bottleneck|theory of constraints|value stream|eight wastes|constraints and waste"),
+	("threat-model", r"\bstride\b|\basvs\b|threat model|attack surface"),
+	("mechanism-design", r"mechanism design|incentive[- ]compatible|revelation principle|matching market"),
+	("ck-theory", r"c-?k theory|concept[- ]knowledge|hatchuel"),
+	("adoption", r"diffusion of innovations|rogers|fogg|hooked model|trialability|\badoption\b"),
+	("triz-sufield", r"su-?field|substance[- ]field|76 standard|standard solutions|function trimming"),
+	("vsm", r"viable system|stafford beer|algedonic"),
+	("axiomatic-dsm", r"axiomatic design|design structure matrix|\bdsm\b|coupling matrix"),
 )
 POOL_COLUMNS = ("candidate", "pain", "lenses", "evidence", "kano", "verdict")
 # The deepened standard (prompts/innovation.md): recommended, not required, so
