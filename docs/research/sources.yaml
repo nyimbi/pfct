@@ -10407,3 +10407,498 @@ sources:
   used_in: []
   claims:
   - 'X''s practice is to aim for 10x rather than 10 percent improvements because a 10x target cannot be reached by refining existing methods and forces new approaches.'
+- id: src-dr-adaptive-full
+  stale: false
+  title: adaptive
+  publisher: paper authors
+  url: https://arxiv.org/html/2403.14403
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-adaptive-full.md
+  raw: docs/research/sources/raw/src-dr-adaptive-full.html
+  markdown: docs/research/sources/md/src-dr-adaptive-full.md
+  sha256: 88a13ad3486546eedc8e71e8dc4659f273bd0ac77a2884e1df659cdc6302e836
+  bytes: 311210
+  used_in: []
+  claims: []
+- id: src-dr-alce-full
+  stale: false
+  title: Enabling Large Language Models to Generate Text with Citations
+  publisher: paper authors
+  url: https://arxiv.org/html/2305.14627
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-alce-full.md
+  raw: docs/research/sources/raw/src-dr-alce-full.html
+  markdown: docs/research/sources/md/src-dr-alce-full.md
+  sha256: 7653e6151599b3bacaec005c975a904bfc5cb8560167bbdea7c7a56a437cf2fd
+  bytes: 513237
+  used_in: []
+  claims: []
+- id: src-dr-argus-full
+  stale: false
+  title: argus
+  publisher: paper authors
+  url: https://arxiv.org/html/2605.16217
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-argus-full.md
+  raw: docs/research/sources/raw/src-dr-argus-full.html
+  markdown: docs/research/sources/md/src-dr-argus-full.md
+  sha256: dd212fbd1e689afdb1ac5c1cc5e9facd430eedad7483e8380f2f10fd11875b61
+  bytes: 269142
+  used_in: []
+  claims: []
+- id: src-dr-bm25-full
+  stale: false
+  title: 'The Probabilistic Relevance Framework: BM25 and Beyond'
+  publisher: paper authors
+  url: https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-bm25-full.md
+  raw: docs/research/sources/raw/src-dr-bm25-full.pdf
+  markdown: docs/research/sources/md/src-dr-bm25-full.md
+  sha256: 11a9ef825dfd3fe50c8621273d02ea26b6f502b60379db9519d6c5c10de4fd25
+  bytes: 423997
+  used_in: []
+  claims: []
+- id: src-dr-browsecomp-full
+  stale: false
+  title: browsecomp
+  publisher: paper authors
+  url: https://arxiv.org/html/2504.12516
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-browsecomp-full.md
+  raw: docs/research/sources/raw/src-dr-browsecomp-full.html
+  markdown: docs/research/sources/md/src-dr-browsecomp-full.md
+  sha256: 48b353bfedc1fb03504b22f1e3cb929671f9627d5fee7d3eb28d0477bd32a141
+  bytes: 233758
+  used_in: []
+  claims: []
+- id: src-dr-calibration-full
+  stale: false
+  title: calibration
+  publisher: paper authors
+  url: https://arxiv.org/html/1706.04599
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-calibration-full.md
+  raw: docs/research/sources/raw/src-dr-calibration-full.html
+  markdown: docs/research/sources/md/src-dr-calibration-full.md
+  sha256: 5f918a061202af214ce56221367f05f834a910a76d6f8379f21b1634d7bc6481
+  bytes: 327631
+  used_in: []
+  claims: []
+- id: src-dr-colbert-full
+  stale: false
+  title: 'ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT'
+  publisher: paper authors
+  url: https://arxiv.org/html/2004.12832
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-colbert-full.md
+  raw: docs/research/sources/raw/src-dr-colbert-full.html
+  markdown: docs/research/sources/md/src-dr-colbert-full.md
+  sha256: 0973b111690b0edc0a9c26349bfe318da481c57493d03417272c5579766d2a6c
+  bytes: 223928
+  used_in: []
+  claims: []
+- id: src-dr-facts-full
+  stale: false
+  title: 'The FACTS Grounding Leaderboard: Benchmarking LLMs’ Ability to Ground Responses to Long-Form
+    Input'
+  publisher: paper authors
+  url: https://arxiv.org/html/2501.03200
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-facts-full.md
+  raw: docs/research/sources/raw/src-dr-facts-full.html
+  markdown: docs/research/sources/md/src-dr-facts-full.md
+  sha256: b379dcaeb5c7fe5ae464f23277583a59eb4456c54abfe6160180a58f96ace317
+  bytes: 628114
+  used_in: []
+  claims: []
+- id: src-dr-factscore-full
+  stale: false
+  title: factscore
+  publisher: paper authors
+  url: https://arxiv.org/html/2305.14251
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-factscore-full.md
+  raw: docs/research/sources/raw/src-dr-factscore-full.html
+  markdown: docs/research/sources/md/src-dr-factscore-full.md
+  sha256: c5affb1b9df2ebeb2b68fc550ccf4e07fb0070c76afa2d8aff3445f909373e35
+  bytes: 483249
+  used_in: []
+  claims: []
+- id: src-dr-flare-full
+  stale: false
+  title: Active Retrieval Augmented Generation
+  publisher: paper authors
+  url: https://arxiv.org/html/2305.06983
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-flare-full.md
+  raw: docs/research/sources/raw/src-dr-flare-full.html
+  markdown: docs/research/sources/md/src-dr-flare-full.md
+  sha256: 00641c2a553cf27047631d3b81fbc01ecccaedd699197d795988f7586c307fff
+  bytes: 299685
+  used_in: []
+  claims: []
+- id: src-dr-hybrid-full
+  stale: false
+  title: 'Hybrid Deep Searcher: Scalable Parallel and Sequential Search Reasoning'
+  publisher: paper authors
+  url: https://arxiv.org/html/2508.19113
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-hybrid-full.md
+  raw: docs/research/sources/raw/src-dr-hybrid-full.html
+  markdown: docs/research/sources/md/src-dr-hybrid-full.md
+  sha256: cdb4cd8fd371f3d07634e17fb9ad497a8a3ebe404d7b09ccfb496c5468e0534a
+  bytes: 646582
+  used_in: []
+  claims: []
+- id: src-dr-ircot-full
+  stale: false
+  title: ircot
+  publisher: paper authors
+  url: https://arxiv.org/html/2212.10509
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-ircot-full.md
+  raw: docs/research/sources/raw/src-dr-ircot-full.html
+  markdown: docs/research/sources/md/src-dr-ircot-full.md
+  sha256: 22676c902fcb47f48d3fea812bfa61d43bf56df0df58da4ab6c330c7328679e2
+  bytes: 828207
+  used_in: []
+  claims: []
+- id: src-dr-longcite-full
+  stale: false
+  title: 'LongCite: Enabling LLMs to Generate Fine-grained Citations in Long-Context QA'
+  publisher: paper authors
+  url: https://arxiv.org/html/2409.02897
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-longcite-full.md
+  raw: docs/research/sources/raw/src-dr-longcite-full.html
+  markdown: docs/research/sources/md/src-dr-longcite-full.md
+  sha256: c88e469253404df9339e8e8b13f52cbf9164fb5e7d59d06361a04a297fc341f9
+  bytes: 342266
+  used_in: []
+  claims: []
+- id: src-dr-mast-full
+  stale: false
+  title: Why Do Multi-Agent LLM Systems Fail?
+  publisher: paper authors
+  url: https://arxiv.org/html/2503.13657
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-mast-full.md
+  raw: docs/research/sources/raw/src-dr-mast-full.html
+  markdown: docs/research/sources/md/src-dr-mast-full.md
+  sha256: 252e1c7721675e902c6ebd8f757134830ff99ef4258898935923e6164fb80183
+  bytes: 1780114
+  used_in: []
+  claims: []
+- id: src-dr-monot5-full
+  stale: false
+  title: Document Ranking with a Pretrained Sequence-to-Sequence Model
+  publisher: paper authors
+  url: https://arxiv.org/html/2003.06713
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-monot5-full.md
+  raw: docs/research/sources/raw/src-dr-monot5-full.html
+  markdown: docs/research/sources/md/src-dr-monot5-full.md
+  sha256: 465f2c2ac7998d333181f8a6d83407b92ae6196e6dc329ef20997296fa5074a9
+  bytes: 92003
+  used_in: []
+  claims: []
+- id: src-dr-mtbench-full
+  stale: false
+  title: mtbench
+  publisher: paper authors
+  url: https://arxiv.org/html/2306.05685
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-mtbench-full.md
+  raw: docs/research/sources/raw/src-dr-mtbench-full.html
+  markdown: docs/research/sources/md/src-dr-mtbench-full.md
+  sha256: 358acd1c14f10a279ebe9f1d8bae5948fd0a43807b39f2a956dfa78eb4a3c391
+  bytes: 248491
+  used_in: []
+  claims: []
+- id: src-dr-position-full
+  stale: false
+  title: 'Judging the Judges: A Systematic Study of Position Bias in LLM-as-a-Judge'
+  publisher: paper authors
+  url: https://arxiv.org/html/2406.07791
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-position-full.md
+  raw: docs/research/sources/raw/src-dr-position-full.html
+  markdown: docs/research/sources/md/src-dr-position-full.md
+  sha256: d7182afe2026c0c122b789b8411a6d74e0968f4d7f89e8ab2c5e568bd30297a3
+  bytes: 311790
+  used_in: []
+  claims: []
+- id: src-dr-rag-full
+  stale: false
+  title: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks
+  publisher: paper authors
+  url: https://arxiv.org/html/2005.11401
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-rag-full.md
+  raw: docs/research/sources/raw/src-dr-rag-full.html
+  markdown: docs/research/sources/md/src-dr-rag-full.md
+  sha256: 6b9053c6a541646915e1b51b777a4536bd150b81cc19c2f22faf048252544b78
+  bytes: 244187
+  used_in: []
+  claims: []
+- id: src-dr-react-full
+  stale: false
+  title: 'ReAct: Synergizing Reasoning and Acting in Language Models'
+  publisher: paper authors
+  url: https://arxiv.org/html/2210.03629
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-react-full.md
+  raw: docs/research/sources/raw/src-dr-react-full.html
+  markdown: docs/research/sources/md/src-dr-react-full.md
+  sha256: a30111b3cc386f2f8d443d6d60ae2b3ad66fd3b4567ec9160088cd3a98c6eb15
+  bytes: 547036
+  used_in: []
+  claims: []
+- id: src-dr-rerankreason-full
+  stale: false
+  title: 'Rerank Before You Reason: Analyzing Reranking Tradeoffs through Effective Token Cost in Deep
+    Search Agents'
+  publisher: paper authors
+  url: https://arxiv.org/html/2601.14224
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-rerankreason-full.md
+  raw: docs/research/sources/raw/src-dr-rerankreason-full.html
+  markdown: docs/research/sources/md/src-dr-rerankreason-full.md
+  sha256: 4b4cf5cf76b6ac4c24bfd9b425a939f126fd80842f93de2634fc32f47bb61560
+  bytes: 391248
+  used_in: []
+  claims: []
+- id: src-dr-rrf-full
+  stale: false
+  title: Reciprocal Rank Fusion
+  publisher: paper authors
+  url: https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-rrf-full.md
+  raw: docs/research/sources/raw/src-dr-rrf-full.pdf
+  markdown: docs/research/sources/md/src-dr-rrf-full.md
+  sha256: 5c1f9f1fe0d80f67d82041bbe151ea17437bc7a7d9a920564cf122d1b09eafb5
+  bytes: 66196
+  used_in: []
+  claims: []
+- id: src-dr-safe-full
+  stale: false
+  title: Long-form factuality in large language models
+  publisher: paper authors
+  url: https://arxiv.org/html/2403.18802
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-safe-full.md
+  raw: docs/research/sources/raw/src-dr-safe-full.html
+  markdown: docs/research/sources/md/src-dr-safe-full.md
+  sha256: 7c398bb3de2fd71d55e82c1f9ec1b0fb3ccb62551b1042f671dada90558cb163
+  bytes: 1241284
+  used_in: []
+  claims: []
+- id: src-dr-searchr1-full
+  stale: false
+  title: 'Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning'
+  publisher: paper authors
+  url: https://arxiv.org/html/2503.09516
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-searchr1-full.md
+  raw: docs/research/sources/raw/src-dr-searchr1-full.html
+  markdown: docs/research/sources/md/src-dr-searchr1-full.md
+  sha256: 951e464fbf3106938dd06f259ddfe50fc8143c6be42f4afed929f2d51261ab10
+  bytes: 455990
+  used_in: []
+  claims: []
+- id: src-dr-selfcorrect-full
+  stale: false
+  title: Large Language Models Cannot Self-Correct Reasoning Yet
+  publisher: paper authors
+  url: https://arxiv.org/html/2310.01798
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-selfcorrect-full.md
+  raw: docs/research/sources/raw/src-dr-selfcorrect-full.html
+  markdown: docs/research/sources/md/src-dr-selfcorrect-full.md
+  sha256: 81ad2fb57e31ca34fdeb103ba74baa00c1091ffa06ab6a649103a7065f45155d
+  bytes: 397542
+  used_in: []
+  claims: []
+- id: src-dr-selfrag-full
+  stale: false
+  title: 'Self-rag: Learning to Retrieve, Generate, and Critique through Self-Reflection'
+  publisher: paper authors
+  url: https://arxiv.org/html/2310.11511
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-selfrag-full.md
+  raw: docs/research/sources/raw/src-dr-selfrag-full.html
+  markdown: docs/research/sources/md/src-dr-selfrag-full.md
+  sha256: fd558a8ddccecd96289fa85f396e5e3ad973baa1d273e016e4ae5542fb3ad80e
+  bytes: 857418
+  used_in: []
+  claims: []
+- id: src-dr-soars-full
+  stale: false
+  title: 'SOARS: System One Assisted Reranking for Agentic Search'
+  publisher: paper authors
+  url: https://arxiv.org/html/2611.32917
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-soars-full.md
+  raw: docs/research/sources/raw/src-dr-soars-full.html
+  markdown: docs/research/sources/md/src-dr-soars-full.md
+  sha256: f85b090172c6cd3c150a599b03e9c18bc729f046bef2537da8ff4f3efb9cd7c7
+  bytes: 250805
+  used_in: []
+  claims: []
+- id: src-dr-storm-full
+  stale: false
+  title: storm
+  publisher: paper authors
+  url: https://arxiv.org/html/2402.14207
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-storm-full.md
+  raw: docs/research/sources/raw/src-dr-storm-full.html
+  markdown: docs/research/sources/md/src-dr-storm-full.md
+  sha256: 514555406dce70ba18e82cb111755eca26fd43fd61bda6ac4b7817fe7ce97e39
+  bytes: 498668
+  used_in: []
+  claims: []
+- id: src-dr-verifastscore-full
+  stale: false
+  title: 'VeriFastScore: Speeding up long-form factuality evaluation'
+  publisher: paper authors
+  url: https://arxiv.org/html/2505.16973
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-verifastscore-full.md
+  raw: docs/research/sources/raw/src-dr-verifastscore-full.html
+  markdown: docs/research/sources/md/src-dr-verifastscore-full.md
+  sha256: e4f36dfcb036739702da2c796cb3dbe0f7a7b33dc6fed6bc346d0ee213c1891e
+  bytes: 315095
+  used_in: []
+  claims: []
+- id: src-dr-veriscore-full
+  stale: false
+  title: veriscore
+  publisher: paper authors
+  url: https://arxiv.org/html/2406.19276
+  fetched: '2026-12-22'
+  tier: T1
+  kind: review
+  publisher_sells: false
+  credibility: 0.75
+  archive: docs/research/sources/src-dr-veriscore-full.md
+  raw: docs/research/sources/raw/src-dr-veriscore-full.html
+  markdown: docs/research/sources/md/src-dr-veriscore-full.md
+  sha256: 038b8ba0a796c0e4199199fd63bd0678bd365158c66d38b721c74161917dcadb
+  bytes: 564986
+  used_in: []
+  claims: []
