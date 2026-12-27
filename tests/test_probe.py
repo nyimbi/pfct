@@ -20,7 +20,7 @@ class ProbeTest(unittest.TestCase):
 		self.root = tmp.name
 		os.makedirs(os.path.join(self.root, "docs", "pfct"))
 
-	def probe(self, *entries):
+	def probe(self, *entries: tuple[str, str, str]) -> Report:
 		body = "invariants:\n" + "".join(
 			ENTRY.format(id=i, severity=s, run=r) for i, s, r in entries
 		)
@@ -30,7 +30,7 @@ class ProbeTest(unittest.TestCase):
 		check_probe(report)
 		return report
 
-	def flag(self, present):
+	def flag(self, present: bool) -> None:
 		path = os.path.join(self.root, "ok")
 		if present:
 			open(path, "w").close()
@@ -104,7 +104,7 @@ class FormsCensusAdvisoryTest(unittest.TestCase):
 		self.root = tmp.name
 		os.makedirs(os.path.join(self.root, "docs", "pfct"))
 
-	def probe(self, *entries):
+	def probe(self, *entries: tuple[str, str, str]) -> Report:
 		body = "invariants:\n" + "".join(
 			ENTRY.format(id=i, severity=s, run=r) for i, s, r in entries
 		)
@@ -142,7 +142,7 @@ class SecurityPerformanceAdvisoryTest(unittest.TestCase):
 		self.root = tmp.name
 		os.makedirs(os.path.join(self.root, "docs", "pfct"))
 
-	def probe(self, *entries):
+	def probe(self, *entries: tuple[str, str, str]) -> Report:
 		body = "invariants:\n" + "".join(
 			ENTRY.format(id=i, severity=s, run=r) for i, s, r in entries
 		)
@@ -152,7 +152,7 @@ class SecurityPerformanceAdvisoryTest(unittest.TestCase):
 		check_probe(report)
 		return report
 
-	def write_aim(self, text):
+	def write_aim(self, text: str) -> None:
 		with open(os.path.join(self.root, "docs", "pfct", "aim.md"), "w", encoding="utf-8") as fh:
 			fh.write(text)
 
@@ -190,7 +190,7 @@ class ArchitectureAdvisoryTest(unittest.TestCase):
 		self.root = tmp.name
 		os.makedirs(os.path.join(self.root, "docs", "pfct"))
 
-	def probe(self, *entries):
+	def probe(self, *entries: tuple[str, str, str]) -> Report:
 		body = "invariants:\n" + "".join(
 			ENTRY.format(id=i, severity=s, run=r) for i, s, r in entries
 		)
@@ -252,7 +252,7 @@ class AffordanceAdvisoryTest(unittest.TestCase):
 		self.root = tmp.name
 		os.makedirs(os.path.join(self.root, "docs", "pfct"))
 
-	def probe(self, *entries):
+	def probe(self, *entries: tuple[str, str, str]) -> Report:
 		body = "invariants:\n" + "".join(
 			ENTRY.format(id=i, severity=s, run=r) for i, s, r in entries
 		)
@@ -262,7 +262,7 @@ class AffordanceAdvisoryTest(unittest.TestCase):
 		check_probe(report)
 		return report
 
-	def write_aim(self, text):
+	def write_aim(self, text: str) -> None:
 		with open(os.path.join(self.root, "docs", "pfct", "aim.md"), "w", encoding="utf-8") as fh:
 			fh.write(text)
 
@@ -290,7 +290,7 @@ class PageCensusAdvisoryTest(unittest.TestCase):
 		self.root = tmp.name
 		os.makedirs(os.path.join(self.root, "docs", "pfct"))
 
-	def probe(self, *entries):
+	def probe(self, *entries: tuple[str, str, str]) -> Report:
 		body = "invariants:\n" + "".join(
 			ENTRY.format(id=i, severity=s, run=r) for i, s, r in entries
 		)
@@ -300,7 +300,7 @@ class PageCensusAdvisoryTest(unittest.TestCase):
 		check_probe(report)
 		return report
 
-	def write_aim(self, text):
+	def write_aim(self, text: str) -> None:
 		with open(os.path.join(self.root, "docs", "pfct", "aim.md"), "w", encoding="utf-8") as fh:
 			fh.write(text)
 

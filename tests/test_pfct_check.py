@@ -13,16 +13,21 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from collections.abc import Callable, Sequence
+from typing import Any, TypedDict
 from unittest import mock
 
 import yaml
 
 from narrative_fixtures import write_narratives
+from pfct_gates.lanes import GENERATOR_LENSES
+from pfct_gates.narratives import LENS_DIAGRAMS
 
 KIT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHECKER = os.path.join(KIT, "bin", "pfct_check.py")
 
 spec = importlib.util.spec_from_file_location("pfct_check", CHECKER)
+assert spec is not None and spec.loader is not None
 checker = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(checker)
 
@@ -34,7 +39,7 @@ ALL_ENUMS = {"standards": True, "competitors": True, "literature": True, "incide
 FRONTIER_STATEMENT = "Append-only log with per-row hash chain, 24 month retention, tamper alerts"
 
 
-def frontier():
+def frontier() -> dict[str, str]:
 	return {
 		"statement": FRONTIER_STATEMENT,
 		"source": "src-std",
@@ -43,7 +48,7 @@ def frontier():
 	}
 
 
-def entry(cid, domain, importance, klass, **extra):
+def entry(cid: str, domain: str, importance: str, klass: str, **extra: Any) -> dict[str, Any]:
 	row = {
 		"id": cid,
 		"domain": domain,
@@ -56,9 +61,26 @@ def entry(cid, domain, importance, klass, **extra):
 	return row
 
 
-def base_fixture():
+class TaxonomyFixture(TypedDict):
+	schema_version: int
+	keys: list[dict[str, Any]]
+
+
+class ModelFixture(TypedDict):
+	schema_version: int
+	capabilities: list[dict[str, Any]]
+
+
+class CapabilityFixture(TypedDict):
+	taxonomy: TaxonomyFixture
+	model: ModelFixture
+	plan_caps: list[str]
+	findings: list[dict[str, Any]]
+
+
+def base_fixture() -> CapabilityFixture:
 	"""A capability tree that passes check_capability with no failures."""
-	caps = [
+	caps: list[dict[str, Any]] = [
 		entry("audit.immutable_trail", "warnings", "critical", "partial", frontier=frontier()),
 		entry("warning.dissemination", "warnings", "table_stakes", "partial",
 			  competitors_offering=["C-01", "C-02"]),
@@ -66,7 +88,7 @@ def base_fixture():
 		entry("extra.saved_views", "warnings", "optional", "absent",
 			  deferral_reason="useful later; no buyer evidence yet"),
 	]
-	keys = [
+	keys: list[dict[str, Any]] = [
 		{"key": "audit.immutable_trail", "owner_service": "S-01", "introduced_by": 20,
 		 "description": "append-only audit"},
 		{"key": "extra.saved_views", "owner_service": "S-01", "introduced_by": 20,
@@ -92,27 +114,28 @@ def base_fixture():
 		keys.append({"key": cid, "owner_service": "S-00", "introduced_by": 10,
 					 "description": f"agentic {cluster}"})
 	keys.sort(key=lambda k: k["key"])
-	return {
+	fx: CapabilityFixture = {
 		"taxonomy": {"schema_version": 1, "keys": keys},
 		"model": {"schema_version": 1, "capabilities": caps},
 		"plan_caps": ["audit.immutable_trail", "warning.dissemination", "orders.index_coverage",
 					  "extra.saved_views"],
 		"findings": [],
 	}
+	return fx
 
 
 class CapabilityTree:
-	def __init__(self, root):
+	def __init__(self, root: str) -> None:
 		self.root = root
 
-	def write(self, relpath, data):
+	def write(self, relpath: str, data: Any) -> str:
 		path = os.path.join(self.root, relpath)
 		os.makedirs(os.path.dirname(path), exist_ok=True)
 		with open(path, "w", encoding="utf-8") as fh:
 			yaml.safe_dump(data, fh, sort_keys=False)
 		return path
 
-	def write_text(self, relpath, body):
+	def write_text(self, relpath: str, body: str) -> str:
 		path = os.path.join(self.root, relpath)
 		os.makedirs(os.path.dirname(path), exist_ok=True)
 		with open(path, "w", encoding="utf-8") as fh:
@@ -120,7 +143,7 @@ class CapabilityTree:
 		return path
 
 
-def build_tree(root, fx):
+def build_tree(root: str, fx: CapabilityFixture) -> CapabilityTree:
 	tree = CapabilityTree(root)
 	tree.write("docs/pfct/capability-taxonomy.yaml", fx["taxonomy"])
 	tree.write("docs/pfct/capability-model.yaml", fx["model"])
@@ -149,13 +172,13 @@ def build_tree(root, fx):
 	return tree
 
 
-def run_capability(root):
+def run_capability(root: str) -> Any:
 	report = checker.Report(root)
 	checker.check_capability(report)
 	return report
 
 
-def failures_about(report, needle):
+def failures_about(report: Any, needle: str) -> list[str]:
 	return [f for f in report.failures if needle in f]
 
 
@@ -168,7 +191,7 @@ class LaneDeclarationJoinTest(unittest.TestCase):
 		self.fx = base_fixture()
 		build_tree(self.tmp, self.fx)
 
-	def lane_path(self, name):
+	def lane_path(self, name: str) -> str:
 		return os.path.join(self.tmp, "docs/pfct", name)
 
 	def test_declared_key_missing_from_taxonomy_fails(self):
@@ -195,7 +218,7 @@ class CapabilityGateTest(unittest.TestCase):
 		self.tmp = tempfile.mkdtemp(prefix="pfct-test-")
 		self.addCleanup(shutil.rmtree, self.tmp, True)
 
-	def fresh(self, fx=None):
+	def fresh(self, fx: CapabilityFixture | None = None) -> tuple[CapabilityTree, CapabilityFixture]:
 		fx = fx or base_fixture()
 		return build_tree(self.tmp, fx), fx
 
@@ -376,7 +399,7 @@ class CliSmokeTest(unittest.TestCase):
 		self.tmp = tempfile.mkdtemp(prefix="pfct-cli-")
 		self.addCleanup(shutil.rmtree, self.tmp, True)
 
-	def run_checker(self, *args):
+	def run_checker(self, *args: str) -> subprocess.CompletedProcess[str]:
 		return subprocess.run(
 			[sys.executable, CHECKER, "--root", self.tmp, *args],
 			check=False, capture_output=True, text=True, timeout=120)
@@ -399,7 +422,7 @@ class CliSmokeTest(unittest.TestCase):
 class TemplateInvariantTest(unittest.TestCase):
 	"""README invariant 2: templates satisfy their own structural checks."""
 
-	def load_template(self, name):
+	def load_template(self, name: str) -> str:
 		path = os.path.join(KIT, "scaffold", "docs", "pfct", "_templates", name)
 		with open(path, encoding="utf-8") as fh:
 			return fh.read()
@@ -442,7 +465,7 @@ class TemplateInvariantTest(unittest.TestCase):
 
 
 
-def _wy(root, relpath, data):
+def _wy(root: str, relpath: str, data: Any) -> str:
 	path = os.path.join(root, relpath)
 	os.makedirs(os.path.dirname(path), exist_ok=True)
 	with open(path, "w", encoding="utf-8") as fh:
@@ -450,7 +473,7 @@ def _wy(root, relpath, data):
 	return path
 
 
-def _wt(root, relpath, body):
+def _wt(root: str, relpath: str, body: str) -> str:
 	path = os.path.join(root, relpath)
 	os.makedirs(os.path.dirname(path), exist_ok=True)
 	with open(path, "w", encoding="utf-8") as fh:
@@ -466,7 +489,7 @@ VALID_AXES = {
 }
 
 
-def valid_finding(**extra):
+def valid_finding(**extra: Any) -> dict[str, Any]:
 	row = {
 		"id": "F20-1",
 		"lane": 20,
@@ -490,7 +513,7 @@ class FindingsGateTest(unittest.TestCase):
 		self.tmp = tempfile.mkdtemp(prefix="pfct-findings-")
 		self.addCleanup(shutil.rmtree, self.tmp, True)
 
-	def build(self, findings, manual_body=""):
+	def build(self, findings: list[dict[str, Any]], manual_body: str = "") -> None:
 		_wt(self.tmp, "docs/pfct/README.md", "# PFCT run\n\n## Verdict\n\nThe platform works and billing is the risk.\n")
 		_wt(self.tmp, "docs/pfct/99-roadmap.md", "# Roadmap\n\n| Rank | Item | Effort | Exit criterion |\n|---:|---|---|---|\n| 1 | P-001 | low | tests pass |\n")
 		for name in ("disclosures.md", "out-of-scope.md"):
@@ -502,7 +525,7 @@ class FindingsGateTest(unittest.TestCase):
 		_wy(self.tmp, "docs/pfct/findings.yaml", {"schema_version": 1, "findings": findings})
 		_wy(self.tmp, "docs/pfct/99-completion-report.yaml", {"result": "complete"})
 
-	def run_phase7(self):
+	def run_phase7(self) -> Any:
 		report = checker.Report(self.tmp)
 		checker.phase7(report)
 		return report
@@ -551,14 +574,15 @@ class IntakeKindsTest(unittest.TestCase):
 		self.tmp = tempfile.mkdtemp(prefix="pfct-intake-")
 		self.addCleanup(shutil.rmtree, self.tmp, True)
 
-	def build(self, source, selected=False, extra=None, stack=None):
+	def build(self, source: dict[str, Any], selected: bool = False,
+			extra: dict[str, Any] | None = None, stack: dict[str, str] | None = None) -> None:
 		_wy(self.tmp, "docs/pfct/intake.yaml", {
 			"schema_version": 1,
 			"completed_at": "2026-12-10T00:00:00Z",
 			"stack": stack or {"id": "nextjs", "confidence": "measured",
 				"evidence": "package.json lists next; app/ directory present"},
 			"constraints": {"source": "inferred"},
-			"credentials": {"status": "absent", "source": "", "attempts": []},
+			"credentials": {"status": "absent", "source": "", "attempts": list[str]()},
 			"market": {"category": "c", "buyer": "b", "job": "j", "deployment": "d", "source": "s"},
 			"competitors": {
 				"selection_rule": "top scores",
@@ -571,7 +595,7 @@ class IntakeKindsTest(unittest.TestCase):
 					"sources": [source["id"]], **(extra or {}),
 				}],
 			},
-			"research": {"search_lanes": []},
+			"research": {"search_lanes": list[str]()},
 			"core_jobs": [{"id": "J-1", "name": "n", "entry": "e"}],
 			"thresholds": {"source": "defaults"},
 			"unknowns": [],
@@ -581,7 +605,7 @@ class IntakeKindsTest(unittest.TestCase):
 		_wy(self.tmp, "docs/research/sources.yaml", {"schema_version": 1, "sources": [source]})
 		_wt(self.tmp, "docs/pfct/coverage-debt.md", "# Coverage debt\n\nstandard coverage\n")
 
-	def run_intake(self):
+	def run_intake(self) -> Any:
 		report = checker.Report(self.tmp)
 		checker.check_intake(report)
 		return report
@@ -595,7 +619,7 @@ class IntakeKindsTest(unittest.TestCase):
 		self.build(self.one_source(), stack={"id": "elixir-phoenix", "confidence": "measured", "evidence": ""})
 		self.assertTrue(failures_about(self.run_intake(), "stack evidence"))
 
-	def one_source(self):
+	def one_source(self) -> dict[str, Any]:
 		return {"id": "src-a", "tier": "T3", "kind": "vendor", "url": "https://x.example/",
 			"fetched": "2026-12-10", "archive": "docs/research/sources/md/a.md", "credibility": 0.4}
 
@@ -626,9 +650,10 @@ PLAN_PARAGRAPH = (
 )
 
 
-def plan_item_body(files_touched, context="Findings: F20-1 (tenant scope skipped on refunds).",
-				   algorithm_extra="Archived source: docs/research/sources/src-example.md.",
-				   acceptance="rg -q needle src"):
+def plan_item_body(files_touched: str,
+				   context: str = "Findings: F20-1 (tenant scope skipped on refunds).",
+				   algorithm_extra: str = "Archived source: docs/research/sources/src-example.md.",
+				   acceptance: str = "rg -q needle src") -> str:
 	parts = []
 	for heading in checker.ITEM_SECTIONS:
 		if heading == "## Context and evidence":
@@ -655,10 +680,10 @@ class PlansGateTest(unittest.TestCase):
 		self.addCleanup(shutil.rmtree, self.tmp, True)
 		_wt(self.tmp, "src/exists.py", "# exists\n")
 
-	def build(self, item_body=None, owner="unassigned"):
+	def build(self, item_body: str | None = None, owner: str | None = "unassigned") -> None:
 		_wy(self.tmp, "docs/pfct/findings.yaml", {"schema_version": 1, "findings": [valid_finding()]})
 		_wy(self.tmp, "docs/pfct/capability-taxonomy.yaml", {"schema_version": 1, "keys": []})
-		item = {
+		item: dict[str, Any] = {
 			"id": "P-001", "title": "Scope refunds by tenant", "workstream": "W-01",
 			"effort": "low", "exit_test": "rg -q needle src",
 			"findings": ["F20-1"], "capabilities": [], "depends_on": [],
@@ -672,7 +697,7 @@ class PlansGateTest(unittest.TestCase):
 		files = "| Path | Change |\n|---|---|\n| `src/exists.py` | modified |\n| `src/new_mod.py` | new |\n"
 		_wt(self.tmp, "docs/plans/pfct/items/P-001.md", item_body or plan_item_body(files))
 
-	def run_plans(self):
+	def run_plans(self) -> Any:
 		report = checker.Report(self.tmp)
 		checker.check_plans(report)
 		return report
@@ -697,10 +722,10 @@ class PlansGateTest(unittest.TestCase):
 			for lid in ("quality-attributes", "six-paths", "constraints-waste", "threat-model",
 				"mechanism-design", "ck-theory", "adoption", "triz-sufield", "vsm", "axiomatic-dsm")))
 
-	def build_with_pool(self, candidates):
+	def build_with_pool(self, candidates: list[str]) -> None:
 		self.build()
 		_wt(self.tmp, "docs/pfct/20-billing.md", "# Lane 20\n\n" + self.POOL + "\n### AI-native analysis\n")
-		d = {"schema_version": 1, "items": [{
+		d: dict[str, Any] = {"schema_version": 1, "items": [{
 			"id": "P-001", "title": "Scope refunds by tenant", "workstream": "W-01", "effort": "low",
 			"exit_test": "rg -q needle src", "findings": ["F20-1"], "capabilities": [], "depends_on": [],
 			"owner": "unassigned", "candidates": candidates}]}
@@ -750,7 +775,7 @@ class ExecutionAttemptsTest(unittest.TestCase):
 			{"id": "P-001", "title": "t", "workstream": "W-01", "effort": "low",
 			 "exit_test": "true", "findings": [], "capabilities": [], "depends_on": []}]})
 
-	def run_exec(self, todo_item):
+	def run_exec(self, todo_item: dict[str, Any]) -> Any:
 		_wy(self.tmp, "docs/plans/pfct/execution/todo.yaml", {
 			"schema_version": 1, "run_id": "r1", "branch": "pfct/r1", "items": [todo_item]})
 		report = checker.Report(self.tmp)
@@ -784,7 +809,7 @@ class QualityBenchmarkTest(unittest.TestCase):
 			"competitors": [{"id": "C-01"}, {"id": "C-02"}],
 		})
 
-	def build(self, competitors):
+	def build(self, competitors: list[dict[str, Any]]) -> None:
 		_wy(self.tmp, "docs/pfct/benchmarks.yaml", {"schema_version": 1, "benchmarks": [{
 			"id": "BM-001", "capability": "x.y", "axis": "retention", "unit": "months",
 			"direction": "higher_is_better", "method": "measured over 30 days of production rows",
@@ -818,7 +843,7 @@ class ReviewsGateTest(unittest.TestCase):
 		self.addCleanup(shutil.rmtree, self.tmp, True)
 		_wt(self.tmp, "docs/pfct/_phases/1.done", "phase: 1\n")
 
-	def build(self, reviewer):
+	def build(self, reviewer: str) -> None:
 		_wy(self.tmp, "docs/pfct/reviews.yaml", {"schema_version": 1, "reviews": [{
 			"phase": 1, "verdict": "pass", "reviewer": reviewer,
 			"checked": ["a", "b"], "found": [], "fixed": [], "deferred": [],
@@ -864,7 +889,7 @@ def _inventory_domains():
 		"catalog": {"units": 4, "mutating": 1, "derivation": "explicit module apps/catalog",
 					"confidence": "measured", "tables": ["catalog.items"],
 					"modules": [{"name": "catalog", "kind": "module", "path": "apps/catalog",
-								 "components": [{"name": "catalogue", "paths": ["apps/catalog/**"], "subcomponents": []}]}]},
+								 "components": [{"name": "catalogue", "paths": ["apps/catalog/**"], "subcomponents": list[dict[str, Any]]()}]}]},
 	}
 
 
@@ -875,7 +900,7 @@ class Phase0DissectionTest(unittest.TestCase):
 		_wt(self.tmp, "docs/pfct/00-inventory.md", "# Inventory\n\n## Stack\n\nx\n\n## API surface\n\ny\n\n## Data layer\n\nz\n")
 		_wt(self.tmp, "docs/pfct/_templates/lane.md", "# template\n")
 
-	def build(self, api):
+	def build(self, api: dict[str, Any]) -> None:
 		_wy(self.tmp, "docs/pfct/00-users.yaml", {
 			"schema_version": 1,
 			"segments": [{"id": "ops", "name": "operators", "evidence": "role guard", "strength": "measured"}],
@@ -888,13 +913,13 @@ class Phase0DissectionTest(unittest.TestCase):
 			"data": {"schemas": 1},
 		})
 
-	def run0(self):
+	def run0(self) -> Any:
 		report = checker.Report(self.tmp)
 		checker.phase0(report)
 		return report
 
 	def valid_api(self):
-		return {"total": 10, "mutating_total": 4, "domains": _inventory_domains(), "unassigned": []}
+		return {"total": 10, "mutating_total": 4, "domains": _inventory_domains(), "unassigned": list[str]()}
 
 	def test_valid_dissection_passes(self):
 		self.build(self.valid_api())
@@ -940,7 +965,8 @@ class Phase3ReconcileTest(unittest.TestCase):
 			"data": {"schemas": 1},
 		})
 
-	def lanes_yaml(self, rows=None, deferred=None):
+	def lanes_yaml(self, rows: dict[str, dict[str, Any]] | None = None,
+			deferred: list[str] | None = None) -> dict[str, Any]:
 		if rows is None:
 			rows = {
 				"20": {"risk_score": 85, "sensitivity": 30, "user_impact": 15,
@@ -950,15 +976,15 @@ class Phase3ReconcileTest(unittest.TestCase):
 					   "mutation_weight": 10, "liveness_weight": 0,
 					   "coverage": "standard", "domains": ["catalog"]},
 			}
-		doc = {"schema_version": 1, "cross_cutting": list(range(10, 20)), "domain": rows}
+		doc: dict[str, Any] = {"schema_version": 1, "cross_cutting": list(range(10, 20)), "domain": rows}
 		if deferred is not None:
 			doc["deferred"] = deferred
 		return doc
 
-	def build(self, doc):
+	def build(self, doc: dict[str, Any]) -> None:
 		_wy(self.tmp, "docs/pfct/03-lanes.yaml", doc)
 
-	def run3(self):
+	def run3(self) -> Any:
 		report = checker.Report(self.tmp)
 		checker.phase3(report)
 		return report
@@ -1005,7 +1031,7 @@ class LedgerCheckCanaryTest(unittest.TestCase):
 		with open(os.path.join(KIT, "docs", "pfct", "findings.yaml"), encoding="utf-8") as fh:
 			self.cmds = {f["id"]: f.get("verify_cmd") for f in yaml.safe_load(fh)["findings"]}
 
-	def defect_present(self, fid):
+	def defect_present(self, fid: str) -> bool:
 		if KIT not in sys.path:
 			sys.path.insert(0, KIT)
 		from pfct_gates.verify import _run_verify_cmd  # noqa: PLC0415
@@ -1015,7 +1041,7 @@ class LedgerCheckCanaryTest(unittest.TestCase):
 		self.assertIn(proc.returncode, (0, 1), f"{fid}: verify_cmd errored")
 		return proc.returncode == 0
 
-	def edit(self, rel, fn):
+	def edit(self, rel: str, fn: Callable[[str], str]) -> None:
 		path = os.path.join(self.tmp, rel)
 		body = ""
 		if os.path.isfile(path):
@@ -1026,7 +1052,7 @@ class LedgerCheckCanaryTest(unittest.TestCase):
 		with open(path, "w", encoding="utf-8") as fh:
 			fh.write(new)
 
-	def assert_canary(self, fid, rel, fn):
+	def assert_canary(self, fid: str, rel: str, fn: Callable[[str], str]) -> None:
 		self.assertFalse(self.defect_present(fid), f"{fid}: reported on the current tree")
 		self.edit(rel, fn)
 		self.assertTrue(self.defect_present(fid), f"{fid}: check cannot fail")
@@ -1045,14 +1071,11 @@ class LedgerCheckCanaryTest(unittest.TestCase):
 
 class LensRegistryTest(unittest.TestCase):
 	def test_every_lens_has_a_narrative_diagram(self):
-		from pfct_gates.lanes import GENERATOR_LENSES
-		from pfct_gates.narratives import LENS_DIAGRAMS
 		missing = [lid for lid, _ in GENERATOR_LENSES if lid not in LENS_DIAGRAMS]
 		self.assertEqual(missing, [])
 		self.assertEqual(len({lid for lid, _ in GENERATOR_LENSES}), len(GENERATOR_LENSES))
 
 	def test_every_lens_has_a_prompt_section(self):
-		from pfct_gates.lanes import GENERATOR_LENSES
 		body = open(os.path.join(KIT, "prompts", "innovation.md"), encoding="utf-8").read().lower()
 		for lid, pat in GENERATOR_LENSES:
 			self.assertTrue(re.search(pat, body), lid)
@@ -1066,7 +1089,7 @@ class DomainLaneDeepeningTest(unittest.TestCase):
 		with open(os.path.join(KIT, "schemas", "lane-exemplar.example.md"), encoding="utf-8") as fh:
 			self.exemplar = fh.read()
 
-	def build(self, body):
+	def build(self, body: str) -> str:
 		path = os.path.join(self.tmp, "docs", "pfct", "20-billing.md")
 		with open(path, "w", encoding="utf-8") as fh:
 			fh.write(body)
@@ -1075,10 +1098,10 @@ class DomainLaneDeepeningTest(unittest.TestCase):
 		write_narratives(self.tmp, "20-billing", body)
 		return path
 
-	def run_lane(self, body):
+	def run_lane(self, body: str) -> Any:
 		return self.check(self.build(body))
 
-	def check(self, path):
+	def check(self, path: str) -> Any:
 		report = checker.Report(self.tmp)
 		checker.check_lane(report, 20, path)
 		return report
@@ -1103,7 +1126,7 @@ class DomainLaneDeepeningTest(unittest.TestCase):
 		self.assertEqual(report.failures, [])
 		self.assertTrue(any('deepened columns' in a for a in report.advisories), report.advisories)
 
-	def narrative_failures(self, name, old, new):
+	def narrative_failures(self, name: str, old: str, new: str) -> list[str]:
 		path = self.build(self.exemplar)
 		target = os.path.join(self.tmp, "docs", "pfct", "innovation", "20-billing", name)
 		with open(target, encoding="utf-8") as fh:
@@ -1153,7 +1176,7 @@ class DomainLaneDeepeningTest(unittest.TestCase):
 		body = self.exemplar.replace("### Innovation analysis", "### Future ideas")
 		self.assertTrue(failures_about(self.run_lane(body), "Innovation"))
 
-	def innovation_rows(self, body):
+	def innovation_rows(self, body: str) -> list[str]:
 		sec = body.split("### Innovation analysis", 1)[1].split("\n### ", 1)[0]
 		return [ln for ln in sec.splitlines() if ln.startswith("| ") and not ln.startswith("| Candidate")]
 
@@ -1222,11 +1245,11 @@ class UsersArtifactTest(unittest.TestCase):
 		_wy(self.tmp, "docs/pfct/00-inventory.yaml", {
 			"schema_version": 1, "stack": "nextjs",
 			"api": {"total": 1, "domains": {"orders": {"units": 1, "mutating": 0, "derivation": "rung 2",
-						"confidence": "measured", "tables": []}}, "unassigned": []},
+						"confidence": "measured", "tables": list[str]()}}, "unassigned": []},
 			"ui": {"total": 0, "domains": {}}, "data": {"schemas": 1},
 		})
 
-	def valid_users(self):
+	def valid_users(self) -> dict[str, Any]:
 		return {
 			"schema_version": 1,
 			"segments": [{"id": "ops", "name": "support operators", "evidence": "role guard in apps/web/lib/auth", "strength": "measured"}],
@@ -1234,12 +1257,12 @@ class UsersArtifactTest(unittest.TestCase):
 			"pains": [{"id": "P-1", "job": "J-1", "statement": "nightly refunds cannot be attributed", "evidence": "221 null operator rows", "strength": "measured"}],
 		}
 
-	def run0(self):
+	def run0(self) -> Any:
 		report = checker.Report(self.tmp)
 		checker.phase0(report)
 		return report
 
-	def build(self, users):
+	def build(self, users: dict[str, Any]) -> None:
 		_wy(self.tmp, "docs/pfct/00-users.yaml", users)
 
 	def test_valid_users_passes(self):
@@ -1264,7 +1287,7 @@ class UsersArtifactTest(unittest.TestCase):
 
 
 
-def _svg_bytes(label):
+def _svg_bytes(label: str) -> str:
 	return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
 			f"<title>{label}</title>" + "<!-- diagram -->" * 40 + "</svg>\n")
 
@@ -1277,7 +1300,7 @@ class DomainDocumentationTest(unittest.TestCase):
 		with open(os.path.join(KIT, "schemas", "lane-exemplar.example.md"), encoding="utf-8") as fh:
 			self.exemplar = fh.read()
 
-	def build(self, body, svgs=("architecture", "control-flow")):
+	def build(self, body: str, svgs: Sequence[str] = ("architecture", "control-flow")) -> str:
 		path = os.path.join(self.tmp, "docs", "pfct", "20-billing.md")
 		with open(path, "w", encoding="utf-8") as fh:
 			fh.write(body)
@@ -1286,7 +1309,7 @@ class DomainDocumentationTest(unittest.TestCase):
 		write_narratives(self.tmp, "20-billing", body)
 		return path
 
-	def run_lane(self, body, svgs=("architecture", "control-flow")):
+	def run_lane(self, body: str, svgs: Sequence[str] = ("architecture", "control-flow")) -> Any:
 		path = self.build(body, svgs)
 		report = checker.Report(self.tmp)
 		checker.check_lane(report, 20, path)
@@ -1332,7 +1355,7 @@ class Phase6DocumentationTest(unittest.TestCase):
 		_wt(self.tmp, "docs/pfct/91-workstreams.md", "# Workstreams\n")
 		_wt(self.tmp, "docs/pfct/diagrams/90-platform.svg", _svg_bytes("platform"))
 
-	def arch_body(self, with_mermaid=True):
+	def arch_body(self, with_mermaid: bool = True) -> str:
 		diagram = ("```mermaid\ngraph TD\n  A[Console] --> B[Billing]\n  B --> C[Ledger]\n```\n"
 				   if with_mermaid else "The graph is described in prose only.\n")
 		table = ("| Domain | Hotspots | Duplication | Maintainability driver |\n|---|---|---|---|\n"
@@ -1353,7 +1376,8 @@ class Phase6DocumentationTest(unittest.TestCase):
 			"workloads the current queue already carries within its latency budget.\n"
 		)
 
-	def build(self, arch=None, duplicates=None, with_svg=True):
+	def build(self, arch: str | None = None, duplicates: list[dict[str, Any]] | None = None,
+			with_svg: bool = True) -> None:
 		_wt(self.tmp, "docs/pfct/90-architecture.md", arch or self.arch_body())
 		_wy(self.tmp, "docs/pfct/90-services.yaml", {"schema_version": 1, "services": [
 			{"id": "S-01", "owner_lane": 10, "consumer_lanes": [20]}]})
@@ -1365,7 +1389,7 @@ class Phase6DocumentationTest(unittest.TestCase):
 		if not with_svg:
 			os.remove(os.path.join(self.tmp, "docs/pfct/diagrams/90-platform.svg"))
 
-	def run6(self):
+	def run6(self) -> Any:
 		report = checker.Report(self.tmp)
 		checker.phase6(report)
 		return report
@@ -1427,7 +1451,7 @@ class AiNativeTest(unittest.TestCase):
 		_wt(self.tmp, "docs/pfct/diagrams/20-billing-architecture.svg", _svg_bytes("architecture"))
 		_wt(self.tmp, "docs/pfct/diagrams/20-billing-control-flow.svg", _svg_bytes("control-flow"))
 
-	def run_lane(self, body):
+	def run_lane(self, body: str) -> Any:
 		path = os.path.join(self.tmp, "docs", "pfct", "20-billing.md")
 		with open(path, "w", encoding="utf-8") as fh:
 			fh.write(body)
@@ -1471,7 +1495,7 @@ class UnitRegistryTest(unittest.TestCase):
 		_wt(self.tmp, "docs/pfct/diagrams/20-billing-architecture.svg", _svg_bytes("architecture"))
 		_wt(self.tmp, "docs/pfct/diagrams/20-billing-control-flow.svg", _svg_bytes("control-flow"))
 
-	def run_lane(self, body):
+	def run_lane(self, body: str) -> Any:
 		path = os.path.join(self.tmp, "docs", "pfct", "20-billing.md")
 		with open(path, "w", encoding="utf-8") as fh:
 			fh.write(body)
@@ -1507,28 +1531,29 @@ class Phase0ModulesTest(unittest.TestCase):
 			"pains": [],
 		})
 
-	def build(self, domains):
+	def build(self, domains: dict[str, Any]) -> None:
 		_wy(self.tmp, "docs/pfct/00-inventory.yaml", {
 			"schema_version": 1, "stack": "nextjs",
 			"api": {"total": 1, "domains": domains, "unassigned": []},
 			"ui": {"total": 0, "domains": {}}, "data": {"schemas": 1},
 		})
 
-	def run0(self):
+	def run0(self) -> Any:
 		report = checker.Report(self.tmp)
 		checker.phase0(report)
 		return report
 
 	def test_domain_without_modules_fails(self):
 		domains = {"orders": {"units": 1, "mutating": 0, "derivation": "rung 2",
-							  "confidence": "measured", "tables": []}}
+							  "confidence": "measured", "tables": list[str]()}}
 		self.build(domains)
 		self.assertTrue(failures_about(self.run0(), "modules"))
 
 	def test_module_without_components_fails(self):
 		domains = {"orders": {"units": 1, "mutating": 0, "derivation": "rung 2",
-							  "confidence": "measured", "tables": [],
-							  "modules": [{"name": "orders-api", "path": "apps/orders", "components": []}]}}
+							  "confidence": "measured", "tables": list[str](),
+							  "modules": [{"name": "orders-api", "path": "apps/orders",
+										   "components": list[dict[str, Any]]()}]}}
 		self.build(domains)
 		self.assertTrue(failures_about(self.run0(), "components"))
 
@@ -1543,7 +1568,7 @@ SYNTH_PARAGRAPH = (
 )
 
 
-def synthesis_body(drop_heading=None):
+def synthesis_body(drop_heading: str | None = None) -> str:
 	parts = []
 	for heading in checker.SYNTHESIS_HEADINGS:
 		if heading == drop_heading:
@@ -1552,8 +1577,8 @@ def synthesis_body(drop_heading=None):
 	return "# Synthesis\n\n" + "\n".join(parts)
 
 
-class SynthesisGateTest(unittest.TestCase):
-	def setUp(self):
+class _SynthesisFixture(unittest.TestCase):
+	def setUp(self) -> None:
 		self.tmp = tempfile.mkdtemp(prefix="pfct-synth-")
 		self.addCleanup(shutil.rmtree, self.tmp, True)
 		_wy(self.tmp, "docs/research/sources.yaml", {"schema_version": 1, "sources": []})
@@ -1564,11 +1589,13 @@ class SynthesisGateTest(unittest.TestCase):
 			note.append(f"{heading}\n\n{SYNTH_PARAGRAPH}\n")
 		_wt(self.tmp, "docs/research/competitive-landscape/README.md", "\n".join(note))
 
-	def run_research(self):
+	def run_research(self) -> Any:
 		report = checker.Report(self.tmp)
 		checker.check_research(report)
 		return report
 
+
+class SynthesisGateTest(_SynthesisFixture):
 	def test_valid_synthesis_passes(self):
 		_wt(self.tmp, "docs/research/competitive-landscape/SYNTHESIS.md", synthesis_body())
 		self.assertEqual(failures_about(self.run_research(), "SYNTHESIS"), [])
@@ -1589,9 +1616,7 @@ class SynthesisGateTest(unittest.TestCase):
 		self.assertTrue(failures_about(self.run_research(), "Historical"))
 
 
-class PaperAndSotaGateTest(unittest.TestCase):
-	setUp = SynthesisGateTest.setUp
-	run_research = SynthesisGateTest.run_research
+class PaperAndSotaGateTest(_SynthesisFixture):
 
 	PAPER = {"id": "src-p", "kind": "paper", "tier": "T2", "url": "https://arxiv.org/abs/1", "fetched": "2026-12-22",
 		"archive": "docs/research/sources/p.md", "tested": "self_reported", "credibility": 0.55,
@@ -1600,14 +1625,15 @@ class PaperAndSotaGateTest(unittest.TestCase):
 		"conditions", "licence", "recheck_by")}
 	BOARD = {**{k: v for k, v in PAPER.items() if k not in ("tested", "tested_note")}, "kind": "benchmark", "credibility": 0.85}
 
-	def failures(self, source=None, sota=None):
+	def failures(self, source: dict[str, Any] | None = None,
+			sota: dict[str, str] | str | None = None) -> list[str]:
 		_wy(self.tmp, "docs/research/sources.yaml", {"schema_version": 1, "sources": [source] if source else []})
 		if sota is not None:
 			_wy(self.tmp, "docs/research/findings.yaml", {"schema_version": 1, "findings": [
 				{"id": "F-1", "status": "unresolved", "sources": ["src-p"], "sota": sota}]})
 		return self.run_research().failures
 
-	def about(self, word, **kw):
+	def about(self, word: str, **kw: Any) -> list[str]:
 		return [f for f in self.failures(**kw) if word in f]
 
 	def test_graded_paper_passes(self):
@@ -1650,17 +1676,17 @@ class SlopGateTest(unittest.TestCase):
 		self.tmp = tempfile.mkdtemp(prefix="pfct-slop-")
 		self.addCleanup(shutil.rmtree, self.tmp, True)
 
-	def git(self, *args):
+	def git(self, *args: str) -> subprocess.CompletedProcess[str]:
 		return subprocess.run(["git", "-C", self.tmp, *args], check=True,
 							  capture_output=True, text=True)
 
-	def write(self, relpath, body):
+	def write(self, relpath: str, body: str) -> None:
 		path = os.path.join(self.tmp, relpath)
 		os.makedirs(os.path.dirname(path), exist_ok=True)
 		with open(path, "w", encoding="utf-8") as fh:
 			fh.write(body)
 
-	def item_file(self, declared):
+	def item_file(self, declared: list[str]) -> None:
 		rows = "\n".join(f"| `{p}` | modified |" for p in declared)
 		body = "# P-001\n"
 		for heading in checker.ITEM_SECTIONS:
@@ -1671,7 +1697,8 @@ class SlopGateTest(unittest.TestCase):
 				body += "| Decision | Chosen | Rejected | Why |\n|---|---|---|---|\n| a | b | c | d |\n| e | f | g | h |\n"
 		self.write("docs/plans/pfct/items/P-001.md", body)
 
-	def build(self, item_change, test_change=None, slop_report=True, quality_output="ruff ok; pyrefly ok", code_review=True):
+	def build(self, item_change: str, test_change: str | None = None, slop_report: bool = True,
+			quality_output: str = "ruff ok; pyrefly ok", code_review: bool = True) -> None:
 		self.git("init", "-q")
 		self.git("config", "user.email", "t@example.com")
 		self.git("config", "user.name", "t")
@@ -1706,7 +1733,7 @@ class SlopGateTest(unittest.TestCase):
 			report += "\nCode review: diff read line by line (reviewer: self:qwen-test); no sensitive paths touched.\n"
 		_wt(self.tmp, "docs/plans/pfct/execution/report.md", report)
 
-	def run_exec(self):
+	def run_exec(self) -> Any:
 		report = checker.Report(self.tmp)
 		checker.check_execution(report)
 		return report
@@ -1777,7 +1804,7 @@ class RationalizationCompletenessTest(unittest.TestCase):
 		_wt(self.tmp, "docs/plans/pfct/items/P-001.md",
 			plan_item_body("| `src/exists.py` | modified |\n"))
 
-	def rationalization(self, mention=True):
+	def rationalization(self, mention: bool = True) -> None:
 		parts = []
 		for heading in ("## Completeness", "## Correctness", "## Implementability",
 						"## Reliability", "## Robustness", "## Detail"):
@@ -1787,7 +1814,7 @@ class RationalizationCompletenessTest(unittest.TestCase):
 			parts.append(f"{heading}\n\n{extra}{PLAN_PARAGRAPH}\n{PLAN_PARAGRAPH}")
 		_wt(self.tmp, "docs/plans/pfct/rationalization.md", "# Rationalization\n\n" + "\n".join(parts))
 
-	def run_plans(self):
+	def run_plans(self) -> Any:
 		report = checker.Report(self.tmp, strict=self.strict)
 		checker.check_plans(report)
 		return report
@@ -1796,7 +1823,7 @@ class RationalizationCompletenessTest(unittest.TestCase):
 		self.strict = True
 		self.assertTrue(failures_about(self.run_plans(), "rationalization"))
 
-	def _set_plan_findings(self, ids):
+	def _set_plan_findings(self, ids: list[str]) -> None:
 		_wy(self.tmp, "docs/plans/pfct/plan.yaml", {"schema_version": 1, "items": [{
 			"id": "P-001", "title": "work", "workstream": "W-01", "effort": "low",
 			"exit_test": "rg -q needle src", "owner": "t", "findings": ids,
@@ -1830,7 +1857,7 @@ class FileDispositionTraceTest(unittest.TestCase):
 		_wt(self.tmp, "docs/pfct/diagrams/20-billing-architecture.svg", _svg_bytes("architecture"))
 		_wt(self.tmp, "docs/pfct/diagrams/20-billing-control-flow.svg", _svg_bytes("control-flow"))
 
-	def run_lane(self, body):
+	def run_lane(self, body: str) -> Any:
 		path = os.path.join(self.tmp, "docs", "pfct", "20-billing.md")
 		with open(path, "w", encoding="utf-8") as fh:
 			fh.write(body)
@@ -1852,7 +1879,7 @@ class AiNativeExecutionTest(unittest.TestCase):
 		self.tmp = tempfile.mkdtemp(prefix="pfct-ainative-exec-")
 		self.addCleanup(shutil.rmtree, self.tmp, True)
 
-	def run_verify(self, runlog_body):
+	def run_verify(self, runlog_body: str) -> Any:
 		_wt(self.tmp, "docs/pfct/RUN-LOG.md", runlog_body)
 		report = checker.Report(self.tmp)
 		checker.check_verify(report)
@@ -1895,7 +1922,7 @@ class BootstrapIdentityTest(unittest.TestCase):
 		self.addCleanup(patch.stop)
 		subprocess.run(["git", "init", "-q", self.repo], check=True)
 
-	def git_config(self, *args):
+	def git_config(self, *args: str) -> str:
 		return subprocess.run(["git", "-C", self.repo, *args],
 							  check=False, capture_output=True, text=True).stdout.strip()
 
@@ -1934,7 +1961,7 @@ class SchemaSmokeTest(unittest.TestCase):
 class PromptBundleTest(unittest.TestCase):
 	"""The prompt bundle (prompt.md + PROMPTS.md + AGENTS.md) must not contradict the gates."""
 
-	def read(self, relpath):
+	def read(self, relpath: str) -> str:
 		with open(os.path.join(KIT, relpath), encoding="utf-8") as fh:
 			return fh.read()
 
@@ -2039,7 +2066,9 @@ class PromptBundleTest(unittest.TestCase):
 		help_out = subprocess.run(
 			[sys.executable, "bin/pfct_check.py", "--help"],
 			capture_output=True, text=True, check=True, cwd=KIT).stdout
-		choices = set(re.search(r"\{([^}]+)\}", help_out).group(1).split(","))
+		match = re.search(r"\{([^}]+)\}", help_out)
+		assert match is not None
+		choices = set(match.group(1).split(","))
 		self.assertLessEqual(named, choices)
 
 	def test_no_effort_booster_prose(self):
@@ -2070,7 +2099,7 @@ class JsonOutputTest(unittest.TestCase):
 		shutil.copytree(os.path.join(KIT, "scaffold", "docs"),
 						os.path.join(self.tmp, "docs"), dirs_exist_ok=True)
 
-	def run_checker(self, *args):
+	def run_checker(self, *args: str) -> subprocess.CompletedProcess[str]:
 		return subprocess.run(
 			[sys.executable, CHECKER, "--root", self.tmp, *args],
 			check=False, capture_output=True, text=True, timeout=120)
@@ -2112,11 +2141,11 @@ class RecheckSafetyTest(unittest.TestCase):
 		self.tmp = tempfile.mkdtemp(prefix="pfct-recheck-")
 		self.addCleanup(shutil.rmtree, self.tmp, True)
 
-	def build(self, cmd):
+	def build(self, cmd: str) -> None:
 		_wy(self.tmp, "docs/pfct/findings.yaml", {"schema_version": 1, "findings": [
 			valid_finding(verify_cmd=cmd)]})
 
-	def run_recheck(self):
+	def run_recheck(self) -> Any:
 		report = checker.Report(self.tmp)
 		checker.check_recheck(report)
 		return report
@@ -2236,7 +2265,7 @@ class VerdictSemanticsTest(unittest.TestCase):
 		self.tmp = tempfile.mkdtemp(prefix="pfct-verdict-")
 		self.addCleanup(shutil.rmtree, self.tmp, True)
 
-	def run_recheck(self, guard_text, status):
+	def run_recheck(self, guard_text: str, status: str) -> Any:
 		_wt(self.tmp, "docs/pfct/guard.txt", guard_text)
 		_wy(self.tmp, "docs/pfct/findings.yaml", {"schema_version": 1, "findings": [
 			valid_finding(verify_cmd=self.CMD, expect="1", status=status,
@@ -2268,14 +2297,14 @@ class RunNeverBlocksTest(unittest.TestCase):
 	def test_later_phases_still_run_after_an_earlier_failure(self):
 		ran = []
 
-		def fake(n, fail):
-			def fn(r):
+		def fake(n: int, fail: bool) -> Callable[[Any], None]:
+			def fn(r: Any) -> None:
 				ran.append(n)
 				if fail:
 					r.ok(False, "phase", f"phase {n} failed on purpose")
 			return fn
 
-		fakes = {f"phase{n}": fake(n, n == 2) for n in range(8)}
+		fakes: dict[str, Any] = {f"phase{n}": fake(n, n == 2) for n in range(8)}
 		report = checker.Report(self.tmp)
 		with mock.patch.multiple(phase_gates, **fakes):
 			phase_gates.run_phases(report)
@@ -2289,7 +2318,7 @@ class MarkerStatusTest(unittest.TestCase):
 		self.tmp = tempfile.mkdtemp(prefix="pfct-marker-")
 		self.addCleanup(shutil.rmtree, self.tmp, True)
 
-	def run_markers(self, extra):
+	def run_markers(self, extra: str) -> Any:
 		body = ("phase: 3\ncompleted_at: 2026-12-11T12:00:00Z\n"
 			"inputs_hash: \"sha256:abc\"\ncheck_output: \"gate output\"\n" + extra)
 		_wt(self.tmp, "docs/pfct/_phases/3.done", body)
@@ -2325,7 +2354,7 @@ class RunStatusTest(unittest.TestCase):
 			{"id": "P-002", "title": "t", "workstream": "W-01", "effort": "low",
 			 "exit_test": "true", "findings": [], "capabilities": [], "depends_on": []}]})
 
-	def run_status(self, items, status_line):
+	def run_status(self, items: list[dict[str, Any]], status_line: str) -> Any:
 		_wy(self.tmp, "docs/plans/pfct/execution/todo.yaml", {
 			"schema_version": 1, "run_id": "r1", "branch": "pfct/r1", "items": items})
 		_wt(self.tmp, "docs/plans/pfct/execution/report.md", "# Report\n\n"
@@ -2360,7 +2389,7 @@ class RunStatusTest(unittest.TestCase):
 
 
 class SubstancePrecisionTest(unittest.TestCase):
-	def run_substance(self, text):
+	def run_substance(self, text: str) -> Any:
 		report = checker.Report(".")
 		body = "## Scope and inventory\n\n" + text
 		checker.substance(report, body, "x.md", "## Scope and inventory", 100, "test")
@@ -2416,32 +2445,33 @@ class IntakePriorResearchTest(unittest.TestCase):
 		os.makedirs(os.path.join(self.tmp, "docs/research/prior-audit"), exist_ok=True)
 		_wt(self.tmp, "docs/research/prior-audit/README.md", "# Prior audit\n")
 
-	def build(self, prior):
+	def build(self, prior: dict[str, Any] | None) -> None:
 		doc = {
 			"schema_version": 1,
 			"completed_at": "2026-12-10T00:00:00Z",
 			"stack": {"id": "nextjs", "confidence": "measured"},
 			"constraints": {"source": "inferred"},
-			"credentials": {"status": "absent", "source": "", "attempts": []},
+			"credentials": {"status": "absent", "source": "", "attempts": list[str]()},
 			"market": {"category": "c", "buyer": "b", "job": "j", "deployment": "d", "source": "s"},
-			"competitors": {"selection_rule": "", "selected": [], "candidates": []},
-			"research": {"search_lanes": []},
+			"competitors": {"selection_rule": "", "selected": list[str](),
+							"candidates": list[dict[str, Any]]()},
+			"research": {"search_lanes": list[str]()},
 			"core_jobs": [{"id": "J-1", "name": "n", "entry": "e"}],
 			"thresholds": {"source": "defaults"},
-			"unknowns": [],
+			"unknowns": list[dict[str, Any]](),
 			"git_baseline": "a" * 64,
-			"git_dirty": [],
+			"git_dirty": list[str](),
 		}
 		if prior is not None:
 			doc["prior_research"] = prior
 		_wy(self.tmp, "docs/pfct/intake.yaml", doc)
 
-	def run_intake(self):
+	def run_intake(self) -> Any:
 		report = checker.Report(self.tmp)
 		checker.check_intake(report)
 		return report
 
-	def valid_prior(self):
+	def valid_prior(self) -> dict[str, Any]:
 		return {"searched_paths": ["docs/research", "docs/adrs"],
 				"topics": [{"path": "docs/research/prior-audit", "kind": "audit",
 							"use": "landscape refresh baseline and lane evidence"}]}
@@ -2462,7 +2492,7 @@ class IntakePriorResearchTest(unittest.TestCase):
 
 	def test_searched_paths_must_be_recorded(self):
 		prior = self.valid_prior()
-		prior["searched_paths"] = []
+		prior["searched_paths"] = list[str]()
 		self.build(prior)
 		self.assertTrue(failures_about(self.run_intake(), "searched_paths"))
 
@@ -2479,16 +2509,16 @@ class ResearchScopeTest(unittest.TestCase):
 		_wt(self.tmp, "docs/research/sources/INDEX.md", "# Source archive index\n")
 		_wy(self.tmp, "docs/research/findings.yaml", {"schema_version": 1, "findings": []})
 
-	def topic(self, name):
+	def topic(self, name: str) -> None:
 		_wt(self.tmp, f"docs/research/{name}/README.md", f"# {name}\n")
 
-	def scope(self, topics, legacy=()):
+	def scope(self, topics: list[str], legacy: Sequence[str] = ()) -> None:
 		_wy(self.tmp, "docs/pfct/research-scope.yaml", {
 			"schema_version": 1, "topics": list(topics),
 			"legacy": [{"topic": t, "reason": "predates this run"} for t in legacy],
 		})
 
-	def run_research(self):
+	def run_research(self) -> Any:
 		report = checker.Report(self.tmp)
 		checker.check_research(report)
 		return report
@@ -2523,7 +2553,8 @@ class SourceExceptionTest(unittest.TestCase):
 		self.addCleanup(shutil.rmtree, self.tmp, True)
 		_wt(self.tmp, "docs/research/competitive-landscape/README.md", "# c\n")
 
-	def source(self, extra, quotes=(QUOTE,), page_size=1200):
+	def source(self, extra: dict[str, Any], quotes: Sequence[str] = (QUOTE,),
+			page_size: int = 1200) -> None:
 		sid = "src-x"
 		body = "# Page (extract)\n\n" + "".join(f"> {q}\n- locator: hero\n\n" for q in quotes)
 		_wt(self.tmp, f"docs/research/sources/md/{sid}-extract.md", body)
@@ -2536,7 +2567,7 @@ class SourceExceptionTest(unittest.TestCase):
 		_wy(self.tmp, "docs/research/sources.yaml", {"schema_version": 1, "sources": [entry]})
 		_wy(self.tmp, "docs/research/findings.yaml", {"schema_version": 1, "findings": []})
 
-	def run_research(self):
+	def run_research(self) -> Any:
 		report = checker.Report(self.tmp)
 		checker.check_research(report)
 		return report
@@ -2683,16 +2714,16 @@ class PhaseFrontierTest(unittest.TestCase):
 	def tearDown(self):
 		shutil.rmtree(self.tmp, ignore_errors=True)
 
-	def run_with(self, failing):
-		def fake(n):
-			def fn(r):
+	def run_with(self, failing: set[int]) -> Any:
+		def fake(n: int) -> Callable[[Any], None]:
+			def fn(r: Any) -> None:
 				if n in failing:
 					r.ok(False, f"phase-{n}", f"phase {n} missing on purpose")
 				else:
 					r.ok(True, f"phase-{n}", "fine")
 			return fn
 
-		fakes = {f"phase{n}": fake(n) for n in range(8)}
+		fakes: dict[str, Any] = {f"phase{n}": fake(n) for n in range(8)}
 		report = checker.Report(self.tmp)
 		with mock.patch.multiple(phase_gates, **fakes):
 			phase_gates.run_phases(report)
@@ -2726,7 +2757,7 @@ class ResearchQuoteScopeTest(unittest.TestCase):
 		self.tmp = tempfile.mkdtemp(prefix="pfct-quotes-")
 		self.addCleanup(shutil.rmtree, self.tmp, True)
 
-	def source(self, sid, with_archive, quote):
+	def source(self, sid: str, with_archive: bool, quote: str) -> dict[str, str]:
 		page = f"# {sid}\n\n" + ("Body text of the stored page, long enough to be a page. " * 30) + f"\n\n{quote}\n"
 		_wt(self.tmp, f"docs/research/sources/md/{sid}.md", page)
 		if with_archive:
@@ -2735,7 +2766,7 @@ class ResearchQuoteScopeTest(unittest.TestCase):
 		return {"id": sid, "tier": "T2", "url": f"https://{sid}.example/", "fetched": "2026-12-18",
 			"archive": f"docs/research/sources/{sid}.md", "archive_exception": "scrape_markdown"}
 
-	def run_gate(self, sources):
+	def run_gate(self, sources: list[dict[str, str]]) -> Any:
 		_wy(self.tmp, "docs/research/sources.yaml", {"schema_version": 1, "sources": sources})
 		_wt(self.tmp, "docs/research/sources/INDEX.md",
 			"| " + " | ".join(f"{s['id']}.md" for s in sources) + " |\n")

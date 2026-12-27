@@ -65,7 +65,7 @@ VALIDATE_DEFAULTS = (
 )
 
 
-def _run_intake_prelude(root, force):
+def _run_intake_prelude(root: str, force: bool) -> int:
 	"""intake seeds a missing scaffold first; returns a non-zero exit code on failure."""
 	if os.path.isfile(P(root, "intake.yaml")) or not os.path.isdir(os.path.join(root, ".git")):
 		return 0
@@ -76,10 +76,10 @@ def _run_intake_prelude(root, force):
 	return code
 
 
-def _force_reset(root):
+def _force_reset(root: str) -> None:
 	if not os.path.isdir(P(root)):
 		sys.exit(f"--force: no docs/pfct under {root}")
-	removed = []
+	removed: list[str] = []
 	for path in sorted(glob.glob(P(root, "_phases", "*.done"))):
 		os.remove(path)
 		removed.append(os.path.basename(path))
@@ -88,7 +88,7 @@ def _force_reset(root):
 	print(f"forced: removed {len(removed)} phase marker(s), wrote _resumable")
 
 
-def _print_report(report, strict):
+def _print_report(report: Report, strict: bool) -> int:
 	if report.passed or report.advisories:
 		print(f"{report.passed} check(s) passed")
 	if report.advisories:
@@ -111,7 +111,7 @@ def _print_report(report, strict):
 
 
 
-def _run_validate(report, root, files, strict):
+def _run_validate(report: Report, root: str, files: list[str] | None, strict: bool) -> int:
 	targets = files or [os.path.join(root, rel) for rel in VALIDATE_DEFAULTS
 		if os.path.isfile(os.path.join(root, rel))]
 	for path in targets:
@@ -125,7 +125,7 @@ def _run_validate(report, root, files, strict):
 	return _print_report(report, strict)
 
 
-def _run_fix_handoff(root, command, fix_flag):
+def _run_fix_handoff(root: str, command: str, fix_flag: bool) -> int | None:
 	"""The fix/handoff prelude: returns an exit code to stop with, else None."""
 	if command == "handoff":
 		path, count = write_handoff(root)
@@ -144,7 +144,7 @@ def _run_fix_handoff(root, command, fix_flag):
 			return 0
 	return None
 
-def _run_standalone(command, root, args):
+def _run_standalone(command: str, root: str, args: argparse.Namespace) -> int | None:
 	"""Commands that run no gates: their exit code, else None."""
 	if command == "reset":
 		return cmd_reset(root, args.yes)
@@ -165,7 +165,7 @@ def _run_standalone(command, root, args):
 	return None
 
 
-def _main(argv=None):
+def _main(argv: list[str] | None = None) -> int:
 	parser = argparse.ArgumentParser(description="Validate a PFCT artifact tree against the kit",
 		epilog=("intake and all seed a missing scaffold into --root before checking "
 			"(bootstrap): scaffold copy, intake.yaml baseline, git.yaml ledger run."))
@@ -211,7 +211,7 @@ def _main(argv=None):
 	return _print_report(report, args.strict)
 
 
-def main(argv=None):
+def main(argv: list[str] | None = None) -> int:
 	"""Entry point. `--json` wraps the text CLI: same checks, same exit codes,
 	but stdout becomes one JSON object (command, passed_checks, failures,
 	advisories, exit_code, log) so an agent harness can consume gate results

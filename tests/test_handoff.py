@@ -1,6 +1,7 @@
 import os
 import tempfile
 import unittest
+from typing import Any
 
 import yaml
 
@@ -17,7 +18,7 @@ class HandoffTest(unittest.TestCase):
 		self.root = tmp.name
 		os.makedirs(os.path.join(self.root, "docs", "plans", "pfct", "items"))
 		os.makedirs(os.path.join(self.root, "docs", "pfct"))
-		plan = {"items": [
+		plan: dict[str, Any] = {"items": [
 			{"id": "P-001", "title": "First fix", "workstream": "W-01",
 			 "findings": ["F1-1"], "capabilities": [], "depends_on": [],
 			 "effort": "low", "exit_test": "true # prints ok"},
@@ -44,6 +45,7 @@ class HandoffTest(unittest.TestCase):
 	def test_write_is_deterministic_and_command_works(self):
 		path, count = write_handoff(self.root)
 		self.assertEqual(count, 2)
+		assert path is not None
 		first = open(path, encoding="utf-8").read()
 		write_handoff(self.root)
 		self.assertEqual(open(path, encoding="utf-8").read(), first)

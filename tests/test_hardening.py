@@ -33,7 +33,7 @@ class MalformedArtifactHardeningTest(unittest.TestCase):
 		self.root = tmp.name
 		os.makedirs(os.path.join(self.root, "docs", "research", "sources"))
 
-	def write(self, rel, text):
+	def write(self, rel: str, text: str) -> None:
 		path = os.path.join(self.root, rel)
 		os.makedirs(os.path.dirname(path), exist_ok=True)
 		with open(path, "w", encoding="utf-8") as fh:
@@ -88,7 +88,8 @@ class MalformedArtifactHardeningTest(unittest.TestCase):
 			report = Report(self.root)
 			fn(report)  # must not raise
 
-	def _intake_missing_credentials(self, debt_text, unknowns=None):
+	def _intake_missing_credentials(self, debt_text: str,
+			unknowns: list[dict[str, str]] | None = None) -> None:
 		self.write("docs/pfct/intake.yaml", yaml.safe_dump({
 			"schema_version": 1, "completed_at": "2026-12-14T00:00:00Z",
 			"stack": {"id": "x", "confidence": "measured", "evidence": "e" * 25},
@@ -159,7 +160,7 @@ class MalformedArtifactHardeningTest(unittest.TestCase):
 		self.assertFalse(any("[phase-1]" in f or "[phase-2]" in f for f in report.failures), report.failures)
 		self.assertTrue(any("frontier-only" in a for a in report.advisories), report.advisories)
 
-	def _write_topic(self, completed, body):
+	def _write_topic(self, completed: bool, body: str) -> None:
 		self.write("docs/research/demo-topic/README.md", body)
 		if completed:
 			self.write("docs/research/demo-topic/SYNTHESIS.md", "# Synthesis\n\nEvidence gathered and archived.\n")
@@ -187,7 +188,7 @@ class MalformedArtifactHardeningTest(unittest.TestCase):
 			report.failures)
 
 	def test_completed_topic_with_substance_passes(self):
-		def sect(n):
+		def sect(n: int) -> str:
 			return ("evidence recorded here with sources and dates " * 40)[:n]
 		body = ("# Topic\n\n"
 			f"## Sources\n\n{sect(400)}\n\n"

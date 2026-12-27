@@ -1,6 +1,7 @@
 import os
 import tempfile
 import unittest
+from typing import Any
 
 import yaml
 
@@ -16,14 +17,14 @@ class FixArtifactsTest(unittest.TestCase):
 		os.makedirs(os.path.join(self.root, "docs", "pfct"))
 		os.makedirs(os.path.join(self.root, "docs", "research"))
 
-	def write(self, rel, text):
+	def write(self, rel: str, text: str) -> str:
 		path = os.path.join(self.root, rel)
 		os.makedirs(os.path.dirname(path), exist_ok=True)
 		with open(path, "w", encoding="utf-8") as fh:
 			fh.write(text)
 		return path
 
-	def load(self, rel):
+	def load(self, rel: str) -> Any:
 		with open(os.path.join(self.root, rel), encoding="utf-8") as fh:
 			return yaml.safe_load(fh)
 

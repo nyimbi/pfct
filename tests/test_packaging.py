@@ -5,7 +5,7 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def _read(rel):
+def _read(rel: str) -> str:
 	with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
 		return fh.read()
 

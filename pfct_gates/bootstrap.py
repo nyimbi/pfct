@@ -6,11 +6,12 @@ from pfct_gates.core import require_yaml
 import os
 import shutil
 import time
+from typing import Any
 
 from pfct_gates.core import P, dirty_fingerprint, git_run
 
 
-def copy_missing(src, dst):
+def copy_missing(src: str, dst: str) -> None:
 	for base, _dirs, files in os.walk(src):
 		rel = os.path.relpath(base, src)
 		target = dst if rel == "." else os.path.join(dst, rel)
@@ -21,7 +22,7 @@ def copy_missing(src, dst):
 				shutil.copy2(os.path.join(base, name), out)
 
 
-def ensure_git_identity(root):
+def ensure_git_identity(root: str) -> bool:
 	"""Set a repo-local committer identity when none is configured.
 
 	Checkpoint commits are part of the run; an unset identity is an
@@ -42,7 +43,7 @@ def ensure_git_identity(root):
 
 
 # ratchet: complexity debt, to be split into per-section helpers (see pfct_gates/DEBT.md)
-def cmd_bootstrap(root, force):  # noqa: C901, PLR0915
+def cmd_bootstrap(root: str, force: bool) -> int:  # noqa: C901, PLR0915
 	"""Evaluate the preconditions, seed the tree, and record the git baseline."""
 	_yaml = require_yaml()
 
@@ -100,7 +101,7 @@ def cmd_bootstrap(root, force):  # noqa: C901, PLR0915
 		notes.append("git identity was unset; set repo-local pfct-agent@localhost for checkpoint commits")
 	fingerprint, paths = dirty_fingerprint(root)
 	ipath = P(root, "intake.yaml")
-	data = {}
+	data: dict[str, Any] = {}
 	if os.path.isfile(ipath):
 		with open(ipath, encoding="utf-8") as fh:
 			data = _yaml.safe_load(fh) or {}
@@ -114,7 +115,7 @@ def cmd_bootstrap(root, force):  # noqa: C901, PLR0915
 	rid = time.strftime("%Y-%m-%dT%H-%M-%SZ", time.gmtime())
 	branch = git_run(root, "rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
 	gpath = P(root, "git.yaml")
-	led = {}
+	led: dict[str, Any] = {}
 	if os.path.isfile(gpath):
 		with open(gpath, encoding="utf-8") as fh:
 			led = _yaml.safe_load(fh) or {}

@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import os
 import re
+from typing import Any
 
-from pfct_gates.core import P, load_map, text
+from pfct_gates.core import P, Report, load_map, text
 from pfct_gates.phases import lane_files
 
 
@@ -26,12 +27,12 @@ QC_VERDICTS = {"pass", "fail", "unproven"}
 
 
 # ratchet: complexity debt, to be split into per-section helpers (see pfct_gates/DEBT.md)
-def check_quality(r):  # noqa: C901, PLR0915
-	cfg = {}
+def check_quality(r: Report) -> None:  # noqa: C901, PLR0915
+	cfg: dict[str, Any] = {}
 	if os.path.isfile(P(r.root, "config", "quality.yaml")):
 		cfg = load_map(r, P(r.root, "config", "quality.yaml"), "quality") or {}
-	competitors = []
-	comp_ids = set()
+	competitors: list[Any] = []
+	comp_ids: set[Any] = set()
 	for c in list(cfg.get("competitors") or []):
 		if not isinstance(c, dict) or c.get("id") in comp_ids:
 			continue
@@ -47,11 +48,11 @@ def check_quality(r):  # noqa: C901, PLR0915
 			comp_ids.add(c.get("id"))
 			competitors.append(c)
 
-	rows = []
+	rows: list[Any] = []
 	if os.path.isfile(P(r.root, "benchmarks.yaml")):
 		b = load_map(r, P(r.root, "benchmarks.yaml"), "quality") or {}
 		rows = b.get("benchmarks") or []
-	by_id = {}
+	by_id: dict[Any, Any] = {}
 	for row in rows:
 		bid = row.get("id")
 		need = {"id", "capability", "axis", "unit", "method", "platform", "competitors", "direction"}
@@ -70,13 +71,13 @@ def check_quality(r):  # noqa: C901, PLR0915
 				r.ok(c["id"] in comp_ids, "quality",
 					f"benchmark {bid}: competitor {c['id']!r} is not a configured competitor")
 
-	q = {}
+	q: dict[str, Any] = {}
 	if os.path.isfile(P(r.root, "quality.yaml")):
 		q = load_map(r, P(r.root, "quality.yaml"), "quality") or {}
 	caps = q.get("capabilities") or []
 	if caps:
 		r.ok(bool(q.get("axis")), "quality", "quality.yaml has no axis")
-	seen = set()
+	seen: set[Any] = set()
 	for c in caps:
 		key = c.get("key")
 		r.ok(key not in seen, "quality", f"duplicate capability {key}")
@@ -126,10 +127,11 @@ def check_quality(r):  # noqa: C901, PLR0915
 		body = text(path)
 		r.ok("## Quality bar" in body, "quality", f"{name} has no '## Quality bar' section")
 		for label in BAR_ROWS:
-			row = re.search(rf"^\| {re.escape(label)} \|(.+)$", body, re.M)
-			if not r.ok(row is not None, "quality", f"{name}: quality bar missing the {label!r} row"):
+			match = re.search(rf"^\| {re.escape(label)} \|(.+)$", body, re.M)
+			if match is None:
+				r.ok(False, "quality", f"{name}: quality bar missing the {label!r} row")
 				continue
-			cells = [c.strip() for c in row.group(1).split("|")]
+			cells = [c.strip() for c in match.group(1).split("|")]
 			if len(cells) < 3:
 				r.ok(False, "quality", f"{name}: {label!r} row has too few cells")
 				continue
@@ -143,7 +145,7 @@ def check_quality(r):  # noqa: C901, PLR0915
 				else:
 					r.ok(bool(cell), "quality", f"{name}: {label!r} measurement is empty")
 
-	targets = [p for _, p in lane_files(r.root)]
+	targets: list[str] = [p for _, p in lane_files(r.root)]
 	for name in ("README.md", "90-architecture.md", "99-roadmap.md"):
 		path = P(r.root, name)
 		if os.path.isfile(path):

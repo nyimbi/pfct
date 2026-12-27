@@ -15,6 +15,7 @@ from __future__ import annotations
 import os
 import shutil
 import time
+from typing import Any
 
 from pfct_gates.core import require_yaml
 from pfct_gates.schemas import SPECS, spec_for_path
@@ -32,15 +33,15 @@ FIXABLE = (
 )
 
 
-def _skeleton(spec_name):
+def _skeleton(spec_name: str) -> dict[str, Any]:
 	top_required, list_fields = SPECS[spec_name]
-	data = {}
+	data: dict[str, Any] = {}
 	for key in top_required:
 		data[key] = [] if key in list_fields else {}
 	return data
 
 
-def _backup(path):
+def _backup(path: str) -> str:
 	n = 0
 	while True:
 		suffix = ".pfct-bak" if n == 0 else f".pfct-bak.{n}"
@@ -52,7 +53,7 @@ def _backup(path):
 
 
 
-def _fix_list_fields(data, list_fields, actions):
+def _fix_list_fields(data: dict[str, Any], list_fields: dict[str, tuple[str, ...]], actions: list[str]) -> bool:
 	"""Repair list fields in place; return True when anything changed."""
 	changed = False
 	for field, entry_keys in list_fields.items():
@@ -64,7 +65,7 @@ def _fix_list_fields(data, list_fields, actions):
 			actions.append(f"{field}: wrong type ({type(value).__name__}); reset to []")
 			changed = True
 			continue
-		kept = []
+		kept: list[Any] = []
 		for i, entry in enumerate(value):
 			if not isinstance(entry, dict):
 				actions.append(f"{field}[{i}]: dropped non-mapping entry {entry!r}")
@@ -80,7 +81,7 @@ def _fix_list_fields(data, list_fields, actions):
 		data[field] = kept
 	return changed
 
-def fix_file(path):
+def fix_file(path: str) -> tuple[list[str], str | None]:
 	"""Repair one artifact in place where mechanically safe.
 
 	Returns (actions, backup_path_or_None). Actions describe each change;
@@ -93,8 +94,9 @@ def fix_file(path):
 		return [f"no spec for {os.path.basename(path)}; left unchanged"], None
 	top_required, list_fields = SPECS[spec_name]
 	yaml = require_yaml()
-	actions = []
+	actions: list[str] = []
 	unparseable = False
+	data: Any = None
 	try:
 		with open(path, encoding="utf-8") as fh:
 			data = yaml.safe_load(fh)
@@ -104,14 +106,14 @@ def fix_file(path):
 		actions.append("unparseable YAML; replaced with shape skeleton (original backed up)")
 	changed = bool(actions)
 	if data is None and not unparseable:
-		data = {}
+		data = dict[str, Any]()
 		actions.append("empty document; filled with shape skeleton")
 		changed = True
 	if data is not None and not isinstance(data, dict):
 		kind = type(data).__name__
 		if isinstance(data, list) and len(list_fields) == 1 and top_required:
 			field = top_required[0]
-			data = {field: data}
+			data = dict[str, Any]({field: data})
 			actions.append(f"top-level list wrapped as {{{field}: [...]}}")
 		else:
 			data = _skeleton(spec_name)
@@ -136,13 +138,13 @@ def fix_file(path):
 	return actions, backup
 
 
-def fix_artifacts(root):
+def fix_artifacts(root: str) -> list[str]:
 	"""Repair every known artifact under root; append to fix-log.yaml.
 
 	Returns a list of human-readable repair lines (empty when all clean).
 	"""
 	yaml = require_yaml()
-	repairs = []
+	repairs: list[str] = []
 	for rel in FIXABLE:
 		path = os.path.join(root, rel)
 		actions, backup = fix_file(path)
@@ -153,7 +155,7 @@ def fix_artifacts(root):
 	if repairs:
 		log_path = os.path.join(root, "docs", "pfct", "fix-log.yaml")
 		os.makedirs(os.path.dirname(log_path), exist_ok=True)
-		log = {}
+		log: dict[str, Any] = {}
 		if os.path.isfile(log_path):
 			with open(log_path, encoding="utf-8") as fh:
 				loaded = yaml.safe_load(fh)
@@ -161,7 +163,7 @@ def fix_artifacts(root):
 				log = loaded
 		entries = log.get("fixes")
 		if not isinstance(entries, list):
-			entries = []
+			entries = list[Any]()
 		entries.append({
 			"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
 			"repairs": repairs,

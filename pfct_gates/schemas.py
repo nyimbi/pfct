@@ -13,9 +13,12 @@ artifact and field named, never an exception.
 from __future__ import annotations
 
 import os
+from typing import Any
+
+from pfct_gates.core import Report
 
 # spec name -> (required top-level keys, {list field: required entry keys})
-SPECS = {
+SPECS: dict[str, tuple[tuple[str, ...], dict[str, tuple[str, ...]]]] = {
 	"findings": (("findings",), {"findings": ("id", "severity", "verify_cmd", "status")}),
 	"research-findings": (("findings",), {"findings": ("id", "statement", "sources", "status")}),
 	"invariants": (("invariants",), {"invariants": ("id", "statement", "run", "severity")}),
@@ -28,7 +31,7 @@ SPECS = {
 }
 
 # basename -> spec, for files whose spec does not depend on location
-BASENAME_SPECS = {
+BASENAME_SPECS: dict[str, str] = {
 	"invariants.yaml": "invariants",
 	"sources.yaml": "sources",
 	"document-evaluations.yaml": "document-evaluations",
@@ -39,7 +42,7 @@ BASENAME_SPECS = {
 }
 
 
-def spec_for_path(path):
+def spec_for_path(path: str) -> str | None:
 	name = os.path.basename(path)
 	if name == "findings.yaml":
 		parent = os.path.basename(os.path.dirname(os.path.abspath(path)))
@@ -50,7 +53,7 @@ def spec_for_path(path):
 	return BASENAME_SPECS.get(name)
 
 
-def validate_shape(r, spec_name, data, label):
+def validate_shape(r: Report, spec_name: str, data: Any, label: str) -> bool:
 	"""Record one failure per shape violation; return True when conforming."""
 	top_required, list_fields = SPECS[spec_name]
 	if not isinstance(data, dict):
@@ -84,10 +87,10 @@ def validate_shape(r, spec_name, data, label):
 	return ok
 
 
-def json_schema(spec_name):
+def json_schema(spec_name: str) -> dict[str, Any]:
 	"""The JSON Schema (editor contract) generated from a spec."""
 	top_required, list_fields = SPECS[spec_name]
-	properties = {}
+	properties: dict[str, Any] = {}
 	for key in top_required:
 		properties[key] = {"type": "array"} if key in list_fields else {}
 	for field, entry_keys in list_fields.items():

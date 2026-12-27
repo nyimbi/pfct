@@ -14,8 +14,9 @@ from __future__ import annotations
 
 import os
 import re
+from typing import Any
 
-from pfct_gates.core import P, require_yaml, text, load_map
+from pfct_gates.core import P, Report, require_yaml, text, load_map
 
 DIMENSIONS = (
 	"completeness",
@@ -43,7 +44,7 @@ CLASS_DIMENSIONS = {
 ID_RE = re.compile(r"\bDOC-[A-Z]+-\d+\b")
 
 
-def _census_ids(aim):
+def _census_ids(aim: str) -> list[str] | None:
 	"""Document ids listed under the aim.md Document census heading, in order."""
 	m = re.search(r"(?im)^##\s+Document census\s*$", aim)
 	if not m:
@@ -58,7 +59,7 @@ def _census_ids(aim):
 	return ids
 
 
-def _census_rows(aim):
+def _census_rows(aim: str) -> dict[str, tuple[str, str]]:
 	"""Map census id -> (path, genre) parsed from pipe rows, when present."""
 	m = re.search(r"(?im)^##\s+Document census\s*$", aim)
 	if not m:
@@ -66,7 +67,7 @@ def _census_rows(aim):
 	rest = aim[m.end():]
 	nxt = re.search(r"(?m)^##\s+", rest)
 	section = rest[:nxt.start()] if nxt else rest
-	rows = {}
+	rows: dict[str, tuple[str, str]] = {}
 	for line in section.splitlines():
 		found = ID_RE.search(line)
 		if not found or "|" not in line:
@@ -78,7 +79,7 @@ def _census_rows(aim):
 	return rows
 
 
-def _source_ids(r, root):
+def _source_ids(r: Report, root: str) -> set[Any]:
 	"""Registered source ids; a recorded failure plus an empty set when the
 	registry is missing or malformed. A declared document target without a
 	registry cannot trace claims, so absence fails rather than skips."""
@@ -101,7 +102,7 @@ def _source_ids(r, root):
 
 
 
-def _check_record(r, did, doc, source_ids):
+def _check_record(r: Report, did: Any, doc: Any, source_ids: set[Any]) -> None:
 	dims = doc.get("dimensions") or {}
 	r.ok(bool(str(doc.get("path") or "").strip()), "document", f"{did}: record lacks path")
 	r.ok(bool(str(doc.get("genre") or "").strip()), "document", f"{did}: record lacks genre")
@@ -162,7 +163,7 @@ def _check_record(r, did, doc, source_ids):
 			f"{did}: pass verdict with {standing} standing contradiction(s) or no contradiction register; "
 			"a passing document does not contradict itself (prompts/document.md 4a)")
 
-def _check_contradictions(r, did, contradictions, dims, defects):
+def _check_contradictions(r: Report, did: Any, contradictions: Any, dims: Any, defects: Any) -> int:
 	"""Validate the contradiction register; return the standing-defect count.
 
 	None (register absent) counts as standing: a pass verdict needs evidence
@@ -195,7 +196,7 @@ def _check_contradictions(r, did, contradictions, dims, defects):
 				f"{did}: a consistent contradiction pair needs a resolution of at least 20 chars")
 		if status == "defect":
 			standing += 1
-			mapped = CLASS_DIMENSIONS.get(cls, ())
+			mapped: tuple[str, ...] = CLASS_DIMENSIONS.get(cls, ()) if isinstance(cls, str) else ()
 			r.ok(any(isinstance(dims.get(d), dict) and dims[d].get("verdict") == "defect" for d in mapped),
 				"document",
 				f"{did}: standing {cls} contradiction not reflected as a defect on {', '.join(mapped) or 'its mapped dimension'}")
@@ -207,12 +208,12 @@ def _check_contradictions(r, did, contradictions, dims, defects):
 	return standing
 
 
-def check_document(r):
+def check_document(r: Report) -> None:
 	aim_path = P(r.root, "aim.md")
 	eval_path = P(r.root, "document-evaluations.yaml")
 	target_path = P(r.root, "target.yaml")
 	aim = text(aim_path) if os.path.isfile(aim_path) else ""
-	target = {}
+	target: dict[str, Any] = {}
 	for candidate in (target_path, os.path.join(r.root, "target.yaml")):
 		if os.path.isfile(candidate):
 			yaml = require_yaml()
@@ -251,7 +252,7 @@ def check_document(r):
 		return
 
 	source_ids = _source_ids(r, r.root)
-	records = {}
+	records: dict[Any, Any] = {}
 	for doc in docs:
 		did = doc.get("id") if isinstance(doc, dict) else None
 		if not did:

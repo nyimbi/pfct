@@ -11,6 +11,8 @@ import os
 import re
 import subprocess
 import sys
+from collections.abc import Iterable
+from typing import Any, TypeGuard
 
 
 
@@ -74,7 +76,7 @@ TECHNIQUE_SECTIONS = {
 }
 
 
-def P(root, *parts):
+def P(root: str, *parts: str) -> str:
 	return os.path.join(root, "docs", "pfct", *parts)
 
 
@@ -82,16 +84,16 @@ def P(root, *parts):
 # (phases re-load inventory per phase; research and lengths both read every
 # stored page). Keyed by (path, mtime_ns, size) so a file changed mid-run
 # (fix/bootstrap writes between gate passes in one process) is re-read.
-_TEXT_CACHE = {}
-_YAML_CACHE = {}
+_TEXT_CACHE: dict[tuple[str, int, int], str] = {}
+_YAML_CACHE: dict[tuple[str, int, int], Any] = {}
 
 
-def _cache_key(path):
+def _cache_key(path: str) -> tuple[str, int, int]:
 	st = os.stat(path)
 	return (path, st.st_mtime_ns, st.st_size)
 
 
-def parallel_workers():
+def parallel_workers() -> int:
 	"""Worker count for command execution pools (PFCT_PARALLEL, default 4)."""
 	try:
 		return max(1, min(16, int(os.environ.get("PFCT_PARALLEL", "4"))))
@@ -99,7 +101,7 @@ def parallel_workers():
 		return 4
 
 
-def git_existing_shas(root, shas):
+def git_existing_shas(root: str, shas: Iterable[Any]) -> set[str]:
 	"""Which of shas resolve to objects, via one cat-file --batch-check.
 
 	One subprocess for any number of shas instead of one per commit
@@ -111,7 +113,7 @@ def git_existing_shas(root, shas):
 		return set()
 	proc = subprocess.run(["git", "cat-file", "--batch-check"], input="\n".join(want) + "\n",
 		check=False, cwd=root, capture_output=True, text=True)
-	found = set()
+	found: set[str] = set()
 	# batch-check answers in input order, printing the RESOLVED sha: callers
 	# may hold abbreviated shas, so record both the input token and the
 	# resolved object name for each hit.
@@ -123,7 +125,7 @@ def git_existing_shas(root, shas):
 	return found
 
 
-def text(path):
+def text(path: str) -> str:
 	if not os.path.isfile(path):
 		return ""
 	key = _cache_key(path)
@@ -138,24 +140,24 @@ def text(path):
 
 
 class Report:
-	def __init__(self, root, strict=False):
+	def __init__(self, root: str, strict: bool = False) -> None:
 		self.root = root
 		# --strict: gates that only advise in normal runs demand the artifact instead.
 		self.strict = strict
-		self.failures = []
-		self.advisories = []
+		self.failures: list[str] = []
+		self.advisories: list[str] = []
 		# Failures in phases past the run's frontier: seen, not yet due, never an exit status.
-		self.pending = []
+		self.pending: list[str] = []
 		self.passed = 0
 
-	def ok(self, cond, ref, msg):
+	def ok(self, cond: bool, ref: str, msg: str) -> bool:
 		if cond:
 			self.passed += 1
 			return True
 		self.failures.append(f"[{ref}] {msg}")
 		return False
 
-	def warn(self, cond, ref, msg):
+	def warn(self, cond: bool, ref: str, msg: str) -> bool:
 		if cond:
 			self.passed += 1
 		else:
@@ -163,7 +165,7 @@ class Report:
 		return cond
 
 
-def require_yaml():
+def require_yaml() -> Any:
 	"""Load PyYAML lazily, so a missing install fails with a hint instead of a traceback."""
 	try:
 		return importlib.import_module("yaml")
@@ -171,7 +173,7 @@ def require_yaml():
 		sys.exit("pyyaml is required: python3 -m pip install pyyaml")
 
 
-def load_yaml(report, path, ref):
+def load_yaml(report: Report, path: str, ref: str) -> Any:
 	yaml = require_yaml()
 	if not os.path.isfile(path):
 		report.failures.append(f"[{ref}] missing {os.path.relpath(path, report.root)}")
@@ -191,7 +193,7 @@ def load_yaml(report, path, ref):
 	return data
 
 
-def load_map(report, path, ref):
+def load_map(report: Report, path: str, ref: str) -> dict[str, Any]:
 	"""load_yaml for callers that treat the top level as a mapping.
 
 	A scalar or list at the top level records one failure and yields {}
@@ -208,7 +210,7 @@ def load_map(report, path, ref):
 	return data
 
 
-def is_int(value):
+def is_int(value: Any) -> TypeGuard[int]:
 	return isinstance(value, int) and not isinstance(value, bool)
 
 
@@ -218,7 +220,7 @@ WEAK = re.compile(
 	r"\bTBD\b|\bFIXME\b|<[A-Za-z][^>]{4,}>)")
 
 
-def section_of(body, heading):
+def section_of(body: str, heading: str) -> str | None:
 	if heading not in body:
 		return None
 	level = len(heading) - len(heading.lstrip("#"))
@@ -227,7 +229,7 @@ def section_of(body, heading):
 	return rest[:m.start()] if m else rest
 
 
-def substance(r, body, name, heading, floor, ref):
+def substance(r: Report, body: str, name: str, heading: str, floor: int, ref: str) -> None:
 	"""A section must say something: enough text, and no pointer to another."""
 	sec = section_of(body, heading)
 	if sec is None:
@@ -241,7 +243,7 @@ def substance(r, body, name, heading, floor, ref):
 		f"{name}: {heading!r} defers instead of stating ({hit.group(0)!r})" if hit else "")
 
 
-def expect_ok(out, expect):
+def expect_ok(out: str | None, expect: str | None) -> bool | None:
 	"""Compare captured stdout against an `expect` expression.
 
 	Returns True, False, or None when the expression is not mechanically
@@ -268,10 +270,10 @@ def expect_ok(out, expect):
 EFFORTS = ("low", "medium", "high", "xl")
 
 
-def has_cycle(graph):
-	state = {}
+def has_cycle(graph: dict[str, list[str]]) -> bool:
+	state: dict[str, int] = {}
 
-	def visit(node):
+	def visit(node: str) -> bool:
 		if state.get(node) == 1:
 			return True
 		if state.get(node) == 2:
@@ -286,8 +288,8 @@ def has_cycle(graph):
 	return any(visit(n) for n in list(graph))
 
 
-def strip_fences(body):
-	out = []
+def strip_fences(body: str) -> str:
+	out: list[str] = []
 	fenced = False
 	for line in body.splitlines():
 		if line.strip().startswith("```"):
@@ -298,10 +300,10 @@ def strip_fences(body):
 	return "\n".join(out)
 
 
-def declared_files(path):
+def declared_files(path: str) -> set[str]:
 	body = text(path)
 	sec = body.split("## Files touched", 1)[-1].split("\n## ", 1)[0]
-	out = set()
+	out: set[str] = set()
 	for line in sec.splitlines():
 		m = re.search(r"`([^`]+)`", line)
 		if m:
@@ -309,18 +311,18 @@ def declared_files(path):
 	return out
 
 
-def git_run(root, *args):
+def git_run(root: str, *args: str) -> subprocess.CompletedProcess[str]:
 	return subprocess.run(["git", *args], check=False, cwd=root, capture_output=True, text=True)
 
 
-def dirty_fingerprint(root):
+def dirty_fingerprint(root: str) -> tuple[str, list[str]]:
 	"""Hash the working tree outside the two docs roots.
 
 	Captures status, the tracked diff, and the content of every untracked file,
 	so a run can prove it changed nothing without requiring a clean tree first.
 	"""
 
-	def run(*args):
+	def run(*args: str) -> bytes:
 		return subprocess.run(["git", *args], check=False, cwd=root, capture_output=True).stdout
 
 	excluded = ("docs/pfct/", "docs/plans/pfct/", "docs/research/")

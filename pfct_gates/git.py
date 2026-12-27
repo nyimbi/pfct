@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import os
 import re
+from typing import Any
 
-from pfct_gates.core import P, git_existing_shas, git_run, load_map
+from pfct_gates.core import P, Report, git_existing_shas, git_run, load_map
 
 
 GIT_POINTS = re.compile(r"^pfct: (intake|phase-[0-7]|plan|rationalization)$")
@@ -18,7 +19,7 @@ GIT_REQUIRED = {"intake", "plan", "rationalization"} | {f"phase-{n}" for n in ra
 
 
 
-def _commit_messages(r, legacy, is_repo):
+def _commit_messages(r: Report, legacy: list[dict[str, Any]], is_repo: bool) -> tuple[set[str], dict[str, tuple[str, str]]]:
 	"""Batched sha resolution + messages for every ledger entry.
 
 	One cat-file --batch-check and one git show for the whole ledger,
@@ -29,7 +30,7 @@ def _commit_messages(r, legacy, is_repo):
 	all_shas = [str(e.get("sha") or "") for run in legacy for e in run.get("commits") or []
 		if isinstance(e, dict)]
 	existing = git_existing_shas(r.root, all_shas)
-	commit_msgs = {}
+	commit_msgs: dict[str, tuple[str, str]] = {}
 	if existing:
 		proc = git_run(r.root, "show", "-s", "--format=%H%x00%s%x00%B%x1e", *sorted(existing))
 		for record in proc.stdout.split("\x1e"):
@@ -38,12 +39,13 @@ def _commit_messages(r, legacy, is_repo):
 				commit_msgs[parts[0]] = (parts[1], parts[2])
 	return existing, commit_msgs
 
-def check_commits(r):
+def check_commits(r: Report) -> None:
 	path = P(r.root, "git.yaml")
 	if not r.ok(os.path.isfile(path), "commits", "missing docs/pfct/git.yaml"):
 		return
 	d = load_map(r, path, "commits") or {}
 	runs = d.get("runs")
+	legacy: list[dict[str, Any]]
 	if runs:
 		legacy = [{"run_id": x.get("run_id"), "branch": x.get("branch"),
 			"commits": x.get("commits") or []} for x in runs if isinstance(x, dict)]

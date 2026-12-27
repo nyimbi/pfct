@@ -18,8 +18,9 @@ from __future__ import annotations
 import os
 import re
 import subprocess
+from typing import Any, TypeGuard
 
-from pfct_gates.core import P, require_yaml, load_map, text
+from pfct_gates.core import P, Report, require_yaml, load_map, text
 from pfct_gates.document import _census_ids, check_document
 from pfct_gates.lanes import check_pool
 from pfct_gates.probe import check_probe
@@ -36,13 +37,13 @@ MODES = ("normal", "deep")
 BENCHMARK_FIELDS = ("product", "does", "source")
 
 
-def _filled(data, fields):
+def _filled(data: object, fields: tuple[str, ...]) -> bool:
 	return isinstance(data, dict) and all(isinstance(data.get(k), str) and data[k].strip() for k in fields)
 
 
-def _jobs(r, target, results):
+def _jobs(r: Report, target: dict[str, Any], results: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
 	"""Validate each job and return the well-formed ones."""
-	jobs = []
+	jobs: list[dict[str, Any]] = []
 	for job in (target or {}).get("jobs") or []:
 		valid = _filled(job, JOB_FIELDS) and isinstance(job.get("checks"), list) and job.get("kind") in JOB_KINDS
 		if not r.ok(valid, "score", f"job needs id, who, job, trigger, done, edge, checks and kind ({', '.join(JOB_KINDS)}): {job!r}"):
@@ -65,7 +66,7 @@ def _jobs(r, target, results):
 	return jobs
 
 
-def _innovation(r, domain, mode):
+def _innovation(r: Report, domain: str, mode: str) -> None:
 	"""The domain's candidate pool and the narratives of how each lens was applied."""
 	if not r.ok(bool(re.fullmatch(r"[A-Za-z0-9][\w.-]*", domain)), "score",
 			f"domain id {domain!r} is not a plain directory name, so it cannot hold its innovation narratives"):
@@ -78,14 +79,14 @@ def _innovation(r, domain, mode):
 		check_pool(r, rel, text(path), base, mode)
 
 
-def _judged(r, verdict, label):
+def _judged(verdict: object, r: Report, label: str) -> TypeGuard[dict[str, Any]]:
 	"""A judgement counts only with its reasoning."""
 	if not isinstance(verdict, dict):
 		return r.ok(False, "score", f"{label}: no verdict")
 	return r.ok(_filled(verdict, ("why",)), "score", f"{label}: the verdict gives no reason")
 
 
-def _product_changed_since(root, commit):
+def _product_changed_since(root: str, commit: str) -> bool | None:
 	"""True if anything outside docs/pfct differs from commit, None if commit is unknown."""
 	done = subprocess.run(
 		["git", "-C", root, "diff", "--quiet", commit, "--", ".", ":(exclude)docs/pfct", ":(exclude)docs/pfct-runs"],
@@ -94,14 +95,14 @@ def _product_changed_since(root, commit):
 	return {0: False, 1: True}.get(done.returncode)
 
 
-def _git(root, *args):
+def _git(root: str, *args: str) -> subprocess.CompletedProcess[str]:
 	return subprocess.run(["git", "-C", root, *args], check=False, capture_output=True, text=True)
 
 
-def _committed(root, rel):
+def _committed(root: str, rel: str) -> list[tuple[str, dict[str, Any]]]:
 	"""Every committed version of a run file as (commit, data), since `reset` last archived it."""
 	yaml = require_yaml()
-	versions = []
+	versions: list[tuple[str, dict[str, Any]]] = []
 	for commit in _git(root, "log", "--reverse", "--format=%H", "--", rel).stdout.split():
 		shown = _git(root, "show", f"{commit}:{rel}")
 		if shown.returncode != 0:
@@ -115,7 +116,7 @@ def _committed(root, rel):
 	return versions
 
 
-def _rounds_only_appended(r, path):
+def _rounds_only_appended(r: Report, path: str) -> None:
 	"""Each review round must read today exactly as it was first committed, and none may be removed."""
 	yaml = require_yaml()
 	first = {}
@@ -129,11 +130,11 @@ def _rounds_only_appended(r, path):
 			f"review round {i + 1} differs from the reviewer's original in {commit}; restore it, since only the reviewer writes rounds")
 
 
-def _is_document(target):
+def _is_document(target: dict[str, Any]) -> bool:
 	return str(target.get("target_type") or "").strip().lower() == "document"
 
 
-def _mode(r, target, path):
+def _mode(r: Report, target: dict[str, Any], path: str) -> tuple[str, bool]:
 	"""The run's mode and whether it targets documents; a committed run may not quietly make either easier."""
 	mode = target.get("mode") or "normal"
 	r.ok(mode in MODES, "score", f"mode must be normal or deep, not {mode!r}")
@@ -148,7 +149,7 @@ def _mode(r, target, path):
 	return ("deep" if mode == "deep" else "normal"), document
 
 
-def _documents(r, verdicts):
+def _documents(r: Report, verdicts: dict[str, Any] | None) -> None:
 	"""A document set is done when every record reads pass and the reviewer judges each document sound."""
 	aim = P(r.root, "aim.md")
 	census = _census_ids(text(aim)) if os.path.isfile(aim) else None
@@ -159,11 +160,11 @@ def _documents(r, verdicts):
 		r.ok((records.get(did) or {}).get("verdict") == "pass", "score",
 			f"{did} does not read pass in document-evaluations.yaml")
 		verdict = (verdicts or {}).get(did)
-		if _judged(r, verdict, did):
+		if _judged(verdict, r, did):
 			r.ok(verdict.get("verdict") == "sound", "score", f"{did} is not yet judged sound: {verdict['why']}")
 
 
-def _review(r, jobs, ui, landing, document):
+def _review(r: Report, jobs: list[dict[str, Any]], ui: bool, landing: bool, document: bool) -> None:
 	path = P(r.root, "review.yaml")
 	if not r.ok(os.path.isfile(path), "score", "docs/pfct/review.yaml is missing: no independent review yet"):
 		return
@@ -176,28 +177,28 @@ def _review(r, jobs, ui, landing, document):
 	review = load_map(r, path, "score") or {}
 	_rounds_only_appended(r, path)
 	foundation = review.get("foundation")
-	if _judged(r, foundation, "foundation review of target.yaml"):
+	if _judged(foundation, r, "foundation review of target.yaml"):
 		r.ok(foundation.get("verdict") == "sound", "score", f"target.yaml is not yet judged sound against the evidence: {foundation['why']}")
 	plan = review.get("plan")
-	if _judged(r, plan, "plan review"):
+	if _judged(plan, r, "plan review"):
 		r.ok(plan.get("verdict") == "sound", "score", f"the plan is not yet judged sound: {plan['why']}")
 	rounds = review.get("rounds") or []
 	if not r.ok(bool(rounds) and _filled(rounds[-1], ("reviewer",)), "score", "review.yaml needs a round with a reviewer"):
 		return
 	last = rounds[-1]
 	commit = last.get("commit")
-	if r.ok(isinstance(commit, str) and commit.strip(), "score", "the latest review does not record the commit it reviewed"):
+	if r.ok(isinstance(commit, str) and bool(commit.strip()), "score", "the latest review does not record the commit it reviewed"):
 		changed = _product_changed_since(r.root, commit)
 		r.ok(changed is not None, "score", f"the latest review names a commit this repository does not have: {commit}")
 		r.ok(changed is not True, "score", f"the product changed after the latest review (at {commit}); review it again")
 	r.ok(last.get("added_checks") == [], "score",
 		f"the latest review added checks ({last.get('added_checks')}); fix them and review again")
 	arch = last.get("architecture")
-	if _judged(r, arch, "architecture"):
+	if _judged(arch, r, "architecture"):
 		r.ok(arch.get("verdict") == "sound", "score", f"the architecture is not yet judged sound: {arch['why']}")
 	if landing:
 		page = last.get("landing")
-		if _judged(r, page, "landing page"):
+		if _judged(page, r, "landing page"):
 			r.ok(page.get("verdict") == "ours", "score", f"the landing page is not yet more persuasive than the benchmarks': {page['why']}")
 	if document:
 		_documents(r, last.get("documents"))
@@ -206,15 +207,19 @@ def _review(r, jobs, ui, landing, document):
 	for job in jobs:
 		jid, rival = job["id"], (job.get("benchmark") or {}).get("product", "the benchmark")
 		verdict = verdicts.get(jid)
-		if not _judged(r, verdict, jid):
+		if not _judged(verdict, r, jid):
 			continue
 		r.ok(verdict.get("use") == "ours", "score", f"{jid} is not yet better to use than {rival}")
 		if ui and job.get("screen", True):
 			r.ok(verdict.get("look") == "ours", "score", f"{jid} does not yet look better than {rival}")
 
 
-def check_score(r):
-	results = check_probe(r)
+def _working(job: dict[str, Any], results: dict[str, dict[str, Any]], key: str) -> bool:
+	return bool(job["checks"]) and all(c in results and results[c].get(key) == "pass" for c in job["checks"])
+
+
+def check_score(r: Report) -> None:
+	results: dict[str, dict[str, Any]] | None = check_probe(r)
 	if not results:
 		return
 	path = P(r.root, "target.yaml")
@@ -229,7 +234,7 @@ def check_score(r):
 	mode, document = _mode(r, target, path)
 	floor = 0 if document else max(MIN_NEW if mode == "deep" else NORMAL_MIN_NEW, int(target.get("min_new") or 0))
 	print(f"mode          {mode}{' (document)' if document else ''}")
-	domains = [d.get("id") for d in target.get("domains") or [] if isinstance(d, dict) and _filled(d, ("id", "name"))]
+	domains: list[Any] = [d.get("id") for d in target.get("domains") or [] if isinstance(d, dict) and _filled(d, ("id", "name"))]
 	if not r.ok(bool(domains), "score", "target.yaml lists no domains (id and name): cut the product into domains, components or modules first"):
 		return
 	for domain in [] if document else domains:
@@ -249,13 +254,10 @@ def check_score(r):
 			r.ok(result["proven"], "score",
 				f"{cid} passes but has never been seen to fail; break the code once and run score, to prove the check can catch it")
 
-	def working(job, key):
-		return bool(job["checks"]) and all(results.get(c, {}).get(key) == "pass" for c in job["checks"])
-
 	for domain in domains:
 		mine = [j for j in new if j.get("domain") == domain]
-		print(f"new in {domain:<12} {sum(working(j, 'result') for j in mine)}/{len(mine)} working (floor {floor})")
-	now = sum(working(j, "result") for j in jobs)
-	before = sum(working(j, "baseline") for j in jobs)
+		print(f"new in {domain:<12} {sum(_working(j, results, 'result') for j in mine)}/{len(mine)} working (floor {floor})")
+	now = sum(_working(j, results, "result") for j in jobs)
+	before = sum(_working(j, results, "baseline") for j in jobs)
 	print(f"jobs working  {now}/{len(jobs)} (baseline {before}/{len(jobs)})")
 	_review(r, jobs, bool(target.get("ui")), bool(target.get("landing")), document)

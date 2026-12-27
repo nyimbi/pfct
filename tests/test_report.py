@@ -27,7 +27,7 @@ class ReportTest(unittest.TestCase):
 		check_report(report, "docs/research/t", SOURCES)
 		return report.failures
 
-	def assert_fails_with(self, fragment):
+	def assert_fails_with(self, fragment: str) -> None:
 		found = self.failures()
 		self.assertTrue(any(fragment in f for f in found), found)
 
@@ -84,7 +84,7 @@ class TopicReportTest(unittest.TestCase):
 		self.root = tmp.name
 		self.write("docs/research/t/README.md", "# t\n")
 
-	def write(self, rel, body):
+	def write(self, rel: str, body: str) -> None:
 		path = os.path.join(self.root, rel)
 		os.makedirs(os.path.dirname(path), exist_ok=True)
 		with open(path, "w", encoding="utf-8") as fh:
@@ -108,7 +108,7 @@ class TopicReportTest(unittest.TestCase):
 
 
 class SourceClassTest(unittest.TestCase):
-	def run_floor(self, kinds):
+	def run_floor(self, kinds: list[str]) -> list[str]:
 		report = Report("/nonexistent")
 		index = {f"s{i}": {"kind": k, "url": f"https://h{i}.org"} for i, k in enumerate(kinds)}
 		_independent_competitor_evidence(report, [{"sources": list(index), "url": "https://v.com"}], index, set(kinds))

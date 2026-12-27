@@ -5,15 +5,16 @@ from __future__ import annotations
 import glob
 import os
 import re
+from typing import Any
 
-from pfct_gates.core import DB_OBJECT, FINDING_AXES, FIX_PATH, P, STATUSES, is_int, load_map, require_yaml, substance, text
+from pfct_gates.core import DB_OBJECT, FINDING_AXES, FIX_PATH, P, STATUSES, Report, is_int, load_map, require_yaml, substance, text
 
 
 CC_LANES = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
 
 
 # ratchet: complexity debt, to be split into per-section helpers (see pfct_gates/DEBT.md)
-def phase0(r):  # noqa: C901, PLR0915
+def phase0(r: Report) -> None:  # noqa: C901, PLR0915
 	md = P(r.root, "00-inventory.md")
 	r.ok(os.path.isfile(md), "phase-0", "missing 00-inventory.md")
 	r.ok(os.path.isfile(P(r.root, "_templates", "lane.md")), "phase-0", "missing _templates/lane.md")
@@ -90,7 +91,7 @@ def phase0(r):  # noqa: C901, PLR0915
 	users = load_map(r, P(r.root, "00-users.yaml"), "phase-0")
 	if users:
 		if not isinstance(users, dict):
-			users = {}
+			users = dict[str, Any]()
 		segments = users.get("segments") or []
 		jobs = users.get("jobs") or []
 		pains = users.get("pains") or []
@@ -144,7 +145,7 @@ def phase0(r):  # noqa: C901, PLR0915
 		r.ok(heading in body, "phase-0", f"00-inventory.md missing {heading!r}")
 
 
-def phase1(r):
+def phase1(r: Report) -> None:
 	d = load_map(r, P(r.root, "01-controls.yaml"), "phase-1")
 	r.ok(os.path.isfile(P(r.root, "01-controls.md")), "phase-1", "missing 01-controls.md")
 	if d:
@@ -160,7 +161,7 @@ def phase1(r):
 	r.ok("Systemic reading" in body, "phase-1", "01-controls.md missing 'Systemic reading'")
 
 
-def phase2(r):
+def phase2(r: Report) -> None:
 	md = P(r.root, "02-prod-evidence.md")
 	if not r.ok(os.path.isfile(md), "phase-2", "missing 02-prod-evidence.md"):
 		return
@@ -181,7 +182,7 @@ def phase2(r):
 		r.ok(heading in body, "phase-2", f"02-prod-evidence.md missing {heading!r}")
 
 
-def phase3(r):
+def phase3(r: Report) -> None:
 	md = P(r.root, "03-lanes.md")
 	r.ok(os.path.isfile(md), "phase-3", "missing 03-lanes.md")
 	d = load_map(r, P(r.root, "03-lanes.yaml"), "phase-3")
@@ -236,13 +237,13 @@ def phase3(r):
 	r.ok(os.path.isfile(P(r.root, "coverage-debt.md")), "phase-3", "missing coverage-debt.md")
 
 
-def phase4(r):
+def phase4(r: Report) -> None:
 	for n in CC_LANES:
 		r.ok(os.path.isfile(P(r.root, "_phases", f"{n}.done")), "phase-4",
 			f"missing _phases/{n}.done")
 
 
-def phase5(r):
+def phase5(r: Report) -> None:
 	d = load_map(r, P(r.root, "03-lanes.yaml"), "phase-5")
 	if not d:
 		return
@@ -251,7 +252,7 @@ def phase5(r):
 			f"lane {key} has no _phases/{key}.done marker")
 
 
-def phase6(r):
+def phase6(r: Report) -> None:
 	for name in ("90-architecture.md", "91-workstreams.md"):
 		r.ok(os.path.isfile(P(r.root, name)), "phase-6", f"missing {name}")
 	services = load_map(r, P(r.root, "90-services.yaml"), "phase-6")
@@ -285,7 +286,7 @@ def phase6(r):
 		"diagrams/90-platform.svg missing or not a real SVG; render the platform mermaid to a committed SVG artifact")
 
 
-def phase7(r):
+def phase7(r: Report) -> None:
 	required = (
 		"README.md", "99-roadmap.md", "findings.yaml", "capability-taxonomy.yaml",
 		"governance.yaml", "sources.yaml", "manual-checks.md", "disclosures.md",
@@ -352,8 +353,8 @@ def phase7(r):
 			"(a complete result without the marker is not complete)")
 
 
-def lane_files(root):
-	out = []
+def lane_files(root: str) -> list[tuple[int, str]]:
+	out: list[tuple[int, str]] = []
 	for path in sorted(glob.glob(P(root, "*.md"))):
 		m = re.match(r"(\d{2})-", os.path.basename(path))
 		if m and 10 <= int(m.group(1)) <= 59:
@@ -361,7 +362,7 @@ def lane_files(root):
 	return out
 
 
-def check_markers(r):
+def check_markers(r: Report) -> None:
 	yaml = require_yaml()
 	paths = sorted(glob.glob(P(r.root, "_phases", "*.done"))) + [P(r.root, "_complete")]
 	for path in paths:
@@ -388,7 +389,7 @@ def check_markers(r):
 			r.ok("tree_hash" in m, "phase-7", f"{name} missing tree_hash")
 
 
-def run_phases(r):
+def run_phases(r: Report) -> None:
 	"""Run every phase check, then gate only the frontier: the first phase with a failure.
 
 	A run resumes at the first phase that is not yet passing, so that phase's failures are the work
@@ -398,7 +399,7 @@ def run_phases(r):
 	"""
 	checks = [(0, phase0), (1, phase1), (2, phase2), (3, phase3),
 		(4, phase4), (5, phase5), (6, phase6), (7, phase7)]
-	results = []
+	results: list[tuple[int, Report]] = []
 	frontier_only = os.environ.get("PFCT_FRONTIER_ONLY") == "1"
 	for n, fn in checks:
 		sub = type(r)(r.root, strict=r.strict)

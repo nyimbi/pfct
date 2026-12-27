@@ -5,21 +5,22 @@ from __future__ import annotations
 import glob
 import os
 import re
+from typing import Any
 from urllib.parse import urlparse
 
-from pfct_gates.core import P, SEARCH_LANES, SOURCE_CEILINGS, load_map, text
+from pfct_gates.core import P, Report, SEARCH_LANES, SOURCE_CEILINGS, load_map, text
 from pfct_gates.lanes import AXES
 from pfct_gates.research import SYNTHESIS_HEADINGS
 
 
-def matrix_section(body):
+def matrix_section(body: str) -> str:
 	"""The capability matrix: the text under its own heading, up to the next section."""
 	if "## Capability matrix" not in body:
 		return ""
 	return body.split("## Capability matrix", 1)[1].split("\n## ", 1)[0]
 
 
-def _debt_rows(r):
+def _debt_rows(r: Report) -> list[str]:
 	"""Coverage-debt entry rows (comment boilerplate stripped).
 
 	The seeded template's guidance comments contain words like 'degradable'
@@ -31,7 +32,7 @@ def _debt_rows(r):
 		if ln.strip().startswith("|") and "---" not in ln and "Lane" not in ln]
 
 
-def check_intake(r):
+def check_intake(r: Report) -> None:
 	d = load_map(r, P(r.root, "intake.yaml"), "intake")
 	if not d:
 		return
@@ -54,7 +55,7 @@ def check_intake(r):
 	_intake_requests(r)
 
 
-def _intake_required_fields(r, d):
+def _intake_required_fields(r: Report, d: dict[str, Any]) -> None:
 	need = {"schema_version", "completed_at", "stack", "constraints", "credentials",
 		"market", "competitors", "core_jobs", "thresholds", "unknowns", "prior_research"}
 	missing = need - set(d)
@@ -67,10 +68,9 @@ def _intake_required_fields(r, d):
 		"intake", "intake.yaml contains something that looks like a credential value")
 
 
-def _intake_stack(r, d):
-	stack = d.get("stack")
-	if not isinstance(stack, dict):
-		stack = {}
+def _intake_stack(r: Report, d: dict[str, Any]) -> None:
+	raw_stack = d.get("stack")
+	stack: dict[str, Any] = raw_stack if isinstance(raw_stack, dict) else {}
 	# No closed list of frameworks: the agent names the stack and cites the files that show it.
 	r.ok(bool(str(stack.get("id") or "").strip()), "intake", "stack id is empty")
 	r.ok(len(str(stack.get("evidence") or "").strip()) >= 20, "intake",
@@ -79,16 +79,15 @@ def _intake_stack(r, d):
 		f"stack confidence {stack.get('confidence')!r} not measured or inferred")
 
 
-def _intake_constraints(r, d):
+def _intake_constraints(r: Report, d: dict[str, Any]) -> None:
 	constraints = d.get("constraints")
 	r.ok((constraints if isinstance(constraints, dict) else {}).get("source") in ("inferred", "config"),
 		"intake", "constraints source not inferred or config")
 
 
-def _intake_credentials(r, d):
-	cred = d.get("credentials")
-	if not isinstance(cred, dict):
-		cred = {}
+def _intake_credentials(r: Report, d: dict[str, Any]) -> None:
+	raw_cred = d.get("credentials")
+	cred: dict[str, Any] = raw_cred if isinstance(raw_cred, dict) else {}
 	status = cred.get("status")
 	r.ok(status in ("ok", "absent", "refused"), "intake", f"credentials status {status!r} invalid")
 	source = str(cred.get("source") or "")
@@ -111,7 +110,7 @@ def _intake_credentials(r, d):
 	_intake_credential_attempts(r, cred, status)
 
 
-def _intake_credential_attempts(r, cred, status):
+def _intake_credential_attempts(r: Report, cred: dict[str, Any], status: Any) -> None:
 	attempts = cred.get("attempts") or []
 	for a in attempts:
 		r.ok(a.get("rung") in ("pass", "remote_env", "env", "kit", "repo", "platform",
@@ -133,21 +132,18 @@ def _intake_credential_attempts(r, cred, status):
 			"an attempt succeeded but credentials status is not ok")
 
 
-def _intake_market(r, d):
-	market = d.get("market")
-	if not isinstance(market, dict):
-		market = {}
+def _intake_market(r: Report, d: dict[str, Any]) -> None:
+	raw_market = d.get("market")
+	market: dict[str, Any] = raw_market if isinstance(raw_market, dict) else {}
 	for field in ("category", "buyer", "job", "deployment", "source"):
 		r.ok(bool(market.get(field)), "intake", f"market.{field} is empty")
 
 
-def _intake_competitors(r, d):
-	block = d.get("competitors")
-	if not isinstance(block, dict):
-		block = {}
-	_raw_cands = block.get("candidates") or []
-	if not isinstance(_raw_cands, list):
-		_raw_cands = []
+def _intake_competitors(r: Report, d: dict[str, Any]) -> tuple[list[dict[str, Any]], list[Any]]:
+	raw_block = d.get("competitors")
+	block: dict[str, Any] = raw_block if isinstance(raw_block, dict) else {}
+	raw_cands = block.get("candidates") or []
+	_raw_cands: list[Any] = raw_cands if isinstance(raw_cands, list) else []
 	cands = [c for c in _raw_cands if isinstance(c, dict)]
 	r.ok(len(cands) == len(_raw_cands), "intake", "competitor candidate entries must all be mappings")
 	selected_list = block.get("selected") or []
@@ -164,11 +160,10 @@ def _intake_competitors(r, d):
 	return cands, selected_list
 
 
-def _intake_competitor_entry(r, c):
+def _intake_competitor_entry(r: Report, c: dict[str, Any]) -> None:
 	cid = c.get("id")
-	ax = c.get("axes")
-	if not isinstance(ax, dict):
-		ax = {}
+	raw_ax = c.get("axes")
+	ax: dict[str, Any] = raw_ax if isinstance(raw_ax, dict) else {}
 	gone = set(AXES) - set(ax)
 	r.ok(not gone, "intake", f"{cid}: axes missing {sorted(gone)}")
 	if not gone:
@@ -181,8 +176,8 @@ def _intake_competitor_entry(r, c):
 		r.ok(bool(c.get("rejected_because")), "intake", f"{cid}: rejected without a reason")
 
 
-def _intake_competitor_selection(r, cands, selected_list):
-	flagged = {c.get("id") for c in cands if c.get("selected")}
+def _intake_competitor_selection(r: Report, cands: list[dict[str, Any]], selected_list: list[Any]) -> None:
+	flagged: set[Any] = {c.get("id") for c in cands if c.get("selected")}
 	r.ok(flagged == set(selected_list), "intake",
 		f"selected list {sorted(selected_list)} != flagged {sorted(flagged)}")
 	k = 5
@@ -194,9 +189,18 @@ def _intake_competitor_selection(r, cands, selected_list):
 		and (c.get("axes") or {}).get("user_overlap", 0) >= 2
 		and (c.get("axes") or {}).get("job_overlap", 0) >= 2]
 	k = min(k, len(admissible))
-	order = sorted(admissible, key=lambda c: (
-		-c.get("score", 0), -((c.get("axes") or {}).get("scale", 0)), c.get("name", "")))
-	top = {c.get("id") for c in order[:k]}
+
+	def _rank(c: dict[str, Any]) -> tuple[int, int, str]:
+		axes = c.get("axes")
+		score = c.get("score")
+		scale = axes.get("scale") if isinstance(axes, dict) else None
+		name = c.get("name")
+		return (-score if isinstance(score, int) else 0,
+			-scale if isinstance(scale, int) else 0,
+			name if isinstance(name, str) else "")
+
+	order = sorted(admissible, key=_rank)
+	top: set[Any] = {c.get("id") for c in order[:k]}
 	r.ok(flagged == top, "intake",
 		f"selection {sorted(flagged)} is not the top {k} of the admissible ranking {sorted(top)}")
 	r.ok(len(admissible) >= 2, "intake",
@@ -205,8 +209,8 @@ def _intake_competitor_selection(r, cands, selected_list):
 		"intake", "no independently sourced competitor; the set may mirror the vendor's own comparison page")
 
 
-def _source_index(r):
-	src_index = {}
+def _source_index(r: Report) -> dict[Any, dict[str, Any]]:
+	src_index: dict[Any, dict[str, Any]] = {}
 	spath = os.path.join(r.root, "docs", "research", "sources.yaml")
 	if os.path.isfile(spath):
 		sd = load_map(r, spath, "intake") or {}
@@ -216,16 +220,17 @@ def _source_index(r):
 	return src_index
 
 
-def _intake_competitor_sources(r, cands):
+def _intake_competitor_sources(r: Report, cands: list[dict[str, Any]]) -> None:
 	src_index = _source_index(r)
-	kinds = set()
+	kinds: set[Any] = set()
 	for c in cands:
 		_candidate_citations(r, c, src_index, kinds)
 	if cands:
 		_independent_competitor_evidence(r, cands, src_index, kinds)
 
 
-def _candidate_citations(r, c, src_index, kinds):
+def _candidate_citations(r: Report, c: dict[str, Any], src_index: dict[Any, dict[str, Any]],
+		kinds: set[Any]) -> None:
 	cid = c.get("id")
 	cites = c.get("sources") or []
 	strings = [x for x in cites if isinstance(x, str)]
@@ -241,7 +246,8 @@ def _candidate_citations(r, c, src_index, kinds):
 			f"{cid}: selected on {len(set(strings))} source(s); {needed} required")
 
 
-def _source_citation(r, cid, sid, src_index, kinds):
+def _source_citation(r: Report, cid: Any, sid: str, src_index: dict[Any, dict[str, Any]],
+		kinds: set[Any]) -> None:
 	r.ok(sid in src_index, "intake", f"{cid}: cites unknown source {sid!r}")
 	if sid not in src_index:
 		return
@@ -263,10 +269,11 @@ def _source_citation(r, cid, sid, src_index, kinds):
 			"corroboration raises a claim, not a source")
 
 
-def _independent_competitor_evidence(r, cands, src_index, kinds):
+def _independent_competitor_evidence(r: Report, cands: list[dict[str, Any]],
+		src_index: dict[Any, dict[str, Any]], kinds: set[Any]) -> None:
 	cand_hosts = {urlparse(str(c.get("url") or "")).netloc for c in cands}
 	ind_kinds = {"analyst", "review", "review_platform", "oss", "press", "regulator", "paper", "benchmark"}
-	independent = set()
+	independent: set[Any] = set()
 	for sid in {x for c in cands for x in (c.get("sources") or []) if isinstance(x, str)}:
 		src = src_index.get(sid) or {}
 		if src.get("kind") not in ind_kinds:
@@ -283,10 +290,10 @@ def _independent_competitor_evidence(r, cands, src_index, kinds):
 		"is vendor-authored, sells into the list, or shares a host with a candidate")
 
 
-def _intake_research_note(r, d, cands, selected_list):
-	research = d.get("research")
-	if not isinstance(research, dict):
-		research = {}
+def _intake_research_note(r: Report, d: dict[str, Any], cands: list[dict[str, Any]],
+		selected_list: list[Any]) -> str:
+	raw_research = d.get("research")
+	research: dict[str, Any] = raw_research if isinstance(raw_research, dict) else {}
 	note_rel = str(research.get("note") or "docs/research/competitive-landscape/README.md")
 	note = os.path.join(r.root, note_rel)
 	if cands:
@@ -300,7 +307,7 @@ def _intake_research_note(r, d, cands, selected_list):
 	return note
 
 
-def _intake_note_sections(r, note_rel, body):
+def _intake_note_sections(r: Report, note_rel: str, body: str) -> None:
 	for heading in ("## Sources", "## Decisions", "## Rejected options",
 		"## Negative results", "## Search lanes", "## Citation discharge"):
 		r.ok(heading in body, "intake", f"{note_rel} missing {heading!r}")
@@ -312,7 +319,7 @@ def _intake_note_sections(r, note_rel, body):
 		r.ok(bool(re.search(pat, body)), "intake", f"{note_rel} records no {concept}")
 
 
-def _intake_depth_review(r, note_rel, body):
+def _intake_depth_review(r: Report, note_rel: str, body: str) -> None:
 	depth = body.split("## Depth review", 1)[-1].split("\n## ", 1)[0].strip() if "## Depth review" in body else ""
 	r.ok(len(depth) >= 300, "intake",
 		f"{note_rel} has no depth review; the research must judge itself")
@@ -325,7 +332,8 @@ def _intake_depth_review(r, note_rel, body):
 			"depth review scores a 1 or less but records no repair; a low score is a work order")
 
 
-def _intake_capability_matrix(r, note_rel, note, body, selected_list):
+def _intake_capability_matrix(r: Report, note_rel: str, note: str, body: str,
+		selected_list: list[Any]) -> None:
 	matrix = ""
 	if "## Capability matrix" in body:
 		matrix = matrix_section(body)
@@ -343,7 +351,7 @@ def _intake_capability_matrix(r, note_rel, note, body, selected_list):
 		f"capability matrix has {len(cols)} columns; {len(selected_list)} competitors plus a label required")
 
 
-def _intake_prisma(r, body):
+def _intake_prisma(r: Report, body: str) -> None:
 	prisma = {}
 	for key in ("identified", "screened", "included", "archived"):
 		m = re.search(rf"(?i)^- {key}:\s*(\d+)", body, re.M)
@@ -355,7 +363,7 @@ def _intake_prisma(r, body):
 			"intake", f"PRISMA counts do not add up: {prisma}")
 
 
-def _intake_synthesis(r, note, cands):
+def _intake_synthesis(r: Report, note: str, cands: list[dict[str, Any]]) -> None:
 	if not cands:
 		return
 	synth_path = os.path.join(os.path.dirname(note), "SYNTHESIS.md")
@@ -368,11 +376,11 @@ def _intake_synthesis(r, note, cands):
 			r.ok(heading in sbody, "intake", f"{rel_synth} missing {heading!r}")
 
 
-def _intake_core_jobs(r, d):
-	jobs = d.get("core_jobs")
-	if not isinstance(jobs, list):
+def _intake_core_jobs(r: Report, d: dict[str, Any]) -> None:
+	raw_jobs = d.get("core_jobs")
+	jobs: list[Any] = raw_jobs if isinstance(raw_jobs, list) else []
+	if not isinstance(raw_jobs, list):
 		r.ok(False, "intake", "core_jobs must be a list")
-		jobs = []
 	r.ok(1 <= len(jobs) <= 5, "intake", f"{len(jobs)} core jobs; 1 to 5 required")
 	for j in jobs:
 		if not isinstance(j, dict):
@@ -382,14 +390,14 @@ def _intake_core_jobs(r, d):
 		r.ok(not gone, "intake", f"core job {j.get('id')} missing {sorted(gone)}")
 
 
-def _intake_git_baseline(r, d):
+def _intake_git_baseline(r: Report, d: dict[str, Any]) -> None:
 	baseline = str(d.get("git_baseline") or "")
 	r.ok(bool(re.fullmatch(r"[0-9a-f]{64}", baseline)), "intake",
 		"intake.yaml has no git_baseline fingerprint; run pfct_check.py fingerprint and record it")
 	r.ok(isinstance(d.get("git_dirty"), list), "intake", "intake.yaml has no git_dirty path list")
 
 
-def _intake_fleet_services(r, d):
+def _intake_fleet_services(r: Report, d: dict[str, Any]) -> None:
 	fleet = d.get("fleet_services")
 	if fleet is None:
 		return
@@ -411,13 +419,11 @@ def _intake_fleet_services(r, d):
 			f"{svc}: endpoint carries credentials")
 
 
-def _intake_search_lanes(r, d, cands):
-	research = d.get("research")
-	if not isinstance(research, dict):
-		research = {}
-	lanes = research.get("search_lanes") or []
-	if not isinstance(lanes, list):
-		lanes = []
+def _intake_search_lanes(r: Report, d: dict[str, Any], cands: list[dict[str, Any]]) -> None:
+	raw_research = d.get("research")
+	research: dict[str, Any] = raw_research if isinstance(raw_research, dict) else {}
+	raw_lanes = research.get("search_lanes") or []
+	lanes: list[Any] = raw_lanes if isinstance(raw_lanes, list) else []
 	if cands:
 		r.ok(bool(lanes), "intake",
 			"no research.search_lanes recorded; search availability is unproven")
@@ -433,13 +439,13 @@ def _intake_search_lanes(r, d, cands):
 			f"{lane.get('lane')}: status {lane.get('status')!r} not ok, failed, or absent")
 
 
-def _intake_thresholds(r, d):
+def _intake_thresholds(r: Report, d: dict[str, Any]) -> None:
 	thresholds = d.get("thresholds")
 	r.ok((thresholds if isinstance(thresholds, dict) else {}).get("source") in ("defaults", "repo"),
 		"intake", "thresholds source not defaults or repo")
 
 
-def _intake_unknowns(r, d):
+def _intake_unknowns(r: Report, d: dict[str, Any]) -> None:
 	unknowns = d.get("unknowns")
 	if isinstance(unknowns, list) and unknowns:
 		r.ok(bool(_debt_rows(r)), "intake",
@@ -454,7 +460,7 @@ def _intake_unknowns(r, d):
 			f"unknown {u.get('id')} records no default taken")
 
 
-def _intake_prior_research(r, d):
+def _intake_prior_research(r: Report, d: dict[str, Any]) -> None:
 	prior = d.get("prior_research")
 	r.ok(isinstance(prior, dict), "intake",
 		"prior_research must be a mapping inventorying pre-existing research (INTAKE.md, Prior research); "
@@ -474,7 +480,7 @@ def _intake_prior_research(r, d):
 		_intake_prior_topic(r, topic)
 
 
-def _intake_prior_topic(r, topic):
+def _intake_prior_topic(r: Report, topic: dict[str, Any]) -> None:
 	tpath = topic.get("path")
 	exists = bool(tpath) and (os.path.isfile(os.path.join(r.root, str(tpath)))
 							  or os.path.isdir(os.path.join(r.root, str(tpath))))
@@ -486,7 +492,7 @@ def _intake_prior_topic(r, topic):
 		f"prior_research topic {tpath!r} has no use statement (which lanes or decisions it informs, or background only)")
 
 
-def _intake_requests(r):
+def _intake_requests(r: Report) -> None:
 	rpath = P(r.root, "REQUESTS.md")
 	if not os.path.isfile(rpath):
 		return

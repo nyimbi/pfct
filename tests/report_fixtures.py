@@ -14,7 +14,8 @@ SOURCES = [{"id": "src-a", "url": URL}]
 FILLER = "The reader learns what this part of the domain is, with a number, a date and a case. " * 16
 
 
-def report_body(drop=None, cite=f"[a study]({URL})", glossary=True, diagram=True, filler=FILLER):
+def report_body(drop: str | None = None, cite: str = f"[a study]({URL})",
+		glossary: bool = True, diagram: bool = True, filler: str = FILLER) -> str:
 	parts = ["# Domain report\n"]
 	for heading in REPORT_HEADINGS:
 		if heading == drop:
@@ -28,7 +29,8 @@ def report_body(drop=None, cite=f"[a study]({URL})", glossary=True, diagram=True
 	return "\n".join(parts)
 
 
-def write_report(root, rel_dir, body=None, verdict="understandable", sha=None, review=True):
+def write_report(root: str, rel_dir: str, body: str | None = None,
+		verdict: str = "understandable", sha: str | None = None, review: bool = True) -> None:
 	folder = os.path.join(root, rel_dir)
 	os.makedirs(folder, exist_ok=True)
 	body = report_body() if body is None else body

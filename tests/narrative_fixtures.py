@@ -18,20 +18,20 @@ ALL_LENSES = ("contradiction, IFR, evolution trend, resources lens, JTBD, ERRC, 
 	"Su-Field, viable system, axiomatic design and DSM")
 
 
-def _write(root, relpath, body):
+def _write(root: str, relpath: str, body: str) -> None:
 	path = os.path.join(root, relpath)
 	os.makedirs(os.path.dirname(path), exist_ok=True)
 	with open(path, "w", encoding="utf-8") as fh:
 		fh.write(body)
 
 
-def write_narratives(root, slug, body):
+def write_narratives(root: str, slug: str, body: str) -> None:
 	"""A valid narrative set for the lane body's candidate pool."""
 	sec = body.split("### Innovation analysis", 1)[-1].split("\n### ", 1)[0].split("\n## ", 1)[0]
 	pool = innovation_pool(sec) or []
 	words = " ".join(["observed"] * 30)
 
-	def doc(key, outcomes, extra=""):
+	def doc(key: str, outcomes: str, extra: str = "") -> str:
 		kinds, terms = LENS_DIAGRAMS[key]
 		out = [f"# Narrative: {key}", "", "**Provenance:** recorded", ""]
 		for name in SECTIONS:
@@ -62,7 +62,7 @@ def write_narratives(root, slug, body):
 	_write(root, f"{base}/README.md", doc("README", counts, links))
 
 
-def write_domain(root, domain, rows=40, kept=20):
+def write_domain(root: str, domain: str, rows: int = 40, kept: int = 20) -> None:
 	"""A domain's pool.md and narratives under docs/pfct/innovation/<domain>/."""
 	lines = ["| Candidate | Pain | Lenses | Evidence | Kano | Verdict | Must-be-true | First test | Risk |",
 		"|---|---|---|---|---|---|---|---|---|"]

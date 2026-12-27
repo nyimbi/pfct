@@ -124,6 +124,7 @@ One distinction worth keeping: how *your agent* connects to PFCT (above, file-ba
 │   ├── DEBT.md                     over-complex gates still awaiting decomposition
 │   └── cli.py                      gate registry and the --json wrapper
 ├── pyproject.toml                  pfct-gates package: pfct-check entry point + ruff rules
+├── pyrefly.toml                    strict type-check settings and the include list
 ├── tests/
 │   ├── test_pfct_check.py          gate regression tests (python3 -m unittest discover -s tests)
 │   └── test_vocabulary_spec.py     spec vocabularies match the code constants
@@ -235,7 +236,7 @@ git clone <this repo> pfct && cd pfct
 ./scripts/install.sh             # skill symlinks, vendored llocal-ci, pfct-check entry point
 ./scripts/install.sh --apply-agents   # optional: PFCT block in ~/.config/opencode/AGENTS.md
 pfct-check --root . all          # the kit's own gates, from any working directory
-llocal-ci                        # the kit's ci.toml gates (tests/research/secrets/lint)
+llocal-ci                        # the kit's ci.toml gates (tests/research/secrets/types/lint)
 ```
 
 The installer is idempotent, `--dry-run` prints every action, and it refuses to overwrite a non-symlink file at a link target (`--force` relinks symlinks pointing elsewhere). `scripts/install.sh --help` lists the flags.
@@ -250,7 +251,7 @@ Bad artifacts are prevented at write time, not just caught at phase gates: `boot
 | An LLM agent harness (OpenCode recommended) | executing runs | the kit is text; any harness that can read files and run shell works |
 | `pandoc`, `trafilatura`, `pdftotext` | research archiving conversions (RESEARCH.md §4) | those conversions degrade to the next listed converter; archiving reports the gap |
 | `firecrawl-local` | fetching JS-rendered pages during research | curl/trafilatura lanes only; JS-only pages are recorded as fetch gaps |
-| `ruff`, `rg`, `psql`, `jq`, `uv` | lint gate, technique census, production probes, tool installs | the matching gate/coverage degrades and bootstrap reports it; never a silent pass |
+| `ruff`, `pyrefly`, `rg`, `psql`, `jq`, `uv` | lint and types gates, technique census, production probes, tool installs | the matching gate/coverage degrades and bootstrap reports it; never a silent pass |
 | An OpenAI-compatible local LM endpoint | `dspy_spike/` only (compiled-prompt experiments) | the spike is skipped; PFCT runs unaffected. Configure via `PFCT_LM_BASE_URL` / `PFCT_LM_MODEL` (see `dspy_spike/.env.example`); no endpoint is baked into any gate |
 
 To deploy as a skill instead of pasting the prompt, symlink `skills/pfct/` into your harness's skills directory: Claude Code `~/.claude/skills/pfct`, OpenCode `~/.config/opencode/skill/pfct` (or `<repo>/.opencode/skill/pfct` per project), pi `~/.pi/agent/skills/pfct`. The installer does the OpenCode links (both `pfct` and `pfct-deep-research`) for you. Then "do a PFCT" in any of them starts a run. The skill is an entry point only; it routes to `prompt.md` in this kit, so the kit checkout must remain on disk at the resolved path. Set `PFCT_KIT` to the checkout path in the environment that loads the deep-research skill; the skill otherwise resolves the kit root from its own real path.
@@ -299,10 +300,14 @@ The kit is developed against its own gates:
 
 ```bash
 llocal-ci --tier fast                        # inner loop: research + secrets gates
-llocal-ci                                    # full: + the regression suite
+llocal-ci                                    # full: + the regression suite and the types gate
 python3 -m unittest discover -s tests        # the same suite, direct
+pyrefly check                                # types: strict preset over pfct_gates, bin and tests
+ruff check --no-cache pfct_gates bin tests   # the lint gate, direct
 dspy_spike/.venv/bin/python dspy_spike/run_spike.py --optimizers miprov2,gepa   # offline prompt compilation
 ```
+
+`pyrefly.toml` sets the strict preset. It leaves out `tools/llocal-ci/` (a vendored snapshot refreshed from upstream, so a fix here is dropped on the next refresh), `dspy_spike/` (a research spike against dspy, which is not a dependency and runs in its own virtualenv) and the archived third-party sources under `docs/research/sources/raw/`. The `types` gate in `ci.toml` runs `pyrefly check pfct_gates bin`: the falsification copy has no virtualenv, and only the tests import PyYAML, so the tests are typed by the same config in development rather than in that gate.
 
 `docs/` holds maintainer research and the kit findings register (`docs/findings.md`); new defects found by auditing the kit are filed there with evidence, and fixed only when a test proves it. `dspy_spike/` compiles PFCT prompts per model family offline (default target: the locally configured Qwen3.6-35B-A3B via the OpenAI-compatible endpoint); PFCT runs consume the exported text and need no DSPy at runtime.
 

@@ -13,8 +13,9 @@ import json
 import os
 import subprocess
 import time
+from typing import Any
 
-from pfct_gates.core import P, load_map, parallel_workers
+from pfct_gates.core import P, Report, load_map, parallel_workers
 
 SEVERITIES = ("P0", "P1", "P2", "P3")
 DIMENSIONS = ("coverage", "correctness", "architecture", "delight")
@@ -23,7 +24,7 @@ TIMEOUT_SECONDS = 600
 CANNOT_RUN = (126, 127)
 
 
-def _run(root, command):
+def _run(root: str, command: str) -> str:
 	"""Return "pass", "fail" or "error" (the check itself could not run)."""
 	try:
 		done = subprocess.run(command, check=False, shell=True, cwd=root, capture_output=True, timeout=TIMEOUT_SECONDS)
@@ -34,13 +35,16 @@ def _run(root, command):
 	return "error" if done.returncode in CANNOT_RUN else "fail"
 
 
-def _entries(r, data):
-	entries, seen = [], set()
-	items = (data or {}).get("invariants")
-	if items is not None and not isinstance(items, list):
-		r.ok(False, "probe", f"invariants must be a list, got {type(items).__name__}")
-		items = []
-	for item in items or []:
+def _entries(r: Report, data: dict[str, Any] | None) -> list[dict[str, Any]]:
+	entries: list[dict[str, Any]] = []
+	seen: set[str] = set()
+	items: list[Any] = []
+	raw_items = (data or {}).get("invariants")
+	if raw_items is not None and not isinstance(raw_items, list):
+		r.ok(False, "probe", f"invariants must be a list, got {type(raw_items).__name__}")
+	elif raw_items is not None:
+		items = raw_items
+	for item in items:
 		valid = (
 			isinstance(item, dict)
 			and all(isinstance(item.get(k), str) and item[k].strip() for k in ("id", "statement", "run"))
@@ -61,9 +65,9 @@ FORM_EXTENSIONS = {".html", ".htm", ".tsx", ".jsx", ".vue", ".svelte", ".erb", "
 FORM_SKIP_DIRS = {"docs", "node_modules", ".git", "__pycache__", ".venv", "tests", "test", "__tests__"}
 
 
-def _source_form_files(root):
+def _source_form_files(root: str) -> list[str]:
 	"""Source files containing an opening form tag, outside docs/tests/deps."""
-	hits = []
+	hits: list[str] = []
 	for base, dirs, files in os.walk(root):
 		dirs[:] = [d for d in dirs if d not in FORM_SKIP_DIRS and not d.startswith(".")]
 		for name in files:
@@ -80,7 +84,7 @@ def _source_form_files(root):
 	return sorted(hits)
 
 
-def _security_advisory(r, entries):
+def _security_advisory(r: Report, entries: list[dict[str, Any]]) -> None:
 	"""A run with auth surfaces should carry security invariants (prompts/measure.md in the kit).
 
 	Advisory only: the warning makes missing security evaluation visible; it
@@ -100,7 +104,7 @@ def _security_advisory(r, entries):
 			"inspect the threat surface and add per-surface checks per $KIT/prompts/measure.md (Security), or record why none is needed")
 
 
-def _performance_advisory(r, entries):
+def _performance_advisory(r: Report, entries: list[dict[str, Any]]) -> None:
 	"""A run with operator surfaces should carry performance invariants.
 
 	Advisory only, same discipline as the security advisory.
@@ -119,7 +123,7 @@ def _performance_advisory(r, entries):
 			"set latency budgets at real cardinality and add checks per $KIT/prompts/measure.md (Performance), or record why none is needed")
 
 
-def _architecture_advisory(r, entries):
+def _architecture_advisory(r: Report, entries: list[dict[str, Any]]) -> None:
 	"""A coded repo should carry a current-state architecture model (prompts/architecture.md).
 
 	Advisory only: the warning makes a missing model visible; it never blocks.
@@ -141,7 +145,7 @@ def _architecture_advisory(r, entries):
 		"run the architecture investigation (prompts/architecture.md in the kit) and record component dispositions, or record why none is needed")
 
 
-def _affordance_advisory(r, entries):
+def _affordance_advisory(r: Report, entries: list[dict[str, Any]]) -> None:
 	"""Pages should carry generated affordances (prompts/design.md 5b).
 
 	Advisory only: the warning makes missing affordance evaluation visible; it
@@ -161,7 +165,7 @@ def _affordance_advisory(r, entries):
 			"and add invariants for the adopted affordances that guard facts")
 
 
-def _page_census_advisory(r, entries):
+def _page_census_advisory(r: Report, entries: list[dict[str, Any]]) -> None:
 	"""Every page should be censused and carry an evaluation record.
 
 	Advisory only: the warning makes uncensused pages visible; it never
@@ -184,7 +188,7 @@ def _page_census_advisory(r, entries):
 			"and record one evaluation per page in docs/pfct/page-evaluations.yaml")
 
 
-def _forms_advisory(r, entries):
+def _forms_advisory(r: Report, entries: list[dict[str, Any]]) -> None:
 	"""Every form in the tree should be censused and evaluated (design.md 5a).
 
 	Advisory only by design: a run never hard-stops on forms. The warning makes
@@ -199,7 +203,9 @@ def _forms_advisory(r, entries):
 		f"{', '.join(files[:5])}")
 
 
-def _record_result(r, item, result, ledger, scores, results):
+def _record_result(r: Report, item: dict[str, Any], result: str,
+		ledger: dict[str, dict[str, Any]], scores: dict[str, list[int]],
+		results: dict[str, dict[str, Any]]) -> None:
 	key, label = item["id"], f"{item['id']} {item['severity']}: {item['statement']}"
 	first = ledger.get(key, {})
 	# A changed command must prove itself again, but the baseline stays: it describes the product at the start.
@@ -230,7 +236,7 @@ def _record_result(r, item, result, ledger, scores, results):
 		r.warn(now["seen_fail"], "probe", f"{key} has never been seen to fail; break the code once to prove the check works")
 
 
-def check_probe(r):
+def check_probe(r: Report) -> dict[str, dict[str, Any]] | None:
 	"""Run every invariant; return {id: {dimension, result, baseline}}."""
 	path = P(r.root, "invariants.yaml")
 	if not r.ok(os.path.isfile(path), "probe", "docs/pfct/invariants.yaml is missing"):
@@ -240,7 +246,7 @@ def check_probe(r):
 		return
 
 	ledger_path = P(r.root, "probe-ledger.json")
-	ledger = {}
+	ledger: dict[str, dict[str, Any]] = {}
 	if os.path.isfile(ledger_path):
 		with open(ledger_path, encoding="utf-8") as fh:
 			ledger = json.load(fh)
@@ -248,16 +254,21 @@ def check_probe(r):
 	for gone in sorted(set(ledger) - {e["id"] for e in entries}):
 		r.ok(False, "probe", f"{gone} was removed from invariants.yaml; restore it, or delete its ledger entry in a reviewed commit")
 
-	scores, results = {}, {}
+	scores: dict[str, list[int]] = {}
+	results: dict[str, dict[str, Any]] = {}
 	started = time.monotonic()
 	ordered = sorted(entries, key=lambda e: e["severity"])
 	# Invariant commands are read-only by contract (verify grammar), so they
 	# run in a pool; results are consumed below in the original sorted order,
 	# keeping ledger and report output identical to sequential execution.
 	workers = parallel_workers()
+
+	def run_one(it: dict[str, Any]) -> str:
+		return _run(r.root, it["run"])
+
 	if workers > 1 and len(ordered) > 1:
 		with ThreadPoolExecutor(max_workers=workers) as pool:
-			run_results = list(pool.map(lambda it: _run(r.root, it["run"]), ordered))
+			run_results = list(pool.map(run_one, ordered))
 	else:
 		run_results = [_run(r.root, it["run"]) for it in ordered]
 	for item, result in zip(ordered, run_results, strict=True):

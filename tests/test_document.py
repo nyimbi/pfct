@@ -1,6 +1,7 @@
 import os
 import tempfile
 import unittest
+from typing import Any
 
 import yaml
 
@@ -8,8 +9,9 @@ from pfct_gates.core import Report
 from pfct_gates.document import DIMENSIONS, check_document
 
 
-def _record(did, verdict="pass", claims=None, defects=None):
-	dims = {}
+def _record(did: str, verdict: str = "pass", claims: list[dict[str, Any]] | None = None,
+		defects: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+	dims: dict[str, dict[str, str]] = {}
 	for dim in DIMENSIONS:
 		dims[dim] = {
 			"verdict": "defect" if (verdict == "defect" and dim == "completeness") else "pass",
@@ -41,13 +43,14 @@ class DocumentGateTest(unittest.TestCase):
 		os.makedirs(os.path.join(self.root, "docs", "pfct"))
 		os.makedirs(os.path.join(self.root, "docs", "research"))
 
-	def write(self, rel, text):
+	def write(self, rel: str, text: str) -> None:
 		path = os.path.join(self.root, rel)
 		os.makedirs(os.path.dirname(path), exist_ok=True)
 		with open(path, "w", encoding="utf-8") as fh:
 			fh.write(text)
 
-	def declare_document_target(self, aim_text, records, source_ids=("src-doc-q1-sba-plan",)):
+	def declare_document_target(self, aim_text: str, records: list[dict[str, Any]],
+			source_ids: tuple[str, ...] = ("src-doc-q1-sba-plan",)) -> None:
 		self.write("docs/pfct/aim.md", aim_text)
 		self.write("docs/pfct/target.yaml", "target_type: document\ngenre: business-plan\n")
 		self.write("docs/pfct/document-evaluations.yaml",

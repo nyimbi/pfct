@@ -6,7 +6,7 @@ import glob
 import os
 import re
 
-from pfct_gates.core import load_map, text
+from pfct_gates.core import Report, load_map, text
 
 
 # (glob relative to repo root, label). A markdown artifact must state its content under headings,
@@ -82,7 +82,7 @@ PLACEHOLDER_PHRASES = (
 )
 
 
-def _topic_completed(r, readme_path):
+def _topic_completed(r: Report, readme_path: str) -> bool:
 	topic_dir = os.path.dirname(readme_path)
 	if os.path.isfile(os.path.join(topic_dir, "SYNTHESIS.md")):
 		return True
@@ -93,7 +93,7 @@ def _topic_completed(r, readme_path):
 	return False
 
 
-def _legacy_topics(r):
+def _legacy_topics(r: Report) -> set[str]:
 	"""Topics the research scope lists as legacy: reported elsewhere, not held to the rules here."""
 	path = os.path.join(r.root, "docs", "pfct", "research-scope.yaml")
 	if not os.path.isfile(path):
@@ -102,16 +102,16 @@ def _legacy_topics(r):
 	return {str(x.get("topic")) for x in scope.get("legacy") or [] if isinstance(x, dict)}
 
 
-def _sections(body):
+def _sections(body: str) -> list[tuple[str, str]]:
 	"""(heading, content) for each ## section, in order."""
-	out = []
+	out: list[tuple[str, str]] = []
 	for chunk in re.split(r"^## ", body, flags=re.M)[1:]:
 		head, _, content = chunk.partition("\n")
 		out.append((head.strip(), content))
 	return out
 
 
-def _check_file(r, path, label, page=False, topic_completed=False):
+def _check_file(r: Report, path: str, label: str, page: bool = False, topic_completed: bool = False) -> None:
 	rel = os.path.relpath(path, r.root)
 	body = text(path)
 	if path.endswith(".md") and not page:
@@ -136,7 +136,7 @@ def _check_file(r, path, label, page=False, topic_completed=False):
 		r.ok(bool(body.strip()), "length", f"{rel}: empty; a {label} must carry content")
 
 
-def check_lengths(r):
+def check_lengths(r: Report) -> None:
 	legacy = _legacy_topics(r)
 	for pattern, label in ARTIFACTS:
 		for path in sorted(glob.glob(os.path.join(r.root, pattern))):

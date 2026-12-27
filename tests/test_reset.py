@@ -29,23 +29,23 @@ class ResetTest(unittest.TestCase):
 		self.commit("first run")
 		self.write("docs/pfct/run.log", "ignored but not lost")
 
-	def git(self, *args):
+	def git(self, *args: str) -> str:
 		return subprocess.run(["git", "-C", self.root, *args], capture_output=True, text=True, check=True).stdout.strip()
 
-	def write(self, rel, body):
+	def write(self, rel: str, body: str) -> None:
 		path = os.path.join(self.root, rel)
 		os.makedirs(os.path.dirname(path), exist_ok=True)
 		with open(path, "w", encoding="utf-8") as fh:
 			fh.write(body)
 
-	def commit(self, message):
+	def commit(self, message: str) -> None:
 		self.git("add", "-A")
 		self.git("commit", "-q", "-m", message)
 
-	def has(self, rel):
+	def has(self, rel: str) -> bool:
 		return os.path.exists(os.path.join(self.root, rel))
 
-	def reset(self, *extra, root=None):
+	def reset(self, *extra: str, root: str | None = None) -> tuple[int | str, str]:
 		out = io.StringIO()
 		with contextlib.redirect_stdout(out):
 			try:
@@ -101,19 +101,19 @@ class ResetTest(unittest.TestCase):
 
 	def test_refuses_the_kit_a_subdirectory_and_a_repo_without_a_run(self):
 		code, _ = self.reset("--yes", root=KIT)
-		self.assertIn("kit", code)
+		self.assertIn("kit", str(code))
 		code, _ = self.reset("--yes", root=os.path.join(self.root, "docs"))
-		self.assertIn("top of a git repository", code)
+		self.assertIn("top of a git repository", str(code))
 		self.reset("--yes")
 		code, _ = self.reset("--yes")
-		self.assertIn("nothing to reset", code)
+		self.assertIn("nothing to reset", str(code))
 
 	def test_a_failed_commit_puts_the_files_back(self):
 		hook = os.path.join(self.root, ".git", "hooks", "pre-commit")
 		self.write(".git/hooks/pre-commit", "#!/bin/sh\nexit 1\n")
 		os.chmod(hook, 0o755)
 		code, _ = self.reset("--yes")
-		self.assertIn("commit failed", code)
+		self.assertIn("commit failed", str(code))
 		self.assertTrue(self.has("docs/pfct/review.yaml"))
 		self.assertFalse(self.has("docs/pfct-runs"))
 		self.assertEqual(self.git("status", "--porcelain"), "")

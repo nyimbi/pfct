@@ -9,14 +9,15 @@ import re
 import shlex
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
+from typing import Any
 
-from pfct_gates.core import EM_DASH, P, expect_ok, load_map, parallel_workers, text
+from pfct_gates.core import EM_DASH, P, Report, expect_ok, load_map, parallel_workers, text
 
 
 # ratchet: complexity debt, to be split into per-section helpers (see pfct_gates/DEBT.md)
-def check_verify(r):  # noqa: C901
+def check_verify(r: Report) -> None:  # noqa: C901
 	md_files = sorted(glob.glob(os.path.join(r.root, "docs", "pfct", "**", "*.md"), recursive=True))
-	bad = [os.path.relpath(f, r.root) for f in md_files if EM_DASH in text(f)]
+	bad: list[Any] = [os.path.relpath(f, r.root) for f in md_files if EM_DASH in text(f)]
 	r.ok(not bad, "verify/em-dash", f"em dash in: {bad}")
 
 	flat = sorted(glob.glob(P(r.root, "*.md")))
@@ -26,7 +27,7 @@ def check_verify(r):  # noqa: C901
 
 	bad = []
 	for path in flat:
-		block = []
+		block: list[tuple[int, str]] = []
 		for i, line in enumerate(text(path).splitlines(), 1):
 			if line.strip().startswith("|"):
 				block.append((i, line))
@@ -110,11 +111,11 @@ RG_DENY_SHORT = frozenset("z")
 SORT_DENY_SHORT = frozenset("oT")
 
 
-def _short_cluster_has(arg, letters):
+def _short_cluster_has(arg: str, letters: frozenset[str]) -> bool:
 	return arg.startswith("-") and not arg.startswith("--") and bool(set(arg[1:]) & letters)
 
 
-def _argv_is_read_only(argv):
+def _argv_is_read_only(argv: list[str]) -> bool:
 	"""True when this argv is a program in the verify grammar with safe arguments."""
 	name, args = argv[0], argv[1:]
 	if "/" in name:
@@ -140,7 +141,7 @@ VERIFY_READ_ONLY_PROGRAMS = frozenset({
 VERIFY_REFUSED_TOKENS = frozenset({";", "||", ">", ">>", "<", "<<", "&", "(", ")"})
 
 
-def _parse_verify_cmd(cmd):
+def _parse_verify_cmd(cmd: object) -> list[tuple[bool, list[list[str]]]] | None:
 	"""Parse cmd into pipelines of argv segments, or None when refused.
 
 	Grammar: pipelines joined by &&, segments joined by |, an optional leading
@@ -158,7 +159,7 @@ def _parse_verify_cmd(cmd):
 	for tok in tokens:
 		if tok in VERIFY_REFUSED_TOKENS or "$" in tok or "`" in tok:
 			return None
-	pipelines = [[]]
+	pipelines: list[list[str]] = [[]]
 	for tok in tokens:
 		if tok == "&&":
 			pipelines.append([])
@@ -166,7 +167,7 @@ def _parse_verify_cmd(cmd):
 			pipelines[-1].append(tok)
 	parsed = []
 	for pipeline in pipelines:
-		segments = [[]]
+		segments: list[list[str]] = [[]]
 		negate = False
 		for tok in pipeline:
 			if tok == "!":
@@ -185,18 +186,20 @@ def _parse_verify_cmd(cmd):
 	return parsed
 
 
-def _run_verify_cmd(cmd, cwd):
+def _run_verify_cmd(cmd: object, cwd: str) -> subprocess.CompletedProcess[str] | None:
 	"""Execute a parsed verify_cmd without a shell; None means refused."""
 	parsed = _parse_verify_cmd(cmd)
 	if parsed is None:
 		return None
-	last = None
+	last: subprocess.CompletedProcess[str] | None = None
 	for negate, segments in parsed:
 		input_data = None
 		for argv in segments:
 			last = subprocess.run(argv, check=False, cwd=cwd, input=input_data,
 				capture_output=True, text=True, timeout=120)
 			input_data = last.stdout
+		if last is None:
+			return None
 		rc = last.returncode
 		if negate:
 			rc = 1 if rc == 0 else 0
@@ -207,9 +210,9 @@ def _run_verify_cmd(cmd, cwd):
 		stdout=last.stdout if last else "", stderr="")
 
 
-def _tree_stamp(root):
+def _tree_stamp(root: str) -> dict[str, tuple[int, int]]:
 	"""Map each file under root to (size, mtime_ns). .git is skipped."""
-	stamp = {}
+	stamp: dict[str, tuple[int, int]] = {}
 	for dirpath, dirnames, filenames in os.walk(root):
 		dirnames[:] = [d for d in dirnames if d != ".git"]
 		for name in filenames:
@@ -222,12 +225,12 @@ def _tree_stamp(root):
 	return stamp
 
 
-def _changed_paths(before, after):
+def _changed_paths(before: dict[str, tuple[int, int]], after: dict[str, tuple[int, int]]) -> list[str]:
 	"""Paths added, removed, or modified between two _tree_stamp snapshots."""
 	return sorted(p for p in set(before) | set(after) if before.get(p) != after.get(p))
 
 
-def _recheck_filter(r, item):
+def _recheck_filter(r: Report, item: dict[str, Any]) -> str | None:
 	"""Return the runnable verify_cmd, or None after handling skip/refusal."""
 	fid = item.get("id", "?")
 	cmd = item.get("verify_cmd")
@@ -243,21 +246,22 @@ def _recheck_filter(r, item):
 	return cmd
 
 
-def _run_timed(cmd, root):
+def _run_timed(cmd: str, root: str) -> subprocess.CompletedProcess[str] | str | None:
 	try:
 		return _run_verify_cmd(cmd, cwd=root)
 	except subprocess.TimeoutExpired:
 		return "timeout"
 
 
-def _recheck_verdict(r, item, proc, regressions, unscored):
+def _recheck_verdict(r: Report, item: dict[str, Any], proc: subprocess.CompletedProcess[str] | None,
+		regressions: list[str], unscored: list[str]) -> None:
 	fid = item.get("id", "?")
 	status = item.get("status")
-	cmd = item.get("verify_cmd")
+	cmd = str(item.get("verify_cmd") or "")
 	if proc is None:
 		# Allowlist refusal (F20-1): parsed shapes only, nothing executed.
 		r.ok(False, "recheck/safety",
-			f"{fid}: verify_cmd is outside the recheck allowlist, refusing to execute it: {str(cmd)[:80]!r}")
+			f"{fid}: verify_cmd is outside the recheck allowlist, refusing to execute it: {cmd[:80]!r}")
 		return
 	exit0 = proc.returncode == 0
 	met = expect_ok(proc.stdout, item.get("expect"))
@@ -280,13 +284,13 @@ def _recheck_verdict(r, item, proc, regressions, unscored):
 			f"{fid}: verify_cmd and expect disagree (exit {proc.returncode}, "
 			"expect met). The command does not obey 1.5.2; status is unverifiable.")
 
-def check_recheck(r):
+def check_recheck(r: Report) -> None:
 	d = load_map(r, P(r.root, "findings.yaml"), "recheck")
 	if not d:
 		return
-	regressions = []
-	unscored = []
-	runnable = []
+	regressions: list[str] = []
+	unscored: list[str] = []
+	runnable: list[tuple[dict[str, Any], str]] = []
 	for item in d.get("findings") or []:
 		if not isinstance(item, dict):
 			r.ok(False, "recheck", f"finding entry is not a mapping: {item!r}")
@@ -300,9 +304,13 @@ def check_recheck(r):
 	# stricter than per-item attribution, never more permissive).
 	workers = parallel_workers()
 	before = _tree_stamp(r.root)
+
+	def run_pair(pair: tuple[dict[str, Any], str]) -> subprocess.CompletedProcess[str] | str | None:
+		return _run_timed(pair[1], r.root)
+
 	if workers > 1 and len(runnable) > 1:
 		with ThreadPoolExecutor(max_workers=workers) as pool:
-			procs = list(pool.map(lambda pair: _run_timed(pair[1], r.root), runnable))
+			procs = list(pool.map(run_pair, runnable))
 	else:
 		procs = [_run_timed(cmd, r.root) for _item, cmd in runnable]
 	changed = _changed_paths(before, _tree_stamp(r.root))
@@ -312,7 +320,7 @@ def check_recheck(r):
 			r.ok(False, "recheck/safety",
 				f"{fid}: verify_cmd changed the tree, verdict discarded: {changed[:5]}")
 			continue
-		if proc == "timeout":
+		if isinstance(proc, str):
 			r.ok(False, "recheck", f"{fid}: verify_cmd exceeded 120s")
 			continue
 		_recheck_verdict(r, item, proc, regressions, unscored)

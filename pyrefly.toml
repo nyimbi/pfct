@@ -1,0 +1,14 @@
+# Strict types over the Python this repository ships, tests and vendors.
+#
+# Excluded by include list rather than by rule:
+#   tools/llocal-ci/  a vendored GPL snapshot refreshed from upstream; typing fixes belong upstream
+#                     or the next refresh drops them
+#   dspy_spike/       a research spike against dspy, which is not a dependency here and has its own venv
+#   docs/research/sources/raw/  archived third-party sources quoted by the research notes
+preset = "strict"
+project-includes = ["bin/**/*.py", "pfct_gates/**/*.py", "tests/**/*.py"]
+search-path = ["tests"]
+
+[errors]
+# requires-python is >=3.10 and typing.override needs 3.12; bad-override still reports a signature mismatch.
+missing-override-decorator = false

@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import os
 import re
+from typing import Any
 
-from pfct_gates.core import EFFORTS, P, dirty_fingerprint, has_cycle, load_map, strip_fences, substance, text
+from pfct_gates.core import EFFORTS, P, Report, dirty_fingerprint, has_cycle, load_map, strip_fences, substance, text
 from pfct_gates.handoff import HANDOFF_REL, handoff_text
 from pfct_gates.lanes import kept_candidates
 from pfct_gates.phases import lane_files
@@ -26,7 +27,7 @@ OPEN_QUESTIONS = re.compile(
 	r"if needed|figure out|work out)\b", re.I)
 
 
-def check_plans(r):
+def check_plans(r: Report) -> None:
 	base = os.path.join(r.root, "docs", "plans", "pfct")
 	r.ok(os.path.isdir(base), "plans", "missing docs/plans/pfct")
 	for name in ("README.md", "plan.yaml", "milestones.md"):
@@ -43,6 +44,7 @@ def check_plans(r):
 	if not r.ok(isinstance(items, list) and len(items) >= 1, "plans",
 			"plan.yaml must contain a non-empty items list"):
 		return
+	assert isinstance(items, list)
 	_plans_handoff(r)
 	findings, fids, ckeys, src_ids = _plans_joins(r)
 	graph = _plans_items(r, items, base, fids, ckeys, src_ids)
@@ -52,7 +54,7 @@ def check_plans(r):
 	_plans_fingerprint(r, base)
 
 
-def _plans_rationalization(r, base):
+def _plans_rationalization(r: Report, base: str) -> None:
 	rat_path = os.path.join(base, "rationalization.md")
 	rat_body = text(rat_path) if os.path.isfile(rat_path) else ""
 	if r.strict:
@@ -64,7 +66,7 @@ def _plans_rationalization(r, base):
 			substance(r, rat_body, "rationalization.md", heading, 100, "plans")
 
 
-def _plans_handoff(r):
+def _plans_handoff(r: Report) -> None:
 	# The plan ends by leaving a generated implementation prompt for the
 	# implementing agent; freshness is gate-checked so it cannot go stale.
 	handoff_path = os.path.join(r.root, HANDOFF_REL)
@@ -75,7 +77,7 @@ def _plans_handoff(r):
 				f"{HANDOFF_REL} is stale against plan.yaml; regenerate with pfct-check handoff --root .")
 
 
-def _plans_joins(r):
+def _plans_joins(r: Report) -> tuple[list[Any], set[Any], set[Any], set[Any]]:
 	fd = load_map(r, P(r.root, "findings.yaml"), "plans") or {}
 	findings = fd.get("findings") or []
 	fids = {x.get("id") for x in findings if isinstance(x, dict)}
@@ -90,10 +92,11 @@ def _plans_joins(r):
 	return findings, fids, ckeys, src_ids
 
 
-def _plans_items(r, items, base, fids, ckeys, src_ids):
+def _plans_items(r: Report, items: list[Any], base: str, fids: set[Any], ckeys: set[Any],
+		src_ids: set[Any]) -> dict[str, list[str]]:
 	ids = [it.get("id") for it in items if isinstance(it, dict)]
 	r.ok(len(ids) == len(set(ids)), "plans", "plan item ids are not unique")
-	graph = {}
+	graph: dict[str, list[str]] = {}
 	for it in items:
 		if not isinstance(it, dict):
 			r.ok(False, "plans", f"plan item is not a mapping: {it!r}")
@@ -102,8 +105,9 @@ def _plans_items(r, items, base, fids, ckeys, src_ids):
 	return graph
 
 
-def _plan_item(r, it, base, fids, ckeys, src_ids, graph):
-	pid = it.get("id")
+def _plan_item(r: Report, it: dict[str, Any], base: str, fids: set[Any], ckeys: set[Any],
+		src_ids: set[Any], graph: dict[str, list[str]]) -> None:
+	pid = str(it.get("id") or "")
 	need = {"id", "title", "workstream", "effort", "exit_test", "owner"}
 	missing = need - set(it)
 	r.ok(not missing, "plans", f"plan item {pid} missing {sorted(missing)}")
@@ -128,11 +132,12 @@ def _plan_item(r, it, base, fids, ckeys, src_ids, graph):
 	ws = it.get("workstream")
 	r.ok(bool(ws) and os.path.isfile(os.path.join(base, f"{ws}.md")), "plans",
 		f"{pid}: workstream {ws!r} has no docs/plans/pfct/{ws}.md")
-	graph[pid] = list(it.get("depends_on") or [])
+	graph[pid] = [str(d) for d in it.get("depends_on") or []]
 	_plan_item_document(r, pid, base, it, f, c, src_ids)
 
 
-def _plan_item_document(r, pid, base, it, f, c, src_ids):
+def _plan_item_document(r: Report, pid: str, base: str, it: dict[str, Any], f: list[Any], c: list[Any],
+		src_ids: set[Any]) -> None:
 	ipath = os.path.join(base, "items", f"{pid}.md")
 	if not r.ok(os.path.isfile(ipath), "plans",
 			f"{pid}: missing docs/plans/pfct/items/{pid}.md"):
@@ -141,7 +146,7 @@ def _plan_item_document(r, pid, base, it, f, c, src_ids):
 	for heading in ITEM_SECTIONS:
 		substance(r, body, f"{pid} item", heading, 100, "plans")
 	_plan_item_decisions(r, pid, body)
-	sections = {}
+	sections: dict[str, str] = {}
 	for heading in ITEM_SECTIONS:
 		sections[heading] = body.split(heading, 1)[-1].split("\n## ", 1)[0]
 	if f or c:
@@ -159,7 +164,7 @@ def _plan_item_document(r, pid, base, it, f, c, src_ids):
 		f"{pid}: ## Acceptance does not contain the plan.yaml exit_test")
 
 
-def _plan_item_decisions(r, pid, body):
+def _plan_item_decisions(r: Report, pid: str, body: str) -> None:
 	sec = body.split("## Decisions closed", 1)[-1].split("\n## ", 1)[0]
 	rows = [row for row in sec.splitlines()
 		if row.startswith("| ") and "---" not in row and not row.startswith("| Decision")]
@@ -170,8 +175,8 @@ def _plan_item_decisions(r, pid, body):
 			f"{pid}: open decision phrase {m.group(0)!r}; close it before the item is scheduled")
 
 
-def _plan_item_files(r, pid, files_section):
-	seen_paths = set()
+def _plan_item_files(r: Report, pid: str, files_section: str) -> None:
+	seen_paths: set[str] = set()
 	for line in files_section.splitlines():
 		m = re.search(r"`([^`]+)`", line)
 		if not m or m.group(1) in seen_paths:
@@ -184,17 +189,18 @@ def _plan_item_files(r, pid, files_section):
 			f"{pid}: touched path {tpath!r} does not exist and is not marked new")
 
 
-def _plans_dependencies(r, graph):
+def _plans_dependencies(r: Report, graph: dict[str, list[str]]) -> None:
 	for pid, deps in graph.items():
 		unknown = [x for x in deps if x not in graph]
 		r.ok(not unknown, "plans", f"{pid} depends on unknown items {unknown}")
 	r.ok(not has_cycle(graph), "plans", "dependency cycle in plan.yaml")
 
 
-def _plans_coverage(r, items, findings):
+def _plans_coverage(r: Report, items: list[Any], findings: list[Any]) -> None:
 	covered = {x for it in items if isinstance(it, dict) for x in (it.get("findings") or [])}
-	required_planned = {x.get("id") for x in findings
-						if isinstance(x, dict) and x.get("status") not in ("fixed", "disputed", "unverifiable")}
+	required_planned: set[str] = {x.get("id") for x in findings
+						if isinstance(x, dict) and x.get("status") not in ("fixed", "disputed", "unverifiable")
+						and isinstance(x.get("id"), str)}
 	uncovered = sorted(required_planned - covered)
 	r.ok(not uncovered, "plans",
 		f"findings with no plan item: {uncovered}; every finding that needs development is planned at every "
@@ -202,9 +208,9 @@ def _plans_coverage(r, items, findings):
 		"unverifiable with named manual checks instead)")
 
 
-def _plans_candidates(r, items):
+def _plans_candidates(r: Report, items: list[Any]) -> None:
 	"""Every kept innovation candidate is planned: a plan item lists it, however many there are."""
-	def norm(c):
+	def norm(c: object) -> str:
 		return " ".join(str(c).split())
 	planned = {norm(c): it.get("id") for it in items if isinstance(it, dict) for c in it.get("candidates") or []}
 	pooled = {}
@@ -221,7 +227,7 @@ def _plans_candidates(r, items):
 			f"{pid}: lists candidate {c[:70]!r} that is in no lane's kept pool; copy the lane's text exactly")
 
 
-def _plans_fingerprint(r, base):
+def _plans_fingerprint(r: Report, base: str) -> None:
 	if not os.path.isdir(os.path.join(r.root, ".git")):
 		return
 	tpath = os.path.join(base, "execution", "todo.yaml")
@@ -235,7 +241,7 @@ def _plans_fingerprint(r, base):
 	current, paths = dirty_fingerprint(r.root)
 	ipath = P(r.root, "intake.yaml")
 	baseline = None
-	iv = {}
+	iv: dict[str, Any] = {}
 	if os.path.isfile(ipath):
 		iv = load_map(r, ipath, "plans") or {}
 		baseline = iv.get("git_baseline")

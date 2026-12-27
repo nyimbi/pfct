@@ -10,8 +10,9 @@ from __future__ import annotations
 
 import os
 import re
+from typing import Any
 
-from pfct_gates.core import EM_DASH, text
+from pfct_gates.core import EM_DASH, Report, text
 
 REF = "lane/narrative"
 SECTIONS = (
@@ -74,9 +75,10 @@ def _words(section: str) -> int:
 	return sum(len(ln.split()) for ln in prose.splitlines() if not ln.lstrip().startswith("|"))
 
 
-def _check_diagram(r, where: str, key: str, section: str) -> None:
+def _check_diagram(r: Report, where: str, key: str, section: str) -> None:
 	block = re.search(r"(?ms)^```mermaid\s*$(.*?)^```", section)
-	if not r.ok(bool(block), REF, f"{where}: '## Diagram' has no mermaid block"):
+	if block is None:
+		r.ok(False, REF, f"{where}: '## Diagram' has no mermaid block")
 		return
 	drawing = block.group(1)
 	drawing = re.sub(r"(?s)\A\s*---\n.*?\n---\n", "", drawing)
@@ -89,7 +91,7 @@ def _check_diagram(r, where: str, key: str, section: str) -> None:
 	r.ok(not missing, REF, f"{where}: diagram does not show {', '.join(missing)}")
 
 
-def _check_file(r, path: str, where: str, key: str) -> dict[str, str] | None:
+def _check_file(r: Report, path: str, where: str, key: str) -> dict[str, str] | None:
 	if not r.ok(os.path.isfile(path), REF, f"{where} is missing (prompts/innovation.md, The narrative)"):
 		return None
 	body = text(path)
@@ -119,7 +121,7 @@ def _outcome_rows(section: str) -> dict[str, str]:
 	return rows
 
 
-def check_narratives(r, base: str, attributed: dict[str, list[dict]], pool: list[dict]) -> None:
+def check_narratives(r: Report, base: str, attributed: dict[str, list[dict[str, Any]]], pool: list[dict[str, Any]]) -> None:
 	"""Check the narrative set in `base`. `attributed` maps every lens id to its pool rows."""
 	stem = os.path.basename(base)
 	for lid, rows in attributed.items():

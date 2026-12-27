@@ -5,10 +5,10 @@ from __future__ import annotations
 import os
 import re
 
-from pfct_gates.core import P, text, load_map
+from pfct_gates.core import P, Report, text, load_map
 
 
-def check_disclosures(r):
+def check_disclosures(r: Report) -> None:
 	path = P(r.root, "disclosures.md")
 	fpath = P(r.root, "findings.yaml")
 	if not (os.path.isfile(path) and os.path.isfile(fpath)):

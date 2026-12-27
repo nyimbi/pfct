@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from typing import Any
 
 import yaml
 
@@ -21,8 +22,13 @@ from pfct_gates import score as score_module
 from pfct_gates.score import check_score
 
 
-def check(cid, dimension, run="test -f built"):
+def check(cid: str, dimension: str, run: str = "test -f built") -> dict[str, str]:
 	return {"id": cid, "statement": cid, "severity": "P1", "dimension": dimension, "run": run}
+
+
+def _set_floor(module: Any, name: str, value: int) -> None:
+	"""Monkeypatch a module-level floor; the cleanup registered in setUp restores it."""
+	setattr(module, name, value)
 
 
 class ScoreTest(unittest.TestCase):
@@ -38,14 +44,14 @@ class ScoreTest(unittest.TestCase):
 		self.touch("app.py")
 		self.proven = True
 		self.target_extra = {}
-		self.mode = "deep"
+		self.mode: str | None = "deep"
 		self.addCleanup(setattr, score_module, "NORMAL_MIN_NEW", score_module.NORMAL_MIN_NEW)
-		score_module.NORMAL_MIN_NEW = 1
+		_set_floor(score_module, "NORMAL_MIN_NEW", 1)
 		for name in ("NORMAL_MIN_POOL", "NORMAL_MIN_KEPT"):
 			self.addCleanup(setattr, lanes_module, name, getattr(lanes_module, name))
 			setattr(lanes_module, name, 1)
 		self.addCleanup(setattr, score_module, "MIN_NEW", score_module.MIN_NEW)
-		score_module.MIN_NEW = 1
+		_set_floor(score_module, "MIN_NEW", 1)
 		for name in ("INNOVATION_MIN_POOL", "INNOVATION_MIN_KEPT"):
 			self.addCleanup(setattr, lanes_module, name, getattr(lanes_module, name))
 			setattr(lanes_module, name, 1)
@@ -59,11 +65,11 @@ class ScoreTest(unittest.TestCase):
 		self.git("add", ".")
 		self.git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "base")
 		head = self.git("rev-parse", "HEAD")
-		self.checks = [
+		self.checks: list[dict[str, str]] = [
 			check("C-1", "coverage"),
 			check("S-1", "correctness", "true"),
 		]
-		self.job = {
+		self.job: dict[str, Any] = {
 			"id": "J-01",
 			"who": "quality manager",
 			"job": "find why a batch failed",
@@ -76,29 +82,29 @@ class ScoreTest(unittest.TestCase):
 			"sota": {"method": "change-point detection", "source": "docs/benchmark.md"},
 			"checks": ["C-1"],
 		}
-		self.review = {
+		self.review: Any = {
 			"foundation": {"verdict": "sound", "reviewer": "fresh agent", "why": "jobs trace to interviews"},
 			"plan": {"verdict": "sound", "reviewer": "fresh agent", "why": "every check has an item"},
 			"rounds": [{
 			"reviewer": "fresh agent",
 			"commit": head,
-			"added_checks": [],
+			"added_checks": list[str](),
 			"architecture": {"verdict": "sound", "why": "one owner per concept"},
 			"jobs": {"J-01": {"use": "ours", "look": "ours", "why": "fewer steps, calmer screen"}},
 		}]}
 
-	def git(self, *args):
+	def git(self, *args: str) -> str:
 		return subprocess.run(["git", "-C", self.root, *args], capture_output=True, text=True, check=True).stdout.strip()
 
-	def touch(self, rel):
+	def touch(self, rel: str) -> None:
 		with open(os.path.join(self.root, rel), "w", encoding="utf-8") as fh:
 			fh.write("x")
 
-	def dump(self, name, data):
+	def dump(self, name: str, data: Any) -> None:
 		with open(os.path.join(self.root, "docs", "pfct", name), "w", encoding="utf-8") as fh:
 			yaml.safe_dump(data, fh)
 
-	def score(self, ui=True, landing=False):
+	def score(self, ui: bool = True, landing: bool = False) -> tuple[Report, str]:
 		self.dump("invariants.yaml", {"invariants": self.checks})
 		if self.proven:
 			ledger = {c["id"]: {"run": c["run"], "baseline": "fail", "seen_fail": True, "seen_pass": False} for c in self.checks}
@@ -116,7 +122,7 @@ class ScoreTest(unittest.TestCase):
 			check_score(report)
 		return report, out.getvalue()
 
-	def assert_fails_with(self, fragment, **kwargs):
+	def assert_fails_with(self, fragment: str, **kwargs: Any) -> None:
 		report, _ = self.score(**kwargs)
 		self.assertTrue(any(fragment in f for f in report.failures), report.failures)
 
@@ -131,7 +137,7 @@ class ScoreTest(unittest.TestCase):
 		_, out = self.score()
 		self.assertIn("jobs working  1/1 (baseline 0/1)", out)
 
-	def innovation(self, name):
+	def innovation(self, name: str) -> str:
 		return os.path.join(self.root, "docs", "pfct", "innovation", "batches", name)
 
 	def test_each_domain_needs_a_candidate_pool(self):
@@ -143,7 +149,7 @@ class ScoreTest(unittest.TestCase):
 		self.assert_fails_with("innovation/batches/wardley.md is missing")
 
 	def test_the_pool_meets_the_floors(self):
-		lanes_module.INNOVATION_MIN_POOL = 2
+		_set_floor(lanes_module, "INNOVATION_MIN_POOL", 2)
 		self.assert_fails_with("candidate pool has 1 candidates")
 
 	def test_a_domain_id_cannot_leave_the_innovation_directory(self):
@@ -155,7 +161,7 @@ class ScoreTest(unittest.TestCase):
 		self.dump("aim.md", "## Document census\n\nDOC-BP-1 plan.md\n")
 		self.assert_fails_with("[document")
 
-	def commit(self, message):
+	def commit(self, message: str) -> None:
 		self.git("add", "-A")
 		self.git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", message)
 
@@ -172,15 +178,16 @@ class ScoreTest(unittest.TestCase):
 		report, out = self.score()
 		self.assertEqual(report.failures, [])
 		self.assertIn("mode          normal", out)
-		self.mode = "deep"
+		self.mode: str | None = "deep"
 		self.assert_fails_with("kano.md is missing")
 
 	def test_normal_floors_are_lower_than_deep(self):
 		self.touch("built")
-		score_module.NORMAL_MIN_NEW, score_module.MIN_NEW = 1, 2
+		_set_floor(score_module, "NORMAL_MIN_NEW", 1)
+		_set_floor(score_module, "MIN_NEW", 2)
 		self.mode = None
 		self.assertEqual(self.score()[0].failures, [])
-		self.mode = "deep"
+		self.mode: str | None = "deep"
 		self.assert_fails_with("must deliver at least 2")
 
 	def test_an_unknown_mode_fails(self):
@@ -203,7 +210,7 @@ class ScoreTest(unittest.TestCase):
 		report, _ = self.score()
 		self.assertFalse([f for f in report.failures if "committed as" in f], report.failures)
 
-	def document_target(self, record="pass", reviewed=True):
+	def document_target(self, record: str = "pass", reviewed: bool = True) -> None:
 		self.target_extra = {"target_type": "document"}
 		shutil.rmtree(os.path.join(self.root, "docs", "pfct", "innovation"), ignore_errors=True)
 		self.dump("aim.md", "")
@@ -214,7 +221,7 @@ class ScoreTest(unittest.TestCase):
 		if reviewed:
 			self.review["rounds"][-1]["documents"] = {"DOC-PLAN-01": {"verdict": "sound", "why": "claims trace"}}
 
-	def document_failures(self, **kwargs):
+	def document_failures(self, **kwargs: Any) -> list[str]:
 		self.document_target(**kwargs)
 		report, _ = self.score()
 		# The record's own completeness is the document gate's business (test_document.py).
@@ -323,9 +330,9 @@ class ScoreTest(unittest.TestCase):
 
 	def test_a_run_must_deliver_the_floor_of_new_capabilities(self):
 		self.touch("built")
-		score_module.MIN_NEW = 2
+		_set_floor(score_module, "MIN_NEW", 2)
 		self.assert_fails_with("domain batches has 1 new capabilities; this run must deliver at least 2")
-		score_module.MIN_NEW = 1
+		_set_floor(score_module, "MIN_NEW", 1)
 		for name in ("INNOVATION_MIN_POOL", "INNOVATION_MIN_KEPT"):
 			self.addCleanup(setattr, lanes_module, name, getattr(lanes_module, name))
 			setattr(lanes_module, name, 1)
@@ -372,7 +379,7 @@ class ScoreTest(unittest.TestCase):
 		self.target_extra = {"min_new": 0}
 		report, _ = self.score()
 		self.assertEqual(report.failures, [])
-		score_module.MIN_NEW = 2
+		_set_floor(score_module, "MIN_NEW", 2)
 		self.assert_fails_with("at least 2")
 
 	def test_the_jobs_table_is_refreshed_after_the_last_product_change(self):
@@ -422,7 +429,7 @@ class ScoreTest(unittest.TestCase):
 		self.assert_fails_with("benchmark source")
 
 	def test_risky_paths_must_have_an_executed_check(self):
-		self.checks = [c for c in self.checks if c["dimension"] != "correctness"]
+		self.checks: list[dict[str, str]] = [c for c in self.checks if c["dimension"] != "correctness"]
 		self.assert_fails_with("no correctness check")
 
 	def test_not_done_without_a_review(self):

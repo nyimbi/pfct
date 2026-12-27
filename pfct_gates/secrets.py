@@ -6,7 +6,7 @@ import glob
 import os
 import re
 
-from pfct_gates.core import P
+from pfct_gates.core import P, Report
 
 
 SECRET_PATTERNS = (
@@ -20,7 +20,7 @@ SECRET_PATTERNS = (
 SECRET_ALLOW = ("<", "change-me", "REDACTED", "redacted", "xxx", "${")
 
 
-def check_secrets(r):
+def check_secrets(r: Report) -> None:
 	roots = [P(r.root), os.path.join(r.root, "docs", "research"),
 		os.path.join(r.root, "docs", "plans")]
 	for base in roots:

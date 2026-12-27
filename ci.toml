@@ -46,6 +46,16 @@ timeout = 300
 exits = [0, 1]
 
 [[gates]]
+name = "types"
+run = "pyrefly check pfct_gates bin"
+tier = "default"
+proves = "pfct_gates and the CLI entry point pass pyrefly 1.5.3 at the strict preset in pyrefly.toml; the tests are covered by the same config, checked in the run that installs their dependencies"
+falsify = { file = "pfct_gates/core.py", find = "def P(root: str, *parts: str) -> str:", replace = "def P(root: str, *parts: str) -> int:" }
+touches = ["pfct_gates/**", "bin/pfct_check.py", "pyrefly.toml", "pyproject.toml"]
+timeout = 300
+exits = [0, 1]
+
+[[gates]]
 name = "lint"
 run = "ruff check --no-cache pfct_gates bin tests"
 tier = "default"

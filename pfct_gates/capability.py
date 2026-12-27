@@ -4,9 +4,19 @@ from __future__ import annotations
 
 import os
 import re
+from typing import Any, Callable, TypedDict
 
-from pfct_gates.core import P, is_int, load_map
+from pfct_gates.core import P, Report, is_int, load_map
 from pfct_gates.phases import lane_files
+
+
+class _CapabilityState(TypedDict):
+	ids: set[str]
+	hygiene: set[str]
+	management: set[str]
+	agentic: set[str]
+	per_domain: dict[Any, int]
+	per_importance: dict[Any, dict[Any, int]]
 
 
 CAP_CLASSES = ("absent", "partial", "parity", "frontier", "beyond")
@@ -36,7 +46,7 @@ CAP_PLAN_REQUIRED = ("critical", "table_stakes", "differentiating")
 CAP_KEY = re.compile(r"^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$")
 
 
-def _cap_frontier(r, cid, frontier, src_index):
+def _cap_frontier(r: Report, cid: str, frontier: object, src_index: dict[str, Any]) -> bool:
 	"""Validate one frontier object. Returns True only when it stands as evidence."""
 	if not isinstance(frontier, dict):
 		r.ok(False, "capability", f"{cid}: frontier is not a mapping with statement, source, tier, archive")
@@ -75,9 +85,9 @@ def _cap_frontier(r, cid, frontier, src_index):
 CAP_DECLARATION = re.compile(r"^\*\*capability:\*\*[ \t]*([^\s`]+)[ \t]*$", re.M)
 
 
-def lane_declarations(root):
+def lane_declarations(root: str) -> dict[str, set[int]]:
 	"""Map each capability key to the set of lanes whose gap analysis declares it."""
-	out = {}
+	out: dict[str, set[int]] = {}
 	for lane, path in lane_files(root):
 		with open(path, encoding="utf-8") as fh:
 			for key in CAP_DECLARATION.findall(fh.read()):
@@ -85,7 +95,7 @@ def lane_declarations(root):
 	return out
 
 
-def check_lane_join(r, tax_keys):
+def check_lane_join(r: Report, tax_keys: dict[str, dict[str, Any]]) -> None:
 	"""The first link of the chain: each lane declares what it introduces, and the taxonomy agrees.
 
 	Without this, a taxonomy can name a lane that never mentions the key (the registry is then
@@ -109,10 +119,10 @@ def check_lane_join(r, tax_keys):
 			f"{key}: introduced_by lane {lane} never declares it (no **capability:** line in that lane)")
 
 
-def check_capability(r):
+def check_capability(r: Report) -> None:
 	ref = "capability"
-	tax = load_map(r, P(r.root, "capability-taxonomy.yaml"), ref) or {}
-	model = load_map(r, P(r.root, "capability-model.yaml"), ref) or {}
+	tax: dict[str, Any] = load_map(r, P(r.root, "capability-taxonomy.yaml"), ref) or {}
+	model: dict[str, Any] = load_map(r, P(r.root, "capability-model.yaml"), ref) or {}
 	if not isinstance(tax, dict):
 		tax = {}
 	if not isinstance(model, dict):
@@ -122,7 +132,7 @@ def check_capability(r):
 	tax_keys = _capability_taxonomy(r, tax, ref)
 	plan_caps, fix_texts = _capability_joins(r, ref)
 
-	def joined(cid):
+	def joined(cid: str) -> bool:
 		if cid in plan_caps:
 			return True
 		pat = re.compile(r"(?<![A-Za-z0-9_.])" + re.escape(cid) + r"(?![A-Za-z0-9_.])")
@@ -135,12 +145,12 @@ def check_capability(r):
 	_capability_model_summary(r, caps, tax_keys, state)
 
 
-def _capability_source_index(r, ref):
+def _capability_source_index(r: Report, ref: str) -> dict[str, Any]:
 	"""Frontier and standard citations resolve against this registry."""
-	src_index = {}
+	src_index: dict[str, Any] = {}
 	spath = os.path.join(r.root, "docs", "research", "sources.yaml")
 	if os.path.isfile(spath):
-		sd = load_map(r, spath, ref) or {}
+		sd: dict[str, Any] = load_map(r, spath, ref) or {}
 		if not isinstance(sd, dict):
 			sd = {}
 		for s in sd.get("sources") or []:
@@ -149,17 +159,16 @@ def _capability_source_index(r, ref):
 	return src_index
 
 
-def _capability_selected_ids(r, ref):
+def _capability_selected_ids(r: Report, ref: str) -> set[Any]:
 	"""Selected competitors, for the table_stakes evidence rule."""
-	selected_ids = set()
+	selected_ids: set[Any] = set()
 	ipath = P(r.root, "intake.yaml")
 	if os.path.isfile(ipath):
-		iv = load_map(r, ipath, ref) or {}
+		iv: dict[str, Any] = load_map(r, ipath, ref) or {}
 		if not isinstance(iv, dict):
 			iv = {}
-		block = iv.get("competitors")
-		if not isinstance(block, dict):
-			block = {}
+		raw_block = iv.get("competitors")
+		block: dict[str, Any] = raw_block if isinstance(raw_block, dict) else {}
 		selected_ids = set(block.get("selected") or [])
 		if not selected_ids:
 			selected_ids = {c.get("id") for c in block.get("candidates") or []
@@ -167,15 +176,16 @@ def _capability_selected_ids(r, ref):
 	return selected_ids
 
 
-def _capability_taxonomy(r, tax, ref):
+def _capability_taxonomy(r: Report, tax: dict[str, Any], ref: str) -> dict[str, dict[str, Any]]:
 	"""Unique dotted keys, each with an owning lane (CAPABILITY.md "The join")."""
-	tax_entries = tax.get("keys") or []
-	r.ok(isinstance(tax_entries, list), ref, "capability-taxonomy.yaml has no keys list")
-	tax_keys = {}
+	raw_entries = tax.get("keys") or []
+	r.ok(isinstance(raw_entries, list), ref, "capability-taxonomy.yaml has no keys list")
+	tax_entries: list[Any] = raw_entries if isinstance(raw_entries, list) else []
+	tax_keys: dict[str, dict[str, Any]] = {}
 	lane_numbers = {n for n, _ in lane_files(r.root)}
-	for i, entry in enumerate(tax_entries if isinstance(tax_entries, list) else []):
+	for i, entry in enumerate(tax_entries):
 		_capability_taxonomy_entry(r, i, entry, tax_keys, lane_numbers, ref)
-	ordered = [e.get("key") if isinstance(e, dict) else e for e in tax_entries]
+	ordered: list[Any] = [e.get("key") if isinstance(e, dict) else e for e in tax_entries]
 	r.warn(all(isinstance(x, str) for x in ordered) and ordered == sorted(ordered), ref,
 		"taxonomy keys are not sorted; the registry is sorted")
 	if lane_numbers:
@@ -183,7 +193,8 @@ def _capability_taxonomy(r, tax, ref):
 	return tax_keys
 
 
-def _capability_taxonomy_entry(r, i, entry, tax_keys, lane_numbers, ref):
+def _capability_taxonomy_entry(r: Report, i: int, entry: Any, tax_keys: dict[str, dict[str, Any]],
+		lane_numbers: set[int], ref: str) -> None:
 	if isinstance(entry, str):
 		entry = {"key": entry}
 	if not isinstance(entry, dict):
@@ -206,19 +217,19 @@ def _capability_taxonomy_entry(r, i, entry, tax_keys, lane_numbers, ref):
 	tax_keys[key] = entry
 
 
-def _capability_joins(r, ref):
+def _capability_joins(r: Report, ref: str) -> tuple[set[Any], list[str]]:
 	"""Plan and finding joins, resolved once."""
-	plan_caps = set()
+	plan_caps: set[Any] = set()
 	plan_path = os.path.join(r.root, "docs", "plans", "pfct", "plan.yaml")
 	if os.path.isfile(plan_path):
-		pd = load_map(r, plan_path, ref) or {}
+		pd: dict[str, Any] = load_map(r, plan_path, ref) or {}
 		if not isinstance(pd, dict):
 			pd = {}
 		for it in pd.get("items") or []:
 			if isinstance(it, dict):
 				plan_caps.update(it.get("capabilities") or [])
 	fix_texts = []
-	fd = load_map(r, P(r.root, "findings.yaml"), ref) or {}
+	fd: dict[str, Any] = load_map(r, P(r.root, "findings.yaml"), ref) or {}
 	if not isinstance(fd, dict):
 		fd = {}
 	for f in fd.get("findings") or []:
@@ -227,15 +238,19 @@ def _capability_joins(r, ref):
 	return plan_caps, fix_texts
 
 
-def _capability_model_entries(r, caps, tax_keys, src_index, selected_ids, joined):
-	state = {"ids": set(), "hygiene": set(), "management": set(), "agentic": set(),
+def _capability_model_entries(r: Report, caps: list[Any], tax_keys: dict[str, dict[str, Any]],
+		src_index: dict[str, Any], selected_ids: set[Any],
+		joined: Callable[[str], bool]) -> _CapabilityState:
+	state: _CapabilityState = {"ids": set(), "hygiene": set(), "management": set(), "agentic": set(),
 		"per_domain": {}, "per_importance": {}}
 	for entry in caps:
 		_capability_model_entry(r, entry, tax_keys, src_index, selected_ids, joined, state)
 	return state
 
 
-def _capability_model_entry(r, entry, tax_keys, src_index, selected_ids, joined, state):
+def _capability_model_entry(r: Report, entry: dict[str, Any], tax_keys: dict[str, dict[str, Any]],
+		src_index: dict[str, Any], selected_ids: set[Any], joined: Callable[[str], bool],
+		state: _CapabilityState) -> None:
 	ref = "capability"
 	if not isinstance(entry, dict):
 		r.ok(False, ref, "capability-model entry is not a mapping")
@@ -287,7 +302,7 @@ def _capability_model_entry(r, entry, tax_keys, src_index, selected_ids, joined,
 	_capability_plan_join(r, cid, importance, klass, joined)
 
 
-def _capability_enumerations(r, cid, entry):
+def _capability_enumerations(r: Report, cid: str, entry: dict[str, Any]) -> None:
 	ref = "capability"
 	enums = entry.get("enumerations") or {}
 	gone = set(CAP_ENUMERATIONS) - set(enums if isinstance(enums, dict) else {})
@@ -309,7 +324,8 @@ def _capability_enumerations(r, cid, entry):
 			"importance with a deferral reason does not excuse it")
 
 
-def _capability_clusters(r, cid, entry, importance, state):
+def _capability_clusters(r: Report, cid: str, entry: dict[str, Any], importance: Any,
+		state: _CapabilityState) -> None:
 	"""Hygiene and management clusters: exact sets, platform domain only."""
 	ref = "capability"
 	cluster = entry.get("cluster")
@@ -338,7 +354,8 @@ def _capability_clusters(r, cid, entry, importance, state):
 		r.warn(False, ref, f"{cid}: carries cluster {cluster!r} but importance is {importance!r}")
 
 
-def _capability_evidence(r, cid, entry, src_index):
+def _capability_evidence(r: Report, cid: str, entry: dict[str, Any],
+		src_index: dict[str, Any]) -> tuple[bool, bool, list[Any]]:
 	"""Frontier and alternative evidence. Returns (frontier, standard, offering)."""
 	ref = "capability"
 	frontier_evidence = False
@@ -355,8 +372,9 @@ def _capability_evidence(r, cid, entry, src_index):
 	return frontier_evidence, standard_evidence, offering
 
 
-def _capability_requirements(r, cid, entry, importance, klass,
-		frontier_evidence, standard_evidence, offering, selected_ids, na_reason, joined):
+def _capability_requirements(r: Report, cid: str, entry: dict[str, Any], importance: Any, klass: Any,
+		frontier_evidence: bool, standard_evidence: bool, offering: list[Any], selected_ids: set[Any],
+		na_reason: str, joined: Callable[[str], bool]) -> None:
 	ref = "capability"
 	if importance == "differentiating":
 		r.ok(frontier_evidence, ref,
@@ -388,7 +406,8 @@ def _capability_requirements(r, cid, entry, importance, klass,
 			"sequence it in the plan like any other needed work: deferral is not a disposition")
 
 
-def _capability_plan_join(r, cid, importance, klass, joined):
+def _capability_plan_join(r: Report, cid: str, importance: Any, klass: Any,
+		joined: Callable[[str], bool]) -> None:
 	"""The join to work: plan item, or a finding whose fix names the key."""
 	ref = "capability"
 	if importance in CAP_PLAN_REQUIRED:
@@ -401,7 +420,8 @@ def _capability_plan_join(r, cid, importance, klass, joined):
 			"finding; at partial it is a finding with domain-critical weight")
 
 
-def _capability_model_summary(r, caps, tax_keys, state):
+def _capability_model_summary(r: Report, caps: list[Any], tax_keys: dict[str, dict[str, Any]],
+		state: _CapabilityState) -> None:
 	ref = "capability"
 	r.warn(any(e.get("importance") == "differentiating"
 		for e in caps if isinstance(e, dict) and e.get("orphaned") is not True), ref,
@@ -414,7 +434,7 @@ def _capability_model_summary(r, caps, tax_keys, state):
 	_require_clusters(r, "agentic", AGENTIC_CLUSTERS, state["agentic"])
 
 
-def _capability_second_link(r, tax_keys, seen_ids):
+def _capability_second_link(r: Report, tax_keys: dict[str, dict[str, Any]], seen_ids: set[str]) -> None:
 	for key, row in sorted(tax_keys.items()):
 		if row.get("orphaned") is True:
 			continue
@@ -422,14 +442,14 @@ def _capability_second_link(r, tax_keys, seen_ids):
 			f"{key}: taxonomy key with no capability-model entry; untracked at the second link")
 
 
-def _require_clusters(r, label, expected, seen):
+def _require_clusters(r: Report, label: str, expected: tuple[str, ...], seen: set[str]) -> None:
 	missing = [c for c in expected if c not in seen]
 	r.ok(not missing, "capability",
 		f"{label} clusters missing from capability-model.yaml: {missing}; "
 		"the gate checks the full set, because a sampled checklist gets skipped")
 
 
-def _capability_domain_coverage(r, state):
+def _capability_domain_coverage(r: Report, state: _CapabilityState) -> None:
 	per_domain = state["per_domain"]
 	per_importance = state["per_importance"]
 	for dm in sorted(x for x in per_importance if isinstance(x, str)):

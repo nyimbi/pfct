@@ -6,13 +6,13 @@ from __future__ import annotations
 import os
 import re
 
-from pfct_gates.core import EM_DASH, FINDINGS_HEADER, P, TECHNIQUE_SECTIONS, WEAK, load_map, substance, text
+from pfct_gates.core import EM_DASH, FINDINGS_HEADER, P, TECHNIQUE_SECTIONS, WEAK, Report, load_map, substance, text
 from pfct_gates.narratives import check_narratives
 from pfct_gates.phases import lane_files
 
 
 # ratchet: complexity debt, to be split into per-section helpers (see pfct_gates/DEBT.md)
-def check_lane(r, n, path):  # noqa: C901, PLR0915
+def check_lane(r: Report, n: int, path: str) -> None:  # noqa: C901, PLR0915
 	name = os.path.basename(path)
 	body = text(path)
 	r.ok(EM_DASH not in body, "lane", f"{name} contains an em dash (U+2014)")
@@ -40,9 +40,9 @@ def check_lane(r, n, path):  # noqa: C901, PLR0915
 				("## Findings", 100), ("## Verification gates", 80),
 				("## Acceptance criteria", 80), ("## Deepening pass", 100)):
 			substance(r, body, name, heading, floor, "lane/cc")
-		r.ok(re.search(r"^coverage: ", body, re.M), "lane/cc", f"{name} missing 'coverage:' line")
-		r.ok(re.search(r"^signoff: ", body, re.M), "lane/cc", f"{name} missing 'signoff:' block")
-		r.ok(FINDINGS_HEADER.search(body), "lane/cc", f"{name} findings table header does not match")
+		r.ok(bool(re.search(r"^coverage: ", body, re.M)), "lane/cc", f"{name} missing 'coverage:' line")
+		r.ok(bool(re.search(r"^signoff: ", body, re.M)), "lane/cc", f"{name} missing 'signoff:' block")
+		r.ok(bool(FINDINGS_HEADER.search(body)), "lane/cc", f"{name} findings table header does not match")
 		for heading in TECHNIQUE_SECTIONS.get(n, ()):
 			marker = f"## {heading}"
 			if not r.ok(marker in body, "lane/technique", f"{name} missing technique section {heading!r}"):
@@ -108,8 +108,8 @@ def check_lane(r, n, path):  # noqa: C901, PLR0915
 			"### Recommended implementation sequence", "### Innovation analysis",
 			"### AI-native analysis"):
 		substance(r, body, name, heading, 100, "lane/domain")
-	r.ok(re.search(r"^coverage: ", body, re.M), "lane/domain", f"{name} missing 'coverage:' line")
-	r.ok(re.search(r"^signoff: ", body, re.M), "lane/domain", f"{name} missing 'signoff:' block")
+	r.ok(bool(re.search(r"^coverage: ", body, re.M)), "lane/domain", f"{name} missing 'coverage:' line")
+	r.ok(bool(re.search(r"^signoff: ", body, re.M)), "lane/domain", f"{name} missing 'signoff:' block")
 	ui_sec = body.split("## UI/UX analysis", 1)[-1].split("\n## ", 1)[0] if "## UI/UX analysis" in body else ""
 	r.ok("```" in ui_sec or "\n| " in ui_sec or ui_sec.lstrip().startswith("|"), "lane/domain",
 		f"{name}: UI/UX analysis carries no table or command output; surface, state, WCAG, and i18n claims need a table")
@@ -245,12 +245,12 @@ NORMAL_MIN_KEPT = 5
 NORMAL_LENSES = ("jtbd", "lead-users", "triz-contradiction", "autopilot", "inversion", "kano")
 
 
-def _lenses_in(cell):
+def _lenses_in(cell: str) -> set[str]:
 	low = cell.lower()
 	return {lid for lid, pat in GENERATOR_LENSES if re.search(pat, low)}
 
 
-def innovation_pool(sec):
+def innovation_pool(sec: str) -> list[dict[str, str]] | None:
 	"""Parse the candidate pool table into dicts keyed by POOL_COLUMNS (None when there is no such table)."""
 	lines = [ln.strip() for ln in sec.splitlines() if ln.strip().startswith("|")]
 	for i, ln in enumerate(lines):
@@ -259,7 +259,7 @@ def innovation_pool(sec):
 		if all(col in header for col in POOL_COLUMNS):
 			idx = {col: header.index(col) for col in POOL_COLUMNS}
 			deep = {col: header.index(col) for col in DEEP_COLUMNS if col in header}
-			rows = []
+			rows: list[dict[str, str]] = []
 			for row in lines[i + 1:]:
 				cells = [c.strip() for c in row.strip("|").split("|")]
 				if set("".join(cells)) <= set("-: "):
@@ -271,7 +271,7 @@ def innovation_pool(sec):
 	return None
 
 
-def kept_candidates(body):
+def kept_candidates(body: str) -> list[str]:
 	"""The kept candidates' names from a lane's Innovation analysis pool (empty when it has none)."""
 	if "### Innovation analysis" not in body:
 		return []
@@ -279,7 +279,7 @@ def kept_candidates(body):
 	return [row["candidate"] for row in innovation_pool(sec) or [] if KEPT.match(row["verdict"].lower())]
 
 
-def _lane_innovation(r, body, path):
+def _lane_innovation(r: Report, body: str, path: str) -> None:
 	"""Check the candidate pool's facts: floors, lens coverage, pains, evidence, verdicts. Quality is the reviewer's."""
 	sec = ""
 	if "### Innovation analysis" in body:
@@ -288,7 +288,7 @@ def _lane_innovation(r, body, path):
 	check_pool(r, os.path.basename(path), sec, os.path.join(os.path.dirname(path), "innovation", stem))
 
 
-def check_pool(r, name, sec, base, mode="deep"):
+def check_pool(r: Report, name: str, sec: str, base: str, mode: str = "deep") -> None:
 	"""One candidate pool and its narratives in `base`: the lanes and score gates share this."""
 	deep = mode == "deep"
 	min_pool = INNOVATION_MIN_POOL if deep else NORMAL_MIN_POOL
@@ -300,7 +300,8 @@ def check_pool(r, name, sec, base, mode="deep"):
 			f"{name}: no candidate pool table with columns {', '.join(POOL_COLUMNS)} "
 			"(prompts/innovation.md, Recording the pool)"):
 		return
-	lenses, kept = set(), 0
+	lenses: set[str] = set()
+	kept = 0
 	for row in pool:
 		label = row["candidate"][:40] or "unnamed candidate"
 		ids = re.findall(r"\b[JP]-\d+\b", row["pain"])
@@ -341,7 +342,7 @@ def check_pool(r, name, sec, base, mode="deep"):
 	r.warn(not thin, "lane/innovation",
 		f"{name}: {len(thin)} kept candidate(s) lack the deepened columns ({', '.join(DEEP_COLUMNS)}) - "
 		"record what must be true, the first test and the risk for each (prompts/innovation.md)")
-	silent = []
+	silent: list[str] = []
 	for lid, pat in GENERATOR_LENSES:
 		if lid in lenses or not (deep or lid in NORMAL_LENSES):
 			continue
@@ -355,18 +356,18 @@ def check_pool(r, name, sec, base, mode="deep"):
 	r.warn(any(re.match(r"(rejected|reject|dropped|cut)", row["verdict"].lower()) for row in pool), "lane/innovation",
 		f"{name}: candidate pool records no rejected candidate; show what the evidence check turned away")
 	# No lens attribution means only the README.md narrative is checked.
-	attributed = {} if not deep else {lid: [row for row in pool if lid in _lenses_in(row["lenses"])] for lid, _pat in GENERATOR_LENSES}
+	attributed: dict[str, list[dict[str, str]]] = {} if not deep else {lid: [row for row in pool if lid in _lenses_in(row["lenses"])] for lid, _pat in GENERATOR_LENSES}
 	check_narratives(r, base, attributed, pool)
 
 
-def check_lanes(r):
+def check_lanes(r: Report) -> None:
 	files = lane_files(r.root)
 	r.ok(bool(files), "lane", "no lane files found under docs/pfct")
 	for n, path in files:
 		check_lane(r, n, path)
 	lanes_doc = load_map(r, P(r.root, "03-lanes.yaml"), "lanes") or {}
 	if isinstance(lanes_doc, dict) and lanes_doc:
-		assigned = set()
+		assigned: set[int] = set()
 		for key in lanes_doc.get("domain") or {}:
 			try:
 				assigned.add(int(key))

@@ -6,9 +6,10 @@ import glob
 import hashlib
 import os
 import re
+from typing import Any
 
 from pfct_gates.report import check_topic_reports
-from pfct_gates.core import PAPER_CEILINGS, SOTA_FIELDS, load_map, substance, text
+from pfct_gates.core import PAPER_CEILINGS, SOTA_FIELDS, Report, load_map, substance, text
 from pfct_gates.phases import lane_files
 
 
@@ -33,7 +34,7 @@ SYNTHESIS_HEADINGS = (
 )
 
 
-def check_research(r):
+def check_research(r: Report) -> None:
 	check_topic_reports(r)
 	spath = os.path.join(r.root, "docs", "research", "sources.yaml")
 	if not os.path.isfile(spath):
@@ -50,7 +51,7 @@ def check_research(r):
 	_research_syntheses(r)
 
 
-def _research_index(r):
+def _research_index(r: Report) -> str:
 	adir = os.path.join(r.root, "docs", "research", "sources")
 	index_path = os.path.join(adir, "INDEX.md")
 	r.ok(os.path.isdir(adir), "research", "missing docs/research/sources/")
@@ -58,11 +59,11 @@ def _research_index(r):
 	return text(index_path)
 
 
-def _research_source(r, s, index_body, lanes):
+def _research_source(r: Report, s: dict[str, Any], index_body: str, lanes: set[int]) -> None:
 	if not isinstance(s, dict):
 		r.ok(False, "research", f"source entry is not a mapping: {s!r}")
 		return
-	sid = s.get("id")
+	sid = str(s.get("id") or "")
 	need = {"id", "tier", "url", "fetched", "archive"}
 	missing = need - set(s)
 	r.ok(not missing, "research", f"source {sid} missing {sorted(missing)}")
@@ -85,7 +86,7 @@ def _research_source(r, s, index_body, lanes):
 		_source_benchmark(r, s, sid)
 
 
-def _source_benchmark(r, s, sid):
+def _source_benchmark(r: Report, s: dict[str, Any], sid: str) -> None:
 	sells = s.get("publisher_sells")
 	if not r.ok(isinstance(sells, bool), "research",
 			f"{sid}: benchmark needs publisher_sells: true when those who run it also compete on it"):
@@ -95,11 +96,12 @@ def _source_benchmark(r, s, sid):
 		r.ok(cred <= ceiling, "research", f"{sid}: credibility {cred} exceeds the benchmark ceiling {ceiling}")
 
 
-def _source_paper(r, s, sid):
+def _source_paper(r: Report, s: dict[str, Any], sid: str) -> None:
 	grade = s.get("tested")
 	if not r.ok(grade in PAPER_CEILINGS, "research",
 			f"{sid}: paper needs tested, one of {sorted(PAPER_CEILINGS)}; got {grade!r}"):
 		return
+	assert isinstance(grade, str)
 	r.ok(bool(str(s.get("tested_note") or "").strip()), "research",
 		f"{sid}: paper needs tested_note saying who tested it and where")
 	r.ok(isinstance(s.get("publisher_sells"), bool), "research",
@@ -110,7 +112,7 @@ def _source_paper(r, s, sid):
 			f"{sid}: credibility {cred} exceeds the {grade} ceiling {PAPER_CEILINGS[grade]}")
 
 
-def _source_extract(r, s, sid, arc):
+def _source_extract(r: Report, s: dict[str, Any], sid: str, arc: str) -> list[str]:
 	"""Check the located extract and return its quoted passages (none when it is missing)."""
 	ap = os.path.join(r.root, arc)
 	if not r.ok(os.path.isfile(ap), "research", f"{sid}: archive {arc} does not exist"):
@@ -133,7 +135,7 @@ def _source_extract(r, s, sid, arc):
 	return quotes
 
 
-def _source_raw(r, s, sid, exc, index_body):
+def _source_raw(r: Report, s: dict[str, Any], sid: str, exc: Any, index_body: str) -> None:
 	raw = str(s.get("raw") or "")
 	if exc == "stub_page":
 		r.ok(len(str(s.get("exception_note") or "").strip()) >= 40, "research",
@@ -160,7 +162,8 @@ def _source_raw(r, s, sid, exc, index_body):
 			f"{sid}: archive_exception {exc!r} not in {', '.join(EXCEPTIONS)}")
 
 
-def _source_markdown(r, s, sid, exc, quotes, index_body):
+def _source_markdown(r: Report, s: dict[str, Any], sid: str, exc: Any, quotes: list[str],
+		index_body: str) -> None:
 	md = str(s.get("markdown") or "")
 	if not md:
 		md = f"docs/research/sources/md/{sid}.md"
@@ -184,7 +187,7 @@ def _source_markdown(r, s, sid, exc, quotes, index_body):
 		f"{sid}: markdown {os.path.basename(md)} is not listed in INDEX.md",)
 
 
-def _source_lanes(r, s, sid, lanes):
+def _source_lanes(r: Report, s: dict[str, Any], sid: str, lanes: set[int]) -> None:
 	for lane in s.get("used_in") or []:
 		try:
 			n = int(lane)
@@ -194,7 +197,7 @@ def _source_lanes(r, s, sid, lanes):
 		r.ok(n in lanes, "research", f"{sid}: used_in lane {n} has no lane file")
 
 
-def _research_findings(r, srcs):
+def _research_findings(r: Report, srcs: list[Any]) -> None:
 	rpath = os.path.join(r.root, "docs", "research", "findings.yaml")
 	if not os.path.isfile(rpath):
 		r.ok(False, "research",
@@ -226,7 +229,7 @@ def _research_findings(r, srcs):
 				f"{fid}: contradicted needs at least two sources, both sides")
 
 
-def _research_lane_notes(r):
+def _research_lane_notes(r: Report) -> None:
 	for n, path in lane_files(r.root):
 		if n < 20:
 			continue
@@ -238,7 +241,7 @@ def _research_lane_notes(r):
 			substance(r, body, os.path.relpath(note, r.root), heading, 100, "research")
 
 
-def _research_syntheses(r):
+def _research_syntheses(r: Report) -> None:
 	scope_path = os.path.join(r.root, "docs", "pfct", "research-scope.yaml")
 	scope = None
 	if os.path.isfile(scope_path):
@@ -261,7 +264,7 @@ def _research_syntheses(r):
 		_research_synthesis(r, note)
 
 
-def _research_synthesis(r, note):
+def _research_synthesis(r: Report, note: str) -> None:
 	synth = os.path.join(os.path.dirname(note), "SYNTHESIS.md")
 	rel = os.path.relpath(synth, r.root)
 	if not r.ok(os.path.isfile(synth), "research",

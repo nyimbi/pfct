@@ -11,8 +11,9 @@ import glob
 import hashlib
 import os
 import re
+from typing import Any
 
-from pfct_gates.core import load_map, section_of, substance, text
+from pfct_gates.core import Report, load_map, section_of, substance, text
 
 REPORT_HEADINGS = (
 	"## In short",
@@ -34,7 +35,7 @@ REVIEW_HEADINGS = ("## What I can now explain", "## What I could not understand 
 LINK = re.compile(r"\]\((https?://[^)\s]+)\)")
 
 
-def check_report(r, rel_dir, sources):
+def check_report(r: Report, rel_dir: str, sources: list[Any]) -> None:
 	"""Check `rel_dir`/REPORT.md and its REPORT-REVIEW.md against the source registry."""
 	rel = f"{rel_dir}/REPORT.md"
 	path = os.path.join(r.root, rel)
@@ -54,7 +55,7 @@ def check_report(r, rel_dir, sources):
 	_review(r, rel_dir, path)
 
 
-def _citations(r, rel, body, sources):
+def _citations(r: Report, rel: str, body: str, sources: list[Any]) -> None:
 	known = {str(s.get("url")) for s in sources if isinstance(s, dict)}
 	links = LINK.findall(body)
 	r.ok(bool(links), "report", f"{rel} cites no source")
@@ -62,7 +63,7 @@ def _citations(r, rel, body, sources):
 		r.ok(False, "report", f"{rel} links {url}, which is not an archived source in docs/research/sources.yaml")
 
 
-def _review(r, rel_dir, report_path):
+def _review(r: Report, rel_dir: str, report_path: str) -> None:
 	rel = f"{rel_dir}/REPORT-REVIEW.md"
 	path = os.path.join(r.root, rel)
 	if not r.ok(os.path.isfile(path), "report",
@@ -79,23 +80,23 @@ def _review(r, rel_dir, report_path):
 		f"{rel}: REPORT.md changed since it was reviewed (its sha256 is {digest})")
 
 
-def registry(r):
+def registry(r: Report) -> list[Any]:
 	path = os.path.join(r.root, "docs", "research", "sources.yaml")
 	if not os.path.isfile(path):
 		return []
 	return load_map(r, path, "report").get("sources") or []
 
 
-def check_topic_reports(r):
+def check_topic_reports(r: Report) -> None:
 	"""Outside a PFCT run each topic is its own domain and owes its own report."""
 	if os.path.isfile(os.path.join(r.root, "docs", "pfct", "target.yaml")):
 		return
 	exempt_path = os.path.join(r.root, "docs", "research", "report-exempt.yaml")
-	exempt = set()
+	exempt: set[str] = set()
 	if os.path.isfile(exempt_path):
 		exempt = {str(t) for t in load_map(r, exempt_path, "report").get("topics") or []}
 	scope_path = os.path.join(r.root, "docs", "pfct", "research-scope.yaml")
-	legacy = set()
+	legacy: set[str] = set()
 	if os.path.isfile(scope_path):
 		legacy = {str(x.get("topic")) for x in load_map(r, scope_path, "report").get("legacy") or [] if isinstance(x, dict)}
 	topics = sorted(os.path.basename(os.path.dirname(p))

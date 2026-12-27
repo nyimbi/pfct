@@ -8,7 +8,7 @@ KIT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATES = os.path.join(KIT, "scaffold", "docs", "pfct", "_templates")
 
 
-def required_artifacts(r):
+def required_artifacts(r: Report) -> list[tuple[str, str]]:
 	"""(relative path, template path) for every artifact the run needs before Phase 0."""
 	items = [
 		("docs/pfct/intake.yaml", os.path.join(KIT, "schemas", "intake.example.yaml")),
@@ -25,14 +25,14 @@ def required_artifacts(r):
 	return items
 
 
-def preflight(root):
+def preflight(root: str) -> list[tuple[str, bool, str]]:
 	"""Rows of (relative path, present, template path), in the order the run needs them."""
 	r = Report(root)
 	return [(rel, os.path.isfile(os.path.join(root, *rel.split("/"))), tpl)
 		for rel, tpl in required_artifacts(r)]
 
 
-def cmd_preflight(root):
+def cmd_preflight(root: str) -> int:
 	rows = preflight(root)
 	for rel, present, tpl in rows:
 		hint = "" if present else f"  <- copy {os.path.relpath(tpl, KIT)}"

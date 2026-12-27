@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import os
 import re
+from typing import Any
 
-from pfct_gates.core import P, declared_files, git_existing_shas, git_run, is_int, load_map, text
+from pfct_gates.core import P, Report, declared_files, git_existing_shas, git_run, is_int, load_map, text
 from pfct_gates.secrets import SECRET_ALLOW, SECRET_PATTERNS
 
 
@@ -15,12 +16,12 @@ EXEC_STATUS = ("pending", "in_progress", "done", "blocked", "skipped")
 EXIT_TOKEN = re.compile(r"exit=\d{1,3}(?::|\s|$)")
 
 
-def _exit_token_ok(value):
+def _exit_token_ok(value: Any) -> bool:
 	return bool(value) and bool(EXIT_TOKEN.search(str(value)))
 
 
 # ratchet: complexity debt, to be split into per-section helpers (see pfct_gates/DEBT.md)
-def check_execution(r):  # noqa: C901, PLR0915
+def check_execution(r: Report) -> None:  # noqa: C901, PLR0915
 	base = os.path.join(r.root, "docs", "plans", "pfct")
 	tpath = os.path.join(base, "execution", "todo.yaml")
 	if not r.ok(os.path.isfile(tpath), "execution",
@@ -35,13 +36,13 @@ def check_execution(r):  # noqa: C901, PLR0915
 
 	plan = load_map(r, os.path.join(base, "plan.yaml"), "execution") or {}
 	pitems = plan.get("items") or []
-	plan_ids = {i.get("id") for i in pitems if isinstance(i, dict)}
-	todo = {i.get("id"): i for i in d.get("items") or [] if isinstance(i, dict)}
+	plan_ids: set[Any] = {i.get("id") for i in pitems if isinstance(i, dict)}
+	todo: dict[Any, Any] = {i.get("id"): i for i in d.get("items") or [] if isinstance(i, dict)}
 	r.ok(set(todo) == plan_ids, "execution",
-		f"todo ids {sorted(set(todo) - plan_ids)} unknown; missing {sorted(plan_ids - set(todo))}")
+		f"todo ids {sorted(set(todo) - plan_ids, key=str)} unknown; missing {sorted(plan_ids - set(todo), key=str)}")
 
 	find = load_map(r, P(r.root, "findings.yaml"), "execution") or {}
-	fstatus = {x.get("id"): x.get("status") for x in find.get("findings") or [] if isinstance(x, dict)}
+	fstatus: dict[Any, Any] = {x.get("id"): x.get("status") for x in find.get("findings") or [] if isinstance(x, dict)}
 
 	pending_items = [k for k, v in todo.items() if v.get("status") in ("pending", "in_progress")]
 	r.warn(not pending_items, "execution",
@@ -147,8 +148,8 @@ def check_execution(r):  # noqa: C901, PLR0915
 
 		if not is_repo:
 			continue
-		sha = it.get("commit")
-		if not r.ok(str(sha) in existing_shas, "execution", f"{pid}: commit {sha} does not exist"):
+		sha = str(it.get("commit") or "")
+		if not r.ok(sha in existing_shas, "execution", f"{pid}: commit {sha} does not exist"):
 			continue
 		diff_text = git_run(r.root, "show", "--format=", "--unified=0", sha).stdout
 		# Changed files come from the diff headers (+++ b/<path>) already being

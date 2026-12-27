@@ -4,27 +4,28 @@ from __future__ import annotations
 
 import glob
 import os
+from typing import Any
 
-from pfct_gates.core import P, load_map
+from pfct_gates.core import P, Report, load_map
 
 
-def check_reviews(r):
+def check_reviews(r: Report) -> None:
 	path = P(r.root, "reviews.yaml")
 	if not r.ok(os.path.isfile(path), "reviews",
 			"missing docs/pfct/reviews.yaml; no phase was judged, only checked"):
 		return
 	d = load_map(r, path, "reviews") or {}
-	_raw_entries = d.get("reviews") or []
+	_raw_entries: list[Any] = d.get("reviews") or []
 	r.ok(all(isinstance(e, dict) for e in _raw_entries), "reviews",
 		"reviews.yaml entries must all be mappings")
-	entries = {e.get("phase"): e for e in _raw_entries if isinstance(e, dict)}
+	entries: dict[Any, Any] = {e.get("phase"): e for e in _raw_entries if isinstance(e, dict)}
 	markers = sorted(int(os.path.basename(p)[:-5]) for p in glob.glob(P(r.root, "_phases", "*.done"))
 		if os.path.basename(p)[:-5].isdigit())
 	defects = 0
 	for n in markers:
 		e = entries.get(n)
-		if not r.ok(e is not None, "reviews",
-				f"phase {n} has a completion marker but no judgement entry"):
+		if e is None:
+			r.ok(False, "reviews", f"phase {n} has a completion marker but no judgement entry")
 			continue
 		v = e.get("verdict")
 		r.ok(v in ("pass", "pass_with_notes", "fail"), "reviews",
