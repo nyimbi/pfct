@@ -203,6 +203,126 @@ RECORDS: list[tuple[str, str]] = [
 	("git.yaml", "The checkpoint commits and one entry per item commit."),
 ]
 
+# Phase 4's ten cross-cutting lanes, from docs/pfct-flow.md.
+CROSS_LANES: list[tuple[int, str, str]] = [
+	(10, "Core platform", "Census and shape of the platform"),
+	(11, "API contract", "Does the API contract match what is served?"),
+	(12, "Silent failures", "Where do errors vanish without a signal?"),
+	(13, "Migrations", "Do migrations and the applied ledger agree, and who owns each object?"),
+	(14, "Gates", "Do the project's own gates run, and do they catch anything?"),
+	(15, "Deploy", "Deploy topology, activation proof, dependency posture"),
+	(16, "Pipelines", "Pipeline stage tracing and drop-off"),
+	(17, "Indexes", "Index inventory and query plans"),
+	(18, "Page audit", "State coverage and the worst offenders at scale"),
+	(19, "Visual review", "Rendered review by route and viewport, and a design token census"),
+]
+
+# The four severity axes every finding row carries, from pfct_gates/core.py.
+AXES: list[tuple[str, str, str]] = [
+	("exploitability", "anonymous, authenticated, insider, none",
+		"The least privileged actor who can trigger the defect, from an anonymous visitor to someone with "
+		"existing access who would have to misuse it."),
+	("data class", "identity, sensitive, operational, public",
+		"The most sensitive data the defect exposes, and therefore who has to be told."),
+	("reversibility", "irreversible, recoverable_with_effort, trivially_reversible",
+		"What undoing the damage costs: nothing, an incident, or it cannot be undone."),
+	("blast radius", "platform, tenant, domain, feature",
+		"How far the failure reaches: every tenant, one tenant, one domain, or one feature."),
+]
+
+# Finding statuses and what each means, from findings.yaml and the recheck gate.
+STATUSES: list[tuple[str, str]] = [
+	("open", "Found, not yet fixed. Its verify_cmd exits 0 while the defect is present."),
+	("fixed", "The change is in, and recheck confirms the command now exits nonzero."),
+	("regressed", "It was fixed and the command exits 0 again. A regression is a finding, not a test failure."),
+	("unverifiable", "No command can decide it; the reason is recorded in the entry."),
+	("disputed", "The finding is contested, and the argument for disputing it is recorded."),
+	("manual", "The decision needs a person; it is recorded in manual-checks.md with verify_cmd: manual."),
+]
+
+# Normal and deep, from docs/modes.md.
+MODES: list[tuple[str, str, str]] = [
+	("New capabilities per domain (floor, never a cap)", "5", "20"),
+	("Candidates in the pool (floor)", "15", "40"),
+	("Candidates kept (floor)", "5", "20"),
+	("Lenses that must produce or record why", "six named lenses", "all 29"),
+	("Narratives", "README", "README and one per lens"),
+	("Lens researchers", "two per domain", "one per lens"),
+]
+
+# What the run guarantees without asking, from AGENTS.md and INTAKE.md.
+AUTONOMY: list[tuple[str, str]] = [
+	("No stops", "A decision the run cannot take from the repository comes from a documented default, recorded "
+		"with its source; dependent artifacts are marked provisional and the run continues."),
+	("Read-only production", "Only SELECT, EXPLAIN, SHOW, \\d, information_schema and pg_catalog, plus the "
+		"read-only fleet and SSH commands listed in AGENTS.md. No write statement reaches a deployed instance."),
+	("Credentials read, never kept", "A credential is verified with a read-only query. The record says where it "
+		"came from and whether it worked; the value is never written, printed or echoed. A failure becomes "
+		"coverage debt, not a guess."),
+	("Scope by gate", "A done item's commit may touch only the files the item listed, and a source change outside "
+		"the docs roots since intake fails the plans gate."),
+	("Hooks are never bypassed", "A rejected commit hook is retried once; a second failure blocks the item as "
+		"commit-hook. The run never uses --no-verify."),
+	("The only human acts", "Invocation, environment preconditions the run cannot fix itself, and post-run work: "
+		"secret rotation, manual checks, branch deletion."),
+]
+
+# Failure modes worth recognising, from docs/methodology.md section 15.
+FAILURE_MODES: list[tuple[str, str, str]] = [
+	("A pool full of candidates, thin evidence column", "The lenses ran before the research, or the evidence check "
+		"was skipped", "Send the lenses back with the synthesis; require a source or finding id per kept row."),
+	("One or two lenses in most rows", "The lens separation was not kept; researchers saw each other's ideas",
+		"Re-run the empty lenses in fresh contexts."),
+	("Every candidate is a delighter", "Must-bes were never listed; the product will demo well and fail in use",
+		"Run Kano and quality attributes again on the product's own behaviour."),
+	("A state-of-the-art claim with no conditions or licence", "It was written from a vendor page or an abstract",
+		"Fetch the benchmark data or full text; fill the fields or downgrade the claim."),
+	("Sources all agree", "Every source sells into the list",
+		"Add an independent and a dissenting source, or record the gap."),
+	("Narratives read like the prompt", "The lens was not applied to this domain's facts",
+		"Rewrite from the pool rows and the sources, or mark it reconstructed and say what is unknown."),
+	("A kept candidate with no plan item", "The plan gate was bypassed",
+		"Add the item or reject the candidate, in writing."),
+]
+
+# Vocabulary, from the methodology appendix and the artifacts.
+GLOSSARY: list[tuple[str, str]] = [
+	("Lens", "A generative framework applied to one domain's research. Every lens either produces a candidate or "
+		"records what it searched."),
+	("Pool", "Every candidate a domain generated, kept and rejected, in one table with its evidence."),
+	("Kept", "A candidate that passed the evidence check and carries a Kano class. It must appear on a plan item."),
+	("Assumption", "A named belief kept with a test, because the evidence is incomplete."),
+	("Must-be-true", "What has to hold in the world for the candidate to work."),
+	("First test", "The cheapest experiment that would show the candidate is wrong."),
+	("Floor", "The minimum number of candidates or capabilities. Never a cap."),
+	("Lane", "One measured piece of the review: a cross-cutting technique applied to the platform, or one domain."),
+	("Marker", "docs/pfct/_phases/<n>.done, holding the phase number, an input hash and the gate output. It is what "
+		"makes a run resumable."),
+	("Finding", "A defect with an id, a verify_cmd that exits 0 while it is present, an expected post-fix state, a "
+		"status, a history and evidence ids."),
+	("Exit test", "The command that decides a plan item is done, run before the item's commit."),
+	("Capability", "A capability the product has or should have, joined to the evidence for and against it."),
+]
+
+WORKED = {
+	"question": "For a mid-market merchant on card rails in the EU, which refund capability would remove the "
+		"finance team's attribution pain, and what does the market charge for it?",
+	"first_wording": "What refund features do competitors have",
+	"changed": "Two analyst overviews and the scheme rulebook moved the question from features to attribution.",
+	"finding": "F20-4  Four of six refund tools make the operator leave the tool to find the\n"
+		"       original reason; four vendor documentation pages, 0.60 each,\n"
+		"       corroborated to 0.70; status supported.\n"
+		"       Archive: docs/research/sources/src-refund-reason-codes.md",
+	"candidate": ("Refund retried from stored state after a provider timeout", "P-1",
+		"quality attributes (recoverability)", "F20-2, src-idempotent-provider-recovery", "must-be", "kept",
+		"A pending refund can be resumed from what is stored", "Kill the provider mid-call and resume",
+		"A retry duplicates the payout without the idempotency key"),
+	"item": "- id: P-114\n  title: Resume a refund from stored state after a provider timeout\n  workstream: W-03\n"
+		"  effort: m\n  owner: unassigned\n  candidates:\n  - Refund retried from stored state after a provider "
+		"timeout\n  findings: [F20-2]\n  depends_on: [P-102]\n  exit_test: pytest -q "
+		"tests/test_refund_resume.py::test_timeout_resumes_without_duplicate",
+}
+
 # Six groups, matching Part II of docs/methodology.md. Each lens id appears once.
 GROUPS: list[tuple[str, str, str, list[str]]] = [
 	("demand", "Demand: what people are trying to get done",

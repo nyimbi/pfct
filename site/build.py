@@ -156,6 +156,55 @@ def records_html() -> str:
 	return f'<dl class="pool">{rows}</dl>'
 
 
+def cross_lanes_html() -> str:
+	rows = "".join(f'<tr><th scope="row"><span class="num">{number}</span><code>{esc(name)}</code></th>'
+		f"<td>{esc(question)}</td></tr>" for number, name, question in content.CROSS_LANES)
+	return f"<tbody>{rows}</tbody>"
+
+
+def axes_html() -> str:
+	rows = "".join(f'<dt>{esc(axis)}</dt><dd><code>{esc(values)}</code>. {esc(meaning)}</dd>'
+		for axis, values, meaning in content.AXES)
+	return f'<dl class="pool">{rows}</dl>'
+
+
+def statuses_html() -> str:
+	rows = "".join(f"<dt>{esc(name)}</dt><dd>{esc(meaning)}</dd>" for name, meaning in content.STATUSES)
+	return f'<dl class="pool">{rows}</dl>'
+
+
+def modes_html() -> str:
+	rows = "".join(f"<tr><th scope=\"row\">{esc(item)}</th><td>{esc(normal)}</td><td>{esc(deep)}</td></tr>"
+		for item, normal, deep in content.MODES)
+	return f"<tbody>{rows}</tbody>"
+
+
+def autonomy_html() -> str:
+	rows = "".join(f"<dt>{esc(name)}</dt><dd>{esc(body)}</dd>" for name, body in content.AUTONOMY)
+	return f'<dl class="pool">{rows}</dl>'
+
+
+def failure_modes_html() -> str:
+	rows = "".join(f'<tr><th scope="row">{esc(symptom)}</th><td>{esc(means)}</td><td>{esc(action)}</td></tr>'
+		for symptom, means, action in content.FAILURE_MODES)
+	return f"<tbody>{rows}</tbody>"
+
+
+def glossary_html() -> str:
+	rows = "".join(f"<dt>{esc(term)}</dt><dd>{esc(meaning)}</dd>" for term, meaning in content.GLOSSARY)
+	return f'<dl class="pool">{rows}</dl>'
+
+
+def candidate_html() -> str:
+	row = content.WORKED["candidate"]
+	cells = "".join(f"<td>{esc(cell)}</td>" for cell in row)
+	return (f'<div class="tablewrap"><table><thead><tr>'
+		f'<th scope="col">Candidate</th><th scope="col">Pain</th><th scope="col">Lenses</th>'
+		f'<th scope="col">Evidence</th><th scope="col">Kano</th><th scope="col">Verdict</th>'
+		f'<th scope="col">Must-be-true</th><th scope="col">First test</th><th scope="col">Risk</th>'
+		f"</tr></thead><tbody><tr>{cells}</tr></tbody></table></div>")
+
+
 def jump_html() -> str:
 	links = [f'<a href="#group-{esc(gid)}">{esc(title.split(":")[0])}'
 		f' <span class="count">{len(ids)}</span></a>' for gid, title, _, ids in content.GROUPS]
@@ -190,7 +239,20 @@ def render() -> str:
 		.replace("@@LENS_COUNT@@", str(len(GENERATOR_LENSES)))
 		.replace("@@STAGE_COUNT@@", str(len(content.STAGES)))
 		.replace("@@GROUP_COUNT@@", str(len(content.GROUPS)))
-		.replace("@@GATE_COUNT@@", str(len(content.GATES))))
+		.replace("@@GATE_COUNT@@", str(len(content.GATES)))
+		.replace("@@CROSS_LANES@@", cross_lanes_html())
+		.replace("@@AXES@@", axes_html())
+		.replace("@@STATUSES@@", statuses_html())
+		.replace("@@MODES@@", modes_html())
+		.replace("@@AUTONOMY@@", autonomy_html())
+		.replace("@@FAILURE_MODES@@", failure_modes_html())
+		.replace("@@GLOSSARY@@", glossary_html())
+		.replace("@@WORK_QUESTION@@", esc(content.WORKED["question"]))
+		.replace("@@WORK_FIRST@@", esc(content.WORKED["first_wording"]))
+		.replace("@@WORK_CHANGED@@", esc(content.WORKED["changed"]))
+		.replace("@@WORK_FINDING@@", esc(content.WORKED["finding"]))
+		.replace("@@WORK_CANDIDATE@@", candidate_html())
+		.replace("@@WORK_ITEM@@", esc(content.WORKED["item"])))
 
 
 def main(argv: list[str]) -> int:
