@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PFCT: Platform Completeness and Fitness Test</title>
+<meta name="description" content="An autonomous, evidence-gated review that makes a repository measurably better: nine research stages, every innovation lens, and gates that have been seen to fail.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121417'/%3E%3Cpath d='M7 24V8h8a5 5 0 0 1 0 10H7' stroke='%234f8ab8' stroke-width='3' fill='none' stroke-linejoin='round'/%3E%3Cpath d='M20 8v16' stroke='%23d8d2c4' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+	--paper:#f6f3ec; --ink:#16181c; --muted:#5c5f66; --line:#d8d2c4; --line-strong:#b9b1a0;
+	--card:#fffdf7; --accent:#2f5d8a; --accent-soft:#e6edf4; --accent-ink:#fff;
+	--ok:#1c6b58; --warn:#8a5a12;
+	--code-bg:#14161a; --code-ink:#e9e4d8;
+	--shadow:0 1px 0 rgba(22,24,28,.06), 0 12px 32px -18px rgba(22,24,28,.35);
+	--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+	--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+	--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+@media (prefers-color-scheme: dark){
+	:root{
+		--paper:#121417; --ink:#ece7db; --muted:#a7a49c; --line:#2a2e34; --line-strong:#3d434b;
+		--card:#181b20; --accent:#6ea6d4; --accent-soft:#1c2833; --accent-ink:#121417;
+		--ok:#63c2a8; --warn:#e0b269;
+		--code-bg:#0b0d10; --code-ink:#e9e4d8;
+		--shadow:0 1px 0 rgba(0,0,0,.5), 0 18px 40px -24px rgba(0,0,0,.8);
+	}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{animation:none!important;transition:none!important}}
+body{
+	margin:0; background:var(--paper); color:var(--ink);
+	font-family:var(--sans); font-size:17px; line-height:1.62;
+	-webkit-font-smoothing:antialiased;
+}
+a{color:inherit; text-underline-offset:.2em; text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent); outline-offset:3px; border-radius:2px}
+.skip{position:absolute; left:-9999px; top:0; background:var(--accent); color:var(--accent-ink); padding:.6rem 1rem; z-index:20}
+.skip:focus{left:1rem; top:1rem}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.prose{max-width:72ch}
+code{font-family:var(--mono); font-size:.88em; background:var(--accent-soft); padding:.1em .35em; border-radius:3px}
+h1,h2,h3,h4{font-family:var(--serif); font-weight:600; line-height:1.15; letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,3.2vw,2.2rem); margin:0 0 .6rem}
+h3{font-size:1.16rem; margin:1.6rem 0 .4rem}
+h4{font-size:1.02rem; margin:0 0 .35rem}
+p{margin:.55rem 0}
+.lede{font-size:clamp(1.05rem,2.1vw,1.25rem); color:var(--ink); max-width:64ch}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+
+header.site{position:sticky; top:0; z-index:10; background:color-mix(in srgb,var(--paper) 92%,transparent);
+	backdrop-filter:saturate(1.2) blur(8px); border-bottom:1px solid var(--line)}
+.site .wrap{display:flex; align-items:center; gap:1.4rem; min-height:56px; justify-content:space-between}
+.wordmark{display:flex; align-items:baseline; gap:.55rem; text-decoration:none; font-family:var(--serif); font-weight:700}
+.wordmark span{font-size:.95rem; color:var(--muted); font-family:var(--sans); font-weight:500; letter-spacing:.02em}
+nav.top{display:flex; gap:1.05rem; flex-wrap:wrap; font-size:.86rem}
+nav.top a{text-decoration:none; color:var(--muted)}
+nav.top a:hover{color:var(--accent)}
+
+.hero{padding:clamp(3rem,8vw,5.5rem) 0 clamp(2rem,5vw,3.5rem); border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(2.6rem,7vw,4.4rem); margin:0 0 .5rem}
+.hero .sub{font-size:clamp(1rem,1.8vw,1.15rem); color:var(--muted); margin:0 0 1.2rem; max-width:60ch}
+.cta{display:flex; flex-wrap:wrap; gap:.6rem; margin:1.4rem 0 1rem}
+.btn{display:inline-flex; align-items:center; gap:.5rem; padding:.6rem 1rem; border:1px solid var(--line-strong);
+	border-radius:6px; text-decoration:none; font-size:.92rem; background:var(--card); box-shadow:var(--shadow)}
+.btn.primary{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+.btn:hover{transform:translateY(-1px); color:inherit}
+.btn.primary:hover{color:var(--accent-ink)}
+.facts{display:flex; flex-wrap:wrap; gap:.45rem; list-style:none; padding:0; margin:1.1rem 0 0; font-size:.82rem}
+.facts li{border:1px solid var(--line); border-radius:999px; padding:.22rem .7rem; color:var(--muted); background:var(--card)}
+
+section{padding:clamp(2.4rem,5vw,3.6rem) 0; border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.kicker{font-size:.76rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:600; margin:0 0 .35rem}
+
+ol.loop{list-style:none; padding:0; margin:1.4rem 0 0; display:grid; gap:.7rem}
+ol.loop li{display:grid; grid-template-columns:2.2rem 1fr; gap:.9rem; padding:1rem 1.1rem; background:var(--card);
+	border:1px solid var(--line); border-radius:8px; box-shadow:var(--shadow)}
+ol.loop h3{margin:0}
+ol.loop p{margin:.25rem 0 0; font-size:.95rem}
+ol.loop .artifact{color:var(--muted); font-family:var(--mono); font-size:.78rem}
+.step{display:inline-grid; place-items:center; width:2.2rem; height:2.2rem; border-radius:50%;
+	background:var(--accent); color:var(--accent-ink); font-family:var(--mono); font-size:.95rem; font-weight:600}
+
+.tablewrap{overflow-x:auto; margin:1.2rem 0 0; border:1px solid var(--line); border-radius:8px; background:var(--card)}
+table{border-collapse:collapse; width:100%; font-size:.9rem; min-width:720px}
+caption{text-align:left; padding:.9rem 1rem 0; color:var(--muted); font-size:.82rem}
+th,td{text-align:left; vertical-align:top; padding:.7rem .9rem; border-bottom:1px solid var(--line)}
+thead th{font-family:var(--sans); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+tbody tr:last-child th, tbody tr:last-child td{border-bottom:0}
+tbody th{white-space:nowrap; font-family:var(--sans); font-size:.9rem; font-weight:600}
+.num{display:inline-grid; place-items:center; width:1.45rem; height:1.45rem; margin-right:.5rem; border-radius:4px;
+	background:var(--accent-soft); color:var(--accent); font-family:var(--mono); font-size:.78rem}
+
+.callout{border-left:3px solid var(--accent); background:var(--accent-soft); padding:.9rem 1.1rem; border-radius:0 8px 8px 0;
+	margin:1.2rem 0; max-width:72ch}
+.callout p{margin:.3rem 0}
+.callout strong{font-family:var(--serif)}
+
+dl.pool{display:grid; grid-template-columns:max-content 1fr; gap:.35rem 1rem; font-size:.9rem; margin:.8rem 0 0}
+dl.pool dt{font-family:var(--mono); color:var(--accent); font-size:.82rem; padding-top:.15rem}
+dl.pool dd{margin:0; color:var(--ink)}
+
+nav.jump{display:flex; flex-wrap:wrap; gap:.45rem; margin:1.1rem 0 0}
+nav.jump a{font-size:.84rem; text-decoration:none; border:1px solid var(--line); border-radius:999px;
+	padding:.28rem .75rem; background:var(--card); color:var(--muted)}
+nav.jump a:hover{border-color:var(--accent); color:var(--accent)}
+nav.jump .count{font-family:var(--mono); font-size:.76rem; color:var(--accent)}
+
+.group{margin-top:2.2rem}
+.group h3{font-size:1.3rem; margin:0 0 .3rem}
+.group-intro{color:var(--muted); max-width:70ch; margin:0 0 .9rem}
+.lenses{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:.85rem}
+.lens{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:1rem 1.1rem; box-shadow:var(--shadow)}
+.lens-id{margin:0 0 .2rem}
+.lens-id code{background:transparent; padding:0; color:var(--muted); font-size:.76rem}
+.lens p{font-size:.92rem; margin:.45rem 0 0}
+.theory{color:var(--muted); font-style:italic; font-size:.86rem !important}
+.label{display:block; font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent);
+	font-weight:600; margin-bottom:.1rem}
+
+pre{background:var(--code-bg); color:var(--code-ink); padding:1rem 1.1rem; border-radius:8px; overflow-x:auto;
+	font-family:var(--mono); font-size:.85rem; line-height:1.5; margin:1rem 0}
+pre code{background:transparent; padding:0; color:inherit; font-size:inherit}
+.two{display:grid; grid-template-columns:1fr 1fr; gap:1.6rem; align-items:start}
+@media (max-width:760px){.two{grid-template-columns:1fr} nav.top{display:none} .site .wrap{min-height:52px}}
+
+footer.site{padding:2rem 0 3rem; color:var(--muted); font-size:.85rem}
+footer.site .wrap{display:flex; flex-wrap:wrap; gap:.6rem 1.4rem; justify-content:space-between}
+footer.site a{color:var(--muted)}
+@media print{
+	header.site,nav.top,.cta{display:none}
+	body{background:#fff; color:#000; font-size:11pt}
+	.lens,ol.loop li,.tablewrap{box-shadow:none}
+	section{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+	<div class="wrap">
+		<a class="wordmark" href="#top">PFCT <span>Platform Completeness and Fitness Test</span></a>
+		<nav class="top" aria-label="Sections">
+			<a href="#run">Run</a>
+			<a href="#research">Research</a>
+			<a href="#innovation">Innovation</a>
+			<a href="#frameworks">Frameworks</a>
+			<a href="#gates">Gates</a>
+			<a href="#use">Use</a>
+		</nav>
+	</div>
+</header>
+
+<main id="main">
+<div id="top" class="hero">
+	<div class="wrap">
+		<p class="kicker">The kit is the specification</p>
+		<h1>PFCT</h1>
+		<p class="sub">An autonomous, evidence-gated review that makes a repository measurably better. You tell a coding agent to do a PFCT. It researches the domain, invents past the state of the art, plans the change in dependency order, builds it one verified item at a time, and judges the result against the best products it found.</p>
+		<div class="cta">
+			<a class="btn primary" href="https://github.com/nyimbi/pfct">GitHub repository</a>
+			<a class="btn" href="https://github.com/nyimbi/pfct/blob/main/prompt.md">Read the protocol</a>
+			<a class="btn" href="https://github.com/nyimbi/pfct/blob/main/docs/methodology.md">Methodology</a>
+		</div>
+		<ul class="facts">
+			<li>29 innovation lenses</li>
+			<li>9 research stages</li>
+			<li>six-step run loop</li>
+			<li>every gate proven to fail</li>
+		</ul>
+	</div>
+</div>
+
+<section id="run">
+	<div class="wrap">
+		<p class="kicker">The loop</p>
+		<h2>Six steps, each leaving what the next reads</h2>
+		<p class="prose muted">A run works on a <code>pfct/</code> branch and stops for nobody. The work is a loop, not a pipeline: a defect found in judgement returns to the loop as a plan item. The run is done when <code>score</code> exits 0, which means every domain's pool and narratives are on record, the target and plan were judged sound, every job works, every check passes, and a fresh reviewer prefers the product to each benchmark.</p>
+		<ol class="loop">
+<li><span class="step">1</span><div><h3>Understand</h3><p>Research the users and their pain, the domain's requirements, the best products job by job, what this product does today (measured by running it), its architecture, and what should exist that no product offers yet.</p><p class="artifact">research notes, controls, architecture inventory</p></div></li>
+<li><span class="step">2</span><div><h3>Aim</h3><p>Set the target: jobs, features, benchmarks, design direction and architecture. A reviewer who did not do the work judges whether it follows from the evidence.</p><p class="artifact">target.yaml, judged</p></div></li>
+<li><span class="step">3</span><div><h3>Measure</h3><p>Turn the target into checks that execute, and record the baseline with score before changing any product code.</p><p class="artifact">probes and a recorded baseline</p></div></li>
+<li><span class="step">4</span><div><h3>Plan</h3><p>Plan the whole change in dependency order, with milestones that each leave the product working. A fresh reviewer judges the plan.</p><p class="artifact">plan.yaml, judged</p></div></li>
+<li><span class="step">5</span><div><h3>Build</h3><p>One plan item at a time: tests first, verify, one commit per change.</p><p class="artifact">product and evidence</p></div></li>
+<li><span class="step">6</span><div><h3>Judge</h3><p>A fresh reviewer does each job in the running product and compares it blind, in both orders, with the benchmarks. Defects and missing jobs go back into the loop.</p><p class="artifact">reviews, score exit 0</p></div></li>
+		</ol>
+	</div>
+</section>
+
+<section id="research">
+	<div class="wrap">
+		<p class="kicker">Part I</p>
+		<h2>Deep research: nine stages</h2>
+		<p class="prose muted">Research is what stops an agent from inventing for a market it imagined. Each stage produces something the next consumes, and skipping one shows in the report. The protocol is written out in <a href="https://github.com/nyimbi/pfct/blob/main/docs/methodology.md">docs/methodology.md</a>, with the diagrams and worked examples.</p>
+		<div class="tablewrap">
+			<table>
+				<caption>The nine stages, the artifact each hands on, and the failure it prevents.</caption>
+				<thead><tr><th scope="col">Stage</th><th scope="col">What it asks</th><th scope="col">Output</th><th scope="col">Failure prevented</th></tr></thead>
+				<tbody>
+<tr><th scope="row"><span class="num">1</span>Interpret</th><td>Read a survey, standard or regulator first; record the question, its assumptions, two or three framings and the chosen one.</td><td>orientation reading, the frame and the rejected ones</td><td>researching the wrong question</td></tr>
+<tr><th scope="row"><span class="num">2</span>Decompose</th><td>Turn the question into a DAG of sub-questions, one per unknown.</td><td>the sub-question DAG</td><td>one query standing in for a market</td></tr>
+<tr><th scope="row"><span class="num">3</span>Plan</th><td>Write the source class and queries per sub-question, the inclusion and exclusion criteria and a coverage list before searching. Search for implementations of every method under study.</td><td>the search plan</td><td>criteria invented after the results</td></tr>
+<tr><th scope="row"><span class="num">4</span>Execute</th><td>Run the searches, archive every source as raw bytes, a markdown copy, an extract with located passages and a sha256, and score it.</td><td>findings with provenance</td><td>links without excerpts, excerpts without provenance</td></tr>
+<tr><th scope="row"><span class="num">5</span>Ground</th><td>Establish the standards and regulation that set the domain's table stakes.</td><td>the standard against which claims are measured</td><td>capability claims with no external reference</td></tr>
+<tr><th scope="row"><span class="num">6</span>Quantify</th><td>Put a number with a unit and a date on every quantity, or write unknown and why.</td><td>quantified findings</td><td>adjectives where numbers belong</td></tr>
+<tr><th scope="row"><span class="num">7</span>Synthesize</th><td>Look for patterns, contradictions, gaps, variation and independent verification.</td><td>analysis rather than a list</td><td>a list of sources pretending to be analysis</td></tr>
+<tr><th scope="row"><span class="num">8</span>Report</th><td>Write the audit note, the synthesis and the domain report so a reader can reproduce the conclusion.</td><td>the three documents</td><td>a conclusion nobody can reproduce</td></tr>
+<tr><th scope="row"><span class="num">9</span>Interrogate</th><td>Score six axes, name the weakest claim and what would change it, repair, and record a reader's verdict.</td><td>scores and repairs</td><td>self-graded research</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<div class="two">
+			<div>
+				<h3>Orientation before framing</h3>
+				<p>A frame written before reading the field asks the outsider's question. The protocol reads a survey, a standard or a regulator's overview first, records what changed between the first wording and the chosen one, and keeps the rejected framings so a reader can see the road not taken.</p>
+				<h3>Plan before search</h3>
+				<p>The source classes, queries, inclusion and exclusion criteria and a coverage list are written before searching. Recall measured against a list is honest; recall felt in the moment is not. Stage 3 also searches GitHub, GitLab, Codeberg, Hugging Face and package registries for implementations of every method under study, and reads licences, issues and dependants; issues are where failed replications appear.</p>
+			</div>
+			<div>
+				<h3>Archive what you read</h3>
+				<p>A claim rests on bytes kept locally: the raw file, a converted Markdown copy, an extract with at least two located passages, and a sha256. An abstract is not a paper. Licensed standards are recorded with an exception and a marked substitute summary.</p>
+				<h3>Keep it current</h3>
+				<p>Every source carries the date it was fetched. Vendor and press claims are re-verified after 180 days, and a re-check that fails is a repair, not a footnote. The synthesis names its weakest claim and what would change it, and a reader's verdict follows the scores rather than replacing them.</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section id="innovation">
+	<div class="wrap">
+		<p class="kicker">Part II</p>
+		<h2>Innovation: every lens generates</h2>
+		<p class="prose">The lenses are not a menu to choose a favourite from. Each is run against the same research, and each is expected to produce candidates. A lens that produces nothing writes down what it searched. The pool is the unit of evidence: it holds the kept and the rejected candidates alike, so a reader can see what was considered and why it lost.</p>
+		<div class="callout">
+			<p><strong>Floors, not caps.</strong> A normal run produces at least 15 candidates per domain and keeps 5; a deep run produces at least 40 and keeps 20. There is no ceiling: every candidate that passes the evidence check is kept and planned.</p>
+			<p>Normal runs apply six lenses per domain (jobs to be done, lead users, TRIZ contradictions, autopilot, inversion, Kano). Deep runs apply all 29.</p>
+		</div>
+		<h3>From candidate to evidence</h3>
+		<p class="prose">A candidate needs evidence before it is kept: a source or finding id from the research, or an observed workaround. A candidate that fails the check is recorded as rejected with the reason, and the lens keeps generating until the floor is met. Kano classifies every kept candidate as must-be, performance or delighter, which is how a missing must-be disqualifies a release and a delighter differentiates one.</p>
+		<h3>The pool record</h3>
+		<p class="prose">Each domain keeps its whole pool in <code>docs/pfct/innovation/&lt;domain&gt;/pool.md</code>, one table, kept and rejected candidates together:</p>
+		<dl class="pool">
+			<dt>Candidate</dt><dd>What it is, in a phrase.</dd>
+			<dt>Pain</dt><dd>The pain or job id the users research named.</dd>
+			<dt>Lenses</dt><dd>Every lens that produced it.</dd>
+			<dt>Evidence</dt><dd>A source id, finding id, or the workaround observed.</dd>
+			<dt>Kano</dt><dd>must-be, performance or delighter.</dd>
+			<dt>Verdict</dt><dd>kept, rejected because ..., or an assumption and how it will be tested.</dd>
+			<dt>Must-be-true</dt><dd>The condition under which it works.</dd>
+			<dt>First test</dt><dd>The cheapest test that would show it working.</dd>
+			<dt>Risk</dt><dd>What could make it fail or hurt.</dd>
+		</dl>
+		<p class="prose muted">The three deepened columns are the standard for every kept candidate: a candidate is not documented until a reader can see what must be true, how it would first be tested, and what could go wrong. Kept candidates then become plan items, each with its first test, and <code>score</code> requires the pool and the narratives to exist.</p>
+	</div>
+</section>
+
+<section id="frameworks">
+	<div class="wrap">
+		<p class="kicker">Part II, catalogued</p>
+		<h2>The 29 frameworks, in the kit's own grouping</h2>
+		<p class="prose muted">Each card names the lens, its source, what it asks during a run, and what it generates. They are grouped as Part II of the methodology groups them: demand, inventing, systems, transactions, behaviour, and design reasoning. The list is read from <code>pfct_gates/lanes.py</code>, the same registry the gate uses, so the page cannot quietly omit a lens.</p>
+		<nav class="jump" aria-label="Lens groups">
+<a href="#group-demand">Demand <span class="count">11</span></a>
+<a href="#group-inventing">Inventing <span class="count">9</span></a>
+<a href="#group-systems">Systems <span class="count">6</span></a>
+<a href="#group-transactions">Transactions <span class="count">1</span></a>
+<a href="#group-behaviour">Behaviour and adoption <span class="count">1</span></a>
+<a href="#group-reasoning">Design reasoning <span class="count">1</span></a>
+		</nav>
+<section class="group" id="group-demand"><h3>Demand: what people are trying to get done</h3><p class="group-intro">Lenses that start from jobs, users and the market's offer. Most of them produce a target rather than a mechanism.</p><div class="lenses"><article class="lens" id="lens-jtbd"><p class="lens-id"><code>jtbd</code></p><h4>Outcome-driven jobs to be done</h4><p class="theory">Clayton Christensen's jobs framing and Tony Ulwick's outcome-driven method.</p><p><span class="label">In a run</span>From the job maps, which outcomes matter most and are served worst? People hire products to make progress, so the job, not the feature, is the unit of analysis.</p><p><span class="label">Generates</span>The highest-value targets for every other lens, carrying the pain and job ids the pool cites.</p></article>
+<article class="lens" id="lens-kano"><p class="lens-id"><code>kano</code></p><h4>Kano</h4><p class="theory">Noriaki Kano (1984): satisfaction is not linear in functionality.</p><p><span class="label">In a run</span>List the must-bes of the domain and of adjacent products, and their delighters. Classify each candidate by how users react: must-be, performance or delighter.</p><p><span class="label">Generates</span>A candidate for every must-be this product lacks and every delighter an adjacent product already offers, since delighters decay into must-bes. Also the Kano class every kept candidate carries, and the missing must-bes that disqualify a release.</p></article>
+<article class="lens" id="lens-lead-users"><p class="lens-id"><code>lead-users</code></p><h4>Lead users and workarounds</h4><p class="theory">Eric von Hippel: users at the leading edge innovate for themselves.</p><p><span class="label">In a run</span>Who has already built their own fix: a spreadsheet kept beside the product, scripts and cron jobs, an extension, a Zapier or n8n chain, a plugin, a fork, a forum recipe? Record the workaround, where it was found and how many users show it.</p><p><span class="label">Generates</span>Candidates that arrive with evidence, because a workaround shows both the need and a design that works. Public forums over-represent vocal users, so the count is evidence, not proof.</p></article>
+<article class="lens" id="lens-non-consumption"><p class="lens-id"><code>non-consumption</code></p><h4>Non-consumption</h4><p class="theory">Clayton Christensen: new markets come from people blocked, not from customers of incumbents.</p><p><span class="label">In a run</span>Who needs the job done and uses no product at all? Name the barrier (time, access, skill, money) and who it blocks.</p><p><span class="label">Generates</span>Candidates that remove the barrier: no setup, no expert, a price per outcome, an offline mode, an agent that does the job. Incumbents ignore these users, which is why the competition is thin at first.</p></article>
+<article class="lens" id="lens-errc"><p class="lens-id"><code>errc</code></p><h4>Blue Ocean: eliminate, reduce, raise, create</h4><p class="theory">Kim and Mauborgne (2005): value innovation comes from changing the factors of competition.</p><p><span class="label">In a run</span>Draw the strategy canvas of the factors the domain's products compete on and how each benchmark scores. Decide what to eliminate, reduce, raise and create.</p><p><span class="label">Generates</span>Created factors that open a dimension competitors cannot match by improving an existing score, and a decision about where to compete.</p></article>
+<article class="lens" id="lens-six-paths"><p class="lens-id"><code>six-paths</code></p><h4>Blue Ocean: six paths</h4><p class="theory">The generative half of the same framework.</p><p><span class="label">In a run</span>Look across six boundaries and name a factor for each: alternative industries, strategic groups, the chain of buyers, complementary offerings, functional versus emotional appeal, and time.</p><p><span class="label">Generates</span>Factors to feed into eliminate, reduce, raise and create. It widens the search and proves nothing about demand on its own.</p></article>
+<article class="lens" id="lens-wardley"><p class="lens-id"><code>wardley</code></p><h4>Wardley mapping</h4><p class="theory">Simon Wardley: components evolve from genesis to commodity, and strategy follows.</p><p><span class="label">In a run</span>Start from a user need, map the chain of components that serve it, and place each on its evolution from genesis through custom-built and product to commodity.</p><p><span class="label">Generates</span>Two kinds of candidate: a product built on what has just become a commodity, and an investment where a component still in genesis could become the moat.</p></article>
+<article class="lens" id="lens-business-model"><p class="lens-id"><code>business-model</code></p><h4>Business model patterns</h4><p class="theory">The St. Gallen catalogue (Gassmann, Frankenberger and Csik) of recurring value patterns.</p><p><span class="label">In a run</span>Which pattern fits a job and its evidence better than the benchmarks' models: subscription, freemium, pay per use, razor and blade, performance contracting, crowdsourcing, data as a by-product, aikido?</p><p><span class="label">Generates</span>A change in how value is created and captured rather than in the product. A pattern counts only where a job and a buyer support it.</p></article>
+<article class="lens" id="lens-10x"><p class="lens-id"><code>10x</code></p><h4>The 10x forcing question</h4><p class="theory">Astro Teller's account of Google X: a tenfold target cannot be met by refinement.</p><p><span class="label">In a run</span>What would the product have to be if the job had to run ten times faster, ten times cheaper, or with no training? Write what would have to be true for each answer.</p><p><span class="label">Generates</span>Conditions that become candidates, and a push toward the ideal final result from the cost and speed side. The question opens the search; it does not justify a candidate.</p></article>
+<article class="lens" id="lens-working-backwards"><p class="lens-id"><code>working-backwards</code></p><h4>Working backwards</h4><p class="theory">Amazon's practice (Werner Vogels): the press release and the hardest FAQ before the build.</p><p><span class="label">In a run</span>Write the launch press release for the domain as it should be in a year, then the ten hardest questions a user or buyer would ask, with honest answers.</p><p><span class="label">Generates</span>The capability that would answer each question without a good answer, and rework guidance for a release no user would care about.</p></article>
+<article class="lens" id="lens-autopilot"><p class="lens-id"><code>autopilot</code></p><h4>Autopilot: sell the work, not the tool</h4><p class="theory">The services thesis: software increasingly delivers the outcome rather than helping a person.</p><p><span class="label">In a run</span>For every step of every job, decide whether it is intelligence (complex rules applied correctly) or judgement (taste, exceptions, what good looks like), and who does it today: the user, an in-house team or an outsourced firm.</p><p><span class="label">Generates</span>Autopilot candidates where the intelligence steps become the product's work, while judgement stays with a person and every decision and override is recorded. Starting where the work is already outsourced makes the benchmark the labour cost, not a licence.</p></article></div></section>
+<section class="group" id="group-inventing"><h3>Inventing: resolving the problem as stated</h3><p class="group-intro">Lenses that generate capability by refusing a trade-off, inverting the problem or working inside the parts the product already has.</p><div class="lenses"><article class="lens" id="lens-triz-contradiction"><p class="lens-id"><code>triz-contradiction</code></p><h4>TRIZ: contradictions</h4><p class="theory">Genrich Altshuller, from 1946: most inventive problems are contradictions, resolved by separation and the 40 inventive principles.</p><p><span class="label">In a run</span>State the domain's biggest pains as technical or physical contradictions and refuse the trade-off: separate the requirements in time, in space, on condition, or between the whole and its parts, then apply the principles the contradiction matrix selects.</p><p><span class="label">Generates</span>A capability that resolves a trade-off competitors have settled for, which is often where the breakthrough in a domain sits.</p></article>
+<article class="lens" id="lens-triz-ifr"><p class="lens-id"><code>triz-ifr</code></p><h4>TRIZ: Ideal Final Result</h4><p class="theory">State the outcome done with no added system, cost, effort or harm.</p><p><span class="label">In a run</span>Describe the ideal: defective parts identify themselves, the audit trail writes itself, the schedule rebuilds itself. Then ask what gets closest using resources already present.</p><p><span class="label">Generates</span>A direction past today's best product, which is how a capability goes beyond the state of the art rather than matching it.</p></article>
+<article class="lens" id="lens-triz-trends"><p class="lens-id"><code>triz-trends</code></p><h4>TRIZ: trends of evolution</h4><p class="theory">Altshuller's lines of engineering system evolution.</p><p><span class="label">In a run</span>Place each function on the trends: rigid, jointed, flexible, field-driven; manual, assisted, automated, self-directed; one, few, many, then folded back into one; macro to micro; open to closed loop; trimming.</p><p><span class="label">Generates</span>A candidate at the next stage of each trend. A function the whole market is behind on is a candidate nobody else is building.</p></article>
+<article class="lens" id="lens-triz-resources"><p class="lens-id"><code>triz-resources</code></p><h4>TRIZ: resources</h4><p class="theory">Systems contain unused substances, fields, time, space and information.</p><p><span class="label">In a run</span>List what is already there and unused: data the product collects and ignores, idle time on machines and people, existing sensors, the by-products of what users do, the history of every past decision.</p><p><span class="label">Generates</span>Capabilities that are cheap and hard to copy, because only this product holds these resources.</p></article>
+<article class="lens" id="lens-triz-sufield"><p class="lens-id"><code>triz-sufield</code></p><h4>TRIZ: substance-field analysis</h4><p class="theory">Altshuller's Su-Field model and the 76 standard solutions.</p><p><span class="label">In a run</span>Model the problem as two substances and a field, classify the model as incomplete, not working or harmful, and choose the standard-solution class that matches it rather than the whole list. Trimming sits beside it: remove a component and redistribute its function.</p><p><span class="label">Generates</span>Structural fixes that develop the model, move a function to the micro level, measure it, or make the system do more with less.</p></article>
+<article class="lens" id="lens-sit"><p class="lens-id"><code>sit</code></p><h4>Systematic Inventive Thinking</h4><p class="theory">A TRIZ-derived method (Ginat and Horowitz) that works inside a closed world.</p><p><span class="label">In a run</span>Work with the parts the product already has, through five templates: subtraction, division, multiplication, task unification and attribute dependency.</p><p><span class="label">Generates</span>Candidates that reuse existing components: no setup step, an inspection camera that also measures throughput, inspection depth that follows the recent defect rate.</p></article>
+<article class="lens" id="lens-analogy"><p class="lens-id"><code>analogy</code></p><h4>Analogy across fields</h4><p class="theory">Analogical transfer: a solution maps onto another domain once the problem is stated abstractly.</p><p><span class="label">In a run</span>State the problem without its domain (many signals, few of which matter, and missing one is costly), then find the field that solved it best: aviation alarm hierarchies, clinical triage, financial audit trails, logistics traceability, air traffic flow control.</p><p><span class="label">Generates</span>A borrowed solution with the evidence it worked elsewhere, mapped onto this product's design.</p></article>
+<article class="lens" id="lens-technology-push"><p class="lens-id"><code>technology-push</code></p><h4>Technology push</h4><p class="theory">The linear model of innovation, used critically: capability creates possibility, only a pain makes a product.</p><p><span class="label">In a run</span>Cross the frontier capabilities of the moment (multimodal models, agents that act, on-device inference, causal inference, simulation, privacy-preserving computation) with every step of every job map.</p><p><span class="label">Generates</span>Candidates that could not have existed until recently, where the new capability removes a real pain. A crossing with no pain behind it is a demo, not a candidate.</p></article>
+<article class="lens" id="lens-inversion"><p class="lens-id"><code>inversion</code></p><h4>Inversion and pre-mortem</h4><p class="theory">Jacobi's invert, always invert, and Gary Klein's pre-mortem.</p><p><span class="label">In a run</span>Ask how the domain fails its users worst and what would guarantee that failure, then invert each answer. Imagine the product failed in a year and write why.</p><p><span class="label">Generates</span>Capabilities that prevent the worst failures, plus the risks and must-bes the optimistic lenses miss.</p></article></div></section>
+<section class="group" id="group-systems"><h3>Systems: completeness of the product itself</h3><p class="group-intro">What no user asks for by name, and a product is still judged on: quality, security, flow, viability, architecture.</p><div class="lenses"><article class="lens" id="lens-quality-attributes"><p class="lens-id"><code>quality-attributes</code></p><h4>Quality attributes (ISO/IEC 25010)</h4><p class="theory">The SQuaRE product quality model and its sub-characteristics.</p><p><span class="label">In a run</span>For each characteristic (functional suitability, performance, compatibility, usability, reliability, security, maintainability, portability) and sub-characteristic (recoverability, operability, learnability, testability and the rest), ask what the product does today and what a user would notice if it failed.</p><p><span class="label">Generates</span>Capabilities no user asks for by name: an import that cannot be retried, an export in a format nobody can read, a degraded network the product assumes away. Evidence is the product's own behaviour and support threads.</p></article>
+<article class="lens" id="lens-threat-model"><p class="lens-id"><code>threat-model</code></p><h4>Threat model (STRIDE and OWASP ASVS)</h4><p class="theory">STRIDE's six threat classes and the ASVS catalogue of verifiable security requirements.</p><p><span class="label">In a run</span>Enumerate spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege against the product. Each threat with no control, and each ASVS requirement the product fails, is a candidate. Evidence is the surface: an endpoint, a role, a record, a log.</p><p><span class="label">Generates</span>Security and privacy capability that no job map names. Rank by exposure of real data, not by the number of threats.</p></article>
+<article class="lens" id="lens-constraints-waste"><p class="lens-id"><code>constraints-waste</code></p><h4>Constraints and waste</h4><p class="theory">Goldratt's theory of constraints and the Toyota Production System's account of waste (Ohno).</p><p><span class="label">In a run</span>Find the bottleneck in the user's own workflow, the step where work waits, since throughput is set there. Then walk the eight wastes over the same flow: transport, inventory, motion, waiting, overproduction, overprocessing, defects, unused talent.</p><p><span class="label">Generates</span>Capabilities that raise the bottleneck, which beat any improvement elsewhere, and steps to remove. A one-off task has no bottleneck, and the lens yields nothing.</p></article>
+<article class="lens" id="lens-vsm"><p class="lens-id"><code>vsm</code></p><h4>Viable System Model</h4><p class="theory">Stafford Beer's model of organisational viability, with the algedonic alert.</p><p><span class="label">In a run</span>Diagnose the product, or the organisation around it, against five subsystems: operations, coordination, control, intelligence and policy, including the alarm that carries a local failure straight to policy.</p><p><span class="label">Generates</span>Each missing or starved subsystem as a candidate: an operations view nobody has, coordination in one person's head, no intelligence on competitor changes. Viability is not desirability, so the candidate still needs demand evidence.</p></article>
+<article class="lens" id="lens-morphological"><p class="lens-id"><code>morphological</code></p><h4>Morphological analysis</h4><p class="theory">Fritz Zwicky's method with Ritchey's cross-consistency assessment.</p><p><span class="label">In a run</span>Break the solution into parameters (what triggers it, what input it takes, who acts, what it outputs, where it runs, how it is paid for), list each parameter's values, and prune pairs that cannot coexist.</p><p><span class="label">Generates</span>Combinations no product uses, from a field of thousands. The enumeration is cheap for an agent, so it is done in full; pruning removes impossible combinations, not bad ones.</p></article>
+<article class="lens" id="lens-axiomatic-dsm"><p class="lens-id"><code>axiomatic-dsm</code></p><h4>Axiomatic design and the design structure matrix</h4><p class="theory">Nam Suh's independence and information axioms, and Steward's DSM.</p><p><span class="label">In a run</span>List functional requirements and the design parameters that satisfy them. Where parameters couple, decouple them or accept a designed sequence. Draw the dependency matrix: clusters are candidate modules, cycles are work that cannot run in parallel.</p><p><span class="label">Generates</span>Architecture candidates for the architecture lane: a boundary to move, an interface to narrow, a service to split. The evidence is the cost of change already being paid.</p></article></div></section>
+<section class="group" id="group-transactions"><h3>Transactions: designing the rules</h3><p class="group-intro">The rules of the interaction, not the interface: who pays whom, when, for what, and why telling the truth pays.</p><div class="lenses"><article class="lens" id="lens-mechanism-design"><p class="lens-id"><code>mechanism-design</code></p><h4>Mechanism design</h4><p class="theory">Hurwicz, Maskin and Myerson, and Roth's market design practice.</p><p><span class="label">In a run</span>Design the rules of the transaction: who pays whom, when and for what, and what each party gains by telling the truth. Find where interests conflict (seller volume against buyer fit, reviewer speed against reader accuracy) and ask which rule makes the useful behaviour the profitable one.</p><p><span class="label">Generates</span>Rules such as auctions, matching markets, reputation bonds, payment on outcome or a published commitment, evidenced by an observed misalignment and tested on real behaviour.</p></article></div></section>
+<section class="group" id="group-behaviour"><h3>Behaviour and adoption</h3><p class="group-intro">Whether a capability is taken up, which no amount of building settles.</p><div class="lenses"><article class="lens" id="lens-adoption"><p class="lens-id"><code>adoption</code></p><h4>Adoption (Rogers and the behaviour model)</h4><p class="theory">Everett Rogers' five attributes and B.J. Fogg's behaviour model.</p><p><span class="label">In a run</span>Rogers: for relative advantage, compatibility, complexity, trialability and observability, what must the product show for a user to perceive it? Fogg: for motivation, ability and prompt, which feature moves each? Evidence is a drop-off step in an observed funnel.</p><p><span class="label">Generates</span>Activation and retention capability that Kano can classify but cannot invent. Neither model predicts that a feature will work.</p></article></div></section>
+<section class="group" id="group-reasoning"><h3>Design reasoning: what must become known</h3><p class="group-intro">Lenses that turn a candidate into a question, so the unknowns become work.</p><div class="lenses"><article class="lens" id="lens-ck-theory"><p class="lens-id"><code>ck-theory</code></p><h4>C-K theory</h4><p class="theory">Hatchuel and Weil (2003): design is the joint expansion of concepts and knowledge.</p><p><span class="label">In a run</span>Separate concept (a proposition with no logical status yet) from knowledge (what is established). Take a kept candidate, add a property that is currently impossible, and ask what must become known for it to be decided.</p><p><span class="label">Generates</span>Each unknown is a capability candidate and each known is a constraint. The unknowns are the must-be-true column, made explicit.</p></article></div></section>
+	</div>
+</section>
+
+<section id="gates">
+	<div class="wrap">
+		<p class="kicker">Part III</p>
+		<h2>Facts are executed; quality is judged</h2>
+		<p class="prose">A gate proves a fact: a file exists, a heading matches, a count adds up, an example runs, a command prints what the document says it prints. It cannot say whether a finding is true or a design is good. That verdict comes from a reviewer with a fresh context, who gives reasons, and whose review ends in a change rather than a note.</p>
+		<h3>The kit's own gates</h3>
+		<p class="prose">The kit holds itself to the standard it sets. <code>ci.toml</code> names every gate: the regression suite, the research archive, secret scanning, strict Python types, lint and the site build. Each gate carries a <code>falsify</code> mutation, and <code>require_falsification</code> means a run refuses until every gate has been seen to fail on that mutation. A gate that has only ever passed is a rumour with a colour.</p>
+		<h3>What the gates check, and what they cannot</h3>
+		<p class="prose">Mechanically, the run checks that artifacts have their shape, that evidence ids resolve, that counts agree, that findings are filed, that reviews cover what they found, and that the product actually runs. It cannot check that the research asked the right question, that a plan item is implementable, or that a job delighted the reviewer. Those are recorded as judgement, with the evidence the reviewer re-derived, and they are the part a second opinion is worth most on.</p>
+	</div>
+</section>
+
+<section id="use">
+	<div class="wrap">
+		<p class="kicker">Use</p>
+		<h2>Run one</h2>
+		<div class="two">
+			<div>
+				<p>PFCT ships as a kit of constitutive documents, a Python gate package and Agent Skills. Clone it, run the installer, then ask an agent to do a PFCT on the repository you want reviewed.</p>
+				<pre><code>git clone https://github.com/nyimbi/pfct pfct
+cd pfct
+./scripts/install.sh</code></pre>
+				<p class="muted small">The installer links the skills (<code>pfct</code> and <code>pfct-deep-research</code>), installs the vendored <code>llocal-ci</code> and puts <code>pfct-check</code> on PATH. Requirements: Python 3.10 or newer with PyYAML, git, and a coding-agent harness.</p>
+			</div>
+			<div>
+				<p>Then, in any harness that can read files and run shell:</p>
+				<pre><code>Do a PFCT on this repository.</code></pre>
+				<p>Say "do a deep PFCT" for a deep run: all 29 lenses per domain, more sources, and a longer research protocol. The <a href="https://github.com/nyimbi/pfct/blob/main/prompt.md">protocol</a>, the <a href="https://github.com/nyimbi/pfct/blob/main/docs/methodology.md">methodology</a>, and the <a href="https://github.com/nyimbi/pfct/blob/main/skills/pfct/SKILL.md">skill</a> are in the repository.</p>
+			</div>
+		</div>
+	</div>
+</section>
+</main>
+
+<footer class="site">
+	<div class="wrap">
+		<span>PFCT kit 0.2.0. This page is generated by <code>site/build.py</code> from the lens registry and <code>site/content.py</code>.</span>
+		<span><a href="https://github.com/nyimbi/pfct">github.com/nyimbi/pfct</a></span>
+	</div>
+</footer>
+</body>
+</html>

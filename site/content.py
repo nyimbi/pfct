@@ -1,0 +1,339 @@
+"""The page's prose and structure.
+
+The lens ids must match `pfct_gates.lanes.GENERATOR_LENSES` exactly;
+`site/build.py` refuses to render when a lens has no card or no group.
+Theory lines are attributions, condensed from docs/methodology.md.
+"""
+
+from __future__ import annotations
+
+SITE = {
+	"title": "PFCT: Platform Completeness and Fitness Test",
+	"description": "An autonomous, evidence-gated review that makes a repository measurably better: "
+		"nine research stages, every innovation lens, and gates that have been seen to fail.",
+}
+
+# The run loop, from prompt.md and the README.
+LOOP: list[tuple[str, str, str]] = [
+	("Understand", "Research the users and their pain, the domain's requirements, the best products job by job, "
+		"what this product does today (measured by running it), its architecture, and what should exist that no "
+		"product offers yet.", "research notes, controls, architecture inventory"),
+	("Aim", "Set the target: jobs, features, benchmarks, design direction and architecture. A reviewer who did "
+		"not do the work judges whether it follows from the evidence.", "target.yaml, judged"),
+	("Measure", "Turn the target into checks that execute, and record the baseline with score before changing "
+		"any product code.", "probes and a recorded baseline"),
+	("Plan", "Plan the whole change in dependency order, with milestones that each leave the product working. "
+		"A fresh reviewer judges the plan.", "plan.yaml, judged"),
+	("Build", "One plan item at a time: tests first, verify, one commit per change.", "product and evidence"),
+	("Judge", "A fresh reviewer does each job in the running product and compares it blind, in both orders, "
+		"with the benchmarks. Defects and missing jobs go back into the loop.", "reviews, score exit 0"),
+]
+
+# The nine research stages, from docs/methodology.md section 4.
+STAGES: list[tuple[int, str, str, str, str]] = [
+	(1, "Interpret", "Read a survey, standard or regulator first; record the question, its assumptions, two or "
+		"three framings and the chosen one.", "orientation reading, the frame and the rejected ones",
+		"researching the wrong question"),
+	(2, "Decompose", "Turn the question into a DAG of sub-questions, one per unknown.", "the sub-question DAG",
+		"one query standing in for a market"),
+	(3, "Plan", "Write the source class and queries per sub-question, the inclusion and exclusion criteria and a "
+		"coverage list before searching. Search for implementations of every method under study.", "the search plan",
+		"criteria invented after the results"),
+	(4, "Execute", "Run the searches, archive every source as raw bytes, a markdown copy, an extract with located "
+		"passages and a sha256, and score it.", "findings with provenance",
+		"links without excerpts, excerpts without provenance"),
+	(5, "Ground", "Establish the standards and regulation that set the domain's table stakes.",
+		"the standard against which claims are measured", "capability claims with no external reference"),
+	(6, "Quantify", "Put a number with a unit and a date on every quantity, or write unknown and why.",
+		"quantified findings", "adjectives where numbers belong"),
+	(7, "Synthesize", "Look for patterns, contradictions, gaps, variation and independent verification.",
+		"analysis rather than a list", "a list of sources pretending to be analysis"),
+	(8, "Report", "Write the audit note, the synthesis and the domain report so a reader can reproduce the "
+		"conclusion.", "the three documents", "a conclusion nobody can reproduce"),
+	(9, "Interrogate", "Score six axes, name the weakest claim and what would change it, repair, and record a "
+		"reader's verdict.", "scores and repairs", "self-graded research"),
+]
+
+# Six groups, matching Part II of docs/methodology.md. Each lens id appears once.
+GROUPS: list[tuple[str, str, str, list[str]]] = [
+	("demand", "Demand: what people are trying to get done",
+		"Lenses that start from jobs, users and the market's offer. Most of them produce a target rather than a "
+		"mechanism.", ["jtbd", "kano", "lead-users", "non-consumption", "errc", "six-paths", "wardley",
+		"business-model", "10x", "working-backwards", "autopilot"]),
+	("inventing", "Inventing: resolving the problem as stated",
+		"Lenses that generate capability by refusing a trade-off, inverting the problem or working inside the "
+		"parts the product already has.", ["triz-contradiction", "triz-ifr", "triz-trends", "triz-resources",
+		"triz-sufield", "sit", "analogy", "technology-push", "inversion"]),
+	("systems", "Systems: completeness of the product itself",
+		"What no user asks for by name, and a product is still judged on: quality, security, flow, viability, "
+		"architecture.", ["quality-attributes", "threat-model", "constraints-waste", "vsm", "morphological",
+		"axiomatic-dsm"]),
+	("transactions", "Transactions: designing the rules",
+		"The rules of the interaction, not the interface: who pays whom, when, for what, and why telling the "
+		"truth pays.", ["mechanism-design"]),
+	("behaviour", "Behaviour and adoption",
+		"Whether a capability is taken up, which no amount of building settles.",
+		["adoption"]),
+	("reasoning", "Design reasoning: what must become known",
+		"Lenses that turn a candidate into a question, so the unknowns become work.",
+		["ck-theory"]),
+]
+
+LENSES: dict[str, dict[str, str]] = {
+	"jtbd": {
+		"name": "Outcome-driven jobs to be done",
+		"theory": "Clayton Christensen's jobs framing and Tony Ulwick's outcome-driven method.",
+		"asks": "From the job maps, which outcomes matter most and are served worst? People hire products to "
+			"make progress, so the job, not the feature, is the unit of analysis.",
+		"yields": "The highest-value targets for every other lens, carrying the pain and job ids the pool cites.",
+	},
+	"kano": {
+		"name": "Kano",
+		"theory": "Noriaki Kano (1984): satisfaction is not linear in functionality.",
+		"asks": "List the must-bes of the domain and of adjacent products, and their delighters. Classify each "
+			"candidate by how users react: must-be, performance or delighter.",
+		"yields": "A candidate for every must-be this product lacks and every delighter an adjacent product "
+			"already offers, since delighters decay into must-bes. Also the Kano class every kept candidate "
+			"carries, and the missing must-bes that disqualify a release.",
+	},
+	"lead-users": {
+		"name": "Lead users and workarounds",
+		"theory": "Eric von Hippel: users at the leading edge innovate for themselves.",
+		"asks": "Who has already built their own fix: a spreadsheet kept beside the product, scripts and cron "
+			"jobs, an extension, a Zapier or n8n chain, a plugin, a fork, a forum recipe? Record the "
+			"workaround, where it was found and how many users show it.",
+		"yields": "Candidates that arrive with evidence, because a workaround shows both the need and a design "
+			"that works. Public forums over-represent vocal users, so the count is evidence, not proof.",
+	},
+	"non-consumption": {
+		"name": "Non-consumption",
+		"theory": "Clayton Christensen: new markets come from people blocked, not from customers of incumbents.",
+		"asks": "Who needs the job done and uses no product at all? Name the barrier (time, access, skill, "
+			"money) and who it blocks.",
+		"yields": "Candidates that remove the barrier: no setup, no expert, a price per outcome, an offline "
+			"mode, an agent that does the job. Incumbents ignore these users, which is why the competition is "
+			"thin at first.",
+	},
+	"errc": {
+		"name": "Blue Ocean: eliminate, reduce, raise, create",
+		"theory": "Kim and Mauborgne (2005): value innovation comes from changing the factors of competition.",
+		"asks": "Draw the strategy canvas of the factors the domain's products compete on and how each "
+			"benchmark scores. Decide what to eliminate, reduce, raise and create.",
+		"yields": "Created factors that open a dimension competitors cannot match by improving an existing "
+			"score, and a decision about where to compete.",
+	},
+	"six-paths": {
+		"name": "Blue Ocean: six paths",
+		"theory": "The generative half of the same framework.",
+		"asks": "Look across six boundaries and name a factor for each: alternative industries, strategic "
+			"groups, the chain of buyers, complementary offerings, functional versus emotional appeal, and time.",
+		"yields": "Factors to feed into eliminate, reduce, raise and create. It widens the search and proves "
+			"nothing about demand on its own.",
+	},
+	"wardley": {
+		"name": "Wardley mapping",
+		"theory": "Simon Wardley: components evolve from genesis to commodity, and strategy follows.",
+		"asks": "Start from a user need, map the chain of components that serve it, and place each on its "
+			"evolution from genesis through custom-built and product to commodity.",
+		"yields": "Two kinds of candidate: a product built on what has just become a commodity, and an "
+			"investment where a component still in genesis could become the moat.",
+	},
+	"business-model": {
+		"name": "Business model patterns",
+		"theory": "The St. Gallen catalogue (Gassmann, Frankenberger and Csik) of recurring value patterns.",
+		"asks": "Which pattern fits a job and its evidence better than the benchmarks' models: subscription, "
+			"freemium, pay per use, razor and blade, performance contracting, crowdsourcing, data as a "
+			"by-product, aikido?",
+		"yields": "A change in how value is created and captured rather than in the product. A pattern counts "
+			"only where a job and a buyer support it.",
+	},
+	"10x": {
+		"name": "The 10x forcing question",
+		"theory": "Astro Teller's account of Google X: a tenfold target cannot be met by refinement.",
+		"asks": "What would the product have to be if the job had to run ten times faster, ten times cheaper, or "
+			"with no training? Write what would have to be true for each answer.",
+		"yields": "Conditions that become candidates, and a push toward the ideal final result from the cost and "
+			"speed side. The question opens the search; it does not justify a candidate.",
+	},
+	"working-backwards": {
+		"name": "Working backwards",
+		"theory": "Amazon's practice (Werner Vogels): the press release and the hardest FAQ before the build.",
+		"asks": "Write the launch press release for the domain as it should be in a year, then the ten hardest "
+			"questions a user or buyer would ask, with honest answers.",
+		"yields": "The capability that would answer each question without a good answer, and rework guidance "
+			"for a release no user would care about.",
+	},
+	"autopilot": {
+		"name": "Autopilot: sell the work, not the tool",
+		"theory": "The services thesis: software increasingly delivers the outcome rather than helping a person.",
+		"asks": "For every step of every job, decide whether it is intelligence (complex rules applied "
+			"correctly) or judgement (taste, exceptions, what good looks like), and who does it today: the user, "
+			"an in-house team or an outsourced firm.",
+		"yields": "Autopilot candidates where the intelligence steps become the product's work, while judgement "
+			"stays with a person and every decision and override is recorded. Starting where the work is already "
+			"outsourced makes the benchmark the labour cost, not a licence.",
+	},
+	"triz-contradiction": {
+		"name": "TRIZ: contradictions",
+		"theory": "Genrich Altshuller, from 1946: most inventive problems are contradictions, resolved by "
+			"separation and the 40 inventive principles.",
+		"asks": "State the domain's biggest pains as technical or physical contradictions and refuse the "
+			"trade-off: separate the requirements in time, in space, on condition, or between the whole and its "
+			"parts, then apply the principles the contradiction matrix selects.",
+		"yields": "A capability that resolves a trade-off competitors have settled for, which is often where the "
+			"breakthrough in a domain sits.",
+	},
+	"triz-ifr": {
+		"name": "TRIZ: Ideal Final Result",
+		"theory": "State the outcome done with no added system, cost, effort or harm.",
+		"asks": "Describe the ideal: defective parts identify themselves, the audit trail writes itself, the "
+			"schedule rebuilds itself. Then ask what gets closest using resources already present.",
+		"yields": "A direction past today's best product, which is how a capability goes beyond the state of the "
+			"art rather than matching it.",
+	},
+	"triz-trends": {
+		"name": "TRIZ: trends of evolution",
+		"theory": "Altshuller's lines of engineering system evolution.",
+		"asks": "Place each function on the trends: rigid, jointed, flexible, field-driven; manual, assisted, "
+			"automated, self-directed; one, few, many, then folded back into one; macro to micro; open to "
+			"closed loop; trimming.",
+		"yields": "A candidate at the next stage of each trend. A function the whole market is behind on is a "
+			"candidate nobody else is building.",
+	},
+	"triz-resources": {
+		"name": "TRIZ: resources",
+		"theory": "Systems contain unused substances, fields, time, space and information.",
+		"asks": "List what is already there and unused: data the product collects and ignores, idle time on "
+			"machines and people, existing sensors, the by-products of what users do, the history of every past "
+			"decision.",
+		"yields": "Capabilities that are cheap and hard to copy, because only this product holds these resources.",
+	},
+	"triz-sufield": {
+		"name": "TRIZ: substance-field analysis",
+		"theory": "Altshuller's Su-Field model and the 76 standard solutions.",
+		"asks": "Model the problem as two substances and a field, classify the model as incomplete, not working "
+			"or harmful, and choose the standard-solution class that matches it rather than the whole list. "
+			"Trimming sits beside it: remove a component and redistribute its function.",
+		"yields": "Structural fixes that develop the model, move a function to the micro level, measure it, or "
+			"make the system do more with less.",
+	},
+	"sit": {
+		"name": "Systematic Inventive Thinking",
+		"theory": "A TRIZ-derived method (Ginat and Horowitz) that works inside a closed world.",
+		"asks": "Work with the parts the product already has, through five templates: subtraction, division, "
+			"multiplication, task unification and attribute dependency.",
+		"yields": "Candidates that reuse existing components: no setup step, an inspection camera that also "
+			"measures throughput, inspection depth that follows the recent defect rate.",
+	},
+	"analogy": {
+		"name": "Analogy across fields",
+		"theory": "Analogical transfer: a solution maps onto another domain once the problem is stated abstractly.",
+		"asks": "State the problem without its domain (many signals, few of which matter, and missing one is "
+			"costly), then find the field that solved it best: aviation alarm hierarchies, clinical triage, "
+			"financial audit trails, logistics traceability, air traffic flow control.",
+		"yields": "A borrowed solution with the evidence it worked elsewhere, mapped onto this product's design.",
+	},
+	"technology-push": {
+		"name": "Technology push",
+		"theory": "The linear model of innovation, used critically: capability creates possibility, only a pain "
+			"makes a product.",
+		"asks": "Cross the frontier capabilities of the moment (multimodal models, agents that act, on-device "
+			"inference, causal inference, simulation, privacy-preserving computation) with every step of every "
+			"job map.",
+		"yields": "Candidates that could not have existed until recently, where the new capability removes a real "
+			"pain. A crossing with no pain behind it is a demo, not a candidate.",
+	},
+	"inversion": {
+		"name": "Inversion and pre-mortem",
+		"theory": "Jacobi's invert, always invert, and Gary Klein's pre-mortem.",
+		"asks": "Ask how the domain fails its users worst and what would guarantee that failure, then invert "
+			"each answer. Imagine the product failed in a year and write why.",
+		"yields": "Capabilities that prevent the worst failures, plus the risks and must-bes the optimistic "
+			"lenses miss.",
+	},
+	"quality-attributes": {
+		"name": "Quality attributes (ISO/IEC 25010)",
+		"theory": "The SQuaRE product quality model and its sub-characteristics.",
+		"asks": "For each characteristic (functional suitability, performance, compatibility, usability, "
+			"reliability, security, maintainability, portability) and sub-characteristic (recoverability, "
+			"operability, learnability, testability and the rest), ask what the product does today and what a "
+			"user would notice if it failed.",
+		"yields": "Capabilities no user asks for by name: an import that cannot be retried, an export in a format "
+			"nobody can read, a degraded network the product assumes away. Evidence is the product's own "
+			"behaviour and support threads.",
+	},
+	"threat-model": {
+		"name": "Threat model (STRIDE and OWASP ASVS)",
+		"theory": "STRIDE's six threat classes and the ASVS catalogue of verifiable security requirements.",
+		"asks": "Enumerate spoofing, tampering, repudiation, information disclosure, denial of service and "
+			"elevation of privilege against the product. Each threat with no control, and each ASVS requirement "
+			"the product fails, is a candidate. Evidence is the surface: an endpoint, a role, a record, a log.",
+		"yields": "Security and privacy capability that no job map names. Rank by exposure of real data, not by "
+			"the number of threats.",
+	},
+	"constraints-waste": {
+		"name": "Constraints and waste",
+		"theory": "Goldratt's theory of constraints and the Toyota Production System's account of waste (Ohno).",
+		"asks": "Find the bottleneck in the user's own workflow, the step where work waits, since throughput is "
+			"set there. Then walk the eight wastes over the same flow: transport, inventory, motion, waiting, "
+			"overproduction, overprocessing, defects, unused talent.",
+		"yields": "Capabilities that raise the bottleneck, which beat any improvement elsewhere, and steps to "
+			"remove. A one-off task has no bottleneck, and the lens yields nothing.",
+	},
+	"vsm": {
+		"name": "Viable System Model",
+		"theory": "Stafford Beer's model of organisational viability, with the algedonic alert.",
+		"asks": "Diagnose the product, or the organisation around it, against five subsystems: operations, "
+			"coordination, control, intelligence and policy, including the alarm that carries a local failure "
+			"straight to policy.",
+		"yields": "Each missing or starved subsystem as a candidate: an operations view nobody has, coordination "
+			"in one person's head, no intelligence on competitor changes. Viability is not desirability, so the "
+			"candidate still needs demand evidence.",
+	},
+	"morphological": {
+		"name": "Morphological analysis",
+		"theory": "Fritz Zwicky's method with Ritchey's cross-consistency assessment.",
+		"asks": "Break the solution into parameters (what triggers it, what input it takes, who acts, what it "
+			"outputs, where it runs, how it is paid for), list each parameter's values, and prune pairs that "
+			"cannot coexist.",
+		"yields": "Combinations no product uses, from a field of thousands. The enumeration is cheap for an "
+			"agent, so it is done in full; pruning removes impossible combinations, not bad ones.",
+	},
+	"axiomatic-dsm": {
+		"name": "Axiomatic design and the design structure matrix",
+		"theory": "Nam Suh's independence and information axioms, and Steward's DSM.",
+		"asks": "List functional requirements and the design parameters that satisfy them. Where parameters "
+			"couple, decouple them or accept a designed sequence. Draw the dependency matrix: clusters are "
+			"candidate modules, cycles are work that cannot run in parallel.",
+		"yields": "Architecture candidates for the architecture lane: a boundary to move, an interface to "
+			"narrow, a service to split. The evidence is the cost of change already being paid.",
+	},
+	"mechanism-design": {
+		"name": "Mechanism design",
+		"theory": "Hurwicz, Maskin and Myerson, and Roth's market design practice.",
+		"asks": "Design the rules of the transaction: who pays whom, when and for what, and what each party "
+			"gains by telling the truth. Find where interests conflict (seller volume against buyer fit, "
+			"reviewer speed against reader accuracy) and ask which rule makes the useful behaviour the "
+			"profitable one.",
+		"yields": "Rules such as auctions, matching markets, reputation bonds, payment on outcome or a published "
+			"commitment, evidenced by an observed misalignment and tested on real behaviour.",
+	},
+	"adoption": {
+		"name": "Adoption (Rogers and the behaviour model)",
+		"theory": "Everett Rogers' five attributes and B.J. Fogg's behaviour model.",
+		"asks": "Rogers: for relative advantage, compatibility, complexity, trialability and observability, what "
+			"must the product show for a user to perceive it? Fogg: for motivation, ability and prompt, which "
+			"feature moves each? Evidence is a drop-off step in an observed funnel.",
+		"yields": "Activation and retention capability that Kano can classify but cannot invent. Neither model "
+			"predicts that a feature will work.",
+	},
+	"ck-theory": {
+		"name": "C-K theory",
+		"theory": "Hatchuel and Weil (2003): design is the joint expansion of concepts and knowledge.",
+		"asks": "Separate concept (a proposition with no logical status yet) from knowledge (what is established). "
+			"Take a kept candidate, add a property that is currently impossible, and ask what must become known "
+			"for it to be decided.",
+		"yields": "Each unknown is a capability candidate and each known is a constraint. The unknowns are the "
+			"must-be-true column, made explicit.",
+	},
+}

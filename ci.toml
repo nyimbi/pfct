@@ -56,6 +56,16 @@ timeout = 300
 exits = [0, 1]
 
 [[gates]]
+name = "site"
+run = "python3 site/build.py --check"
+tier = "default"
+proves = "docs/index.html is the page the lens registry and site/content.py generate; a new lens or an edited paragraph fails here until the page is rebuilt"
+falsify = { file = "site/content.py", find = "\"triz-ifr\": {", replace = "\"triz-ifr-typo\": {" }
+touches = ["site/**", "docs/index.html", "pfct_gates/lanes.py", "pyproject.toml"]
+timeout = 120
+exits = [0, 1]
+
+[[gates]]
 name = "lint"
 run = "ruff check --no-cache pfct_gates bin tests"
 tier = "default"
