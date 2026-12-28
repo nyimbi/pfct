@@ -48,43 +48,59 @@ h2{font-size:clamp(1.6rem,3.2vw,2.2rem); margin:0 0 .6rem}
 h3{font-size:1.16rem; margin:1.6rem 0 .4rem}
 h4{font-size:1.02rem; margin:0 0 .35rem}
 p{margin:.55rem 0}
-.lede{font-size:clamp(1.05rem,2.1vw,1.25rem); color:var(--ink); max-width:64ch}
 .muted{color:var(--muted)}
 .small{font-size:.9rem}
 
 header.site{position:sticky; top:0; z-index:10; background:color-mix(in srgb,var(--paper) 92%,transparent);
 	backdrop-filter:saturate(1.2) blur(8px); border-bottom:1px solid var(--line)}
-.site .wrap{display:flex; align-items:center; gap:1.4rem; min-height:56px; justify-content:space-between}
+.site .wrap{display:flex; align-items:center; gap:1.2rem; min-height:56px; justify-content:space-between; flex-wrap:wrap}
 .wordmark{display:flex; align-items:baseline; gap:.55rem; text-decoration:none; font-family:var(--serif); font-weight:700}
-.wordmark span{font-size:.95rem; color:var(--muted); font-family:var(--sans); font-weight:500; letter-spacing:.02em}
-nav.top{display:flex; gap:1.05rem; flex-wrap:wrap; font-size:.86rem}
+.wordmark span{font-size:.92rem; color:var(--muted); font-family:var(--sans); font-weight:500; letter-spacing:.02em}
+nav.top{display:flex; gap:.95rem; flex-wrap:wrap; font-size:.84rem}
 nav.top a{text-decoration:none; color:var(--muted)}
 nav.top a:hover{color:var(--accent)}
 
-.hero{padding:clamp(3rem,8vw,5.5rem) 0 clamp(2rem,5vw,3.5rem); border-bottom:1px solid var(--line)}
-.hero h1{font-size:clamp(2.6rem,7vw,4.4rem); margin:0 0 .5rem}
-.hero .sub{font-size:clamp(1rem,1.8vw,1.15rem); color:var(--muted); margin:0 0 1.2rem; max-width:60ch}
-.cta{display:flex; flex-wrap:wrap; gap:.6rem; margin:1.4rem 0 1rem}
+.hero{padding:clamp(3rem,8vw,5rem) 0 clamp(2rem,5vw,3rem); border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(2.6rem,7vw,4.2rem); margin:0 0 .4rem}
+.hero .sub{font-size:clamp(1.02rem,2vw,1.2rem); color:var(--muted); margin:0; max-width:64ch}
+.cta{display:flex; flex-wrap:wrap; gap:.6rem; margin:1.3rem 0 .9rem}
 .btn{display:inline-flex; align-items:center; gap:.5rem; padding:.6rem 1rem; border:1px solid var(--line-strong);
 	border-radius:6px; text-decoration:none; font-size:.92rem; background:var(--card); box-shadow:var(--shadow)}
 .btn.primary{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
 .btn:hover{transform:translateY(-1px); color:inherit}
 .btn.primary:hover{color:var(--accent-ink)}
-.facts{display:flex; flex-wrap:wrap; gap:.45rem; list-style:none; padding:0; margin:1.1rem 0 0; font-size:.82rem}
+.facts{display:flex; flex-wrap:wrap; gap:.45rem; list-style:none; padding:0; margin:1rem 0 0; font-size:.82rem}
 .facts li{border:1px solid var(--line); border-radius:999px; padding:.22rem .7rem; color:var(--muted); background:var(--card)}
 
-section{padding:clamp(2.4rem,5vw,3.6rem) 0; border-bottom:1px solid var(--line)}
-section:last-of-type{border-bottom:0}
-.kicker{font-size:.76rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:600; margin:0 0 .35rem}
+nav.toc{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:.6rem; margin:1.4rem 0 0}
+nav.toc a{display:block; text-decoration:none; background:var(--card); border:1px solid var(--line); border-radius:8px;
+	padding:.7rem .85rem; box-shadow:var(--shadow)}
+nav.toc a:hover{border-color:var(--accent)}
+nav.toc .n{display:block; font-family:var(--mono); font-size:.72rem; color:var(--accent)}
+nav.toc .t{font-family:var(--serif); font-size:1rem}
+nav.toc .d{display:block; font-size:.8rem; color:var(--muted); margin-top:.1rem}
 
-ol.loop{list-style:none; padding:0; margin:1.4rem 0 0; display:grid; gap:.7rem}
-ol.loop li{display:grid; grid-template-columns:2.2rem 1fr; gap:.9rem; padding:1rem 1.1rem; background:var(--card);
+section{padding:clamp(2.2rem,5vw,3.4rem) 0; border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.kicker{font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:600; margin:0 0 .35rem}
+
+ol.loop{list-style:none; padding:0; margin:1.3rem 0 0; display:grid; gap:.65rem}
+ol.loop li{display:grid; grid-template-columns:2.1rem 1fr; gap:.9rem; padding:.95rem 1.05rem; background:var(--card);
 	border:1px solid var(--line); border-radius:8px; box-shadow:var(--shadow)}
 ol.loop h3{margin:0}
 ol.loop p{margin:.25rem 0 0; font-size:.95rem}
-ol.loop .artifact{color:var(--muted); font-family:var(--mono); font-size:.78rem}
-.step{display:inline-grid; place-items:center; width:2.2rem; height:2.2rem; border-radius:50%;
-	background:var(--accent); color:var(--accent-ink); font-family:var(--mono); font-size:.95rem; font-weight:600}
+ol.loop .artifact{color:var(--muted); font-family:var(--mono); font-size:.76rem}
+.step{display:inline-grid; place-items:center; width:2.1rem; height:2.1rem; border-radius:50%;
+	background:var(--accent); color:var(--accent-ink); font-family:var(--mono); font-size:.92rem; font-weight:600}
+
+ol.steps{counter-reset:step; list-style:none; padding:0; margin:1.2rem 0 0; display:grid; gap:.6rem}
+ol.steps li{counter-increment:step; position:relative; padding:.85rem 1rem .85rem 3.1rem; background:var(--card);
+	border:1px solid var(--line); border-radius:8px}
+ol.steps li::before{content:counter(step); position:absolute; left:.85rem; top:.9rem; width:1.5rem; height:1.5rem;
+	display:grid; place-items:center; border-radius:4px; background:var(--accent-soft); color:var(--accent);
+	font-family:var(--mono); font-size:.76rem}
+ol.steps h3{margin:0 0 .2rem; font-size:1rem}
+ol.steps p{margin:0; font-size:.93rem}
 
 .tablewrap{overflow-x:auto; margin:1.2rem 0 0; border:1px solid var(--line); border-radius:8px; background:var(--card)}
 table{border-collapse:collapse; width:100%; font-size:.9rem; min-width:720px}
@@ -93,6 +109,7 @@ th,td{text-align:left; vertical-align:top; padding:.7rem .9rem; border-bottom:1p
 thead th{font-family:var(--sans); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
 tbody tr:last-child th, tbody tr:last-child td{border-bottom:0}
 tbody th{white-space:nowrap; font-family:var(--sans); font-size:.9rem; font-weight:600}
+tbody th code{white-space:nowrap}
 .num{display:inline-grid; place-items:center; width:1.45rem; height:1.45rem; margin-right:.5rem; border-radius:4px;
 	background:var(--accent-soft); color:var(--accent); font-family:var(--mono); font-size:.78rem}
 
@@ -101,15 +118,24 @@ tbody th{white-space:nowrap; font-family:var(--sans); font-size:.9rem; font-weig
 .callout p{margin:.3rem 0}
 .callout strong{font-family:var(--serif)}
 
-dl.pool{display:grid; grid-template-columns:max-content 1fr; gap:.35rem 1rem; font-size:.9rem; margin:.8rem 0 0}
+dl.pool{display:grid; grid-template-columns:max-content 1fr; gap:.4rem 1.1rem; font-size:.9rem; margin:.9rem 0 0; max-width:76ch}
 dl.pool dt{font-family:var(--mono); color:var(--accent); font-size:.82rem; padding-top:.15rem}
-dl.pool dd{margin:0; color:var(--ink)}
+dl.pool dd{margin:0}
+@media (max-width:640px){dl.pool{grid-template-columns:1fr} dl.pool dt{padding-top:.4rem}}
 
 nav.jump{display:flex; flex-wrap:wrap; gap:.45rem; margin:1.1rem 0 0}
 nav.jump a{font-size:.84rem; text-decoration:none; border:1px solid var(--line); border-radius:999px;
 	padding:.28rem .75rem; background:var(--card); color:var(--muted)}
 nav.jump a:hover{border-color:var(--accent); color:var(--accent)}
 nav.jump .count{font-family:var(--mono); font-size:.76rem; color:var(--accent)}
+
+.phases{display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:.8rem; margin-top:1.1rem}
+.phase{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.95rem 1.05rem; box-shadow:var(--shadow)}
+.phase h3{margin:.1rem 0 .4rem; font-size:1.05rem}
+.phase p{font-size:.9rem; margin:.35rem 0}
+.phase-num{margin:0; font-family:var(--mono); font-size:.74rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+.phase .gate{margin-top:.45rem}
+.phase .gate code{background:transparent; padding:0; color:var(--muted)}
 
 .group{margin-top:2.2rem}
 .group h3{font-size:1.3rem; margin:0 0 .3rem}
@@ -120,22 +146,38 @@ nav.jump .count{font-family:var(--mono); font-size:.76rem; color:var(--accent)}
 .lens-id code{background:transparent; padding:0; color:var(--muted); font-size:.76rem}
 .lens p{font-size:.92rem; margin:.45rem 0 0}
 .theory{color:var(--muted); font-style:italic; font-size:.86rem !important}
-.label{display:block; font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent);
-	font-weight:600; margin-bottom:.1rem}
+.label{display:block; font-size:.66rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent);
+	font-weight:600; margin-bottom:.08rem}
+
+figure.diagram{margin:1.3rem 0 0}
+figure.diagram svg{width:100%; height:auto; display:block; background:var(--card); border:1px solid var(--line);
+	border-radius:10px; padding:.4rem}
+figure.diagram figcaption{font-size:.82rem; color:var(--muted); margin-top:.45rem; max-width:80ch}
+.diagram .node{fill:var(--card); stroke:var(--line-strong); stroke-width:1.2}
+.diagram .band{fill:var(--accent-soft); stroke:var(--accent); stroke-opacity:.3}
+.diagram .reject{fill:var(--card); stroke:var(--accent); stroke-dasharray:4 3}
+.diagram text{font-family:var(--sans); font-size:12.5px; fill:var(--ink)}
+.diagram text.t{font-weight:600}
+.diagram text.s{fill:var(--muted); font-size:10.5px}
+.diagram text.center{text-anchor:middle}
+.diagram text.band-label{fill:var(--accent); font-size:11px; letter-spacing:.06em; text-transform:uppercase}
+.diagram .edge{stroke:var(--muted); stroke-width:1.3; fill:none}
+.diagram .dashed{stroke-dasharray:5 4}
+.diagram .head{fill:var(--muted)}
 
 pre{background:var(--code-bg); color:var(--code-ink); padding:1rem 1.1rem; border-radius:8px; overflow-x:auto;
 	font-family:var(--mono); font-size:.85rem; line-height:1.5; margin:1rem 0}
 pre code{background:transparent; padding:0; color:inherit; font-size:inherit}
 .two{display:grid; grid-template-columns:1fr 1fr; gap:1.6rem; align-items:start}
-@media (max-width:760px){.two{grid-template-columns:1fr} nav.top{display:none} .site .wrap{min-height:52px}}
+@media (max-width:760px){.two{grid-template-columns:1fr} nav.top{display:none}}
 
 footer.site{padding:2rem 0 3rem; color:var(--muted); font-size:.85rem}
 footer.site .wrap{display:flex; flex-wrap:wrap; gap:.6rem 1.4rem; justify-content:space-between}
 footer.site a{color:var(--muted)}
 @media print{
-	header.site,nav.top,.cta{display:none}
-	body{background:#fff; color:#000; font-size:11pt}
-	.lens,ol.loop li,.tablewrap{box-shadow:none}
+	header.site,nav.top,nav.toc,.cta{display:none}
+	body{background:#fff; color:#000; font-size:10.5pt}
+	.lens,ol.loop li,ol.steps li,.phase,.tablewrap,figure.diagram svg{box-shadow:none}
 	section{break-inside:avoid}
 }
 </style>
@@ -147,6 +189,10 @@ footer.site a{color:var(--muted)}
 		<a class="wordmark" href="#top">PFCT <span>Platform Completeness and Fitness Test</span></a>
 		<nav class="top" aria-label="Sections">
 			<a href="#run">Run</a>
+			<a href="#intake">Intake</a>
+			<a href="#phases">Phases</a>
+			<a href="#plan">Plan</a>
+			<a href="#execution">Execution</a>
 			<a href="#research">Research</a>
 			<a href="#innovation">Innovation</a>
 			<a href="#frameworks">Frameworks</a>
@@ -168,30 +214,100 @@ footer.site a{color:var(--muted)}
 			<a class="btn" href="https://github.com/nyimbi/pfct/blob/main/docs/methodology.md">Methodology</a>
 		</div>
 		<ul class="facts">
-			<li>@@LENS_COUNT@@ innovation lenses</li>
+			<li>phases 0 to 10, plus intake</li>
 			<li>@@STAGE_COUNT@@ research stages</li>
-			<li>six-step run loop</li>
+			<li>@@LENS_COUNT@@ innovation frameworks</li>
+			<li>@@GATE_COUNT@@ validator gates</li>
 			<li>every gate proven to fail</li>
 		</ul>
+		<nav class="toc" aria-label="Contents">
+			<a href="#run"><span class="n">01</span><span class="t">The shape of a run</span><span class="d">Four layers, one loop, and where the evidence lands.</span></a>
+			<a href="#intake"><span class="n">02</span><span class="t">Intake</span><span class="d">Every input decided without asking anyone.</span></a>
+			<a href="#phases"><span class="n">03</span><span class="t">Phases 0 to 7</span><span class="d">The evidence layer, phase by phase and gate by gate.</span></a>
+			<a href="#plan"><span class="n">04</span><span class="t">Plan and rationalization</span><span class="d">Findings become items, then the plan is attacked.</span></a>
+			<a href="#execution"><span class="n">05</span><span class="t">Execution</span><span class="d">One item, one commit, a gate after every item.</span></a>
+			<a href="#research"><span class="n">06</span><span class="t">Deep research</span><span class="d">Nine stages that stop an invented market.</span></a>
+			<a href="#innovation"><span class="n">07</span><span class="t">Innovation</span><span class="d">Every lens generates; floors, not caps.</span></a>
+			<a href="#frameworks"><span class="n">08</span><span class="t">The frameworks</span><span class="d">All @@LENS_COUNT@@ lenses, what each asks and yields.</span></a>
+			<a href="#gates"><span class="n">09</span><span class="t">Gates and judgement</span><span class="d">What is executed, what is judged, and why every gate is proven.</span></a>
+			<a href="#use"><span class="n">10</span><span class="t">Use</span><span class="d">Install, invoke, and choose a normal or deep run.</span></a>
+		</nav>
 	</div>
 </div>
 
 <section id="run">
 	<div class="wrap">
-		<p class="kicker">The loop</p>
-		<h2>Six steps, each leaving what the next reads</h2>
-		<p class="prose muted">A run works on a <code>pfct/</code> branch and stops for nobody. The work is a loop, not a pipeline: a defect found in judgement returns to the loop as a plan item. The run is done when <code>score</code> exits 0, which means every domain's pool and narratives are on record, the target and plan were judged sound, every job works, every check passes, and a fresh reviewer prefers the product to each benchmark.</p>
+		<p class="kicker">Part I: the process</p>
+		<h2>The shape of a run</h2>
+		<p class="prose">A run has four layers. Intake decides every input it needs, from the repository and the operator's environment, without asking a question. Evidence phases 0 to 7 measure the target and write what is true about it. Prescription phases 8 and 9 turn the findings into a plan and then attack that plan until it holds. Execution phase 10 implements the plan, one item per commit, on a dedicated branch.</p>
+		<p class="prose">The validator, <code>bin/pfct_check.py</code>, checks each layer and never runs a phase itself. The agent does the work; the gate says whether an artifact has the shape its own spec requires. No check holds the run: a failed phase check gets a decision, retry differently or move on with a disclosed degradation, and the phases after it still run. The only way a run ends blocked is the execution report, and only when no plan item was completed.</p>
+@@DG_RUN@@
+		<h3>The loop the agent works in</h3>
+		<p class="prose">Inside those layers the agent works a six-step loop. The loop is the working rhythm; the phases are the artifact and gate structure. Understand runs intake and the evidence phases. Aim writes the target the evidence supports. Measure turns the target into checks and records the baseline. Plan is phases 8 and 9. Build is phase 10. Judge is the reviews and the score, which sends defects back into the loop as work.</p>
 		<ol class="loop">
 @@LOOP@@
 		</ol>
 	</div>
 </section>
 
+<section id="intake">
+	<div class="wrap">
+		<p class="kicker">Part I, layer one</p>
+		<h2>Intake: every input decided</h2>
+		<p class="prose">Intake is the only step that reads the operator's environment to decide how the run will behave. Its record is <code>docs/pfct/intake.yaml</code>, and its check runs before phase 0. Every decision it cannot make from the repository comes from a documented default, recorded with its source, and marks the dependent artifacts <code>provisional: true</code>. Nothing waits for a human.</p>
+@@INTAKE@@
+		<div class="callout"><p><strong>Credentials are read, never kept.</strong> A credential is verified with a read-only query and recorded by where it came from and whether it worked. The value is never written, printed or echoed. If nothing verifies, the run falls back to static evidence and records the coverage debt rather than guessing.</p></div>
+	</div>
+</section>
+
+<section id="phases">
+	<div class="wrap">
+		<p class="kicker">Part I, layer two</p>
+		<h2>Phases 0 to 7: evidence</h2>
+		<p class="prose">Each phase writes artifacts under <code>docs/pfct/</code>; then the validator checks them. A phase that fails gets a decision: retry differently, up to two attempts, or move on. Moving on writes the marker with <code>status: degraded</code>, <code>decision: move_on</code> and a reason, and the run continues. Completion is a marker, <code>docs/pfct/_phases/&lt;n&gt;.done</code>, holding the phase number, a timestamp, an input hash over the phase's files, and the gate output. The markers are what make a run resumable: a later session starts at the first phase without one.</p>
+@@PHASES@@
+	</div>
+</section>
+
+<section id="plan">
+	<div class="wrap">
+		<p class="kicker">Part I, layer three</p>
+		<h2>Phases 8 and 9: plan, then attack the plan</h2>
+		<p class="prose">Phase 8 turns findings into work: <code>docs/plans/pfct/plan.yaml</code>, one <code>items/&lt;id&gt;.md</code> per item, workstream files, milestones and a README. A plan item must cite a finding or a capability; an item that cites neither is rejected. Each item carries ten sections, and the gate checks every one.</p>
+		<div class="tablewrap">
+			<table>
+				<caption>The ten sections of a plan item. The depth contract: a junior engineer can implement the item without making a technical, architectural, structural or algorithmic decision.</caption>
+				<thead><tr><th scope="col">Section</th><th scope="col">Requirement</th></tr></thead>
+@@PLAN_SECTIONS@@
+			</table>
+		</div>
+		<p class="prose muted">The gate also rejects an item containing <code>TBD</code>, <code>TODO</code>, <code>to be decided</code>, <code>choose between</code>, <code>as appropriate</code> or <code>if needed</code> outside a code fence. A plan that leaves a decision to the implementer is not a plan.</p>
+		<h3>Phase 9: six passes over the draft</h3>
+		<p class="prose">Phase 9 attacks the plan and proves it against the code it claims to change. Each pass is recorded in <code>rationalization.md</code>, and <code>plans --strict</code> must exit 0 before execution can start.</p>
+@@RATIONALIZATION@@
+	</div>
+</section>
+
+<section id="execution">
+	<div class="wrap">
+		<p class="kicker">Part I, layer four</p>
+		<h2>Phase 10: execution</h2>
+		<p class="prose">Phase 10 is the only phase that edits the repository's own source. It starts only when four preconditions hold: <code>plans --strict</code> exits 0, the intake fingerprint still matches outside the docs roots, the run branch is checked out, and <code>docs/plans/pfct/execution/todo.yaml</code> has one entry per plan item. Items run in dependency order, never in plan order.</p>
+@@DG_ITEM@@
+@@EXEC_STEPS@@
+		<h3>What the execution gate enforces</h3>
+		<p class="prose">Every done item has a commit sha and an <code>exit=</code> token; at most one item is in progress; a dependent is not done while its dependency is not; a blocked item names its blocker. A done item's commit may touch only the files the item listed, and a source change outside the docs roots since intake fails the plans gate. The report carries one <code>Run status</code> line: <code>complete</code> needs every item done, <code>complete with degradation</code> needs at least one, and <code>blocked</code> needs none.</p>
+		<h3>Where a stop used to be</h3>
+@@RESOLUTIONS@@
+	</div>
+</section>
+
 <section id="research">
 	<div class="wrap">
-		<p class="kicker">Part I</p>
+		<p class="kicker">Part II</p>
 		<h2>Deep research: nine stages</h2>
-		<p class="prose muted">Research is what stops an agent from inventing for a market it imagined. Each stage produces something the next consumes, and skipping one shows in the report. The protocol is written out in <a href="https://github.com/nyimbi/pfct/blob/main/docs/methodology.md">docs/methodology.md</a>, with the diagrams and worked examples.</p>
+		<p class="prose">Research is what stops an agent from inventing for a market it imagined. Each stage produces something the next consumes, and skipping one shows in the report. The protocol is written out in <a href="https://github.com/nyimbi/pfct/blob/main/docs/methodology.md">docs/methodology.md</a>, with the diagrams and worked examples.</p>
+@@DG_RESEARCH@@
 		<div class="tablewrap">
 			<table>
 				<caption>The nine stages, the artifact each hands on, and the failure it prevents.</caption>
@@ -220,9 +336,10 @@ footer.site a{color:var(--muted)}
 
 <section id="innovation">
 	<div class="wrap">
-		<p class="kicker">Part II</p>
+		<p class="kicker">Part III</p>
 		<h2>Innovation: every lens generates</h2>
 		<p class="prose">The lenses are not a menu to choose a favourite from. Each is run against the same research, and each is expected to produce candidates. A lens that produces nothing writes down what it searched. The pool is the unit of evidence: it holds the kept and the rejected candidates alike, so a reader can see what was considered and why it lost.</p>
+@@DG_PIPELINE@@
 		<div class="callout">
 			<p><strong>Floors, not caps.</strong> A normal run produces at least 15 candidates per domain and keeps 5; a deep run produces at least 40 and keeps 20. There is no ceiling: every candidate that passes the evidence check is kept and planned.</p>
 			<p>Normal runs apply six lenses per domain (jobs to be done, lead users, TRIZ contradictions, autopilot, inversion, Kano). Deep runs apply all @@LENS_COUNT@@.</p>
@@ -248,7 +365,7 @@ footer.site a{color:var(--muted)}
 
 <section id="frameworks">
 	<div class="wrap">
-		<p class="kicker">Part II, catalogued</p>
+		<p class="kicker">Part III, catalogued</p>
 		<h2>The @@LENS_COUNT@@ frameworks, in the kit's own grouping</h2>
 		<p class="prose muted">Each card names the lens, its source, what it asks during a run, and what it generates. They are grouped as Part II of the methodology groups them: demand, inventing, systems, transactions, behaviour, and design reasoning. The list is read from <code>pfct_gates/lanes.py</code>, the same registry the gate uses, so the page cannot quietly omit a lens.</p>
 		<nav class="jump" aria-label="Lens groups">
@@ -260,13 +377,24 @@ footer.site a{color:var(--muted)}
 
 <section id="gates">
 	<div class="wrap">
-		<p class="kicker">Part III</p>
-		<h2>Facts are executed; quality is judged</h2>
+		<p class="kicker">Part IV</p>
+		<h2>Gates and judgement</h2>
 		<p class="prose">A gate proves a fact: a file exists, a heading matches, a count adds up, an example runs, a command prints what the document says it prints. It cannot say whether a finding is true or a design is good. That verdict comes from a reviewer with a fresh context, who gives reasons, and whose review ends in a change rather than a note.</p>
+		<h3>The validator's gates</h3>
+		<p class="prose"><code>bin/pfct_check.py</code> runs these gates; <code>all</code> runs them in order, and one can be run by name. <code>--strict</code> turns structural advisories into failures. <code>--force</code> removes the phase markers, writes <code>_resumable</code>, and runs the requested checks again; it deletes no artifacts.</p>
+		<div class="tablewrap">
+			<table>
+				<caption>What each gate checks. A failed phase is reported and never blocks the phases after it.</caption>
+				<thead><tr><th scope="col">Gate</th><th scope="col">What it checks</th></tr></thead>
+@@GATES@@
+			</table>
+		</div>
 		<h3>The kit's own gates</h3>
-		<p class="prose">The kit holds itself to the standard it sets. <code>ci.toml</code> names every gate: the regression suite, the research archive, secret scanning, strict Python types, lint and the site build. Each gate carries a <code>falsify</code> mutation, and <code>require_falsification</code> means a run refuses until every gate has been seen to fail on that mutation. A gate that has only ever passed is a rumour with a colour.</p>
-		<h3>What the gates check, and what they cannot</h3>
-		<p class="prose">Mechanically, the run checks that artifacts have their shape, that evidence ids resolve, that counts agree, that findings are filed, that reviews cover what they found, and that the product actually runs. It cannot check that the research asked the right question, that a plan item is implementable, or that a job delighted the reviewer. Those are recorded as judgement, with the evidence the reviewer re-derived, and they are the part a second opinion is worth most on.</p>
+		<p class="prose">The kit holds itself to the standard it sets. <code>ci.toml</code> names every gate: the regression suite, the research archive, secret scanning, strict Python types, lint and this site build. Each gate carries a <code>falsify</code> mutation, and <code>require_falsification</code> means a run refuses until every gate has been seen to fail on that mutation. A gate that has only ever passed is a rumour with a colour.</p>
+		<h3>Judgement, recorded</h3>
+		<p class="prose"><code>reviews.yaml</code> holds one judgement per phase and per lane: the checks the reviewer made, the defects found and fixed, and the residual risk. A review that found nothing is unfinished. The gate fails a phase whose verdict is <code>fail</code> or whose <code>found</code> list is longer than its <code>fixed</code> and <code>deferred</code> lists, because a defect that is neither fixed nor filed is a defect the run chose to forget.</p>
+		<h3>Records the run keeps</h3>
+@@RECORDS@@
 	</div>
 </section>
 
@@ -285,7 +413,7 @@ cd pfct
 			<div>
 				<p>Then, in any harness that can read files and run shell:</p>
 				<pre><code>Do a PFCT on this repository.</code></pre>
-				<p>Say "do a deep PFCT" for a deep run: all @@LENS_COUNT@@ lenses per domain, more sources, and a longer research protocol. The <a href="https://github.com/nyimbi/pfct/blob/main/prompt.md">protocol</a>, the <a href="https://github.com/nyimbi/pfct/blob/main/docs/methodology.md">methodology</a>, and the <a href="https://github.com/nyimbi/pfct/blob/main/skills/pfct/SKILL.md">skill</a> are in the repository.</p>
+				<p>Say "do a deep PFCT" for a deep run. Both modes run the same process; a deep run applies all @@LENS_COUNT@@ lenses per domain, searches more sources, and takes longer at every phase. The <a href="https://github.com/nyimbi/pfct/blob/main/prompt.md">protocol</a>, the <a href="https://github.com/nyimbi/pfct/blob/main/docs/methodology.md">methodology</a> and the <a href="https://github.com/nyimbi/pfct/blob/main/skills/pfct/SKILL.md">skill</a> are in the repository.</p>
 			</div>
 		</div>
 	</div>
@@ -294,7 +422,7 @@ cd pfct
 
 <footer class="site">
 	<div class="wrap">
-		<span>PFCT kit @@VERSION@@. This page is generated by <code>site/build.py</code> from the lens registry and <code>site/content.py</code>.</span>
+		<span>PFCT kit @@VERSION@@. This page is generated by <code>site/build.py</code> from the lens registry, <code>site/content.py</code> and <code>site/diagrams.py</code>.</span>
 		<span><a href="https://github.com/nyimbi/pfct">github.com/nyimbi/pfct</a></span>
 	</div>
 </footer>

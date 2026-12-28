@@ -54,6 +54,155 @@ STAGES: list[tuple[int, str, str, str, str]] = [
 		"reader's verdict.", "scores and repairs", "self-graded research"),
 ]
 
+# Intake, from INTAKE.md and docs/pfct-flow.md.
+INTAKE: list[tuple[str, str]] = [
+	("Tree and prior state", "Confirm the target is a git working tree, record the dirty baseline without requiring a "
+		"clean tree, create pfct/<run-id>, and fingerprint every path outside the write roots. An existing "
+		"_complete takes the recheck route instead of a silent re-run."),
+	("Stack resolution", "Walk a detection ladder over manifests, lockfiles and entry points. Every derived field "
+		"carries a source and a confidence; unknown is preferred to a guess."),
+	("Credential discovery", "Try a pinned path, repository conventions, then a password-store lookup, and verify "
+		"each with a read-only query. The record says where the credential came from and whether it worked; the "
+		"value is never written, printed or echoed. With nothing verified, the run falls back to static evidence "
+		"and records the coverage debt."),
+	("Constraints", "Read config/CONSTRAINTS.md when present; otherwise infer the constraints from the repository."),
+	("Prior research inventory", "Search docs/research, docs/adrs and docs/architecture, and record each topic's "
+		"path, kind and intended use, so competitor research is not bought twice."),
+	("Competitive landscape", "Run the nine-stage deep research over the market. If no admissible competitor is "
+		"found, record the landscape as unproven; the run never invents a market."),
+	("Core jobs", "Derive the jobs the product serves from the quickstart, the docs or the OpenAPI operation tags."),
+]
+
+# Phases 0 to 7, from docs/pfct-flow.md.
+PHASES: list[dict[str, str]] = [
+	{"num": "0", "name": "Inventory and users",
+	 "writes": "00-inventory.yaml and .md (size and shape from the dissection), 00-users.yaml (segments, jobs, pains, "
+		"each with evidence and a strength)",
+	 "why": "No lane may claim an ergonomic or innovation verdict before the users are named.",
+	 "gate": "phase0"},
+	{"num": "1", "name": "Control matrix",
+	 "writes": "01-controls.yaml and .md: a file-level control matrix, plus its two inverse signals, controls that "
+		"exist without a caller and callers that reach no control",
+	 "why": "Authorization that is declared but never called, or called without a control, is invisible in a code "
+		"review and visible here.",
+	 "gate": "phase1"},
+	{"num": "2", "name": "Production evidence",
+	 "writes": "02-prod-evidence.md and one evidence/<session>.yaml per read-only session, with the raw queries",
+	 "why": "What production actually contains, proved by read-only SQL. When access fails, the refusal and the "
+		"static fallback go to coverage-debt.md, dependents are blocked, and the run continues.",
+	 "gate": "phase2"},
+	{"num": "3", "name": "Lane plan",
+	 "writes": "03-lanes.yaml and .md: the dissection becomes reviewable parts, each domain scored into one of four "
+		"bands by sensitivity, user impact and the other dissection factors",
+	 "why": "The scoring fixes which domains get a deep lane, before the lanes are written.",
+	 "gate": "phase3"},
+	{"num": "4", "name": "Cross-cutting lanes 10 to 19",
+	 "writes": "1N-<name>.md and a marker for each: core platform census, API contract, silent failures, migrations, "
+		"gates, deploy, pipelines, indexes, page audit, visual review",
+	 "why": "One technique applied to the whole platform, independent of any domain, so a platform-wide defect cannot "
+		"hide inside a single lane.",
+	 "gate": "phase4, then the lane checks"},
+	{"num": "5", "name": "Domain lanes 20 onward",
+	 "writes": "One NN-<domain>.md and marker per domain: measured findings with four-axis severity, architecture "
+		"and control flow diagrams, innovation analysis, and a quality bar",
+	 "why": "The domain is where users actually meet the product; the lane measures it and joins it to research.",
+	 "gate": "phase5, then the lane checks"},
+	{"num": "6", "name": "Architecture synthesis",
+	 "writes": "90-architecture.md with a rendered dependency graph, 90-services.yaml, 90-dedup.yaml, "
+		"91-workstreams.md",
+	 "why": "The platform seen whole: services and owners, duplicate capabilities, and the workstreams that fix them. "
+		"The graph is drawn from the phase 0 edges, not from memory of the lanes.",
+	 "gate": "phase6"},
+	{"num": "7", "name": "Roadmap, completion and reviews",
+	 "writes": "99-roadmap.md, the run verdict, 99-completion-report.yaml, governance.yaml, sources.yaml, "
+		"manual-checks.md, disclosures.md, out-of-scope.md, reviews.yaml, and findings.yaml",
+	 "why": "The ledger: every finding carries a verify_cmd, an expected post-fix state, a status, a history and "
+		"evidence ids. _complete is written last, after every other gate passes.",
+	 "gate": "phase7"},
+]
+
+# The plan item's ten sections, from docs/pfct-flow.md and PLAN.md.
+PLAN_SECTIONS: list[tuple[str, str]] = [
+	("Context and evidence", "Cites at least one of the item's findings or capabilities."),
+	("Target state", "Observable facts after the change."),
+	("Decisions closed", "A table of decision, chosen, rejected and why, with at least two rows."),
+	("Files touched", "Exact paths, each marked new or modified."),
+	("Interfaces", "Types, signatures, DDL or wire formats, verbatim."),
+	("Algorithm and complexity", "The algorithm, its complexity, the rejected alternatives, and a cited archived source."),
+	("Implementation steps", "Ordered, with no branches."),
+	("Tests", "Exact cases with expected values."),
+	("Migration and rollback", "Forward and back, in order."),
+	("Acceptance", "Contains the item's exit_test from plan.yaml."),
+]
+
+# Phase 9's six passes.
+RATIONALIZATION: list[tuple[str, str]] = [
+	("Completeness", "Every finding, capability, quality failure and file disposition traces to an item, or is "
+		"exempt by a fixed, disputed or unverifiable status with evidence. Four ledgers, each walk recorded."),
+	("Correctness", "Each Files touched path exists or is marked new; each named symbol exists."),
+	("Implementability", "Every step can be executed without a decision."),
+	("Reliability", "Each item states what happens when its dependency fails, is slow or is unavailable."),
+	("Robustness", "Each item states its failure modes and how they surface."),
+	("Detail", "Tests pin exact values; the item reuses existing helpers, adds no abstraction with a single caller, "
+		"and introduces no dependency the task does not require."),
+]
+
+# One plan item in phase 10, from docs/pfct-flow.md.
+EXEC_STEPS: list[tuple[str, str]] = [
+	("Read", "Read the item in full, its Files touched, and the two nearest analogous files. Search first for the "
+		"helper, algorithm or pattern the item would otherwise reimplement."),
+	("Start", "Set the todo entry to in_progress, increment attempts, and record a baseline_output by running the "
+		"touched area's existing tests. A failure that was already there is never read as one the item caused."),
+	("Implement", "Follow the steps exactly, with the smallest diff that satisfies the item. If the plan and the "
+		"code disagree, amend the item and record the deviation before changing anything else."),
+	("Verify", "Run the item's tests, then its exit_test, then the repository's own lint and typecheck commands, and "
+		"record the output. Record the fact when the repository defines no such commands."),
+	("Audit for slop", "Read the diff line by line against the slop table: hallucinated surface, duplication, "
+		"scaffold debris, over-abstraction, boilerplate, test slop and style drift. Fix it before committing."),
+	("Commit", "Only when exit_test passes, commit only the item's declared files, message pfct(<id>): <title>, and "
+		"append the short sha to git.yaml."),
+	("Record", "Set status done, and record the short sha and the exit_output."),
+	("Check", "Run pfct_check.py execution. A failure is fixed in the todo entry before the next item starts."),
+]
+
+EXEC_RESOLUTIONS: list[tuple[str, str]] = [
+	("The plan is wrong", "Record the deviation in the item, amend the plan, and resume the item."),
+	("A dependency is blocked", "Dependents are skipped with the blocker named; independent items continue."),
+	("A merge conflict appears", "Reapply the item's change once on the current HEAD. Still conflicting, the item is "
+		"blocked and the run continues."),
+	("A commit hook rejects", "Retried once; a second failure marks the item blocked with blocker: commit-hook. The "
+		"run never uses --no-verify."),
+	("Most items end blocked", "The run still reaches the report. Its status is blocked only when no item is done."),
+]
+
+# The validator's gates, from docs/pfct-flow.md.
+GATES: list[tuple[str, str]] = [
+	("intake", "intake.yaml exists and its derived fields carry sources"),
+	("phases", "Phase 0 to 7 artifacts and their checks, in order; a failed phase is reported, never blocking later ones"),
+	("lanes", "Every lane file: sections, measured tables, four-axis findings, theory and conformance tables, gap triplet"),
+	("verify", "Six sub-checks: audit status, backlog, duplicate findings, em-dash and style rules, run-log shape, table shape"),
+	("markers", "Each _phases/*.done and _complete has the marker fields"),
+	("recheck", "Runs every finding's verify_cmd; a fixed finding whose command still exits 0 is a regression"),
+	("quality", "Quality bar rows, benchmarks and quality records"),
+	("plans", "Plan items, sections, the open-phrase ban, the fingerprint, and the rationalization passes"),
+	("research", "Research topics, archived sources, and findings with sources"),
+	("execution", "Todo entries, exit evidence, attempts, scope against Files touched, and the slop scan"),
+	("commits", "Checkpoint messages and the ledger in git.yaml"),
+	("capability", "Taxonomy and model join, enumerations, hygiene and management clusters, evidence thresholds"),
+	("reviews", "One judgement per phase and lane, with a non-failing verdict and found defects matched by fixes"),
+	("lengths", "Structural rules on the size and shape of each artifact"),
+	("secrets", "Credential-shaped strings in the artifacts and the diff"),
+	("disclosures", "Every degradation recorded in disclosures.md"),
+]
+
+RECORDS: list[tuple[str, str]] = [
+	("RUN-LOG.md", "Phase start and end times, failed commands and why, rejected findings, degradations, and the "
+		"questions written to REQUESTS.md. Append only; a re-run starts a new section."),
+	("REQUESTS.md", "The decisions the run took on its own. A report, not an inbox; nothing waits for an answer."),
+	("disclosures.md", "Every degradation, with its reason."),
+	("git.yaml", "The checkpoint commits and one entry per item commit."),
+]
+
 # Six groups, matching Part II of docs/methodology.md. Each lens id appears once.
 GROUPS: list[tuple[str, str, str, list[str]]] = [
 	("demand", "Demand: what people are trying to get done",

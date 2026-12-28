@@ -27,6 +27,14 @@ class SiteTest(unittest.TestCase):
 		for lens_id, _ in GENERATOR_LENSES:
 			self.assertIn(f'id="lens-{lens_id}"', page, lens_id)
 
+	def test_the_process_and_its_diagrams_are_on_the_page(self):
+		page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+		self.assertEqual(page.count('<figure class="diagram">'), 4)
+		for phase in range(8):
+			self.assertIn(f"Phase {phase}", page)
+		self.assertIn("Phase 10", page)
+		self.assertEqual(page.count("@@"), 0, "an unfilled placeholder shipped")
+
 	def test_the_page_uses_no_dashed_punctuation(self):
 		page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
 		self.assertNotIn("\u2014", page)

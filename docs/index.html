@@ -48,43 +48,59 @@ h2{font-size:clamp(1.6rem,3.2vw,2.2rem); margin:0 0 .6rem}
 h3{font-size:1.16rem; margin:1.6rem 0 .4rem}
 h4{font-size:1.02rem; margin:0 0 .35rem}
 p{margin:.55rem 0}
-.lede{font-size:clamp(1.05rem,2.1vw,1.25rem); color:var(--ink); max-width:64ch}
 .muted{color:var(--muted)}
 .small{font-size:.9rem}
 
 header.site{position:sticky; top:0; z-index:10; background:color-mix(in srgb,var(--paper) 92%,transparent);
 	backdrop-filter:saturate(1.2) blur(8px); border-bottom:1px solid var(--line)}
-.site .wrap{display:flex; align-items:center; gap:1.4rem; min-height:56px; justify-content:space-between}
+.site .wrap{display:flex; align-items:center; gap:1.2rem; min-height:56px; justify-content:space-between; flex-wrap:wrap}
 .wordmark{display:flex; align-items:baseline; gap:.55rem; text-decoration:none; font-family:var(--serif); font-weight:700}
-.wordmark span{font-size:.95rem; color:var(--muted); font-family:var(--sans); font-weight:500; letter-spacing:.02em}
-nav.top{display:flex; gap:1.05rem; flex-wrap:wrap; font-size:.86rem}
+.wordmark span{font-size:.92rem; color:var(--muted); font-family:var(--sans); font-weight:500; letter-spacing:.02em}
+nav.top{display:flex; gap:.95rem; flex-wrap:wrap; font-size:.84rem}
 nav.top a{text-decoration:none; color:var(--muted)}
 nav.top a:hover{color:var(--accent)}
 
-.hero{padding:clamp(3rem,8vw,5.5rem) 0 clamp(2rem,5vw,3.5rem); border-bottom:1px solid var(--line)}
-.hero h1{font-size:clamp(2.6rem,7vw,4.4rem); margin:0 0 .5rem}
-.hero .sub{font-size:clamp(1rem,1.8vw,1.15rem); color:var(--muted); margin:0 0 1.2rem; max-width:60ch}
-.cta{display:flex; flex-wrap:wrap; gap:.6rem; margin:1.4rem 0 1rem}
+.hero{padding:clamp(3rem,8vw,5rem) 0 clamp(2rem,5vw,3rem); border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(2.6rem,7vw,4.2rem); margin:0 0 .4rem}
+.hero .sub{font-size:clamp(1.02rem,2vw,1.2rem); color:var(--muted); margin:0; max-width:64ch}
+.cta{display:flex; flex-wrap:wrap; gap:.6rem; margin:1.3rem 0 .9rem}
 .btn{display:inline-flex; align-items:center; gap:.5rem; padding:.6rem 1rem; border:1px solid var(--line-strong);
 	border-radius:6px; text-decoration:none; font-size:.92rem; background:var(--card); box-shadow:var(--shadow)}
 .btn.primary{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
 .btn:hover{transform:translateY(-1px); color:inherit}
 .btn.primary:hover{color:var(--accent-ink)}
-.facts{display:flex; flex-wrap:wrap; gap:.45rem; list-style:none; padding:0; margin:1.1rem 0 0; font-size:.82rem}
+.facts{display:flex; flex-wrap:wrap; gap:.45rem; list-style:none; padding:0; margin:1rem 0 0; font-size:.82rem}
 .facts li{border:1px solid var(--line); border-radius:999px; padding:.22rem .7rem; color:var(--muted); background:var(--card)}
 
-section{padding:clamp(2.4rem,5vw,3.6rem) 0; border-bottom:1px solid var(--line)}
-section:last-of-type{border-bottom:0}
-.kicker{font-size:.76rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:600; margin:0 0 .35rem}
+nav.toc{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:.6rem; margin:1.4rem 0 0}
+nav.toc a{display:block; text-decoration:none; background:var(--card); border:1px solid var(--line); border-radius:8px;
+	padding:.7rem .85rem; box-shadow:var(--shadow)}
+nav.toc a:hover{border-color:var(--accent)}
+nav.toc .n{display:block; font-family:var(--mono); font-size:.72rem; color:var(--accent)}
+nav.toc .t{font-family:var(--serif); font-size:1rem}
+nav.toc .d{display:block; font-size:.8rem; color:var(--muted); margin-top:.1rem}
 
-ol.loop{list-style:none; padding:0; margin:1.4rem 0 0; display:grid; gap:.7rem}
-ol.loop li{display:grid; grid-template-columns:2.2rem 1fr; gap:.9rem; padding:1rem 1.1rem; background:var(--card);
+section{padding:clamp(2.2rem,5vw,3.4rem) 0; border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.kicker{font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:600; margin:0 0 .35rem}
+
+ol.loop{list-style:none; padding:0; margin:1.3rem 0 0; display:grid; gap:.65rem}
+ol.loop li{display:grid; grid-template-columns:2.1rem 1fr; gap:.9rem; padding:.95rem 1.05rem; background:var(--card);
 	border:1px solid var(--line); border-radius:8px; box-shadow:var(--shadow)}
 ol.loop h3{margin:0}
 ol.loop p{margin:.25rem 0 0; font-size:.95rem}
-ol.loop .artifact{color:var(--muted); font-family:var(--mono); font-size:.78rem}
-.step{display:inline-grid; place-items:center; width:2.2rem; height:2.2rem; border-radius:50%;
-	background:var(--accent); color:var(--accent-ink); font-family:var(--mono); font-size:.95rem; font-weight:600}
+ol.loop .artifact{color:var(--muted); font-family:var(--mono); font-size:.76rem}
+.step{display:inline-grid; place-items:center; width:2.1rem; height:2.1rem; border-radius:50%;
+	background:var(--accent); color:var(--accent-ink); font-family:var(--mono); font-size:.92rem; font-weight:600}
+
+ol.steps{counter-reset:step; list-style:none; padding:0; margin:1.2rem 0 0; display:grid; gap:.6rem}
+ol.steps li{counter-increment:step; position:relative; padding:.85rem 1rem .85rem 3.1rem; background:var(--card);
+	border:1px solid var(--line); border-radius:8px}
+ol.steps li::before{content:counter(step); position:absolute; left:.85rem; top:.9rem; width:1.5rem; height:1.5rem;
+	display:grid; place-items:center; border-radius:4px; background:var(--accent-soft); color:var(--accent);
+	font-family:var(--mono); font-size:.76rem}
+ol.steps h3{margin:0 0 .2rem; font-size:1rem}
+ol.steps p{margin:0; font-size:.93rem}
 
 .tablewrap{overflow-x:auto; margin:1.2rem 0 0; border:1px solid var(--line); border-radius:8px; background:var(--card)}
 table{border-collapse:collapse; width:100%; font-size:.9rem; min-width:720px}
@@ -93,6 +109,7 @@ th,td{text-align:left; vertical-align:top; padding:.7rem .9rem; border-bottom:1p
 thead th{font-family:var(--sans); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
 tbody tr:last-child th, tbody tr:last-child td{border-bottom:0}
 tbody th{white-space:nowrap; font-family:var(--sans); font-size:.9rem; font-weight:600}
+tbody th code{white-space:nowrap}
 .num{display:inline-grid; place-items:center; width:1.45rem; height:1.45rem; margin-right:.5rem; border-radius:4px;
 	background:var(--accent-soft); color:var(--accent); font-family:var(--mono); font-size:.78rem}
 
@@ -101,15 +118,24 @@ tbody th{white-space:nowrap; font-family:var(--sans); font-size:.9rem; font-weig
 .callout p{margin:.3rem 0}
 .callout strong{font-family:var(--serif)}
 
-dl.pool{display:grid; grid-template-columns:max-content 1fr; gap:.35rem 1rem; font-size:.9rem; margin:.8rem 0 0}
+dl.pool{display:grid; grid-template-columns:max-content 1fr; gap:.4rem 1.1rem; font-size:.9rem; margin:.9rem 0 0; max-width:76ch}
 dl.pool dt{font-family:var(--mono); color:var(--accent); font-size:.82rem; padding-top:.15rem}
-dl.pool dd{margin:0; color:var(--ink)}
+dl.pool dd{margin:0}
+@media (max-width:640px){dl.pool{grid-template-columns:1fr} dl.pool dt{padding-top:.4rem}}
 
 nav.jump{display:flex; flex-wrap:wrap; gap:.45rem; margin:1.1rem 0 0}
 nav.jump a{font-size:.84rem; text-decoration:none; border:1px solid var(--line); border-radius:999px;
 	padding:.28rem .75rem; background:var(--card); color:var(--muted)}
 nav.jump a:hover{border-color:var(--accent); color:var(--accent)}
 nav.jump .count{font-family:var(--mono); font-size:.76rem; color:var(--accent)}
+
+.phases{display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:.8rem; margin-top:1.1rem}
+.phase{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.95rem 1.05rem; box-shadow:var(--shadow)}
+.phase h3{margin:.1rem 0 .4rem; font-size:1.05rem}
+.phase p{font-size:.9rem; margin:.35rem 0}
+.phase-num{margin:0; font-family:var(--mono); font-size:.74rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+.phase .gate{margin-top:.45rem}
+.phase .gate code{background:transparent; padding:0; color:var(--muted)}
 
 .group{margin-top:2.2rem}
 .group h3{font-size:1.3rem; margin:0 0 .3rem}
@@ -120,22 +146,38 @@ nav.jump .count{font-family:var(--mono); font-size:.76rem; color:var(--accent)}
 .lens-id code{background:transparent; padding:0; color:var(--muted); font-size:.76rem}
 .lens p{font-size:.92rem; margin:.45rem 0 0}
 .theory{color:var(--muted); font-style:italic; font-size:.86rem !important}
-.label{display:block; font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent);
-	font-weight:600; margin-bottom:.1rem}
+.label{display:block; font-size:.66rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent);
+	font-weight:600; margin-bottom:.08rem}
+
+figure.diagram{margin:1.3rem 0 0}
+figure.diagram svg{width:100%; height:auto; display:block; background:var(--card); border:1px solid var(--line);
+	border-radius:10px; padding:.4rem}
+figure.diagram figcaption{font-size:.82rem; color:var(--muted); margin-top:.45rem; max-width:80ch}
+.diagram .node{fill:var(--card); stroke:var(--line-strong); stroke-width:1.2}
+.diagram .band{fill:var(--accent-soft); stroke:var(--accent); stroke-opacity:.3}
+.diagram .reject{fill:var(--card); stroke:var(--accent); stroke-dasharray:4 3}
+.diagram text{font-family:var(--sans); font-size:12.5px; fill:var(--ink)}
+.diagram text.t{font-weight:600}
+.diagram text.s{fill:var(--muted); font-size:10.5px}
+.diagram text.center{text-anchor:middle}
+.diagram text.band-label{fill:var(--accent); font-size:11px; letter-spacing:.06em; text-transform:uppercase}
+.diagram .edge{stroke:var(--muted); stroke-width:1.3; fill:none}
+.diagram .dashed{stroke-dasharray:5 4}
+.diagram .head{fill:var(--muted)}
 
 pre{background:var(--code-bg); color:var(--code-ink); padding:1rem 1.1rem; border-radius:8px; overflow-x:auto;
 	font-family:var(--mono); font-size:.85rem; line-height:1.5; margin:1rem 0}
 pre code{background:transparent; padding:0; color:inherit; font-size:inherit}
 .two{display:grid; grid-template-columns:1fr 1fr; gap:1.6rem; align-items:start}
-@media (max-width:760px){.two{grid-template-columns:1fr} nav.top{display:none} .site .wrap{min-height:52px}}
+@media (max-width:760px){.two{grid-template-columns:1fr} nav.top{display:none}}
 
 footer.site{padding:2rem 0 3rem; color:var(--muted); font-size:.85rem}
 footer.site .wrap{display:flex; flex-wrap:wrap; gap:.6rem 1.4rem; justify-content:space-between}
 footer.site a{color:var(--muted)}
 @media print{
-	header.site,nav.top,.cta{display:none}
-	body{background:#fff; color:#000; font-size:11pt}
-	.lens,ol.loop li,.tablewrap{box-shadow:none}
+	header.site,nav.top,nav.toc,.cta{display:none}
+	body{background:#fff; color:#000; font-size:10.5pt}
+	.lens,ol.loop li,ol.steps li,.phase,.tablewrap,figure.diagram svg{box-shadow:none}
 	section{break-inside:avoid}
 }
 </style>
@@ -147,6 +189,10 @@ footer.site a{color:var(--muted)}
 		<a class="wordmark" href="#top">PFCT <span>Platform Completeness and Fitness Test</span></a>
 		<nav class="top" aria-label="Sections">
 			<a href="#run">Run</a>
+			<a href="#intake">Intake</a>
+			<a href="#phases">Phases</a>
+			<a href="#plan">Plan</a>
+			<a href="#execution">Execution</a>
 			<a href="#research">Research</a>
 			<a href="#innovation">Innovation</a>
 			<a href="#frameworks">Frameworks</a>
@@ -168,19 +214,36 @@ footer.site a{color:var(--muted)}
 			<a class="btn" href="https://github.com/nyimbi/pfct/blob/main/docs/methodology.md">Methodology</a>
 		</div>
 		<ul class="facts">
-			<li>29 innovation lenses</li>
+			<li>phases 0 to 10, plus intake</li>
 			<li>9 research stages</li>
-			<li>six-step run loop</li>
+			<li>29 innovation frameworks</li>
+			<li>16 validator gates</li>
 			<li>every gate proven to fail</li>
 		</ul>
+		<nav class="toc" aria-label="Contents">
+			<a href="#run"><span class="n">01</span><span class="t">The shape of a run</span><span class="d">Four layers, one loop, and where the evidence lands.</span></a>
+			<a href="#intake"><span class="n">02</span><span class="t">Intake</span><span class="d">Every input decided without asking anyone.</span></a>
+			<a href="#phases"><span class="n">03</span><span class="t">Phases 0 to 7</span><span class="d">The evidence layer, phase by phase and gate by gate.</span></a>
+			<a href="#plan"><span class="n">04</span><span class="t">Plan and rationalization</span><span class="d">Findings become items, then the plan is attacked.</span></a>
+			<a href="#execution"><span class="n">05</span><span class="t">Execution</span><span class="d">One item, one commit, a gate after every item.</span></a>
+			<a href="#research"><span class="n">06</span><span class="t">Deep research</span><span class="d">Nine stages that stop an invented market.</span></a>
+			<a href="#innovation"><span class="n">07</span><span class="t">Innovation</span><span class="d">Every lens generates; floors, not caps.</span></a>
+			<a href="#frameworks"><span class="n">08</span><span class="t">The frameworks</span><span class="d">All 29 lenses, what each asks and yields.</span></a>
+			<a href="#gates"><span class="n">09</span><span class="t">Gates and judgement</span><span class="d">What is executed, what is judged, and why every gate is proven.</span></a>
+			<a href="#use"><span class="n">10</span><span class="t">Use</span><span class="d">Install, invoke, and choose a normal or deep run.</span></a>
+		</nav>
 	</div>
 </div>
 
 <section id="run">
 	<div class="wrap">
-		<p class="kicker">The loop</p>
-		<h2>Six steps, each leaving what the next reads</h2>
-		<p class="prose muted">A run works on a <code>pfct/</code> branch and stops for nobody. The work is a loop, not a pipeline: a defect found in judgement returns to the loop as a plan item. The run is done when <code>score</code> exits 0, which means every domain's pool and narratives are on record, the target and plan were judged sound, every job works, every check passes, and a fresh reviewer prefers the product to each benchmark.</p>
+		<p class="kicker">Part I: the process</p>
+		<h2>The shape of a run</h2>
+		<p class="prose">A run has four layers. Intake decides every input it needs, from the repository and the operator's environment, without asking a question. Evidence phases 0 to 7 measure the target and write what is true about it. Prescription phases 8 and 9 turn the findings into a plan and then attack that plan until it holds. Execution phase 10 implements the plan, one item per commit, on a dedicated branch.</p>
+		<p class="prose">The validator, <code>bin/pfct_check.py</code>, checks each layer and never runs a phase itself. The agent does the work; the gate says whether an artifact has the shape its own spec requires. No check holds the run: a failed phase check gets a decision, retry differently or move on with a disclosed degradation, and the phases after it still run. The only way a run ends blocked is the execution report, and only when no plan item was completed.</p>
+<figure class="diagram"><svg viewBox="0 0 960 580" role="img" aria-labelledby="dg-m1-t"><defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="head"/></marker></defs><title id="dg-m1-t">A PFCT run in four layers</title><desc>Intake decides every input, phases 0 to 7 measure the repository, phases 8 and 9 plan and attack the plan, phase 10 builds one item at a time. Each layer hands the next its artifacts, and each phase writes a marker.</desc><rect x="8" y="10" width="944" height="92" rx="12" class="band"/><text x="24" y="32" class="t band-label">Intake: no human, every input decided</text><rect x="190" y="34" width="740" height="52" rx="8" class="node"/><text x="560.0" y="58.0" class="t center">Fingerprint, stack, credentials, constraints, prior research, competitors, jobs</text><text x="560.0" y="75.0" class="s center">writes docs/pfct/intake.yaml; a default is recorded with its source</text><line x1="560" y1="102" x2="560" y2="128" class="edge" marker-end="url(#m1)"/><text x="560.0" y="120" class="s center">check, repair or default, then phase 0 begins</text><rect x="8" y="130" width="944" height="168" rx="12" class="band"/><text x="24" y="152" class="t band-label">Evidence: phases 0 to 7 measure and write what is true</text><rect x="26" y="172" width="104" height="84" rx="8" class="node"/><text x="78.0" y="212.0" class="t center">0 Inventory</text><text x="78.0" y="229.0" class="s center">users, shape</text><rect x="142" y="172" width="104" height="84" rx="8" class="node"/><text x="194.0" y="212.0" class="t center">1 Controls</text><text x="194.0" y="229.0" class="s center">matrix</text><line x1="130" y1="214" x2="141" y2="214" class="edge" marker-end="url(#m1)"/><rect x="258" y="172" width="104" height="84" rx="8" class="node"/><text x="310.0" y="212.0" class="t center">2 Production</text><text x="310.0" y="229.0" class="s center">read-only</text><line x1="246" y1="214" x2="257" y2="214" class="edge" marker-end="url(#m1)"/><rect x="374" y="172" width="104" height="84" rx="8" class="node"/><text x="426.0" y="212.0" class="t center">3 Lane plan</text><text x="426.0" y="229.0" class="s center">four bands</text><line x1="362" y1="214" x2="373" y2="214" class="edge" marker-end="url(#m1)"/><rect x="490" y="172" width="104" height="84" rx="8" class="node"/><text x="542.0" y="212.0" class="t center">4 Cross-cut</text><text x="542.0" y="229.0" class="s center">lanes 10-19</text><line x1="478" y1="214" x2="489" y2="214" class="edge" marker-end="url(#m1)"/><rect x="606" y="172" width="104" height="84" rx="8" class="node"/><text x="658.0" y="212.0" class="t center">5 Domains</text><text x="658.0" y="229.0" class="s center">lanes 20+</text><line x1="594" y1="214" x2="605" y2="214" class="edge" marker-end="url(#m1)"/><rect x="722" y="172" width="104" height="84" rx="8" class="node"/><text x="774.0" y="212.0" class="t center">6 Architect</text><text x="774.0" y="229.0" class="s center">whole system</text><line x1="710" y1="214" x2="721" y2="214" class="edge" marker-end="url(#m1)"/><rect x="838" y="172" width="104" height="84" rx="8" class="node"/><text x="890.0" y="212.0" class="t center">7 Findings</text><text x="890.0" y="229.0" class="s center">the ledger</text><line x1="826" y1="214" x2="837" y2="214" class="edge" marker-end="url(#m1)"/><text x="480" y="282" class="s center">Each artifact lands under docs/pfct/; the marker _phases/N.done is the resume point</text><line x1="480" y1="298" x2="480" y2="322" class="edge" marker-end="url(#m1)"/><text x="480.0" y="316" class="s center">findings become work</text><rect x="8" y="324" width="944" height="112" rx="12" class="band"/><text x="24" y="346" class="t band-label">Prescription: phases 8 and 9 turn findings into a plan, then attack it</text><rect x="40" y="348" width="420" height="66" rx="8" class="node"/><text x="250.0" y="379.0" class="t center">8 Plan</text><text x="250.0" y="396.0" class="s center">items with interfaces, steps, tests, rollback, acceptance</text><rect x="500" y="348" width="420" height="66" rx="8" class="node"/><text x="710.0" y="379.0" class="t center">9 Rationalization</text><text x="710.0" y="396.0" class="s center">six passes; plans --strict must exit 0</text><line x1="460" y1="381" x2="499" y2="381" class="edge" marker-end="url(#m1)"/><line x1="910" y1="414" x2="910" y2="444" class="edge" marker-end="url(#m1)"/><rect x="8" y="446" width="944" height="96" rx="12" class="band"/><text x="24" y="468" class="t band-label">Execution: phase 10 is the only phase that edits source</text><rect x="40" y="470" width="880" height="54" rx="8" class="node"/><text x="480.0" y="495.0" class="t center">10 Build, one item at a time</text><text x="480.0" y="512.0" class="s center">dependency order, one commit per item, a gate after every item</text><text x="480" y="562" class="t center">Done when score exits 0.</text></svg><figcaption>Intake decides every input, phases 0 to 7 measure the repository, phases 8 and 9 plan and attack the plan, phase 10 builds one item at a time. Each layer hands the next its artifacts, and each phase writes a marker.</figcaption></figure>
+		<h3>The loop the agent works in</h3>
+		<p class="prose">Inside those layers the agent works a six-step loop. The loop is the working rhythm; the phases are the artifact and gate structure. Understand runs intake and the evidence phases. Aim writes the target the evidence supports. Measure turns the target into checks and records the baseline. Plan is phases 8 and 9. Build is phase 10. Judge is the reviews and the score, which sends defects back into the loop as work.</p>
 		<ol class="loop">
 <li><span class="step">1</span><div><h3>Understand</h3><p>Research the users and their pain, the domain's requirements, the best products job by job, what this product does today (measured by running it), its architecture, and what should exist that no product offers yet.</p><p class="artifact">research notes, controls, architecture inventory</p></div></li>
 <li><span class="step">2</span><div><h3>Aim</h3><p>Set the target: jobs, features, benchmarks, design direction and architecture. A reviewer who did not do the work judges whether it follows from the evidence.</p><p class="artifact">target.yaml, judged</p></div></li>
@@ -192,11 +255,64 @@ footer.site a{color:var(--muted)}
 	</div>
 </section>
 
+<section id="intake">
+	<div class="wrap">
+		<p class="kicker">Part I, layer one</p>
+		<h2>Intake: every input decided</h2>
+		<p class="prose">Intake is the only step that reads the operator's environment to decide how the run will behave. Its record is <code>docs/pfct/intake.yaml</code>, and its check runs before phase 0. Every decision it cannot make from the repository comes from a documented default, recorded with its source, and marks the dependent artifacts <code>provisional: true</code>. Nothing waits for a human.</p>
+<ol class="steps"><li><h3>Tree and prior state</h3><p>Confirm the target is a git working tree, record the dirty baseline without requiring a clean tree, create pfct/&lt;run-id&gt;, and fingerprint every path outside the write roots. An existing _complete takes the recheck route instead of a silent re-run.</p></li><li><h3>Stack resolution</h3><p>Walk a detection ladder over manifests, lockfiles and entry points. Every derived field carries a source and a confidence; unknown is preferred to a guess.</p></li><li><h3>Credential discovery</h3><p>Try a pinned path, repository conventions, then a password-store lookup, and verify each with a read-only query. The record says where the credential came from and whether it worked; the value is never written, printed or echoed. With nothing verified, the run falls back to static evidence and records the coverage debt.</p></li><li><h3>Constraints</h3><p>Read config/CONSTRAINTS.md when present; otherwise infer the constraints from the repository.</p></li><li><h3>Prior research inventory</h3><p>Search docs/research, docs/adrs and docs/architecture, and record each topic's path, kind and intended use, so competitor research is not bought twice.</p></li><li><h3>Competitive landscape</h3><p>Run the nine-stage deep research over the market. If no admissible competitor is found, record the landscape as unproven; the run never invents a market.</p></li><li><h3>Core jobs</h3><p>Derive the jobs the product serves from the quickstart, the docs or the OpenAPI operation tags.</p></li></ol>
+		<div class="callout"><p><strong>Credentials are read, never kept.</strong> A credential is verified with a read-only query and recorded by where it came from and whether it worked. The value is never written, printed or echoed. If nothing verifies, the run falls back to static evidence and records the coverage debt rather than guessing.</p></div>
+	</div>
+</section>
+
+<section id="phases">
+	<div class="wrap">
+		<p class="kicker">Part I, layer two</p>
+		<h2>Phases 0 to 7: evidence</h2>
+		<p class="prose">Each phase writes artifacts under <code>docs/pfct/</code>; then the validator checks them. A phase that fails gets a decision: retry differently, up to two attempts, or move on. Moving on writes the marker with <code>status: degraded</code>, <code>decision: move_on</code> and a reason, and the run continues. Completion is a marker, <code>docs/pfct/_phases/&lt;n&gt;.done</code>, holding the phase number, a timestamp, an input hash over the phase's files, and the gate output. The markers are what make a run resumable: a later session starts at the first phase without one.</p>
+<div class="phases"><article class="phase"><p class="phase-num">Phase 0</p><h3>Inventory and users</h3><p><span class="label">Writes</span>00-inventory.yaml and .md (size and shape from the dissection), 00-users.yaml (segments, jobs, pains, each with evidence and a strength)</p><p><span class="label">Why it exists</span>No lane may claim an ergonomic or innovation verdict before the users are named.</p><p class="gate"><span class="label">Gate</span><code>phase0</code></p></article><article class="phase"><p class="phase-num">Phase 1</p><h3>Control matrix</h3><p><span class="label">Writes</span>01-controls.yaml and .md: a file-level control matrix, plus its two inverse signals, controls that exist without a caller and callers that reach no control</p><p><span class="label">Why it exists</span>Authorization that is declared but never called, or called without a control, is invisible in a code review and visible here.</p><p class="gate"><span class="label">Gate</span><code>phase1</code></p></article><article class="phase"><p class="phase-num">Phase 2</p><h3>Production evidence</h3><p><span class="label">Writes</span>02-prod-evidence.md and one evidence/&lt;session&gt;.yaml per read-only session, with the raw queries</p><p><span class="label">Why it exists</span>What production actually contains, proved by read-only SQL. When access fails, the refusal and the static fallback go to coverage-debt.md, dependents are blocked, and the run continues.</p><p class="gate"><span class="label">Gate</span><code>phase2</code></p></article><article class="phase"><p class="phase-num">Phase 3</p><h3>Lane plan</h3><p><span class="label">Writes</span>03-lanes.yaml and .md: the dissection becomes reviewable parts, each domain scored into one of four bands by sensitivity, user impact and the other dissection factors</p><p><span class="label">Why it exists</span>The scoring fixes which domains get a deep lane, before the lanes are written.</p><p class="gate"><span class="label">Gate</span><code>phase3</code></p></article><article class="phase"><p class="phase-num">Phase 4</p><h3>Cross-cutting lanes 10 to 19</h3><p><span class="label">Writes</span>1N-&lt;name&gt;.md and a marker for each: core platform census, API contract, silent failures, migrations, gates, deploy, pipelines, indexes, page audit, visual review</p><p><span class="label">Why it exists</span>One technique applied to the whole platform, independent of any domain, so a platform-wide defect cannot hide inside a single lane.</p><p class="gate"><span class="label">Gate</span><code>phase4, then the lane checks</code></p></article><article class="phase"><p class="phase-num">Phase 5</p><h3>Domain lanes 20 onward</h3><p><span class="label">Writes</span>One NN-&lt;domain&gt;.md and marker per domain: measured findings with four-axis severity, architecture and control flow diagrams, innovation analysis, and a quality bar</p><p><span class="label">Why it exists</span>The domain is where users actually meet the product; the lane measures it and joins it to research.</p><p class="gate"><span class="label">Gate</span><code>phase5, then the lane checks</code></p></article><article class="phase"><p class="phase-num">Phase 6</p><h3>Architecture synthesis</h3><p><span class="label">Writes</span>90-architecture.md with a rendered dependency graph, 90-services.yaml, 90-dedup.yaml, 91-workstreams.md</p><p><span class="label">Why it exists</span>The platform seen whole: services and owners, duplicate capabilities, and the workstreams that fix them. The graph is drawn from the phase 0 edges, not from memory of the lanes.</p><p class="gate"><span class="label">Gate</span><code>phase6</code></p></article><article class="phase"><p class="phase-num">Phase 7</p><h3>Roadmap, completion and reviews</h3><p><span class="label">Writes</span>99-roadmap.md, the run verdict, 99-completion-report.yaml, governance.yaml, sources.yaml, manual-checks.md, disclosures.md, out-of-scope.md, reviews.yaml, and findings.yaml</p><p><span class="label">Why it exists</span>The ledger: every finding carries a verify_cmd, an expected post-fix state, a status, a history and evidence ids. _complete is written last, after every other gate passes.</p><p class="gate"><span class="label">Gate</span><code>phase7</code></p></article></div>
+	</div>
+</section>
+
+<section id="plan">
+	<div class="wrap">
+		<p class="kicker">Part I, layer three</p>
+		<h2>Phases 8 and 9: plan, then attack the plan</h2>
+		<p class="prose">Phase 8 turns findings into work: <code>docs/plans/pfct/plan.yaml</code>, one <code>items/&lt;id&gt;.md</code> per item, workstream files, milestones and a README. A plan item must cite a finding or a capability; an item that cites neither is rejected. Each item carries ten sections, and the gate checks every one.</p>
+		<div class="tablewrap">
+			<table>
+				<caption>The ten sections of a plan item. The depth contract: a junior engineer can implement the item without making a technical, architectural, structural or algorithmic decision.</caption>
+				<thead><tr><th scope="col">Section</th><th scope="col">Requirement</th></tr></thead>
+<tbody><tr><th scope="row"><code>Context and evidence</code></th><td>Cites at least one of the item's findings or capabilities.</td></tr><tr><th scope="row"><code>Target state</code></th><td>Observable facts after the change.</td></tr><tr><th scope="row"><code>Decisions closed</code></th><td>A table of decision, chosen, rejected and why, with at least two rows.</td></tr><tr><th scope="row"><code>Files touched</code></th><td>Exact paths, each marked new or modified.</td></tr><tr><th scope="row"><code>Interfaces</code></th><td>Types, signatures, DDL or wire formats, verbatim.</td></tr><tr><th scope="row"><code>Algorithm and complexity</code></th><td>The algorithm, its complexity, the rejected alternatives, and a cited archived source.</td></tr><tr><th scope="row"><code>Implementation steps</code></th><td>Ordered, with no branches.</td></tr><tr><th scope="row"><code>Tests</code></th><td>Exact cases with expected values.</td></tr><tr><th scope="row"><code>Migration and rollback</code></th><td>Forward and back, in order.</td></tr><tr><th scope="row"><code>Acceptance</code></th><td>Contains the item's exit_test from plan.yaml.</td></tr></tbody>
+			</table>
+		</div>
+		<p class="prose muted">The gate also rejects an item containing <code>TBD</code>, <code>TODO</code>, <code>to be decided</code>, <code>choose between</code>, <code>as appropriate</code> or <code>if needed</code> outside a code fence. A plan that leaves a decision to the implementer is not a plan.</p>
+		<h3>Phase 9: six passes over the draft</h3>
+		<p class="prose">Phase 9 attacks the plan and proves it against the code it claims to change. Each pass is recorded in <code>rationalization.md</code>, and <code>plans --strict</code> must exit 0 before execution can start.</p>
+<ol class="steps"><li><h3>Completeness</h3><p>Every finding, capability, quality failure and file disposition traces to an item, or is exempt by a fixed, disputed or unverifiable status with evidence. Four ledgers, each walk recorded.</p></li><li><h3>Correctness</h3><p>Each Files touched path exists or is marked new; each named symbol exists.</p></li><li><h3>Implementability</h3><p>Every step can be executed without a decision.</p></li><li><h3>Reliability</h3><p>Each item states what happens when its dependency fails, is slow or is unavailable.</p></li><li><h3>Robustness</h3><p>Each item states its failure modes and how they surface.</p></li><li><h3>Detail</h3><p>Tests pin exact values; the item reuses existing helpers, adds no abstraction with a single caller, and introduces no dependency the task does not require.</p></li></ol>
+	</div>
+</section>
+
+<section id="execution">
+	<div class="wrap">
+		<p class="kicker">Part I, layer four</p>
+		<h2>Phase 10: execution</h2>
+		<p class="prose">Phase 10 is the only phase that edits the repository's own source. It starts only when four preconditions hold: <code>plans --strict</code> exits 0, the intake fingerprint still matches outside the docs roots, the run branch is checked out, and <code>docs/plans/pfct/execution/todo.yaml</code> has one entry per plan item. Items run in dependency order, never in plan order.</p>
+<figure class="diagram"><svg viewBox="0 0 960 240" role="img" aria-labelledby="dg-m4-t"><defs><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="head"/></marker></defs><title id="dg-m4-t">One plan item in phase 10</title><desc>Read the item and the nearest analogues, record a baseline, implement the smallest diff, verify against the exit test and the repository&#x27;s own lint and typecheck, audit the diff for slop, commit only the declared files, record the sha and output, then run the execution gate before the next item.</desc><rect x="30" y="30" width="210" height="62" rx="8" class="node"/><text x="135.0" y="59.0" class="t center">Read</text><text x="135.0" y="76.0" class="s center">item, files, analogues</text><rect x="266" y="30" width="210" height="62" rx="8" class="node"/><text x="371.0" y="59.0" class="t center">Baseline</text><text x="371.0" y="76.0" class="s center">existing tests first</text><line x1="240" y1="61" x2="265" y2="61" class="edge" marker-end="url(#m4)"/><rect x="502" y="30" width="210" height="62" rx="8" class="node"/><text x="607.0" y="59.0" class="t center">Implement</text><text x="607.0" y="76.0" class="s center">smallest diff</text><line x1="476" y1="61" x2="501" y2="61" class="edge" marker-end="url(#m4)"/><rect x="738" y="30" width="210" height="62" rx="8" class="node"/><text x="843.0" y="59.0" class="t center">Verify</text><text x="843.0" y="76.0" class="s center">tests, exit test, lint</text><line x1="712" y1="61" x2="737" y2="61" class="edge" marker-end="url(#m4)"/><rect x="738" y="150" width="210" height="62" rx="8" class="node"/><text x="843.0" y="179.0" class="t center">Slop audit</text><text x="843.0" y="196.0" class="s center">fix before commit</text><rect x="502" y="150" width="210" height="62" rx="8" class="node"/><text x="607.0" y="179.0" class="t center">Commit</text><text x="607.0" y="196.0" class="s center">declared files only</text><line x1="738" y1="181" x2="713" y2="181" class="edge" marker-end="url(#m4)"/><rect x="266" y="150" width="210" height="62" rx="8" class="node"/><text x="371.0" y="179.0" class="t center">Record</text><text x="371.0" y="196.0" class="s center">sha and output</text><line x1="502" y1="181" x2="477" y2="181" class="edge" marker-end="url(#m4)"/><rect x="30" y="150" width="210" height="62" rx="8" class="node"/><text x="135.0" y="179.0" class="t center">Gate</text><text x="135.0" y="196.0" class="s center">pfct-check execution</text><line x1="266" y1="181" x2="241" y2="181" class="edge" marker-end="url(#m4)"/><line x1="843" y1="92" x2="843" y2="148" class="edge" marker-end="url(#m4)"/><polyline points="30,181 14,181 14,16 135,16 135,28" class="edge dashed" marker-end="url(#m4)"/><text x="330" y="12" class="s center">next item in dependency order</text><polyline points="607,92 607,118 660,118 660,94" class="edge dashed" marker-end="url(#m4)"/><text x="610" y="112" class="s center">the plan and the code disagree: amend the item</text></svg><figcaption>Read the item and the nearest analogues, record a baseline, implement the smallest diff, verify against the exit test and the repository&#x27;s own lint and typecheck, audit the diff for slop, commit only the declared files, record the sha and output, then run the execution gate before the next item.</figcaption></figure>
+<ol class="steps"><li><h3>Read</h3><p>Read the item in full, its Files touched, and the two nearest analogous files. Search first for the helper, algorithm or pattern the item would otherwise reimplement.</p></li><li><h3>Start</h3><p>Set the todo entry to in_progress, increment attempts, and record a baseline_output by running the touched area's existing tests. A failure that was already there is never read as one the item caused.</p></li><li><h3>Implement</h3><p>Follow the steps exactly, with the smallest diff that satisfies the item. If the plan and the code disagree, amend the item and record the deviation before changing anything else.</p></li><li><h3>Verify</h3><p>Run the item's tests, then its exit_test, then the repository's own lint and typecheck commands, and record the output. Record the fact when the repository defines no such commands.</p></li><li><h3>Audit for slop</h3><p>Read the diff line by line against the slop table: hallucinated surface, duplication, scaffold debris, over-abstraction, boilerplate, test slop and style drift. Fix it before committing.</p></li><li><h3>Commit</h3><p>Only when exit_test passes, commit only the item's declared files, message pfct(&lt;id&gt;): &lt;title&gt;, and append the short sha to git.yaml.</p></li><li><h3>Record</h3><p>Set status done, and record the short sha and the exit_output.</p></li><li><h3>Check</h3><p>Run pfct_check.py execution. A failure is fixed in the todo entry before the next item starts.</p></li></ol>
+		<h3>What the execution gate enforces</h3>
+		<p class="prose">Every done item has a commit sha and an <code>exit=</code> token; at most one item is in progress; a dependent is not done while its dependency is not; a blocked item names its blocker. A done item's commit may touch only the files the item listed, and a source change outside the docs roots since intake fails the plans gate. The report carries one <code>Run status</code> line: <code>complete</code> needs every item done, <code>complete with degradation</code> needs at least one, and <code>blocked</code> needs none.</p>
+		<h3>Where a stop used to be</h3>
+<dl class="pool"><dt>The plan is wrong</dt><dd>Record the deviation in the item, amend the plan, and resume the item.</dd><dt>A dependency is blocked</dt><dd>Dependents are skipped with the blocker named; independent items continue.</dd><dt>A merge conflict appears</dt><dd>Reapply the item's change once on the current HEAD. Still conflicting, the item is blocked and the run continues.</dd><dt>A commit hook rejects</dt><dd>Retried once; a second failure marks the item blocked with blocker: commit-hook. The run never uses --no-verify.</dd><dt>Most items end blocked</dt><dd>The run still reaches the report. Its status is blocked only when no item is done.</dd></dl>
+	</div>
+</section>
+
 <section id="research">
 	<div class="wrap">
-		<p class="kicker">Part I</p>
+		<p class="kicker">Part II</p>
 		<h2>Deep research: nine stages</h2>
-		<p class="prose muted">Research is what stops an agent from inventing for a market it imagined. Each stage produces something the next consumes, and skipping one shows in the report. The protocol is written out in <a href="https://github.com/nyimbi/pfct/blob/main/docs/methodology.md">docs/methodology.md</a>, with the diagrams and worked examples.</p>
+		<p class="prose">Research is what stops an agent from inventing for a market it imagined. Each stage produces something the next consumes, and skipping one shows in the report. The protocol is written out in <a href="https://github.com/nyimbi/pfct/blob/main/docs/methodology.md">docs/methodology.md</a>, with the diagrams and worked examples.</p>
+<figure class="diagram"><svg viewBox="0 0 960 250" role="img" aria-labelledby="dg-m2-t"><defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="head"/></marker></defs><title id="dg-m2-t">The nine research stages</title><desc>Interpret, decompose, plan, execute, ground, quantify, synthesize and report, then interrogate the result; a score of 1 or less sends the work back to execution, and the coverage list decides what complete means.</desc><line x1="30" y1="62" x2="52" y2="62" class="edge" marker-end="url(#m2)"/><text x="16" y="54" class="s center">question</text><rect x="60" y="34" width="160" height="56" rx="8" class="node"/><text x="140.0" y="60.0" class="t center">1 Interpret</text><text x="140.0" y="77.0" class="s center">frame and question</text><rect x="236" y="34" width="160" height="56" rx="8" class="node"/><text x="316.0" y="60.0" class="t center">2 Decompose</text><text x="316.0" y="77.0" class="s center">sub-question DAG</text><line x1="220" y1="62" x2="235" y2="62" class="edge" marker-end="url(#m2)"/><rect x="412" y="34" width="160" height="56" rx="8" class="node"/><text x="492.0" y="60.0" class="t center">3 Plan</text><text x="492.0" y="77.0" class="s center">queries and criteria</text><line x1="396" y1="62" x2="411" y2="62" class="edge" marker-end="url(#m2)"/><rect x="588" y="34" width="160" height="56" rx="8" class="node"/><text x="668.0" y="60.0" class="t center">4 Execute</text><text x="668.0" y="77.0" class="s center">archived findings</text><line x1="572" y1="62" x2="587" y2="62" class="edge" marker-end="url(#m2)"/><rect x="764" y="34" width="160" height="56" rx="8" class="node"/><text x="844.0" y="60.0" class="t center">5 Ground</text><text x="844.0" y="77.0" class="s center">standards</text><line x1="748" y1="62" x2="763" y2="62" class="edge" marker-end="url(#m2)"/><rect x="764" y="150" width="160" height="56" rx="8" class="node"/><text x="844.0" y="176.0" class="t center">6 Quantify</text><text x="844.0" y="193.0" class="s center">numbers, units, dates</text><rect x="588" y="150" width="160" height="56" rx="8" class="node"/><text x="668.0" y="176.0" class="t center">7 Synthesize</text><text x="668.0" y="193.0" class="s center">patterns and gaps</text><line x1="764" y1="178" x2="749" y2="178" class="edge" marker-end="url(#m2)"/><rect x="412" y="150" width="160" height="56" rx="8" class="node"/><text x="492.0" y="176.0" class="t center">8 Report</text><text x="492.0" y="193.0" class="s center">audit, synthesis, report</text><line x1="588" y1="178" x2="573" y2="178" class="edge" marker-end="url(#m2)"/><rect x="236" y="150" width="160" height="56" rx="8" class="node"/><text x="316.0" y="176.0" class="t center">9 Interrogate</text><text x="316.0" y="193.0" class="s center">scores, weakest claim, repairs</text><line x1="412" y1="178" x2="397" y2="178" class="edge" marker-end="url(#m2)"/><line x1="844" y1="90" x2="844" y2="148" class="edge" marker-end="url(#m2)"/><text x="316" y="232" class="s center">verdict, six scores, the weakest claim and its repair</text><polyline points="316,150 316,118 668,118 668,92" class="edge dashed" marker-end="url(#m2)"/><text x="492" y="112" class="s center">a score of 1 or less: repair, then research again</text></svg><figcaption>Interpret, decompose, plan, execute, ground, quantify, synthesize and report, then interrogate the result; a score of 1 or less sends the work back to execution, and the coverage list decides what complete means.</figcaption></figure>
 		<div class="tablewrap">
 			<table>
 				<caption>The nine stages, the artifact each hands on, and the failure it prevents.</caption>
@@ -233,9 +349,10 @@ footer.site a{color:var(--muted)}
 
 <section id="innovation">
 	<div class="wrap">
-		<p class="kicker">Part II</p>
+		<p class="kicker">Part III</p>
 		<h2>Innovation: every lens generates</h2>
 		<p class="prose">The lenses are not a menu to choose a favourite from. Each is run against the same research, and each is expected to produce candidates. A lens that produces nothing writes down what it searched. The pool is the unit of evidence: it holds the kept and the rejected candidates alike, so a reader can see what was considered and why it lost.</p>
+<figure class="diagram"><svg viewBox="0 0 960 350" role="img" aria-labelledby="dg-m3-t"><defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="head"/></marker></defs><title id="dg-m3-t">From research to a plan item</title><desc>Research evidence names the pains and jobs; the lenses produce candidates; the pool keeps the rejected ones with a reason; the evidence check keeps only what a source, finding or workaround supports; Kano and the deepening columns make each kept candidate testable; then it becomes a plan item with a first test.</desc><rect x="20" y="30" width="200" height="64" rx="8" class="node"/><text x="120.0" y="60.0" class="t center">Research evidence</text><text x="120.0" y="77.0" class="s center">sources and findings with ids</text><rect x="250" y="30" width="200" height="64" rx="8" class="node"/><text x="350.0" y="60.0" class="t center">Pains and jobs</text><text x="350.0" y="77.0" class="s center">P-01, J-01, measured</text><rect x="480" y="30" width="210" height="64" rx="8" class="node"/><text x="585.0" y="60.0" class="t center">29 lenses</text><text x="585.0" y="77.0" class="s center">each generates or records why not</text><rect x="720" y="30" width="220" height="64" rx="8" class="node"/><text x="830.0" y="60.0" class="t center">Candidate pool</text><text x="830.0" y="77.0" class="s center">kept and rejected, one table</text><line x1="220" y1="62" x2="249" y2="62" class="edge" marker-end="url(#m3)"/><line x1="450" y1="62" x2="479" y2="62" class="edge" marker-end="url(#m3)"/><line x1="690" y1="62" x2="719" y2="62" class="edge" marker-end="url(#m3)"/><line x1="830" y1="94" x2="830" y2="148" class="edge" marker-end="url(#m3)"/><rect x="720" y="150" width="220" height="64" rx="8" class="node"/><text x="830.0" y="180.0" class="t center">Evidence check</text><text x="830.0" y="197.0" class="s center">source id, finding id, or workaround</text><rect x="440" y="150" width="250" height="64" rx="8" class="node"/><text x="565.0" y="180.0" class="t center">Kano and deepening</text><text x="565.0" y="197.0" class="s center">must-be-true, first test, risk</text><rect x="180" y="150" width="230" height="64" rx="8" class="node"/><text x="295.0" y="180.0" class="t center">Plan item</text><text x="295.0" y="197.0" class="s center">with its first test</text><line x1="719" y1="182" x2="691" y2="182" class="edge" marker-end="url(#m3)"/><line x1="439" y1="182" x2="411" y2="182" class="edge" marker-end="url(#m3)"/><line x1="180" y1="182" x2="131" y2="182" class="edge" marker-end="url(#m3)"/><rect x="20" y="150" width="110" height="64" rx="8" class="node"/><text x="75.0" y="180.0" class="t center">Exit test</text><text x="75.0" y="197.0" class="s center">acceptance</text><polyline points="790,214 790,262 690,262" class="edge dashed" marker-end="url(#m3)"/><rect x="590" y="236" width="300" height="52" rx="8" class="node reject"/><text x="740.0" y="260.0" class="t center">Rejected, with the reason</text><text x="740.0" y="277.0" class="s center">then generate more until the floor is met</text><text x="480" y="320" class="s center">Floors: 15 candidates and 5 kept in a normal run; 40 and 20 in a deep run. Every lens contributes, and every kept candidate carries its Kano class.</text></svg><figcaption>Research evidence names the pains and jobs; the lenses produce candidates; the pool keeps the rejected ones with a reason; the evidence check keeps only what a source, finding or workaround supports; Kano and the deepening columns make each kept candidate testable; then it becomes a plan item with a first test.</figcaption></figure>
 		<div class="callout">
 			<p><strong>Floors, not caps.</strong> A normal run produces at least 15 candidates per domain and keeps 5; a deep run produces at least 40 and keeps 20. There is no ceiling: every candidate that passes the evidence check is kept and planned.</p>
 			<p>Normal runs apply six lenses per domain (jobs to be done, lead users, TRIZ contradictions, autopilot, inversion, Kano). Deep runs apply all 29.</p>
@@ -261,7 +378,7 @@ footer.site a{color:var(--muted)}
 
 <section id="frameworks">
 	<div class="wrap">
-		<p class="kicker">Part II, catalogued</p>
+		<p class="kicker">Part III, catalogued</p>
 		<h2>The 29 frameworks, in the kit's own grouping</h2>
 		<p class="prose muted">Each card names the lens, its source, what it asks during a run, and what it generates. They are grouped as Part II of the methodology groups them: demand, inventing, systems, transactions, behaviour, and design reasoning. The list is read from <code>pfct_gates/lanes.py</code>, the same registry the gate uses, so the page cannot quietly omit a lens.</p>
 		<nav class="jump" aria-label="Lens groups">
@@ -306,13 +423,24 @@ footer.site a{color:var(--muted)}
 
 <section id="gates">
 	<div class="wrap">
-		<p class="kicker">Part III</p>
-		<h2>Facts are executed; quality is judged</h2>
+		<p class="kicker">Part IV</p>
+		<h2>Gates and judgement</h2>
 		<p class="prose">A gate proves a fact: a file exists, a heading matches, a count adds up, an example runs, a command prints what the document says it prints. It cannot say whether a finding is true or a design is good. That verdict comes from a reviewer with a fresh context, who gives reasons, and whose review ends in a change rather than a note.</p>
+		<h3>The validator's gates</h3>
+		<p class="prose"><code>bin/pfct_check.py</code> runs these gates; <code>all</code> runs them in order, and one can be run by name. <code>--strict</code> turns structural advisories into failures. <code>--force</code> removes the phase markers, writes <code>_resumable</code>, and runs the requested checks again; it deletes no artifacts.</p>
+		<div class="tablewrap">
+			<table>
+				<caption>What each gate checks. A failed phase is reported and never blocks the phases after it.</caption>
+				<thead><tr><th scope="col">Gate</th><th scope="col">What it checks</th></tr></thead>
+<tbody><tr><th scope="row"><code>intake</code></th><td>intake.yaml exists and its derived fields carry sources</td></tr><tr><th scope="row"><code>phases</code></th><td>Phase 0 to 7 artifacts and their checks, in order; a failed phase is reported, never blocking later ones</td></tr><tr><th scope="row"><code>lanes</code></th><td>Every lane file: sections, measured tables, four-axis findings, theory and conformance tables, gap triplet</td></tr><tr><th scope="row"><code>verify</code></th><td>Six sub-checks: audit status, backlog, duplicate findings, em-dash and style rules, run-log shape, table shape</td></tr><tr><th scope="row"><code>markers</code></th><td>Each _phases/*.done and _complete has the marker fields</td></tr><tr><th scope="row"><code>recheck</code></th><td>Runs every finding's verify_cmd; a fixed finding whose command still exits 0 is a regression</td></tr><tr><th scope="row"><code>quality</code></th><td>Quality bar rows, benchmarks and quality records</td></tr><tr><th scope="row"><code>plans</code></th><td>Plan items, sections, the open-phrase ban, the fingerprint, and the rationalization passes</td></tr><tr><th scope="row"><code>research</code></th><td>Research topics, archived sources, and findings with sources</td></tr><tr><th scope="row"><code>execution</code></th><td>Todo entries, exit evidence, attempts, scope against Files touched, and the slop scan</td></tr><tr><th scope="row"><code>commits</code></th><td>Checkpoint messages and the ledger in git.yaml</td></tr><tr><th scope="row"><code>capability</code></th><td>Taxonomy and model join, enumerations, hygiene and management clusters, evidence thresholds</td></tr><tr><th scope="row"><code>reviews</code></th><td>One judgement per phase and lane, with a non-failing verdict and found defects matched by fixes</td></tr><tr><th scope="row"><code>lengths</code></th><td>Structural rules on the size and shape of each artifact</td></tr><tr><th scope="row"><code>secrets</code></th><td>Credential-shaped strings in the artifacts and the diff</td></tr><tr><th scope="row"><code>disclosures</code></th><td>Every degradation recorded in disclosures.md</td></tr></tbody>
+			</table>
+		</div>
 		<h3>The kit's own gates</h3>
-		<p class="prose">The kit holds itself to the standard it sets. <code>ci.toml</code> names every gate: the regression suite, the research archive, secret scanning, strict Python types, lint and the site build. Each gate carries a <code>falsify</code> mutation, and <code>require_falsification</code> means a run refuses until every gate has been seen to fail on that mutation. A gate that has only ever passed is a rumour with a colour.</p>
-		<h3>What the gates check, and what they cannot</h3>
-		<p class="prose">Mechanically, the run checks that artifacts have their shape, that evidence ids resolve, that counts agree, that findings are filed, that reviews cover what they found, and that the product actually runs. It cannot check that the research asked the right question, that a plan item is implementable, or that a job delighted the reviewer. Those are recorded as judgement, with the evidence the reviewer re-derived, and they are the part a second opinion is worth most on.</p>
+		<p class="prose">The kit holds itself to the standard it sets. <code>ci.toml</code> names every gate: the regression suite, the research archive, secret scanning, strict Python types, lint and this site build. Each gate carries a <code>falsify</code> mutation, and <code>require_falsification</code> means a run refuses until every gate has been seen to fail on that mutation. A gate that has only ever passed is a rumour with a colour.</p>
+		<h3>Judgement, recorded</h3>
+		<p class="prose"><code>reviews.yaml</code> holds one judgement per phase and per lane: the checks the reviewer made, the defects found and fixed, and the residual risk. A review that found nothing is unfinished. The gate fails a phase whose verdict is <code>fail</code> or whose <code>found</code> list is longer than its <code>fixed</code> and <code>deferred</code> lists, because a defect that is neither fixed nor filed is a defect the run chose to forget.</p>
+		<h3>Records the run keeps</h3>
+<dl class="pool"><dt>RUN-LOG.md</dt><dd>Phase start and end times, failed commands and why, rejected findings, degradations, and the questions written to REQUESTS.md. Append only; a re-run starts a new section.</dd><dt>REQUESTS.md</dt><dd>The decisions the run took on its own. A report, not an inbox; nothing waits for an answer.</dd><dt>disclosures.md</dt><dd>Every degradation, with its reason.</dd><dt>git.yaml</dt><dd>The checkpoint commits and one entry per item commit.</dd></dl>
 	</div>
 </section>
 
@@ -331,7 +459,7 @@ cd pfct
 			<div>
 				<p>Then, in any harness that can read files and run shell:</p>
 				<pre><code>Do a PFCT on this repository.</code></pre>
-				<p>Say "do a deep PFCT" for a deep run: all 29 lenses per domain, more sources, and a longer research protocol. The <a href="https://github.com/nyimbi/pfct/blob/main/prompt.md">protocol</a>, the <a href="https://github.com/nyimbi/pfct/blob/main/docs/methodology.md">methodology</a>, and the <a href="https://github.com/nyimbi/pfct/blob/main/skills/pfct/SKILL.md">skill</a> are in the repository.</p>
+				<p>Say "do a deep PFCT" for a deep run. Both modes run the same process; a deep run applies all 29 lenses per domain, searches more sources, and takes longer at every phase. The <a href="https://github.com/nyimbi/pfct/blob/main/prompt.md">protocol</a>, the <a href="https://github.com/nyimbi/pfct/blob/main/docs/methodology.md">methodology</a> and the <a href="https://github.com/nyimbi/pfct/blob/main/skills/pfct/SKILL.md">skill</a> are in the repository.</p>
 			</div>
 		</div>
 	</div>
@@ -340,7 +468,7 @@ cd pfct
 
 <footer class="site">
 	<div class="wrap">
-		<span>PFCT kit 0.2.0. This page is generated by <code>site/build.py</code> from the lens registry and <code>site/content.py</code>.</span>
+		<span>PFCT kit 0.2.0. This page is generated by <code>site/build.py</code> from the lens registry, <code>site/content.py</code> and <code>site/diagrams.py</code>.</span>
 		<span><a href="https://github.com/nyimbi/pfct">github.com/nyimbi/pfct</a></span>
 	</div>
 </footer>

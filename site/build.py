@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import content  # noqa: E402
+import diagrams  # noqa: E402
 from pfct_gates.lanes import GENERATOR_LENSES  # noqa: E402
 
 OUT = ROOT / "docs" / "index.html"
@@ -103,6 +104,58 @@ def groups_html() -> str:
 	return "\n".join(blocks)
 
 
+def intake_html() -> str:
+	items = "".join(
+		f'<li><h3>{esc(title)}</h3><p>{esc(body)}</p></li>' for title, body in content.INTAKE)
+	return f'<ol class="steps">{items}</ol>'
+
+
+def phases_html() -> str:
+	cards = []
+	for phase in content.PHASES:
+		cards.append(
+			f'<article class="phase"><p class="phase-num">Phase {esc(phase["num"])}</p>'
+			f'<h3>{esc(phase["name"])}</h3>'
+			f'<p><span class="label">Writes</span>{esc(phase["writes"])}</p>'
+			f'<p><span class="label">Why it exists</span>{esc(phase["why"])}</p>'
+			f'<p class="gate"><span class="label">Gate</span><code>{esc(phase["gate"])}</code></p>'
+			f"</article>")
+	return f'<div class="phases">{"".join(cards)}</div>'
+
+
+def plan_sections_html() -> str:
+	rows = "".join(f"<tr><th scope=\"row\"><code>{esc(name)}</code></th><td>{esc(requirement)}</td></tr>"
+		for name, requirement in content.PLAN_SECTIONS)
+	return f'<tbody>{rows}</tbody>'
+
+
+def rationalization_html() -> str:
+	items = "".join(f"<li><h3>{esc(name)}</h3><p>{esc(body)}</p></li>"
+		for name, body in content.RATIONALIZATION)
+	return f'<ol class="steps">{items}</ol>'
+
+
+def exec_steps_html() -> str:
+	items = "".join(f"<li><h3>{esc(name)}</h3><p>{esc(body)}</p></li>" for name, body in content.EXEC_STEPS)
+	return f'<ol class="steps">{items}</ol>'
+
+
+def resolutions_html() -> str:
+	rows = "".join(f"<dt>{esc(name)}</dt><dd>{esc(body)}</dd>" for name, body in content.EXEC_RESOLUTIONS)
+	return f'<dl class="pool">{rows}</dl>'
+
+
+def gates_html() -> str:
+	rows = "".join(f'<tr><th scope="row"><code>{esc(name)}</code></th><td>{esc(checks)}</td></tr>'
+		for name, checks in content.GATES)
+	return f"<tbody>{rows}</tbody>"
+
+
+def records_html() -> str:
+	rows = "".join(f"<dt>{esc(name)}</dt><dd>{esc(body)}</dd>" for name, body in content.RECORDS)
+	return f'<dl class="pool">{rows}</dl>'
+
+
 def jump_html() -> str:
 	links = [f'<a href="#group-{esc(gid)}">{esc(title.split(":")[0])}'
 		f' <span class="count">{len(ids)}</span></a>' for gid, title, _, ids in content.GROUPS]
@@ -122,9 +175,22 @@ def render() -> str:
 		.replace("@@STAGES@@", stages_html())
 		.replace("@@GROUPS@@", groups_html())
 		.replace("@@JUMP@@", jump_html())
+		.replace("@@INTAKE@@", intake_html())
+		.replace("@@PHASES@@", phases_html())
+		.replace("@@PLAN_SECTIONS@@", plan_sections_html())
+		.replace("@@RATIONALIZATION@@", rationalization_html())
+		.replace("@@EXEC_STEPS@@", exec_steps_html())
+		.replace("@@RESOLUTIONS@@", resolutions_html())
+		.replace("@@GATES@@", gates_html())
+		.replace("@@RECORDS@@", records_html())
+		.replace("@@DG_RUN@@", diagrams.run_layers())
+		.replace("@@DG_RESEARCH@@", diagrams.research_stages())
+		.replace("@@DG_PIPELINE@@", diagrams.innovation_pipeline())
+		.replace("@@DG_ITEM@@", diagrams.execution_item())
 		.replace("@@LENS_COUNT@@", str(len(GENERATOR_LENSES)))
 		.replace("@@STAGE_COUNT@@", str(len(content.STAGES)))
-		.replace("@@GROUP_COUNT@@", str(len(content.GROUPS))))
+		.replace("@@GROUP_COUNT@@", str(len(content.GROUPS)))
+		.replace("@@GATE_COUNT@@", str(len(content.GATES))))
 
 
 def main(argv: list[str]) -> int:
