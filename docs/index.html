@@ -240,17 +240,18 @@ footer.site a{color:var(--muted)}
 			<a href="#intake"><span class="n">03</span><span class="t">Intake</span><span class="d">Every input decided without asking anyone.</span></a>
 			<a href="#phases"><span class="n">04</span><span class="t">Phases 0 to 7</span><span class="d">The evidence layer, phase by phase.</span></a>
 			<a href="#lanes"><span class="n">05</span><span class="t">Inside a lane</span><span class="d">Cross-cutting and domain lanes, severity, the finding ledger.</span></a>
-			<a href="#plan"><span class="n">06</span><span class="t">Plan and rationalization</span><span class="d">Findings become items, then the plan is attacked.</span></a>
-			<a href="#execution"><span class="n">07</span><span class="t">Execution</span><span class="d">One item, one commit, a gate after every item.</span></a>
-			<a href="#autonomy"><span class="n">08</span><span class="t">Autonomy and safety</span><span class="d">No stops, read-only production, credentials never kept.</span></a>
-			<a href="#research"><span class="n">09</span><span class="t">Deep research</span><span class="d">Nine stages that stop an invented market.</span></a>
-			<a href="#innovation"><span class="n">10</span><span class="t">Innovation</span><span class="d">Every lens generates; floors, not caps; normal and deep.</span></a>
-			<a href="#example"><span class="n">11</span><span class="t">A worked example</span><span class="d">A question, a lens, a candidate, a plan item.</span></a>
-			<a href="#frameworks"><span class="n">12</span><span class="t">The frameworks</span><span class="d">All 29 lenses, what each asks and yields.</span></a>
-			<a href="#gates"><span class="n">13</span><span class="t">Gates and judgement</span><span class="d">What is executed, what is judged, and why each gate is proven.</span></a>
-			<a href="#failure"><span class="n">14</span><span class="t">Failure modes</span><span class="d">The ways a run goes wrong, and the repair for each.</span></a>
-			<a href="#glossary"><span class="n">15</span><span class="t">Glossary</span><span class="d">The words the kit uses in a fixed sense.</span></a>
-			<a href="#use"><span class="n">16</span><span class="t">Use</span><span class="d">The commands, the modes, and what a run leaves behind.</span></a>
+			<a href="#models"><span class="n">06</span><span class="t">Two models</span><span class="d">Capability and research, the layers that run beside the phases.</span></a>
+			<a href="#plan"><span class="n">07</span><span class="t">Plan and rationalization</span><span class="d">Findings become items, then the plan is attacked.</span></a>
+			<a href="#execution"><span class="n">08</span><span class="t">Execution</span><span class="d">One item, one commit, a gate after every item.</span></a>
+			<a href="#autonomy"><span class="n">09</span><span class="t">Autonomy and safety</span><span class="d">No stops, read-only production, credentials never kept.</span></a>
+			<a href="#research"><span class="n">10</span><span class="t">Deep research</span><span class="d">Nine stages that stop an invented market.</span></a>
+			<a href="#innovation"><span class="n">11</span><span class="t">Innovation</span><span class="d">Every lens generates; floors, not caps; normal and deep.</span></a>
+			<a href="#example"><span class="n">12</span><span class="t">A worked example</span><span class="d">A question, a lens, a candidate, a plan item.</span></a>
+			<a href="#frameworks"><span class="n">13</span><span class="t">The frameworks</span><span class="d">All 29 lenses, what each asks and yields.</span></a>
+			<a href="#gates"><span class="n">14</span><span class="t">Gates and judgement</span><span class="d">What is executed, what is judged, and why each gate is proven.</span></a>
+			<a href="#failure"><span class="n">15</span><span class="t">Failure modes</span><span class="d">The ways a run goes wrong, and the repair for each.</span></a>
+			<a href="#glossary"><span class="n">16</span><span class="t">Glossary</span><span class="d">The words the kit uses in a fixed sense.</span></a>
+			<a href="#use"><span class="n">17</span><span class="t">Use</span><span class="d">The commands, the modes, and what a run leaves behind.</span></a>
 		</nav>
 	</div>
 </div>
@@ -353,6 +354,22 @@ Do not claim a result you did not verify.</code></pre>
 		<h3>The finding ledger</h3>
 		<p class="prose">Every finding carries a <code>verify_cmd</code> that exits 0 while the defect is present, an <code>expect</code> describing the post-fix state, a status, a history, and <code>evidence_ids</code> that point at a measured record. The recheck gate runs every command: a fixed finding whose command still exits 0 is a regression, which is itself a finding. A finding whose command cannot decide goes to <code>manual-checks.md</code> with <code>verify_cmd: manual</code>.</p>
 <dl class="pool"><dt>open</dt><dd>Found, not yet fixed. Its verify_cmd exits 0 while the defect is present.</dd><dt>fixed</dt><dd>The change is in, and recheck confirms the command now exits nonzero.</dd><dt>regressed</dt><dd>It was fixed and the command exits 0 again. A regression is a finding, not a test failure.</dd><dt>unverifiable</dt><dd>No command can decide it; the reason is recorded in the entry.</dd><dt>disputed</dt><dd>The finding is contested, and the argument for disputing it is recorded.</dd><dt>manual</dt><dd>The decision needs a person; it is recorded in manual-checks.md with verify_cmd: manual.</dd></dl>
+	</div>
+</section>
+
+<section id="models">
+	<div class="wrap">
+		<p class="kicker">Part I, alongside the phases</p>
+		<h2>Two models that run beside the phases</h2>
+		<p class="prose">Two model layers run alongside the phases rather than inside one of them. They are what make a capability comparable across domains and a research claim reusable by the next run.</p>
+		<div class="tablewrap">
+			<table>
+				<caption>Each model has its own record, its own gate, and a reason it exists.</caption>
+				<thead><tr><th scope="col">Model</th><th scope="col">What it holds</th><th scope="col">Gate</th><th scope="col">Why it exists</th></tr></thead>
+<tbody><tr><th scope="row">Capability model</th><td>capability-taxonomy.yaml lists the capability keys, each introduced by a lane. capability-model.yaml lists each capability with its importance, class and statement, and four enumerations (standards, competitors, literature, incidents), each recorded true or false even when false.</td><td><code>capability</code></td><td>A lane that claims a capability must have enumerated it, and a capability that matters must carry the evidence for why: the standard, the competitor, the literature or the incident.</td></tr><tr><th scope="row">Research archive</th><td>Every topic has a folder with a README.md, every source has an archived copy and an entry in sources.yaml, and findings.yaml records the research findings with their support status.</td><td><code>research</code></td><td>A claim may not rest on a link nobody kept, and a later run re-checks a finding instead of buying the research twice.</td></tr></tbody>
+			</table>
+		</div>
+		<p class="prose muted">Neither is optional in a complete run: a lane that introduces a capability must add its key to the taxonomy, and a claim that rests on research must point at an archived source.</p>
 	</div>
 </section>
 

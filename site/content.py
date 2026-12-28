@@ -323,6 +323,23 @@ WORKED = {
 		"tests/test_refund_resume.py::test_timeout_resumes_without_duplicate",
 }
 
+# The two model layers that run alongside phases 0 to 9, from docs/pfct-flow.md.
+MODELS: list[tuple[str, str, str, str]] = [
+	("Capability model",
+		"capability-taxonomy.yaml lists the capability keys, each introduced by a lane. capability-model.yaml lists "
+		"each capability with its importance, class and statement, and four enumerations (standards, competitors, "
+		"literature, incidents), each recorded true or false even when false.",
+		"capability",
+		"A lane that claims a capability must have enumerated it, and a capability that matters must carry the "
+		"evidence for why: the standard, the competitor, the literature or the incident."),
+	("Research archive",
+		"Every topic has a folder with a README.md, every source has an archived copy and an entry in sources.yaml, "
+		"and findings.yaml records the research findings with their support status.",
+		"research",
+		"A claim may not rest on a link nobody kept, and a later run re-checks a finding instead of buying the "
+		"research twice."),
+]
+
 # Six groups, matching Part II of docs/methodology.md. Each lens id appears once.
 GROUPS: list[tuple[str, str, str, list[str]]] = [
 	("demand", "Demand: what people are trying to get done",

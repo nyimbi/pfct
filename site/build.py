@@ -205,6 +205,13 @@ def candidate_html() -> str:
 		f"</tr></thead><tbody><tr>{cells}</tr></tbody></table></div>")
 
 
+def models_html() -> str:
+	rows = "".join(f'<tr><th scope="row">{esc(name)}</th><td>{esc(holds)}</td>'
+		f'<td><code>{esc(gate)}</code></td><td>{esc(why)}</td></tr>'
+		for name, holds, gate, why in content.MODELS)
+	return f"<tbody>{rows}</tbody>"
+
+
 def jump_html() -> str:
 	links = [f'<a href="#group-{esc(gid)}">{esc(title.split(":")[0])}'
 		f' <span class="count">{len(ids)}</span></a>' for gid, title, _, ids in content.GROUPS]
@@ -240,6 +247,7 @@ def render() -> str:
 		.replace("@@STAGE_COUNT@@", str(len(content.STAGES)))
 		.replace("@@GROUP_COUNT@@", str(len(content.GROUPS)))
 		.replace("@@GATE_COUNT@@", str(len(content.GATES)))
+		.replace("@@MODELS@@", models_html())
 		.replace("@@CROSS_LANES@@", cross_lanes_html())
 		.replace("@@AXES@@", axes_html())
 		.replace("@@STATUSES@@", statuses_html())
