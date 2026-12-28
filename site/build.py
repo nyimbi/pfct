@@ -266,6 +266,9 @@ def main(argv: list[str]) -> int:
 		return 0
 	OUT.parent.mkdir(parents=True, exist_ok=True)
 	OUT.write_text(page, encoding="utf-8")
+	# Pages runs Jekyll by default, and its build fails on files in this tree; the marker
+	# makes Pages serve docs/ as plain files. See docs/index.html for the page itself.
+	(OUT.parent / ".nojekyll").write_text("", encoding="utf-8")
 	print(f"site: wrote {OUT.relative_to(ROOT)} ({len(page.encode('utf-8'))} bytes, "
 		f"{len(GENERATOR_LENSES)} lenses, {len(content.STAGES)} stages)")
 	return 0
